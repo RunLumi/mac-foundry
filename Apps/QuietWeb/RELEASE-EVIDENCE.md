@@ -4,6 +4,9 @@ Build and Safari runtime evidence are recorded separately. A source build or JSO
 
 ## Current evidence
 
+- Integrated local source commit `55fdbcfd8838341870c7f19ae2f56ac554f27670`; Apple Silicon Mac mini, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), unsigned Debug. Shared `swift test` passed 32 tests; all 15 app targets built locally. Main executable SHA-256 `26641820457bf0b76345b869e3220a55607e09647e21e8f9babaf0100d4e8854` at `/private/tmp/mac-foundry-pr5-derived/QuietWeb/Build/Products/Debug/QuietWeb.app/Contents/MacOS/QuietWeb`. Extension executable SHA-256: QuietWebBlocker `45549a35c2959bb47a3c5a0fc34a5df7fa0d24c3ff9af79be86bf63c21b912b4`; QuietWebSocialBlocker `fc249a53dac4dc5da3b184cd2b34584882f8bfbc251ae95245799abf9142a391`. Two static QuietWebRuleTests passed. Safari rule compilation and selector behavior remain unknown.
+- Hosted run `47632027411` passed on remote PR head `fb28bf7` (macOS 15 / Xcode 16.4). It predates local source `55fdbcfd`; it does not validate the changes recorded here. Fresh hosted CI is pending.
+
 - Source contains two embedded Safari content-blocker targets with distinct bundle identifiers and static rule files.
 - Source commit `52163f1a62411ad2bd4adbd497e6badbbccd8f3e` built on macOS 27.2.1 (26B131), Xcode 27.2 (27B52), arm64 Mac mini.
 - Unsigned host-plus-extension build passed with `xcodebuild -quiet -project QuietWeb.xcodeproj -scheme QuietWeb -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-quietweb-derived/Build CODE_SIGNING_ALLOWED=NO build`.
