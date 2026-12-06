@@ -10,7 +10,7 @@ Selected: **Sealed pouch**. The icon stays text-free, has a clear silhouette aga
 
 ## Source and export
 
-- Editable source: `render_icon.py`, using procedural vector-like shapes with Pillow 12.3.0. No third-party art, fonts, trademarks or copied product assets are used.
+- Editable source: `render_icon.py`, using procedural vector-like shapes with Pillow 12.3.0; shared macOS size/catalog export is in `scripts/mac_icon_assets.py`. No third-party art, fonts, trademarks or copied product assets are used.
 - Rebuild: `python3 Apps/ArchiveFlow/brand/render_icon.py`.
 - The renderer writes the App Store 1024 px image plus every macOS asset-catalog size and `Contents.json` under `Resources/Assets.xcassets/AppIcon.appiconset`.
 - Pillow is a design-time renderer dependency only; it is not linked into or shipped with the app.

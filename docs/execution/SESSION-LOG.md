@@ -119,3 +119,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Preserved ShareReady source `03b4af8`, its four lifecycle tests and evidence, plus ArchiveFlow source/artwork `347d445` and exact icon build evidence. Progress and session records now include both workstreams.
 - `git merge-tree origin/main HEAD` returned a clean tree. GitHub still reports the remote pre-merge head as `mergeable=false`; the merge commit is not pushed and has no hosted CI yet.
 - Next: push `8bec39f` without force, read back the PR head/mergeability, then poll fresh CI. Keep PR #5 draft and all App Store records unsubmitted.
+
+
+### 2026-12-06 20:16 +07:00 — Start PhotoTidy icon and share catalog exporter
+- PR #5 remote head is `3660667`; GitHub reports `mergeable_state=dirty` and returns no head checks, while local `git merge-tree origin/main HEAD` reports no content conflicts. The PR remains draft.
+- Extracted a shared macOS AppIcon size/catalog writer into `scripts/mac_icon_assets.py`, now used by ArchiveFlow and PhotoTidy. ArchiveFlow reran through the shared exporter; all AppIcon pixel renditions remain valid and its unsigned build succeeds.
+- PhotoTidy follows its product contract: two offset candidate frames with matching-corner marks, no deletion/checkmark implication. Three concepts were reviewed; the selected 1024 px master, ten exact catalog assets and local build were inspected. Build passes on macOS 27.2.1 / Xcode 27.2 (27B52); `CFBundleIconName=AppIcon`, ten asset renditions are present, executable SHA-256 `2ed593a051187ed3d621e5cb27f03561fc7ca477afa72f551c0cfa5aa2a6ceeb`.
+- No app logic changed and no tests were rerun. Finder/Dock/system appearance and independent design review remain outstanding for both icons; no release gate passed.
+- Next: commit the shared exporter and PhotoTidy icon slice, update exact-build release evidence, push without force, and poll hosted CI. Thirteen other icons and listing screenshots remain.

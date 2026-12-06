@@ -3,13 +3,17 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
+import sys
 from typing import Callable
 
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO / "scripts"))
+from mac_icon_assets import export_macos_icon_assets
+
 BRAND = ROOT / "brand"
 ASSET_SET = ROOT / "Resources" / "Assets.xcassets" / "AppIcon.appiconset"
 SCALE = 3
@@ -131,39 +135,6 @@ CONCEPTS: tuple[tuple[str, Callable[[], Image.Image]], ...] = (
 )
 
 
-def write_icon_assets(master: Image.Image) -> None:
-    ASSET_SET.mkdir(parents=True, exist_ok=True)
-    for stale in ASSET_SET.glob("ArchiveFlow-*.png"):
-        stale.unlink()
-    names = ((16, 1), (16, 2), (32, 1), (32, 2), (128, 1), (128, 2), (256, 1), (256, 2), (512, 1), (512, 2))
-    images = []
-    for points, scale in names:
-        pixels = points * scale
-        filename = f"ArchiveFlow-{points}@{scale}x.png"
-        master.resize((pixels, pixels), Image.Resampling.LANCZOS).convert("RGB").save(ASSET_SET / filename, optimize=True)
-        images.append({"filename": filename, "idiom": "mac", "scale": f"{scale}x", "size": f"{points}x{points}"})
-    catalog = {"images": images, "info": {"author": "xcode", "version": 1}}
-    (ASSET_SET / "Contents.json").write_text(json.dumps(catalog, indent=2) + "\n")
-
-
-def write_size_review(master: Image.Image) -> None:
-    sizes = (16, 32, 64, 128, 512, 1024)
-    board = Image.new("RGB", (1700, 260), (239, 237, 229))
-    draw = ImageDraw.Draw(board)
-    x = 28
-    for pixels in sizes:
-        icon = master.resize((pixels, pixels), Image.Resampling.LANCZOS).convert("RGB")
-        y = 32 + (128 - min(128, pixels)) // 2
-        if pixels > 128:
-            icon = icon.resize((128, 128), Image.Resampling.LANCZOS)
-            y = 32
-        board.paste(icon, (x, y))
-        label = f"{pixels}px" if pixels <= 128 else f"{pixels}px → 128px preview"
-        draw.text((x, 176), label, fill=(48, 57, 54))
-        x += 275 if pixels >= 512 else 205
-    board.save(BRAND / "icon-size-review.png", optimize=True)
-
-
 def main() -> None:
     BRAND.mkdir(parents=True, exist_ok=True)
     board = Image.new("RGB", (CANVAS * len(CONCEPTS), CANVAS), (231, 228, 217))
@@ -173,8 +144,7 @@ def main() -> None:
     board.save(BRAND / "icon-concepts.png", optimize=True)
     master = concept_zip_pouch().resize((1024, 1024), Image.Resampling.LANCZOS)
     master.convert("RGB").save(BRAND / "archiveflow-icon-master.png", optimize=True)
-    write_size_review(master)
-    write_icon_assets(master)
+    export_macos_icon_assets(master, ROOT.name, ASSET_SET, BRAND / "icon-size-review.png")
 
 
 if __name__ == "__main__":
