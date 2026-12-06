@@ -14,9 +14,9 @@ enum PhotoTidyCleanupError: LocalizedError, Equatable {
         case .notAnExactDuplicateGroup:
             "Move to Trash is available only for a file in a group of exact matches."
         case .unsupportedFile:
-            "The selected item is no longer a regular image file."
+            "The selected item is no longer a regular image inside the scanned folder."
         case .changedSinceScan:
-            "This image changed after the scan. Scan the folder again before moving it."
+            "A file in this exact-duplicate group changed after the scan. Scan the folder again before moving it."
         case .couldNotVerify:
             "PhotoTidy could not verify this image before moving it."
         }
@@ -28,17 +28,32 @@ protocol PhotoTidyTrashMoving: Sendable {
 }
 
 protocol PhotoTidyMoveCoordinating: Sendable {
-    func coordinateMove(at url: URL, operation: (URL) throws -> Void) throws
+    /// Holds a read coordination for the surviving copy while coordinating the selected file's move.
+    func coordinateMove(
+        at url: URL,
+        keepingReadAccessTo siblingURL: URL,
+        operation: (URL, URL) throws -> Void
+    ) throws
 }
 
 /// Production coordination remains mandatory for real Finder Trash moves.
 struct SystemPhotoTidyMoveCoordinator: PhotoTidyMoveCoordinating {
-    func coordinateMove(at url: URL, operation: (URL) throws -> Void) throws {
+    func coordinateMove(
+        at url: URL,
+        keepingReadAccessTo siblingURL: URL,
+        operation: (URL, URL) throws -> Void
+    ) throws {
         let coordinator = NSFileCoordinator(filePresenter: nil)
         var coordinationError: NSError?
         var operationError: Error?
-        coordinator.coordinate(writingItemAt: url, options: .forMoving, error: &coordinationError) { coordinatedURL in
-            do { try operation(coordinatedURL) }
+        coordinator.coordinate(
+            readingItemAt: siblingURL,
+            options: [],
+            writingItemAt: url,
+            options: .forMoving,
+            error: &coordinationError
+        ) { coordinatedSiblingURL, coordinatedMoveURL in
+            do { try operation(coordinatedMoveURL, coordinatedSiblingURL) }
             catch { operationError = error }
         }
         if let coordinationError { throw coordinationError }
@@ -59,78 +74,83 @@ struct PhotoTidyTrashResult: Sendable, Equatable {
 
 struct PhotoTidyCleanupCandidate: Sendable {
     let file: ScannedFile
+    let groupID: String
+    let groupFiles: [ScannedFile]
     let accessRoot: URL
-    let expectedSHA256: String
-    let duplicateGroupCount: Int
 }
 
 enum PhotoTidyCleanup {
-    /// Moves one user-confirmed exact duplicate to Finder Trash only after its current bytes
-    /// still match the scan. Cancellation and failed verification never invoke the trash mover.
+    /// Moves one user-confirmed exact duplicate to Finder Trash only while another unchanged
+    /// copy in that scan group remains read-coordinated. Failed verification never calls the mover.
     static func moveToTrash(
         _ file: ScannedFile,
+        groupID: String,
+        groupFiles: [ScannedFile],
         accessRoot: URL,
-        expectedSHA256: String,
-        duplicateGroupCount: Int,
         confirmed: Bool,
         coordinator: any PhotoTidyMoveCoordinating = SystemPhotoTidyMoveCoordinator(),
         mover: any PhotoTidyTrashMoving
     ) throws -> PhotoTidyTrashResult? {
         guard confirmed else { return nil }
-        guard duplicateGroupCount > 1 else { throw PhotoTidyCleanupError.notAnExactDuplicateGroup }
+        guard groupFiles.count > 1,
+              groupID.utf8.count == 64,
+              isSHA256(groupID),
+              groupFiles.contains(where: {
+                  $0.bytes == file.bytes && $0.url.standardizedFileURL == file.url.standardizedFileURL
+              }) else {
+            throw PhotoTidyCleanupError.notAnExactDuplicateGroup
+        }
         guard file.url.isFileURL,
               accessRoot.isFileURL,
               file.bytes >= 0,
               file.bytes <= 256 * 1024 * 1024,
-              UTType(filenameExtension: file.url.pathExtension)?.conforms(to: .image) == true else {
+              isImage(file.url) else {
             throw PhotoTidyCleanupError.unsupportedFile
         }
-        guard expectedSHA256.count == 64 else { throw PhotoTidyCleanupError.couldNotVerify }
+        guard let sibling = groupFiles.first(where: {
+            $0.url.standardizedFileURL != file.url.standardizedFileURL
+        }), sibling.bytes == file.bytes, isImage(sibling.url) else {
+            throw PhotoTidyCleanupError.changedSinceScan
+        }
 
-        let standardizedFile = file.url.standardizedFileURL
+        let selectedURL = file.url.standardizedFileURL
+        let siblingURL = sibling.url.standardizedFileURL
+        let expectedSHA256 = groupID.lowercased()
         var operationError: Error?
         var moved = false
-        // Keep the exact folder selected in the open panel scoped through verification and Trash move.
+
+        // Keep the selected folder's security scope open through both coordinated checks and the move.
         try LocalFiles.withAccess(to: accessRoot) { scopedRoot in
-            let rootURL = scopedRoot.standardizedFileURL
-            let rootValues = try metadata(for: rootURL)
-            guard rootValues.isDirectory == true, rootValues.isSymbolicLink != true else {
-                throw PhotoTidyCleanupError.unsupportedFile
-            }
-            let canonicalRoot = rootURL.resolvingSymlinksInPath().standardizedFileURL
-            let canonicalFile = standardizedFile.resolvingSymlinksInPath().standardizedFileURL
-            let rootPath = canonicalRoot.path
-            let rootPrefix = rootPath.hasSuffix("/") ? rootPath : rootPath + "/"
-            guard canonicalFile.path.hasPrefix(rootPrefix) else {
-                throw PhotoTidyCleanupError.unsupportedFile
-            }
-            // Reject a link before asking the coordinator to prepare a move for its target.
-            let initial = try metadata(for: standardizedFile)
-            guard initial.isRegularFile == true, initial.isSymbolicLink != true else {
-                throw PhotoTidyCleanupError.unsupportedFile
-            }
-            guard let initialSize = initial.fileSize, Int64(initialSize) == file.bytes else {
-                throw PhotoTidyCleanupError.changedSinceScan
-            }
-            try coordinator.coordinateMove(at: standardizedFile) { coordinatedURL in
+            try requireContained(selectedURL, in: scopedRoot)
+            try requireContained(siblingURL, in: scopedRoot)
+            try coordinator.coordinateMove(at: selectedURL, keepingReadAccessTo: siblingURL) {
+                coordinatedURL, coordinatedSiblingURL in
                 do {
                     try Task.checkCancellation()
-                    let before = try metadata(for: coordinatedURL)
-                    guard before.isRegularFile == true, before.isSymbolicLink != true else {
-                        throw PhotoTidyCleanupError.unsupportedFile
+                    // File providers can return a different URL, and a parent symlink may have changed.
+                    try requireContained(coordinatedURL, in: scopedRoot)
+                    try requireContained(coordinatedSiblingURL, in: scopedRoot)
+
+                    let siblingDigest = try verifyCurrent(
+                        sibling,
+                        at: coordinatedSiblingURL,
+                        expectedSHA256: expectedSHA256
+                    )
+                    guard siblingDigest == expectedSHA256 else {
+                        throw PhotoTidyCleanupError.changedSinceScan
                     }
-                    guard let byteCount = before.fileSize, Int64(byteCount) == file.bytes else {
+                    let selectedDigest = try verifyCurrent(
+                        file,
+                        at: coordinatedURL,
+                        expectedSHA256: expectedSHA256
+                    )
+                    guard selectedDigest == expectedSHA256 else {
                         throw PhotoTidyCleanupError.changedSinceScan
                     }
 
-                    let digest = try sha256(of: coordinatedURL, expectedBytes: file.bytes)
-                    let after = try metadata(for: coordinatedURL)
-                    guard after.isRegularFile == true,
-                          after.isSymbolicLink != true,
-                          after.fileSize == byteCount,
-                          digest == expectedSHA256.lowercased() else {
-                        throw PhotoTidyCleanupError.changedSinceScan
-                    }
+                    // Recheck path containment immediately before the irreversible handoff to the mover.
+                    try requireContained(coordinatedURL, in: scopedRoot)
+                    try requireContained(coordinatedSiblingURL, in: scopedRoot)
                     try Task.checkCancellation()
                     try mover.moveToTrash(coordinatedURL)
                     moved = true
@@ -142,6 +162,54 @@ enum PhotoTidyCleanup {
         if let operationError { throw operationError }
         guard moved else { throw PhotoTidyCleanupError.couldNotVerify }
         return PhotoTidyTrashResult(fileName: file.url.lastPathComponent)
+    }
+
+    private static func verifyCurrent(
+        _ scanned: ScannedFile,
+        at url: URL,
+        expectedSHA256: String
+    ) throws -> String {
+        let before = try metadata(for: url)
+        guard before.isRegularFile == true,
+              before.isSymbolicLink != true,
+              isImage(url) else {
+            throw PhotoTidyCleanupError.unsupportedFile
+        }
+        guard let byteCount = before.fileSize, Int64(byteCount) == scanned.bytes else {
+            throw PhotoTidyCleanupError.changedSinceScan
+        }
+
+        let digest = try sha256(of: url, expectedBytes: scanned.bytes)
+        let after = try metadata(for: url)
+        guard after.isRegularFile == true,
+              after.isSymbolicLink != true,
+              after.fileSize == byteCount,
+              digest == expectedSHA256 else {
+            throw PhotoTidyCleanupError.changedSinceScan
+        }
+        return digest
+    }
+
+    private static func requireContained(_ fileURL: URL, in rootURL: URL) throws {
+        let rootValues = try metadata(for: rootURL)
+        guard rootValues.isDirectory == true, rootValues.isSymbolicLink != true else {
+            throw PhotoTidyCleanupError.unsupportedFile
+        }
+        let canonicalRoot = rootURL.standardizedFileURL.resolvingSymlinksInPath().standardizedFileURL
+        let canonicalFile = fileURL.standardizedFileURL.resolvingSymlinksInPath().standardizedFileURL
+        let rootPath = canonicalRoot.path
+        let rootPrefix = rootPath.hasSuffix("/") ? rootPath : rootPath + "/"
+        guard canonicalFile.path.hasPrefix(rootPrefix) else {
+            throw PhotoTidyCleanupError.unsupportedFile
+        }
+    }
+
+    private static func isImage(_ url: URL) -> Bool {
+        UTType(filenameExtension: url.pathExtension)?.conforms(to: .image) == true
+    }
+
+    private static func isSHA256(_ value: String) -> Bool {
+        value.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) || (65...70).contains($0) }
     }
 
     private static func metadata(for url: URL) throws -> URLResourceValues {

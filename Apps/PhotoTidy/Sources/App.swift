@@ -58,15 +58,15 @@ struct DuplicateDesk: View {
                                                 guard let scannedFolder else { return }
                                                 pendingCleanup = PhotoTidyCleanupCandidate(
                                                     file: file,
-                                                    accessRoot: scannedFolder,
-                                                    expectedSHA256: group.id,
-                                                    duplicateGroupCount: group.files.count
+                                                    groupID: group.id,
+                                                    groupFiles: group.files,
+                                                    accessRoot: scannedFolder
                                                 )
                                             }
                                             .buttonStyle(.borderless)
                                             .disabled(job.busy || cleanupJob.busy)
                                             .accessibilityLabel("Move \(file.url.lastPathComponent) to Finder Trash")
-                                            .accessibilityHint("Requires confirmation and a fresh exact-byte check.")
+                                            .accessibilityHint("Requires confirmation and a fresh check that another exact copy remains.")
                                         }
                                     }.padding(.vertical, 4)
                                 }
@@ -97,7 +97,7 @@ struct DuplicateDesk: View {
                 Button("Move to Trash", role: .destructive) { startTrash() }
                 Button("Cancel", role: .cancel) { pendingCleanup = nil }
             } message: {
-                Text("Only this chosen file will move, and only if its current bytes still match the exact-duplicate scan. It goes to Finder Trash, not permanent deletion.")
+                Text("Only this chosen file will move, and only while another unchanged exact copy remains in the selected folder. It goes to Finder Trash, not permanent deletion.")
             }
             .onChange(of: cleanupJob.result?.fileName) { _, result in
                 guard result != nil else { return }
@@ -117,9 +117,9 @@ struct DuplicateDesk: View {
         cleanupJob.run("Rechecking the chosen image before moving it to Trash…", publishesExternalChanges: true) {
             guard let result = try PhotoTidyCleanup.moveToTrash(
                 candidate.file,
+                groupID: candidate.groupID,
+                groupFiles: candidate.groupFiles,
                 accessRoot: candidate.accessRoot,
-                expectedSHA256: candidate.expectedSHA256,
-                duplicateGroupCount: candidate.duplicateGroupCount,
                 confirmed: true,
                 mover: SystemPhotoTidyTrashMover()
             ) else {
