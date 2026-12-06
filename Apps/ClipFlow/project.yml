@@ -30,8 +30,25 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  ClipFlowTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: ClipFlow
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.clipflow.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ClipFlow.app/Contents/MacOS/ClipFlow"
+        BUNDLE_LOADER: "$(TEST_HOST)"
 schemes:
   ClipFlow:
     build:
       targets:
         ClipFlow: all
+    test:
+      targets:
+        - ClipFlowTests
