@@ -81,6 +81,12 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Next executable action: poll `47631323062`, review completed worker commits, and integrate one bounded slice at a time with focused and full checks.
 - Main checkpoint branch remains `codex/portfolio-execution-checkpoint`; root worktree release/project edits and raster-mask test change remain unverified and unstaged.
 
+### 2026-12-06 16:20 +07:00 — PhotoTidy synthetic scan findings
+- Integrated the PhotoTidy behavior-test commit as `5253fd4` on `codex/pr5-share-ready`; no production threshold or similarity code changed.
+- Validation on the integrated tree: focused PhotoSimilarity tests 3/3; full `swift test` 32/32; unsigned PhotoTidy app build passed. The tests verify unchanged source hashes and truncation reporting.
+- Observed synthetic results: exact copies, JPEG re-encoding and EXIF-restored orientation paired at threshold 6; the 2× resize did not, but matched at threshold 10. Raw quarter-turn and horizontal-stripe fixtures did not match at either threshold. This is not real-world precision/recall evidence; leave thresholds unchanged until a representative labeled corpus exists.
+- Next action: integrate CutFast and QuietWeb results when complete, then rerun tests/builds and check current hosted CI.
+
 ### 2026-12-06 15:59 +07:00 — Additional main-worktree edits observed
 - The checkpoint worktree now shows unstaged app project/name edits, per-app `RELEASE.md` edits, a `RasterMaskTests.swift` assertion edit, and `docs/RELEASE.md` claims about draft App Store Connect records. Some overlap with this task's topic, but the files are outside `/private/tmp/mac-foundry-pr5` and were not independently verified here.
 - No additional main-worktree files were staged, reverted, or merged. The canonical ledger and journal are the only files committed on `codex/portfolio-execution-checkpoint`; preserve all other edits.
