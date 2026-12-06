@@ -179,3 +179,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - No app logic changed and tests were not rerun. ShareReady's four preview lifecycle tests at `03b4af8` remain the latest app-test evidence. Codec playback/audio, native UI, Finder/Dock/system variants and all release gates remain open.
 - Current remote PR head is `02cdc70`; local Reclaim and ShareReady icon commits are pending push. PR remains draft; GitHub still reports `mergeable_state=dirty` and no current-head checks are returned.
 - Next: push the icon/evidence commits without force, read back PR/CI, then continue the remaining eleven icon assets and store screenshots.
+
+
+### 2026-12-06 21:00 +07:00 — Build ClipFlow App Store icon
+- ClipFlow's design contract calls for two overlapping clipped text slips, with ephemeral local history and no cloud/persistence claim. Reviewed three concepts and selected the clipped slips.
+- Added a procedural renderer, 1024 px master, concept/size boards and 10-image macOS AppIcon set using `scripts/mac_icon_assets.py`; XcodeGen project names `AppIcon`.
+- Unsigned Debug build passed on macOS 27.2.1 / Xcode 27.2 (27B52). `CFBundleIconName=AppIcon`; `Assets.car` contains ten renditions through 1024 px; the extracted 256 px `AppIcon.icns` was inspected. Main executable SHA-256: `1a88c163e5a6281762b361c6a4d57152c47d66be28e20554430a61b95d1b5888`.
+- No app logic changed and tests were not rerun. Finder/Dock/system appearance and independent review remain open. The icon files are in the working tree, not committed or hosted.
+- Next: commit the ClipFlow icon with its evidence and progress state, then push the icon bundle and poll hosted CI. Ten icons and all listing screenshots remain absent.
