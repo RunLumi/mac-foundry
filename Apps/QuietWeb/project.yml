@@ -74,8 +74,25 @@ targets:
         ENABLE_HARDENED_RUNTIME: YES
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
+  QuietWebTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: QuietWeb
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.quietweb.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/QuietWeb.app/Contents/MacOS/QuietWeb"
+        BUNDLE_LOADER: "$(TEST_HOST)"
 schemes:
   QuietWeb:
     build:
       targets:
         QuietWeb: all
+    test:
+      targets:
+        - QuietWebTests
