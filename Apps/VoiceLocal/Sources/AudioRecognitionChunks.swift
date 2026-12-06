@@ -1,15 +1,7 @@
 import AVFoundation
+import CryptoKit
 import Foundation
 import FoundryCore
-
-enum VoiceLocalMediaInspection {
-    /// Keeps AVAssetTrack values inside a nonisolated context; only Sendable results cross to UI actors.
-    static func hasAudioTrack(at url: URL) async throws -> Bool {
-        let asset = AVURLAsset(url: url)
-        let tracks = try await asset.loadTracks(withMediaType: .audio)
-        return !tracks.isEmpty
-    }
-}
 
 struct AudioRecognitionChunk: Sendable, Equatable {
     let index: Int
@@ -139,29 +131,82 @@ struct RecognitionProgress: Sendable, Equatable {
     }
 }
 
-struct AudioSourceFingerprint: Equatable {
+struct AudioSourceFingerprint: Sendable, Equatable {
     let size: Int64
     let modifiedAt: Date?
     let fileIdentifier: String?
+    let contentSHA256: String
 
     static func read(_ url: URL) throws -> AudioSourceFingerprint {
+        let values = try freshResourceValues(for: url)
+        guard values.isRegularFile == true, values.isSymbolicLink != true,
+              let fileSize = values.fileSize, fileSize >= 0,
+              Int64(fileSize) <= AudioRecognitionPlan.maximumInputBytes else {
+            throw UtilityError.invalid("Select a regular audio file of at most 512 MiB.")
+        }
+        let fileIdentifier = values.fileResourceIdentifier.map { String(describing: $0) }
+        guard values.contentModificationDate != nil || fileIdentifier != nil else {
+            throw UtilityError.invalid("This volume does not expose stable source identity metadata. Choose a file from a supported local volume.")
+        }
+        let contentSHA256 = try sha256(of: url, expectedBytes: Int64(fileSize))
+        let after = try freshResourceValues(for: url)
+        guard after.isRegularFile == true,
+              after.isSymbolicLink != true,
+              after.fileSize == fileSize,
+              after.contentModificationDate == values.contentModificationDate,
+              after.fileResourceIdentifier.map({ String(describing: $0) }) == fileIdentifier else {
+            throw UtilityError.invalid("The audio source changed while it was being verified. Choose it again.")
+        }
+        return AudioSourceFingerprint(
+            size: Int64(fileSize),
+            modifiedAt: values.contentModificationDate,
+            fileIdentifier: fileIdentifier,
+            contentSHA256: contentSHA256
+        )
+    }
+
+    /// Fast per-segment check. Full content hashes are computed only at start and resume.
+    static func metadataMatches(_ url: URL, expected: AudioSourceFingerprint) throws -> Bool {
+        let values = try freshResourceValues(for: url)
+        guard values.isRegularFile == true,
+              values.isSymbolicLink != true,
+              values.fileSize.map(Int64.init) == expected.size,
+              values.contentModificationDate == expected.modifiedAt,
+              values.fileResourceIdentifier.map({ String(describing: $0) }) == expected.fileIdentifier,
+              expected.modifiedAt != nil || expected.fileIdentifier != nil else {
+            return false
+        }
+        return true
+    }
+
+    private static func freshResourceValues(for url: URL) throws -> URLResourceValues {
         let keys: Set<URLResourceKey> = [
             .isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey,
             .contentModificationDateKey, .fileResourceIdentifierKey
         ]
         var uncachedURL = url
         for key in keys { uncachedURL.removeCachedResourceValue(forKey: key) }
-        let values = try uncachedURL.resourceValues(forKeys: keys)
-        guard values.isRegularFile == true, values.isSymbolicLink != true,
-              let fileSize = values.fileSize, fileSize >= 0,
-              Int64(fileSize) <= AudioRecognitionPlan.maximumInputBytes else {
-            throw UtilityError.invalid("Select a regular audio file of at most 512 MiB.")
+        return try uncachedURL.resourceValues(forKeys: keys)
+    }
+
+    private static func sha256(of url: URL, expectedBytes: Int64) throws -> String {
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        var hasher = SHA256()
+        var bytesRead: Int64 = 0
+        while let chunk = try handle.read(upToCount: 1024 * 1024), !chunk.isEmpty {
+            try Task.checkCancellation()
+            let (next, overflow) = bytesRead.addingReportingOverflow(Int64(chunk.count))
+            guard !overflow, next <= expectedBytes else {
+                throw UtilityError.invalid("The audio source changed while it was being verified. Choose it again.")
+            }
+            bytesRead = next
+            hasher.update(data: chunk)
         }
-        return AudioSourceFingerprint(
-            size: Int64(fileSize),
-            modifiedAt: values.contentModificationDate,
-            fileIdentifier: values.fileResourceIdentifier.map { String(describing: $0) }
-        )
+        guard bytesRead == expectedBytes else {
+            throw UtilityError.invalid("The audio source changed while it was being verified. Choose it again.")
+        }
+        return hasher.finalize().map { String(format: "%02x", $0) }.joined()
     }
 }
 
@@ -233,6 +278,22 @@ final class VoiceLocalChunkWorkspace {
     deinit { _ = remove() }
 }
 
+@MainActor enum AudioTrackInspector {
+    /// Keep AVAssetTrack values inside AVFoundation's callback and return only a Sendable value
+    /// across the async boundary. AVFoundation's async loadTracks overload returns non-Sendable tracks.
+    static func containsAudioTrack(in asset: AVAsset) async throws -> Bool {
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Bool, any Error>) in
+            asset.loadTracks(withMediaType: .audio) { tracks, error in
+                if let error {
+                    continuation.resume(throwing: error)
+                } else {
+                    continuation.resume(returning: !(tracks?.isEmpty ?? true))
+                }
+            }
+        }
+    }
+}
+
 @MainActor enum AudioChunkExporter {
     static func makeSession(
         source: URL,
@@ -240,7 +301,7 @@ final class VoiceLocalChunkWorkspace {
         expectedSource: AudioSourceFingerprint,
         workspace: VoiceLocalChunkWorkspace
     ) throws -> (session: AVAssetExportSession, outputURL: URL) {
-        guard try AudioSourceFingerprint.read(source) == expectedSource else {
+        guard try AudioSourceFingerprint.metadataMatches(source, expected: expectedSource) else {
             throw UtilityError.invalid("The source audio changed during transcription. Start again to avoid mixed results.")
         }
         let output = workspace.chunkURL(index: chunk.index)
@@ -278,11 +339,11 @@ final class VoiceLocalChunkWorkspace {
             }
             let result = AVURLAsset(url: outputURL)
             let duration = try await result.load(.duration).seconds
-            let hasAudioTrack = try await VoiceLocalMediaInspection.hasAudioTrack(at: outputURL)
+            let hasAudioTrack = try await AudioTrackInspector.containsAudioTrack(in: result)
             guard duration.isFinite, abs(duration - chunk.duration) <= 1.0, hasAudioTrack else {
                 throw UtilityError.invalid("The exported audio segment failed duration or track verification.")
             }
-            guard try AudioSourceFingerprint.read(source) == expectedSource else {
+            guard try AudioSourceFingerprint.metadataMatches(source, expected: expectedSource) else {
                 throw UtilityError.invalid("The source audio changed during transcription. Start again to avoid mixed results.")
             }
             return outputURL

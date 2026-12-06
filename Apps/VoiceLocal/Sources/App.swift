@@ -6,45 +6,6 @@ import UniformTypeIdentifiers
 import FoundryCore
 import FoundryUI
 
-struct PlaybackLifecycle: Equatable {
-    private(set) var token: UUID?
-
-    var isPlaying: Bool { token != nil }
-
-    mutating func start() -> UUID {
-        let token = UUID()
-        self.token = token
-        return token
-    }
-
-    @discardableResult
-    mutating func finish(token: UUID) -> Bool {
-        guard self.token == token else { return false }
-        self.token = nil
-        return true
-    }
-
-    mutating func stop() {
-        token = nil
-    }
-}
-
-final class AudioPlaybackDelegate: NSObject, AVAudioPlayerDelegate {
-    private let token: UUID
-    private let onFinish: @MainActor @Sendable (UUID, Bool) -> Void
-
-    init(token: UUID, onFinish: @escaping @MainActor @Sendable (UUID, Bool) -> Void) {
-        self.token = token
-        self.onFinish = onFinish
-    }
-
-    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        let token = token
-        let onFinish = onFinish
-        Task { @MainActor in onFinish(token, flag) }
-    }
-}
-
 @main struct VoiceLocalApp: App {
     var body: some Scene { WindowGroup { TranscriptDesk().frame(minWidth: 700, minHeight: 480) }.defaultSize(width: 900, height: 620) }
 }
@@ -90,7 +51,7 @@ struct TranscriptDesk: View {
                     }
                     Button("Cancel") { model.cancel() }
                 } else if model.canResume {
-                    Button("Resume") { model.resume() }
+                    Button("Resume") { Task { await model.resume() } }
                     Button("Discard partial") { model.clear(); filename = "" }
                     Button(model.playing ? "Stop audio" : "Play source audio") {
                         if model.playing { model.stopPlayback() } else { model.playAudio() }

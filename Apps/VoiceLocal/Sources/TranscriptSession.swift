@@ -1,4 +1,5 @@
 import AVFoundation
+import AppKit
 import Foundation
 import Observation
 @preconcurrency import Speech
@@ -21,6 +22,7 @@ import FoundryCore
 
     private var audioURL: URL?
     private var playbackScope: URL?
+    private var playbackSleepObserver: NSObjectProtocol?
     private var player: AVAudioPlayer?
     private var playbackDelegate: AudioPlaybackDelegate?
     private var recognition: SFSpeechRecognitionTask?
@@ -30,6 +32,7 @@ import FoundryCore
     private var progress: RecognitionProgress?
     private var workspace: VoiceLocalChunkWorkspace?
     private var exporter: AVAssetExportSession?
+    private var fingerprintTask: Task<AudioSourceFingerprint, Error>?
     private var processingTask: Task<Void, Never>?
     private var chunkTimeout: Task<Void, Never>?
     private var generation = UUID()
@@ -83,11 +86,13 @@ import FoundryCore
     private func prepare(_ url: URL, token: UUID) async {
         guard isCurrent(token), busy else { return }
         do {
-            let signature = try AudioSourceFingerprint.read(url)
             if url.startAccessingSecurityScopedResource() { sourceScope = url }
+            status = "Verifying the selected audio file on this Mac…"
+            let signature = try await fingerprintSource(url, token: token)
+            guard isCurrent(token), busy else { return }
             let asset = AVURLAsset(url: url)
             let duration = try await asset.load(.duration).seconds
-            guard try await VoiceLocalMediaInspection.hasAudioTrack(at: url) else {
+            guard try await AudioTrackInspector.containsAudioTrack(in: asset) else {
                 throw UtilityError.invalid("The selected file has no readable audio track.")
             }
             let chunks = try AudioRecognitionPlan.make(duration: duration)
@@ -107,20 +112,44 @@ import FoundryCore
         }
     }
 
+    private func fingerprintSource(_ url: URL, token: UUID) async throws -> AudioSourceFingerprint {
+        let task = Task.detached(priority: .utility) {
+            try AudioSourceFingerprint.read(url)
+        }
+        fingerprintTask = task
+        do {
+            let result = try await task.value
+            if isCurrent(token) { fingerprintTask = nil }
+            return result
+        } catch {
+            if isCurrent(token) { fingerprintTask = nil }
+            throw error
+        }
+    }
+
     func pauseAfterCurrentSegment() {
         guard busy, !pauseRequested, progress?.nextChunk != nil else { return }
         pauseRequested = true
         status = "Pause requested. Finishing the current segment first."
     }
 
-    func resume() {
+    func resume() async {
         guard canResume, let url = audioURL, let expected = sourceFingerprint else { return }
+        if url.startAccessingSecurityScopedResource() { sourceScope = url }
+        let token = UUID()
+        generation = token
+        busy = true
+        pauseRequested = false
+        error = nil
+        status = "Verifying source audio before resuming…"
         do {
-            if url.startAccessingSecurityScopedResource() { sourceScope = url }
-            guard try AudioSourceFingerprint.read(url) == expected else {
+            let current = try await fingerprintSource(url, token: token)
+            guard isCurrent(token), busy else { return }
+            guard current == expected else {
                 resumeAllowed = false
                 error = "The source audio changed. Choose it again to start a new transcription."
                 status = "The source changed; the saved partial transcript cannot be resumed."
+                busy = false
                 releaseSourceScope()
                 return
             }
@@ -130,14 +159,11 @@ import FoundryCore
                 throw UtilityError.invalid("On-device recognition for this language is unavailable. No cloud fallback.")
             }
             recognizer = engine
-            let token = UUID()
-            generation = token
-            busy = true
-            pauseRequested = false
-            error = nil
             status = "Resuming at segment \(nextSegmentNumber) of \(totalSegmentCount)."
             beginNextChunk(token: token)
         } catch {
+            guard isCurrent(token) else { return }
+            busy = false
             self.error = error.localizedDescription
             status = "Paused. Fix the file or recognition availability, then try Resume."
             releaseSourceScope()
@@ -424,6 +450,8 @@ import FoundryCore
     func cancel() {
         guard busy else { return }
         generation = UUID()
+        fingerprintTask?.cancel()
+        fingerprintTask = nil
         chunkTimeout?.cancel()
         chunkTimeout = nil
         recognition?.cancel()
@@ -470,9 +498,15 @@ import FoundryCore
             let device = try AVAudioPlayer(contentsOf: audioURL)
             guard device.prepareToPlay() else { throw UtilityError.invalid("Could not prepare this audio for playback.") }
             let token = playbackLifecycle.start()
-            let delegate = AudioPlaybackDelegate(token: token) { [weak self] token, successfully in
-                self?.playbackDidFinish(token: token, successfully: successfully)
-            }
+            let delegate = AudioPlaybackDelegate(
+                token: token,
+                onFinish: { [weak self] token, successfully in
+                    self?.playbackDidFinish(token: token, successfully: successfully)
+                },
+                onDecodeError: { [weak self] token, message in
+                    self?.playbackDidFail(token: token, message: message)
+                }
+            )
             device.delegate = delegate
             player = device
             playbackDelegate = delegate
@@ -480,11 +514,13 @@ import FoundryCore
                 stopPlayback()
                 throw UtilityError.invalid("Could not play this audio.")
             }
+            observeSleepDuringPlayback(token: token)
             status = "Playing source audio. Press Stop when finished."
         } catch { stopPlayback(); self.error = error.localizedDescription }
     }
 
     func stopPlayback() {
+        removePlaybackSleepObserver()
         let activePlayer = player
         player = nil
         playbackDelegate = nil
@@ -496,11 +532,46 @@ import FoundryCore
 
     private func playbackDidFinish(token: UUID, successfully: Bool) {
         guard playbackLifecycle.finish(token: token) else { return }
+        removePlaybackSleepObserver()
         player?.delegate = nil
         player = nil
         playbackDelegate = nil
         releasePlaybackScope()
         status = successfully ? "Source audio playback finished." : "Source audio playback did not finish."
+    }
+
+    private func playbackDidFail(token: UUID, message: String) {
+        guard playbackLifecycle.finish(token: token) else { return }
+        removePlaybackSleepObserver()
+        let activePlayer = player
+        player = nil
+        playbackDelegate = nil
+        activePlayer?.delegate = nil
+        activePlayer?.stop()
+        releasePlaybackScope()
+        error = message
+        status = "Playback stopped. The source audio remains unchanged."
+    }
+
+    private func observeSleepDuringPlayback(token: UUID) {
+        removePlaybackSleepObserver()
+        playbackSleepObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.willSleepNotification,
+            object: NSWorkspace.shared,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                guard let self, self.playbackLifecycle.matches(token: token) else { return }
+                self.stopPlayback()
+                self.status = "Playback stopped before this Mac goes to sleep."
+            }
+        }
+    }
+
+    private func removePlaybackSleepObserver() {
+        guard let playbackSleepObserver else { return }
+        NSWorkspace.shared.notificationCenter.removeObserver(playbackSleepObserver)
+        self.playbackSleepObserver = nil
     }
 
     func clear() {
@@ -525,6 +596,8 @@ import FoundryCore
             return false
         }
         generation = UUID()
+        fingerprintTask?.cancel()
+        fingerprintTask = nil
         chunkTimeout?.cancel()
         chunkTimeout = nil
         recognition?.cancel()
