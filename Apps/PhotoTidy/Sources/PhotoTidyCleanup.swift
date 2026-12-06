@@ -87,7 +87,6 @@ enum PhotoTidyCleanup {
         }
         guard expectedSHA256.count == 64 else { throw PhotoTidyCleanupError.couldNotVerify }
 
-        let standardizedRoot = accessRoot.standardizedFileURL
         let standardizedFile = file.url.standardizedFileURL
         var operationError: Error?
         var moved = false
