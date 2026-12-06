@@ -27,22 +27,13 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 ## Hosted CI — 2026-12-06
 
 Hosted run `47632027411` passed on remote PR head `fb28bf7` (macOS 15 / Xcode 16.4). It predates local source `55fdbcfd`; it does not validate the changes recorded here. Fresh hosted CI is pending.
-## Local integrated PR-head verification — 2026-12-06
 
-Source commit: `55fdbcfd8838341870c7f19ae2f56ac554f27670` on local `codex/pr5-share-ready`; remote PR head `fb28bf7` has not yet received these changes. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). The app was built in Debug with code signing disabled.
+## Current local PR-head verification — 2026-12-06
 
-- Shared `python3 scripts/foundry.py test`: 32 passed, 0 failed.
-- App-specific DisplayFrameValidationTests passed 4/4. Real Accessibility/window restoration and Mac App Store eligibility remain unverified; the current target disables App Sandbox.
-- Unsigned app build: passed. Executable SHA-256: `bc357b4a4854740b21ecd649872be11813a9973e690e214956b1a1811edd9ad9`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-55fdb/WorkspaceFlow/Build/Products/Debug/WorkspaceFlow.app/Contents/MacOS/WorkspaceFlow`.
-
-This checkpoint records build and synthetic unit-test evidence only. It does not pass any release hard gate. Signed sandbox behavior, runtime UX, manual accessibility, performance and customer acceptance remain unverified where applicable.
-
-## Exact local PR-head verification — 2026-12-06
-
-Source commit: `55fdbcfd8838341870c7f19ae2f56ac554f27670` on local `codex/pr5-share-ready`; remote PR head `fb28bf7fec65fcb30e7ebd1c287365c8bc42287b` has not yet received these commits. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). Build configuration: Debug, code signing disabled.
+Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-share-ready`; remote PR head `bed9c37b4bd60abfe469fe0dacb3f5acda984308` has not received this name-alignment/evidence update. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). Build configuration: Debug, code signing disabled. The generated Info.plist display name is `WorkspaceFlow`, matching the App Store record.
 
 - Shared `python3 scripts/foundry.py test`: 32 passed, 0 failed.
 - DisplayFrameValidationTests passed 4/4. Real Accessibility restore is untested; App Store eligibility remains unestablished with App Sandbox disabled.
-- Unsigned app build: passed. Executable SHA-256: `bc357b4a4854740b21ecd649872be11813a9973e690e214956b1a1811edd9ad9`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-55fdb/WorkspaceFlow/Build/Products/Debug/WorkspaceFlow.app/Contents/MacOS/WorkspaceFlow`.
+- Unsigned app build: passed. Executable SHA-256: `bc357b4a4854740b21ecd649872be11813a9973e690e214956b1a1811edd9ad9`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-6df2b60/WorkspaceFlow/Build/Products/Debug/WorkspaceFlow.app/Contents/MacOS/WorkspaceFlow`.
 
-This records compile and synthetic-test results only. It does not pass a release hard gate. Signed sandbox behavior, actual UI, manual accessibility, performance, and customer/domain acceptance remain unverified where applicable.
+This is compile and synthetic unit-test evidence only. No hard release gate is passed by this checkpoint. Signed sandbox behavior, actual UI, manual accessibility, performance, and customer/domain acceptance remain unverified where applicable.

@@ -46,22 +46,12 @@ Every release gate remains unknown until its gate-specific evidence is recorded.
 
 Static tests establish item 2 only. Local unsigned/ad-hoc builds do not establish Safari enforcement or release readiness. Items 3 and 4 remain blockers.
 
-## Local integrated PR-head verification — 2026-12-06
+## Current local PR-head verification — 2026-12-06
 
-Source commit: `55fdbcfd8838341870c7f19ae2f56ac554f27670` on local `codex/pr5-share-ready`; remote PR head `fb28bf7` has not yet received these changes. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). The app was built in Debug with code signing disabled.
-
-- Shared `python3 scripts/foundry.py test`: 32 passed, 0 failed.
-- App-specific QuietWebRuleTests passed 2/2 for static rule packs and entitlement manifests. Safari extension enable/disable and real-site enforcement remain unverified.
-- Unsigned app build: passed. Executable SHA-256: `71f6bc26696fe1592f3bef3cbd39d0d81cec038b03c3ae0d527f7bee541b72c3`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-55fdb/QuietWeb/Build/Products/Debug/QuietWeb.app/Contents/MacOS/QuietWeb`.
-
-This checkpoint records build and synthetic unit-test evidence only. It does not pass any release hard gate. Signed sandbox behavior, runtime UX, manual accessibility, performance and customer acceptance remain unverified where applicable.
-
-## Exact local PR-head verification — 2026-12-06
-
-Source commit: `55fdbcfd8838341870c7f19ae2f56ac554f27670` on local `codex/pr5-share-ready`; remote PR head `fb28bf7fec65fcb30e7ebd1c287365c8bc42287b` has not yet received these commits. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). Build configuration: Debug, code signing disabled.
+Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-share-ready`; remote PR head `bed9c37b4bd60abfe469fe0dacb3f5acda984308` has not received this name-alignment/evidence update. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). Build configuration: Debug, code signing disabled. The generated Info.plist display name is `QuietWeb for Mac`, matching the App Store record.
 
 - Shared `python3 scripts/foundry.py test`: 32 passed, 0 failed.
 - QuietWebRuleTests passed 2/2 for static packs and entitlement manifests. Safari extension enable/disable and live-site enforcement remain unverified.
-- Unsigned app build: passed. Executable SHA-256: `71f6bc26696fe1592f3bef3cbd39d0d81cec038b03c3ae0d527f7bee541b72c3`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-55fdb/QuietWeb/Build/Products/Debug/QuietWeb.app/Contents/MacOS/QuietWeb`.
+- Unsigned app build: passed. Executable SHA-256: `71f6bc26696fe1592f3bef3cbd39d0d81cec038b03c3ae0d527f7bee541b72c3`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-6df2b60/QuietWeb/Build/Products/Debug/QuietWeb.app/Contents/MacOS/QuietWeb`.
 
-This records compile and synthetic-test results only. It does not pass a release hard gate. Signed sandbox behavior, actual UI, manual accessibility, performance, and customer/domain acceptance remain unverified where applicable.
+This is compile and synthetic unit-test evidence only. No hard release gate is passed by this checkpoint. Signed sandbox behavior, actual UI, manual accessibility, performance, and customer/domain acceptance remain unverified where applicable.

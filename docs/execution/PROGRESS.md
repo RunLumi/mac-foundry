@@ -12,11 +12,11 @@ Canonical resumable state for the ten lifetime apps. Read the [master prompt](MA
 
 ## Latest reconciliation (2026-12-06)
 
-- Current main is `ec1e08f51474ddc1249f1507c20c1e7e155b504c`. PR #5 remains open/draft at remote head `fb28bf7fec65fcb30e7ebd1c287365c8bc42287b`; hosted run [47632027411](https://github.com/RunLumi/mac-foundry/actions/runs/47632027411) passed that older head.
-- Local integration branch `codex/pr5-share-ready` is at `55fdbc`. Its ten commits after the remote PR head add PhotoTidy synthetic scans, ShareReady PDF review, CutFast stale-temp recovery, and QuietWeb rule tests/docs.
-- Exact local validation at `55fdbc`: shared Swift suite 32/32; seven app-specific XCTest targets 26/26; all 15 app targets built unsigned. Per-app executable hashes and limitations are recorded below. No new hosted CI run covers `55fdbc` yet.
-- App Store Connect currently has 15 macOS `0.1.0` drafts in `PREPARE_FOR_SUBMISSION`, all with the verified cjs.vn privacy and support URLs. No build is attached and none is submitted. Store assets, descriptions, pricing/privacy declarations, and app release gates remain open.
-- The separate checkpoint worktree contains uncommitted app-name and App Store record documentation changes. Keep that work separate; do not reset or fold it into this PR without a deliberate integration decision.
+- Main is `ec1e08f51474ddc1249f1507c20c1e7e155b504c`. PR #5 remains open/draft at remote head `bed9c37b4bd60abfe469fe0dacb3f5acda984308`; hosted run [47642084897](https://github.com/RunLumi/mac-foundry/actions/runs/47642084897) passed that head.
+- Local integration branch `codex/pr5-share-ready` is at `6df2b60a11957bb5915a38b78a1864803e09782b`. It aligns all 15 built app display names with their App Store records. This local commit is not yet covered by hosted CI.
+- Exact local validation on the current app/project files: shared Swift suite 32/32; seven app-specific XCTest targets 26/26; all 15 app targets built unsigned. Built Info.plist names were read back and matched 15/15. Per-app executable hashes and test limits are recorded in RELEASE-EVIDENCE.md.
+- App Store Connect has 15 macOS `0.1.0` drafts in `PREPARE_FOR_SUBMISSION`; all have the live cjs.vn privacy and support URLs. No build is attached and none is submitted. Store descriptions/assets, pricing, privacy declarations, and app release gates remain open.
+- CJS privacy/support pages are live at commit `b2fffb0`; the URLs were verified on all 15 App Store records. The separate checkpoint worktree's App Store docs remain independent and must be preserved.
 
 ## Status semantics
 
@@ -69,7 +69,7 @@ Lead work is tracked below. No additional workers are active in this continuatio
 
 | Task ID | Owner | Branch/worktree | Status | Acceptance / evidence | Next action / last checkpoint |
 |---|---|---|---|---|---|
-| PORT-INTEGRATION-02 | Codex | `codex/pr5-share-ready` · `/private/tmp/mac-foundry-pr5` | P | Local HEAD `55fdbc`; shared tests 32/32, app-specific XCTest 26/26 across seven targets, and unsigned builds 15/15 pass on macOS 27.2.1 / Xcode 27.2. Artifact hashes are in app evidence. Remote PR head `fb28bf7` passed run `47632027411`; local delta has no hosted run yet. | Review and commit the exact-head evidence/docs, push to the existing draft PR branch, poll fresh CI, and keep the PR draft/unmerged |
+| PORT-INTEGRATION-02 | Codex | `codex/pr5-share-ready` · `/private/tmp/mac-foundry-pr5` | P | Local HEAD `6df2b60`; shared tests 32/32, app-specific XCTest 26/26 across seven targets, unsigned builds 15/15, and App Store display names 15/15 match. Artifact hashes/limitations are in app evidence. Remote PR head `bed9c37` passed run `47642084897`; local head has no hosted run yet. | Commit the updated evidence/ledger, push the validated head to the existing draft PR branch, poll fresh CI, and keep the PR draft/unmerged |
 
 ## Blockers / decisions
 
@@ -78,8 +78,8 @@ Lead work is tracked below. No additional workers are active in this continuatio
 | B-01 | All ten QA/release | Native signed runtime/design/accessibility evidence not recorded in ledger | Obtain macOS test environment and capture exact-build evidence; continue independent implementation if unavailable |
 | B-02 | WF-STORE, WF-QA | Accessibility/direct-distribution exception; MAS eligibility not established | Verify supported architecture and store rules before making claims |
 | B-03 | QW-CORE, QW-QA | Signed Safari extension enforcement not established | Test actual extension enable/disable/rule behavior on Mac |
-| B-04 | PR #5 integration | Remote head `fb28bf7` passed run `47632027411`; local head `55fdbc` now passes shared/app tests and all app builds, but is not pushed or hosted | Push the verified checkpoint to the existing draft PR branch and poll the new CI run; do not merge or submit |
-| B-05 | All ten STORE/QA | App Store Connect has 15 `0.1.0` drafts with privacy/support URLs, but no builds, final descriptions, icons/screenshots, prices, privacy declarations or exact-build hard-gate evidence. No local Apple Distribution identity is installed. | Complete product-specific evidence and store metadata; establish a usable signing path; keep every record in draft until all gates pass |
+| B-04 | PR #5 integration | Remote head `bed9c37` passed run `47642084897`; local head `6df2b60` passes tests/builds and display-name checks, but is not pushed or hosted | Push the validated checkpoint and poll its CI run; do not merge or submit |
+| B-05 | All ten STORE/QA | App Store Connect has 15 `0.1.0` drafts with privacy/support URLs, but no builds, final descriptions, icons/screenshots, prices, privacy declarations or exact-build hard-gate evidence. No local Apple Distribution identity is installed | Complete product-specific evidence and store metadata; establish a usable signing path; keep every record in draft until all gates pass |
 
 Log consequential decisions (scope changes, architecture/permission/dependency additions, distribution, localization coverage, tradeoffs) in SESSION-LOG.md with reason, alternatives, impact and revisit trigger. Never resolve a blocker solely by removing the corresponding requirement.
 
