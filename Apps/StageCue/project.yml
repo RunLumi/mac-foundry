@@ -20,7 +20,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.stagecue
-        INFOPLIST_KEY_CFBundleDisplayName: "Stage Cue"
+        INFOPLIST_KEY_CFBundleDisplayName: "Stage Cue for Mac"
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity

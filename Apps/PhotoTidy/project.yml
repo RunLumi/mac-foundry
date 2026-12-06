@@ -20,7 +20,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.phototidy
-        INFOPLIST_KEY_CFBundleDisplayName: "PhotoTidy"
+        INFOPLIST_KEY_CFBundleDisplayName: "PhotoTidy for Mac"
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.photography
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES

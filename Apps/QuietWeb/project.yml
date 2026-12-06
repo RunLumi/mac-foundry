@@ -24,7 +24,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.quietweb
-        INFOPLIST_KEY_CFBundleDisplayName: "QuietWeb"
+        INFOPLIST_KEY_CFBundleDisplayName: "QuietWeb for Mac"
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
