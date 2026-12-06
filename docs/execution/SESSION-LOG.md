@@ -90,3 +90,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - No synthetic MP4, playback/audio check, live UI review, force-quit cleanup, signing or release gate was verified. All hard gates remain unknown.
 - Next action: push the rebased source and evidence commit to `foundry/utility-feature-completion` without force, read back PR #5, and poll its fresh CI. Keep the PR draft. Then add a synthetic MP4 playback/audio fixture before claiming video verification.
 - Handoff: local branch is two commits ahead of remote `8bd605a`; evidence and ledger changes must be included with the source commit.
+
+
+### 2026-12-06 19:24 +07:00 — Read back ShareReady preview push
+- Owner: Codex lead. PR #5 remains open/draft at remote head `277ef32`, based on main `ec1e08f`. The preview source `03b4af8` and its initial evidence update are present on the PR branch. GitHub reports `mergeable=false`; no merge was requested.
+- Local ShareReady verification remains 6/6 app tests plus an unsigned Debug build; the executable hash is recorded in `Apps/ShareReady/RELEASE-EVIDENCE.md`. The shared Swift suite still has 13 local scan-test failures in unchanged code.
+- Hosted run `47647888700` passed on prior head `8bd605a`; the GitHub connection returned no run for current head `277ef32` at this readback. All hard release gates remain unknown.
+- Next action: push the pending ledger/status-only reconciliation if the branch stays at `277ef32`, then poll current-head CI; continue with a synthetic MP4 playback/audio fixture before claiming video verification. Keep PR #5 draft and do not submit apps.

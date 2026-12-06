@@ -12,10 +12,10 @@ Canonical resumable state for the ten lifetime apps. Read the [master prompt](MA
 
 ## Latest reconciliation (2026-12-06)
 
-- `origin/main` is `ec1e08f51474ddc1249f1507c20c1e7e155b504c`. PR #5 is open/draft at remote head `8bd605a624567725fe0809237aeede43addb31f4`, based on that main commit. Hosted run [47647888700](https://github.com/RunLumi/mac-foundry/actions/runs/47647888700) passed on that head; it does not cover local source `03b4af8`.
-- The latest remote history includes App Store display-name alignment and hosted-evidence reconciliation; those changes are retained. The local feature branch is rebased on `8bd605a` and carries ShareReady source `03b4af8` plus a documentation checkpoint, not yet pushed.
-- On source `03b4af8`, ShareReady app XCTest passed 6/6 and its unsigned Debug build passed on Apple Silicon/macOS 27.2.1/Xcode 27.2. The generated Info.plist name is `ShareReady for Mac`; its executable hash and lifecycle coverage are in app evidence.
-- Local shared `swift test` ran 32 tests; 13 scan assertions failed in unchanged `PhotoSimilarityTests` and `UtilityFilesTests` because scans returned zero files. The other 19 passed. The normal sandboxed invocation stopped before compilation. Run `47647888700` passed before this source update.
+- `origin/main` is `ec1e08f51474ddc1249f1507c20c1e7e155b504c`. PR #5 is open/draft at remote head `277ef32`, based on that main commit. GitHub currently reports `mergeable=false`. Hosted run [47647888700](https://github.com/RunLumi/mac-foundry/actions/runs/47647888700) passed on the preceding head `8bd605a`; no run was returned for `277ef32` at this readback.
+- The remote PR now contains ShareReady source `03b4af8` and its exact local evidence. App Store name alignment and hosted-evidence changes from concurrent work were retained.
+- On source `03b4af8`, ShareReady app XCTest passed 6/6 and the unsigned Debug build passed on Apple Silicon/macOS 27.2.1/Xcode 27.2. The generated Info.plist name is `ShareReady for Mac`; the executable hash and lifecycle coverage are in app evidence.
+- Local shared `swift test` ran 32 tests; 13 scan assertions failed in unchanged `PhotoSimilarityTests` and `UtilityFilesTests` because scans returned zero files. The other 19 passed. The normal sandboxed invocation stopped before compilation. Hosted run `47647888700` passed on the preceding head.
 - All release gates remain unknown. No video media fixture/playback/audio, force-quit cleanup, signed runtime, visual review or customer acceptance is established.
 - The latest portfolio docs record 15 App Store draft entries; this continuation did not re-read App Store Connect.
 
@@ -70,7 +70,7 @@ Lead work is tracked below. No additional workers are active in this continuatio
 
 | Task ID | Owner | Branch/worktree | Status | Acceptance / evidence | Next action / last checkpoint |
 |---|---|---|---|---|---|
-| PORT-INTEGRATION-02 | Codex | `foundry/utility-feature-completion` · `/private/tmp/mac-foundry-evidence-clean` | P | Remote head `8bd605a` passed run `47647888700`; local source `03b4af8` adds ShareReady AVKit preview. Six app tests and unsigned build pass; local shared suite has 13 scan failures in unchanged tests. | Push the rebased source/evidence without force, poll fresh CI, and keep PR draft/unmerged |
+| PORT-INTEGRATION-02 | Codex | `foundry/utility-feature-completion` · `/private/tmp/mac-foundry-evidence-clean` | P | Remote head `277ef32` contains source `03b4af8`. Six app tests and unsigned build pass; local shared suite has 13 scan failures in unchanged tests. No run for exact remote head was returned yet. | Poll CI for `277ef32`, keep PR draft, then continue app-level verification |
 | SR-CORE-02 | Codex | `03b4af8` in the PR checkout | I | AVKit preview uses a 0700 temporary directory. Four lifecycle tests pass; ShareReady app tests 6/6 and unsigned build pass. Media playback/audio fixtures and visual review remain unverified. | Validate synthetic MP4 playback, audio, duration and byte limit, then inspect the real preview UI |
 
 ## Blockers / decisions
@@ -80,7 +80,7 @@ Lead work is tracked below. No additional workers are active in this continuatio
 | B-01 | All ten QA/release | Native signed runtime/design/accessibility evidence not recorded in ledger | Obtain macOS test environment and capture exact-build evidence; continue independent implementation if unavailable |
 | B-02 | WF-STORE, WF-QA | Accessibility/direct-distribution exception; MAS eligibility not established | Verify supported architecture and store rules before making claims |
 | B-03 | QW-CORE, QW-QA | Signed Safari extension enforcement not established | Test actual extension enable/disable/rule behavior on Mac |
-| B-04 | PR #5 integration | Remote head `8bd605a` passed run `47647888700`; local `03b4af8` is not hosted | Push the rebased branch without force and poll fresh CI; keep PR draft while app gates remain open |
+| B-04 | PR #5 integration | Remote head `277ef32`; prior run `47647888700` passed on `8bd605a`; no run for current head returned; GitHub reports `mergeable=false` | Poll current-head CI and inspect merge conflicts; keep PR draft while app gates remain open |
 | B-05 | All ten STORE/QA | App Store Connect has 15 `0.1.0` drafts with privacy/support URLs, but no builds, final descriptions, icons/screenshots, prices, privacy declarations or exact-build hard-gate evidence. No local Apple Distribution identity is installed | Complete product-specific evidence and store metadata; establish a usable signing path; keep every record in draft until all gates pass |
 | B-06 | ShareReady video | AVKit preview and temp lifecycle are implemented/tested, but no codec/video fixture, audio playback, force-quit or visual review exists | Add a synthetic MP4 fixture and independently check playback, audio, duration and byte ceiling; then do device/UI review |
 
