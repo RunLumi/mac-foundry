@@ -12,11 +12,12 @@ Canonical resumable state for the ten lifetime apps. Read the [master prompt](MA
 
 ## Latest reconciliation (2026-12-06)
 
-- Main is `ec1e08f51474ddc1249f1507c20c1e7e155b504c`. PR #5 remains open/draft at head `6fea3c46558d041c6c543939d6a698d8bdab6135`; hosted run [47646624649](https://github.com/RunLumi/mac-foundry/actions/runs/47646624649) passed PR test merge ref `9cdb05707abbb6b9be96e039c70ed47edb52085c` for that head.
-- App/code commit `6df2b60a11957bb5915a38b78a1864803e09782b` aligns all 15 built app display names with their App Store records. The remote head includes the local exact-build evidence and reconciled ledger; its latest follow-up is documentation-only.
-- Exact local validation on the app/project files: shared Swift suite 32/32; seven app-specific XCTest targets 26/26; all 15 app targets built unsigned. Built Info.plist names were read back and matched 15/15. Per-app executable hashes and test limits are recorded in RELEASE-EVIDENCE.md.
-- App Store Connect has 15 macOS `0.1.0` drafts in `PREPARE_FOR_SUBMISSION`; all have the live cjs.vn privacy and support URLs. No build is attached and none is submitted. Store descriptions/assets, pricing, privacy declarations, signing and product release gates remain open.
-- CJS privacy/support pages are live at commit `b2fffb0`; the URLs were verified on all 15 App Store records. The separate checkpoint worktree's App Store docs remain independent and must be preserved.
+- `origin/main` is `ec1e08f51474ddc1249f1507c20c1e7e155b504c`. PR #5 is open/draft at remote head `8bd605a624567725fe0809237aeede43addb31f4`, based on that main commit. Hosted run [47647888700](https://github.com/RunLumi/mac-foundry/actions/runs/47647888700) passed on that head; it does not cover local source `03b4af8`.
+- The latest remote history includes App Store display-name alignment and hosted-evidence reconciliation; those changes are retained. The local feature branch is rebased on `8bd605a` and carries ShareReady source `03b4af8` plus a documentation checkpoint, not yet pushed.
+- On source `03b4af8`, ShareReady app XCTest passed 6/6 and its unsigned Debug build passed on Apple Silicon/macOS 27.2.1/Xcode 27.2. The generated Info.plist name is `ShareReady for Mac`; its executable hash and lifecycle coverage are in app evidence.
+- Local shared `swift test` ran 32 tests; 13 scan assertions failed in unchanged `PhotoSimilarityTests` and `UtilityFilesTests` because scans returned zero files. The other 19 passed. The normal sandboxed invocation stopped before compilation. Run `47647888700` passed before this source update.
+- All release gates remain unknown. No video media fixture/playback/audio, force-quit cleanup, signed runtime, visual review or customer acceptance is established.
+- The latest portfolio docs record 15 App Store draft entries; this continuation did not re-read App Store Connect.
 
 ## Status semantics
 
@@ -69,7 +70,8 @@ Lead work is tracked below. No additional workers are active in this continuatio
 
 | Task ID | Owner | Branch/worktree | Status | Acceptance / evidence | Next action / last checkpoint |
 |---|---|---|---|---|---|
-| PORT-INTEGRATION-02 | Codex | `codex/pr5-share-ready` · `/private/tmp/mac-foundry-pr5` | P | App-code commit `6df2b60`; shared tests 32/32, app-specific XCTest 26/26 across seven targets, unsigned builds 15/15, and App Store display names 15/15 match. Evidence and ledger reconciliation are docs-only. Hosted run `47646624649` passed PR test merge ref `9cdb057` for head `6fea3c4`; the current checkpoint is docs-only. | Continue product-specific store and exact-build gates; keep PR draft and App Store records unsubmitted while those gates are open |
+| PORT-INTEGRATION-02 | Codex | `foundry/utility-feature-completion` · `/private/tmp/mac-foundry-evidence-clean` | P | Remote head `8bd605a` passed run `47647888700`; local source `03b4af8` adds ShareReady AVKit preview. Six app tests and unsigned build pass; local shared suite has 13 scan failures in unchanged tests. | Push the rebased source/evidence without force, poll fresh CI, and keep PR draft/unmerged |
+| SR-CORE-02 | Codex | `03b4af8` in the PR checkout | I | AVKit preview uses a 0700 temporary directory. Four lifecycle tests pass; ShareReady app tests 6/6 and unsigned build pass. Media playback/audio fixtures and visual review remain unverified. | Validate synthetic MP4 playback, audio, duration and byte limit, then inspect the real preview UI |
 
 ## Blockers / decisions
 
@@ -78,8 +80,9 @@ Lead work is tracked below. No additional workers are active in this continuatio
 | B-01 | All ten QA/release | Native signed runtime/design/accessibility evidence not recorded in ledger | Obtain macOS test environment and capture exact-build evidence; continue independent implementation if unavailable |
 | B-02 | WF-STORE, WF-QA | Accessibility/direct-distribution exception; MAS eligibility not established | Verify supported architecture and store rules before making claims |
 | B-03 | QW-CORE, QW-QA | Signed Safari extension enforcement not established | Test actual extension enable/disable/rule behavior on Mac |
-| B-04 | PR #5 integration | PR test merge ref `9cdb057` for head `6fea3c4` passed run `47646624649`; no current CI blocker | Continue product-specific app gates; keep PR draft while release acceptance is incomplete |
+| B-04 | PR #5 integration | Remote head `8bd605a` passed run `47647888700`; local `03b4af8` is not hosted | Push the rebased branch without force and poll fresh CI; keep PR draft while app gates remain open |
 | B-05 | All ten STORE/QA | App Store Connect has 15 `0.1.0` drafts with privacy/support URLs, but no builds, final descriptions, icons/screenshots, prices, privacy declarations or exact-build hard-gate evidence. No local Apple Distribution identity is installed | Complete product-specific evidence and store metadata; establish a usable signing path; keep every record in draft until all gates pass |
+| B-06 | ShareReady video | AVKit preview and temp lifecycle are implemented/tested, but no codec/video fixture, audio playback, force-quit or visual review exists | Add a synthetic MP4 fixture and independently check playback, audio, duration and byte ceiling; then do device/UI review |
 
 Log consequential decisions (scope changes, architecture/permission/dependency additions, distribution, localization coverage, tradeoffs) in SESSION-LOG.md with reason, alternatives, impact and revisit trigger. Never resolve a blocker solely by removing the corresponding requirement.
 

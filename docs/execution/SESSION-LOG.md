@@ -80,3 +80,13 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Hosted CI passed shared tests, scaffold build, all 15 app builds and app-specific tests on macOS 15 / Xcode 16.4. It is engineering evidence only; no hard release gate was passed.
 - Updated all ten utility evidence files, the portfolio and the latest-reconciliation ledger to point to this run. The follow-up checkpoint changes documentation only; app source and the previously tested exact local builds are unchanged.
 - Next action: continue once the App Store API Issuer ID is supplied or Browser access is funded; then establish Mac App Store signing/provisioning, complete metadata and product-specific gates. Keep app records unsubmitted.
+
+
+### 2026-12-06 19:20 +07:00 — Add ShareReady video output review
+- Owner: Codex lead. PR #5 remains open/draft, base `ec1e08f`; remote head `8bd605a` includes the App Store name and hosted-evidence updates. Run `47647888700` passed on remote head `8bd605a`; it does not cover local source `03b4af8`.
+- Rebased local feature work onto `8bd605a` without force. Source commit `03b4af8a41e1aa75edb92d595f92fa0eaa9b7f1c` adds an AVKit output player and a Sendable lease for a UUID-named 0700 temporary directory. Source/budget reset and window close remove the preview; deinitialization covers a dropped job result. The built Info.plist name is `ShareReady for Mac`.
+- On the rebased source, `xcodegen generate` completed; ShareReady app tests passed 6/6 (PDFBudgetTests 2, VideoPreviewLifecycleTests 4), and the unsigned Debug app build passed. Main executable SHA-256: `3501c028b6c8374ac8ea938be95deab42eeafa7c9081bacde9a24a80a6626590`.
+- Shared `swift test --disable-sandbox --manifest-cache=local` built and ran 32 tests. Thirteen assertions failed in unchanged `PhotoSimilarityTests` and `UtilityFilesTests` because scans returned zero files; 19 other shared tests passed. The normal invocation failed before compile with `sandbox_apply: Operation not permitted`. Hosted run `47646624649` passed earlier but does not cover this source.
+- No synthetic MP4, playback/audio check, live UI review, force-quit cleanup, signing or release gate was verified. All hard gates remain unknown.
+- Next action: push the rebased source and evidence commit to `foundry/utility-feature-completion` without force, read back PR #5, and poll its fresh CI. Keep the PR draft. Then add a synthetic MP4 playback/audio fixture before claiming video verification.
+- Handoff: local branch is two commits ahead of remote `8bd605a`; evidence and ledger changes must be included with the source commit.
