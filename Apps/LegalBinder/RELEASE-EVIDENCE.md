@@ -27,6 +27,8 @@ Record a link or reproducible command and observed outcome for each gate in [rel
 ## Primary workflow
 Synthetic fixture, expected artifact, independent verification, actual time/error observations:
 
+Synthetic raster-mask text check, source commit `6698da57a372fcea3f1819b9e4fdba1cc4699cf9`: `swift test` passed the one-page `imageOnlyMaskRemovesSearchableText` fixture. It reopens the exported PDF with PDFKit and asserts that the page has no extractable text or annotations. This does not cover hidden streams, metadata, attachments, malformed inputs, pixel-placement accuracy, or independent rendering; G11 and G14 remain unknown.
+
 ## User validation
 Sample, target segment, unassisted completion, baseline comparator, repeated jobs, paid conversion, retention, refunds/support (record actual observations only):
 
