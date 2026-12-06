@@ -105,7 +105,7 @@ final class ReclaimMeasurementTests: XCTestCase {
 
         let csv = String(decoding: try ReclaimMeasurement.allocationCSV([reported, unknown]), as: UTF8.self)
         XCTAssertTrue(csv.hasPrefix("path,logical_bytes,file_allocated_bytes,allocation_status,may_share_file_content,is_sparse\r\n"))
-        XCTAssertTrue(csv.contains("\"\(fileURL.path)\""))
+        XCTAssertTrue(csv.contains("\"\(measured.url.path)\""))
         XCTAssertTrue(csv.contains(",7,32,reported,true,true"))
         XCTAssertTrue(csv.contains(",7,,unknown,unknown,unknown"))
         XCTAssertFalse(csv.localizedCaseInsensitiveContains("reclaimable_bytes"))
