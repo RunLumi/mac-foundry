@@ -61,3 +61,15 @@ Source commit: `153c1e8fd6f33bf33760395a8ae5086a2730159f` on local `codex/pr5-sh
 - Main executable SHA-256: `c1457ed4af1b490c3244c5f005b0a1044fb525ffd5595b6caf7d1aae02ea7eda`; artifact: `/private/tmp/mac-foundry-pr5/DerivedData/ShareReady/Build/Products/Debug/ShareReady.app/Contents/MacOS/ShareReady`.
 
 This is an unsigned build and raster review only. The media-fixture/playback/audio, native UI, Finder/Dock/system appearance, signed sandbox and hard release gates remain open. No app tests were rerun because application logic did not change; the preview tests from source `03b4af8` passed 4/4 earlier.
+
+## Latest exact-build verification — source `1b64d567fa3e1b2b8f94daa812ae3f26f7a1e547` (2026-12-06)
+
+Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Debug, `CODE_SIGNING_ALLOWED=NO`. `xcodegen generate --spec project.yml` succeeded. `xcodebuild test` passed 7/7: PDFBudgetTests 2, VideoBudgetTests 1, VideoPreviewLifecycleTests 4. The H.264/MOV plus WAV fixture verified a decoded output frame and audio sample, duration, the 2 MB cap and the unchanged source hash. The unsigned Debug `xcodebuild build` also passed. `CFBundleDisplayName` reads `ShareReady for Mac`.
+
+- Executable SHA-256: `110490b1cffdad29c7c0b4bf36e2216572dcf993722256a48da7d863fde90f2e`.
+- Build artifact: `/Volumes/SANDISK-Data/mac-foundry/.build/share-ready-1b64d56/derived/Build/Products/Debug/ShareReady.app/Contents/MacOS/ShareReady`.
+- Result bundle: `/Volumes/SANDISK-Data/mac-foundry/.build/share-ready-1b64d56/tests.xcresult`.
+- The new QA validator suite passed 10/10 with `python3 -m unittest discover -s qa/tests -v`.
+- The shared `swift test --disable-sandbox --manifest-cache=local` run executed 32 tests: 13 scan assertions failed (10 in PhotoSimilarityTests and 3 in UtilityFilesTests) because scan results were empty; 19 passed. A later retry using a workspace scratch path stopped before tests because `mkdtemp` in the host's Darwin temp folder reported no space. The shared suite is not green on this host.
+
+This verifies a local unsigned build and synthetic tests only. No live AVPlayer/audio listening, perceptual media review, broad codec coverage, force-quit cleanup, native UI review or release gate passed. All applicable release gates remain unknown.
