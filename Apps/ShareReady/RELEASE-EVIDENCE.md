@@ -73,3 +73,17 @@ Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Debug, `CODE_SIGNING_ALLOWED=NO
 - The shared `swift test --disable-sandbox --manifest-cache=local` run executed 32 tests: 13 scan assertions failed (10 in PhotoSimilarityTests and 3 in UtilityFilesTests) because scan results were empty; 19 passed. A later retry using a workspace scratch path stopped before tests because `mkdtemp` in the host's Darwin temp folder reported no space. The shared suite is not green on this host.
 
 This verifies a local unsigned build and synthetic tests only. No live AVPlayer/audio listening, perceptual media review, broad codec coverage, force-quit cleanup, native UI review or release gate passed. All applicable release gates remain unknown.
+
+## Audio review copy cleanup — source `43dafd83eca763e51551e96b71e7deed4228c98f` (2026-12-06)
+
+Removed the duplicate audio-track-retained sentence from the output review. The remaining copy says to play and listen before sharing. No compression or lifecycle logic changed.
+
+Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Debug, `CODE_SIGNING_ALLOWED=NO`. XcodeGen succeeded; app XCTest passed 7/7 and the unsigned Debug build passed. The QA validator suite passed 10/10 on this source.
+
+- `CFBundleDisplayName`: `ShareReady for Mac`.
+- Main executable SHA-256: `be96579050476444d2c6e8b566215d492518c971630388ee96f6256ca1e8ac1a`.
+- `ShareReady.debug.dylib` SHA-256: `c13b217e85196d5ed39b4b1cb327448474dc0c93662cf62095c657ec8cf7f090`.
+- App artifact: `/Volumes/SANDISK-Data/mac-foundry/.build/share-ready-43dafd8/derived/Build/Products/Debug/ShareReady.app`.
+- Test result bundle: `/Volumes/SANDISK-Data/mac-foundry/.build/share-ready-43dafd8/tests.xcresult`.
+
+The shared `swift test` suite was not rerun after this UI-copy-only change. Its last run on parent source `1b64d56` had 13 scan failures and 19 passes; see the prior exact-build record. No live AVPlayer/audio review, perceptual media check, force-quit cleanup, native UI review or release gate passed.

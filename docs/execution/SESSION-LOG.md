@@ -194,3 +194,16 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Shared `swift test --disable-sandbox --manifest-cache=local` executed 32 tests: 13 scan assertions failed (10 in PhotoSimilarityTests, 3 in UtilityFilesTests) because scans returned no files; 19 passed. A later workspace-scratch retry stopped before tests because the system Darwin temp directory returned `No space left on device`. The initial Xcode attempt also hit a full system temp build database; rerunning with generated artifacts on the workspace volume passed.
 - No live AVPlayer/audio review, visual/accessibility review, native QA runner, broad codec or force-quit testing, signing, submission or release gate is established. The previously recorded 15 App Store drafts were not re-read.
 - Next executable action: recheck PR #5's remote head, push this fast-forward checkpoint without force, read back the PR, and poll CI for the exact pushed head. Keep the PR draft and unmerged.
+
+### 2026-12-06 21:17 +07:00 — Remove duplicate ShareReady audio confirmation
+- Found two consecutive output-review labels stating that the source audio track was retained. Removed the redundant sentence; the remaining notice still tells users to play and listen before saving.
+- Source commit `43dafd83eca763e51551e96b71e7deed4228c98f`. On Apple Silicon/macOS 27.2.1/Xcode 27.2 (27B52), XcodeGen passed, ShareReady app XCTest passed 7/7, unsigned Debug build passed, and QA validator tests passed 10/10. Main executable SHA-256: `be96579050476444d2c6e8b566215d492518c971630388ee96f6256ca1e8ac1a`; app code dylib SHA-256: `c13b217e85196d5ed39b4b1cb327448474dc0c93662cf62095c657ec8cf7f090`.
+- Pushed PR head remains `eb3c258`, open/draft and mergeable. Hosted run `47659123871` built all 15 apps and was running app-specific tests at last read; Release QA run `47659123804` passed, while native UI and Maestro jobs were skipped. Source `43dafd8` is one local commit ahead and not yet pushed.
+- The shared Swift suite was not rerun after the copy-only edit. Its last run at parent `1b64d56` had 13 scan failures and 19 passes. No live AVPlayer/audio, force-quit, visual/accessibility or release-gate evidence was added.
+- Next: push the current fast-forward checkpoint without force, then poll CI for the exact pushed head. Keep PR #5 draft and unmerged.
+
+### 2026-12-06 21:18 +07:00 — Read back hosted CI for `eb3c258`
+- Mac Foundry CI run `47659123871` passed shared tests, smoke build, all 15 app builds and app-specific tests on pushed head `eb3c258`.
+- Foundry Release QA run `47659123804` passed. Its native UI and Maestro jobs were skipped; no candidate-level UI or product QA is established by that run.
+- PR #5 is open/draft, unmerged and mergeable at `eb3c258`. Local source `43dafd8` adds the duplicate audio-copy fix and passed ShareReady 7/7 tests, unsigned build and QA validator 10/10; that source is not included in the completed hosted runs.
+- Next: push the current evidence and copy fix without force, read back PR #5, and poll CI for the new exact head. Keep the PR draft and unmerged.
