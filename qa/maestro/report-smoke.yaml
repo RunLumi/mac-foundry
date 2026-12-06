@@ -1,0 +1,18 @@
+url: http://127.0.0.1:8765/
+name: Synthetic QA report fails closed and filters blockers
+tags:
+  - qa-report
+  - smoke
+---
+- launchApp
+- assertVisible: "Foundry QA report"
+- assertVisible: "QA BLOCKED"
+- assertVisible: "Score withheld"
+- assertVisible: "G01 Source safety"
+- tapOn: "Show blockers only"
+- assertVisible: "Show all checks"
+- assertNotVisible: "G01 Source safety"
+- assertVisible: "G02 Truthful states"
+- assertVisible: "QA BLOCKED"
+- tapOn: "Show all checks"
+- assertVisible: "G01 Source safety"

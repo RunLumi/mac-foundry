@@ -103,3 +103,7 @@ For each app, keep PRODUCT.md and DESIGN.md accurate, RELEASE.md actionable, and
 ## Portfolio completion
 
 All ten apps require all six applicable workstreams verified, all hard release gates passed, no critical unresolved defect, and a documented human review. A commercially viable claim additionally requires actual customer evidence. Blocked requirements remain open and visible. Once a task is release-ready, do not publish or charge without explicit release authorization.
+
+## Master QA checkpoint
+
+All QA workstreams remain at their prior evidence-backed status. [QA-RUBRIC.md](../QA-RUBRIC.md) and [qa/rubric.json](../../qa/rubric.json) define 26 required checks per commercial app, preserving the 15 original gates. A candidate-specific QA JSON and review report are generated/validated by scripts/qa.py. Native UI runner covers the app inventory including Reference, while Maestro covers only the local synthetic web report. Current task PORT-QA-01: framework implementation committed on the QA branch, validation pending; next action: inspect CI, execute native tests on a disposable interactive Mac, reconcile selectors with PR #5, then implement remaining product-specific regression flows. Do not mark app QA as verified from framework installation.
