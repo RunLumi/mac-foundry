@@ -77,3 +77,30 @@ Playback releases its security scope after decode failure and before system slee
 The temporary CLI harness passed all 9 tests, including same-size content changes with preserved timestamp/file identifier, tone-coded segment boundaries, decode-error forwarding and stale playback callbacks. Xcode 27.2 `build-for-testing` passed for the app and test targets. Main executable SHA-256: `3dc4e848fb7a7e45f269ac62d8fda4e02d4083cc9d6c3694d55f6a15469ba3f7`; `VoiceLocal.debug.dylib` SHA-256: `667f6f77b1d0ea267f5abdc9a9cb5887020bbdc42c2182377ec48c258aebdeb0`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/.build/voicelocal-xcode/DerivedData/Build/Products/Debug/VoiceLocal.app`.
 
 Hosted smoke `47682942404` passed Xcode 16.4 builds and the earlier VoiceLocal 10/10 suite at `b6dcd3a`, before this P2 hardening. Exact-head hosted validation of this source tree is pending. No recognition engine was run on user audio. Locale availability, speech accuracy, real playback and sleep interruption behavior remain unverified; partial results remain in memory and do not survive force quit.
+
+## VoiceLocal P2 ad-hoc XCTest — source `e53821ac65ca80f76d1e1f1c15a3f0ef3b8a45a5` (2026-12-07)
+
+Environment: Mac mini, arm64, macOS 27.2.1 (26B131), Xcode 27.2 (27B52). A temporary XcodeGen project was generated from `Apps/VoiceLocal/project.yml`; its local `MacFoundry` package and `App.entitlements` paths were made absolute in the temporary spec under `/private/tmp`. No repository project configuration was changed.
+
+`xcodebuild test` completed with `12 passed, 0 failed, 0 skipped`. `xcresulttool get test-results summary` reports `Passed`, 12 tests and no runtime warnings. Coverage includes source fingerprint mutation/symlink checks, 55-second chunk planning, tone-coded segment alignment, unchanged source, private workspace cleanup, decode-error forwarding and playback lifecycle transitions. The app executable SHA-256 is `c16bc2c9ba767c8cdcfb044a8b267b081aad89621733e63533028423acb3d4b9`; test executable SHA-256 is `026067d2625e4177c6eb1e6ae0462a8503517c2eb251c8976ea04dc2c170dda6`. `codesign --verify --deep --strict` passed for the app and test bundle. Signing was local ad-hoc (`Sign to Run Locally`), not a production identity.
+
+Result bundle: `/private/tmp/mac-foundry-voice-p2-adhoctest-tests.xcresult`. Build log: `/private/tmp/mac-foundry-voice-p2-adhoctest-xcodebuild.log`.
+
+A runtime window was listed as 882 × 608, but the screenshot helper failed for both window-ID and window-region capture (`could not create image from window/rect`), even with Screen Recording permission granted and the tool escalated. No visual acceptance is claimed. The suite uses synthetic audio only; real speech accuracy, supported locale coverage, actual playback quality, sleep interruption and force-quit recovery remain unverified. Hosted CI on `b6dcd3a` predates this P2 source.
+
+Command (temporary paths abbreviated only by line wrapping):
+
+```sh
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-voice-p2-signed-module-cache \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-voice-p2-signed-module-cache \
+xcodebuild test \
+  -project /private/tmp/mac-foundry-voice-p2-project/VoiceLocal.xcodeproj \
+  -scheme VoiceLocal \
+  -destination 'platform=macOS,arch=arm64' \
+  -derivedDataPath /private/tmp/mac-foundry-voice-p2-adhoctest-derived \
+  -resultBundlePath /private/tmp/mac-foundry-voice-p2-adhoctest-tests.xcresult \
+  -packageCachePath /private/tmp/mac-foundry-voice-p2-signed-package-cache \
+  -clonedSourcePackagesDirPath /private/tmp/mac-foundry-voice-p2-signed-source-packages \
+  -parallel-testing-enabled NO \
+  CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+```
