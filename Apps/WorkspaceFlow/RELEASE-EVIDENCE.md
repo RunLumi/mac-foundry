@@ -45,3 +45,16 @@ Current source uses AXUIElement to inspect and set positions and sizes of other 
 Apple's current [Mac App Review Guidelines, 2.4.5(i)](https://developer.apple.com/app-store/review/guidelines/) require Mac App Store apps to be appropriately sandboxed. Apple's [App Sandbox documentation](https://developer.apple.com/documentation/security/protecting-user-data-with-app-sandbox) lists Accessibility API use among sandbox-incompatible functions for assistive apps. In an Apple Developer Technical Support [answer about a macOS window manager](https://developer.apple.com/forums/thread/805556), DTS states that Accessibility APIs cannot be used from a sandboxed app and recommends Developer ID direct distribution. The current WorkspaceFlow implementation depends on those APIs for its core restore workflow.
 
 Interim decision: BLOCKED for Mac App Store submission unless the core workflow is redesigned to use a supported sandbox-compatible API or Apple confirms an applicable exception. This is an engineering eligibility assessment, not a final App Review ruling. No upload or submission has been attempted.
+
+## AppIcon source and catalog validation — source `d826e394c801f27f26293b914d62b3f5fd4defe3` (2026-12-06)
+
+Three WorkspaceFlow concepts were rendered and compared. The selected “Arranged windows” mark shows one large foreground window with two smaller windows in a measured layout. A separate warm tab signals a saved snapshot; there is no checkmark or restore arrow. The icon does not claim that another application will accept restoration.
+
+- Renderer: `python3 Apps/WorkspaceFlow/brand/render_icon.py`; design-time Pillow 12.3.0, no runtime dependency.
+- XcodeGen: `xcodegen generate --spec Apps/WorkspaceFlow/project.yml` passed.
+- Catalog validation: 10 image entries, all filenames present and all 16, 32, 64, 128, 256 and 512 point 1x/2x dimensions matched the manifest.
+- SHA-256: master `ac2001da063872cab8c81db2681d58c5dc58f7617da2de271ad94205c8328386`; concepts `b2d766c0871906da7eb1d7071092bd3b0d072c48def7eb3c1f22be673fb3134b`; size review `7eb48b8f7b1893ef20c5b515c9b5e753d0fcde6624409783a8feffc90b80e504`; `Contents.json` `ef8edf7385f1dd501e92ffc01ac7c06699a09d38dd4912e9a5239bab7923e7a5`.
+- Visual inspection covered the three concepts, 16–1024 px review sheet and 1024 px master. At 32 px the arrangement reads clearly; at 16 px the smaller windows compress. Finder, Dock, application switcher, system appearance and independent review remain pending.
+- The unsigned app build and WorkspaceFlowTests were not run in this worktree. No `AppIcon.icns` or `Assets.car` review is claimed.
+
+All release gates remain unknown. This icon work does not verify Accessibility-driven restoration, app behavior or customer demand.
