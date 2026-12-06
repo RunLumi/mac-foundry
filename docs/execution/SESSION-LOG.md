@@ -42,6 +42,14 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - These edits are outside the isolated PR worktree and were not made or independently verified in this task. They are unstaged and have not been reverted or incorporated. Keep them out of the checkpoint commit.
 - Continue product changes only in the `/private/tmp` task worktrees and integrate into `codex/pr5-share-ready` after worker review.
 
+### 2026-12-06 15:24 +07:00 — Update existing draft PR for CI
+- Ref: local PR branch `codex/pr5-share-ready` advanced from remote `19bda12` to `44d44a5b582703201c6ac25ab71d143bbcee000b`; PR #5 remains open and draft.
+- Action: pushed the three locally validated commits to the existing PR branch. No merge, submission, signing or app release occurred.
+- Hosted CI: new run [47627735313](https://github.com/RunLumi/mac-foundry/actions/runs/47627735313) is queued. The old failure [47623846627](https://github.com/RunLumi/mac-foundry/actions/runs/47623846627) belongs to the previous head and is not cleared until the new run completes.
+- Validation before push: 20 `swift test` tests passed and all 15 app targets built on the exact source commit `6698da5` using macOS 27.2.1 / Xcode 27.2 (27B52).
+- Next action: poll `47627735313`, then continue integrating the five isolated app tasks and validate each against its own acceptance checks.
+- Handoff: main checkpoint branch `codex/portfolio-execution-checkpoint` at the current execution-ledger commit; additional unstaged worktree edits across ten `project.yml` files and `docs/RELEASE.md` remain unverified and untouched.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome
