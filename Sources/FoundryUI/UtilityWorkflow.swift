@@ -12,7 +12,7 @@ import FoundryCore
     public var error: String?
     private var task: Task<Void, Never>?
     public init() {}
-    public func run(_ phase: String, operation: @escaping @Sendable () async throws -> Value) {
+    public func run(_ phase: String, publishesExternalChanges: Bool = false, operation: @escaping @Sendable () async throws -> Value) {
         guard !busy else { return }
         result = nil; error = nil; status = phase; busy = true
         task = Task {
@@ -22,11 +22,17 @@ import FoundryCore
                 let value = try await withTaskCancellationHandler {
                     try await worker.value
                 } onCancel: { worker.cancel() }
-                try Task.checkCancellation()
+                if !publishesExternalChanges { try Task.checkCancellation() }
                 result = value
-                status = "Finished. Review the result."
+                status = Task.isCancelled && publishesExternalChanges
+                    ? "Cancellation requested; some or all changes completed. Review the result."
+                    : "Finished. Review the result."
             } catch {
-                if Task.isCancelled || error is CancellationError { status = "Cancelled. No result published." }
+                if Task.isCancelled || error is CancellationError {
+                    status = publishesExternalChanges
+                        ? "Cancelled. Check the destination or affected windows for completed changes."
+                        : "Cancelled. No result published."
+                }
                 else { self.error = error.localizedDescription; status = "Could not complete this job." }
             }
         }

@@ -54,7 +54,7 @@ struct ArchiveDesk: View {
                     Button("Extract flat files…", systemImage: "archivebox") {
                         guard let parent = UtilityPicker.folder() else { return }
                         let data = result.inputArchive
-                        extraction.run("Checking paths, expanding and validating CRCs…") {
+                        extraction.run("Checking paths, expanding and validating CRCs…", publishesExternalChanges: true) {
                             try StoredZIP.extractFlat(data, into: parent)
                         }
                     }.disabled(extraction.busy)

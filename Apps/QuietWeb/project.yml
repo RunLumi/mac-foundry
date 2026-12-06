@@ -19,6 +19,8 @@ targets:
         product: FoundryUI
       - target: QuietWebBlocker
         embed: true
+      - target: QuietWebSocialBlocker
+        embed: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.quietweb
@@ -48,6 +50,26 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ENTITLEMENTS: Blocker/Blocker.entitlements
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+  QuietWebSocialBlocker:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: SocialBlocker/Sources
+      - path: SocialBlocker/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.quietweb.socialblocker
+        SWIFT_VERSION: "6.0"
+        INFOPLIST_FILE: SocialBlocker/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: SocialBlocker/Blocker.entitlements
         ENABLE_APP_SANDBOX: YES
         ENABLE_HARDENED_RUNTIME: YES
         APPLICATION_EXTENSION_API_ONLY: YES
