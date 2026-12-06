@@ -1,0 +1,59 @@
+name: QuietWeb
+options:
+  deploymentTarget:
+    macOS: "15.0"
+packages:
+  MacFoundry:
+    path: ../..
+targets:
+  QuietWeb:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources
+    dependencies:
+      - package: MacFoundry
+        product: FoundryCore
+      - package: MacFoundry
+        product: FoundryUI
+      - target: QuietWebBlocker
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.quietweb
+        INFOPLIST_KEY_CFBundleDisplayName: "QuietWeb"
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: App.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: YES
+  QuietWebBlocker:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Blocker/Sources
+      - path: Blocker/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.quietweb.blocker
+        SWIFT_VERSION: "6.0"
+        INFOPLIST_FILE: Blocker/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Blocker/Blocker.entitlements
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+schemes:
+  QuietWeb:
+    build:
+      targets:
+        QuietWeb: all

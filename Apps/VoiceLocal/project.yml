@@ -1,0 +1,38 @@
+name: VoiceLocal
+options:
+  deploymentTarget:
+    macOS: "15.0"
+packages:
+  MacFoundry:
+    path: ../..
+targets:
+  VoiceLocal:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources
+    dependencies:
+      - package: MacFoundry
+        product: FoundryCore
+      - package: MacFoundry
+        product: FoundryUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.voicelocal
+        INFOPLIST_KEY_CFBundleDisplayName: "VoiceLocal"
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Recognize selected audio on this Mac when on-device recognition is available."
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: App.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: YES
+schemes:
+  VoiceLocal:
+    build:
+      targets:
+        VoiceLocal: all

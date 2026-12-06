@@ -1,0 +1,36 @@
+name: WorkspaceFlow
+options:
+  deploymentTarget:
+    macOS: "15.0"
+packages:
+  MacFoundry:
+    path: ../..
+targets:
+  WorkspaceFlow:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources
+    dependencies:
+      - package: MacFoundry
+        product: FoundryCore
+      - package: MacFoundry
+        product: FoundryUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.workspaceflow
+        INFOPLIST_KEY_CFBundleDisplayName: "WorkspaceFlow"
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+schemes:
+  WorkspaceFlow:
+    build:
+      targets:
+        WorkspaceFlow: all

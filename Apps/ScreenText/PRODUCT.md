@@ -1,0 +1,14 @@
+# ScreenText — product hypothesis
+
+Track: $9.99 lifetime consumer utilities; engineering preview, no billing or release approval. Working name, ASO and trademark not verified. See [research](../../docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md).
+
+## Buyer and job
+Extract editable text from a screenshot or still image on this Mac. Target ordinary Mac users with a high-intent need. Validate willingness to pay against built-in/free substitutes before broadening scope.
+
+## Current source scope
+User-selected still images only; no screen recording, global hotkey or direct screen-region capture. Vision OCR, up to 64 MiB input and 40 megapixels, downsampled to at most 4096 pixels on long edge. Reading order and accuracy may vary; no layout reconstruction or translation.
+
+## Acceptance
+Recognize a synthetic screenshot with known text, compare character errors, test orientation, malformed and oversized images and cancellation. Verify only explicit copy/export leaves the window.
+
+First launch gate: 100 organic paid purchases in 30 days is a provisional target, not an estimate. Test qualified demo traffic and paid intent before shipping; record refunds, conversion and support. No payment collection until approved.
