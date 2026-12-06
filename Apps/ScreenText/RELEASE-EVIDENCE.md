@@ -37,3 +37,11 @@ Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-sh
 - Unsigned app build: passed. Executable SHA-256: `bcf2353f3680164f72808c7be71f3d74efa89645771888e99ce43164fbecd016`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-6df2b60/ScreenText/Build/Products/Debug/ScreenText.app/Contents/MacOS/ScreenText`.
 
 This is compile and synthetic unit-test evidence only. No hard release gate is passed by this checkpoint. Signed sandbox behavior, actual UI, manual accessibility, performance, and customer/domain acceptance remain unverified where applicable.
+
+## App icon slice — 2026-12-06
+
+Source commit: aec586c73eada5bc8560e847a2d9b0716c7d9e48. Three editable icon concepts were rendered with Pillow 12.3.0. The selected 1024 × 1024 RGB master and 10 macOS AppIcon images were reviewed; a manifest check confirmed all 10 image files exist at their declared pixel sizes. xcodegen generate --spec Apps/ScreenText/project.yml passed and set CFBundleIconName=AppIcon through the generated asset catalog.
+
+Local app build attempt: xcodebuild -quiet -project Apps/ScreenText/ScreenText.xcodeproj -scheme ScreenText -configuration Debug -derivedDataPath /private/tmp/mac-foundry-pr5-derived/ScreenText CODE_SIGNING_ALLOWED=NO build. It stopped during Swift package dependency resolution before app compilation. Xcode could not write its Swift module cache under /Users/james/.cache/clang/ModuleCache or diagnostics under /Volumes/SSD/symlinks/swiftpm-cache (Operation not permitted). Only 218 MiB remained on the data volume after this attempt. No app build or test result is claimed for this icon commit; no hard gate passed.
+
+The last hosted CI/QA pass predates this icon commit. Push and verify the exact-head CI before treating the asset catalog as build-validated. Finder/Dock/system appearance and independent design review remain open.

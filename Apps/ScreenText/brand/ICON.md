@@ -20,4 +20,4 @@ Selected: **Paper crop**. Its corner marks and single line remain visible in mon
 
 The selected master is RGB, 1024 × 1024, square and text-free. The concept board and small/large size review were inspected. The review image does not simulate the system mask, signed Finder/Dock rendering or dark, clear and tinted variants.
 
-ScreenText's unsigned app build and AppIcon catalog still need exact-build evidence. Finder, Dock, application switcher, macOS 15+, appearance variants and independent design review remain open. This icon does not establish OCR accuracy or product readiness.
+The exact icon commit aec586c passed XcodeGen and catalog dimension checks. Its local xcodebuild attempt stopped before compilation when Xcode could not write shared Swift caches; see [RELEASE-EVIDENCE.md](../RELEASE-EVIDENCE.md). Finder, Dock, application switcher, macOS 15+, appearance variants and independent design review remain open. This icon does not establish OCR accuracy or product readiness.

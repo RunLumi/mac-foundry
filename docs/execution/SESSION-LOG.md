@@ -258,3 +258,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Exact-head Mac Foundry CI run `47662179712` is pending; Foundry Release QA run `47662179704` is in progress. Maestro web was skipped; evidence-validator was in progress at readback. Prior head `64d7808` passed hosted CI and QA, with native UI/Maestro skipped.
 - Last verified App Store Connect state remains 15 draft records with URLs and no uploaded builds or submissions; it was not reread here. The local signing scan had no valid identity or provisioning profiles. Browser wallet is `-$2.632`, so no metered session started; no Issuer ID is configured.
 - Next: poll the two runs for exact head `fc1a0c0`, then continue the remaining listing assets and signing/API setup. Keep all app records unsubmitted until each candidate clears its hard gates.
+
+### 2026-12-06 21:56 +07:00 — Add ScreenText App Store icon source
+- Read ScreenText's product/design contract and the root design, security, research and release gates. Compared three silhouettes and selected Paper crop: four crop corners around one text line.
+- Added renderer Apps/ScreenText/brand/render_icon.py, concept/size boards, 1024 px RGB master, 10-image AppIcon catalog and XcodeGen app-icon setting. The catalog manifest and every declared pixel size validate. Pillow 12.3.0 generated the files.
+- Source commit aec586c73eada5bc8560e847a2d9b0716c7d9e48. Visual review covered concepts and size previews from 16 to 1024 px; Finder/Dock and system appearance remain open.
+- xcodegen generate --spec Apps/ScreenText/project.yml passed. Local unsigned xcodebuild stopped before compilation because shared Swift cache paths were not writable; /private/tmp had 218 MiB free after the attempt. No ScreenText build or test pass is claimed.
+- At last PR readback, head 518e82f had Mac Foundry CI 47662387237 and Release QA 47662387295 pass; native UI and Maestro were skipped. ScreenText commit aec586c is not yet covered.
+- Next: push the icon and this evidence, then read back exact-head CI. Keep the icon status partial until the app target builds; complete the remaining seven commercial app icons and all listing screenshots.
