@@ -87,3 +87,9 @@ Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Debug, `CODE_SIGNING_ALLOWED=NO
 - Test result bundle: `/Volumes/SANDISK-Data/mac-foundry/.build/share-ready-43dafd8/tests.xcresult`.
 
 The shared `swift test` suite was not rerun after this UI-copy-only change. Its last run on parent source `1b64d56` had 13 scan failures and 19 passes; see the prior exact-build record. No live AVPlayer/audio review, perceptual media check, force-quit cleanup, native UI review or release gate passed.
+
+## Hosted PR validation — 2026-12-06
+
+- PR head `64d7808a68f98ac57aeda992b2dd3f10d34bfd6b` contains app source `43dafd83eca763e51551e96b71e7deed4228c98f` plus documentation. Mac Foundry CI [run 47660201111](https://github.com/RunLumi/mac-foundry/actions/runs/47660201111) passed shared tests, smoke build, all 15 app builds and app-specific tests.
+- Foundry Release QA [run 47660201276](https://github.com/RunLumi/mac-foundry/actions/runs/47660201276) passed its evidence-validator tests and catalog check. Native UI and Maestro jobs were skipped; this does not verify candidate UI or product acceptance.
+- These hosted checks do not establish live AVPlayer/audio use, visual/accessibility review, crash recovery or any release gate.

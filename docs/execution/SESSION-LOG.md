@@ -207,3 +207,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Foundry Release QA run `47659123804` passed. Its native UI and Maestro jobs were skipped; no candidate-level UI or product QA is established by that run.
 - PR #5 is open/draft, unmerged and mergeable at `eb3c258`. Local source `43dafd8` adds the duplicate audio-copy fix and passed ShareReady 7/7 tests, unsigned build and QA validator 10/10; that source is not included in the completed hosted runs.
 - Next: push the current evidence and copy fix without force, read back PR #5, and poll CI for the new exact head. Keep the PR draft and unmerged.
+
+### 2026-12-06 21:29 +07:00 — Verify hosted checks on PR head `64d7808`
+- PR #5 is open/draft, unmerged and mergeable at `64d7808a68f98ac57aeda992b2dd3f10d34bfd6b`; base main is `e6f34b7428c28530cf338db4ed447f8d81186cc8`.
+- Mac Foundry CI `47660201111` passed shared tests, smoke build, all 15 app builds and app-specific tests. Foundry Release QA `47660201276` passed validator/catalog checks; native UI and Maestro jobs were skipped.
+- App source `43dafd83eca763e51551e96b71e7deed4228c98f` has local ShareReady tests 7/7, unsigned build pass and QA validator tests 10/10. Its duplicate audio-track confirmation is removed. No live AVPlayer/audio, force-quit, visual/accessibility or release gate is verified.
+- Local shared `swift test` last ran on parent `1b64d56` with 13 scan failures and 19 passes; the retry hit host temp-space exhaustion. Hosted shared tests pass on the current PR tree; the local result remains unresolved.
+- Next: continue live preview/audio and interruption review. Keep PR #5 draft; no merge or app submission.
