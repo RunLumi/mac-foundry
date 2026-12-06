@@ -157,3 +157,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - First build retry could not find the cleaned worktree-local TMPDIR; the directory was recreated and the exact unsigned build then passed. No tests were rerun because logic is unchanged.
 - Remote PR head remains `3660667`; GitHub reports `mergeable_state=dirty` and no current-head checks, while local merge-tree against `origin/main` is clean. The three icon/evidence commits remain unpushed.
 - Next: push the local commits without force, inspect PR mergeability/checks, and then continue the remaining twelve icon assets. Store records stay unsubmitted.
+
+
+### 2026-12-06 20:32 +07:00 — Reconcile PR after PhotoTidy push
+- Current remote PR head is `02cdc708aee5fc48b9858942b3db33f58ba1d3dc`, which contains the shared icon exporter and PhotoTidy icon/evidence. The local Reclaim icon source `1ff9d40` and evidence `023f2c7` are descendants; `git merge-base --is-ancestor origin/foundry/utility-feature-completion HEAD` returned true.
+- GitHub still reports `mergeable_state=dirty`, although the local merge-tree against `origin/main` is clean. No CI run or check status was returned for remote head `02cdc70`.
+- Next: push the local Reclaim/evidence commits without force, read back the PR head/mergeability/checks, and poll current-head CI. Keep the PR draft and all App Store records unsubmitted.
