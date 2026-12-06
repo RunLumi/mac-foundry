@@ -137,7 +137,7 @@ import FoundryCore
             status = "Resuming at segment \(nextSegmentNumber) of \(totalSegmentCount)."
             beginNextChunk(token: token)
         } catch {
-            error = error.localizedDescription
+            self.error = error.localizedDescription
             status = "Paused. Fix the file or recognition availability, then try Resume."
             releaseSourceScope()
         }
@@ -411,6 +411,11 @@ import FoundryCore
     private func releaseSourceScope() {
         sourceScope?.stopAccessingSecurityScopedResource()
         sourceScope = nil
+    }
+
+    private func releasePlaybackScope() {
+        playbackScope?.stopAccessingSecurityScopedResource()
+        playbackScope = nil
     }
 
     private func isCurrent(_ token: UUID) -> Bool { generation == token }

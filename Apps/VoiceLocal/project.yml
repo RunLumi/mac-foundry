@@ -39,6 +39,8 @@ targets:
       - path: Tests
     dependencies:
       - target: VoiceLocal
+      - package: MacFoundry
+        product: FoundryCore
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.voicelocal.tests

@@ -2,6 +2,7 @@ import AVFoundation
 import CryptoKit
 import Foundation
 import XCTest
+import FoundryCore
 @testable import VoiceLocal
 
 final class AudioRecognitionChunkTests: XCTestCase {
@@ -145,7 +146,8 @@ final class AudioRecognitionChunkTests: XCTestCase {
         for _ in 0..<duration {
             let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(framesPerSecond)))
             buffer.frameLength = AVAudioFrameCount(framesPerSecond)
-            let samples = try XCTUnwrap(buffer.floatChannelData?.first)
+            let channelData = try XCTUnwrap(buffer.floatChannelData)
+            let samples = channelData[0]
             for index in 0..<framesPerSecond { samples[index] = 0 }
             try file.write(from: buffer)
         }

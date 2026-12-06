@@ -136,10 +136,13 @@ struct AudioSourceFingerprint: Equatable {
     let fileIdentifier: String?
 
     static func read(_ url: URL) throws -> AudioSourceFingerprint {
-        let values = try url.resourceValues(forKeys: [
+        let keys: Set<URLResourceKey> = [
             .isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey,
             .contentModificationDateKey, .fileResourceIdentifierKey
-        ])
+        ]
+        var uncachedURL = url
+        for key in keys { uncachedURL.removeCachedResourceValue(forKey: key) }
+        let values = try uncachedURL.resourceValues(forKeys: keys)
         guard values.isRegularFile == true, values.isSymbolicLink != true,
               let fileSize = values.fileSize, fileSize >= 0,
               Int64(fileSize) <= AudioRecognitionPlan.maximumInputBytes else {
