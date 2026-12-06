@@ -68,6 +68,12 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Existing release gates remain unknown. Menu-bar visuals, Accessibility restore, audio-device output, OCR accuracy, Safari enforcement, and CutFast media fidelity/recovery are not established by current tests.
 - Next action: poll `47630445194`, then review and integrate the three remaining branches; preserve the root checkpoint branch's unrelated unstaged app-name/release-doc/test changes.
 
+### 2026-12-06 16:07 +07:00 — Record hosted evidence across app release files
+- PR #5 head `9fd7f14` passed hosted run `47630445194` on macOS 15 / Xcode 16.4: shared tests, smoke app, all app builds, and the new app-specific unit-test step.
+- Updated all ten utility RELEASE-EVIDENCE files and the portfolio summary to record exact local source/test evidence and hosted CI, keeping all hard release gates unknown.
+- Pushed evidence-only commit `6c882809168e2bca2d3c78b1d9dd1d0851a20c27` to the existing draft PR branch. New run `47631323062` is in progress; shared tests and scaffold build passed, app builds are in progress, and app-specific tests are pending.
+- Next action: poll `47631323062`, then review the PhotoTidy/CutFast/QuietWeb worktrees and integrate only after focused tests/builds pass.
+
 ### 2026-12-06 15:59 +07:00 — Additional main-worktree edits observed
 - The checkpoint worktree now shows unstaged app project/name edits, per-app `RELEASE.md` edits, a `RasterMaskTests.swift` assertion edit, and `docs/RELEASE.md` claims about draft App Store Connect records. Some overlap with this task's topic, but the files are outside `/private/tmp/mac-foundry-pr5` and were not independently verified here.
 - No additional main-worktree files were staged, reverted, or merged. The canonical ledger and journal are the only files committed on `codex/portfolio-execution-checkpoint`; preserve all other edits.
