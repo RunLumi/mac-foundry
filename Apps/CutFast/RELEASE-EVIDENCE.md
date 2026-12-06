@@ -48,3 +48,9 @@ Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-sh
 - Unsigned app build: passed. Executable SHA-256: `e3f451b12cfd6789e69c25a769df21c771b0c73a41ab9928f11dba2c9a64086a`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-6df2b60/CutFast/Build/Products/Debug/CutFast.app/Contents/MacOS/CutFast`.
 
 This is compile and synthetic unit-test evidence only. No hard release gate is passed by this checkpoint. Signed sandbox behavior, actual UI, manual accessibility, performance, and customer/domain acceptance remain unverified where applicable.
+
+## App icon slice — 2026-12-06
+
+Source commit: 6afc1928aa8e4152edf1a8f11b295867bad78e08. Three editable icon concepts were rendered with Pillow 12.3.0. The selected bracketed-frame master is RGB, 1024 × 1024 and text-free. A manifest check confirmed all 10 AppIcon images exist at their declared pixel sizes. xcodegen generate --spec Apps/CutFast/project.yml passed; the target names AppIcon in its XcodeGen settings.
+
+A local app build was not run: the ScreenText build in this worktree had already stopped before compilation because shared Swift caches were not writable, and only 320 MiB remained on the data volume. The exact PR head before this icon commit was still building all 15 app targets. No CutFast build, runtime, or hard-gate pass is claimed until CI covers this source. Finder/Dock/system appearance and independent review remain open.

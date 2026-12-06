@@ -273,3 +273,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - xcodegen generate --spec Apps/ScreenText/project.yml passed. Local unsigned xcodebuild stopped before compilation because shared Swift cache paths were not writable; /private/tmp had 218 MiB free after the attempt. No ScreenText build or test pass is claimed.
 - At last PR readback, head 518e82f had Mac Foundry CI 47662387237 and Release QA 47662387295 pass; native UI and Maestro were skipped. ScreenText commit aec586c is not yet covered.
 - Next: push the icon and this evidence, then read back exact-head CI. Keep the icon status partial until the app target builds; complete the remaining seven commercial app icons and all listing screenshots.
+
+### 2026-12-06 22:09 +07:00 — Add CutFast App Store icon source
+- Read CutFast's product/design and release-evidence contracts. Compared three silhouettes and selected Bracketed frame: two warm trim handles around a short filmstrip, without a frame-accuracy or format-support claim.
+- Added Apps/CutFast/brand/render_icon.py, concept/size boards, a 1024 px RGB master, 10-image AppIcon catalog and XcodeGen setting. Pillow 12.3.0 generated the artwork; manifest and pixel dimensions validate.
+- Source commit 6afc1928aa8e4152edf1a8f11b295867bad78e08. Visual review covered concept and size previews from 16 to 1024 px. Finder/Dock and system appearance remain open.
+- xcodegen generate --spec Apps/CutFast/project.yml passed. I did not attempt a local app build with 320 MiB free after the ScreenText Xcode build hit protected Swift caches. No CutFast build or tests are claimed.
+- At last API readback, PR head c452c87 had Release QA 47664280130 pass and Mac Foundry CI 47664280166 in progress building all apps; native UI/Maestro were skipped. This run predates CutFast source 6afc192.
+- Next: push CutFast icon and evidence, then verify exact-head CI. Keep ICON status partial until build and system appearance review pass; six commercial app icons and all listing screenshots remain.
