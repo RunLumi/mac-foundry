@@ -30,4 +30,6 @@ The reference app imports a PDF, reads its page count and runs local OCR on its 
 
 No shared backend, account, telemetry, network entitlement or customer document upload by default. Add dependencies or permissions only when a product needs them. Never claim regulatory compliance merely because processing is local.
 
+Read the [Mac Foundry design standard](DESIGN.md) before designing or changing any app. Each product has its own design contract, signature workflow and release evidence.
+
 See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [distribution](docs/RELEASE.md), and [opportunities](docs/PRODUCTS.md).

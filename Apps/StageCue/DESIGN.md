@@ -3,3 +3,28 @@
 Native resizable desktop window, standard controls, system typography, keyboard-friendly actions, explicit empty/progress/error states and clear review boundaries. Use native file dialogs. No webview, external fonts or hidden network calls. Product-specific accessibility and visual polish must be tested on actual hardware before release.
 
 Primary workflow: CSV run of show, operator controls and dedicated confidence-monitor window.
+
+Inherits the [Mac Foundry design standard](../../DESIGN.md) and [security contract](../../docs/SECURITY.md). The following defines the target experience; it does not certify current implementation.
+
+## Product-specific direction — The Live Control Room
+
+**Character:** decisive, calm under pressure, highly legible. **Promise:** the operator knows what is happening now, what comes next and what the audience sees.
+
+Two distinct surfaces: operator console and audience-facing confidence monitor. Operator default 1100 × 700, compact 720 × 480. Leading run-of-show list (300 pt), central transport panel (active cue, timer, start/pause, reset, adjust, next), persistent output status and preview. Audience output is deliberately minimal: near-black or user-chosen high-contrast background, current cue/time, optional speaker and next cue. Size based on display dimensions and viewing distance, not the operator UI's type scale.
+
+**Signature interaction: preview-to-live confidence.** Operator can see exactly what the speaker sees without mixing the audience display with controls. Design explicit preview, live, paused, overtime, blackout and disconnected states; do not claim verified output connectivity unless the implementation measures it.
+
+| Surface | Design target |
+|---|---|
+| Run of show | Cue order, speaker, planned time, selection/current/next distinction, edit and reorder |
+| Transport | Large tabular timer; clearly named action; distinct pause and stopped states; bounded adjustment |
+| Output | Actual destination, preview, connection status where measurable, deliberate blackout |
+| Confidence monitor | Current title, time, optional speaker/next cue; no app menus or unexpected overlay in live presentation |
+
+Commands: Show menu for Start/Pause, Reset, Next/Previous, Adjust Time, Blackout, Open Monitor. Bind Space to transport only when focused there; never while typing. Keep shortcuts discoverable and test with input focus. During live operation prevent accidental edits or require explicit transition out of live mode. Blackout and recovery need unambiguous controls and keyboard access. Maintain timer from monotonic time; display sleep prevention must end when no longer needed. Do not resume live output on relaunch without explicit operator action.
+
+**Identity:** stage aperture with a single time arc, muted violet accent for brand only. Green/amber/red are status roles accompanied by text/icons. Audience timer digits use stable widths; overtime includes sign and wording. Avoid animations, flashing warnings and fine hairline fonts that fail at distance.
+
+**Acceptance:** CSV with quoted/unicode titles, add/edit/reorder/round trip, start/pause/resume/reset, timer accuracy through load, overtime and adjustment, focus conflict, blackout/recovery, full-screen output and display unplug/reconnect on actual hardware. Verify readability from representative viewing distance and safe failure behavior. NDI/OBS/alpha output requires separate tested integration before marketing.
+
+**Implementation status:** design target; actual external display routing, connection verification and video transport are not assumed implemented.

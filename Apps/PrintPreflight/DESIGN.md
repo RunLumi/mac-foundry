@@ -3,3 +3,29 @@
 Native resizable desktop window, standard controls, system typography, keyboard-friendly actions, explicit empty/progress/error states and clear review boundaries. Use native file dialogs. No webview, external fonts or hidden network calls. Product-specific accessibility and visual polish must be tested on actual hardware before release.
 
 Primary workflow: Batch PDF geometry checks and client review report. Not a PDF/X validator.
+
+Inherits the [Mac Foundry design standard](../../DESIGN.md) and [security contract](../../docs/SECURITY.md). The following defines the target experience; it does not certify current implementation.
+
+## Product-specific direction — The Proofing Bench
+
+**Character:** precise, composed, technical. **Promise:** know what was checked, what needs attention and why before the job goes to press.
+
+The primary object is the printable page, not a severity dashboard. A native three-pane workbench is the design target: source files and issue counts (240 pt), neutral page canvas (flexible), rule inspector (320 pt). Default 1200 × 760; at the 800 × 540 compact target, allow sidebar/inspector collapse and preserve page zoom. Do not tint or otherwise distort artwork; draw toggleable labeled guides over a color-neutral canvas.
+
+**Signature interaction: issue-to-geometry.** Select a bleed warning and reveal the page, its relevant edge, measurement and expected threshold. A printer should see the failure without manually opening another app. Page boxes must not imply that ink/art actually reaches those boxes. Unsupported analysis stays in a separate visible coverage section; effective fallback boxes are not explicit source boxes.
+
+| Surface | Design target |
+|---|---|
+| Job header | Current job, profile, measurement units, revision and inspection action |
+| Source table | File, pages, warnings, checked/not checked; sort/filter, batch selection and per-item errors |
+| Canvas | Fit page/width, zoom, page navigation, trim/bleed/media guides with labels and distinguishable strokes |
+| Inspector | Rule name, actual vs target, page/edge, severity, evidence and next action; profile edit separately |
+| Review/export | Exact rules and settings used, coverage, file references, findings and review space; no press-ready certificate |
+
+Commands: native Open/Add, Find, zoom, next/previous page; domain Inspect and Export Review commands in menu and toolbar, with checked focus-scoped shortcuts. Import by Finder drop or picker; folder enumeration must show skipped/unsupported items and scope. Cancel preserves explicitly completed results only. Changed thresholds invalidate stale findings. Never silently fix source PDFs. Any future fix gets a before/after preview, explanation and a separate output copy.
+
+**Identity:** registration corners surrounding a single page, restrained teal/graphite custom art accents (root palette), no ink-splash gradients. Status colors remain semantic. Icon concept: one precise registration frame with a visible bleed offset, legible at 16 px.
+
+**Acceptance:** demonstrate a synthetic mixed batch with correct/insufficient/missing-box cases, navigate a warning to evidence with keyboard, resize without losing required controls, verify measured report fields and inspect actual output. Color, font, resolution, ink coverage and PDF/X checks need their own fixtures before claims. Compare time-to-find-and-explain a defect with a real printer's current workflow; involve a print specialist before launch.
+
+**Implementation status:** design target; not a claim these canvas, coverage and review capabilities exist in the current preview.

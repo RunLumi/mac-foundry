@@ -3,3 +3,29 @@
 Native resizable desktop window, standard controls, system typography, keyboard-friendly actions, explicit empty/progress/error states and clear review boundaries. Use native file dialogs. No webview, external fonts or hidden network calls. Product-specific accessibility and visual polish must be tested on actual hardware before release.
 
 Primary workflow: Assemble a Bates-numbered exhibit PDF with bookmarks and sensitive-text review flags. No secure redaction claim.
+
+Inherits the [Mac Foundry design standard](../../DESIGN.md) and [security contract](../../docs/SECURITY.md). The following defines the target experience; it does not certify current implementation.
+
+## Product-specific direction — The Case Desk
+
+**Character:** orderly, authoritative, discreet. **Promise:** assemble a predictable evidence packet without losing control over what it contains.
+
+Primary object: the actual exhibit page and its place in an ordered case. Default 1200 × 780; compact 800 × 560. Leading exhibit navigator (250 pt) supports drag reorder and keyboard move commands. Center is a native PDF reading area. Trailing review ledger (300 pt) is contextual and collapsible. Separate binder assembly and experimental masking into visibly different workspaces. Use a persistent current-output status, never ambiguous unlabeled export icons.
+
+**Signature interaction: page-linked review ledger.** Select a review item and jump to the exact exhibit/page, with disposition and scope visible. Keep a clear distinction between not scanned, text found, possible identifier, page reviewed and independently verified export. A regex finding is not a determination of sensitive data; absence of a flag is not assurance.
+
+| Surface | Design target |
+|---|---|
+| Exhibit navigator | Sequence, title, page count, Bates span preview, selection and missing/locked source state |
+| Evidence canvas | Page/zoom/search controls, clearly differentiated review marks, focus-safe editing |
+| Review ledger | Finding type, source/page, disposition, review status, remaining items |
+| Export plan | Exhibit order, numbering prefix/start/end, page counts, bookmarks, output type and losses/limits |
+| Masking lab | Fixed source snapshot, page-linked masks, undo, explicit scope, image-only export; independently verify afterward |
+
+Commands: Add Exhibits, Move Up/Down, Find, Next/Previous Finding, Export Plan, Show/Hide Review Ledger. All high-frequency commands discoverable from a menu. Drawing is not the sole path for masks; provide accessible numeric geometry or equivalent commands and test them. Do not reuse standard delete shortcuts to remove original files. Reorder, remove references and edit numbering are reversible; export must name the actual output.
+
+**Identity:** stacked paper with a single indexed folio tab, ink-blue/stone accents (root palette). Use clear, restrained text, tabular numbers, and an unambiguous unredacted/experimental status. No faux legal stamps, gold seals, or claims of court approval.
+
+**Acceptance:** synthetic multi-file cases with missing, duplicate, rotated, locked and scanned pages; expected order/Bates continuity/bookmarks; original hashes unchanged; cancellation and recovery; explicit unredacted export state; keyboard-only reordering and review. For masking, adversarial fixtures must test hidden objects, transforms, pixel coverage, original-text removal, metadata and independent reinspection. Do not ship secure-redaction claims until domain and security review. No real client evidence during preview testing.
+
+**Implementation status:** design target; feature presence and secure export require separate verification.
