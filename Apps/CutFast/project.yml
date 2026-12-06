@@ -30,8 +30,22 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  CutFastTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: CutFast
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.cutfast.tests
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   CutFast:
     build:
       targets:
         CutFast: all
+    test:
+      targets:
+        - CutFastTests

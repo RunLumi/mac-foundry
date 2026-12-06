@@ -1,4 +1,5 @@
 import SwiftUI
+import Darwin
 @preconcurrency import AVFoundation
 import AVKit
 import UniformTypeIdentifiers
@@ -21,6 +22,189 @@ private struct TrimResult: Sendable {
     let duration: Double
     let requested: Double
 }
+
+private struct CutFastTempMarker: Codable {
+    let version: Int
+    let jobID: UUID
+    let processIdentifier: Int32
+    let createdAt: Date
+}
+
+enum CutFastTempRecovery {
+    static let retention: TimeInterval = 24 * 60 * 60
+    static let markerName = ".cutfast-owner.json"
+    private static let prefix = "CutFast-"
+
+    static func makeJobDirectory(
+        in temporaryDirectory: URL,
+        id: UUID = UUID(),
+        processIdentifier: Int32 = Int32(ProcessInfo.processInfo.processIdentifier),
+        createdAt: Date = Date()
+    ) throws -> URL {
+        let parent = temporaryDirectory.resolvingSymlinksInPath().standardizedFileURL
+        guard let parentInfo = fileStatus(parent), isOwnedDirectory(parentInfo) else {
+            throw UtilityError.invalid("The system temporary folder is unavailable.")
+        }
+
+        let directory = parent.appendingPathComponent(prefix + id.uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(
+            at: directory,
+            withIntermediateDirectories: false,
+            attributes: [.posixPermissions: 0o700]
+        )
+
+        let markerURL = directory.appendingPathComponent(markerName, isDirectory: false)
+        do {
+            let marker = CutFastTempMarker(version: 1, jobID: id, processIdentifier: processIdentifier, createdAt: createdAt)
+            let data = try JSONEncoder().encode(marker)
+            try data.write(to: markerURL, options: .withoutOverwriting)
+            try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: markerURL.path)
+            return directory
+        } catch {
+            _ = unlinkPath(markerURL)
+            _ = removeDirectory(directory)
+            throw error
+        }
+    }
+
+    @discardableResult
+    static func removeStale(
+        in temporaryDirectory: URL = FileManager.default.temporaryDirectory,
+        now: Date = Date(),
+        isProcessActive: (Int32) -> Bool = processIsActive
+    ) -> Int {
+        let parent = temporaryDirectory.resolvingSymlinksInPath().standardizedFileURL
+        guard let parentInfo = fileStatus(parent), isOwnedDirectory(parentInfo),
+              let children = try? FileManager.default.contentsOfDirectory(atPath: parent.path) else { return 0 }
+
+        var removed = 0
+        for name in children {
+            guard let id = jobID(from: name) else { continue }
+            let directory = parent.appendingPathComponent(name, isDirectory: true)
+            guard directory.deletingLastPathComponent().standardizedFileURL == parent,
+                  let directoryInfo = fileStatus(directory), isOwnedDirectory(directoryInfo),
+                  directoryInfo.st_mode & 0o777 == 0o700,
+                  age(of: directoryInfo, at: now) >= retention,
+                  let entries = try? FileManager.default.contentsOfDirectory(atPath: directory.path),
+                  entries.count <= 3,
+                  Set(entries).count == entries.count,
+                  entries.contains(markerName),
+                  entries.allSatisfy(allowedOutputNames(for: id).contains) else { continue }
+
+            guard let marker = readMarker(at: directory.appendingPathComponent(markerName, isDirectory: false)),
+                  marker.version == 1, marker.jobID == id, marker.processIdentifier > 0,
+                  now.timeIntervalSince(marker.createdAt) >= retention,
+                  now >= marker.createdAt,
+                  !isProcessActive(marker.processIdentifier) else { continue }
+
+            // Recheck the directory and its contents immediately before unlinking. unlink() never follows a link;
+            // rmdir() refuses to remove the job folder if an unrecognized entry appeared.
+            guard let currentInfo = fileStatus(directory), isOwnedDirectory(currentInfo),
+                  currentInfo.st_mode & 0o777 == 0o700,
+                  age(of: currentInfo, at: now) >= retention,
+                  removeKnownContents(of: directory, jobID: id, entries: entries) else { continue }
+            removed += 1
+        }
+        return removed
+    }
+
+    private static func jobID(from name: String) -> UUID? {
+        guard name.hasPrefix(prefix) else { return nil }
+        let suffix = String(name.dropFirst(prefix.count))
+        guard let id = UUID(uuidString: suffix), id.uuidString == suffix else { return nil }
+        return id
+    }
+
+    private static func allowedOutputNames(for id: UUID) -> Set<String> {
+        [markerName, "trim-\(id.uuidString).mov", "trim-\(id.uuidString).mp4"]
+    }
+
+    private static func age(of info: stat, at now: Date) -> TimeInterval {
+        let modified = Date(timeIntervalSince1970:
+            TimeInterval(info.st_mtimespec.tv_sec) + TimeInterval(info.st_mtimespec.tv_nsec) / 1_000_000_000)
+        return now.timeIntervalSince(modified)
+    }
+
+    private static func fileStatus(_ url: URL) -> stat? {
+        var info = stat()
+        let result: Int32 = url.withUnsafeFileSystemRepresentation { path -> Int32 in
+            guard let path else { return -1 }
+            return lstat(path, &info)
+        }
+        return result == 0 ? info : nil
+    }
+
+    private static func isOwnedDirectory(_ info: stat) -> Bool {
+        info.st_mode & S_IFMT == S_IFDIR && info.st_uid == getuid()
+    }
+
+    private static func isOwnedRegularFile(_ info: stat) -> Bool {
+        info.st_mode & S_IFMT == S_IFREG && info.st_uid == getuid()
+    }
+
+    private static func readMarker(at url: URL) -> CutFastTempMarker? {
+        let descriptor: Int32 = url.withUnsafeFileSystemRepresentation { path -> Int32 in
+            guard let path else { return -1 }
+            return open(path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
+        }
+        guard descriptor >= 0 else { return nil }
+        defer { _ = close(descriptor) }
+
+        var info = stat()
+        guard fstat(descriptor, &info) == 0, isOwnedRegularFile(info), info.st_size > 0, info.st_size <= 1024 else { return nil }
+        var data = Data()
+        var buffer = [UInt8](repeating: 0, count: 512)
+        while true {
+            let count = buffer.withUnsafeMutableBytes { bytes -> Int in
+                guard let base = bytes.baseAddress else { return -1 }
+                return read(descriptor, base, bytes.count)
+            }
+            if count == 0 { break }
+            if count < 0 {
+                if errno == EINTR { continue }
+                return nil
+            }
+            guard data.count + count <= 1024 else { return nil }
+            data.append(contentsOf: buffer.prefix(count))
+        }
+        return try? JSONDecoder().decode(CutFastTempMarker.self, from: data)
+    }
+
+    private static func removeKnownContents(of directory: URL, jobID: UUID, entries: [String]) -> Bool {
+        guard entries.allSatisfy(allowedOutputNames(for: jobID).contains) else { return false }
+        let outputs = entries.filter { $0 != markerName }.sorted()
+        for name in outputs {
+            let url = directory.appendingPathComponent(name, isDirectory: false)
+            guard let info = fileStatus(url), isOwnedRegularFile(info) else { return false }
+        }
+        let markerURL = directory.appendingPathComponent(markerName, isDirectory: false)
+        guard let markerInfo = fileStatus(markerURL), isOwnedRegularFile(markerInfo) else { return false }
+        for name in outputs where !unlinkPath(directory.appendingPathComponent(name, isDirectory: false)) { return false }
+        guard unlinkPath(markerURL), removeDirectory(directory) else { return false }
+        return true
+    }
+
+    private static func unlinkPath(_ url: URL) -> Bool {
+        url.withUnsafeFileSystemRepresentation { path in
+            guard let path else { return false }
+            return unlink(path) == 0
+        }
+    }
+
+    private static func removeDirectory(_ url: URL) -> Bool {
+        url.withUnsafeFileSystemRepresentation { path in
+            guard let path else { return false }
+            return rmdir(path) == 0
+        }
+    }
+
+    private static func processIsActive(_ processIdentifier: Int32) -> Bool {
+        guard processIdentifier > 0 else { return false }
+        if kill(processIdentifier, 0) == 0 { return true }
+        return errno == EPERM
+    }
+}
+
 private enum VideoTrim {
     static func inspect(_ url: URL) async throws -> MediaInfo {
         let granted = url.startAccessingSecurityScopedResource()
@@ -55,10 +239,10 @@ private enum VideoTrim {
               exporter.supportedFileTypes.contains(format.fileType) else {
             throw UtilityError.invalid("This video cannot be exported in the selected format using passthrough. No re-encoding fallback.")
         }
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("CutFast-\(UUID().uuidString)", isDirectory: true)
-        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
+        let jobID = UUID()
+        let root = try CutFastTempRecovery.makeJobDirectory(in: FileManager.default.temporaryDirectory, id: jobID)
         defer { try? FileManager.default.removeItem(at: root) }
-        let temp = root.appendingPathComponent("trim." + format.ext)
+        let temp = root.appendingPathComponent("trim-\(jobID.uuidString)." + format.ext)
         exporter.timeRange = CMTimeRange(start: CMTime(seconds: start, preferredTimescale: 60000),
                                           end: CMTime(seconds: end, preferredTimescale: 60000))
         try Task.checkCancellation()
@@ -81,6 +265,12 @@ private enum VideoTrim {
     }
 }
 @main struct CutFastApp: App {
+    init() {
+        Task.detached(priority: .utility) {
+            CutFastTempRecovery.removeStale()
+        }
+    }
+
     var body: some Scene { WindowGroup { TrimDesk().frame(minWidth: 720, minHeight: 620) }.defaultSize(width: 900, height: 780) }
 }
 struct TrimDesk: View {
