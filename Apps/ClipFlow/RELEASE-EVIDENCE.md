@@ -37,3 +37,14 @@ Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-sh
 - Unsigned app build: passed. Executable SHA-256: `b3130382ff023140b6499b2ebab34c83d563de8eb21ab0b2b21aaa5ba8562c81`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-6df2b60/ClipFlow/Build/Products/Debug/ClipFlow.app/Contents/MacOS/ClipFlow`.
 
 This is compile and synthetic unit-test evidence only. No hard release gate is passed by this checkpoint. Signed sandbox behavior, actual UI, manual accessibility, performance, and customer/domain acceptance remain unverified where applicable.
+
+## Local App Store icon build — source `d047392abd3bfa900aaf135ea8de739d5c3935bd`
+
+Source commit: `d047392abd3bfa900aaf135ea8de739d5c3935bd` on local `codex/pr5-share-ready`; remote PR head `02cdc708aee5fc48b9858942b3db33f58ba1d3dc` does not include it yet. Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug.
+
+- `xcodegen generate --spec project.yml` completed.
+- Command: `env TMPDIR=/private/tmp/mac-foundry-pr5/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-pr5/ClangModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-pr5/ClangModuleCache xcodebuild -project ClipFlow.xcodeproj -scheme ClipFlow -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-pr5/DerivedData/ClipFlow -packageCachePath /private/tmp/mac-foundry-pr5/PackageCache -clonedSourcePackagesDirPath /private/tmp/mac-foundry-pr5/SourcePackages CODE_SIGNING_ALLOWED=NO build` — passed.
+- `CFBundleIconName=AppIcon`; `assetutil` reports ten AppIcon renditions at 16, 32, 64, 128, 256, 512 and 1024 px. The extracted 256 px `AppIcon.icns` was visually inspected.
+- Main executable SHA-256: `1a88c163e5a6281762b361c6a4d57152c47d66be28e20554430a61b95d1b5888`; artifact: `/private/tmp/mac-foundry-pr5/DerivedData/ClipFlow/Build/Products/Debug/ClipFlow.app/Contents/MacOS/ClipFlow`.
+
+This is an unsigned build and raster review only. The real clipboard UI, memory-only lifecycle, Finder/Dock/system appearance, signed sandbox and hard release gates remain open. No tests were rerun because application logic did not change.

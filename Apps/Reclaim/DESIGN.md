@@ -10,7 +10,7 @@ Inherits [root DESIGN](../../DESIGN.md) and [security](../../docs/SECURITY.md). 
 - Source and data lifecycle: Logical sizes, not allocated/reclaimable disk bytes. The scan announces its 20,000-item bound and skips hidden items, package interiors and symbolic links; unreadable or oversized scopes abort without partial totals. No Full Disk Access, system-data analysis, cache removal or deletion. Results are a snapshot. CSV keeps full absolute paths unchanged and is user-exported only. No network, telemetry or account.
 - Evidence: Synthetic tests cover hidden/package/link exclusions, scan limits, case-insensitive name/type filtering, logical-size totals and RFC 4180 CSV quoting for unusual/formula-like basenames. These tests do not establish full-volume accuracy or reclaimable space. Test light/dark, VoiceOver, keyboard, window resize, focus, cancellation and actual memory/latency on real Mac before release.
 
-Icon alternatives, final visual assets, localized String Catalogs and captured runtime design review remain outstanding. No visual acceptance claimed.
+Icon artwork and target AppIcon assets are present. Localized String Catalogs and captured runtime design review remain outstanding; Finder/Dock/App Store appearance and dark/clear/tinted checks are still open. No visual acceptance is claimed.
 
 ## Feature-completion revision
 Selected-folder logical-size analysis with file-extension summary, size/type filters and explicit CSV export. No automatic deletion, allocated-space or recoverable-space claim. Paths in CSV are sensitive; export only on request.

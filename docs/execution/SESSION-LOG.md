@@ -187,3 +187,25 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Unsigned Debug build passed on macOS 27.2.1 / Xcode 27.2 (27B52). `CFBundleIconName=AppIcon`; `Assets.car` contains ten renditions through 1024 px; the extracted 256 px `AppIcon.icns` was inspected. Main executable SHA-256: `1a88c163e5a6281762b361c6a4d57152c47d66be28e20554430a61b95d1b5888`.
 - No app logic changed and tests were not rerun. Finder/Dock/system appearance and independent review remain open. The icon files are in the working tree, not committed or hosted.
 - Next: commit the ClipFlow icon with its evidence and progress state, then push the icon bundle and poll hosted CI. Ten icons and all listing screenshots remain absent.
+
+
+### 2026-12-06 21:01 +07:00 — Record ClipFlow icon build
+- Source commit `d047392abd3bfa900aaf135ea8de739d5c3935bd` adds three ClipFlow icon concepts, the selected clipped-text slips master and AppIcon asset catalog. The renderer uses the shared macOS catalog exporter.
+- Unsigned Debug build passed on macOS 27.2.1 / Xcode 27.2 (27B52). `CFBundleIconName=AppIcon`; `Assets.car` contains ten icon renditions through 1024 px, and the extracted 256 px `AppIcon.icns` was visually inspected. Executable SHA-256: `1a88c163e5a6281762b361c6a4d57152c47d66be28e20554430a61b95d1b5888`.
+- No app logic changed; tests were not rerun. Clipboard-runtime, privacy lifecycle, Finder/Dock/system appearance, human review and hard gates remain open.
+- Source `d047392` is local. The remote PR head remains `02cdc70` with no check run returned; GitHub still reports `mergeable_state=dirty` while local merge-tree is clean.
+- Next: commit the exact build evidence, push the icon checkpoint without force, read back the PR and poll CI. Ten app icons and all listing screenshots remain.
+
+
+### 2026-12-06 21:06 +07:00 — Record ClipFlow icon build evidence
+- ClipFlow source `d047392abd3bfa900aaf135ea8de739d5c3935bd` builds an unsigned AppIcon catalog with ten renditions through 1024 px; `CFBundleIconName=AppIcon` and the packaged 256 px icon were inspected.
+- Exact build command, artifact path and executable hash are recorded in `Apps/ClipFlow/RELEASE-EVIDENCE.md`. No logic changed and tests were not rerun.
+- The icon remains partial pending Finder/Dock/application-switcher/system-appearance and independent design review. No release gate passed.
+- Next: commit the exact ClipFlow evidence and current ledger, push all local icon commits without force, then inspect current PR mergeability and CI. Keep store records unsubmitted.
+
+
+### 2026-12-06 21:11 +07:00 — Build QuietWeb App Store icon
+- QuietWeb's icon direction is a browser window with search retained and a recommendation shelf empty; the selected design does not imply whole-site or ad blocking. Three icon concepts and the selected master are in `Apps/QuietWeb/brand/`.
+- The host target's `ASSETCATALOG_COMPILER_APPICON_NAME` is `AppIcon`. Unsigned Debug build passed on macOS 27.2.1 / Xcode 27.2 (27B52), including both Safari extension bundles. The host bundle has 10 AppIcon renditions through 1024 px; executable SHA-256: `7b8dffe5c64d9e3be227954b323122b241bc8091030e0ed0954d6f4002cab119`.
+- No app logic changed and tests were not rerun. Signed Safari enforcement, actual page behavior, Finder/Dock/system appearance and all release gates remain open. The icon is not yet committed or hosted.
+- Next: commit QuietWeb source/art, record its exact build evidence, push the icon batch without force and check PR mergeability/CI. Nine icons and all listing screenshots remain.
