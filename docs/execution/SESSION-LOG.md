@@ -328,3 +328,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Recorded the evidence and interim blocked status in Apps/WorkspaceFlow/RELEASE-EVIDENCE.md and docs/execution/PROGRESS.md. No code, signing configuration or distribution channel changed.
 - PR #5 last readback: head f93635c, open/draft and mergeable; Release QA 47667569931 passed, Mac Foundry CI 47667569865 is running; native UI/Maestro were skipped.
 - Asked the user whether to explore a sandbox-compatible redesign, hold WorkspaceFlow out of the Mac App Store, or consider Developer ID direct distribution. Other app preparation continues.
+
+### 2026-12-06 22:39 +07:00 — Record current PR checks and WorkspaceFlow blocker
+- GitHub readback: PR #5 is open/draft, mergeable, at head 151b71ca39dfd762fdabdaf582490a4a90974edc. Mac Foundry CI 47668103247 is in progress; Foundry Release QA 47668103396 passed. Native UI and Maestro were skipped.
+- Current source includes 13 commercial icon slices. Six prior icon app builds are recorded locally; seven additional icon slices are under hosted build validation. Store drafts remain 15 at the last App Store Connect readback, with no builds or submissions.
+- Verified current Apple docs: App Review Guideline 2.4.5(i) requires Mac App Store sandboxing; Apple's sandbox guide lists accessibility APIs among incompatible operations in assistive apps; Apple DTS says AX window-management APIs cannot run in a sandboxed macOS app and recommends Developer ID direct distribution. WorkspaceFlow uses AXUIElement to read and set other apps' window frames, so the present Mac App Store architecture is blocked absent a supported redesign or exception. This is not a final App Review ruling.
+- User has a pending choice for WorkspaceFlow: test a sandbox-compatible redesign, hold it out of the Mac App Store, or consider Developer ID distribution. No distribution channel or app behavior was changed.
+- Next: poll exact-head CI; continue the app-release prerequisites that are unblocked. Keep PR #5 draft and do not submit any app until its candidate-specific hard gates pass.
