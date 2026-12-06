@@ -17,6 +17,18 @@ private struct WindowFrame: Identifiable, Sendable, Codable {
     let position: CGPoint
     let size: CGSize
 }
+enum WorkspaceFrameVisibility {
+    static func intersectsAnyVisibleDisplay(_ frame: CGRect, displayFrames: [CGRect]) -> Bool {
+        guard isUsable(frame) else { return false }
+        return displayFrames.contains { isUsable($0) && frame.intersects($0) }
+    }
+
+    private static func isUsable(_ rect: CGRect) -> Bool {
+        rect.origin.x.isFinite && rect.origin.y.isFinite &&
+        rect.width.isFinite && rect.height.isFinite && rect.width > 0 && rect.height > 0 &&
+        rect.minX.isFinite && rect.minY.isFinite && rect.maxX.isFinite && rect.maxY.isFinite
+    }
+}
 private struct LayoutSnapshot: Sendable, Codable {
     var schema = 1
     let windows: [WindowFrame]
@@ -91,12 +103,22 @@ private enum WindowAccess {
         }
         return LayoutSnapshot(windows: frames, scope: "Eligible windows only · up to 20 of \(apps.count) apps, 60 windows. Unavailable or ambiguous windows are omitted.", displays: displays)
     }
-    static func restore(_ snapshot: LayoutSnapshot, running: [TargetApp], allowRestart: Bool) throws -> [RestoreReport] {
+    static func restore(_ snapshot: LayoutSnapshot, running: [TargetApp], allowRestart: Bool,
+                        visibleDisplayFrames: [CGRect]) throws -> [RestoreReport] {
         try snapshot.validate()
+        // Preflight every imported rectangle before asking Accessibility to inspect or move windows.
+        let visibleFrames = snapshot.windows.map { saved in
+            WorkspaceFrameVisibility.intersectsAnyVisibleDisplay(
+                CGRect(origin: saved.position, size: saved.size), displayFrames: visibleDisplayFrames)
+        }
         guard AXIsProcessTrusted() else { throw UtilityError.invalid("Accessibility permission was revoked.") }
         var reports: [RestoreReport] = []
-        for saved in snapshot.windows {
+        for (saved, intersectsDisplay) in zip(snapshot.windows, visibleFrames) {
             let label = "\(saved.app.name) — \(saved.title)"
+            guard intersectsDisplay else {
+                reports.append(RestoreReport(label: label, outcome: "Skipped: saved frame is outside every visible display"))
+                continue
+            }
             if Task.isCancelled { reports.append(RestoreReport(label: label, outcome: "Skipped: cancellation requested")); continue }
             let candidates = running.filter { $0.bundle == saved.app.bundle && (allowRestart || $0.pid == saved.app.pid) }
             guard candidates.count == 1, let target = candidates.first else {
@@ -208,12 +230,17 @@ struct LayoutDesk: View {
             UtilityJobStatus(restore)
         }.padding(20).confirmationDialog("Move and resize eligible windows?", isPresented: $confirmation) {
             Button("Restore matching windows") {
-                guard let snapshot = current, snapshot.displays == displays else {
+                guard let snapshot = current else { return }
+                let screens = NSScreen.screens
+                let currentDisplays = screens.map { NSStringFromRect($0.frame) + "|" + NSStringFromRect($0.visibleFrame) }.sorted()
+                guard snapshot.displays == currentDisplays else {
                     restore.error = "Display arrangement changed. Capture a new snapshot."; return
                 }
                 let apps = running, restart = imported != nil
+                let visibleFrames = screens.map(\.visibleFrame)
                 restore.run("Restoring eligible windows…", publishesExternalChanges: true) {
-                    try WindowAccess.restore(snapshot, running: apps, allowRestart: restart)
+                    try WindowAccess.restore(snapshot, running: apps, allowRestart: restart,
+                                             visibleDisplayFrames: visibleFrames)
                 }
             }
         } message: { Text("Only uniquely matching windows on the same display arrangement are moved. An imported layout can match a restarted app by bundle ID and title. Cancellation can leave some windows moved.") }
