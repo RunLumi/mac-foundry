@@ -48,6 +48,11 @@ final class ScreenTextOCRAccuracyTests: XCTestCase {
         XCTAssertThrowsError(try ScreenshotOCR.recognize(Data("not an image".utf8), language: language))
     }
 
+    func testCharacterErrorRateCountsWordBoundariesButCollapsesWhitespaceRuns() {
+        XCTAssertEqual(characterErrorRate("AB CD", "ABCD"), 0.2, accuracy: 0.0001)
+        XCTAssertEqual(characterErrorRate(" AB   CD\n", "AB CD"), 0, accuracy: 0.0001)
+    }
+
     private func makeScreenshot(exifOrientation: Int? = nil) throws -> Data {
         let uprightWidth = 1400
         let uprightHeight = 320
@@ -100,10 +105,25 @@ final class ScreenTextOCRAccuracyTests: XCTestCase {
     }
 
     private func characterErrorRate(_ expected: String, _ actual: String) -> Double {
-        let reference = Array(expected.uppercased().filter { !$0.isWhitespace })
-        let recognized = Array(actual.uppercased().filter { !$0.isWhitespace })
+        let reference = normalized(expected)
+        let recognized = normalized(actual)
         guard !reference.isEmpty else { return 1 }
         return Double(levenshteinDistance(reference, recognized)) / Double(reference.count)
+    }
+
+    private func normalized(_ text: String) -> [Character] {
+        var output: [Character] = []
+        var pendingSpace = false
+        for character in text.uppercased() {
+            if character.isWhitespace {
+                pendingSpace = !output.isEmpty
+                continue
+            }
+            if pendingSpace { output.append(" ") }
+            output.append(character)
+            pendingSpace = false
+        }
+        return output
     }
 
     private func levenshteinDistance(_ source: [Character], _ target: [Character]) -> Int {
