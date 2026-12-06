@@ -5,6 +5,7 @@ import CoreGraphics
 import CoreVideo
 import CryptoKit
 import Foundation
+import FoundryCore
 import XCTest
 @testable import ShareReady
 
@@ -39,7 +40,7 @@ final class VideoBudgetTests: XCTestCase {
 
         let generator = AVAssetImageGenerator(asset: asset)
         generator.appliesPreferredTrackTransform = true
-        let frame = try generator.copyCGImage(at: CMTime(value: 6, timescale: 24), actualTime: nil)
+        let frame = try await generator.image(at: CMTime(value: 6, timescale: 24)).image
         XCTAssertGreaterThan(frame.width, 0)
         XCTAssertGreaterThan(frame.height, 0)
 
@@ -58,6 +59,8 @@ final class VideoBudgetTests: XCTestCase {
         XCTAssertTrue(reader.startReading())
         let sample = try XCTUnwrap(audioOutput.copyNextSampleBuffer())
         XCTAssertGreaterThan(CMSampleBufferGetNumSamples(sample), 0)
+        let sampleData = try XCTUnwrap(CMSampleBufferGetDataBuffer(sample))
+        XCTAssertGreaterThan(CMBlockBufferGetDataLength(sampleData), 0)
         XCTAssertEqual(SHA256.hash(data: try Data(contentsOf: source)), sourceHash)
     }
 
@@ -152,14 +155,11 @@ final class VideoBudgetTests: XCTestCase {
             }
         }
         input.markAsFinished()
-        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-            writer.finishWriting {
-                if writer.status == .completed {
-                    continuation.resume()
-                } else {
-                    continuation.resume(throwing: writer.error ?? UtilityError.invalid("Could not finish the video fixture."))
-                }
-            }
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            writer.finishWriting { continuation.resume() }
+        }
+        guard writer.status == .completed else {
+            throw writer.error ?? UtilityError.invalid("Could not finish the video fixture.")
         }
     }
 
@@ -183,7 +183,7 @@ final class VideoBudgetTests: XCTestCase {
         for index in 0..<frameCount {
             let phase = 2.0 * Double.pi * 440.0 * Double(index) / Double(sampleRate)
             var sample = UInt16(bitPattern: Int16(sin(phase) * 5000)).littleEndian
-            withUnsafeBytes(of: &sample) { data.append(contentsOf: $0) }
+            Swift.withUnsafeBytes(of: &sample) { data.append(contentsOf: $0) }
         }
         try data.write(to: url)
     }
@@ -192,11 +192,11 @@ final class VideoBudgetTests: XCTestCase {
 private extension Data {
     mutating func appendLittleEndian(_ value: UInt16) {
         var value = value.littleEndian
-        withUnsafeBytes(of: &value) { append(contentsOf: $0) }
+        Swift.withUnsafeBytes(of: &value) { append(contentsOf: $0) }
     }
 
     mutating func appendLittleEndian(_ value: UInt32) {
         var value = value.littleEndian
-        withUnsafeBytes(of: &value) { append(contentsOf: $0) }
+        Swift.withUnsafeBytes(of: &value) { append(contentsOf: $0) }
     }
 }
