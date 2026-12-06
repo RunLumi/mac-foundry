@@ -61,6 +61,13 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Next executable action: poll run `47630445194`; fix any hosted test/build failure, update the exact CI evidence, and keep PR #5 draft and unmerged.
 - Handoff: local portfolio ledger branch `codex/portfolio-execution-checkpoint`; unrelated main-worktree display-name and App Store Connect documentation edits remain unstaged and unverified.
 
+### 2026-12-06 16:02 +07:00 — Start final three app hardening slices
+- PR #5 remote head is `9fd7f147b37aa37c1bcb3777c2a9d3d85f7a1d8f`, open/draft. Hosted run `47630445194` has passed shared tests and scaffold build; it is still building all apps, with app-specific XCTest pending.
+- Local evidence on integrated source `2b6d411`: 30 shared tests passed, 14 app XCTest passed, and all 15 apps built unsigned on macOS 27.2.1 / Xcode 27.2. CI YAML parses; the new test-target discovery step is awaiting hosted execution.
+- Created isolated worktrees based on PR head `9fd7f14`: PhotoTidy synthetic scan tests, CutFast stale-temp cleanup, and QuietWeb rule-pack tests/docs. Each task has a disjoint file scope in PROGRESS.md.
+- Existing release gates remain unknown. Menu-bar visuals, Accessibility restore, audio-device output, OCR accuracy, Safari enforcement, and CutFast media fidelity/recovery are not established by current tests.
+- Next action: poll `47630445194`, then review and integrate the three remaining branches; preserve the root checkpoint branch's unrelated unstaged app-name/release-doc/test changes.
+
 ### 2026-12-06 15:59 +07:00 — Additional main-worktree edits observed
 - The checkpoint worktree now shows unstaged app project/name edits, per-app `RELEASE.md` edits, a `RasterMaskTests.swift` assertion edit, and `docs/RELEASE.md` claims about draft App Store Connect records. Some overlap with this task's topic, but the files are outside `/private/tmp/mac-foundry-pr5` and were not independently verified here.
 - No additional main-worktree files were staged, reverted, or merged. The canonical ledger and journal are the only files committed on `codex/portfolio-execution-checkpoint`; preserve all other edits.
