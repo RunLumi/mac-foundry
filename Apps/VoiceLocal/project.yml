@@ -31,8 +31,22 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  VoiceLocalTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: VoiceLocal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.voicelocal.tests
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   VoiceLocal:
     build:
       targets:
         VoiceLocal: all
+    test:
+      targets:
+        - VoiceLocalTests

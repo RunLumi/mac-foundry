@@ -6,6 +6,45 @@ import UniformTypeIdentifiers
 import FoundryCore
 import FoundryUI
 
+struct PlaybackLifecycle: Equatable {
+    private(set) var token: UUID?
+
+    var isPlaying: Bool { token != nil }
+
+    mutating func start() -> UUID {
+        let token = UUID()
+        self.token = token
+        return token
+    }
+
+    @discardableResult
+    mutating func finish(token: UUID) -> Bool {
+        guard self.token == token else { return false }
+        self.token = nil
+        return true
+    }
+
+    mutating func stop() {
+        token = nil
+    }
+}
+
+private final class AudioPlaybackDelegate: NSObject, AVAudioPlayerDelegate {
+    private let token: UUID
+    private let onFinish: @MainActor @Sendable (UUID, Bool) -> Void
+
+    init(token: UUID, onFinish: @escaping @MainActor @Sendable (UUID, Bool) -> Void) {
+        self.token = token
+        self.onFinish = onFinish
+    }
+
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        let token = token
+        let onFinish = onFinish
+        Task { @MainActor in onFinish(token, flag) }
+    }
+}
+
 @MainActor @Observable private final class TranscriptSession {
     var consent = false
     var transcript = ""
@@ -17,10 +56,12 @@ import FoundryUI
     var language = "en-US"
     var rawTranscript = ""
     var subtitle: String?
-    var playing = false
+    private var playbackLifecycle = PlaybackLifecycle()
+    var playing: Bool { playbackLifecycle.isPlaying }
     private var audioURL: URL?
     private var playbackScope: URL?
     private var player: AVAudioPlayer?
+    private var playbackDelegate: AudioPlaybackDelegate?
     private var recognition: SFSpeechRecognitionTask?
     private var recognizer: SFSpeechRecognizer?
     private var scope: URL?
@@ -99,12 +140,41 @@ import FoundryUI
                 throw UtilityError.invalid("Audio exceeds the supported size or file type.")
             }
             let device = try AVAudioPlayer(contentsOf: audioURL)
-            guard device.prepareToPlay(), device.play() else { throw UtilityError.invalid("Could not play this audio.") }
-            player = device; playing = true; status = "Playing source audio. Press Stop when finished."
+            guard device.prepareToPlay() else { throw UtilityError.invalid("Could not prepare this audio for playback.") }
+            let token = playbackLifecycle.start()
+            let delegate = AudioPlaybackDelegate(token: token) { [weak self] token, successfully in
+                self?.playbackDidFinish(token: token, successfully: successfully)
+            }
+            device.delegate = delegate
+            player = device
+            playbackDelegate = delegate
+            guard device.play() else {
+                stopPlayback()
+                throw UtilityError.invalid("Could not play this audio.")
+            }
+            status = "Playing source audio. Press Stop when finished."
         } catch { stopPlayback(); self.error = error.localizedDescription }
     }
     func stopPlayback() {
-        player?.stop(); player = nil; playbackScope?.stopAccessingSecurityScopedResource(); playbackScope = nil; playing = false
+        let activePlayer = player
+        player = nil
+        playbackDelegate = nil
+        playbackLifecycle.stop()
+        activePlayer?.delegate = nil
+        activePlayer?.stop()
+        releasePlaybackScope()
+    }
+    private func playbackDidFinish(token: UUID, successfully: Bool) {
+        guard playbackLifecycle.finish(token: token) else { return }
+        player?.delegate = nil
+        player = nil
+        playbackDelegate = nil
+        releasePlaybackScope()
+        status = successfully ? "Source audio playback finished." : "Source audio playback did not finish."
+    }
+    private func releasePlaybackScope() {
+        playbackScope?.stopAccessingSecurityScopedResource()
+        playbackScope = nil
     }
     func clear() {
         guard !busy else { return }
