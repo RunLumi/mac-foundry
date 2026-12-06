@@ -127,3 +127,17 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - PhotoTidy follows its product contract: two offset candidate frames with matching-corner marks, no deletion/checkmark implication. Three concepts were reviewed; the selected 1024 px master, ten exact catalog assets and local build were inspected. Build passes on macOS 27.2.1 / Xcode 27.2 (27B52); `CFBundleIconName=AppIcon`, ten asset renditions are present, executable SHA-256 `2ed593a051187ed3d621e5cb27f03561fc7ca477afa72f551c0cfa5aa2a6ceeb`.
 - No app logic changed and no tests were rerun. Finder/Dock/system appearance and independent design review remain outstanding for both icons; no release gate passed.
 - Next: commit the shared exporter and PhotoTidy icon slice, update exact-build release evidence, push without force, and poll hosted CI. Thirteen other icons and listing screenshots remain.
+
+
+### 2026-12-06 20:19 +07:00 — Add PhotoTidy icon and shared exporter
+- Source commit `349761e603e110749a8ab71679b49b7d17428643` adds PhotoTidy's three-concept icon exploration, selected offset photo frames, 1024 px master and macOS AppIcon set. It also extracts asset-size/catalog generation into `scripts/mac_icon_assets.py`, now shared by ArchiveFlow and PhotoTidy.
+- Both generators produce exactly ten PNGs referenced by `Contents.json`. ArchiveFlow and PhotoTidy unsigned Debug builds pass on macOS 27.2.1 / Xcode 27.2 (27B52). `CFBundleIconName=AppIcon`; each compiled `Assets.car` has ten renditions through 1024 px. Main executable hashes: ArchiveFlow `19bfd0f7021787e171845922261ba664b736c93d6f045902c1fffaf69255e845`; PhotoTidy `2ed593a051187ed3d621e5cb27f03561fc7ca477afa72f551c0cfa5aa2a6ceeb`.
+- The 1024 px masters, concept boards, size reviews and packaged 256 px AppIcon.icns outputs were inspected. Finder/Dock/system-appearance and independent human review are still missing. No app logic changed and no tests were rerun.
+- Current remote PR head remains `3660667`; source `349761e` is one commit ahead, and the API still returns GitHub `mergeable_state=dirty` despite a clean local merge-tree against main. No current-head CI run was returned.
+- Next action: push `349761e` without force, read back current PR status and CI, then complete native Finder/Dock checks and continue the other thirteen app icons. Keep all store records unsubmitted.
+
+
+### 2026-12-06 20:22 +07:00 — Record exact local icon builds
+- Source `349761e603e110749a8ab71679b49b7d17428643` is committed locally and remains one commit ahead of remote head `3660667`. Both ArchiveFlow and PhotoTidy icon asset sets build unsigned; exact commands, bundle details, sizes and executable hashes are in their RELEASE-EVIDENCE.md files.
+- `Contents.json` references ten image files for each AppIcon set; Xcode compiles ten renditions through 1024 px. The masters, concept boards, size sheets and packaged 256 px AppIcon.icns images were inspected. Finder/Dock, system appearance variants, independent design review and hard gates remain unverified.
+- Next: push source plus evidence without force, inspect PR mergeability/checks and poll any new run; keep App Store records unsubmitted. Then continue the next missing app icon.

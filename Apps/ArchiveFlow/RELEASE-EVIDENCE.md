@@ -49,3 +49,13 @@ Source commit: `347d445b7ea9bde528dc1d0aff7743f01376752b` on local `codex/pr5-sh
 - Result: build passed. `CFBundleIconName` is `AppIcon`; Xcode emitted `Contents/Resources/AppIcon.icns` and `Assets.car`. `assetutil` found 10 AppIcon renditions at 16, 32, 64, 128, 256, 512 and 1024 pixels. The asset set contains exactly 10 referenced PNGs and no orphan image files.
 - Main executable SHA-256: `19bfd0f7021787e171845922261ba664b736c93d6f045902c1fffaf69255e845`; artifact: `/private/tmp/mac-foundry-pr5/DerivedData/ArchiveFlow/Build/Products/Debug/ArchiveFlow.app/Contents/MacOS/ArchiveFlow`.
 - The selected 1024 px master, 16–1024 px review board and extracted 256 px `AppIcon.icns` were visually inspected. This is an unsigned build plus raster review; Finder/Dock/system appearance review, independent design review and every applicable release gate remain open. No tests were rerun because application logic did not change.
+
+## Shared icon exporter build — source `349761e603e110749a8ab71679b49b7d17428643`
+
+Source commit: `349761e603e110749a8ab71679b49b7d17428643` on `codex/pr5-share-ready`; remote PR head `3660667b84fd2cebb8abd4c1bd46c791d67119be` does not include it yet. Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug.
+
+- Command: `env TMPDIR=/private/tmp/mac-foundry-pr5/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-pr5/ClangModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-pr5/ClangModuleCache xcodebuild -project ArchiveFlow.xcodeproj -scheme ArchiveFlow -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-pr5/DerivedData/ArchiveFlow -packageCachePath /private/tmp/mac-foundry-pr5/PackageCache -clonedSourcePackagesDirPath /private/tmp/mac-foundry-pr5/SourcePackages CODE_SIGNING_ALLOWED=NO build` — passed.
+- `CFBundleIconName=AppIcon`; `assetutil` reports ten AppIcon renditions from 16 × 16 through 1024 × 1024. The shared exporter changed PNG encoding only; image pixels match the previously reviewed master.
+- Main executable SHA-256 remains `19bfd0f7021787e171845922261ba664b736c93d6f045902c1fffaf69255e845`; artifact: `/private/tmp/mac-foundry-pr5/DerivedData/ArchiveFlow/Build/Products/Debug/ArchiveFlow.app/Contents/MacOS/ArchiveFlow`.
+
+This is compile and asset-catalog evidence only. No tests were rerun because application logic did not change. Finder/Dock/system appearance and all release gates remain open.
