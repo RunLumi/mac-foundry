@@ -41,3 +41,7 @@ Read the [research playbook](docs/research/MAC-APP-EXCELLENCE-2026-12-06.md), [e
 ## $9.99 lifetime utility track
 
 See [market research and ranked opportunities](docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md) and [implementation status](docs/LIFETIME-UTILITY-PORTFOLIO.md). These ten separate engineering previews complement the original four professional products; they are not approved for sale. Build with the existing `scripts/foundry.py build <Name>` command. WorkspaceFlow requires separate direct-distribution and Accessibility review; QuietWeb requires a signed Safari extension.
+
+### Long-horizon Codex execution
+
+Start with [the master completion prompt](docs/execution/MASTER-PROMPT.md), then inspect the [living progress ledger](docs/execution/PROGRESS.md) and [session log](docs/execution/SESSION-LOG.md). Every execution session reconciles actual repository state, claims work, records validation and leaves a resumable handoff. Status is evidence-based, not a count of commits or planned features.

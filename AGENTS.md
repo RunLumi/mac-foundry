@@ -14,3 +14,7 @@ Outcome: independently profitable, trustworthy native professional tools. First 
 - Apply docs/RELEASE-GATES.md and record exact-build evidence in each app's RELEASE-EVIDENCE.md. Unknown applicable hard gates block release; a successful CI build alone does not pass them. Do not mark any gate passed without evidence.
 - Run swift test and the app build. Report actual results and missing checks; do not call scaffolding production-ready.
 - Prefer small PRs with real tests, benchmark evidence and clear rollback. No placeholder features marketed as working.
+
+## Long-horizon lifetime utility completion
+
+For work on the ten lifetime utilities, read [docs/execution/MASTER-PROMPT.md](docs/execution/MASTER-PROMPT.md), [docs/execution/PROGRESS.md](docs/execution/PROGRESS.md), and the latest [docs/execution/SESSION-LOG.md](docs/execution/SESSION-LOG.md) entry before beginning. Reconcile against actual Git/PR/CI state. Follow the checkpoint and ownership protocol: claim scoped work, update ledger and exact-build evidence at meaningful checkpoints and before handoff/context loss, append observed results and failures, and leave a specific next executable action. No false completion, repeated planning in place of implementation, or unverified release claims. The lead integrates at most five concurrent workers and preserves unrelated work. Existing DESIGN.md, SECURITY.md and hard release gates remain authoritative.
