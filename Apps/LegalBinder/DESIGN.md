@@ -24,7 +24,7 @@ Primary object: the actual exhibit page and its place in an ordered case. Defaul
 
 Commands: Add Exhibits, Move Up/Down, Find, Next/Previous Finding, Export Plan, Show/Hide Review Ledger. All high-frequency commands discoverable from a menu. Drawing is not the sole path for masks; provide accessible numeric geometry or equivalent commands and test them. Do not reuse standard delete shortcuts to remove original files. Reorder, remove references and edit numbering are reversible; export must name the actual output.
 
-**Identity:** stacked paper with a single indexed folio tab, ink-blue/stone accents (root palette). Use clear, restrained text, tabular numbers, and an unambiguous unredacted/experimental status. No faux legal stamps, gold seals, or claims of court approval.
+**Identity:** stacked paper with a single indexed folio tab, ink-blue/stone accents (root palette). The App Store icon uses this indexed-exhibit motif; see [brand/ICON.md](brand/ICON.md). Use clear, restrained text, tabular numbers, and an unambiguous unredacted/experimental status. No faux legal stamps, gold seals, or claims of court approval.
 
 **Acceptance:** synthetic multi-file cases with missing, duplicate, rotated, locked and scanned pages; expected order/Bates continuity/bookmarks; original hashes unchanged; cancellation and recovery; explicit unredacted export state; keyboard-only reordering and review. For masking, adversarial fixtures must test hidden objects, transforms, pixel coverage, original-text removal, metadata and independent reinspection. Do not ship secure-redaction claims until domain and security review. No real client evidence during preview testing.
 

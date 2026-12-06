@@ -1,0 +1,21 @@
+# LegalBinder icon
+
+## Concepts reviewed
+
+1. **Indexed exhibit stack:** offset paper sheets with one clear blue index tab. It communicates ordered evidence without using legal stamps or suggesting a court endorsement.
+2. **Single folio tab:** one page with a prominent index marker. It is simple, but less clearly signals a binder or ordered packet.
+3. **Corner folio:** a page corner and side tab establish a document object, but the folded corner reads like a generic file.
+
+Selected: **Indexed exhibit stack**. The paper stack and single tab remain distinguishable at 16 px. The icon makes no claim about secure redaction, legal compliance, court approval or review completion. `icon-concepts.png` compares the silhouettes; `legalbinder-icon-master.png` is the selected 1024 × 1024 source export.
+
+## Source and export
+
+- Editable source: `render_icon.py`, using procedural shapes with Pillow. Shared macOS size/catalog export is in `scripts/mac_icon_assets.py`.
+- Rebuild from the repository root: `python3 Apps/LegalBinder/brand/render_icon.py`.
+- The renderer writes the App Store master and ten macOS AppIcon sizes to `Resources/Assets.xcassets/AppIcon.appiconset`.
+- Pillow is a design-time dependency only; it is not shipped with the app. No third-party art, font or trademark is used.
+- `icon-size-review.png` covers 16, 32, 64, 128, 256, 512 and 1024 px; sizes above 128 px are downsampled for the comparison board.
+
+## Review status
+
+The selected master is RGB, 1024 × 1024, square and text-free. The concept board and size review were visually inspected. XcodeGen, asset catalog compilation, actual Finder/Dock/application-switcher rendering, macOS 15+ behavior, dark/clear/tinted variants and independent review remain open. The icon does not establish PDF safety, evidence accuracy or any redaction guarantee.
