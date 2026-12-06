@@ -20,7 +20,7 @@ Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS run
 | G14 | unknown | Pending exact-build validation |
 | G15 | unknown | Pending exact-build validation |
 
-Primary acceptance: Use synthetic PNG/JPEG/HEIC fixtures, check output decoding, exact byte budget and source hashes. Test alpha, orientation, corrupted and oversized inputs, and existing destination refusal.
+Primary acceptance: Use synthetic image, PDF and video fixtures. Independently check image decoding/orientation; every PDF page's appearance and geometry; video playback, audio and duration; exact byte budgets; and unchanged source hashes. Test alpha, malformed and oversized inputs, cancellation, crash recovery and existing-destination refusal. Current PDF and video readbacks do not establish those independent checks; keep G03, G08 and G11 unknown.
 
 Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.
 

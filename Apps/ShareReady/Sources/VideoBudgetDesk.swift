@@ -82,7 +82,7 @@ struct VideoBudgetDesk: View {
             if let result = job.result {
                 GroupBox("Output readback") {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(result.data.count, format: .byteCount(style: .file)).font(.largeTitle)
+                        Text(Int64(result.data.count), format: .byteCount(style: .file)).font(.largeTitle)
                         Text("\(result.duration, format: .number.precision(.fractionLength(2))) seconds · \(result.preset) preset")
                         Text("Original: \(result.originalBytes.formatted(.byteCount(style: .file)))")
                         Button("Save new MP4…") {

@@ -81,43 +81,116 @@ struct PDFDesk: View {
     @State private var budget = 2_000_000
     @State private var consent = false
     @State private var saved: URL?
+
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Fit a PDF to a byte limit").font(.title2.weight(.semibold))
-            ProductNotice("Creates a lossy image-only PDF. Text selection, links, forms, signatures, annotations and accessibility structure may be lost. Not redaction, not suitable for records requiring original fidelity.")
-            HStack {
-                Button("Choose PDF", systemImage: "doc") {
-                    if let url = UtilityPicker.files([.pdf]).first { input = url; job.reset(); saved = nil; consent = false }
-                }.disabled(job.busy)
-                Text(input?.lastPathComponent ?? "No PDF selected").textSelection(.enabled)
-                Spacer()
-                Picker("Limit", selection: $budget) {
-                    Text("500 KB").tag(500_000); Text("2 MB").tag(2_000_000); Text("5 MB").tag(5_000_000); Text("10 MB").tag(10_000_000)
-                }.fixedSize().disabled(job.busy).onChange(of: budget) { _, _ in job.reset(); saved = nil }
-            }
-            Toggle("I accept an image-only derivative and will check every page.", isOn: $consent).disabled(job.busy)
-            Button("Compress PDF") {
-                guard let input else { return }
-                let limit = budget; saved = nil
-                job.run("Rendering and encoding each page…") { try PDFBudget.compress(input, limit: limit) }
-            }.buttonStyle(.borderedProminent).disabled(input == nil || !consent || job.busy)
-            if let result = job.result {
-                GroupBox("Output readback") {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(result.data.count, format: .byteCount(style: .file)).font(.largeTitle).monospacedDigit()
-                        Text("\(result.pages) pages · render target \(result.dpi) dpi (large pages capped)")
-                        Text("Original: \(result.originalBytes.formatted(.byteCount(style: .file))) · within selected byte limit")
-                        Button("Save image-only PDF…") {
-                            guard let destination = UtilityPicker.destination("ShareReady-raster.pdf", type: .pdf) else { return }
-                            do { try LocalFiles.exportNew(result.data, to: destination); saved = destination }
-                            catch { job.error = error.localizedDescription }
-                        }.disabled(!consent)
-                        if let saved { Button("Reveal PDF for review") { UtilityPicker.reveal(saved) } }
-                    }.padding(8).frame(maxWidth: .infinity, alignment: .leading)
-                }
-            }
+            heading
+            fileAndBudgetControls
+            fidelityConsent
+            compressButton
+            outputReadback
             Spacer()
             UtilityJobStatus(job)
         }.padding(20).onDisappear { job.cancel() }
+    }
+
+    private var heading: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Fit a PDF to a byte limit").font(.title2.weight(.semibold))
+            ProductNotice("Creates a lossy image-only PDF. Text selection, links, forms, signatures, annotations and accessibility structure may be lost. Not redaction, not suitable for records requiring original fidelity.")
+        }
+    }
+
+    private var fileAndBudgetControls: some View {
+        HStack {
+            Button("Choose PDF", systemImage: "doc", action: choosePDF).disabled(job.busy)
+            Text(input?.lastPathComponent ?? "No PDF selected").textSelection(.enabled)
+            Spacer()
+            budgetPicker
+        }
+    }
+
+    private var budgetPicker: some View {
+        Picker("Limit", selection: $budget) {
+            Text("500 KB").tag(500_000)
+            Text("2 MB").tag(2_000_000)
+            Text("5 MB").tag(5_000_000)
+            Text("10 MB").tag(10_000_000)
+        }
+        .fixedSize()
+        .disabled(job.busy)
+        .onChange(of: budget) { _, _ in invalidateOutput() }
+    }
+
+    private var fidelityConsent: some View {
+        Toggle("I accept an image-only derivative and will check every page.", isOn: $consent)
+            .disabled(job.busy)
+    }
+
+    private var compressButton: some View {
+        Button("Compress PDF", action: startCompression)
+            .buttonStyle(.borderedProminent)
+            .disabled(input == nil || !consent || job.busy)
+    }
+
+    @ViewBuilder private var outputReadback: some View {
+        if let result = job.result {
+            PDFReadback(result: result, saved: saved, canSave: consent,
+                        onSave: { save(result) }, onReveal: revealSavedPDF)
+        }
+    }
+
+    private func choosePDF() {
+        guard let url = UtilityPicker.files([.pdf]).first else { return }
+        input = url
+        invalidateOutput()
+        consent = false
+    }
+
+    private func startCompression() {
+        guard let input else { return }
+        let selectedBudget = budget
+        saved = nil
+        job.run("Rendering and encoding each page…") {
+            try PDFBudget.compress(input, limit: selectedBudget)
+        }
+    }
+
+    private func invalidateOutput() {
+        job.reset()
+        saved = nil
+    }
+
+    private func save(_ result: PDFBudgetResult) {
+        guard let destination = UtilityPicker.destination("ShareReady-raster.pdf", type: .pdf) else { return }
+        do { try LocalFiles.exportNew(result.data, to: destination); saved = destination }
+        catch { job.error = error.localizedDescription }
+    }
+
+    private func revealSavedPDF() {
+        guard let saved else { return }
+        UtilityPicker.reveal(saved)
+    }
+}
+
+private struct PDFReadback: View {
+    let result: PDFBudgetResult
+    let saved: URL?
+    let canSave: Bool
+    let onSave: () -> Void
+    let onReveal: () -> Void
+
+    var body: some View {
+        GroupBox("Output readback") {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(Int64(result.data.count), format: .byteCount(style: .file)).font(.largeTitle).monospacedDigit()
+                Text("\(result.pages) pages · render target \(result.dpi) dpi (large pages capped)")
+                Text("Original: \(result.originalBytes.formatted(.byteCount(style: .file))) · within selected byte limit")
+                Button("Save image-only PDF…", action: onSave).disabled(!canSave)
+                if saved != nil { Button("Reveal PDF for review", action: onReveal) }
+            }
+            .padding(8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 }

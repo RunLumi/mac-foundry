@@ -6,7 +6,7 @@ Track: $9.99 lifetime consumer utilities; engineering preview, no billing or rel
 Create a new JPEG that fits an explicit upload or attachment budget. Target ordinary Mac users with a high-intent, occasional need. Validate willingness to pay against built-in/free substitutes before broadening scope.
 
 ## Current source scope
-Image-to-JPEG, image-only PDF (up to 30 pages) and lossy short MP4 (up to 5 minutes) compression with actual output byte limit and basic readback. PDF loses interactive/text structures; not redaction. Video presets may fail to meet limit; no partial video accepted based on duration check. Temporary files removed on normal completion, abrupt recovery pending.
+Image-to-JPEG, image-only PDF (1–30 pages) and lossy MP4 (up to 5 minutes; source capped at 512 MiB) attempt a selected byte limit. JPEG is decoded after encoding; PDF readback checks only reopen and page count; video readback checks size, duration and presence of a video track. PDF page appearance and geometry, video playback and audio are not independently verified. PDF/video output previews are not shown before saving. Temporary video files are removed on normal completion; force-quit recovery is unverified. No batch workflow.
 
 ## Acceptance
 Verify image quality/orientation, PDF page appearance/geometry and video playback/audio/duration independently; exact byte budget and unchanged source for each; test permission, disk and cancellation.
