@@ -54,7 +54,10 @@ def valid_hex(value, length):
 
 def digest(path):
     with Path(path).open("rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
+        hasher = hashlib.sha256()
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            hasher.update(chunk)
+        return hasher.hexdigest()
 
 def candidate(spec, app, commit, fingerprint, version, build):
     if app not in spec["apps"] or not spec["apps"][app]["commercial"]:
@@ -148,7 +151,7 @@ def evaluate(spec, record, commit, fingerprint):
                 errors.append(f"Invalid defect classification: {item['id']}")
             elif item["severity"] in ("critical", "high") and item["state"] != "resolved":
                 errors.append(f"Unresolved {item['severity']} defect: {item['id']}")
-            if item["state"] == "resolved" and (not refs(item.get("evidence")) or not same_identity(item, commit, fingerprint)):
+            if item.get("state") == "resolved" and (not refs(item.get("evidence")) or not same_identity(item, commit, fingerprint)):
                 errors.append(f"Missing exact-candidate resolution evidence: {item['id']}")
     # Never publish a score before all prerequisite gates/cases/defect checks pass.
     if errors:
@@ -271,6 +274,7 @@ def native(spec, app, action, requested):
                 # JSON quoting of these simple static ASCII English selectors is also valid Swift.
                 return json.dumps(s, ensure_ascii=False)
             config.write_text("enum QAConfig {\n"
+                + f"    static let appName = {string(name)}\n"
                 + f"    static let control = {string(smoke['control'])}\n"
                 + "    static let disabled: [String] = [" + ", ".join(map(string, smoke["disabled"])) + "]\n"
                 + f"    static let picker = {str(smoke['picker']).lower()}\n"
