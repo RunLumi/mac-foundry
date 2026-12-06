@@ -23,3 +23,8 @@ Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS run
 Primary acceptance: Scan synthetic exact and near-duplicate fixtures; only identical bytes group. Symlinks excluded, no source mutation, duplicate groups and byte counts match independent hashes.
 
 Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.
+
+## Current revision
+Exact byte duplicates plus separate, bounded dHash visual candidate pairs with in-memory thumbnails (up to 1,000 images, 500 displayed pairs). Similarity is heuristic, not a deletion recommendation. No Photos library changes or automated deletion.
+Required evidence: Test exact and perceptual candidates on a labeled image corpus, measure false matches, skipped files and source hashes; review thumbnail orientation and accessibility.
+No exact-build gate is upgraded by this source change.

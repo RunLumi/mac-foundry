@@ -6,9 +6,9 @@ Track: $9.99 lifetime consumer utilities; engineering preview, no billing or rel
 Locate the largest ordinary files inside an explicitly selected folder. Target ordinary Mac users with a high-intent, occasional need. Validate willingness to pay against built-in/free substitutes before broadening scope.
 
 ## Current source scope
-Logical sizes, not allocated/reclaimable disk bytes. No Full Disk Access, system-data analysis, cache removal, package interiors or deletion. Scan refuses partial/oversized scope; results are a snapshot.
+Selected-folder logical-size analysis with file-extension summary, size/type filters and explicit CSV export. No automatic deletion, allocated-space or recoverable-space claim. Paths in CSV are sensitive; export only on request.
 
 ## Acceptance
-Compare ranked sizes to synthetic fixtures including hidden files and links; check ordering, cancellation and source hashes; do not present summed bytes as recoverable disk space.
+Compare counts, byte sums and filtering to independent synthetic fixtures; inspect CSV escaping and formula-injection handling; test large scopes.
 
 First launch gate: 100 organic paid purchases in 30 days is a provisional target, not an estimate. Test qualified demo traffic and paid intent before shipping; record refunds, conversion and support. No payment collection until approved.

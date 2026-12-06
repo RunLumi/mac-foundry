@@ -11,3 +11,7 @@ Inherits [root DESIGN](../../DESIGN.md) and [security](../../docs/SECURITY.md). 
 - Evidence: Use synthetic PNG/JPEG/HEIC fixtures, check output decoding, exact byte budget and source hashes. Test alpha, orientation, corrupted and oversized inputs, and existing destination refusal. Test light/dark, VoiceOver, keyboard, window resize, focus, cancellation and actual memory/latency on real Mac before release.
 
 Icon alternatives, final visual assets, localized String Catalogs and captured runtime design review remain outstanding. No visual acceptance claimed.
+
+## Feature-completion revision
+Image-to-JPEG, image-only PDF (up to 30 pages) and lossy short MP4 (up to 5 minutes) compression with actual output byte limit and basic readback. PDF loses interactive/text structures; not redaction. Video presets may fail to meet limit; no partial video accepted based on duration check. Temporary files removed on normal completion, abrupt recovery pending.
+Acceptance: Verify image quality/orientation, PDF page appearance/geometry and video playback/audio/duration independently; exact byte budget and unchanged source for each; test permission, disk and cancellation.

@@ -23,3 +23,8 @@ Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS run
 Primary acceptance: Create a ZIP from two synthetic files; independently run unzip -t and compare extracted bytes. Reject duplicate names, malformed directory and oversized input; confirm originals and existing destinations unchanged.
 
 Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.
+
+## Current revision
+Bounded ZIP32 STORE/DEFLATE creation, central directory preview and CRC-checked extraction of flat regular files into a new folder. Rejects path traversal, nested paths, special files, duplicate names, encrypted/unsupported entries, oversized expanded data. No RAR/7z, ZIP64, directory archives, encryption or claims of untrusted archive safety beyond these checks.
+Required evidence: Test with independent unzip, corrupt CRCs, traversal, symlinks, ambiguous Unicode names and expanded-size caps; verify no overwrite and cancellation.
+No exact-build gate is upgraded by this source change.

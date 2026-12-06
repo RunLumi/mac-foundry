@@ -64,7 +64,11 @@ private enum ImageBudget {
     }
 }
 @main struct ShareReadyApp: App {
-    var body: some Scene { WindowGroup { CompressionDesk().frame(minWidth: 680, minHeight: 480) }.defaultSize(width: 880, height: 620) }
+    var body: some Scene { WindowGroup { TabView {
+            CompressionDesk().tabItem { Label("Image", systemImage: "photo") }
+            PDFDesk().tabItem { Label("PDF", systemImage: "doc") }
+            VideoBudgetDesk().tabItem { Label("Video", systemImage: "film") }
+        }.frame(minWidth: 680, minHeight: 480) }.defaultSize(width: 880, height: 620) }
 }
 struct CompressionDesk: View {
     @State private var job = UtilityJob<CompressedImage>()

@@ -6,9 +6,9 @@ Track: $9.99 lifetime consumer utilities; engineering preview, no billing or rel
 Create a new JPEG that fits an explicit upload or attachment budget. Target ordinary Mac users with a high-intent, occasional need. Validate willingness to pay against built-in/free substitutes before broadening scope.
 
 ## Current source scope
-Still image to JPEG only (lossy); max input 64 MiB, 40 megapixels; output downsampled as needed, transparency not preserved. PDF/video conversion, bulk processing and metadata stripping assurance not implemented. Not a lossless transform.
+Image-to-JPEG, image-only PDF (up to 30 pages) and lossy short MP4 (up to 5 minutes) compression with actual output byte limit and basic readback. PDF loses interactive/text structures; not redaction. Video presets may fail to meet limit; no partial video accepted based on duration check. Temporary files removed on normal completion, abrupt recovery pending.
 
 ## Acceptance
-Use synthetic PNG/JPEG/HEIC fixtures, check output decoding, exact byte budget and source hashes. Test alpha, orientation, corrupted and oversized inputs, and existing destination refusal.
+Verify image quality/orientation, PDF page appearance/geometry and video playback/audio/duration independently; exact byte budget and unchanged source for each; test permission, disk and cancellation.
 
 First launch gate: 100 organic paid purchases in 30 days is a provisional target, not an estimate. Test qualified demo traffic and paid intent before shipping; record refunds, conversion and support. No payment collection until approved.
