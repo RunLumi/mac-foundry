@@ -1,6 +1,8 @@
 # ShareReady release evidence
 
-Local source commit `2b6d411ce0481113b59c5da2529bdf9b561ca08a`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52). Unsigned Debug build; `swift test` passed 30 tests and all 15 app targets built. No ShareReady-specific PDF/video fixtures were run. The app launched at the same ShareReady source revision, but Screen Recording capture failed for both the window and bounded region; no screenshot or visual acceptance is available.
+Current local source commit `2efda127616e009c3d874bc741841dbbdce0ef07`; Apple Silicon Mac mini, macOS 27.2.1 (26B131), Xcode 27.2 (27B52). On this source, `swift test` passed 30 tests, the ShareReady XCTest target passed 2 tests, and an unsigned Debug build of ShareReady passed. The synthetic PDF tests verify output reopen, two-page count, media-box geometry, byte ceiling and unchanged source hash; malformed input is rejected. They do not compare each rendered output page with the source or establish PDF fidelity.
+
+Earlier portfolio validation remains recorded for source commit `2b6d411ce0481113b59c5da2529bdf9b561ca08a`: all 15 apps built unsigned and 14 app-specific tests across four apps passed. Hosted CI at run `47630445194` passed on its then-current PR head, before this PDF preview change; this new commit has not yet received hosted CI. No screenshot or human visual review of this new preview was obtained. A prior capture attempt on the same host failed for both the ShareReady window and a bounded screen region; no visual acceptance is claimed.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -20,7 +22,7 @@ Local source commit `2b6d411ce0481113b59c5da2529bdf9b561ca08a`; Apple Silicon Ma
 | G14 | unknown | Pending exact-build validation |
 | G15 | unknown | Pending exact-build validation |
 
-Primary acceptance: Use synthetic image, PDF and video fixtures. Independently check image decoding/orientation; every PDF page's appearance and geometry; video playback, audio and duration; exact byte budgets; and unchanged source hashes. Test alpha, malformed and oversized inputs, cancellation, crash recovery and existing-destination refusal. Current PDF and video readbacks do not establish those independent checks; keep G03, G08 and G11 unknown.
+Primary acceptance: Use synthetic image, PDF and video fixtures. Independently check image decoding/orientation; every PDF page's appearance against the source and geometry; video playback, audio and duration; exact byte budgets; and unchanged source hashes. Test alpha, malformed and oversized inputs, cancellation, crash recovery and existing-destination refusal. The PDF preview plus synthetic structural checks do not establish page-render fidelity; no video preview/tests or crash-recovery checks were added here. Keep all hard gates unknown, including G03, G08 and G11.
 
 Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.
 
