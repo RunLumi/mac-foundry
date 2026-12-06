@@ -238,6 +238,7 @@ struct ClipDesk: View {
                 Spacer()
                 Toggle("Capture for 15 min", isOn: captureBinding)
                     .toggleStyle(.switch)
+                    .accessibilityIdentifier("clip.captureToggle")
                 Button("Clear history", role: .destructive) { history.clearHistory() }
                     .disabled(history.clips.isEmpty)
             }

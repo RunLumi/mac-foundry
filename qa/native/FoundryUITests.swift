@@ -11,7 +11,7 @@ final class FoundryUITests: XCTestCase {
         app.launch()
         app.activate()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), "Application did not become foreground")
-        XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 15), "No native application window; app state: \(app.state.rawValue)")
+        XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 15), "No native application window; app state: \(app.state.rawValue); UI: \(app.debugDescription)")
         return app
     }
 
@@ -102,8 +102,14 @@ final class FoundryUITests: XCTestCase {
         scan.click()
         XCTAssertTrue(app.buttons["Cancel"].firstMatch.waitForExistence(timeout: 10))
         app.typeKey("g", modifierFlags: [.command, .shift])
-        app.typeText(root.path)
-        app.typeKey(XCUIKeyboardKey.return.rawValue, modifierFlags: [])
+        let pathField = app.textFields.firstMatch
+        XCTAssertTrue(pathField.waitForExistence(timeout: 5), "Go to Folder path field missing. UI: \(app.debugDescription)")
+        pathField.click()
+        pathField.typeKey("a", modifierFlags: [.command])
+        pathField.typeText(root.path)
+        XCTAssertTrue((pathField.value as? String)?.contains(root.lastPathComponent) == true,
+                      "Go to Folder field did not accept the synthetic path. UI: \(app.debugDescription)")
+        pathField.typeKey(XCUIKeyboardKey.return.rawValue, modifierFlags: [])
         // Native open panel prompt can vary between these app implementations.
         let open = app.buttons["Open"].firstMatch
         let choose = app.buttons["Choose"].firstMatch
@@ -111,7 +117,7 @@ final class FoundryUITests: XCTestCase {
         else if choose.waitForExistence(timeout: 5) && choose.isEnabled { choose.click() }
         else { XCTFail("No enabled folder confirmation in native picker"); return }
         let selectedFolder = element(root.lastPathComponent, in: app)
-        XCTAssertTrue(selectedFolder.waitForExistence(timeout: 10), "The app did not show the selected synthetic fixture folder")
+        XCTAssertTrue(selectedFolder.waitForExistence(timeout: 10), "The app did not show the selected synthetic fixture folder. UI: \(app.debugDescription)")
         capture("native-synthetic-folder-selected", app: app)
         let expected = isPhoto ? "2 matching files" : "large-qa.bin"
         let expectedResult = element(expected, in: app)
