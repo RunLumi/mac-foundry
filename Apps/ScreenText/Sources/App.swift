@@ -7,8 +7,11 @@ import FoundryCore
 import FoundryUI
 
 private enum ScreenshotOCR {
-    static func recognize(_ url: URL) throws -> String {
-        let bytes = try BatchFiles.readBounded(url, maximum: 64 * 1024 * 1024)
+    static func recognize(_ url: URL, language: String) throws -> String {
+        try recognize(try BatchFiles.readBounded(url, maximum: 64 * 1024 * 1024), language: language)
+    }
+    static func recognize(_ bytes: Data, language: String) throws -> String {
+        guard bytes.count <= 64 * 1024 * 1024 else { throw UtilityError.invalid("Image exceeds 64 MiB.") }
         guard let source = CGImageSourceCreateWithData(bytes as CFData, nil),
               CGImageSourceGetCount(source) == 1,
               let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
@@ -26,7 +29,13 @@ private enum ScreenshotOCR {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = true
-        request.automaticallyDetectsLanguage = true
+        if language.isEmpty { request.automaticallyDetectsLanguage = true }
+        else {
+            guard try request.supportedRecognitionLanguages().contains(language) else {
+                throw UtilityError.invalid("Language unavailable on this macOS version. Try Auto.")
+            }
+            request.recognitionLanguages = [language]
+        }
         try VNImageRequestHandler(cgImage: image).perform([request])
         try Task.checkCancellation()
         return (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
@@ -39,6 +48,7 @@ struct OCRDesk: View {
     @State private var job = UtilityJob<String>()
     @State private var filename = ""
     @State private var text = ""
+    @State private var language = ""
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
@@ -50,10 +60,27 @@ struct OCRDesk: View {
                 Button("Open image", systemImage: "photo") {
                     guard let file = UtilityPicker.files([.image]).first else { return }
                     filename = file.lastPathComponent; text = ""
-                    job.run("Recognizing text locally…") { try ScreenshotOCR.recognize(file) }
+                    let locale = language
+                    job.run("Recognizing text locally…") { try ScreenshotOCR.recognize(file, language: locale) }
                 }.keyboardShortcut("o", modifiers: .command).buttonStyle(.borderedProminent).disabled(job.busy)
+                Button("Paste screenshot", systemImage: "clipboard") {
+                    let board = NSPasteboard.general, count = NSPasteboard.general.changeCount
+                    guard let data = board.data(forType: .png) ?? board.data(forType: .tiff),
+                          data.count <= 64 * 1024 * 1024, board.changeCount == count else {
+                        job.error = "No stable PNG or TIFF image under 64 MiB in clipboard."; return
+                    }
+                    filename = "Clipboard image"; text = ""
+                    let locale = language
+                    job.run("Recognizing pasted screenshot…") { try ScreenshotOCR.recognize(data, language: locale) }
+                }.keyboardShortcut("v", modifiers: [.command, .shift]).disabled(job.busy)
+                Button("Clear") { filename = ""; text = ""; job.reset() }.disabled(job.busy)
             }
-            ProductNotice("Use macOS screenshot shortcuts to capture a region, then choose the saved image. OCR can make mistakes; review the output. Nothing is uploaded.")
+            Picker("Recognition language", selection: $language) {
+                Text("Auto").tag(""); Text("English").tag("en-US"); Text("Vietnamese").tag("vi-VN")
+                Text("Japanese").tag("ja-JP"); Text("Simplified Chinese").tag("zh-Hans")
+                Text("French").tag("fr-FR"); Text("German").tag("de-DE"); Text("Spanish").tag("es-ES")
+            }.frame(maxWidth: 280).disabled(job.busy)
+            ProductNotice("Control–Shift–Command–4 copies a macOS screen region. Then choose Paste screenshot. No background capture. Language applies to the next recognition. Review OCR before using it.")
             if job.busy {
                 ContentUnavailableView("Reading image", systemImage: "text.viewfinder", description: Text("Cancellation takes effect after the current Vision operation."))
             } else if job.result != nil {
