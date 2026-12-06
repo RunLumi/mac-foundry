@@ -6,11 +6,12 @@ import UniformTypeIdentifiers
 import FoundryCore
 import FoundryUI
 
-private struct VideoBudgetResult: Sendable {
+struct VideoBudgetResult: Sendable {
     let data: Data
     let originalBytes: Int
     let duration: Double
     let preset: String
+    let sourceHadAudio: Bool
     let preview: VideoPreviewLease
 }
 
@@ -85,7 +86,7 @@ final class VideoPreviewLease: @unchecked Sendable {
     deinit { _ = remove() }
 }
 
-private enum VideoBudget {
+enum VideoBudget {
     static func compress(_ url: URL, limit: Int) async throws -> VideoBudgetResult {
         let granted = url.startAccessingSecurityScopedResource()
         defer { if granted { url.stopAccessingSecurityScopedResource() } }
@@ -95,8 +96,9 @@ private enum VideoBudget {
         }
         let asset = AVURLAsset(url: url)
         let duration = try await asset.load(.duration).seconds
-        guard duration.isFinite, duration > 0, duration <= 300,
-              !(try await asset.loadTracks(withMediaType: .video)).isEmpty else {
+        let sourceVideoTracks = try await asset.loadTracks(withMediaType: .video)
+        let sourceAudioTracks = try await asset.loadTracks(withMediaType: .audio)
+        guard duration.isFinite, duration > 0, duration <= 300, !sourceVideoTracks.isEmpty else {
             throw UtilityError.invalid("Choose a readable video of at most five minutes.")
         }
         let root = try VideoPreviewLease.makeDirectory()
@@ -120,8 +122,11 @@ private enum VideoBudget {
             try Task.checkCancellation()
             let result = AVURLAsset(url: output)
             let actual = try await result.load(.duration).seconds
-            let resultTracks = try await result.loadTracks(withMediaType: .video)
-            guard actual.isFinite, abs(actual - duration) < max(0.15, duration * 0.005), !resultTracks.isEmpty,
+            let resultVideoTracks = try await result.loadTracks(withMediaType: .video)
+            let resultAudioTracks = try await result.loadTracks(withMediaType: .audio)
+            let audioRetained = sourceAudioTracks.isEmpty || !resultAudioTracks.isEmpty
+            guard actual.isFinite, abs(actual - duration) < max(0.15, duration * 0.005),
+                  !resultVideoTracks.isEmpty, audioRetained,
                   let size = try output.resourceValues(forKeys: [.fileSizeKey]).fileSize, size <= limit else {
                 try? FileManager.default.removeItem(at: output)
                 continue
@@ -130,7 +135,7 @@ private enum VideoBudget {
             try Task.checkCancellation()
             let preview = VideoPreviewLease(directory: root, fileURL: output)
             preserveRoot = true
-            return VideoBudgetResult(data: data, originalBytes: bytes, duration: actual, preset: preset.1, preview: preview)
+            return VideoBudgetResult(data: data, originalBytes: bytes, duration: actual, preset: preset.1, sourceHadAudio: !sourceAudioTracks.isEmpty, preview: preview)
         }
         throw UtilityError.invalid("Could not produce a complete MP4 under this limit. Choose a shorter source or larger budget.")
     }
@@ -148,7 +153,7 @@ struct VideoBudgetDesk: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Fit a video attachment").font(.title2.weight(.semibold))
-            ProductNotice("Lossy MP4 export; up to five minutes and 512 MiB input. Attempts supported presets and refuses outputs outside the byte budget or with materially shorter duration. Use playback controls to review picture and sound before saving. Readback checks size, duration and video-track presence; it does not certify fidelity.")
+            ProductNotice("Lossy MP4 export; up to five minutes and 512 MiB input. Attempts supported presets and refuses outputs outside the byte budget or with materially shorter duration. Readback checks the byte limit, duration, a video track and retention of any source audio track. Use playback controls to review picture and sound before saving; no automated check certifies fidelity.")
             HStack {
                 Button("Choose video", systemImage: "film") {
                     if let url = UtilityPicker.files([.movie]).first {
@@ -176,8 +181,12 @@ struct VideoBudgetDesk: View {
                                 .frame(minHeight: 180, idealHeight: 240, maxHeight: 300)
                                 .accessibilityLabel("Compressed video preview")
                         }
-                        Text("Play the preview to check picture and sound before sharing.")
+                        Text(result.sourceHadAudio
+                            ? "Play the preview to check picture and sound before sharing."
+                            : "Play the preview to check the picture before sharing.")
                             .font(.callout).foregroundStyle(.secondary)
+                        if result.sourceHadAudio { Text("Audio track retained · listen before sharing.").font(.callout).foregroundStyle(.secondary) }
+                        if result.sourceHadAudio { Text("Source audio track retained · listen before sharing.").font(.callout).foregroundStyle(.secondary) }
                         Text(Int64(result.data.count), format: .byteCount(style: .file)).font(.largeTitle)
                         Text("\(result.duration, format: .number.precision(.fractionLength(2))) seconds · \(result.preset) preset")
                         Text("Original: \(result.originalBytes.formatted(.byteCount(style: .file)))")
