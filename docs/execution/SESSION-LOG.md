@@ -80,3 +80,22 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Hosted CI passed shared tests, scaffold build, all 15 app builds and app-specific tests on macOS 15 / Xcode 16.4. It is engineering evidence only; no hard release gate was passed.
 - Updated all ten utility evidence files, the portfolio and the latest-reconciliation ledger to point to this run. The follow-up checkpoint changes documentation only; app source and the previously tested exact local builds are unchanged.
 - Next action: continue once the App Store API Issuer ID is supplied or Browser access is funded; then establish Mac App Store signing/provisioning, complete metadata and product-specific gates. Keep app records unsubmitted.
+
+
+### 2026-12-06 19:21 +07:00 — Claim AF-ICON-01
+- Owner: Codex lead. Worktree `/private/tmp/mac-foundry-pr5`, branch `codex/pr5-share-ready`, starting HEAD `8bd605a624567725fe0809237aeede43addb31f4`; main checkout remains untouched.
+- Scope: create three original ArchiveFlow icon silhouettes, select one, preserve editable source/provenance, export the 1024 px master plus macOS asset-catalog variants, and inspect small/large previews. Product contract: archive workbench; selected direction should communicate a sealed archive with a zipper line.
+- Current release evidence: all 15 app icons/store listings are absent from the repository; all 15 apps have 15/15 release gates unknown. ArchiveFlow's app icon is an unimplemented concept, not an asset. Do not claim visual or App Store acceptance without rendered artifact review.
+- Hosted PR run `47647888700` is live: all app builds passed; app-specific tests are still running. This work is independent of that run.
+- Next action: create the three concept source shapes and icon master, render variants using a reproducible local process, integrate the asset catalog and app icon build setting, then check the built app resources. Do not submit or sign without a valid identity and cleared release gates.
+
+
+### 2026-12-06 19:36 +07:00 — Integrate ArchiveFlow App Store icon
+- Owner: Codex lead. Worktree `/private/tmp/mac-foundry-pr5`, branch `codex/pr5-share-ready`, starting HEAD `8bd605a624567725fe0809237aeede43addb31f4`; separate main checkout left untouched.
+- Created three silhouettes (sealed zipper pouch, bundled sheets, archive case) and selected the sealed pouch from the ArchiveFlow design direction. Editable Pillow 12.3.0 renderer, concept board, 1024 × 1024 RGB master, seven-size review and macOS `AppIcon.appiconset` are in `Apps/ArchiveFlow/brand/` and `Resources/Assets.xcassets/`. The app target names `AppIcon` in XcodeGen.
+- Build attempts: `python3 scripts/foundry.py build ArchiveFlow` first failed before compilation because the sandbox could not access the host's shared SwiftPM/Clang caches. Re-ran the unsigned Debug build with Xcode using worktree DerivedData/cache paths and approved cache access; build succeeded on macOS 27.2.1 / Xcode 27.2 (27B52).
+- Built bundle verification: `CFBundleIconName=AppIcon`; `Assets.car` contains 10 icon renditions at 16, 32, 64, 128, 256, 512 and 1024 px; `Contents/Resources/AppIcon.icns` exists and the extracted 256 px image was visually inspected. Main executable SHA-256: `19bfd0f7021787e171845922261ba664b736c93d6f045902c1fffaf69255e845`.
+- Export cleanup: a first renderer run left six obsolete, unreferenced PNGs after the filename scheme changed. Updated the renderer to replace its own generated PNGs before export; the final asset catalog has exactly 10 PNGs and all 10 are referenced once by `Contents.json`. Rebuilt and rechecked the compiled catalog after cleanup.
+- This verifies asset-catalog compilation and a raster preview only. Finder/Dock/app-switcher behavior, macOS dark/clear/tinted appearances and independent human design review remain outstanding. No app release gate was passed.
+- No product code changed; shared/app tests were not rerun. Prior tests at app-code commit `6df2b60` remain relevant to logic; the icon project setting has only this app's build verification.
+- Next action: commit this source/artwork slice, update ArchiveFlow RELEASE-EVIDENCE.md with the source SHA, push the branch and poll fresh CI. Keep all App Store records unsubmitted.
