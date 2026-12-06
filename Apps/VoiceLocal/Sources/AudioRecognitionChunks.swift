@@ -224,6 +224,22 @@ final class VoiceLocalChunkWorkspace {
     deinit { _ = remove() }
 }
 
+@MainActor enum AudioTrackInspector {
+    /// Keep AVAssetTrack instances inside AVFoundation's callback and return only a Sendable value
+    /// across the async boundary. AVFoundation's async loadTracks overload returns non-Sendable tracks.
+    static func containsAudioTrack(in asset: AVAsset) async throws -> Bool {
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Bool, any Error>) in
+            asset.loadTracks(withMediaType: .audio) { tracks, error in
+                if let error {
+                    continuation.resume(throwing: error)
+                } else {
+                    continuation.resume(returning: !(tracks?.isEmpty ?? true))
+                }
+            }
+        }
+    }
+}
+
 @MainActor enum AudioChunkExporter {
     static func makeSession(
         source: URL,
@@ -269,8 +285,8 @@ final class VoiceLocalChunkWorkspace {
             }
             let result = AVURLAsset(url: outputURL)
             let duration = try await result.load(.duration).seconds
-            let tracks = try await result.loadTracks(withMediaType: .audio)
-            guard duration.isFinite, abs(duration - chunk.duration) <= 1.0, !tracks.isEmpty else {
+            let hasAudioTrack = try await AudioTrackInspector.containsAudioTrack(in: result)
+            guard duration.isFinite, abs(duration - chunk.duration) <= 1.0, hasAudioTrack else {
                 throw UtilityError.invalid("The exported audio segment failed duration or track verification.")
             }
             guard try AudioSourceFingerprint.read(source) == expectedSource else {
