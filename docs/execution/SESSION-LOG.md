@@ -99,3 +99,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - This verifies asset-catalog compilation and a raster preview only. Finder/Dock/app-switcher behavior, macOS dark/clear/tinted appearances and independent human design review remain outstanding. No app release gate was passed.
 - No product code changed; shared/app tests were not rerun. Prior tests at app-code commit `6df2b60` remain relevant to logic; the icon project setting has only this app's build verification.
 - Next action: commit this source/artwork slice, update ArchiveFlow RELEASE-EVIDENCE.md with the source SHA, push the branch and poll fresh CI. Keep all App Store records unsubmitted.
+
+
+### 2026-12-06 19:40 +07:00 — Commit and fingerprint ArchiveFlow icon slice
+- Source/artwork commit: `347d445b7ea9bde528dc1d0aff7743f01376752b` on `codex/pr5-share-ready`, one commit ahead of remote PR head `8bd605a`.
+- Local unsigned Debug build succeeded on Apple Silicon macOS 27.2.1 / Xcode 27.2 (27B52). The build used a worktree DerivedData path; the normal sandboxed attempt failed before compilation because shared SwiftPM/Clang caches are outside its writable roots, and the retried build succeeded after cache access was approved.
+- `CFBundleIconName=AppIcon`; app bundle includes `Assets.car` and `AppIcon.icns`. `assetutil` found ten icon renditions at 16, 32, 64, 128, 256, 512 and 1024 px; `Contents.json` references exactly ten PNG files with no unreferenced outputs. The extracted 256 px AppIcon.icns was inspected.
+- Executable SHA-256: `19bfd0f7021787e171845922261ba664b736c93d6f045902c1fffaf69255e845`. No app logic changed; shared/app tests were not rerun. Hard release gates remain unknown.
+- Next action: add this exact build record to ArchiveFlow RELEASE-EVIDENCE.md, push the checkpoint, then read back PR/CI state. Continue the remaining 14 icons and store assets without making release claims.

@@ -40,3 +40,12 @@ Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-sh
 - Unsigned app build: passed. Executable SHA-256: `2222dc1d9d8be5b3d717a69a8996f0fded921270a40b15aad0dadf41447628a4`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-6df2b60/ArchiveFlow/Build/Products/Debug/ArchiveFlow.app/Contents/MacOS/ArchiveFlow`.
 
 This is compile and synthetic unit-test evidence only. No hard release gate is passed by this checkpoint. Signed sandbox behavior, actual UI, manual accessibility, performance, and customer/domain acceptance remain unverified where applicable.
+
+## Current local icon build — 2026-12-06
+
+Source commit: `347d445b7ea9bde528dc1d0aff7743f01376752b` on local `codex/pr5-share-ready`; remote PR head `8bd605a624567725fe0809237aeede43addb31f4` does not yet include it. Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug.
+
+- Command: `xcodebuild -project ArchiveFlow.xcodeproj -scheme ArchiveFlow -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-pr5/DerivedData/ArchiveFlow -packageCachePath /private/tmp/mac-foundry-pr5/PackageCache -clonedSourcePackagesDirPath /private/tmp/mac-foundry-pr5/SourcePackages CODE_SIGNING_ALLOWED=NO build` (with worktree-local TMPDIR and Swift/Clang module caches).
+- Result: build passed. `CFBundleIconName` is `AppIcon`; Xcode emitted `Contents/Resources/AppIcon.icns` and `Assets.car`. `assetutil` found 10 AppIcon renditions at 16, 32, 64, 128, 256, 512 and 1024 pixels. The asset set contains exactly 10 referenced PNGs and no orphan image files.
+- Main executable SHA-256: `19bfd0f7021787e171845922261ba664b736c93d6f045902c1fffaf69255e845`; artifact: `/private/tmp/mac-foundry-pr5/DerivedData/ArchiveFlow/Build/Products/Debug/ArchiveFlow.app/Contents/MacOS/ArchiveFlow`.
+- The selected 1024 px master, 16–1024 px review board and extracted 256 px `AppIcon.icns` were visually inspected. This is an unsigned build plus raster review; Finder/Dock/system appearance review, independent design review and every applicable release gate remain open. No tests were rerun because application logic did not change.
