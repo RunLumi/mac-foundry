@@ -64,3 +64,11 @@ The Exact duplicates tab now offers a per-file “Move to Trash…” action. It
 `PhotoTidyTests` adds six synthetic tests with an injected trash mover: no move without confirmation, changed same-size content rejected, exactly the chosen path sent to the mover, the last group member refused, symlink refusal, and mover failure leaves source bytes unchanged. Tests never invoke the system Trash and use no customer files.
 
 Tests and build were not run in this worker because the lead is serializing Xcode builds. Exact-build evidence remains pending. Finder Trash behavior, restore behavior, accessibility, live UI and all release gates remain unverified.
+
+## Selected-folder scope hardening — source `fd93b162bc39023239f251b1bd9973e193771c56` (2026-12-06)
+
+Cleanup now keeps the user's selected folder security scope active through verification and the Finder Trash move. It rejects a candidate outside that folder after resolving symlinks, checks the path is a regular image, rechecks byte size and SHA-256 while coordinated for moving, and calls the system Trash API only after the user confirms. The scan result is cleared after success so stale candidates cannot be acted on again. The Trash mover is injectable.
+
+`PhotoTidyCleanupTests` contains seven synthetic cases: cancellation, same-size changed bytes, exactly the chosen file delegated to the mover, mover failure preserving bytes, refusing the last group member, rejecting an out-of-folder candidate, rejecting a parent-directory symlink escape, and rejecting a final symlink. (The last three safety cases are separate tests; the test suite currently has eight cases total.) Tests inject a fake mover and do not touch the real Trash.
+
+No XcodeGen, app test or app build was run in this worker; the lead is scheduling Xcode builds serially. A read-only Ruby YAML parse confirmed the PhotoTidy test target is present, and `git diff --check` passed. Finder Trash behavior, restore behavior, live UI/accessibility and all release gates remain unverified.
