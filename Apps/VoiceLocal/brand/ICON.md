@@ -18,4 +18,4 @@ Selected: **Wave to lines**. The short vertical bars and two horizontal output l
 
 ## Review status
 
-The selected master is RGB, 1024 × 1024, square and text-free. The concept board and size review were visually inspected. Local app build, actual Finder/Dock/application-switcher rendering, macOS 15+ behavior, dark/clear/tinted variants and independent review remain open. This icon does not prove speech-recognition accuracy, device availability or offline execution.
+The selected master is RGB, 1024 × 1024, square and text-free. The concept board and size review were visually inspected. Source commit 99ac705 passed XcodeGen and catalog dimension checks; no local app build was attempted with low disk and the shared-cache write issue. Actual Finder/Dock/application-switcher rendering, macOS 15+ behavior, dark/clear/tinted variants and independent review remain open. This icon does not prove speech-recognition accuracy, device availability or offline execution.

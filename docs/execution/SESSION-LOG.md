@@ -281,3 +281,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - xcodegen generate --spec Apps/CutFast/project.yml passed. I did not attempt a local app build with 320 MiB free after the ScreenText Xcode build hit protected Swift caches. No CutFast build or tests are claimed.
 - At last API readback, PR head c452c87 had Release QA 47664280130 pass and Mac Foundry CI 47664280166 in progress building all apps; native UI/Maestro were skipped. This run predates CutFast source 6afc192.
 - Next: push CutFast icon and evidence, then verify exact-head CI. Keep ICON status partial until build and system appearance review pass; six commercial app icons and all listing screenshots remain.
+
+### 2026-12-06 22:14 +07:00 — Add VoiceLocal App Store icon source
+- Read VoiceLocal's product/design and release-evidence contracts. Compared three silhouettes and selected Wave to lines: a short waveform above two editable transcript lines, without an accuracy or cloud-processing claim.
+- Added Apps/VoiceLocal/brand/render_icon.py, concept/size boards, 1024 px RGB master, 10-image AppIcon catalog and XcodeGen setting. Pillow 12.3.0 generated the artwork; manifest and pixel dimensions validate.
+- Source commit 99ac7055a603276516b6429a138268c0cd5a459d. Visual review covered concept and size previews from 16 to 1024 px. Finder/Dock and system appearance remain open.
+- xcodegen generate --spec Apps/VoiceLocal/project.yml passed. I did not run the local app build with 339 MiB free after the ScreenText Xcode build hit protected Swift caches. No VoiceLocal build or tests are claimed.
+- At last API readback, PR head dd578e6 had Release QA 47665292011 pass and Mac Foundry CI 47665291953 in progress; native UI/Maestro were skipped. This run predates VoiceLocal source 99ac705.
+- Next: push VoiceLocal icon and evidence, then verify exact-head CI. Keep ICON status partial until build and system appearance review pass; five commercial app icons and all listing screenshots remain.

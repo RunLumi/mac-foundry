@@ -37,3 +37,9 @@ Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-sh
 - Unsigned app build: passed. Executable SHA-256: `d51ef570a854e39fb623b918bec9a1c100143e47d8a5a6130dbd378ea8247e9e`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-6df2b60/VoiceLocal/Build/Products/Debug/VoiceLocal.app/Contents/MacOS/VoiceLocal`.
 
 This is compile and synthetic unit-test evidence only. No hard release gate is passed by this checkpoint. Signed sandbox behavior, actual UI, manual accessibility, performance, and customer/domain acceptance remain unverified where applicable.
+
+## App icon slice — 2026-12-06
+
+Source commit: 99ac7055a603276516b6429a138268c0cd5a459d. Three editable icon concepts were rendered with Pillow 12.3.0. The selected Wave to lines master is RGB, 1024 × 1024 and text-free. A manifest check confirmed all 10 AppIcon images exist at their declared pixel sizes. xcodegen generate --spec Apps/VoiceLocal/project.yml passed; the target names AppIcon in its XcodeGen settings.
+
+A local app build was not run: only 339 MiB remained on the data volume, and the earlier ScreenText build stopped before compilation because shared Swift caches were not writable. The latest hosted checks predate this VoiceLocal source. No VoiceLocal build, runtime, or hard-gate pass is claimed until CI covers this commit. Finder/Dock/system appearance and independent review remain open.
