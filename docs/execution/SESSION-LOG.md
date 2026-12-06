@@ -313,3 +313,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - xcodegen generate --spec Apps/PrintPreflight/project.yml passed. I did not attempt a local app build with 349 MiB free after the ScreenText Xcode build hit protected Swift caches. No PrintPreflight build or tests are claimed.
 - At last API readback, PR head a43053f had Release QA 47666784645 pass and Mac Foundry CI 47666784545 in progress; native UI/Maestro were skipped. This run predates PrintPreflight source c184f06.
 - Next: push PrintPreflight icon and evidence, then verify exact-head CI. Keep ICON status partial; two commercial app icons and all listing screenshots remain.
+
+### 2026-12-06 22:32 +07:00 — Add PrivateScribe App Store icon source
+- Read PrivateScribe's product/design and release-evidence contracts. Compared three silhouettes and selected Trace to note marks: one continuous source line resolving into three editable note strokes. No medical cross, AI symbol or verified-source badge.
+- Added Apps/PrivateScribe/brand/render_icon.py, concept/size boards, 1024 px RGB master, 10-image AppIcon catalog and XcodeGen setting. Pillow 12.3.0 generated the artwork; manifest and pixel dimensions validate.
+- Source commit a871ebcbcad7b1e468adb840bac19b7f5beae267. Visual review covered concepts and size previews from 16 to 1024 px. Finder/Dock and system appearance remain open.
+- xcodegen generate --spec Apps/PrivateScribe/project.yml passed. I did not attempt a local app build with 333 MiB free after the ScreenText Xcode build hit protected Swift caches. No PrivateScribe build or tests are claimed.
+- At last API readback, PR head 31571ea had Release QA 47667171599 pass and Mac Foundry CI 47667171557 in progress; native UI/Maestro were skipped. This run predates PrivateScribe source a871ebc.
+- Next: push PrivateScribe icon and evidence, then verify exact-head CI. Keep ICON status partial; one commercial app icon and all listing screenshots remain.

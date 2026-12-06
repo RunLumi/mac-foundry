@@ -18,4 +18,4 @@ Selected: **Trace to note marks**. A single path and three separate note strokes
 
 ## Review status
 
-The selected master is RGB, 1024 × 1024, square and text-free. The concept board and size review were visually inspected. XcodeGen, asset catalog compilation, actual Finder/Dock/application-switcher rendering, macOS 15+ behavior, dark/clear/tinted variants and independent review remain open. The icon does not imply diagnosis, compliance, source alignment or transcription accuracy.
+The selected master is RGB, 1024 × 1024, square and text-free. The concept board and size review were visually inspected. Source commit a871ebc passed XcodeGen and catalog dimension checks; local app build was not attempted with low disk. Asset catalog compilation, actual Finder/Dock/application-switcher rendering, macOS 15+ behavior, dark/clear/tinted variants and independent review remain open. The icon does not imply diagnosis, compliance, source alignment or transcription accuracy.
