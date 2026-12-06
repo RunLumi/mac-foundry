@@ -1,0 +1,78 @@
+import SwiftUI
+import AppKit
+import Observation
+import UniformTypeIdentifiers
+import FoundryCore
+
+/// Shared behavior, not a shared product shell. A cancelled job cannot publish a stale result.
+@MainActor @Observable public final class UtilityJob<Value: Sendable> {
+    public private(set) var result: Value?
+    public private(set) var busy = false
+    public private(set) var status = ""
+    public var error: String?
+    private var task: Task<Void, Never>?
+    public init() {}
+    public func run(_ phase: String, operation: @escaping @Sendable () async throws -> Value) {
+        guard !busy else { return }
+        result = nil; error = nil; status = phase; busy = true
+        task = Task {
+            let worker = Task.detached(priority: .userInitiated) { try await operation() }
+            defer { busy = false; task = nil }
+            do {
+                let value = try await withTaskCancellationHandler {
+                    try await worker.value
+                } onCancel: { worker.cancel() }
+                try Task.checkCancellation()
+                result = value
+                status = "Finished. Review the result."
+            } catch {
+                if Task.isCancelled || error is CancellationError { status = "Cancelled. No result published." }
+                else { self.error = error.localizedDescription; status = "Could not complete this job." }
+            }
+        }
+    }
+    public func cancel() { task?.cancel(); if busy { status = "Cancellation requested…" } }
+    public func reset() { guard !busy else { return }; result = nil; error = nil; status = "" }
+}
+
+public struct UtilityJobStatus<Value: Sendable>: View {
+    public let job: UtilityJob<Value>
+    public init(_ job: UtilityJob<Value>) { self.job = job }
+    public var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                if job.busy { ProgressView().controlSize(.small) }
+                Text(job.status).font(.callout).foregroundStyle(.secondary)
+                Spacer()
+                if job.busy { Button("Cancel") { job.cancel() } }
+            }
+            if let message = job.error {
+                Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.primary)
+                    .textSelection(.enabled)
+            }
+        }
+    }
+}
+@MainActor public enum UtilityPicker {
+    public static func files(_ types: [UTType] = [], multiple: Bool = false) -> [URL] {
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = false; panel.canChooseFiles = true
+        panel.allowsMultipleSelection = multiple; panel.allowedContentTypes = types
+        return panel.runModal() == .OK ? panel.urls : []
+    }
+    public static func folder() -> URL? {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = false; panel.canChooseDirectories = true
+        return panel.runModal() == .OK ? panel.url : nil
+    }
+    public static func destination(_ filename: String, type: UTType) -> URL? {
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = filename; panel.allowedContentTypes = [type]; panel.canCreateDirectories = true
+        return panel.runModal() == .OK ? panel.url : nil
+    }
+    public static func reveal(_ url: URL) { NSWorkspace.shared.activateFileViewerSelecting([url]) }
+    public static func copy(_ text: String) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
+    }
+}
