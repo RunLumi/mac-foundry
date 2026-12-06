@@ -289,3 +289,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - xcodegen generate --spec Apps/VoiceLocal/project.yml passed. I did not run the local app build with 339 MiB free after the ScreenText Xcode build hit protected Swift caches. No VoiceLocal build or tests are claimed.
 - At last API readback, PR head dd578e6 had Release QA 47665292011 pass and Mac Foundry CI 47665291953 in progress; native UI/Maestro were skipped. This run predates VoiceLocal source 99ac705.
 - Next: push VoiceLocal icon and evidence, then verify exact-head CI. Keep ICON status partial until build and system appearance review pass; five commercial app icons and all listing screenshots remain.
+
+### 2026-12-06 22:20 +07:00 — Add StageCue App Store icon source
+- Read StageCue's product/design and release-evidence contracts. Compared three silhouettes and selected Aperture and time arc: a muted violet stage opening, one amber arc and a single cue marker. It does not imply a connected audience display.
+- Added Apps/StageCue/brand/render_icon.py, concept/size boards, a 1024 px RGB master, 10-image AppIcon catalog and XcodeGen setting. Pillow 12.3.0 generated the artwork; manifest and pixel dimensions validate.
+- Source commit 4bc3aa6f83adcab2ae13b9e3c2ded6273d22d67b. Visual review covered concepts and size previews from 16 to 1024 px. Finder/Dock and system appearance remain open.
+- xcodegen generate --spec Apps/StageCue/project.yml passed. I did not attempt a local app build with 355 MiB free after the ScreenText Xcode build hit protected Swift caches. No StageCue build or tests are claimed.
+- At last API readback, PR head fc35e37 had Release QA 47665773568 pass and Mac Foundry CI 47665773528 in progress; native UI/Maestro were skipped. This run predates StageCue source 4bc3aa6.
+- Next: push StageCue icon and evidence, then verify exact-head CI. Keep ICON status partial until build and system appearance review pass; four commercial app icons and all listing screenshots remain.
