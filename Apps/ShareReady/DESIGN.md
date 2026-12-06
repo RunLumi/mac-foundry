@@ -11,7 +11,3 @@ Inherits [root DESIGN](../../DESIGN.md) and [security](../../docs/SECURITY.md). 
 - Evidence: Synthetic PDF tests cover two-page output reopen, page geometry, byte ceiling and unchanged source hash. They do not compare rendered page appearance with the source. Independently verify image quality/orientation, every PDF page's render and geometry, video playback/audio/duration, exact byte budgets and source hashes before release. Test alpha, corrupt and oversized inputs, cancellation, crash recovery and existing-destination refusal. Test light/dark, VoiceOver, keyboard, window resize, focus and actual memory/latency on a real Mac before release. No screenshot or human visual review is claimed for this code change.
 
 Icon alternatives, final visual assets, localized String Catalogs and captured runtime design review remain outstanding. No visual acceptance claimed.
-
-## Feature-completion revision
-Image-to-JPEG, image-only PDF (up to 30 pages) and lossy short MP4 (up to 5 minutes) compression with actual output byte limit and basic readback. PDF loses interactive/text structures; not redaction. Video presets may fail to meet limit; no partial video accepted based on duration check. Temporary files removed on normal completion, abrupt recovery pending.
-Acceptance: Verify image quality/orientation, PDF page appearance/geometry and video playback/audio/duration independently; exact byte budget and unchanged source for each; test permission, disk and cancellation.
