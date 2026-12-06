@@ -13,6 +13,7 @@ struct DuplicateDesk: View {
     @State private var job = UtilityJob<[DuplicateGroup]>()
     @State private var selection: String?
     @State private var folderName = ""
+    @State private var scannedFolder: URL?
     @State private var cleanupJob = UtilityJob<PhotoTidyTrashResult>()
     @State private var pendingCleanup: PhotoTidyCleanupCandidate?
     var body: some View {
@@ -25,7 +26,7 @@ struct DuplicateDesk: View {
                 Spacer()
                 Button("Scan folder", systemImage: "folder") {
                     guard let root = UtilityPicker.folder() else { return }
-                    folderName = root.lastPathComponent; selection = nil; pendingCleanup = nil
+                    folderName = root.lastPathComponent; scannedFolder = root; selection = nil; pendingCleanup = nil
                     cleanupJob.reset()
                     job.run("Comparing image sizes and SHA-256 hashes…") { try UtilityFiles.exactImageDuplicates(in: root) }
                 }.buttonStyle(.borderedProminent).keyboardShortcut("o", modifiers: .command)
@@ -54,8 +55,10 @@ struct DuplicateDesk: View {
                                             Button("Reveal in Finder") { UtilityPicker.reveal(file.url) }
                                             Spacer(minLength: 8)
                                             Button("Move to Trash…", systemImage: "trash") {
+                                                guard let scannedFolder else { return }
                                                 pendingCleanup = PhotoTidyCleanupCandidate(
                                                     file: file,
+                                                    accessRoot: scannedFolder,
                                                     expectedSHA256: group.id,
                                                     duplicateGroupCount: group.files.count
                                                 )
@@ -114,6 +117,7 @@ struct DuplicateDesk: View {
         cleanupJob.run("Rechecking the chosen image before moving it to Trash…", publishesExternalChanges: true) {
             guard let result = try PhotoTidyCleanup.moveToTrash(
                 candidate.file,
+                accessRoot: candidate.accessRoot,
                 expectedSHA256: candidate.expectedSHA256,
                 duplicateGroupCount: candidate.duplicateGroupCount,
                 confirmed: true,

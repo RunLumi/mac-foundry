@@ -13,6 +13,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
 
         let result = try PhotoTidyCleanup.moveToTrash(
             candidate,
+            accessRoot: fixture.root,
             expectedSHA256: fixture.group.id,
             duplicateGroupCount: fixture.group.files.count,
             confirmed: false,
@@ -36,6 +37,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
 
         XCTAssertThrowsError(try PhotoTidyCleanup.moveToTrash(
             candidate,
+            accessRoot: fixture.root,
             expectedSHA256: fixture.group.id,
             duplicateGroupCount: fixture.group.files.count,
             confirmed: true,
@@ -56,6 +58,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
 
         let result = try PhotoTidyCleanup.moveToTrash(
             candidate,
+            accessRoot: fixture.root,
             expectedSHA256: fixture.group.id,
             duplicateGroupCount: fixture.group.files.count,
             confirmed: true,
@@ -76,6 +79,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
 
         XCTAssertThrowsError(try PhotoTidyCleanup.moveToTrash(
             candidate,
+            accessRoot: fixture.root,
             expectedSHA256: fixture.group.id,
             duplicateGroupCount: fixture.group.files.count,
             confirmed: true,
@@ -93,6 +97,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
 
         XCTAssertThrowsError(try PhotoTidyCleanup.moveToTrash(
             candidate,
+            accessRoot: fixture.root,
             expectedSHA256: fixture.group.id,
             duplicateGroupCount: 1,
             confirmed: true,
@@ -102,6 +107,68 @@ final class PhotoTidyCleanupTests: XCTestCase {
         }
         XCTAssertEqual(mover.movedURLs, [])
         XCTAssertTrue(FileManager.default.fileExists(atPath: candidate.url.path))
+    }
+
+    func testCandidateOutsideSelectedFolderIsRejected() throws {
+        let fixture = try duplicateFixture()
+        let otherRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("PhotoTidy-OtherRoot-\(UUID().uuidString)", isDirectory: true)
+        defer {
+            try? FileManager.default.removeItem(at: fixture.root)
+            try? FileManager.default.removeItem(at: otherRoot)
+        }
+        try FileManager.default.createDirectory(at: otherRoot, withIntermediateDirectories: false)
+        let candidate = fixture.group.files[0]
+        let mover = RecordingTrashMover()
+
+        XCTAssertThrowsError(try PhotoTidyCleanup.moveToTrash(
+            candidate,
+            accessRoot: otherRoot,
+            expectedSHA256: fixture.group.id,
+            duplicateGroupCount: fixture.group.files.count,
+            confirmed: true,
+            mover: mover
+        )) { error in
+            XCTAssertEqual(error as? PhotoTidyCleanupError, PhotoTidyCleanupError.unsupportedFile)
+        }
+        XCTAssertEqual(mover.movedURLs, [])
+        XCTAssertTrue(FileManager.default.fileExists(atPath: candidate.url.path))
+    }
+
+    func testParentSymlinkCannotRedirectCleanupOutsideSelectedFolder() throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("PhotoTidy-SymlinkRoot-\(UUID().uuidString)", isDirectory: true)
+        let outside = FileManager.default.temporaryDirectory
+            .appendingPathComponent("PhotoTidy-SymlinkTarget-\(UUID().uuidString)", isDirectory: true)
+        defer {
+            try? FileManager.default.removeItem(at: root)
+            try? FileManager.default.removeItem(at: outside)
+        }
+        let reviewedFolder = root.appendingPathComponent("reviewed", isDirectory: true)
+        try FileManager.default.createDirectory(at: reviewedFolder, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: outside, withIntermediateDirectories: false)
+        let bytes = Data("parent-link-photo".utf8)
+        try bytes.write(to: reviewedFolder.appendingPathComponent("a.png"))
+        try bytes.write(to: reviewedFolder.appendingPathComponent("b.png"))
+        let group = try XCTUnwrap(UtilityFiles.exactImageDuplicates(in: root).first)
+        let candidate = try XCTUnwrap(group.files.first { $0.url.lastPathComponent == "a.png" })
+        try bytes.write(to: outside.appendingPathComponent("a.png"))
+        try FileManager.default.removeItem(at: reviewedFolder)
+        try FileManager.default.createSymbolicLink(at: reviewedFolder, withDestinationURL: outside)
+        let mover = RecordingTrashMover()
+
+        XCTAssertThrowsError(try PhotoTidyCleanup.moveToTrash(
+            candidate,
+            accessRoot: root,
+            expectedSHA256: group.id,
+            duplicateGroupCount: group.files.count,
+            confirmed: true,
+            mover: mover
+        )) { error in
+            XCTAssertEqual(error as? PhotoTidyCleanupError, PhotoTidyCleanupError.unsupportedFile)
+        }
+        XCTAssertEqual(mover.movedURLs, [])
+        XCTAssertTrue(FileManager.default.fileExists(atPath: outside.appendingPathComponent("a.png").path))
     }
 
     func testSymlinkCandidateIsRejected() throws {
@@ -114,6 +181,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
 
         XCTAssertThrowsError(try PhotoTidyCleanup.moveToTrash(
             candidate,
+            accessRoot: fixture.root,
             expectedSHA256: fixture.group.id,
             duplicateGroupCount: fixture.group.files.count,
             confirmed: true,

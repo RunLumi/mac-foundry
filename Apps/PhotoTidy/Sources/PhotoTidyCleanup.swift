@@ -40,6 +40,7 @@ struct PhotoTidyTrashResult: Sendable, Equatable {
 
 struct PhotoTidyCleanupCandidate: Sendable {
     let file: ScannedFile
+    let accessRoot: URL
     let expectedSHA256: String
     let duplicateGroupCount: Int
 }
@@ -49,6 +50,7 @@ enum PhotoTidyCleanup {
     /// still match the scan. Cancellation and failed verification never invoke the trash mover.
     static func moveToTrash(
         _ file: ScannedFile,
+        accessRoot: URL,
         expectedSHA256: String,
         duplicateGroupCount: Int,
         confirmed: Bool,
@@ -57,6 +59,7 @@ enum PhotoTidyCleanup {
         guard confirmed else { return nil }
         guard duplicateGroupCount > 1 else { throw PhotoTidyCleanupError.notAnExactDuplicateGroup }
         guard file.url.isFileURL,
+              accessRoot.isFileURL,
               file.bytes >= 0,
               file.bytes <= 256 * 1024 * 1024,
               UTType(filenameExtension: file.url.pathExtension)?.conforms(to: .image) == true else {
@@ -64,12 +67,27 @@ enum PhotoTidyCleanup {
         }
         guard expectedSHA256.count == 64 else { throw PhotoTidyCleanupError.couldNotVerify }
 
+        let standardizedRoot = accessRoot.standardizedFileURL
+        let standardizedFile = file.url.standardizedFileURL
         var coordinationError: NSError?
         var operationError: Error?
         var moved = false
-        try LocalFiles.withAccess(to: file.url) { scopedURL in
+        // Keep the exact folder selected in the open panel scoped through verification and Trash move.
+        try LocalFiles.withAccess(to: accessRoot) { scopedRoot in
+            let rootURL = scopedRoot.standardizedFileURL
+            let rootValues = try metadata(for: rootURL)
+            guard rootValues.isDirectory == true, rootValues.isSymbolicLink != true else {
+                throw PhotoTidyCleanupError.unsupportedFile
+            }
+            let canonicalRoot = rootURL.resolvingSymlinksInPath().standardizedFileURL
+            let canonicalFile = standardizedFile.resolvingSymlinksInPath().standardizedFileURL
+            let rootPath = canonicalRoot.path
+            let rootPrefix = rootPath.hasSuffix("/") ? rootPath : rootPath + "/"
+            guard canonicalFile.path.hasPrefix(rootPrefix) else {
+                throw PhotoTidyCleanupError.unsupportedFile
+            }
             // Reject a link before asking the coordinator to prepare a move for its target.
-            let initial = try metadata(for: scopedURL)
+            let initial = try metadata(for: standardizedFile)
             guard initial.isRegularFile == true, initial.isSymbolicLink != true else {
                 throw PhotoTidyCleanupError.unsupportedFile
             }
@@ -77,7 +95,7 @@ enum PhotoTidyCleanup {
                 throw PhotoTidyCleanupError.changedSinceScan
             }
             let coordinator = NSFileCoordinator(filePresenter: nil)
-            coordinator.coordinate(writingItemAt: scopedURL, options: .forMoving, error: &coordinationError) { coordinatedURL in
+            coordinator.coordinate(writingItemAt: standardizedFile, options: .forMoving, error: &coordinationError) { coordinatedURL in
                 do {
                     try Task.checkCancellation()
                     let before = try metadata(for: coordinatedURL)
@@ -111,7 +129,7 @@ enum PhotoTidyCleanup {
     }
 
     private static func metadata(for url: URL) throws -> URLResourceValues {
-        try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+        try url.resourceValues(forKeys: [.isDirectoryKey, .isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
     }
 
     private static func sha256(of url: URL, expectedBytes: Int64) throws -> String {
