@@ -63,3 +63,11 @@ Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Debug, `CODE_SIGNING_ALLOWED=NO
 The new in-memory high-contrast fixture exercises the real `ScreenshotOCR.recognize` path, normalized character error rate with word-boundary spaces, EXIF rotation/upright preview, unsupported-language rejection and malformed input. Whitespace runs are normalized but word boundaries remain scored. The test does not represent real-world OCR accuracy.
 
 Local XCTest reached the pure CER regression test, which passed. The EXIF OCR case then failed to load Vision's E5 model: the runtime reported `No space left on device` while creating its cache under the user's macOS cache directory and returned `CRImageReaderError`. I stopped the stalled test process. The OCR, EXIF, unsupported-language and malformed-input tests have no pass result on this host. The earlier ScreenText preview tests 2/2 and unsigned app build remain valid; they do not validate OCR accuracy.
+
+## Synthetic OCR accuracy suite rerun — source tree `c1974d8108da3c5ac70f040da4d9d97e1c993520` (2026-12-07)
+
+With 5.2 GiB free on the system volume, `xcodegen generate --spec Apps/ScreenText/project.yml` and the full `ScreenTextTests` Xcode suite passed on Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2: 7 passed, 0 failed, 0 skipped. The generated English fixture `ORDER 4821 PAID` met the suite's ≤10% character-error-rate bound in upright and EXIF-orientation-6 form, and the preview applied the orientation. Unsupported-language and malformed-image rejection, whitespace/CER behavior, and both preview tests passed.
+
+Unsigned Debug app main executable SHA-256: `debb7df28cb4838cc37d5c680bfed2f03677a4f117b7b38ec4079ac510e45cd6`; `ScreenText.debug.dylib` SHA-256: `46d561e84d723638a8b2a6216e1e88f9c97a0d5f99fab59a3a325dbbb75975d4`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/.build/screentext-resume/DerivedData/Build/Products/Debug/ScreenText.app`. Result bundle: `/Volumes/SANDISK-Data/mac-foundry/.build/screentext-resume/ScreenTextTests.xcresult`.
+
+This is synthetic, high-contrast English fixture evidence only. It does not establish accuracy on real screenshots, other languages, varied fonts, low contrast, selection boundaries or live UI. All release gates remain unknown.

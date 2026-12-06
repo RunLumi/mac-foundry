@@ -80,3 +80,31 @@ The lead's integrated Xcode result log showed the confirmed-candidate test start
 `PhotoTidyMoveCoordinating` now isolates that boundary. Production still defaults to `SystemPhotoTidyMoveCoordinator`, which calls `NSFileCoordinator` with `.forMoving` around verification and the injected system Trash mover. The eight synthetic PhotoTidy tests use an inline coordinator and fake Trash mover, so they never invoke system coordination or the real Trash.
 
 This is a testability change, not proof the hang is fixed. No test or build was rerun here because the lead is using the serial Xcode slot. The next exact `PhotoTidyTests` run must confirm the previously hanging case completes; actual Finder Trash behavior, restore behavior, UI, accessibility and all release gates remain unverified.
+
+## Integrated coordinator-seam verification — source `987837d64376be224f94062d6c6116121b916f64` (2026-12-06)
+
+On Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2, `xcodegen generate --spec Apps/PhotoTidy/project.yml` passed. The unsigned Debug app and test target built. Main executable SHA-256: `e4d878d4fbb213f2a431fcac24e3ac16d98c45f7f884515b71e2ec103c43cfc5`.
+
+The focused `PhotoTidyTests` run started. `testCandidateOutsideSelectedFolderIsRejected` and `testChangedSourceIsRejectedBeforeTrashMoverRuns` passed. `testConfirmedCandidateCallsOnlyTheInjectedMoverAndLeavesFixtureUntouched` started but produced no result. A read-only process sample captured the test host in XCTest's `assertInvalidObjectsDeallocatedAfterScope` / CoreSymbolication file-open path; this does not prove the application code is the cause. After 256.681 seconds, Xcode failed while collecting its log archive with `No space left on device` on the system volume and exited 75. The result bundle is corrupt and could not provide a complete test summary.
+
+No suite pass is claimed. The eight test cases use a fake coordinator and fake mover; the actual Finder Trash path was not exercised. Retry after the system volume has adequate free space, then inspect the remaining results. Restore behavior, live UI, accessibility, and all release gates remain unverified.
+
+## Corrected URL assertion and CLI suite — source `43e25269720400adaa5905caf7e85e58ecdb75c2` (2026-12-07)
+
+A temporary SwiftPM harness copied `PhotoTidyCleanup.swift` and `PhotoTidyCleanupTests.swift` from the integrated tree and depended on the local `MacFoundry` package. Its first run reproduced the confirmed-candidate assertion mismatch: `standardizedFileURL` returned `/var/...`, while the fixture's original URL used `/private/var/...`. The test now compares the service's standardized URL. An unused local was also removed.
+
+`swift test --disable-sandbox --manifest-cache=local --scratch-path /Volumes/SANDISK-Data/mac-foundry/.build/phototidy-cli-build` passed all 8 cleanup tests after the fix. This is synthetic logic validation in a command-line harness, not an Xcode-host suite result. The actual Xcode host was not rerun because the system volume had 124 MiB free.
+
+`xcodebuild -quiet -project Apps/PhotoTidy/PhotoTidy.xcodeproj -scheme PhotoTidy -configuration Debug -destination 'platform=macOS' -derivedDataPath /Volumes/SANDISK-Data/mac-foundry/.build/phototidy-trash-390169/derived -clonedSourcePackagesDirPath /Volumes/SANDISK-Data/mac-foundry/.build/phototidy-trash-390169/packages CODE_SIGNING_ALLOWED=NO build` passed on the same source. Main executable SHA-256 remains `e4d878d4fbb213f2a431fcac24e3ac16d98c45f7f884515b71e2ec103c43cfc5`.
+
+All fixtures use an injected coordinator and fake mover. No actual Finder Trash move, restore, live UI, accessibility, or release gate is verified.
+
+## Retained-copy and path-race hardening — source `c8e0c4aa11c68755664396dfc03675eeae9aace3` (2026-12-07)
+
+Cleanup now receives the scan group, validates that the selected file belongs to it, and refuses cleanup unless a second path still has the exact group SHA-256. Production coordination keeps that sibling read-coordinated while coordinating the selected file for moving. The service resolves both coordinated URLs against the selected root inside the accessor and checks containment again immediately before invoking the mover. This prevents stale scan counts from authorizing removal of the last unchanged copy and blocks the tested parent-directory symlink swap.
+
+`PhotoTidyTests` passed 11/11 in Xcode 27.2 on Apple Silicon/macOS 27.2.1 (26B131). The suite includes changed sibling rejection, a path swap during coordination, and the production `NSFileCoordinator` with a mover that relocates a synthetic file into a temporary test folder. A separate command-line harness also passed 11/11. No test called `FileManager.trashItem`.
+
+`xcodegen generate --spec Apps/PhotoTidy/project.yml` and the unsigned Debug app/test build passed. Main executable SHA-256: `e4d878d4fbb213f2a431fcac24e3ac16d98c45f7f884515b71e2ec103c43cfc5`; `PhotoTidy.debug.dylib` SHA-256: `1159fab02f74c0ddaacc4dc4a293f34e51adab0a784ca0df10cc21af15f813a4`. Result bundle: `/Volumes/SANDISK-Data/mac-foundry/.build/phototidy-resume/PhotoTidyFullTests.xcresult`.
+
+The actual Finder Trash API, restore behavior, Finder presentation, accessibility and all release gates remain unverified.
