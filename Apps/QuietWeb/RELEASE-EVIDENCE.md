@@ -5,12 +5,16 @@ Build and Safari runtime evidence are recorded separately. A source build or JSO
 ## Current evidence
 
 - Source contains two embedded Safari content-blocker targets with distinct bundle identifiers and static rule files.
-- No clean-Mac signed install, Safari enable/disable cycle, Safari rule compilation result, selector match, page-behavior check, VoiceOver review, or signed release build is recorded yet.
+- Source commit `52163f1a62411ad2bd4adbd497e6badbbccd8f3e` built on macOS 27.2.1 (26B131), Xcode 27.2 (27B52), arm64 Mac mini.
+- Unsigned host-plus-extension build passed with `xcodebuild -quiet -project QuietWeb.xcodeproj -scheme QuietWeb -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-quietweb-derived/Build CODE_SIGNING_ALLOWED=NO build`.
+- Static XCTest command `xcodebuild -quiet -project QuietWeb.xcodeproj -scheme QuietWeb -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-quietweb-derived/Tests CODE_SIGNING_ALLOWED=NO test` passed `testBothRuleListsAreScopedStaticCSSHidingRules` and `testHostIdentifiersManifestsAndEntitlementsMatchTheTwoPacks`: 2 passed, 0 failed, 0 skipped.
+- Local signing check used `xcodebuild -quiet -project QuietWeb.xcodeproj -scheme QuietWeb -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-quietweb-derived/AdHoc CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO build`, then `codesign --verify --deep --strict`. The build signature is `adhoc` with no Team ID. This is packaging evidence only, not a production or distribution signature.
+- The ad-hoc build was not installed or enabled in Safari; no Safari settings were changed and no site pages were inspected. No Safari rule compilation result, selector match, page-behavior check, or VoiceOver review is recorded. Next action: run the controlled Safari enable/reload/disable workflow on a clean Mac, with each rule pack enabled by the tester.
 - The host status API reports only whether Safari says an extension is enabled. It does not report selector effectiveness.
 
 ## Release gates
 
-All gates remain unknown pending exact-build evidence. No gate is passed by a JSON test or unsigned build.
+Every release gate remains unknown until its gate-specific evidence is recorded. The local build, ad-hoc signature, and static tests below do not establish Safari enforcement or release readiness.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -28,13 +32,13 @@ All gates remain unknown pending exact-build evidence. No gate is passed by a JS
 | G12 | unknown | First release; migration rationale not reviewed |
 | G13 | unknown | Safari error/recovery and supportability review pending |
 | G14 | unknown | Rule behavior and selector safety need Safari review |
-| G15 | unknown | Signed host and both embedded extensions have not been verified on a clean Mac |
+| G15 | unknown | Ad-hoc signature verified locally; no clean-Mac Safari installation or distribution signature tested |
 
 ## Primary acceptance
 
-1. Build the host and both embedded extension targets with distinct identifiers.
-2. Parse both rule files and verify the scoped domains, rule fields, CSS-only actions, extension manifests, and sandbox entitlements.
-3. On a clean Mac, install a signed test build, enable each pack separately in Safari, check reported status, request reload, and inspect representative pages. Confirm search, video playback, and ordinary navigation remain usable. Disable each pack and confirm recovery.
-4. Record build/toolchain, signature type, macOS/Safari version, sites/pages checked, expected and observed effects, and any selectors that failed.
+1. **Pass for local build only:** host and both embedded extension targets build. Project identifiers are distinct and match the host selector IDs.
+2. **Pass for static validation only:** both JSON lists parse; tests verify scoped domains, rule fields, CSS-only actions, extension manifests, and sandbox entitlements.
+3. **Open:** on a clean Mac, install a signed test build, enable each pack separately in Safari, check reported status, request reload, and inspect representative pages. Confirm search, video playback, and ordinary navigation remain usable. Disable each pack and confirm recovery.
+4. **Open:** record Safari version, sites/pages checked, expected and observed effects, and any selectors that failed.
 
-Static tests can establish item 2 only. Items 1, 3, and 4 remain release blockers until evidence is recorded.
+Static tests establish item 2 only. Local unsigned/ad-hoc builds do not establish Safari enforcement or release readiness. Items 3 and 4 remain blockers.
