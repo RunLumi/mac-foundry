@@ -59,3 +59,17 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - `git diff --check` passed before ledger edits. No tests or app builds were rerun because source files are unchanged; this step changes only release evidence and coordination docs.
 - App Store Connect still has 15 draft records with privacy/support URLs, no attached builds and no review submissions. Release submission remains blocked by open hard gates, listing assets/metadata and signing capability; pricing is not established.
 - Next action: stage and commit this merge reconciliation, push the existing PR branch without force, then read back the remote PR head and fresh hosted CI. Keep the PR draft and App Store records unsubmitted until the exact-build hard gates and listing requirements are verified.
+
+### 2026-12-06 18:56 +07:00 — Verify pushed PR merge commit
+- Owner: Codex lead. PR #5 remains open/draft. Remote head is merge commit `7382af4256c0ba0d235f9f851e1e32df16056b82`.
+- Hosted CI run `47645537762` completed successfully on that exact head: shared tests, scaffold build, all 15 app builds, and app-specific unit tests passed on macOS 15 / Xcode 16.4. This verifies engineering build/test status only; it does not pass any product release gate.
+- Updated all ten utility RELEASE-EVIDENCE.md files plus the portfolio and execution ledger to point to the exact hosted run. No app source changed after the previously recorded local tests/builds.
+- API access check: four `.p8` files are present under the standard local private-key directory, but no issuer ID is configured in the inspected environment or `.appstoreconnect` folder. `security find-identity -v -p codesigning` reports zero valid identities; the local certificate file is an iPhone Distribution certificate, and no local provisioning profile for a `com.runlumi` app was found. TinyFish Browser inspection did not start because the wallet is negative; no browser actions or charges occurred.
+- App Store Connect remains 15 draft records with privacy/support URLs, no uploaded builds or review submissions. Pricing and listing assets are unresolved; hard gates remain unknown; Reference is internal-only and WorkspaceFlow Mac App Store eligibility remains unestablished.
+- Next action: obtain an authorized Mac App Store signing identity and provisioning path, resolve product-specific listing decisions and hard gates, then upload only verified signed builds through the documented API. Do not submit the incomplete portfolio.
+
+
+### 2026-12-06 18:57 +07:00 — Correct latest ledger summary
+- Review found the top-level latest-reconciliation block still pointed to remote head `bed9c37` / run `47642084897`, despite the exact-head evidence below being updated. Replaced that block with current PR merge commit `7382af4` and passing run `47645537762`; retained the older baseline as historical context.
+- `git diff --check` passed. Documentation-only; no app source changed and no tests/builds were rerun.
+- Next action: commit and push this ledger correction to PR #5, read back the remote head and status, then work on product-specific release gates and signing. Keep all records in draft.

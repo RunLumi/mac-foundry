@@ -26,11 +26,11 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 
 ## Hosted CI — 2026-12-06
 
-Hosted run [47643945808](https://github.com/RunLumi/mac-foundry/actions/runs/47643945808) passed on remote PR head `ad07f03` (macOS 15 / Xcode 16.4), including shared tests, scaffold, all app builds and app-specific XCTest. This is engineering validation only; release gates remain unknown.
+Hosted run [47645537762](https://github.com/RunLumi/mac-foundry/actions/runs/47645537762) passed on PR merge commit `7382af4256c0ba0d235f9f851e1e32df16056b82` (macOS 15 / Xcode 16.4), including shared tests, scaffold, all app builds and app-specific XCTest. This is engineering validation only; release gates remain unknown.
 
 ## Current local PR-head verification — 2026-12-06
 
-Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-share-ready`; remote PR head `ad07f03043f5ab479ca9b2180fffc11718251012` has not received this name-alignment/evidence update. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). Build configuration: Debug, code signing disabled. The generated Info.plist display name is `WorkspaceFlow`, matching the App Store record.
+Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-share-ready`; remote PR merge commit `7382af4256c0ba0d235f9f851e1e32df16056b82` includes this name-alignment/evidence update. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). Build configuration: Debug, code signing disabled. The generated Info.plist display name is `WorkspaceFlow`, matching the App Store record.
 
 - Shared `python3 scripts/foundry.py test`: 32 passed, 0 failed.
 - DisplayFrameValidationTests passed 4/4. Real Accessibility restore is untested; App Store eligibility remains unestablished with App Sandbox disabled.
