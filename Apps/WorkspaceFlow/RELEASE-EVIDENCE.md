@@ -1,6 +1,6 @@
 # WorkspaceFlow release evidence
 
-Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS runtime, signed build or UI review evidence yet.
+Local source commit `3c67b6f804ac7f6cb0bb91a963876c8eb99fc7be`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug. The WorkspaceFlow XCTest target passed 4 frame-validation tests and the app built. No Accessibility-authorized window move, signed runtime, screenshot or human review is recorded.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -20,6 +20,6 @@ Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS run
 | G14 | unknown | Pending exact-build validation |
 | G15 | unknown | Pending exact-build validation |
 
-Primary acceptance: On a signed development Mac, explicitly allow Accessibility; capture two regular app windows, move them, restore and independently measure frames. Deny/revoke permission, change display geometry, close/reopen windows, use duplicate titles, and test unsupported apps. Report partial outcomes without claiming all restored.
+Primary acceptance: Pure tests reject fully off-screen/invalid frames and allow ordinary/partially visible edge frames before Accessibility calls. On a signed development Mac, explicitly allow Accessibility; capture two regular app windows, move them, restore and independently measure frames. Deny/revoke permission, change display geometry, close/reopen windows, use duplicate titles, and test unsupported apps. Report partial outcomes without claiming all restored. G06/G07/G10/G15 remain unknown.
 
 Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.

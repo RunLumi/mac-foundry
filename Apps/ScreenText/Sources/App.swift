@@ -137,7 +137,15 @@ struct OCRDesk: View {
                 sourcePreview = nil
             }
         }
-            .onDisappear { job.cancel() }
+        .onDisappear { clearWorkspace() }
+    }
+
+    private func clearWorkspace() {
+        job.cancel()
+        filename = ""
+        text = ""
+        sourcePreview = nil
+        job.reset()
     }
 
     private var resultWorkspace: some View {

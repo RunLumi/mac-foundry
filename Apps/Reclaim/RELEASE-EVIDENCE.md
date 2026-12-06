@@ -1,6 +1,6 @@
 # Reclaim release evidence
 
-Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS runtime, signed build or UI review evidence yet.
+Local source commit `3c67b6f804ac7f6cb0bb91a963876c8eb99fc7be`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug. `swift test` passed 30 tests, including four `UtilityFilesTests`; all 15 app targets built. No real-volume scan, signed runtime, screenshot or visual review is recorded.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -20,11 +20,9 @@ Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS run
 | G14 | unknown | Pending exact-build validation |
 | G15 | unknown | Pending exact-build validation |
 
-Primary acceptance: Compare ranked sizes to synthetic fixtures including hidden files and links; check ordering, cancellation and source hashes; do not present summed bytes as recoverable disk space.
+Primary acceptance: Synthetic tests cover hidden/package/symlink exclusions, bounded scan, type/name/minimum-size filters, logical-byte totals and CSV quoting of commas, quotes, newlines and formula-like basenames. CSV keeps absolute paths unchanged. These checks do not establish full-volume accuracy, physical allocated bytes or recoverable space; no real-volume, cancellation UI or visual review was performed. Keep G08/G09/G11 unknown.
 
 Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.
 
 ## Current revision
-Selected-folder logical-size analysis with file-extension summary, size/type filters and explicit CSV export. No automatic deletion, allocated-space or recoverable-space claim. Paths in CSV are sensitive; export only on request.
-Required evidence: Compare counts, byte sums and filtering to independent synthetic fixtures; inspect CSV escaping and formula-injection handling; test large scopes.
-No exact-build gate is upgraded by this source change.
+Local package and app-build evidence is recorded above. Release gates remain unknown; synthetic coverage does not establish real disk accounting.

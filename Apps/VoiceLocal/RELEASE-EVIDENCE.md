@@ -1,6 +1,6 @@
 # VoiceLocal release evidence
 
-Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS runtime, signed build or UI review evidence yet.
+Local source commit `3c67b6f804ac7f6cb0bb91a963876c8eb99fc7be`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug. The VoiceLocal XCTest target passed 3 lifecycle-state tests and the app built. These tests do not exercise real AVAudioPlayer device output. No signed offline/network inspection or visual review is recorded.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -20,6 +20,6 @@ Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS run
 | G14 | unknown | Pending exact-build validation |
 | G15 | unknown | Pending exact-build validation |
 
-Primary acceptance: Test known synthetic speech, denial, local-recognition unavailability, timeout, cancellation and final review/export. Verify signed offline behavior and no network fallback. Original audio remains unchanged.
+Primary acceptance: State tests cover natural playback finish, replay, manual stop and stale completion callbacks. They do not observe actual security-scoped resource release or hardware audio output; verify both at runtime. Test known synthetic speech, denial, local-recognition unavailability, timeout, cancellation and final review/export. Verify signed offline behavior and no network fallback. Original audio remains unchanged. G03/G09/G10/G15 remain unknown.
 
 Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.

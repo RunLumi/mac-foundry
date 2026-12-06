@@ -44,15 +44,15 @@ All ten source workflows extended; the earlier preview table is historical. This
 
 | App | New implemented workflow | Outstanding |
 |---|---|---|
-| ArchiveFlow | DEFLATE/STORE and CRC-checked flat extraction | adversarial archives, nested/other formats |
+| ArchiveFlow | DEFLATE/STORE and bounded CRC-checked flat extraction; adversarial ZIP fixtures for CRC, symlink/FIFO, collisions, offsets, overlaps and expansion limit | UI extraction workflow, nested/other formats, broader malformed-archive corpus |
 | PhotoTidy | Visual candidate pairs and thumbnails | labeled corpus, false matches, safe cleanup |
-| Reclaim | Type/size filters, proportional summary, CSV | allocated-space accuracy, reversible cleanup |
+| Reclaim | Explicit scan exclusions/bounds, type/size filters, logical-byte totals and RFC 4180 CSV; synthetic accounting tests | allocated-space accuracy, reversible cleanup, real-volume validation |
 | ShareReady | JPEG, image-only PDF, short MP4 byte-budget output | fidelity, malformed media, signed sandbox |
-| ClipFlow | Pinned text, find and timed opt-in capture | menu bar, privacy and capture lifecycle |
+| ClipFlow | RAM-only opt-in process session, menu-bar recall, search/pinning/copy-back, 15-minute auto-pause; synthetic lifecycle tests | global shortcut, real pasteboard privacy review and menu-bar accessibility/runtime review |
 | QuietWeb | Independent YouTube and social Safari rule packs | signed extension enforcement, selector review |
-| ScreenText | Explicit clipboard screenshot import and selectable language | measured OCR, global hotkey not implemented |
-| WorkspaceFlow | Validated versioned JSON layout and unique restarted-app matching | direct distribution, actual AX/display tests |
-| VoiceLocal | Locale selection, source playback, provisional timed SRT | device-specific offline language support, timestamps, long recordings |
+| ScreenText | Local OCR with a bounded in-memory source preview beside editable text; preview tests | measured OCR, global hotkey not implemented, native visual review |
+| WorkspaceFlow | Versioned JSON import/export, unique matching and visible-display frame preflight; four pure frame tests | direct distribution, actual AX/display restore tests |
+| VoiceLocal | Locale selection, source playback lifecycle and provisional timed SRT; three state tests | device-specific offline language support, audio-device behavior, timestamps, long recordings |
 | CutFast | Player, in/out playhead marks, MOV/MP4 passthrough | codec/keyframe and cancellation fixtures |
 
-Current feature revisions live in app PRODUCT.md / FEATURE-REVISION.md; where older design/evidence scope differs, the revision is authoritative about source implementation, not release validation. Prior PR #4 CI passed on its old head; it does not establish this revision's build or commercial readiness. No payment, signing or submissions authorized.
+On local source commit `3c67b6f`, `swift test` passed 30 tests, four app-specific XCTest targets passed 14 tests, and all 15 app targets built unsigned on macOS 27.2.1 / Xcode 27.2. These are local engineering checks, not product acceptance. Hosted PR CI run `47627735313` passed earlier head `44d44a5`; the integrated changes above still need their own hosted run. The local CI workflow now discovers and runs app-specific XCTest targets. No payment, production signing or store submission is authorized.

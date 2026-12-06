@@ -39,3 +39,20 @@ jobs:
               python3 scripts/foundry.py build "$name"
             fi
           done
+      - name: Run app-specific unit tests
+        shell: bash
+        run: |
+          for spec in Apps/*/project.yml; do
+            if grep -q 'type: bundle.unit-test' "$spec"; then
+              name="$(basename "$(dirname "$spec")")"
+              echo "Testing $name"
+              (
+                cd "Apps/$name"
+                xcodegen generate
+                xcodebuild -project "$name.xcodeproj" -scheme "$name" \
+                  -configuration Debug -destination 'platform=macOS' \
+                  -derivedDataPath "$RUNNER_TEMP/mac-foundry-tests-$name" \
+                  CODE_SIGNING_ALLOWED=NO test
+              )
+            fi
+          done

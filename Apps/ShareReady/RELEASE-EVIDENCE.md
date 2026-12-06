@@ -1,6 +1,6 @@
 # ShareReady release evidence
 
-Source commit `6698da57a372fcea3f1819b9e4fdba1cc4699cf9`; Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). Debug build with `CODE_SIGNING_ALLOWED=NO`; not signed or release-tested. On this source tree, `swift test` passed 20 tests and the ShareReady target built with XcodeGen/Xcodebuild. The app launched, but Screen Recording capture failed for both the app window and its bounded region; no screenshot or visual acceptance is available.
+Local source commit `3c67b6f804ac7f6cb0bb91a963876c8eb99fc7be`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52). Unsigned Debug build; `swift test` passed 30 tests and all 15 app targets built. No ShareReady-specific PDF/video fixtures were run. The app launched at the same ShareReady source revision, but Screen Recording capture failed for both the window and bounded region; no screenshot or visual acceptance is available.
 
 | Gate | Status | Evidence |
 |---|---|---|
