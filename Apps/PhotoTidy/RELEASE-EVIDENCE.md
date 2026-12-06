@@ -72,3 +72,11 @@ Cleanup now keeps the user's selected folder security scope active through verif
 `PhotoTidyCleanupTests` contains eight synthetic tests: cancellation, same-size changed bytes, exactly the chosen file delegated to the mover, mover failure preserving bytes, refusing the last group member, rejecting an out-of-folder candidate, rejecting a parent-directory symlink escape, and rejecting a final symlink. Tests inject a fake mover and do not touch the real Trash.
 
 No XcodeGen, app test or app build was run in this worker; the lead is scheduling Xcode builds serially. A read-only Ruby YAML parse confirmed the PhotoTidy test target is present, and `git diff --check` passed. Finder Trash behavior, restore behavior, live UI/accessibility and all release gates remain unverified.
+
+## Deterministic file-coordination test seam — source `a56e21d1261cd002a943dc9432fc40c8e6d06797` (2026-12-06)
+
+The lead's integrated Xcode result log showed the confirmed-candidate test start without a result after the preceding guard tests passed. That test's fake Trash mover only records the path; it does not move the file. The code path used `NSFileCoordinator` with `.forMoving`, which may wait for a real move. No stack trace confirmed the cause.
+
+`PhotoTidyMoveCoordinating` now isolates that boundary. Production still defaults to `SystemPhotoTidyMoveCoordinator`, which calls `NSFileCoordinator` with `.forMoving` around verification and the injected system Trash mover. The eight synthetic PhotoTidy tests use an inline coordinator and fake Trash mover, so they never invoke system coordination or the real Trash.
+
+This is a testability change, not proof the hang is fixed. No test or build was rerun here because the lead is using the serial Xcode slot. The next exact `PhotoTidyTests` run must confirm the previously hanging case completes; actual Finder Trash behavior, restore behavior, UI, accessibility and all release gates remain unverified.
