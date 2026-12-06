@@ -1,8 +1,8 @@
 # Mac Foundry — Desktop Design Standard
 
-**Version:** 1.0 · **Research reviewed:** 2026-12-06 · **Scope:** Every Mac Foundry application and every user-facing change.
+**Version:** 1.1 · **Research reviewed:** 2026-12-06 · **Scope:** Every Mac Foundry application and every user-facing change.
 
-> Familiar hands. Original instruments.
+> Familiar hands. Original instruments. Verifiable outcomes. Recoverable mistakes.
 >
 > Make a professional feel capable, unhurried and certain about what the software actually did.
 
@@ -445,13 +445,13 @@ Rate each dimension from 0 to 4 with evidence: 0 absent, 1 broken/unsafe, 2 basi
 
 | Dimension | Weight |
 |---|---:|
+| Correctness, trust and recoverability | 30 |
 | Core task effectiveness and domain fit | 20 |
-| Correctness, trust and recoverability | 20 |
 | Native interaction and expert efficiency | 15 |
-| Accessibility and legibility | 15 |
 | Responsiveness and large-workload behavior | 10 |
+| Accessibility and legibility | 10 |
 | Visual hierarchy and original identity | 10 |
-| Resilience across states, windows and OS versions | 10 |
+| Delight that amplifies competence | 5 |
 | **Total** | **100** |
 
 Internal release ambition: 90/100 or higher with no dimension below 3 and all critical gates passed. These are studio targets, not Apple Design Award criteria. A numerical score never overrides a hard gate.
@@ -472,6 +472,15 @@ Internal release ambition: 90/100 or higher with no dimension below 3 and all cr
 - [ ] Product-specific scorecard and remaining risks documented.
 
 ## 18. Implementation and ownership
+
+**Research update (December 6, 2026):** [Building Mac Apps People Love](docs/research/MAC-APP-EXCELLENCE-2026-12-06.md). [Release gates](docs/RELEASE-GATES.md) and [execution roadmap](docs/EXCELLENCE-ROADMAP.md) operationalize the research. A design score is calculated only after applicable hard gates pass; unknown gates block commercial release. Each app records evidence in RELEASE-EVIDENCE.md.
+
+**Skill gradient:** the first job is obvious; the hundredth is faster. Measure time to first valid artifact, unassisted task completion, repeated real jobs, error/recovery, and actual paid retention. Prefer presets, keyboard routes and batch actions where demonstrated useful. Never introduce covert telemetry to measure this.
+
+**Privacy and ownership:** expose actual processing mode, storage and retention state, not security theater. Explicitly separate reviewed from independently verified output. Recover valid work after interruption or accurately disclose loss. Test stale file permissions and changed source files. Verify export independently; an internal reopen is only one layer of evidence. Never ask the user to trust what the software can prove.
+
+**Commercial discipline:** local-first and polish do not prove subscription demand. Test recurring vs perpetual/paid-update/project-pass models against repeated economic value. Do not introduce shared UI or platform abstractions before concrete repeated needs.
+
 
 - Root DESIGN.md is shared design authority. SECURITY.md is authoritative for security constraints; app DESIGN.md can strengthen requirements and document justified exceptions, never weaken safety.
 - App designers and coding agents read both design files plus PRODUCT.md and SECURITY.md before UI work.

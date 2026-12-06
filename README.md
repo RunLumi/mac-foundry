@@ -33,3 +33,7 @@ No shared backend, account, telemetry, network entitlement or customer document 
 Read the [Mac Foundry design standard](DESIGN.md) before designing or changing any app. Each product has its own design contract, signature workflow and release evidence.
 
 See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [distribution](docs/RELEASE.md), and [opportunities](docs/PRODUCTS.md).
+
+## Building Mac apps people love
+
+Read the [research playbook](docs/research/MAC-APP-EXCELLENCE-2026-12-06.md), [execution roadmap](docs/EXCELLENCE-ROADMAP.md), and [hard release gates](docs/RELEASE-GATES.md). Each app records actual evidence in RELEASE-EVIDENCE.md. Research is not implementation or a commercial release approval.
