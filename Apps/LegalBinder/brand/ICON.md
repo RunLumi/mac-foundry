@@ -18,4 +18,4 @@ Selected: **Indexed exhibit stack**. The paper stack and single tab remain disti
 
 ## Review status
 
-The selected master is RGB, 1024 × 1024, square and text-free. The concept board and size review were visually inspected. XcodeGen, asset catalog compilation, actual Finder/Dock/application-switcher rendering, macOS 15+ behavior, dark/clear/tinted variants and independent review remain open. The icon does not establish PDF safety, evidence accuracy or any redaction guarantee.
+The selected master is RGB, 1024 × 1024, square and text-free. The concept board and size review were visually inspected. Source commit cf9253e passed XcodeGen and catalog dimension checks; local app build was not attempted with low disk. Asset catalog compilation, actual Finder/Dock/application-switcher rendering, macOS 15+ behavior, dark/clear/tinted variants and independent review remain open. The icon does not establish PDF safety, evidence accuracy or any redaction guarantee.

@@ -35,3 +35,9 @@ Not scored until hard gates pass.
 
 ## Release decision
 BLOCKED pending applicable evidence. Do not store customer data here.
+
+## App icon slice — 2026-12-06
+
+Source commit: cf9253e8dfca5518bcd9b4b7c34ecf9f01922c81. Three editable icon concepts were rendered with Pillow 12.3.0. The selected indexed-exhibit-stack master is RGB, 1024 × 1024 and text-free. A manifest check confirmed all 10 AppIcon images exist at their declared pixel sizes. xcodegen generate --spec Apps/LegalBinder/project.yml passed; the target names AppIcon in its XcodeGen settings.
+
+A local app build was not run: only 349 MiB remained on the data volume, and the earlier ScreenText build stopped before compilation because shared Swift caches were not writable. The latest hosted checks predate this source. No LegalBinder build, runtime or hard-gate pass is claimed until CI covers this commit. The icon does not imply secure redaction or legal approval. Finder/Dock/system appearance and independent review remain open.

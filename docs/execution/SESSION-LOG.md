@@ -297,3 +297,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - xcodegen generate --spec Apps/StageCue/project.yml passed. I did not attempt a local app build with 355 MiB free after the ScreenText Xcode build hit protected Swift caches. No StageCue build or tests are claimed.
 - At last API readback, PR head fc35e37 had Release QA 47665773568 pass and Mac Foundry CI 47665773528 in progress; native UI/Maestro were skipped. This run predates StageCue source 4bc3aa6.
 - Next: push StageCue icon and evidence, then verify exact-head CI. Keep ICON status partial until build and system appearance review pass; four commercial app icons and all listing screenshots remain.
+
+### 2026-12-06 22:24 +07:00 — Add LegalBinder App Store icon source
+- Read LegalBinder's product/design and release-evidence contracts. Compared three silhouettes and selected Indexed exhibit stack: layered paper with one blue folio tab. No faux stamp, court endorsement or secure-redaction claim.
+- Added Apps/LegalBinder/brand/render_icon.py, concept/size boards, 1024 px RGB master, 10-image AppIcon catalog and XcodeGen setting. Pillow 12.3.0 generated the artwork; manifest and pixel dimensions validate.
+- Source commit cf9253e8dfca5518bcd9b4b7c34ecf9f01922c81. Visual review covered concepts and size previews from 16 to 1024 px. Finder/Dock and system appearance remain open.
+- xcodegen generate --spec Apps/LegalBinder/project.yml passed. I did not attempt a local app build with 349 MiB free after the ScreenText Xcode build hit protected Swift caches. No LegalBinder build or tests are claimed.
+- At last API readback, PR head 193d378 had Release QA 47666395348 pass and Mac Foundry CI 47666395503 in progress; native UI/Maestro were skipped. This run predates LegalBinder source cf9253e.
+- Next: push LegalBinder icon and evidence, then verify exact-head CI. Keep ICON status partial; three commercial app icons and all listing screenshots remain.
