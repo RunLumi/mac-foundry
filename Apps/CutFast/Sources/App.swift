@@ -71,41 +71,106 @@ enum CutFastTempRecovery {
     static func removeStale(
         in temporaryDirectory: URL = FileManager.default.temporaryDirectory,
         now: Date = Date(),
-        isProcessActive: (Int32) -> Bool = processIsActive
+        isProcessActive: (Int32) -> Bool = processIsActive,
+        beforeDelete: (String) -> Void = { _ in }
     ) -> Int {
         let parent = temporaryDirectory.resolvingSymlinksInPath().standardizedFileURL
-        guard let parentInfo = fileStatus(parent), isOwnedDirectory(parentInfo),
-              let children = try? FileManager.default.contentsOfDirectory(atPath: parent.path) else { return 0 }
+        let parentDescriptor = openDirectory(parent)
+        guard parentDescriptor >= 0 else { return 0 }
+        defer { _ = close(parentDescriptor) }
+
+        var parentInfo = stat()
+        guard fstat(parentDescriptor, &parentInfo) == 0, isOwnedDirectory(parentInfo),
+              let children = directoryEntries(in: parentDescriptor) else { return 0 }
 
         var removed = 0
         for name in children {
-            guard let id = jobID(from: name) else { continue }
-            let directory = parent.appendingPathComponent(name, isDirectory: true)
-            guard directory.deletingLastPathComponent().standardizedFileURL == parent,
-                  let directoryInfo = fileStatus(directory), isOwnedDirectory(directoryInfo),
-                  directoryInfo.st_mode & 0o777 == 0o700,
-                  age(of: directoryInfo, at: now) >= retention,
-                  let entries = try? FileManager.default.contentsOfDirectory(atPath: directory.path),
-                  entries.count <= 3,
-                  Set(entries).count == entries.count,
-                  entries.contains(markerName),
-                  entries.allSatisfy(allowedOutputNames(for: id).contains) else { continue }
-
-            guard let marker = readMarker(at: directory.appendingPathComponent(markerName, isDirectory: false)),
-                  marker.version == 1, marker.jobID == id, marker.processIdentifier > 0,
-                  now.timeIntervalSince(marker.createdAt) >= retention,
-                  now >= marker.createdAt,
-                  !isProcessActive(marker.processIdentifier) else { continue }
-
-            // Recheck the directory and its contents immediately before unlinking. unlink() never follows a link;
-            // rmdir() refuses to remove the job folder if an unrecognized entry appeared.
-            guard let currentInfo = fileStatus(directory), isOwnedDirectory(currentInfo),
-                  currentInfo.st_mode & 0o777 == 0o700,
-                  age(of: currentInfo, at: now) >= retention,
-                  removeKnownContents(of: directory, jobID: id, entries: entries) else { continue }
+            guard let id = jobID(from: name),
+                  removeStaleJob(
+                    named: name,
+                    id: id,
+                    parentDescriptor: parentDescriptor,
+                    now: now,
+                    isProcessActive: isProcessActive,
+                    beforeDelete: beforeDelete
+                  ) else { continue }
             removed += 1
         }
         return removed
+    }
+
+    private static func removeStaleJob(
+        named name: String,
+        id: UUID,
+        parentDescriptor: Int32,
+        now: Date,
+        isProcessActive: (Int32) -> Bool,
+        beforeDelete: (String) -> Void
+    ) -> Bool {
+        let jobDescriptor = openDirectory(named: name, relativeTo: parentDescriptor)
+        guard jobDescriptor >= 0 else { return false }
+        defer { _ = close(jobDescriptor) }
+
+        var directoryInfo = stat()
+        guard fstat(jobDescriptor, &directoryInfo) == 0,
+              isOwnedDirectory(directoryInfo),
+              directoryInfo.st_mode & 0o777 == 0o700,
+              age(of: directoryInfo, at: now) >= retention,
+              let entries = directoryEntries(in: jobDescriptor),
+              entries.count <= 3,
+              Set(entries).count == entries.count,
+              entries.contains(markerName),
+              entries.allSatisfy(allowedOutputNames(for: id).contains),
+              let marker = readMarker(in: jobDescriptor),
+              isEligible(marker, for: id, at: now, isProcessActive: isProcessActive) else { return false }
+
+        // This seam lets tests swap the path after validation. All following access stays relative
+        // to the already-open directory descriptor, then verifies the name still points there.
+        beforeDelete(name)
+
+        guard directoryEntryMatches(name, parentDescriptor: parentDescriptor, openedInfo: directoryInfo),
+              let currentEntries = directoryEntries(in: jobDescriptor),
+              currentEntries.sorted() == entries.sorted(),
+              let currentMarker = readMarker(in: jobDescriptor),
+              isEligible(currentMarker, for: id, at: now, isProcessActive: isProcessActive),
+              currentMarker.jobID == marker.jobID,
+              currentMarker.processIdentifier == marker.processIdentifier,
+              currentMarker.createdAt == marker.createdAt,
+              fstat(jobDescriptor, &directoryInfo) == 0,
+              isOwnedDirectory(directoryInfo),
+              directoryInfo.st_mode & 0o777 == 0o700,
+              age(of: directoryInfo, at: now) >= retention else { return false }
+
+        let outputs = currentEntries.filter { $0 != markerName }.sorted()
+        for output in outputs {
+            guard let info = fileStatus(at: output, relativeTo: jobDescriptor), isOwnedRegularFile(info) else { return false }
+        }
+        guard let markerInfo = fileStatus(at: markerName, relativeTo: jobDescriptor),
+              isOwnedRegularFile(markerInfo) else { return false }
+
+        for output in outputs {
+            guard unlinkAt(output, relativeTo: jobDescriptor) else { return false }
+        }
+        guard unlinkAt(markerName, relativeTo: jobDescriptor),
+              directoryEntryMatches(name, parentDescriptor: parentDescriptor, openedInfo: directoryInfo),
+              removeDirectory(named: name, relativeTo: parentDescriptor) else { return false }
+        return true
+    }
+
+    private static func isEligible(
+        _ marker: CutFastTempMarker,
+        for id: UUID,
+        at now: Date,
+        isProcessActive: (Int32) -> Bool
+    ) -> Bool {
+        marker.version == 1 && marker.jobID == id && marker.processIdentifier > 0 &&
+            now.timeIntervalSince(marker.createdAt) >= retention && now >= marker.createdAt &&
+            !isProcessActive(marker.processIdentifier)
+    }
+
+    private static func directoryEntryMatches(_ name: String, parentDescriptor: Int32, openedInfo: stat) -> Bool {
+        guard let namedInfo = fileStatus(at: name, relativeTo: parentDescriptor) else { return false }
+        return isOwnedDirectory(namedInfo) && namedInfo.st_dev == openedInfo.st_dev && namedInfo.st_ino == openedInfo.st_ino
     }
 
     private static func jobID(from name: String) -> UUID? {
@@ -134,6 +199,44 @@ enum CutFastTempRecovery {
         return result == 0 ? info : nil
     }
 
+    private static func fileStatus(at name: String, relativeTo directoryDescriptor: Int32) -> stat? {
+        var info = stat()
+        let result = name.withCString { fstatat(directoryDescriptor, $0, &info, AT_SYMLINK_NOFOLLOW) }
+        return result == 0 ? info : nil
+    }
+
+    private static func openDirectory(_ url: URL) -> Int32 {
+        url.withUnsafeFileSystemRepresentation { path in
+            guard let path else { return -1 }
+            return open(path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        }
+    }
+
+    private static func openDirectory(named name: String, relativeTo parentDescriptor: Int32) -> Int32 {
+        name.withCString { openat(parentDescriptor, $0, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC) }
+    }
+
+    private static func directoryEntries(in descriptor: Int32) -> [String]? {
+        let reader = openat(descriptor, ".", O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        guard reader >= 0 else { return nil }
+        guard let stream = fdopendir(reader) else {
+            _ = close(reader)
+            return nil
+        }
+        defer { _ = closedir(stream) }
+
+        var names: [String] = []
+        errno = 0
+        while let entry = readdir(stream) {
+            let name = withUnsafePointer(to: &entry.pointee.d_name) { pointer in
+                pointer.withMemoryRebound(to: CChar.self, capacity: Int(NAME_MAX) + 1) { String(cString: $0) }
+            }
+            if name != "." && name != ".." { names.append(name) }
+            errno = 0
+        }
+        return errno == 0 ? names : nil
+    }
+
     private static func isOwnedDirectory(_ info: stat) -> Bool {
         info.st_mode & S_IFMT == S_IFDIR && info.st_uid == getuid()
     }
@@ -142,10 +245,9 @@ enum CutFastTempRecovery {
         info.st_mode & S_IFMT == S_IFREG && info.st_uid == getuid()
     }
 
-    private static func readMarker(at url: URL) -> CutFastTempMarker? {
-        let descriptor: Int32 = url.withUnsafeFileSystemRepresentation { path -> Int32 in
-            guard let path else { return -1 }
-            return open(path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
+    private static func readMarker(in directoryDescriptor: Int32) -> CutFastTempMarker? {
+        let descriptor = markerName.withCString {
+            openat(directoryDescriptor, $0, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
         }
         guard descriptor >= 0 else { return nil }
         defer { _ = close(descriptor) }
@@ -170,18 +272,9 @@ enum CutFastTempRecovery {
         return try? JSONDecoder().decode(CutFastTempMarker.self, from: data)
     }
 
-    private static func removeKnownContents(of directory: URL, jobID: UUID, entries: [String]) -> Bool {
-        guard entries.allSatisfy(allowedOutputNames(for: jobID).contains) else { return false }
-        let outputs = entries.filter { $0 != markerName }.sorted()
-        for name in outputs {
-            let url = directory.appendingPathComponent(name, isDirectory: false)
-            guard let info = fileStatus(url), isOwnedRegularFile(info) else { return false }
-        }
-        let markerURL = directory.appendingPathComponent(markerName, isDirectory: false)
-        guard let markerInfo = fileStatus(markerURL), isOwnedRegularFile(markerInfo) else { return false }
-        for name in outputs where !unlinkPath(directory.appendingPathComponent(name, isDirectory: false)) { return false }
-        guard unlinkPath(markerURL), removeDirectory(directory) else { return false }
-        return true
+
+    private static func unlinkAt(_ name: String, relativeTo directoryDescriptor: Int32) -> Bool {
+        name.withCString { unlinkat(directoryDescriptor, $0, 0) == 0 }
     }
 
     private static func unlinkPath(_ url: URL) -> Bool {
@@ -196,6 +289,10 @@ enum CutFastTempRecovery {
             guard let path else { return false }
             return rmdir(path) == 0
         }
+    }
+
+    private static func removeDirectory(named name: String, relativeTo parentDescriptor: Int32) -> Bool {
+        name.withCString { unlinkat(parentDescriptor, $0, AT_REMOVEDIR) == 0 }
     }
 
     private static func processIsActive(_ processIdentifier: Int32) -> Bool {
