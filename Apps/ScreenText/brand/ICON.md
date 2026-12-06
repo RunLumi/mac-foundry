@@ -21,3 +21,7 @@ Selected: **Paper crop**. Its corner marks and single line remain visible in mon
 The selected master is RGB, 1024 × 1024, square and text-free. The concept board and small/large size review were inspected. The review image does not simulate the system mask, signed Finder/Dock rendering or dark, clear and tinted variants.
 
 The exact icon commit aec586c passed XcodeGen and catalog dimension checks. Its local xcodebuild attempt stopped before compilation when Xcode could not write shared Swift caches; see [RELEASE-EVIDENCE.md](../RELEASE-EVIDENCE.md). Finder, Dock, application switcher, macOS 15+, appearance variants and independent design review remain open. This icon does not establish OCR accuracy or product readiness.
+
+## Hosted build validation — 2026-12-07
+
+PR head cb2cafc6b5998fef916fa766dfd95bcb8cdf826c passed Mac Foundry CI run [47673843359](https://github.com/RunLumi/mac-foundry/actions/runs/47673843359), including this app target and its AppIcon catalog. This confirms compile/package evidence only; it does not verify Finder/Dock, appearance variants or independent design review.

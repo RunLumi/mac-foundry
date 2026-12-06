@@ -58,3 +58,7 @@ Three WorkspaceFlow concepts were rendered and compared. The selected “Arrange
 - The unsigned app build and WorkspaceFlowTests were not run in this worktree. No `AppIcon.icns` or `Assets.car` review is claimed.
 
 All release gates remain unknown. This icon work does not verify Accessibility-driven restoration, app behavior or customer demand.
+
+## Latest hosted build/test validation — 2026-12-07
+
+Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404) on PR head `b6dcd3af002d67b593b15f4c56f0f7393cf98caf` passed shared package tests, the smoke build, all 15 app builds and the workflow's app-specific unit-test step. This app's target is included. This is compile and synthetic unit-test evidence only; it does not pass any product-specific hard release gate. Signed runtime, accessibility, privacy, recovery, domain assurance, localization, listing readiness and independent review remain open as applicable.

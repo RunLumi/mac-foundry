@@ -65,3 +65,7 @@ The CSV path assertion now compares against the scanner's returned URL, which ma
 `xcodegen generate --spec Apps/Reclaim/project.yml` and the unsigned Debug Xcode app build passed. Main executable SHA-256: `02d04efe271d5cc9ee44d80361d01b54de849342380cbda9028ff4b885ff2236`; `Reclaim.debug.dylib` SHA-256: `9c02813515a75a2956affbc380fcd7ad548cb9d1b608e6470723496a11062ae8`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/.build/reclaim-xcode/DerivedData/Build/Products/Debug/Reclaim.app`.
 
 The Xcode test operation built and launched `Reclaim.app`, but its host stayed in dyld's `open` path before XCTest loaded. I stopped it after repeat samples; the run ended with exit 143 and has no test result. The command-line harness is logic validation only, not Xcode-host evidence. Real-volume scan accuracy, live UI, allocation totals across clones, cancellation behavior and all release gates remain unverified.
+
+## Latest hosted build/test validation — 2026-12-07
+
+Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404) on PR head `b6dcd3af002d67b593b15f4c56f0f7393cf98caf` passed shared package tests, the smoke build, all 15 app builds and the workflow's app-specific unit-test step. This app's target is included. This is compile and synthetic unit-test evidence only; it does not pass any product-specific hard release gate. Signed runtime, accessibility, privacy, recovery, domain assurance, localization, listing readiness and independent review remain open as applicable.

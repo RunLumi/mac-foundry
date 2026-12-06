@@ -18,4 +18,8 @@ Selected: **Registration page**. Outer crosshairs sit beyond a distinct inset tr
 
 ## Review status
 
-The selected master is RGB, 1024 × 1024, square and text-free. The concept board and size review were visually inspected. Source commit c184f06 passed XcodeGen and catalog dimension checks; local app build was not attempted with low disk. Asset catalog compilation, actual Finder/Dock/application-switcher rendering, macOS 15+ behavior, dark/clear/tinted variants and independent review remain open. The icon does not prove geometry analysis, color accuracy, ink coverage, PDF/X compliance or press readiness.
+The selected master is RGB, 1024 × 1024, square and text-free. The concept board and size review were visually inspected. Source commit c184f06 passed XcodeGen and catalog dimension checks; local app build was not attempted with low disk. Hosted CI run [47673843359](https://github.com/RunLumi/mac-foundry/actions/runs/47673843359) confirms app target and asset catalog compilation. Actual Finder/Dock/application-switcher rendering, macOS 15+ behavior, dark/clear/tinted variants and independent review remain open. The icon does not prove geometry analysis, color accuracy, ink coverage, PDF/X compliance or press readiness.
+
+## Hosted build validation — 2026-12-07
+
+PR head cb2cafc6b5998fef916fa766dfd95bcb8cdf826c passed Mac Foundry CI run [47673843359](https://github.com/RunLumi/mac-foundry/actions/runs/47673843359), including this app target and its AppIcon catalog. This confirms compile/package evidence only; it does not verify Finder/Dock, appearance variants or independent design review.

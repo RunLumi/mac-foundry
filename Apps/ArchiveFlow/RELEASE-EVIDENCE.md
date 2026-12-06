@@ -59,3 +59,7 @@ Source commit: `349761e603e110749a8ab71679b49b7d17428643` on `codex/pr5-share-re
 - Main executable SHA-256 remains `19bfd0f7021787e171845922261ba664b736c93d6f045902c1fffaf69255e845`; artifact: `/private/tmp/mac-foundry-pr5/DerivedData/ArchiveFlow/Build/Products/Debug/ArchiveFlow.app/Contents/MacOS/ArchiveFlow`.
 
 This is compile and asset-catalog evidence only. No tests were rerun because application logic did not change. Finder/Dock/system appearance and all release gates remain open.
+
+## Latest hosted build/test validation — 2026-12-07
+
+Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404) on PR head `b6dcd3af002d67b593b15f4c56f0f7393cf98caf` passed shared package tests, the smoke build, all 15 app builds and the workflow's app-specific unit-test step. This app's target is included. This is compile and synthetic unit-test evidence only; it does not pass any product-specific hard release gate. Signed runtime, accessibility, privacy, recovery, domain assurance, localization, listing readiness and independent review remain open as applicable.

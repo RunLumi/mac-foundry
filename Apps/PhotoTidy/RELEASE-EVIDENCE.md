@@ -108,3 +108,7 @@ Cleanup now receives the scan group, validates that the selected file belongs to
 `xcodegen generate --spec Apps/PhotoTidy/project.yml` and the unsigned Debug app/test build passed. Main executable SHA-256: `e4d878d4fbb213f2a431fcac24e3ac16d98c45f7f884515b71e2ec103c43cfc5`; `PhotoTidy.debug.dylib` SHA-256: `1159fab02f74c0ddaacc4dc4a293f34e51adab0a784ca0df10cc21af15f813a4`. Result bundle: `/Volumes/SANDISK-Data/mac-foundry/.build/phototidy-resume/PhotoTidyFullTests.xcresult`.
 
 The actual Finder Trash API, restore behavior, Finder presentation, accessibility and all release gates remain unverified.
+
+## Latest hosted build/test validation — 2026-12-07
+
+Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404) on PR head `b6dcd3af002d67b593b15f4c56f0f7393cf98caf` passed shared package tests, the smoke build, all 15 app builds and the workflow's app-specific unit-test step. This app's target is included. This is compile and synthetic unit-test evidence only; it does not pass any product-specific hard release gate. Signed runtime, accessibility, privacy, recovery, domain assurance, localization, listing readiness and independent review remain open as applicable.

@@ -40,4 +40,12 @@ BLOCKED pending applicable evidence. Do not store customer data here.
 
 Source commit: 4bc3aa6f83adcab2ae13b9e3c2ded6273d22d67b. Three editable icon concepts were rendered with Pillow 12.3.0. The selected Aperture and time arc master is RGB, 1024 × 1024 and text-free. A manifest check confirmed all 10 AppIcon images exist at their declared pixel sizes. xcodegen generate --spec Apps/StageCue/project.yml passed; the target names AppIcon in its XcodeGen settings.
 
-A local app build was not run with 355 MiB available on the data volume and the shared Swift cache issue still unresolved. The current hosted CI predates this source. No StageCue build, runtime, or hard-gate pass is claimed until CI covers this commit. Finder/Dock/system appearance and independent review remain open.
+A local app build was not run with 355 MiB available on the data volume and the shared Swift cache issue still unresolved. Hosted Mac Foundry CI run 47673843359 passed shared tests, all 15 app builds and app-specific unit tests on PR head cb2cafc6b5998fef916fa766dfd95bcb8cdf826c, including this icon source. This is compile and unit-test evidence only; native runtime and hard release gates remain open. Finder/Dock/system appearance and independent review remain open.
+
+## Hosted build validation — 2026-12-07
+
+Icon source commit: 4bc3aa6f83adcab2ae13b9e3c2ded6273d22d67b. Hosted Mac Foundry CI run [47673843359](https://github.com/RunLumi/mac-foundry/actions/runs/47673843359) passed on PR head cb2cafc6b5998fef916fa766dfd95bcb8cdf826c: shared tests, smoke build, all 15 app builds and app-specific unit tests. This includes the AppIcon catalog and target setting. It is engineering build/test evidence only; no hard release gate passed. Native UI, signed distribution, system appearance and independent icon review remain unverified.
+
+## Latest hosted build/test validation — 2026-12-07
+
+Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404) on PR head `b6dcd3af002d67b593b15f4c56f0f7393cf98caf` passed shared package tests, the smoke build, all 15 app builds and the workflow's app-specific unit-test step. This app's target is included. This is compile and synthetic unit-test evidence only; it does not pass any product-specific hard release gate. Signed runtime, accessibility, privacy, recovery, domain assurance, localization, listing readiness and independent review remain open as applicable.

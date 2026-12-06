@@ -99,3 +99,7 @@ The shared `swift test` suite was not rerun after this UI-copy-only change. Its 
 - Mac Foundry CI [run 47662387237](https://github.com/RunLumi/mac-foundry/actions/runs/47662387237) passed shared tests, smoke build, all 15 app builds and app-specific tests. It covered the unchanged ShareReady app source `43dafd83eca763e51551e96b71e7deed4228c98f` plus the later icon/documentation integration.
 - Foundry Release QA [run 47662387295](https://github.com/RunLumi/mac-foundry/actions/runs/47662387295) passed validator/catalog checks; native UI and Maestro jobs were skipped.
 - No live AVPlayer/audio use, visual/accessibility review, crash recovery or release gate was verified by these runs.
+
+## Latest hosted build/test validation — 2026-12-07
+
+Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404) on PR head `b6dcd3af002d67b593b15f4c56f0f7393cf98caf` passed shared package tests, the smoke build, all 15 app builds and the workflow's app-specific unit-test step. This app's target is included. This is compile and synthetic unit-test evidence only; it does not pass any product-specific hard release gate. Signed runtime, accessibility, privacy, recovery, domain assurance, localization, listing readiness and independent review remain open as applicable.
