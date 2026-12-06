@@ -22,6 +22,17 @@ Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS run
 
 Primary acceptance: Use synthetic MOV with audio/video tracks, trim a known interval, independently check streams, timestamps, duration, playable output and unchanged input. Test incompatible codecs, cancellation, disk exhaustion and existing destination. Do not claim frame accuracy or universal losslessness.
 
+## Local recovery implementation evidence
+
+Source commit: `3e7cb51868bcfcb35cc0d86863a2a18c87505f00`. Environment: Apple Silicon Mac mini, macOS 27.2.1 (26B131), Xcode 27.2 (27B52). Builds were unsigned.
+
+- `python3 scripts/foundry.py build CutFast` — passed.
+- `xcodebuild -quiet -project Apps/CutFast/CutFast.xcodeproj -scheme CutFast -configuration Debug -destination platform=macOS -derivedDataPath /private/tmp/mac-foundry-cutfast-tests CODE_SIGNING_ALLOWED=NO test` — 7 tests passed, 0 failed.
+- `swift test --cache-path /private/tmp/mac-foundry-cutfast-swiftpm --scratch-path /private/tmp/mac-foundry-cutfast-swift-build` — 30 tests passed, 0 failed.
+- Synthetic filesystem tests cover stale cleanup, the 24-hour freshness boundary, active-process retention, malformed/unrelated names, unknown contents, symlinked job folders, symlinked outputs, and unchanged source bytes.
+
+These tests do not force-quit a real AVFoundation export or relaunch the app. G03 remains **unknown**; no runtime recovery, signed-sandbox, or secure-deletion claim is made.
+
 Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.
 
 ## Hosted CI — 2026-12-06
