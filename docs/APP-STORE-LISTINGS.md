@@ -1,0 +1,31 @@
+# Mac App Store listing preparation
+
+All 14 commercial apps have an English (US) copy draft. These files are not uploaded or approved for submission. Reference is an internal smoke target and is not a public listing.
+
+Apple's current references set limits of 30 characters for app name and subtitle, 170 for promotional text, 4,000 for description, and 100 bytes for keywords. The description is plain text. See [App information](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/), [platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information), and [Apple product-page guidance](https://developer.apple.com/app-store/product-page/).
+
+| App | Draft |
+|---|---|
+| ArchiveFlow for Mac | [STORE-LISTING.md](../Apps/ArchiveFlow/STORE-LISTING.md) |
+| PhotoTidy for Mac | [STORE-LISTING.md](../Apps/PhotoTidy/STORE-LISTING.md) |
+| Reclaim for Mac | [STORE-LISTING.md](../Apps/Reclaim/STORE-LISTING.md) |
+| ShareReady for Mac | [STORE-LISTING.md](../Apps/ShareReady/STORE-LISTING.md) |
+| ClipFlow for Mac | [STORE-LISTING.md](../Apps/ClipFlow/STORE-LISTING.md) |
+| QuietWeb for Mac | [STORE-LISTING.md](../Apps/QuietWeb/STORE-LISTING.md) |
+| ScreenText for Mac | [STORE-LISTING.md](../Apps/ScreenText/STORE-LISTING.md) |
+| WorkspaceFlow | [STORE-LISTING.md](../Apps/WorkspaceFlow/STORE-LISTING.md) |
+| VoiceLocal | [STORE-LISTING.md](../Apps/VoiceLocal/STORE-LISTING.md) |
+| CutFast | [STORE-LISTING.md](../Apps/CutFast/STORE-LISTING.md) |
+| Print Preflight | [STORE-LISTING.md](../Apps/PrintPreflight/STORE-LISTING.md) |
+| Legal Binder | [STORE-LISTING.md](../Apps/LegalBinder/STORE-LISTING.md) |
+| Private Scribe for Mac | [STORE-LISTING.md](../Apps/PrivateScribe/STORE-LISTING.md) |
+| Stage Cue for Mac | [STORE-LISTING.md](../Apps/StageCue/STORE-LISTING.md) |
+
+## Release state
+
+- Existing records: last readback on 2026-12-06 showed 15 macOS 0.1.0 drafts with privacy/support URLs, no builds and no submissions. Current App Store Connect state has not been reread.
+- Keywords: no Apple Ads popularity data or competitor check is recorded. Candidate terms in each draft are unranked. Google search volume is not used as a substitute for Apple Ads popularity.
+- Pricing, category, localization, privacy labels, age ratings, screenshots, review notes and candidate-specific gates remain open.
+- A signed archive and exact-build QA evidence are required before an upload or review submission. WorkspaceFlow remains on hold until its Mac App Store route is resolved.
+
+These drafts are based on current product/design documentation and preserve known limits. They must be checked against the exact build and App Store Connect record before use.

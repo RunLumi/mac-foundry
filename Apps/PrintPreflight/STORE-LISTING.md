@@ -1,0 +1,38 @@
+# Print Preflight — Mac App Store listing draft
+
+**Status:** Draft only; not uploaded or approved.  
+**Locale:** en-US.  
+**Source:** [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md).  
+**Name check:** Uses the current Xcode display name; confirm the exact App Store Connect record before upload. Last account readback on 2026-12-06 showed 15 macOS 0.1.0 draft records; current records were not rechecked.
+
+## Customer-facing copy
+
+**App name (15/30 characters):** Print Preflight
+
+**Subtitle (23/30 characters):** Check PDF page geometry
+
+**Promotional text:** Not set. No current promotion is approved.
+
+**Description (333/4000 characters):**
+
+Check PDF page geometry across a batch and export a review report. Inspect the measurements before sending a job onward.
+
+Print Preflight is not a PDF/X validator. It does not verify color, resolution, ink coverage, font embedding, or press readiness unless a specific check is described for the build. It does not alter source PDFs.
+
+## Fields still open
+
+**Keywords (100-byte field):** Not ready. Apple Ads popularity and trademark/competitor checks are incomplete. Do not upload candidate terms as final keywords.
+
+**Unranked candidate terms for research only:** PDF geometry, print preflight, page boxes, bleed check, PDF review
+
+**Primary category:** Not approved. Confirm the category in App Store Connect and align it with the Xcode category.
+
+**Price and availability:** Not approved. The price in PRODUCT.md is a hypothesis, not a release decision.
+
+**Screenshots and previews:** Not captured. Use actual candidate-build screens after native QA; concept art is not a product screenshot.
+
+**Privacy labels and age rating:** Not completed against the exact candidate build.
+
+**App Review notes:** Not ready. Add verified, app-specific test steps and limitations before submission.
+
+This draft records copy only. It does not authorize publication.

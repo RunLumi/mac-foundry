@@ -1,0 +1,38 @@
+# ClipFlow for Mac — Mac App Store listing draft
+
+**Status:** Draft only; not uploaded or approved.  
+**Locale:** en-US.  
+**Source:** [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md).  
+**Name check:** Uses the current Xcode display name; confirm the exact App Store Connect record before upload. Last account readback on 2026-12-06 showed 15 macOS 0.1.0 draft records; current records were not rechecked.
+
+## Customer-facing copy
+
+**App name (16/30 characters):** ClipFlow for Mac
+
+**Subtitle (25/30 characters):** Recall recent copied text
+
+**Promotional text:** Not set. No current promotion is approved.
+
+**Description (418/4000 characters):**
+
+Opt in to capture new plain-text copies for up to 15 minutes. Find, pin, and copy selected items back from a menu-bar window. The session holds up to 100 items in memory and up to 20 pins, then pauses automatically.
+
+ClipFlow does not save clipboard history to disk or sync it to a cloud service. It skips known concealed clipboard types, but cannot detect every password or secret. Pause or clear history at any time.
+
+## Fields still open
+
+**Keywords (100-byte field):** Not ready. Apple Ads popularity and trademark/competitor checks are incomplete. Do not upload candidate terms as final keywords.
+
+**Unranked candidate terms for research only:** clipboard history, copy history, pin text, clipboard manager, menu bar
+
+**Primary category:** Not approved. Confirm the category in App Store Connect and align it with the Xcode category.
+
+**Price and availability:** Not approved. The price in PRODUCT.md is a hypothesis, not a release decision.
+
+**Screenshots and previews:** Not captured. Use actual candidate-build screens after native QA; concept art is not a product screenshot.
+
+**Privacy labels and age rating:** Not completed against the exact candidate build.
+
+**App Review notes:** Not ready. Add verified, app-specific test steps and limitations before submission.
+
+This draft records copy only. It does not authorize publication.

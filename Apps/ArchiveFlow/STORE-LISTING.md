@@ -1,0 +1,40 @@
+# ArchiveFlow for Mac — Mac App Store listing draft
+
+**Status:** Draft only; not uploaded or approved.  
+**Locale:** en-US.  
+**Source:** [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md).  
+**Name check:** Uses the current Xcode display name; confirm the exact App Store Connect record before upload. Last account readback on 2026-12-06 showed 15 macOS 0.1.0 draft records; current records were not rechecked.
+
+## Customer-facing copy
+
+**App name (19/30 characters):** ArchiveFlow for Mac
+
+**Subtitle (23/30 characters):** Create and inspect ZIPs
+
+**Promotional text:** Not set. No current promotion is approved.
+
+**Description (534/4000 characters):**
+
+Create a ZIP archive from selected regular files, or review an archive's file list before extraction.
+
+Choose STORE or DEFLATE compression and inspect the manifest. Extraction checks CRCs and writes supported flat regular-file entries into a new folder. Unsafe and unsupported entries are rejected.
+
+ArchiveFlow does not support ZIP64, encrypted archives, nested paths, RAR, or 7z. The preview is not a complete inspection of every ZIP feature or a guarantee against every malicious archive. Source files remain separate from exports.
+
+## Fields still open
+
+**Keywords (100-byte field):** Not ready. Apple Ads popularity and trademark/competitor checks are incomplete. Do not upload candidate terms as final keywords.
+
+**Unranked candidate terms for research only:** zip archive, zip files, unzip, compress files, extract files
+
+**Primary category:** Not approved. Confirm the category in App Store Connect and align it with the Xcode category.
+
+**Price and availability:** Not approved. The price in PRODUCT.md is a hypothesis, not a release decision.
+
+**Screenshots and previews:** Not captured. Use actual candidate-build screens after native QA; concept art is not a product screenshot.
+
+**Privacy labels and age rating:** Not completed against the exact candidate build.
+
+**App Review notes:** Not ready. Add verified, app-specific test steps and limitations before submission.
+
+This draft records copy only. It does not authorize publication.

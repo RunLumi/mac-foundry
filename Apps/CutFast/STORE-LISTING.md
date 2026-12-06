@@ -1,0 +1,38 @@
+# CutFast — Mac App Store listing draft
+
+**Status:** Draft only; not uploaded or approved.  
+**Locale:** en-US.  
+**Source:** [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md).  
+**Name check:** Uses the current Xcode display name; confirm the exact App Store Connect record before upload. Last account readback on 2026-12-06 showed 15 macOS 0.1.0 draft records; current records were not rechecked.
+
+## Customer-facing copy
+
+**App name (7/30 characters):** CutFast
+
+**Subtitle (24/30 characters):** Trim supported MOV clips
+
+**Promotional text:** Not set. No current promotion is approved.
+
+**Description (398/4000 characters):**
+
+Set one start and end time, then export a new MOV for compatible video. CutFast uses passthrough and does not re-encode. Because cuts follow codec and keyframe boundaries, the output may start or end away from the exact chosen frame. It is not frame-accurate.
+
+Inputs are capped at 2 GiB and four hours. Multiple cuts and incompatible codecs are not supported. The original file is not overwritten.
+
+## Fields still open
+
+**Keywords (100-byte field):** Not ready. Apple Ads popularity and trademark/competitor checks are incomplete. Do not upload candidate terms as final keywords.
+
+**Unranked candidate terms for research only:** MOV trim, video trim, cut video, clip export, passthrough
+
+**Primary category:** Not approved. Confirm the category in App Store Connect and align it with the Xcode category.
+
+**Price and availability:** Not approved. The price in PRODUCT.md is a hypothesis, not a release decision.
+
+**Screenshots and previews:** Not captured. Use actual candidate-build screens after native QA; concept art is not a product screenshot.
+
+**Privacy labels and age rating:** Not completed against the exact candidate build.
+
+**App Review notes:** Not ready. Add verified, app-specific test steps and limitations before submission.
+
+This draft records copy only. It does not authorize publication.
