@@ -81,29 +81,34 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Updated all ten utility evidence files, the portfolio and the latest-reconciliation ledger to point to this run. The follow-up checkpoint changes documentation only; app source and the previously tested exact local builds are unchanged.
 - Next action: continue once the App Store API Issuer ID is supplied or Browser access is funded; then establish Mac App Store signing/provisioning, complete metadata and product-specific gates. Keep app records unsubmitted.
 
+### 2026-12-06 19:20 +07:00 — Add ShareReady video output review
+- PR #5 was open/draft at head `8bd605a`; run `47647888700` passed on that preceding head but did not cover this local source.
+- Source commit `03b4af8a41e1aa75edb92d595f92fa0eaa9b7f1c` added a native AVKit output player and a Sendable lease for a UUID-named 0700 temporary directory. Source/budget reset, window close and deinitialization attempt cleanup. The video remains lossy and its player/audio behavior is unverified.
+- After rebasing on `8bd605a`, ShareReady app tests passed 6/6 and its unsigned Debug build passed. Shared `swift test` ran 32 tests but 13 assertions failed in unchanged PhotoSimilarityTests/UtilityFilesTests because scans returned zero files; 19 passed. The normal sandboxed invocation failed before compilation.
+- No synthetic MP4, playback/audio check, live UI review, force-quit cleanup, signing or release gate was verified. Next: preserve in the concurrent PR integration, then add video fixtures.
 
 ### 2026-12-06 19:21 +07:00 — Claim AF-ICON-01
-- Owner: Codex lead. Worktree `/private/tmp/mac-foundry-pr5`, branch `codex/pr5-share-ready`, starting HEAD `8bd605a624567725fe0809237aeede43addb31f4`; main checkout remains untouched.
-- Scope: create three original ArchiveFlow icon silhouettes, select one, preserve editable source/provenance, export the 1024 px master plus macOS asset-catalog variants, and inspect small/large previews. Product contract: archive workbench; selected direction should communicate a sealed archive with a zipper line.
-- Current release evidence: all 15 app icons/store listings are absent from the repository; all 15 apps have 15/15 release gates unknown. ArchiveFlow's app icon is an unimplemented concept, not an asset. Do not claim visual or App Store acceptance without rendered artifact review.
-- Hosted PR run `47647888700` is live: all app builds passed; app-specific tests are still running. This work is independent of that run.
-- Next action: create the three concept source shapes and icon master, render variants using a reproducible local process, integrate the asset catalog and app icon build setting, then check the built app resources. Do not submit or sign without a valid identity and cleared release gates.
+- Owner: Codex lead. Worktree `/private/tmp/mac-foundry-pr5`, branch `codex/pr5-share-ready`. Scope: three original ArchiveFlow icon concepts, selected 1024 px master, editable source/provenance, macOS asset catalog and size review.
+- ArchiveFlow's design contract specifies an archive workbench and a sealed archive with a zipper line. At start, no icon asset existed. All hard gates remained unknown.
+- Next: create and compare the icon concepts, integrate the asset catalog and build setting, then inspect the packaged icon.
 
+### 2026-12-06 19:24 +07:00 — Read back ShareReady preview push
+- Remote PR #5 advanced to `277ef32` with source `03b4af8`; PR remained open/draft and GitHub reported `mergeable=false`. No current-head CI run was returned at that readback.
+- Next: preserve ShareReady and reconcile its evidence with the ArchiveFlow icon work; no app submission.
 
 ### 2026-12-06 19:36 +07:00 — Integrate ArchiveFlow App Store icon
-- Owner: Codex lead. Worktree `/private/tmp/mac-foundry-pr5`, branch `codex/pr5-share-ready`, starting HEAD `8bd605a624567725fe0809237aeede43addb31f4`; separate main checkout left untouched.
-- Created three silhouettes (sealed zipper pouch, bundled sheets, archive case) and selected the sealed pouch from the ArchiveFlow design direction. Editable Pillow 12.3.0 renderer, concept board, 1024 × 1024 RGB master, seven-size review and macOS `AppIcon.appiconset` are in `Apps/ArchiveFlow/brand/` and `Resources/Assets.xcassets/`. The app target names `AppIcon` in XcodeGen.
-- Build attempts: `python3 scripts/foundry.py build ArchiveFlow` first failed before compilation because the sandbox could not access the host's shared SwiftPM/Clang caches. Re-ran the unsigned Debug build with Xcode using worktree DerivedData/cache paths and approved cache access; build succeeded on macOS 27.2.1 / Xcode 27.2 (27B52).
-- Built bundle verification: `CFBundleIconName=AppIcon`; `Assets.car` contains 10 icon renditions at 16, 32, 64, 128, 256, 512 and 1024 px; `Contents/Resources/AppIcon.icns` exists and the extracted 256 px image was visually inspected. Main executable SHA-256: `19bfd0f7021787e171845922261ba664b736c93d6f045902c1fffaf69255e845`.
-- Export cleanup: a first renderer run left six obsolete, unreferenced PNGs after the filename scheme changed. Updated the renderer to replace its own generated PNGs before export; the final asset catalog has exactly 10 PNGs and all 10 are referenced once by `Contents.json`. Rebuilt and rechecked the compiled catalog after cleanup.
-- This verifies asset-catalog compilation and a raster preview only. Finder/Dock/app-switcher behavior, macOS dark/clear/tinted appearances and independent human design review remain outstanding. No app release gate was passed.
-- No product code changed; shared/app tests were not rerun. Prior tests at app-code commit `6df2b60` remain relevant to logic; the icon project setting has only this app's build verification.
-- Next action: commit this source/artwork slice, update ArchiveFlow RELEASE-EVIDENCE.md with the source SHA, push the branch and poll fresh CI. Keep all App Store records unsubmitted.
-
+- Created three silhouettes (sealed zipper pouch, bundled sheets, archive case) and selected the pouch. Editable Pillow renderer, concept board, 1024 × 1024 RGB master, size review and macOS AppIcon asset set were added under `Apps/ArchiveFlow/`.
+- Initial `python3 scripts/foundry.py build ArchiveFlow` failed before compilation because the sandbox could not access shared SwiftPM/Clang caches. Retried unsigned Debug with Xcode and approved cache access; build passed on macOS 27.2.1 / Xcode 27.2 (27B52).
+- Verified `CFBundleIconName=AppIcon`, ten renditions from 16 to 1024 px, `AppIcon.icns`, and executable hash `19bfd0f7021787e171845922261ba664b736c93d6f045902c1fffaf69255e845`. Extracted 256 px icon was visually inspected.
+- A first export left six stale unreferenced PNGs; the generator now clears its own old output before export. Rebuilt; the asset set has ten PNG files referenced exactly once.
+- Finder/Dock/system-appearance review and independent design review remain open. No hard release gate passed.
 
 ### 2026-12-06 19:40 +07:00 — Commit and fingerprint ArchiveFlow icon slice
-- Source/artwork commit: `347d445b7ea9bde528dc1d0aff7743f01376752b` on `codex/pr5-share-ready`, one commit ahead of remote PR head `8bd605a`.
-- Local unsigned Debug build succeeded on Apple Silicon macOS 27.2.1 / Xcode 27.2 (27B52). The build used a worktree DerivedData path; the normal sandboxed attempt failed before compilation because shared SwiftPM/Clang caches are outside its writable roots, and the retried build succeeded after cache access was approved.
-- `CFBundleIconName=AppIcon`; app bundle includes `Assets.car` and `AppIcon.icns`. `assetutil` found ten icon renditions at 16, 32, 64, 128, 256, 512 and 1024 px; `Contents.json` references exactly ten PNG files with no unreferenced outputs. The extracted 256 px AppIcon.icns was inspected.
-- Executable SHA-256: `19bfd0f7021787e171845922261ba664b736c93d6f045902c1fffaf69255e845`. No app logic changed; shared/app tests were not rerun. Hard release gates remain unknown.
-- Next action: add this exact build record to ArchiveFlow RELEASE-EVIDENCE.md, push the checkpoint, then read back PR/CI state. Continue the remaining 14 icons and store assets without making release claims.
+- Source/artwork commit `347d445b7ea9bde528dc1d0aff7743f01376752b` on `codex/pr5-share-ready`, initially one commit ahead of remote head `8bd605a`. Build evidence is in `Apps/ArchiveFlow/RELEASE-EVIDENCE.md`.
+- No app logic changed; shared/app tests were not rerun. All hard release gates remain unknown.
+
+### 2026-12-06 19:45 +07:00 — Reconcile concurrent ShareReady PR commits
+- The push of local ArchiveFlow commits was rejected because the remote branch had advanced from `8bd605a` to `277ef32`, then `771ecb7`. Fetch readback shows remote commits `03b4af8` and `277ef32`/`771ecb7` add ShareReady video preview, four lifecycle tests and evidence. These files do not overlap the ArchiveFlow source/assets.
+- Local `git merge --no-ff --no-commit origin/foundry/utility-feature-completion` produced conflicts only in PROGRESS.md and SESSION-LOG.md. All ShareReady source/test/RELEASE-EVIDENCE/portfolio changes are retained; this entry consolidates progress and both work streams. Local ArchiveFlow icon source `347d445` is also retained.
+- GitHub reports PR `mergeable=false` and no workflow run for head `771ecb7` was returned. Do not force-push or merge the PR.
+- Next: stage and create a merge commit, read back PR state, push without force, then poll fresh CI on the combined head. Keep all store records unsubmitted.

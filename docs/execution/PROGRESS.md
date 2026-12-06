@@ -12,11 +12,12 @@ Canonical resumable state for the ten lifetime apps. Read the [master prompt](MA
 
 ## Latest reconciliation (2026-12-06)
 
-- Main is `ec1e08f51474ddc1249f1507c20c1e7e155b504c`. PR #5 remains open/draft at remote head `8bd605a624567725fe0809237aeede43addb31f4`; run [47647888700](https://github.com/RunLumi/mac-foundry/actions/runs/47647888700) passed merge ref `84d7f57791c9a092de291be73d3db125da25cf56`. Local branch adds ArchiveFlow icon source commit `347d445` and is not yet pushed.
-- App/code commit `6df2b60a11957bb5915a38b78a1864803e09782b` aligns all 15 built app display names with their App Store records. The remote head includes the local exact-build evidence and reconciled ledger. The current local ArchiveFlow icon integration is new and has a passing unsigned build; it is not pushed yet.
-- On app-code commit `6df2b60`, shared Swift tests passed 32/32, seven app-specific XCTest targets passed 26/26, all 15 app targets built unsigned and display names matched 15/15. On icon commit `347d445`, ArchiveFlow rebuilt unsigned and Xcode embedded ten AppIcon renditions from 16 px to 1024 px. The executable hash and exact build details are in its RELEASE-EVIDENCE.md.
-- App Store Connect has 15 macOS `0.1.0` drafts in `PREPARE_FOR_SUBMISSION`; all have the live cjs.vn privacy and support URLs. No build is attached and none is submitted. Store descriptions/assets, pricing, privacy declarations, signing and product release gates remain open.
-- CJS privacy/support pages are live at commit `b2fffb0`; the URLs were verified on all 15 App Store records. The separate checkpoint worktree's App Store docs remain independent and must be preserved.
+- `origin/main` is `ec1e08f51474ddc1249f1507c20c1e7e155b504c`. PR #5 is open/draft at remote head `771ecb72b72d204ac451f715c84b70d236b71789`; GitHub reports `mergeable=false`. No hosted run was returned for that exact head. Local branch integration is merging the remote ShareReady work with ArchiveFlow icon source `347d445`; no force push.
+- App/code commit `6df2b60a11957bb5915a38b78a1864803e09782b` aligns all 15 built app display names with their App Store records. The remote PR adds ShareReady source `03b4af8`; local ArchiveFlow icon source `347d445` builds unsigned and packages ten AppIcon renditions.
+- On `6df2b60`, shared Swift tests passed 32/32, seven app-specific XCTest targets passed 26/26, all 15 targets built unsigned, and display names matched 15/15. On `03b4af8`, ShareReady app tests passed 6/6 and its unsigned build passed. The local shared suite rerun had 13 scan-test failures in unchanged PhotoSimilarityTests/UtilityFilesTests because scans returned zero files; 19 other shared tests passed.
+- On `347d445`, ArchiveFlow rebuilt unsigned; `Assets.car` has ten renditions at 16–1024 px, and the packaged `AppIcon.icns` was inspected at 256 px. Finder/Dock/system appearance review remains open.
+- App Store Connect has 15 macOS `0.1.0` drafts in `PREPARE_FOR_SUBMISSION`, all with the live cjs.vn privacy and support URLs. No builds or review submissions exist. Listing copy/assets, pricing, privacy declarations, signing and product gates remain open.
+- CJS privacy/support pages are live at commit `b2fffb0`; the URLs were verified on all 15 records. Preserve the separate dirty main checkout.
 
 ## Status semantics
 
@@ -69,20 +70,21 @@ Lead work is tracked below. No additional workers are active in this continuatio
 
 | Task ID | Owner | Branch/worktree | Status | Acceptance / evidence | Next action / last checkpoint |
 |---|---|---|---|---|---|
-| PORT-INTEGRATION-02 | Codex | `codex/pr5-share-ready` · `/private/tmp/mac-foundry-pr5` | P | PR #5 remote head `8bd605a` passed run `47647888700` on merge ref `84d7f577`. Local icon source commit `347d445` is one commit ahead and has not received hosted validation. | Push the scoped icon/evidence checkpoint and poll fresh hosted CI; keep PR draft and App Store records unsubmitted |
-| AF-ICON-01 | Codex | `codex/pr5-share-ready` · `/private/tmp/mac-foundry-pr5` | P | Source commit `347d445` adds three concepts, selected 1024 RGB master, Pillow renderer and ten exactly referenced macOS icon files. Unsigned ArchiveFlow build succeeded; compiled `Assets.car` contains 10 AppIcon renditions and extracted `AppIcon.icns` was visually inspected. Finder/Dock, system appearances and independent human review remain open. | Push the release-evidence checkpoint, then review Finder/Dock and appearance variants before marking ICON verified |
+| PORT-INTEGRATION-02 | Codex | `codex/pr5-share-ready` · `/private/tmp/mac-foundry-pr5` | P | Remote PR head `771ecb7` contains ShareReady source `03b4af8`; local merge combines it with ArchiveFlow icon source `347d445`. ShareReady app tests/build pass 6/6; ArchiveFlow unsigned icon build passes; current integrated head has no CI. | Finish the merge commit, push without force, read back mergeability and CI; keep PR draft |
+| AF-ICON-01 | Codex | `codex/pr5-share-ready` · `/private/tmp/mac-foundry-pr5` | P | Source `347d445` adds three concepts, selected 1024 RGB master, reproducible Pillow renderer and ten macOS icon files. Unsigned build embedded ten AppIcon renditions; extracted `AppIcon.icns` was visually inspected. Finder/Dock, system appearances and independent review remain open. | Preserve during merge; after push review Finder/Dock and appearance variants before marking ICON verified |
+| SR-CORE-02 | Codex | PR #5 · source `03b4af8` | P | Native AVKit preview uses a 0700 temporary directory; four lifecycle tests pass; ShareReady app tests 6/6 and unsigned build pass. Media playback/audio fixtures, force-quit cleanup and visual review remain open. Local shared test rerun has 13 scan failures in unchanged tests. | Add a synthetic MP4 playback/audio fixture and independently check duration and byte limit; inspect actual preview UI |
 
 ## Blockers / decisions
 
 | ID | Affected scope | Condition / evidence | Next action |
 |---|---|---|---|
-| B-01 | All ten QA/release | Native signed runtime/design/accessibility evidence not recorded in ledger | Obtain macOS test environment and capture exact-build evidence; continue independent implementation if unavailable |
-| B-02 | WF-STORE, WF-QA | Accessibility/direct-distribution exception; MAS eligibility not established | Verify supported architecture and store rules before making claims |
+| B-01 | All ten QA/release | Native signed runtime/design/accessibility evidence not recorded | Obtain a valid signing path and capture exact-build evidence; continue independent work |
+| B-02 | WF-STORE, WF-QA | Accessibility/direct-distribution exception; Mac App Store eligibility unestablished | Verify eligible architecture and store rules before making claims |
 | B-03 | QW-CORE, QW-QA | Signed Safari extension enforcement not established | Test actual extension enable/disable/rule behavior on Mac |
-| B-04 | PR #5 integration | Remote head `8bd605a` passed run `47647888700`; local icon commit `347d445` still needs hosted CI | Push local icon/evidence checkpoint and poll CI; keep PR draft while release acceptance is incomplete |
-| B-05 | All fifteen STORE/QA | App Store Connect has 15 `0.1.0` drafts with privacy/support URLs, but no builds, final descriptions, pricing, privacy declarations or exact-build hard-gate evidence. ArchiveFlow has an icon in the local PR worktree; 14 other app icons and all listing screenshots are absent. No local Apple Distribution identity is installed | Complete product-specific assets and metadata; establish a usable signing path; keep every record in draft until all gates pass |
-
-Log consequential decisions (scope changes, architecture/permission/dependency additions, distribution, localization coverage, tradeoffs) in SESSION-LOG.md with reason, alternatives, impact and revisit trigger. Never resolve a blocker solely by removing the corresponding requirement.
+| B-04 | PR #5 integration | Remote head `771ecb7` reports `mergeable=false`; no hosted run for that head; local branch is resolving concurrent work | Complete merge without force, push, then inspect current PR mergeability and CI |
+| B-05 | All fifteen STORE/QA | 15 `0.1.0` drafts have URLs but no builds, final descriptions, pricing, privacy declarations or exact-build gates. ArchiveFlow has a local icon; 14 other app icons and all listing screenshots remain absent. No valid local Mac App Store identity/profile for these bundle IDs | Complete assets/metadata and establish signing; keep all records in draft |
+| B-06 | ShareReady video | Preview and temp lifecycle are implemented/tested, but no media fixture, codec/audio playback, force-quit or visual review | Add a synthetic MP4 and verify playback/audio/duration/byte ceiling, then perform native UI review |
+| B-07 | All fifteen API uploads | Four `.p8` files exist locally but no Issuer ID is configured; Browser inspection did not start because the TinyFish wallet is negative. No valid Mac App Store signing identity or app provisioning profiles were found. | Use the Issuer ID requested from the user or funded Browser access; create/verify a signing path before uploads. Never request private-key contents. |
 
 ## Checkpoint / restart protocol
 

@@ -1,6 +1,6 @@
 # ShareReady release evidence
 
-Integrated local source commit `55fdbcfd8838341870c7f19ae2f56ac554f27670`; Apple Silicon Mac mini, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), unsigned Debug. Shared `swift test` passed 32 tests; all 15 app targets built locally. Main executable SHA-256 `2f93ceb8e6103d0c4961928c4ee346eb746ddb99ee19999d37f3f69c959d0ef1` at `/private/tmp/mac-foundry-pr5-derived/ShareReady/Build/Products/Debug/ShareReady.app/Contents/MacOS/ShareReady`. Two ShareReadyTests passed for image-only PDF reopen, page count/geometry, byte ceiling and source hash. No video preview, video fixtures, or rendered-source comparison exists.
+Integrated local source commit `55fdbcfd8838341870c7f19ae2f56ac554f27670`; Apple Silicon Mac mini, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), unsigned Debug. Shared `swift test` passed 32 tests; all 15 app targets built locally. Main executable SHA-256 `2f93ceb8e6103d0c4961928c4ee346eb746ddb99ee19999d37f3f69c959d0ef1` at `/private/tmp/mac-foundry-pr5-derived/ShareReady/Build/Products/Debug/ShareReady.app/Contents/MacOS/ShareReady`. Two ShareReadyTests passed for image-only PDF reopen, page count/geometry, byte ceiling and source hash. The local video-preview source and exact validation are recorded below; no video media fixture or rendered-source comparison exists.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -20,18 +20,26 @@ Integrated local source commit `55fdbcfd8838341870c7f19ae2f56ac554f27670`; Apple
 | G14 | unknown | Pending exact-build validation |
 | G15 | unknown | Pending exact-build validation |
 
-Primary acceptance: Use synthetic image, PDF and video fixtures. Independently check image decoding/orientation; every PDF page's appearance against the source and geometry; video playback, audio and duration; exact byte budgets; and unchanged source hashes. Test alpha, malformed and oversized inputs, cancellation, crash recovery and existing-destination refusal. The PDF preview plus synthetic structural checks do not establish page-render fidelity; no video preview/tests or crash-recovery checks were added here. Keep all hard gates unknown, including G03, G08 and G11.
+Primary acceptance: Use synthetic image, PDF and video fixtures. Independently check image decoding/orientation; every PDF page's appearance against the source and geometry; video playback, audio and duration; exact byte budgets; and unchanged source hashes. Test alpha, malformed and oversized inputs, cancellation, crash recovery and existing-destination refusal. The PDF preview plus synthetic structural checks do not establish page-render fidelity. Video preview lifecycle tests do not establish codec playback, audio, fidelity or force-quit recovery. Keep all hard gates unknown, including G03, G08 and G11.
 
 Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.
 
 ## Current revision
-Image-to-JPEG, image-only PDF (up to 30 pages) and lossy short MP4 (up to 5 minutes) compression with actual output byte limit and basic readback. PDF loses interactive/text structures; not redaction. Video presets may fail to meet limit; no partial video accepted based on duration check. Temporary files removed on normal completion, abrupt recovery pending.
-Required evidence: Verify image quality/orientation, PDF page appearance/geometry and video playback/audio/duration independently; exact byte budget and unchanged source for each; test permission, disk and cancellation.
-No exact-build gate is upgraded by this source change.
+Image-to-JPEG, image-only PDF (up to 30 pages) and lossy short MP4 (up to 5 minutes) compression with actual output byte limit and basic readback. Video output has a native AVKit review player backed by a 0700 temporary directory, removed on source/budget reset or window close; force-quit cleanup remains unverified. PDF loses interactive/text structures; not redaction. Video presets may fail to meet the limit; no partial output is accepted based on duration alone.
+Required evidence: Verify image quality/orientation, PDF page appearance/geometry and video playback/audio/duration independently; exact byte budget and unchanged source for each; test permission, disk and cancellation. No video media fixture, codec/audio playback test or force-quit test was run.
+The exact local app test/build evidence is below; no release gate is passed.
+
+## Exact local video-preview validation — source `03b4af8a41e1aa75edb92d595f92fa0eaa9b7f1c`
+
+Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), unsigned Debug. The generated Info.plist display name was read back as `ShareReady for Mac`. `xcodegen generate` completed. `xcodebuild` built ShareReady and passed all six app tests: two PDF tests and four `VideoPreviewLifecycleTests` covering private temporary-directory permissions, normal and deinit cleanup, symlink refusal and foreign-directory refusal. The unsigned app build passed. Main executable SHA-256: `3501c028b6c8374ac8ea938be95deab42eeafa7c9081bacde9a24a80a6626590` at `/private/tmp/mac-foundry-share-ready-preview-build/Build/Products/Debug/ShareReady.app/Contents/MacOS/ShareReady`.
+
+The shared `swift test` run was not clean on this host: the normal invocation stopped before compilation with `sandbox_apply: Operation not permitted`. Retrying with `--disable-sandbox --manifest-cache=local` built the package and ran 32 tests, but 13 scan assertions failed in the unchanged `PhotoSimilarityTests` and `UtilityFilesTests` because scans returned zero files. The other 19 shared tests passed. Hosted run `47647888700` passed on head `8bd605a`, but does not cover local source `03b4af8`; fresh CI is pending.
+
+No video codec fixture, actual playback/audio test, native visual review or force-quit cleanup test was run. All release gates remain unknown.
 
 ## Hosted CI — 2026-12-06
 
-Hosted run [47646624649](https://github.com/RunLumi/mac-foundry/actions/runs/47646624649) passed on PR test merge ref `9cdb05707abbb6b9be96e039c70ed47edb52085c` for head `6fea3c46558d041c6c543939d6a698d8bdab6135` (macOS 15 / Xcode 16.4), including shared tests, scaffold, all app builds and app-specific XCTest. This is engineering validation only; release gates remain unknown.
+Hosted run [47647888700](https://github.com/RunLumi/mac-foundry/actions/runs/47647888700) passed on remote head `8bd605a` (macOS 15 / Xcode 16.4), including shared tests, scaffold, all app builds and app-specific XCTest. It predates local source `03b4af8`; fresh CI for the video-preview source is pending.
 
 ## Current local PR-head verification — 2026-12-06
 
