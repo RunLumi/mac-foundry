@@ -45,3 +45,21 @@ Source commit: aec586c73eada5bc8560e847a2d9b0716c7d9e48. Three editable icon con
 Local app build attempt: xcodebuild -quiet -project Apps/ScreenText/ScreenText.xcodeproj -scheme ScreenText -configuration Debug -derivedDataPath /private/tmp/mac-foundry-pr5-derived/ScreenText CODE_SIGNING_ALLOWED=NO build. It stopped during Swift package dependency resolution before app compilation. Xcode could not write its Swift module cache under /Users/james/.cache/clang/ModuleCache or diagnostics under /Volumes/SSD/symlinks/swiftpm-cache (Operation not permitted). Only 218 MiB remained on the data volume after this attempt. No app build or test result is claimed for this icon commit; no hard gate passed.
 
 The last hosted CI/QA pass predates this icon commit. Push and verify the exact-head CI before treating the asset catalog as build-validated. Finder/Dock/system appearance and independent design review remain open.
+
+
+## ScreenText AppIcon build and preview tests — source `c452c8714931c95c7c01d64b859b5ee9ee463b23` (2026-12-06)
+
+Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Debug, `CODE_SIGNING_ALLOWED=NO`. `xcodegen generate --spec project.yml` passed. ScreenText app XCTest passed 2/2 (`ScreenTextPreviewTests`: decoded/bounded preview and malformed-image rejection). The unsigned Debug build passed after routing DerivedData, SwiftPM packages, module caches and temporary files to the writable workspace volume.
+
+- Icon source commit: `aec586c73eada5bc8560e847a2d9b0716c7d9e48`.
+- `Contents.json` references 10 PNGs; each declared size exists and is square. Xcode `assetutil` read back 10 compiled `AppIcon` renditions from 16 px through 1024 px. `CFBundleIconName=AppIcon`; `CFBundleDisplayName=ScreenText for Mac`.
+- Main executable SHA-256: `30ccf1e062cb4cde5cf01ee33a800840061a310c0259a5e90ab9b44af320beef`. `ScreenText.debug.dylib` SHA-256: `6ba79cd0ad14d800a6639fa71db5e7137240d5749564d4153a487d3be82fcd24`.
+- Build artifact: `/Volumes/SANDISK-Data/mac-foundry/.build/screentext-c452/derived/Build/Products/Debug/ScreenText.app`. Result bundle: `/Volumes/SANDISK-Data/mac-foundry/.build/screentext-c452/tests-rerun.xcresult`.
+- Visual inspection covered the three-concept board, 16–1024 px size review, and extracted packaged `AppIcon.icns` at 256 px and 32 px. The Paper crop silhouette reads as crop corners around a text line at those sizes. Finder, Dock, system appearance and independent human review are not verified.
+- These preview tests do not measure OCR accuracy. Recognition quality, orientation coverage, cancellation, accessibility, live UI and all release gates remain open.
+
+## Synthetic OCR accuracy test attempt — commits `8510d5d` and `cb13d5c` (2026-12-06)
+
+The new in-memory high-contrast fixture exercises the real `ScreenshotOCR.recognize` path, normalized character error rate with word-boundary spaces, EXIF rotation/upright preview, unsupported-language rejection and malformed input. Whitespace runs are normalized but word boundaries remain scored. The test does not represent real-world OCR accuracy.
+
+Local XCTest reached the pure CER regression test, which passed. The EXIF OCR case then failed to load Vision's E5 model: the runtime reported `No space left on device` while creating its cache under the user's macOS cache directory and returned `CRImageReaderError`. I stopped the stalled test process. The OCR, EXIF, unsupported-language and malformed-input tests have no pass result on this host. The earlier ScreenText preview tests 2/2 and unsigned app build remain valid; they do not validate OCR accuracy.
