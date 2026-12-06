@@ -35,3 +35,13 @@ Not scored until hard gates pass.
 
 ## Release decision
 BLOCKED pending applicable evidence. Do not store customer data here.
+
+## Candidate QA record
+
+- Candidate version/build, source commit, artifact SHA-256: unknown
+- Structured evidence JSON / local report: not generated
+- Master QA Q01–Q08 / product cases: unknown
+- Native XCUIAutomation tests / xcresult: unknown
+- Critical/high defects and independent review: unknown
+
+Use scripts/qa.py and docs/QA-RUBRIC.md; preserve exact candidate evidence. No applicable gate is marked passed by this template.

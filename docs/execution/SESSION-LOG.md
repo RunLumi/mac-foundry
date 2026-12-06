@@ -180,7 +180,6 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Current remote PR head is `02cdc70`; local Reclaim and ShareReady icon commits are pending push. PR remains draft; GitHub still reports `mergeable_state=dirty` and no current-head checks are returned.
 - Next: push the icon/evidence commits without force, read back PR/CI, then continue the remaining eleven icon assets and store screenshots.
 
-
 ### 2026-12-06 21:00 +07:00 — Build ClipFlow App Store icon
 - ClipFlow's design contract calls for two overlapping clipped text slips, with ephemeral local history and no cloud/persistence claim. Reviewed three concepts and selected the clipped slips.
 - Added a procedural renderer, 1024 px master, concept/size boards and 10-image macOS AppIcon set using `scripts/mac_icon_assets.py`; XcodeGen project names `AppIcon`.
@@ -217,3 +216,38 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Signed Safari enforcement, selector effectiveness, Finder/Dock/system appearance, independent design review and every hard release gate remain open. No tests were rerun because application logic did not change.
 - Current remote PR head `02cdc70` is still draft with no current-head CI. The icon commit and evidence are local.
 - Next: commit and push exact QuietWeb build evidence with the local icon commits, inspect current PR state/CI, and continue remaining nine icons and listing screenshots.
+
+## 2026-12-06 — Master QA integration
+
+- Task: PORT-QA-01. Starting main: `ec1e08f51474ddc1249f1507c20c1e7e155b504c`. PR #5 had new head `9fd7f147b37aa37c1bcb3777c2a9d3d85f7a1d8f`, still open; the previous run `47623846627` had failed. Recheck its current evidence.
+- Completed on `foundry/master-qa-and-ui-testing`: master QA rubric, machine-readable checklist for all 14 commercial products, exact-candidate evidence validator and report, XcodeGen native test runner for 15 app targets, initial synthetic folder tests for Reclaim/PhotoTidy, actual Maestro Chromium report flow, CI and artifact retention.
+- Decision: Maestro documents iOS/Android/web support, not native AppKit/macOS automation. Native desktop uses XCUIAutomation; no false Maestro coverage. Preserve the original release weights and add concrete icon/localization/store/quality gates.
+- Validation: framework committed, no native signed runtime or Maestro run verified at that checkpoint. No app gates upgraded. Retrieve exact-head QA CI results, run native build-for-testing then real test on suitable macOS, run Maestro with a reviewed version, and extend remaining product-specific flows. No production release authorized.
+
+### 2026-12-06 21:02 +07:00 — Pull latest main and validate ShareReady checkpoint
+- Starting refs: PR #5 remote head `6e64b0ad3780aa114a43b64cd694b962edec1582`; latest `origin/main` `e6f34b7428c28530cf338db4ed447f8d81186cc8`. PR #5 was open/draft, `mergeable=false`, with no workflow run returned for that exact head.
+- Rebased five local ShareReady commits onto the current PR head, then merged latest main. Integration commit `1b64d567fa3e1b2b8f94daa812ae3f26f7a1e547` descends from both refs. The separate checkpoint worktree's dirty user edits were preserved; its unoccupied local `main` ref now points to `e6f34b7`.
+- `xcodegen generate --spec project.yml` passed. On Apple Silicon/macOS 27.2.1/Xcode 27.2 (27B52), ShareReady XCTest passed 7/7 and unsigned Debug build passed. Executable SHA-256: `110490b1cffdad29c7c0b4bf36e2216572dcf993722256a48da7d863fde90f2e`; display name: `ShareReady for Mac`. QA validator unit tests passed 10/10.
+- Shared `swift test --disable-sandbox --manifest-cache=local` executed 32 tests: 13 scan assertions failed (10 in PhotoSimilarityTests, 3 in UtilityFilesTests) because scans returned no files; 19 passed. A later workspace-scratch retry stopped before tests because the system Darwin temp directory returned `No space left on device`. The initial Xcode attempt also hit a full system temp build database; rerunning with generated artifacts on the workspace volume passed.
+- No live AVPlayer/audio review, visual/accessibility review, native QA runner, broad codec or force-quit testing, signing, submission or release gate is established. The previously recorded 15 App Store drafts were not re-read.
+- Next executable action: recheck PR #5's remote head, push this fast-forward checkpoint without force, read back the PR, and poll CI for the exact pushed head. Keep the PR draft and unmerged.
+
+### 2026-12-06 21:17 +07:00 — Remove duplicate ShareReady audio confirmation
+- Found two consecutive output-review labels stating that the source audio track was retained. Removed the redundant sentence; the remaining notice still tells users to play and listen before saving.
+- Source commit `43dafd83eca763e51551e96b71e7deed4228c98f`. On Apple Silicon/macOS 27.2.1/Xcode 27.2 (27B52), XcodeGen passed, ShareReady app XCTest passed 7/7, unsigned Debug build passed, and QA validator tests passed 10/10. Main executable SHA-256: `be96579050476444d2c6e8b566215d492518c971630388ee96f6256ca1e8ac1a`; app code dylib SHA-256: `c13b217e85196d5ed39b4b1cb327448474dc0c93662cf62095c657ec8cf7f090`.
+- Pushed PR head remains `eb3c258`, open/draft and mergeable. Hosted run `47659123871` built all 15 apps and was running app-specific tests at last read; Release QA run `47659123804` passed, while native UI and Maestro jobs were skipped. Source `43dafd8` is one local commit ahead and not yet pushed.
+- The shared Swift suite was not rerun after the copy-only edit. Its last run at parent `1b64d56` had 13 scan failures and 19 passes. No live AVPlayer/audio, force-quit, visual/accessibility or release-gate evidence was added.
+- Next: push the current fast-forward checkpoint without force, then poll CI for the exact pushed head. Keep PR #5 draft and unmerged.
+
+### 2026-12-06 21:18 +07:00 — Read back hosted CI for `eb3c258`
+- Mac Foundry CI run `47659123871` passed shared tests, smoke build, all 15 app builds and app-specific tests on pushed head `eb3c258`.
+- Foundry Release QA run `47659123804` passed. Its native UI and Maestro jobs were skipped; no candidate-level UI or product QA is established by that run.
+- PR #5 is open/draft, unmerged and mergeable at `eb3c258`. Local source `43dafd8` adds the duplicate audio-copy fix and passed ShareReady 7/7 tests, unsigned build and QA validator 10/10; that source is not included in the completed hosted runs.
+- Next: push the current evidence and copy fix without force, read back PR #5, and poll CI for the new exact head. Keep the PR draft and unmerged.
+
+### 2026-12-06 21:29 +07:00 — Verify hosted checks on PR head `64d7808`
+- PR #5 is open/draft, unmerged and mergeable at `64d7808a68f98ac57aeda992b2dd3f10d34bfd6b`; base main is `e6f34b7428c28530cf338db4ed447f8d81186cc8`.
+- Mac Foundry CI `47660201111` passed shared tests, smoke build, all 15 app builds and app-specific tests. Foundry Release QA `47660201276` passed validator/catalog checks; native UI and Maestro jobs were skipped.
+- App source `43dafd83eca763e51551e96b71e7deed4228c98f` has local ShareReady tests 7/7, unsigned build pass and QA validator tests 10/10. Its duplicate audio-track confirmation is removed. No live AVPlayer/audio, force-quit, visual/accessibility or release gate is verified.
+- Local shared `swift test` last ran on parent `1b64d56` with 13 scan failures and 19 passes; the retry hit host temp-space exhaustion. Hosted shared tests pass on the current PR tree; the local result remains unresolved.
+- Next: continue live preview/audio and interruption review. Keep PR #5 draft; no merge or app submission.
