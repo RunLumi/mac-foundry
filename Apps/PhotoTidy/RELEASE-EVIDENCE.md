@@ -56,3 +56,11 @@ Source commit: `349761e603e110749a8ab71679b49b7d17428643` on `codex/pr5-share-re
 - Main executable SHA-256: `2ed593a051187ed3d621e5cb27f03561fc7ca477afa72f551c0cfa5aa2a6ceeb`; artifact: `/private/tmp/mac-foundry-pr5/DerivedData/PhotoTidy/Build/Products/Debug/PhotoTidy.app/Contents/MacOS/PhotoTidy`.
 
 This is an unsigned build and raster review only. Finder/Dock/system appearance review, independent design review, signed sandbox validation and all release gates remain open. No tests were rerun because application logic did not change.
+
+## User-confirmed exact-duplicate Trash cleanup — source `d2ce9c9435237c9f07691cfb0a97f11ac320f50c` (2026-12-06)
+
+The Exact duplicates tab now offers a per-file “Move to Trash…” action. It requires explicit dialog confirmation, at least two exact matches in the reviewed group, a regular image file, and a fresh byte-size/SHA-256 check under `NSFileCoordinator` before calling `FileManager.trashItem`. Similarity candidates still have no cleanup action. After a successful move, the stale scan result is cleared. PhotoTidy never permanently deletes the file; the UI tells users it is in Finder Trash and must be restored before the Trash is emptied.
+
+`PhotoTidyTests` adds six synthetic tests with an injected trash mover: no move without confirmation, changed same-size content rejected, exactly the chosen path sent to the mover, the last group member refused, symlink refusal, and mover failure leaves source bytes unchanged. Tests never invoke the system Trash and use no customer files.
+
+Tests and build were not run in this worker because the lead is serializing Xcode builds. Exact-build evidence remains pending. Finder Trash behavior, restore behavior, accessibility, live UI and all release gates remain unverified.
