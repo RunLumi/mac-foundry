@@ -27,3 +27,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Next executable action:
 - Alternate unblocked action:
 - Handoff / uncommitted work / rollback:
+
+## 2026-12-06 — Master QA integration
+
+- Task: PORT-QA-01. Starting main: ec1e08f51474ddc1249f1507c20c1e7e155b504c. PR #5 had new head 9fd7f147b37aa37c1bcb3777c2a9d3d85f7a1d8f, still open; the previous run 47623846627 had failed. Recheck its current evidence.
+- Completed on foundry/master-qa-and-ui-testing: master QA rubric, machine-readable checklist for all 14 commercial products, exact-candidate evidence validator and report, XcodeGen native test runner for 15 app targets, initial synthetic folder tests for Reclaim/PhotoTidy, actual Maestro Chromium report flow, CI and artifact retention.
+- Decision: Maestro documents iOS/Android/web support, not native AppKit/macOS automation. Native desktop uses XCUIAutomation; no false Maestro coverage. Preserve the original release weights and add concrete icon/localization/store/quality gates.
+- Validation: framework committed, no native signed runtime or Maestro run verified at this checkpoint. No app gates upgraded. Retrieve exact-head QA CI results, run native build-for-testing then real test on suitable macOS, run Maestro with a reviewed version, and extend remaining product-specific flows. No production release authorized.

@@ -45,3 +45,7 @@ See [market research and ranked opportunities](docs/research/LIFETIME-UTILITY-OP
 ### Long-horizon Codex execution
 
 Start with [the master completion prompt](docs/execution/MASTER-PROMPT.md), then inspect the [living progress ledger](docs/execution/PROGRESS.md) and [session log](docs/execution/SESSION-LOG.md). Every execution session reconciles actual repository state, claims work, records validation and leaves a resumable handoff. Status is evidence-based, not a count of commits or planned features.
+
+### Release quality and UI testing
+
+Use the [master QA rubric](docs/QA-RUBRIC.md), [QA commands](qa/README.md), and [machine-readable checklist](qa/rubric.json). Run `python3 -m unittest discover -s qa/tests -v` for the evidence validator, and `python3 scripts/qa.py native ArchiveFlow --action test` on a suitable Mac for actual UI testing. Maestro is integrated for the synthetic local HTML QA report and future supported mobile/web targets; native Mac coverage uses XCUIAutomation. All commercial releases require independent exact-candidate evidence and human authorization.

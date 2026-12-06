@@ -92,3 +92,7 @@ The portfolio task is complete only when all ten apps reach release readiness or
 Build all ten; validate demand through real customer behavior and launch selectively when authorized. Revenue scenarios are hypotheses, not forecasts. Capture organic impressions, product-page conversion, purchases, refunds, support and customer feedback once real launch data exists. Invest disproportionately in winners.
 
 Begin by reconciling the current progress ledger with the actual repository, then execute.
+
+## Mandatory quality assurance integration
+
+Follow [the master QA rubric](../QA-RUBRIC.md) and [QA runner documentation](../../qa/README.md) for every app. Maintain candidate-specific JSON evidence and link it in RELEASE-EVIDENCE.md. Run actual native XCTest/XCUIAutomation flows, not simulated Maestro Mac flows; use Maestro only for officially supported surfaces, including the synthetic local QA report. Expand the initial smoke suite into deterministic product-specific flows, independently check outputs, and record genuine CI/runtime results. No UI test skip or build-for-testing result is release evidence by itself. Apply all Q01–Q08 plus the original hard gates and product acceptance cases; release remains human-authorized.
