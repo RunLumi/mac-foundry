@@ -7,7 +7,7 @@ import FoundryUI
     var body: some Scene { WindowGroup { StorageDesk().frame(minWidth: 700, minHeight: 460) }.defaultSize(width: 940, height: 620) }
 }
 struct StorageDesk: View {
-    @State private var job = UtilityJob<[ScannedFile]>()
+    @State private var job = UtilityJob<[ReclaimFileMeasurement]>()
     @State private var query = ""
     @State private var selected: URL?
     @State private var folderName = ""
@@ -25,19 +25,37 @@ struct StorageDesk: View {
                 Button("Scan folder", systemImage: "folder") {
                     guard let root = UtilityPicker.folder() else { return }
                     selected = nil; query = ""; category = "All types"; minimumMB = 0; folderName = root.lastPathComponent
-                    job.run("Measuring regular file sizes…") {
-                        try UtilityFiles.scan(root).sorted { $0.bytes > $1.bytes }
+                    job.run("Measuring logical and allocated file sizes…") {
+                        try ReclaimMeasurement.scan(root).sorted { $0.logicalBytes > $1.logicalBytes }
                     }
                 }.keyboardShortcut("o", modifiers: .command).buttonStyle(.borderedProminent).disabled(job.busy)
             }
-            ProductNotice("Scans up to 20,000 enumerated items. Hidden items, package interiors, and symbolic links are skipped. Any unreadable item or an oversized scope stops the scan without a partial total. Sizes are logical bytes, not reclaimable disk space; nothing is deleted.")
+            ProductNotice("Scans up to 20,000 enumerated items. Hidden items, package interiors, and symbolic links are skipped. Any unreadable item or an oversized scope stops the scan without a partial total. Shows logical size and file-system-reported allocated blocks when available. APFS clones may share blocks, so totals can overlap; they are not a space-freed estimate. Nothing is deleted.")
             if let files = job.result {
-                Text(files.reduce(Int64(0)) { $0 + $1.bytes }, format: .byteCount(style: .file)).font(.system(size: 36, weight: .semibold)).monospacedDigit()
-                Text("\(files.count) files in scan scope").foregroundStyle(.secondary)
-                let types = Dictionary(grouping: files) { UtilityFiles.typeCategory(for: $0) }
-                let ranked = types.map { (name: $0.key, bytes: $0.value.reduce(Int64(0)) { $0 + $1.bytes }) }
+                Text(files.reduce(Int64(0)) { $0 + $1.logicalBytes }, format: .byteCount(style: .file)).font(.system(size: 36, weight: .semibold)).monospacedDigit()
+                Text("Logical bytes · \(files.count) files in scan scope").foregroundStyle(.secondary)
+                let knownAllocated = files.filter { $0.allocatedBytes != nil }.count
+                let reportedAllocatedTotal = ReclaimMeasurement.reportedAllocatedTotal(files)
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text("Reported allocated")
+                    if let reportedAllocatedTotal {
+                        Text(reportedAllocatedTotal, format: .byteCount(style: .file)).monospacedDigit()
+                    } else if knownAllocated < files.count {
+                        Text("Unknown for some files").foregroundStyle(.secondary)
+                    } else {
+                        Text("Total exceeds supported range").foregroundStyle(.secondary)
+                    }
+                    Text("· \(knownAllocated)/\(files.count) files").foregroundStyle(.secondary)
+                }
+                if files.contains(where: { $0.mayShareFileContent == true }) {
+                    Text("Some files may share APFS blocks; summing per-file allocation can overstate unique storage.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                let types = Dictionary(grouping: files) { UtilityFiles.typeCategory(for: $0.scanned) }
+                let ranked = types.map { (name: $0.key, bytes: $0.value.reduce(Int64(0)) { $0 + $1.logicalBytes }) }
                     .sorted { $0.bytes > $1.bytes }
                 if showSummary {
+                    Text("Largest types · logical bytes").font(.caption).foregroundStyle(.secondary)
                     HStack(alignment: .top, spacing: 16) {
                         ForEach(Array(ranked.prefix(4)), id: \.name) { item in
                             VStack(alignment: .leading, spacing: 4) {
@@ -60,19 +78,30 @@ struct StorageDesk: View {
                     }.fixedSize()
                     Toggle("Summary", isOn: $showSummary).toggleStyle(.switch)
                 }
-                let visible = UtilityFiles.filtered(
+                let visible = ReclaimMeasurement.filtered(
                     files,
                     nameQuery: query,
                     typeCategory: category == "All types" ? nil : category,
                     minimumLogicalBytes: Int64(minimumMB) * 1_000_000
                 )
-                Text("\(visible.count) matches · \(visible.reduce(Int64(0)) { $0 + $1.bytes }.formatted(.byteCount(style: .file))) logical bytes").foregroundStyle(.secondary)
+                Text("\(visible.count) matches · \(visible.reduce(Int64(0)) { $0 + $1.logicalBytes }.formatted(.byteCount(style: .file))) logical bytes").foregroundStyle(.secondary)
                 Table(visible, selection: $selected) {
                     TableColumn("File") { file in Text(file.url.lastPathComponent) }
-                    TableColumn("Size") { file in
+                    TableColumn("Logical size") { file in
                         HStack {
-                            ProgressView(value: Double(file.bytes), total: Double(max(1, files.first?.bytes ?? 1))).tint(.accentColor)
-                            Text(file.bytes, format: .byteCount(style: .file)).monospacedDigit()
+                            ProgressView(value: Double(file.logicalBytes), total: Double(max(1, files.first?.logicalBytes ?? 1))).tint(.accentColor)
+                            Text(file.logicalBytes, format: .byteCount(style: .file)).monospacedDigit()
+                        }
+                    }
+                    TableColumn("Reported allocated") { file in
+                        VStack(alignment: .leading, spacing: 2) {
+                            if let bytes = file.allocatedBytes {
+                                Text(bytes, format: .byteCount(style: .file)).monospacedDigit()
+                            } else {
+                                Text("Unknown").foregroundStyle(.secondary)
+                            }
+                            if file.isSparse == true { Text("Sparse file").font(.caption).foregroundStyle(.secondary) }
+                            if file.mayShareFileContent == true { Text("May share blocks").font(.caption).foregroundStyle(.secondary) }
                         }
                     }
                     TableColumn("Location") { file in Text(file.url.deletingLastPathComponent().path).lineLimit(1) }
@@ -81,10 +110,10 @@ struct StorageDesk: View {
                     Button("Reveal in Finder") { if let selected { UtilityPicker.reveal(selected) } }.disabled(!visible.contains(where: { $0.url == selected }))
                     Button("Export filtered list…") {
                         guard let url = UtilityPicker.destination("Reclaim.csv", type: .commaSeparatedText) else { return }
-                        do { try LocalFiles.exportNew(UtilityFiles.logicalSizeCSV(visible), to: url) }
+                        do { try LocalFiles.exportNew(ReclaimMeasurement.allocationCSV(visible), to: url) }
                         catch { job.error = error.localizedDescription }
                     }.disabled(visible.isEmpty)
-                        .help("CSV includes full absolute file paths. Review it before sharing.")
+                        .help("CSV includes full absolute paths and reported allocation values. APFS clones can share blocks; this is not recoverable-space data.")
                     if let selected { Text(selected.path).font(.caption).lineLimit(1).truncationMode(.middle).textSelection(.enabled) }
                 }
             } else { ContentUnavailableView("Inspect storage safely", systemImage: "internaldrive", description: Text("Select a folder to rank its files by size.")) }
