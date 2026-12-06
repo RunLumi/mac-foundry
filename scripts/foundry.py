@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Create and build independently versioned native Mac apps."""
+import argparse
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+APPS = ROOT / "Apps"
+TEMPLATE = ROOT / "templates" / "App"
+
+def valid_name(value):
+    if not re.fullmatch(r"[A-Z][A-Za-z0-9]{1,63}", value):
+        raise argparse.ArgumentTypeError("Use PascalCase letters/digits (2–64 chars)")
+    return value
+
+def bundle_id(value):
+    if not re.fullmatch(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+){2,}", value):
+        raise argparse.ArgumentTypeError("Use a reverse-DNS bundle ID")
+    return value
+
+def run(args, cwd):
+    subprocess.run(args, cwd=cwd, check=True)
+
+def generate(name):
+    path = APPS / name
+    if not (path / "project.yml").is_file():
+        raise SystemExit(f"Unknown app: {name}")
+    if shutil.which("xcodegen") is None:
+        raise SystemExit("Install XcodeGen: brew install xcodegen")
+    run(["xcodegen", "generate"], path)
+    return path
+
+def new(name, bundle):
+    dest = APPS / name
+    if any(p.name.casefold() == name.casefold() for p in APPS.iterdir()):
+        raise SystemExit(f"App exists: {name}")
+    for spec in APPS.glob("*/project.yml"):
+        if re.search(r"PRODUCT_BUNDLE_IDENTIFIER:\s*" + re.escape(bundle) + r"\s*$",
+                     spec.read_text(), re.M | re.I):
+            raise SystemExit("Bundle ID already used")
+    # Stage before publishing, never overwrite an existing app.
+    import tempfile
+    with tempfile.TemporaryDirectory(dir=APPS, prefix=".scaffold-") as temp:
+        stage = Path(temp) / name
+        for source in sorted(TEMPLATE.rglob("*")):
+            if source.is_file():
+                target = stage / source.relative_to(TEMPLATE)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(source.read_text().replace("__NAME__", name).replace("__BUNDLE__", bundle))
+        stage.rename(dest)
+    print(f"Created {dest.relative_to(ROOT)}. Replace sample workflow and product/design docs.")
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    subs = parser.add_subparsers(dest="command", required=True)
+    subs.add_parser("list")
+    subs.add_parser("test")
+    create = subs.add_parser("new")
+    create.add_argument("name", type=valid_name)
+    create.add_argument("--bundle-id", required=True, type=bundle_id)
+    for command in ("generate", "build"):
+        p = subs.add_parser(command)
+        p.add_argument("name", type=valid_name)
+    args = parser.parse_args()
+    if args.command == "list":
+        print("\n".join(sorted(p.parent.name for p in APPS.glob("*/project.yml"))))
+    elif args.command == "test":
+        run(["swift", "test"], ROOT)
+    elif args.command == "new":
+        new(args.name, args.bundle_id)
+    elif args.command == "generate":
+        generate(args.name)
+    elif args.command == "build":
+        path = generate(args.name)
+        run(["xcodebuild", "-project", f"{args.name}.xcodeproj", "-scheme", args.name,
+             "-configuration", "Debug", "-destination", "platform=macOS",
+             "-derivedDataPath", str(ROOT / "DerivedData" / args.name),
+             "CODE_SIGNING_ALLOWED=NO", "build"], path)
+
+if __name__ == "__main__":
+    main()

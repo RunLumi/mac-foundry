@@ -1,5 +1,33 @@
 # Mac Foundry
 
-A private, native macOS product studio for independent, local-first professional applications.
+A private studio for native, local-first professional Mac applications. Our business is solving expensive, recurring problems for small audiences—not shipping generic AI wrappers.
 
-Build small tools that solve expensive recurring problems. Share proven infrastructure, not product-specific workflows.
+## Quick start
+
+Requirements: Apple Silicon Mac (Intel support is per product), latest stable Xcode compatible with your Mac, Python 3, and XcodeGen (`brew install xcodegen`). The compatibility baseline is macOS 15 and Swift 6 language mode, not a claim about the latest SDK version.
+
+```sh
+xcodebuild -version
+swift --version
+swift test
+python3 scripts/foundry.py list
+python3 scripts/foundry.py generate Reference
+open Apps/Reference/Reference.xcodeproj
+# Generate a new independently shippable app:
+python3 scripts/foundry.py new PrintPreflight --bundle-id com.runlumi.printpreflight
+python3 scripts/foundry.py build PrintPreflight
+```
+
+The reference app imports a PDF, reads its page count and runs local OCR on its first page. It is a smoke-test app, not a commercial redaction or preflight engine.
+
+## Layout
+
+- `Sources/` and `Tests/`: shared Swift Package Manager modules and tests.
+- `Apps/<Name>/`: independent app, XcodeGen spec, entitlements, privacy manifest, product brief, design and release checklist.
+- `templates/App/`: repeatable app scaffold.
+- `scripts/foundry.py`: new, list, generate, build, test.
+- `docs/`: architecture, security, distribution, and product validation.
+
+No shared backend, account, telemetry, network entitlement or customer document upload by default. Add dependencies or permissions only when a product needs them. Never claim regulatory compliance merely because processing is local.
+
+See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [distribution](docs/RELEASE.md), and [opportunities](docs/PRODUCTS.md).

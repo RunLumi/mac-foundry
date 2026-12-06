@@ -1,0 +1,38 @@
+name: __NAME__
+options:
+  deploymentTarget:
+    macOS: "15.0"
+packages:
+  MacFoundry:
+    path: ../..
+targets:
+  __NAME__:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources
+    dependencies:
+      - package: MacFoundry
+        product: FoundryCore
+      - package: MacFoundry
+        product: FoundryUI
+      - package: MacFoundry
+        product: FoundryDocuments
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: __BUNDLE__
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: App.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: YES
+schemes:
+  __NAME__:
+    build:
+      targets:
+        __NAME__: all

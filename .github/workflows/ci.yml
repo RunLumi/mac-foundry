@@ -1,0 +1,41 @@
+name: Mac Foundry CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: foundry-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          python3 --version
+      - name: Install project generator
+        run: |
+          brew install xcodegen
+          xcodegen --version
+      - name: Shared package tests
+        run: swift test
+      - name: Scaffold and build smoke app
+        run: |
+          python3 scripts/foundry.py new SmokeTest --bundle-id com.runlumi.macfoundry.smoketest
+          python3 scripts/foundry.py build SmokeTest
+      - name: Build all committed apps
+        shell: bash
+        run: |
+          for app in Apps/*/project.yml; do
+            name="$(basename "$(dirname "$app")")"
+            if [ "$name" != SmokeTest ]; then
+              python3 scripts/foundry.py build "$name"
+            fi
+          done
