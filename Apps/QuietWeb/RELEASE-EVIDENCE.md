@@ -55,3 +55,14 @@ Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-sh
 - Unsigned app build: passed. Executable SHA-256: `71f6bc26696fe1592f3bef3cbd39d0d81cec038b03c3ae0d527f7bee541b72c3`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-6df2b60/QuietWeb/Build/Products/Debug/QuietWeb.app/Contents/MacOS/QuietWeb`.
 
 This is compile and synthetic unit-test evidence only. No hard release gate is passed by this checkpoint. Signed sandbox behavior, actual UI, manual accessibility, performance, and customer/domain acceptance remain unverified where applicable.
+
+## Local App Store icon build — source `4b5070b9ac6a571a6b34c0f63cb603696a6858a6`
+
+Source commit: `4b5070b9ac6a571a6b34c0f63cb603696a6858a6` on local `codex/pr5-share-ready`; remote PR head `02cdc708aee5fc48b9858942b3db33f58ba1d3dc` does not include it yet. Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug.
+
+- `xcodegen generate --spec project.yml` completed.
+- Command: `env TMPDIR=/private/tmp/mac-foundry-pr5/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-pr5/ClangModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-pr5/ClangModuleCache xcodebuild -project QuietWeb.xcodeproj -scheme QuietWeb -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-pr5/DerivedData/QuietWeb -packageCachePath /private/tmp/mac-foundry-pr5/PackageCache -clonedSourcePackagesDirPath /private/tmp/mac-foundry-pr5/SourcePackages CODE_SIGNING_ALLOWED=NO build` — passed.
+- `CFBundleIconName=AppIcon`; `assetutil` reports ten AppIcon renditions at 16, 32, 64, 128, 256, 512 and 1024 px. Both embedded Safari extension bundles were present in the unsigned app. The extracted 256 px `AppIcon.icns` was visually inspected.
+- Main executable SHA-256: `7b8dffe5c64d9e3be227954b323122b241bc8091030e0ed0954d6f4002cab119`; artifact: `/private/tmp/mac-foundry-pr5/DerivedData/QuietWeb/Build/Products/Debug/QuietWeb.app/Contents/MacOS/QuietWeb`.
+
+This proves unsigned compile and asset packaging only. Signed Safari extension enforcement, selector effectiveness, Finder/Dock/system appearance review and all hard release gates remain open. No tests were rerun because app logic did not change.

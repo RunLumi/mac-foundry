@@ -209,3 +209,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - The host target's `ASSETCATALOG_COMPILER_APPICON_NAME` is `AppIcon`. Unsigned Debug build passed on macOS 27.2.1 / Xcode 27.2 (27B52), including both Safari extension bundles. The host bundle has 10 AppIcon renditions through 1024 px; executable SHA-256: `7b8dffe5c64d9e3be227954b323122b241bc8091030e0ed0954d6f4002cab119`.
 - No app logic changed and tests were not rerun. Signed Safari enforcement, actual page behavior, Finder/Dock/system appearance and all release gates remain open. The icon is not yet committed or hosted.
 - Next: commit QuietWeb source/art, record its exact build evidence, push the icon batch without force and check PR mergeability/CI. Nine icons and all listing screenshots remain.
+
+
+### 2026-12-06 21:13 +07:00 — Record QuietWeb icon build
+- QuietWeb source/artwork commit `4b5070b9ac6a571a6b34c0f63cb603696a6858a6` adds the quiet-shelf icon, three concepts, and its AppIcon asset catalog. The host app and both Safari extensions built unsigned on macOS 27.2.1 / Xcode 27.2 (27B52).
+- `CFBundleIconName=AppIcon`; `Assets.car` contains ten icon renditions through 1024 px. The packaged 256 px icon was inspected. Main executable SHA-256: `7b8dffe5c64d9e3be227954b323122b241bc8091030e0ed0954d6f4002cab119`.
+- Signed Safari enforcement, selector effectiveness, Finder/Dock/system appearance, independent design review and every hard release gate remain open. No tests were rerun because application logic did not change.
+- Current remote PR head `02cdc70` is still draft with no current-head CI. The icon commit and evidence are local.
+- Next: commit and push exact QuietWeb build evidence with the local icon commits, inspect current PR state/CI, and continue remaining nine icons and listing screenshots.
