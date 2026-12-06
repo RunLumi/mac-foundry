@@ -30,14 +30,11 @@ struct StorageDesk: View {
                     }
                 }.keyboardShortcut("o", modifiers: .command).buttonStyle(.borderedProminent).disabled(job.busy)
             }
-            ProductNotice("Logical file sizes only. No estimate of reclaimable space; nothing is deleted.")
+            ProductNotice("Scans up to 20,000 enumerated items. Hidden items, package interiors, and symbolic links are skipped. Any unreadable item or an oversized scope stops the scan without a partial total. Sizes are logical bytes, not reclaimable disk space; nothing is deleted.")
             if let files = job.result {
                 Text(files.reduce(Int64(0)) { $0 + $1.bytes }, format: .byteCount(style: .file)).font(.system(size: 36, weight: .semibold)).monospacedDigit()
                 Text("\(files.count) files in scan scope").foregroundStyle(.secondary)
-                let types = Dictionary(grouping: files) { file in
-                    let ext = file.url.pathExtension.lowercased()
-                    return ext.isEmpty ? "(no extension)" : ext
-                }
+                let types = Dictionary(grouping: files) { UtilityFiles.typeCategory(for: $0) }
                 let ranked = types.map { (name: $0.key, bytes: $0.value.reduce(Int64(0)) { $0 + $1.bytes }) }
                     .sorted { $0.bytes > $1.bytes }
                 if showSummary {
@@ -63,12 +60,12 @@ struct StorageDesk: View {
                     }.fixedSize()
                     Toggle("Summary", isOn: $showSummary).toggleStyle(.switch)
                 }
-                let visible = files.filter { file in
-                    let ext = file.url.pathExtension.lowercased()
-                    return (query.isEmpty || file.url.lastPathComponent.localizedCaseInsensitiveContains(query))
-                        && (category == "All types" || category == (ext.isEmpty ? "(no extension)" : ext))
-                        && file.bytes >= Int64(minimumMB) * 1_000_000
-                }
+                let visible = UtilityFiles.filtered(
+                    files,
+                    nameQuery: query,
+                    typeCategory: category == "All types" ? nil : category,
+                    minimumLogicalBytes: Int64(minimumMB) * 1_000_000
+                )
                 Text("\(visible.count) matches · \(visible.reduce(Int64(0)) { $0 + $1.bytes }.formatted(.byteCount(style: .file))) logical bytes").foregroundStyle(.secondary)
                 Table(visible, selection: $selected) {
                     TableColumn("File") { file in Text(file.url.lastPathComponent) }
@@ -84,13 +81,10 @@ struct StorageDesk: View {
                     Button("Reveal in Finder") { if let selected { UtilityPicker.reveal(selected) } }.disabled(!visible.contains(where: { $0.url == selected }))
                     Button("Export filtered list…") {
                         guard let url = UtilityPicker.destination("Reclaim.csv", type: .commaSeparatedText) else { return }
-                        // Prefix every path cell with a single quote to inhibit spreadsheet formula interpretation.
-                        let rows = visible.map { file in
-                            "\"'" + file.url.path.replacingOccurrences(of: "\"", with: "\"\"") + "\"," + String(file.bytes)
-                        }
-                        do { try LocalFiles.exportNew(Data((["path,logical_bytes"] + rows).joined(separator: "\r\n").utf8), to: url) }
+                        do { try LocalFiles.exportNew(UtilityFiles.logicalSizeCSV(visible), to: url) }
                         catch { job.error = error.localizedDescription }
                     }.disabled(visible.isEmpty)
+                        .help("CSV includes full absolute file paths. Review it before sharing.")
                     if let selected { Text(selected.path).font(.caption).lineLimit(1).truncationMode(.middle).textSelection(.enabled) }
                 }
             } else { ContentUnavailableView("Inspect storage safely", systemImage: "internaldrive", description: Text("Select a folder to rank its files by size.")) }
