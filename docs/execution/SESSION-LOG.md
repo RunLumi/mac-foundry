@@ -73,3 +73,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Review found the top-level latest-reconciliation block still pointed to remote head `bed9c37` / run `47642084897`, despite the exact-head evidence below being updated. Replaced that block with current PR merge commit `7382af4` and passing run `47645537762`; retained the older baseline as historical context.
 - `git diff --check` passed. Documentation-only; no app source changed and no tests/builds were rerun.
 - Next action: commit and push this ledger correction to PR #5, read back the remote head and status, then work on product-specific release gates and signing. Keep all records in draft.
+
+
+### 2026-12-06 19:10 +07:00 — Verify latest hosted PR CI
+- Remote PR #5 head `6fea3c46558d041c6c543939d6a698d8bdab6135` remained open/draft. CI run `47646624649` completed successfully on GitHub test merge ref `9cdb05707abbb6b9be96e039c70ed47edb52085c` for that head.
+- Hosted CI passed shared tests, scaffold build, all 15 app builds and app-specific tests on macOS 15 / Xcode 16.4. It is engineering evidence only; no hard release gate was passed.
+- Updated all ten utility evidence files, the portfolio and the latest-reconciliation ledger to point to this run. The follow-up checkpoint changes documentation only; app source and the previously tested exact local builds are unchanged.
+- Next action: continue once the App Store API Issuer ID is supplied or Browser access is funded; then establish Mac App Store signing/provisioning, complete metadata and product-specific gates. Keep app records unsubmitted.

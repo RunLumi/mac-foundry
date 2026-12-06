@@ -5,7 +5,7 @@ Build and Safari runtime evidence are recorded separately. A source build or JSO
 ## Current evidence
 
 - Integrated local source commit `55fdbcfd8838341870c7f19ae2f56ac554f27670`; Apple Silicon Mac mini, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), unsigned Debug. Shared `swift test` passed 32 tests; all 15 app targets built locally. Main executable SHA-256 `26641820457bf0b76345b869e3220a55607e09647e21e8f9babaf0100d4e8854` at `/private/tmp/mac-foundry-pr5-derived/QuietWeb/Build/Products/Debug/QuietWeb.app/Contents/MacOS/QuietWeb`. Extension executable SHA-256: QuietWebBlocker `45549a35c2959bb47a3c5a0fc34a5df7fa0d24c3ff9af79be86bf63c21b912b4`; QuietWebSocialBlocker `fc249a53dac4dc5da3b184cd2b34584882f8bfbc251ae95245799abf9142a391`. Two static QuietWebRuleTests passed. Safari rule compilation and selector behavior remain unknown.
-- Hosted run [47645537762](https://github.com/RunLumi/mac-foundry/actions/runs/47645537762) passed on PR merge commit `7382af4256c0ba0d235f9f851e1e32df16056b82` (macOS 15 / Xcode 16.4), including shared tests, scaffold, all app builds and app-specific XCTest. This is engineering validation only; release gates remain unknown.
+- Hosted run [47646624649](https://github.com/RunLumi/mac-foundry/actions/runs/47646624649) passed on PR test merge ref `9cdb05707abbb6b9be96e039c70ed47edb52085c` for head `6fea3c46558d041c6c543939d6a698d8bdab6135` (macOS 15 / Xcode 16.4), including shared tests, scaffold, all app builds and app-specific XCTest. This is engineering validation only; release gates remain unknown.
 
 - Source contains two embedded Safari content-blocker targets with distinct bundle identifiers and static rule files.
 - Source commit `52163f1a62411ad2bd4adbd497e6badbbccd8f3e` built on macOS 27.2.1 (26B131), Xcode 27.2 (27B52), arm64 Mac mini.
@@ -48,7 +48,7 @@ Static tests establish item 2 only. Local unsigned/ad-hoc builds do not establis
 
 ## Current local PR-head verification — 2026-12-06
 
-Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-share-ready`; remote PR merge commit `7382af4256c0ba0d235f9f851e1e32df16056b82` includes this name-alignment/evidence update. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). Build configuration: Debug, code signing disabled. The generated Info.plist display name is `QuietWeb for Mac`, matching the App Store record.
+Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-share-ready`; remote PR head `6fea3c46558d041c6c543939d6a698d8bdab6135` includes this name-alignment/evidence update. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). Build configuration: Debug, code signing disabled. The generated Info.plist display name is `QuietWeb for Mac`, matching the App Store record.
 
 - Shared `python3 scripts/foundry.py test`: 32 passed, 0 failed.
 - QuietWebRuleTests passed 2/2 for static packs and entitlement manifests. Safari extension enable/disable and live-site enforcement remain unverified.

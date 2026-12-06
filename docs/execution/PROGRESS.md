@@ -12,8 +12,8 @@ Canonical resumable state for the ten lifetime apps. Read the [master prompt](MA
 
 ## Latest reconciliation (2026-12-06)
 
-- Main is `ec1e08f51474ddc1249f1507c20c1e7e155b504c`. PR #5 remains open/draft at remote merge commit `7382af4256c0ba0d235f9f851e1e32df16056b82`; hosted run [47645537762](https://github.com/RunLumi/mac-foundry/actions/runs/47645537762) passed that exact head.
-- App/code commit `6df2b60a11957bb5915a38b78a1864803e09782b` aligns all 15 built app display names with their App Store records. The merge commit includes the local exact-build evidence and reconciled ledger; these post-build updates are documentation-only.
+- Main is `ec1e08f51474ddc1249f1507c20c1e7e155b504c`. PR #5 remains open/draft at head `6fea3c46558d041c6c543939d6a698d8bdab6135`; hosted run [47646624649](https://github.com/RunLumi/mac-foundry/actions/runs/47646624649) passed PR test merge ref `9cdb05707abbb6b9be96e039c70ed47edb52085c` for that head.
+- App/code commit `6df2b60a11957bb5915a38b78a1864803e09782b` aligns all 15 built app display names with their App Store records. The remote head includes the local exact-build evidence and reconciled ledger; its latest follow-up is documentation-only.
 - Exact local validation on the app/project files: shared Swift suite 32/32; seven app-specific XCTest targets 26/26; all 15 app targets built unsigned. Built Info.plist names were read back and matched 15/15. Per-app executable hashes and test limits are recorded in RELEASE-EVIDENCE.md.
 - App Store Connect has 15 macOS `0.1.0` drafts in `PREPARE_FOR_SUBMISSION`; all have the live cjs.vn privacy and support URLs. No build is attached and none is submitted. Store descriptions/assets, pricing, privacy declarations, signing and product release gates remain open.
 - CJS privacy/support pages are live at commit `b2fffb0`; the URLs were verified on all 15 App Store records. The separate checkpoint worktree's App Store docs remain independent and must be preserved.
@@ -69,7 +69,7 @@ Lead work is tracked below. No additional workers are active in this continuatio
 
 | Task ID | Owner | Branch/worktree | Status | Acceptance / evidence | Next action / last checkpoint |
 |---|---|---|---|---|---|
-| PORT-INTEGRATION-02 | Codex | `codex/pr5-share-ready` · `/private/tmp/mac-foundry-pr5` | P | App-code commit `6df2b60`; shared tests 32/32, app-specific XCTest 26/26 across seven targets, unsigned builds 15/15, and App Store display names 15/15 match. Evidence and ledger reconciliation are docs-only. PR merge commit `7382af4` passed run `47645537762`. | Continue product-specific store and exact-build gates; keep PR draft and App Store records unsubmitted while those gates are open |
+| PORT-INTEGRATION-02 | Codex | `codex/pr5-share-ready` · `/private/tmp/mac-foundry-pr5` | P | App-code commit `6df2b60`; shared tests 32/32, app-specific XCTest 26/26 across seven targets, unsigned builds 15/15, and App Store display names 15/15 match. Evidence and ledger reconciliation are docs-only. Hosted run `47646624649` passed PR test merge ref `9cdb057` for head `6fea3c4`; the current checkpoint is docs-only. | Continue product-specific store and exact-build gates; keep PR draft and App Store records unsubmitted while those gates are open |
 
 ## Blockers / decisions
 
@@ -78,7 +78,7 @@ Lead work is tracked below. No additional workers are active in this continuatio
 | B-01 | All ten QA/release | Native signed runtime/design/accessibility evidence not recorded in ledger | Obtain macOS test environment and capture exact-build evidence; continue independent implementation if unavailable |
 | B-02 | WF-STORE, WF-QA | Accessibility/direct-distribution exception; MAS eligibility not established | Verify supported architecture and store rules before making claims |
 | B-03 | QW-CORE, QW-QA | Signed Safari extension enforcement not established | Test actual extension enable/disable/rule behavior on Mac |
-| B-04 | PR #5 integration | PR merge commit `7382af4` passed run `47645537762`; no current CI blocker | Continue product-specific app gates; keep PR draft while release acceptance is incomplete |
+| B-04 | PR #5 integration | PR test merge ref `9cdb057` for head `6fea3c4` passed run `47646624649`; no current CI blocker | Continue product-specific app gates; keep PR draft while release acceptance is incomplete |
 | B-05 | All ten STORE/QA | App Store Connect has 15 `0.1.0` drafts with privacy/support URLs, but no builds, final descriptions, icons/screenshots, prices, privacy declarations or exact-build hard-gate evidence. No local Apple Distribution identity is installed | Complete product-specific evidence and store metadata; establish a usable signing path; keep every record in draft until all gates pass |
 
 Log consequential decisions (scope changes, architecture/permission/dependency additions, distribution, localization coverage, tradeoffs) in SESSION-LOG.md with reason, alternatives, impact and revisit trigger. Never resolve a blocker solely by removing the corresponding requirement.
