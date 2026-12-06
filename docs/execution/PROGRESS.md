@@ -10,6 +10,17 @@ Canonical resumable state for the ten lifetime apps. Read the [master prompt](MA
 - Distribution risks: WorkspaceFlow Accessibility/direct distribution; QuietWeb signed Safari extension; recognition engines have device/locale limits; archive and media/file transformations require independent checks.
 - Initial highest-value action: reconcile PR #5 against latest main and CI, then validate an end-to-end workflow on a Mac for each affected app. After resolving baseline build defects, prioritize ArchiveFlow and ShareReady as first product-quality slices while other independent tasks proceed.
 
+## Latest reconciliation (2026-12-06)
+
+- Current main: `ec1e08f51474ddc1249f1507c20c1e7e155b504c`. Hosted run [47624191849](https://github.com/RunLumi/mac-foundry/actions/runs/47624191849) passed shared tests, scaffold build, and all committed app builds. Local `swift test` also passed on macOS 27.2.1 / Xcode 27.2.1 when module/cache paths were routed to `/private/tmp`; 17 tests passed. A first sandboxed invocation failed because its default clang module cache was outside the writable roots.
+- PR #5 remains open and draft at head `19bda12c35ea614ea75e0bf5b8f4da0bc9009089`, based on `23bdddea55c4c6c25fbc77de7e9ecc47c626ce24`. Its smoke run [47623846627](https://github.com/RunLumi/mac-foundry/actions/runs/47623846627) failed while building ShareReady: Swift could not produce a diagnostic for `Apps/ShareReady/Sources/PDFDesk.swift` at line 84; `xcodebuild` exited 65. The current main CI pass does not validate this unmerged code.
+- Local PR worktree `/private/tmp/mac-foundry-pr5` is on `codex/pr5-share-ready` at `44d44a5b582703201c6ac25ab71d143bbcee000b`; source commits `dde23c8` and `6698da5` fix the PDF/video byte-count compiler errors and make the synthetic redaction text assertion explicit. `44d44a5` records local evidence without changing gate status. The remote PR head is still `19bda12`; these commits are not pushed.
+- Local validation on source commit `6698da57a372fcea3f1819b9e4fdba1cc4699cf9`: `swift test` passed 20 tests, and all 15 app projects built on macOS 27.2.1 / Xcode 27.2 (27B52), unsigned. Main CI run `47624191849` used macOS 15 / Xcode 16.4 and does not cover PR #5.
+- Visual review was attempted on the running ShareReady window. Screen Recording permission was granted, but both window and bounded-region capture failed (`could not create image from window/rect`); no screenshot or visual acceptance was obtained.
+- Read-only PR review found additional gaps to work through: ArchiveFlow lacks adversarial extraction fixtures; PhotoTidy's scan/presets lack behavioral corpus tests; Reclaim hides excluded scan scope and lacks filter/CSV tests; ClipFlow lacks menu-bar recall; QuietWeb selectors have no Safari evidence and its docs are stale; ScreenText lacks a source-image preview; WorkspaceFlow may accept off-screen imported frames; VoiceLocal does not clear playback state on natural completion; CutFast may leave temp files after force quit and lacks independent output checks. These are review findings, not verified runtime failures.
+- Five separate branches/worktrees based on `6698da5` are assigned for ArchiveFlow ZIP tests, Reclaim scope/CSV, ClipFlow menu-bar recall, WorkspaceFlow display bounds, and VoiceLocal playback completion. Their changes are not yet integrated or verified.
+- The original main worktree now has unstaged display-name edits across ten app project files and an uncommitted `docs/RELEASE.md` section describing draft App Store Connect records. These were observed outside the isolated PR worktree, are not part of this code task, and have not been independently verified; preserve them and do not stage them.
+
 ## Status semantics
 
 Use one status per workstream:
@@ -61,7 +72,12 @@ No task assigned by this initialization. Before starting, add a row with owner, 
 
 | Task ID | Owner | Branch/worktree | Status | Acceptance / evidence | Next action / last checkpoint |
 |---|---|---|---|---|---|
-| PORT-BASELINE-01 | unassigned | PR #5 (existing) | P | Verify actual PR head, merge status and CI; resolve integration risks | Inspect current PR and latest main; do not overwrite concurrent work |
+| PORT-BASELINE-01 | Codex | `codex/pr5-share-ready` · `/private/tmp/mac-foundry-pr5` | P | Repair ShareReady compile failure; run shared tests and all app builds; get hosted CI evidence for the updated draft PR | Review parallel slices, integrate, rerun tests/builds, then fast-forward-push to existing PR branch; last checkpoint 2026-12-06 |
+| AF-CORE-02 | audit_af_pt | `codex/archiveflow-zip-tests` · `/private/tmp/mac-foundry-af` | P | Add deterministic adversarial ZIP tests for unsafe/corrupt entries and output cleanup without weakening validation | Extend `ZIPPayloadTests.swift`; run focused and full tests |
+| RC-CORE-01 | audit_rc_sr | `codex/reclaim-scope-csv` · `/private/tmp/mac-foundry-reclaim` | P | Make scan exclusions visible and test filtered totals/CSV escaping; keep logical bytes distinct from recoverable space | Read Reclaim contracts, update app scope/status, add synthetic CSV and scan tests |
+| CF-CORE-01 | audit_cf_qw | `codex/clipflow-menu-bar` · `/private/tmp/mac-foundry-clipflow` | P | Add local menu-bar recall with search, pinning and copy-back while retaining explicit in-memory capture controls | Add a menu-bar path over the existing store; build and test retention/copy-back behavior |
+| WF-CORE-01 | audit_st_wf | `codex/workspace-display-guard` · `/private/tmp/mac-foundry-workspace` | P | Reject imported window frames that miss every visible display before Accessibility actions; accept ordinary edge layouts | Add pure frame validation and tests for off-screen and edge cases |
+| VL-CORE-01 | audit_vl_ct | `codex/voicelocal-playback` · `/private/tmp/mac-foundry-voice` | P | Clear VoiceLocal playback state and release scoped access when playback ends naturally | Add completion handling and a focused state/lifecycle test; build VoiceLocal |
 
 ## Blockers / decisions
 
@@ -70,7 +86,8 @@ No task assigned by this initialization. Before starting, add a row with owner, 
 | B-01 | All ten QA/release | Native signed runtime/design/accessibility evidence not recorded in ledger | Obtain macOS test environment and capture exact-build evidence; continue independent implementation if unavailable |
 | B-02 | WF-STORE, WF-QA | Accessibility/direct-distribution exception; MAS eligibility not established | Verify supported architecture and store rules before making claims |
 | B-03 | QW-CORE, QW-QA | Signed Safari extension enforcement not established | Test actual extension enable/disable/rule behavior on Mac |
-| B-04 | All changed work | PR #5 result not yet verified at initialization | Re-fetch PR/CI; reconcile against latest head |
+| B-04 | PR #5 / all apps | Hosted PR run `47623846627` still reflects head `19bda12` and fails at ShareReady PDF compilation; local fix is committed but not pushed | Codex: finish parallel slices, then push the updated draft branch and inspect its new CI run |
+| B-05 | ShareReady UX / all visual reviews | macOS screenshot helper could not capture the visible ShareReady window or its bounded screen region despite granted Screen Recording permission | Codex: retry with a working native capture path or host session; never claim visual acceptance without an actual image |
 
 Log consequential decisions (scope changes, architecture/permission/dependency additions, distribution, localization coverage, tradeoffs) in SESSION-LOG.md with reason, alternatives, impact and revisit trigger. Never resolve a blocker solely by removing the corresponding requirement.
 
