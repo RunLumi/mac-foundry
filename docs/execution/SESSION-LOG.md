@@ -342,3 +342,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - GitHub API readback: PR #5 is open/draft and mergeable at head 97893101452b1bacec3c71fee86202fc982948f9. Mac Foundry CI 47668376026 is in progress; Release QA 47668376199 passed. Native UI/Maestro were skipped.
 - Apple technical documentation and DTS guidance identify WorkspaceFlow's unsandboxed cross-app AX window control as incompatible with the current Mac App Store sandbox path; this blocker and the pending distribution decision are recorded in WorkspaceFlow release evidence.
 - Next: poll exact-head CI. Await the user's WorkspaceFlow route decision and App Store Issuer ID/Browser funding; continue product-specific release gates without submitting incomplete apps.
+
+### 2026-12-06 22:58 +07:00 — Verify exact-head Mac Foundry CI
+- PR #5 remains open/draft at head d7d9c54a653355753552a8ca3e2f4c80620d3ca0, mergeable_state=clean.
+- Mac Foundry CI run 47669135409 passed shared tests, the smoke app build, all 15 app builds and app-specific unit tests. Foundry Release QA run 47669135410 passed the evidence validator.
+- Native UI and Maestro jobs were skipped. These results establish compile/unit-test and rubric/schema checks only; no candidate-specific UI runtime or hard release gate is passed.
+- Next: keep submissions blocked until signing, Store listing assets/metadata, and candidate-specific QA gates are complete. Resolve WorkspaceFlow's AX/sandbox path before treating it as a Mac App Store candidate.
