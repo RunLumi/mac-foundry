@@ -87,8 +87,9 @@ import FoundryCore
             if url.startAccessingSecurityScopedResource() { sourceScope = url }
             let asset = AVURLAsset(url: url)
             let duration = try await asset.load(.duration).seconds
-            let tracks = try await asset.loadTracks(withMediaType: .audio)
-            guard !tracks.isEmpty else { throw UtilityError.invalid("The selected file has no readable audio track.") }
+            guard try await VoiceLocalMediaInspection.hasAudioTrack(at: url) else {
+                throw UtilityError.invalid("The selected file has no readable audio track.")
+            }
             let chunks = try AudioRecognitionPlan.make(duration: duration)
             guard let engine = SFSpeechRecognizer(locale: Locale(identifier: language)),
                   engine.isAvailable, engine.supportsOnDeviceRecognition else {

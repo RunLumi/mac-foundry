@@ -127,12 +127,12 @@ final class AudioRecognitionChunkTests: XCTestCase {
             )
             let asset = AVURLAsset(url: output)
             let duration = try await asset.load(.duration).seconds
-            let tracks = try await asset.loadTracks(withMediaType: .audio)
+            let hasAudioTrack = try await VoiceLocalMediaInspection.hasAudioTrack(at: output)
             let attributes = try FileManager.default.attributesOfItem(atPath: output.path)
             let bytes = try XCTUnwrap((attributes[.size] as? NSNumber)?.int64Value)
             XCTAssertEqual(abs(duration - chunk.duration), 0, accuracy: 1.0)
             XCTAssertLessThanOrEqual(bytes, AudioRecognitionPlan.maximumChunkBytes)
-            XCTAssertFalse(tracks.isEmpty)
+            XCTAssertTrue(hasAudioTrack)
             XCTAssertTrue(workspace.removeChunk(output))
         }
         XCTAssertEqual(SHA256.hash(data: try Data(contentsOf: source)), sourceHash)

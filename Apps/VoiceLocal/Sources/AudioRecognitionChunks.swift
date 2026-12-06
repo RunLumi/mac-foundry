@@ -2,6 +2,15 @@ import AVFoundation
 import Foundation
 import FoundryCore
 
+enum VoiceLocalMediaInspection {
+    /// Keeps AVAssetTrack values inside a nonisolated context; only Sendable results cross to UI actors.
+    static func hasAudioTrack(at url: URL) async throws -> Bool {
+        let asset = AVURLAsset(url: url)
+        let tracks = try await asset.loadTracks(withMediaType: .audio)
+        return !tracks.isEmpty
+    }
+}
+
 struct AudioRecognitionChunk: Sendable, Equatable {
     let index: Int
     let start: Double
@@ -269,8 +278,8 @@ final class VoiceLocalChunkWorkspace {
             }
             let result = AVURLAsset(url: outputURL)
             let duration = try await result.load(.duration).seconds
-            let tracks = try await result.loadTracks(withMediaType: .audio)
-            guard duration.isFinite, abs(duration - chunk.duration) <= 1.0, !tracks.isEmpty else {
+            let hasAudioTrack = try await VoiceLocalMediaInspection.hasAudioTrack(at: outputURL)
+            guard duration.isFinite, abs(duration - chunk.duration) <= 1.0, hasAudioTrack else {
                 throw UtilityError.invalid("The exported audio segment failed duration or track verification.")
             }
             guard try AudioSourceFingerprint.read(source) == expectedSource else {
