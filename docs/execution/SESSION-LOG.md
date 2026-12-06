@@ -149,3 +149,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - `xcodegen generate --spec project.yml` completed. Unsigned Debug build passed on macOS 27.2.1 / Xcode 27.2 (27B52); `CFBundleIconName=AppIcon`, asset catalog has ten renditions from 16 to 1024 px. Main executable SHA-256: `bf3966e616261b982b7a86748ef00ad4eb280da8e77008d250fbe13fa273080c`.
 - The 1024 px master, concepts, size preview and extracted 256 px `AppIcon.icns` were visually inspected. Finder/Dock/appearance review, independent design review and all release gates remain open; no tests were rerun because logic did not change.
 - Next: add exact Reclaim build evidence, commit it with the current PhotoTidy/shared-exporter work, push the combined checkpoint and poll hosted CI. Keep all store records unsubmitted.
+
+
+### 2026-12-06 20:30 +07:00 — Record Reclaim icon build
+- Reclaim source/artwork commit is `1ff9d40cccb81677e1b8085d9d164558332175d5`, on the local PR branch one icon slice ahead of PhotoTidy/shared exporter work. Exact build evidence is in `Apps/Reclaim/RELEASE-EVIDENCE.md`.
+- Reclaim's measured-platter AppIcon builds unsigned on macOS 27.2.1 / Xcode 27.2 (27B52); `CFBundleIconName=AppIcon`, `Assets.car` has ten renditions to 1024 px, and the extracted `AppIcon.icns` was visually inspected. Executable SHA-256: `bf3966e616261b982b7a86748ef00ad4eb280da8e77008d250fbe13fa273080c`.
+- First build retry could not find the cleaned worktree-local TMPDIR; the directory was recreated and the exact unsigned build then passed. No tests were rerun because logic is unchanged.
+- Remote PR head remains `3660667`; GitHub reports `mergeable_state=dirty` and no current-head checks, while local merge-tree against `origin/main` is clean. The three icon/evidence commits remain unpushed.
+- Next: push the local commits without force, inspect PR mergeability/checks, and then continue the remaining twelve icon assets. Store records stay unsubmitted.

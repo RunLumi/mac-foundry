@@ -40,3 +40,14 @@ Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-sh
 - Unsigned app build: passed. Executable SHA-256: `81b1122a8830cc3dd110614918a487ee2fc5a4f856400401ea44c8dc9bc4df53`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-6df2b60/Reclaim/Build/Products/Debug/Reclaim.app/Contents/MacOS/Reclaim`.
 
 This is compile and synthetic unit-test evidence only. No hard release gate is passed by this checkpoint. Signed sandbox behavior, actual UI, manual accessibility, performance, and customer/domain acceptance remain unverified where applicable.
+
+## Local App Store icon build — source `1ff9d40cccb81677e1b8085d9d164558332175d5`
+
+Source commit: `1ff9d40cccb81677e1b8085d9d164558332175d5` on local `codex/pr5-share-ready`; remote PR head `3660667b84fd2cebb8abd4c1bd46c791d67119be` does not include it yet. Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug.
+
+- `xcodegen generate --spec project.yml` completed.
+- Command: `env TMPDIR=/private/tmp/mac-foundry-pr5/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-pr5/ClangModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-pr5/ClangModuleCache xcodebuild -project Reclaim.xcodeproj -scheme Reclaim -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-pr5/DerivedData/Reclaim -packageCachePath /private/tmp/mac-foundry-pr5/PackageCache -clonedSourcePackagesDirPath /private/tmp/mac-foundry-pr5/SourcePackages CODE_SIGNING_ALLOWED=NO build` — passed.
+- `CFBundleIconName=AppIcon`; `assetutil` reports ten AppIcon renditions at 16, 32, 64, 128, 256, 512 and 1024 px. `Contents.json` references exactly ten PNGs. The extracted 256 px `AppIcon.icns` was visually inspected.
+- Main executable SHA-256: `bf3966e616261b982b7a86748ef00ad4eb280da8e77008d250fbe13fa273080c`; artifact: `/private/tmp/mac-foundry-pr5/DerivedData/Reclaim/Build/Products/Debug/Reclaim.app/Contents/MacOS/Reclaim`.
+
+This is an unsigned build and raster review only. Finder/Dock/system appearance review, independent design review, signed sandbox validation and every release gate remain open. No tests were rerun because application logic did not change.
