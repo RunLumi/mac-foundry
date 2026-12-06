@@ -13,6 +13,8 @@ struct DuplicateDesk: View {
     @State private var job = UtilityJob<[DuplicateGroup]>()
     @State private var selection: String?
     @State private var folderName = ""
+    @State private var cleanupJob = UtilityJob<PhotoTidyTrashResult>()
+    @State private var pendingCleanup: PhotoTidyCleanupCandidate?
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
@@ -23,11 +25,13 @@ struct DuplicateDesk: View {
                 Spacer()
                 Button("Scan folder", systemImage: "folder") {
                     guard let root = UtilityPicker.folder() else { return }
-                    folderName = root.lastPathComponent; selection = nil
+                    folderName = root.lastPathComponent; selection = nil; pendingCleanup = nil
+                    cleanupJob.reset()
                     job.run("Comparing image sizes and SHA-256 hashes…") { try UtilityFiles.exactImageDuplicates(in: root) }
-                }.buttonStyle(.borderedProminent).keyboardShortcut("o", modifiers: .command).disabled(job.busy)
+                }.buttonStyle(.borderedProminent).keyboardShortcut("o", modifiers: .command)
+                    .disabled(job.busy || cleanupJob.busy || pendingCleanup != nil)
             }
-            ProductNotice("Read-only exact duplicates, not visually similar photos. No file is removed.")
+            ProductNotice("Exact duplicates are candidates, not deletion advice. Choose one file and confirm before moving it to Finder Trash. PhotoTidy checks that its bytes still match the scan.")
             if let groups = job.result {
                 if groups.isEmpty {
                     ContentUnavailableView("No exact duplicates found", systemImage: "checkmark.seal", description: Text("Within the scanned scope only."))
@@ -46,7 +50,21 @@ struct DuplicateDesk: View {
                                     VStack(alignment: .leading, spacing: 5) {
                                         Text(file.url.lastPathComponent).fontWeight(.medium)
                                         Text(file.url.path).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
-                                        Button("Reveal in Finder") { UtilityPicker.reveal(file.url) }
+                                        HStack {
+                                            Button("Reveal in Finder") { UtilityPicker.reveal(file.url) }
+                                            Spacer(minLength: 8)
+                                            Button("Move to Trash…", systemImage: "trash") {
+                                                pendingCleanup = PhotoTidyCleanupCandidate(
+                                                    file: file,
+                                                    expectedSHA256: group.id,
+                                                    duplicateGroupCount: group.files.count
+                                                )
+                                            }
+                                            .buttonStyle(.borderless)
+                                            .disabled(job.busy || cleanupJob.busy)
+                                            .accessibilityLabel("Move \(file.url.lastPathComponent) to Finder Trash")
+                                            .accessibilityHint("Requires confirmation and a fresh exact-byte check.")
+                                        }
                                     }.padding(.vertical, 4)
                                 }
                             }.padding(12).frame(minWidth: 300)
@@ -56,8 +74,55 @@ struct DuplicateDesk: View {
                         .font(.callout).foregroundStyle(.secondary)
                 }
             } else { ContentUnavailableView("Your images stay yours", systemImage: "photo.on.rectangle.angled", description: Text("Select a folder. Review matches before making any changes in Finder.")) }
+            if let result = cleanupJob.result {
+                Text("\(result.fileName) moved to Finder Trash. Restore it there before emptying the Trash.")
+                    .font(.callout).foregroundStyle(.secondary)
+            }
             UtilityJobStatus(job)
-        }.padding(20).onDisappear { job.cancel() }
+            if cleanupJob.busy || !cleanupJob.status.isEmpty || cleanupJob.error != nil {
+                UtilityJobStatus(cleanupJob)
+            }
+        }.padding(20)
+            .confirmationDialog(
+                "Move \(pendingCleanup?.file.url.lastPathComponent ?? "this file") to Finder Trash?",
+                isPresented: Binding(
+                    get: { pendingCleanup != nil },
+                    set: { if !$0 { pendingCleanup = nil } }
+                ),
+                titleVisibility: .visible
+            ) {
+                Button("Move to Trash", role: .destructive) { startTrash() }
+                Button("Cancel", role: .cancel) { pendingCleanup = nil }
+            } message: {
+                Text("Only this chosen file will move, and only if its current bytes still match the exact-duplicate scan. It goes to Finder Trash, not permanent deletion.")
+            }
+            .onChange(of: cleanupJob.result?.fileName) { _, result in
+                guard result != nil else { return }
+                selection = nil
+                job.reset()
+            }
+            .onDisappear {
+                pendingCleanup = nil
+                job.cancel()
+                cleanupJob.cancel()
+            }
+    }
+
+    private func startTrash() {
+        guard let candidate = pendingCleanup else { return }
+        pendingCleanup = nil
+        cleanupJob.run("Rechecking the chosen image before moving it to Trash…", publishesExternalChanges: true) {
+            guard let result = try PhotoTidyCleanup.moveToTrash(
+                candidate.file,
+                expectedSHA256: candidate.expectedSHA256,
+                duplicateGroupCount: candidate.duplicateGroupCount,
+                confirmed: true,
+                mover: SystemPhotoTidyTrashMover()
+            ) else {
+                throw PhotoTidyCleanupError.couldNotVerify
+            }
+            return result
+        }
     }
 }
 

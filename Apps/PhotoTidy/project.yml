@@ -31,8 +31,23 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  PhotoTidyTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: PhotoTidy
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.phototidy.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   PhotoTidy:
     build:
       targets:
         PhotoTidy: all
+    test:
+      targets:
+        - PhotoTidyTests
