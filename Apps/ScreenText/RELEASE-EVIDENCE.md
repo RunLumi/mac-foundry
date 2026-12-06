@@ -71,3 +71,7 @@ With 5.2 GiB free on the system volume, `xcodegen generate --spec Apps/ScreenTex
 Unsigned Debug app main executable SHA-256: `debb7df28cb4838cc37d5c680bfed2f03677a4f117b7b38ec4079ac510e45cd6`; `ScreenText.debug.dylib` SHA-256: `46d561e84d723638a8b2a6216e1e88f9c97a0d5f99fab59a3a325dbbb75975d4`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/.build/screentext-resume/DerivedData/Build/Products/Debug/ScreenText.app`. Result bundle: `/Volumes/SANDISK-Data/mac-foundry/.build/screentext-resume/ScreenTextTests.xcresult`.
 
 This is synthetic, high-contrast English fixture evidence only. It does not establish accuracy on real screenshots, other languages, varied fonts, low contrast, selection boundaries or live UI. All release gates remain unknown.
+
+## Latest hosted build/test validation — 2026-12-07
+
+Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404) on PR head `b6dcd3af002d67b593b15f4c56f0f7393cf98caf` passed shared package tests, the smoke build, all 15 app builds and the workflow's app-specific unit-test step. This app's target is included. This is compile and synthetic unit-test evidence only; it does not pass any product-specific hard release gate. Signed runtime, accessibility, privacy, recovery, domain assurance, localization, listing readiness and independent review remain open as applicable.

@@ -48,3 +48,7 @@ Source commit: `d047392abd3bfa900aaf135ea8de739d5c3935bd` on local `codex/pr5-sh
 - Main executable SHA-256: `1a88c163e5a6281762b361c6a4d57152c47d66be28e20554430a61b95d1b5888`; artifact: `/private/tmp/mac-foundry-pr5/DerivedData/ClipFlow/Build/Products/Debug/ClipFlow.app/Contents/MacOS/ClipFlow`.
 
 This is an unsigned build and raster review only. The real clipboard UI, memory-only lifecycle, Finder/Dock/system appearance, signed sandbox and hard release gates remain open. No tests were rerun because application logic did not change.
+
+## Latest hosted build/test validation — 2026-12-07
+
+Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404) on PR head `b6dcd3af002d67b593b15f4c56f0f7393cf98caf` passed shared package tests, the smoke build, all 15 app builds and the workflow's app-specific unit-test step. This app's target is included. This is compile and synthetic unit-test evidence only; it does not pass any product-specific hard release gate. Signed runtime, accessibility, privacy, recovery, domain assurance, localization, listing readiness and independent review remain open as applicable.
