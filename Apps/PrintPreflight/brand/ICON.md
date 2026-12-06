@@ -18,4 +18,4 @@ Selected: **Registration page**. Outer crosshairs sit beyond a distinct inset tr
 
 ## Review status
 
-The selected master is RGB, 1024 × 1024, square and text-free. The concept board and size review were visually inspected. XcodeGen, asset catalog compilation, actual Finder/Dock/application-switcher rendering, macOS 15+ behavior, dark/clear/tinted variants and independent review remain open. The icon does not prove geometry analysis, color accuracy, ink coverage, PDF/X compliance or press readiness.
+The selected master is RGB, 1024 × 1024, square and text-free. The concept board and size review were visually inspected. Source commit c184f06 passed XcodeGen and catalog dimension checks; local app build was not attempted with low disk. Asset catalog compilation, actual Finder/Dock/application-switcher rendering, macOS 15+ behavior, dark/clear/tinted variants and independent review remain open. The icon does not prove geometry analysis, color accuracy, ink coverage, PDF/X compliance or press readiness.

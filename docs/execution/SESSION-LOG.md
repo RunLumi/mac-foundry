@@ -305,3 +305,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - xcodegen generate --spec Apps/LegalBinder/project.yml passed. I did not attempt a local app build with 349 MiB free after the ScreenText Xcode build hit protected Swift caches. No LegalBinder build or tests are claimed.
 - At last API readback, PR head 193d378 had Release QA 47666395348 pass and Mac Foundry CI 47666395503 in progress; native UI/Maestro were skipped. This run predates LegalBinder source cf9253e.
 - Next: push LegalBinder icon and evidence, then verify exact-head CI. Keep ICON status partial; three commercial app icons and all listing screenshots remain.
+
+### 2026-12-06 22:28 +07:00 — Add PrintPreflight App Store icon source
+- Read PrintPreflight's product/design and release-evidence contracts. Compared three silhouettes and selected Registration page: outer crosshairs around a separate inset trim frame. It makes no claim that checks passed or that the file is PDF/X.
+- Added Apps/PrintPreflight/brand/render_icon.py, concept/size boards, 1024 px RGB master, 10-image AppIcon catalog and XcodeGen setting. Pillow 12.3.0 generated the artwork; manifest and pixel dimensions validate.
+- Source commit c184f06ce0afbac143f86b405fbb39bc7d3f049c. Visual review covered concepts and size previews from 16 to 1024 px. Finder/Dock and system appearance remain open.
+- xcodegen generate --spec Apps/PrintPreflight/project.yml passed. I did not attempt a local app build with 349 MiB free after the ScreenText Xcode build hit protected Swift caches. No PrintPreflight build or tests are claimed.
+- At last API readback, PR head a43053f had Release QA 47666784645 pass and Mac Foundry CI 47666784545 in progress; native UI/Maestro were skipped. This run predates PrintPreflight source c184f06.
+- Next: push PrintPreflight icon and evidence, then verify exact-head CI. Keep ICON status partial; two commercial app icons and all listing screenshots remain.
