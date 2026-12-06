@@ -45,3 +45,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Concurrent PhotoTidy/ShareReady documentation edits were present in the PR worktree. They were compared with current code and retained. No user files, app data, certificates, or production signing identities were modified.
 - Release gates remain unknown. No signed sandbox/runtime, real Safari enforcement, force-quit video recovery, PDF visual-fidelity review, real photo-accuracy corpus, OCR/speech accuracy, Accessibility restore, or customer-domain validation occurred. App Store Connect still has 15 drafts, no builds and no review submissions; privacy/support URLs are set. Reference is internal and WorkspaceFlow MAS eligibility remains unestablished.
 - Next action: push the local display-name/evidence checkpoint to the existing draft PR, poll fresh CI, and keep the PR and App Store records unsubmitted while gates remain open.
+
+### 2026-12-06 18:32 +07:00 — Checkpoint exact build metadata and local evidence
+- The App Store display-name implementation is source commit `6df2b60a11957bb5915a38b78a1864803e09782b`; local PR branch HEAD is now `d2d9c93`, an evidence-only checkpoint. The executable hashes were re-read from DerivedData after display-name alignment and match the per-app evidence records.
+- `swift test` and all seven app XCTest targets passed after the name alignment; unsigned Debug builds are recorded for all 15 apps. `CFBundleDisplayName` matches all 15 App Store titles. No hard release gate was upgraded; the builds are unsigned and product/runtime acceptance remains open.
+- The remote PR is still `bed9c37` with successful CI `47642084897`; `d2d9c93` is local and awaits push/hosted validation.
+- Next action: push the validated local PR branch, including the exact app-code source and evidence-only documentation checkpoints, then poll its CI run. Keep it unmerged and keep App Store records in draft until all release gates pass.
