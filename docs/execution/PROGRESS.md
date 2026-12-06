@@ -69,7 +69,7 @@ Lead work is tracked below. No additional workers are active in this continuatio
 
 | Task ID | Owner | Branch/worktree | Status | Acceptance / evidence | Next action / last checkpoint |
 |---|---|---|---|---|---|
-| PORT-INTEGRATION-02 | Codex | `codex/pr5-share-ready` · `/private/tmp/mac-foundry-pr5` | P | App-code commit `6df2b60`; shared tests 32/32, app-specific XCTest 26/26 across seven targets, unsigned builds 15/15, and App Store display names 15/15 match. Evidence and ledger updates are docs-only. Remote PR head `bed9c37` passed run `47642084897`; current local branch is not hosted yet. | Push the validated local branch to the existing draft PR, poll fresh CI, and keep the PR draft/unmerged |
+| PORT-INTEGRATION-02 | Codex | `codex/pr5-share-ready` · `/private/tmp/mac-foundry-pr5` | P | App-code commit `6df2b60`; shared tests 32/32, app-specific XCTest 26/26 across seven targets, unsigned builds 15/15, and App Store display names 15/15 match. Evidence and ledger reconciliation are docs-only. Remote PR head `ad07f03` passed run `47643945808`; local merge/evidence checkpoint is not hosted yet. | Commit the reconciled evidence and ledger, push to the existing draft PR, poll fresh CI, and keep the PR draft/unmerged |
 
 ## Blockers / decisions
 
@@ -78,7 +78,7 @@ Lead work is tracked below. No additional workers are active in this continuatio
 | B-01 | All ten QA/release | Native signed runtime/design/accessibility evidence not recorded in ledger | Obtain macOS test environment and capture exact-build evidence; continue independent implementation if unavailable |
 | B-02 | WF-STORE, WF-QA | Accessibility/direct-distribution exception; MAS eligibility not established | Verify supported architecture and store rules before making claims |
 | B-03 | QW-CORE, QW-QA | Signed Safari extension enforcement not established | Test actual extension enable/disable/rule behavior on Mac |
-| B-04 | PR #5 integration | Remote head `bed9c37` passed run `47642084897`; local app-name/evidence checkpoint has not been pushed or hosted | Push the validated local branch and poll its CI run; do not merge or submit |
+| B-04 | PR #5 integration | Remote head `ad07f03` passed run `47643945808`; local merge/evidence checkpoint has not been pushed or hosted | Push the reconciled branch and poll its CI run; keep PR draft while app gates remain open |
 | B-05 | All ten STORE/QA | App Store Connect has 15 `0.1.0` drafts with privacy/support URLs, but no builds, final descriptions, icons/screenshots, prices, privacy declarations or exact-build hard-gate evidence. No local Apple Distribution identity is installed | Complete product-specific evidence and store metadata; establish a usable signing path; keep every record in draft until all gates pass |
 
 Log consequential decisions (scope changes, architecture/permission/dependency additions, distribution, localization coverage, tradeoffs) in SESSION-LOG.md with reason, alternatives, impact and revisit trigger. Never resolve a blocker solely by removing the corresponding requirement.

@@ -44,10 +44,10 @@ All ten source workflows extended; the earlier preview table is historical. This
 
 | App | New implemented workflow | Outstanding |
 |---|---|---|
-| ArchiveFlow | DEFLATE/STORE and bounded CRC-checked flat extraction; adversarial ZIP fixtures for CRC, symlink/FIFO, collisions, offsets, overlaps and expansion limit | UI extraction workflow, nested/other formats, broader malformed-archive corpus |
+| ArchiveFlow | DEFLATE/STORE and bounded CRC-checked flat extraction; adversarial ZIP fixtures for CRC, symlink/FIFO, collisions, offsets, overlaps and expansion limit | Live extraction/cancellation review, nested/other formats, broader malformed/archive-bomb corpus |
 | PhotoTidy | Visual candidate pairs and thumbnails | labeled corpus, false matches, safe cleanup |
 | Reclaim | Explicit scan exclusions/bounds, type/size filters, logical-byte totals and RFC 4180 CSV; synthetic accounting tests | allocated-space accuracy, reversible cleanup, real-volume validation |
-| ShareReady | JPEG, image-only PDF, short MP4 byte-budget output | fidelity, malformed media, signed sandbox |
+| ShareReady | JPEG, image-only PDF, short MP4 byte-budget output | video preview/fixtures, fidelity, malformed media, signed sandbox |
 | ClipFlow | RAM-only opt-in process session, menu-bar recall, search/pinning/copy-back, 15-minute auto-pause; synthetic lifecycle tests | global shortcut, real pasteboard privacy review and menu-bar accessibility/runtime review |
 | QuietWeb | Independent YouTube and social Safari rule packs | signed extension enforcement, selector review |
 | ScreenText | Local OCR with a bounded in-memory source preview beside editable text; preview tests | measured OCR, global hotkey not implemented, native visual review |
@@ -55,4 +55,4 @@ All ten source workflows extended; the earlier preview table is historical. This
 | VoiceLocal | Locale selection, source playback lifecycle and provisional timed SRT; three state tests | device-specific offline language support, audio-device behavior, timestamps, long recordings |
 | CutFast | Player, in/out playhead marks, MOV/MP4 passthrough | codec/keyframe and cancellation fixtures |
 
-On local source commit `2b6d411`, `swift test` passed 30 tests, four app-specific XCTest targets passed 14 tests, and all 15 app targets built unsigned on macOS 27.2.1 / Xcode 27.2. Hosted PR CI run `47630445194` passed on head `9fd7f14` using macOS 15 / Xcode 16.4, including all app builds and app-specific tests. These are engineering checks, not product acceptance. The PR remains draft and unmerged. No payment, production signing or store submission is authorized.
+On local source commit `55fdbcfd8838341870c7f19ae2f56ac554f27670`, `swift test` passed 32 tests; seven app-specific XCTest targets passed 26 tests total; all 15 app targets built unsigned on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). Exact app hashes and synthetic-test limits are recorded in each app's release evidence. Hosted PR CI run [47643945808](https://github.com/RunLumi/mac-foundry/actions/runs/47643945808) passed on remote head `ad07f03043f5ab479ca9b2180fffc11718251012` (macOS 15 / Xcode 16.4), including shared tests, scaffold, all app builds and app-specific XCTest. These are engineering checks, not product acceptance; all release gates remain unknown. PR #5 is open and draft. The user has authorized the goal of publishing all 15 apps; this portfolio has no attached builds, usable local production-signing identity, final listing assets or verified hard gates yet, so submission is still blocked.

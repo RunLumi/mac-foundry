@@ -1,6 +1,6 @@
 # VoiceLocal release evidence
 
-Integrated local source commit `55fdbcfd8838341870c7f19ae2f56ac554f27670`; Apple Silicon Mac mini, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), unsigned Debug. Shared `swift test` passed 32 tests; all 15 app targets built locally. Main executable SHA-256 `dd0ff9ce920375802b44d49d708b53a1988fd7ec8e086cc62715de27dd4c1e8b` at `/private/tmp/mac-foundry-pr5-derived/VoiceLocal/Build/Products/Debug/VoiceLocal.app/Contents/MacOS/VoiceLocal`. Three playback-state tests passed; actual AVAudioPlayer output and scope release remain untested on a device. Hosted run `47632027411` passed on remote PR head `fb28bf7` (macOS 15 / Xcode 16.4). It predates local source `55fdbcfd`; it does not validate the changes recorded here. Fresh hosted CI is pending.
+Integrated local source commit `55fdbcfd8838341870c7f19ae2f56ac554f27670`; Apple Silicon Mac mini, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), unsigned Debug. Shared `swift test` passed 32 tests; all 15 app targets built locally. Main executable SHA-256 `dd0ff9ce920375802b44d49d708b53a1988fd7ec8e086cc62715de27dd4c1e8b` at `/private/tmp/mac-foundry-pr5-derived/VoiceLocal/Build/Products/Debug/VoiceLocal.app/Contents/MacOS/VoiceLocal`. Three playback-state tests passed; actual AVAudioPlayer output and scope release remain untested on a device.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -26,11 +26,11 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 
 ## Hosted CI — 2026-12-06
 
-Hosted run `47632027411` passed on remote PR head `fb28bf7` (macOS 15 / Xcode 16.4). It predates local source `55fdbcfd`; it does not validate the changes recorded here. Fresh hosted CI is pending.
+Hosted run [47643945808](https://github.com/RunLumi/mac-foundry/actions/runs/47643945808) passed on remote PR head `ad07f03` (macOS 15 / Xcode 16.4), including shared tests, scaffold, all app builds and app-specific XCTest. This is engineering validation only; release gates remain unknown.
 
 ## Current local PR-head verification — 2026-12-06
 
-Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-share-ready`; remote PR head `bed9c37b4bd60abfe469fe0dacb3f5acda984308` has not received this name-alignment/evidence update. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). Build configuration: Debug, code signing disabled. The generated Info.plist display name is `VoiceLocal`, matching the App Store record.
+Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-share-ready`; remote PR head `ad07f03043f5ab479ca9b2180fffc11718251012` has not received this name-alignment/evidence update. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). Build configuration: Debug, code signing disabled. The generated Info.plist display name is `VoiceLocal`, matching the App Store record.
 
 - Shared `python3 scripts/foundry.py test`: 32 passed, 0 failed.
 - PlaybackLifecycleTests passed 3/3. Speech accuracy, on-device service availability and supported-language coverage remain unverified.

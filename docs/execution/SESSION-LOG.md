@@ -51,3 +51,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - `swift test` and all seven app XCTest targets passed after the name alignment; unsigned Debug builds are recorded for all 15 apps. `CFBundleDisplayName` matches all 15 App Store titles. No hard release gate was upgraded; the builds are unsigned and product/runtime acceptance remains open.
 - The remote PR is still `bed9c37` with successful CI `47642084897`; `d2d9c93` is local and awaits push/hosted validation.
 - Next action: push the validated local PR branch, including the exact app-code source and evidence-only documentation checkpoints, then poll its CI run. Keep it unmerged and keep App Store records in draft until all release gates pass.
+
+
+### 2026-12-06 18:44 +07:00 — Reconcile concurrent PR #5 update
+- Owner: Codex lead. PR worktree `/private/tmp/mac-foundry-pr5`, branch `codex/pr5-share-ready`, local HEAD `1264816`; remote PR #5 had advanced to `ad07f03043f5ab479ca9b2180fffc11718251012` while local display-name/evidence commits remained unpushed.
+- Resolved ten release-evidence conflicts by retaining remote `ad07f03` as the base, updating the hosted CI reference to successful run `47643945808`, and restoring the local exact-build verification sections for source commit `6df2b60`. All hard-gate statuses remain unknown. The portfolio outstanding-scope table from the remote side was retained and its stale release authorization statement was updated to reflect the user's current publish goal and actual blockers.
+- `git diff --check` passed before ledger edits. No tests or app builds were rerun because source files are unchanged; this step changes only release evidence and coordination docs.
+- App Store Connect still has 15 draft records with privacy/support URLs, no attached builds and no review submissions. Release submission remains blocked by open hard gates, listing assets/metadata and signing capability; pricing is not established.
+- Next action: stage and commit this merge reconciliation, push the existing PR branch without force, then read back the remote PR head and fresh hosted CI. Keep the PR draft and App Store records unsubmitted until the exact-build hard gates and listing requirements are verified.
