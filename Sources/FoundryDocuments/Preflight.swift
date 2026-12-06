@@ -25,12 +25,31 @@ public enum BleedCheck {
 
 public actor PreflightEngine {
     public init() {}
-    public func inspect(_ urls: [URL], minimumBleedMM: Double) throws -> [PreflightFinding] {
-        guard minimumBleedMM.isFinite, (0...30).contains(minimumBleedMM) else { throw ReportError.invalidInput }
+    public func inspect(_ urls: [URL], minimumBleedMM: Double, targetWidthMM: Double = 0, targetHeightMM: Double = 0) throws -> [PreflightFinding] {
+        guard minimumBleedMM.isFinite, (0...30).contains(minimumBleedMM),
+              targetWidthMM.isFinite, targetHeightMM.isFinite,
+              (0...2000).contains(targetWidthMM), (0...2000).contains(targetHeightMM),
+              (targetWidthMM == 0) == (targetHeightMM == 0) else { throw ReportError.invalidInput }
         var findings: [PreflightFinding] = []
-        for url in urls {
+        var processed = Set<String>()
+        for root in urls {
+            try LocalFiles.withAccess(to: root) { root in
+                let batch = try BatchFiles.pdfs(in: root)
+                if batch.isEmpty {
+                    findings.append(.init(level: .review, file: root.lastPathComponent, page: nil, message: "No regular PDF files found."))
+                }
+                for url in batch {
+                    guard processed.insert(url.standardizedFileURL.path).inserted else { continue }
+                    guard processed.count <= 1000 else { throw BatchFileError.tooMany }
+                    let label = root == url ? url.lastPathComponent : root.lastPathComponent + "/" + String(url.path.dropFirst(root.path.count)).trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+                    findings.append(contentsOf: try inspectFile(url, name: label, minimumBleedMM: minimumBleedMM, targetWidthMM: targetWidthMM, targetHeightMM: targetHeightMM))
+                }
+            }
+        }
+        return findings
+    }
+    private func inspectFile(_ url: URL, name: String, minimumBleedMM: Double, targetWidthMM: Double, targetHeightMM: Double) throws -> [PreflightFinding] {
             try Task.checkCancellation()
-            let name = url.lastPathComponent
             func item(_ level: PreflightFinding.Level, _ page: Int?, _ text: String) -> PreflightFinding {
                 .init(level: level, file: name, page: page, message: text)
             }
@@ -51,6 +70,19 @@ public actor PreflightEngine {
                     if !BleedCheck.meets(trim: trim, bleed: bleed, requiredPoints: minimumBleedMM * 72 / 25.4) {
                         output.append(item(.warning, index + 1, "Effective bleed box does not extend by \(minimumBleedMM) mm on all sides."))
                     }
+                    if let dictionary = ref.dictionary {
+                        var array: CGPDFArrayRef?
+                        if !CGPDFDictionaryGetArray(dictionary, "TrimBox", &array) {
+                            output.append(item(.review, index + 1, "TrimBox not explicit on page; effective fallback used."))
+                        }
+                        if !CGPDFDictionaryGetArray(dictionary, "BleedBox", &array) {
+                            output.append(item(.review, index + 1, "BleedBox not explicit on page; effective fallback used."))
+                        }
+                    }
+                    let widthMM = trim.width * 25.4 / 72, heightMM = trim.height * 25.4 / 72
+                    if targetWidthMM > 0 && (abs(widthMM - targetWidthMM) > 0.25 || abs(heightMM - targetHeightMM) > 0.25) {
+                        output.append(item(.warning, index + 1, String(format: "Trim %.2f × %.2f mm differs from target (±0.25 mm).", widthMM, heightMM)))
+                    }
                     if index == 0 {
                         output.append(item(.info, 1, String(format: "Effective trim %.1f × %.1f mm.", trim.width * 25.4 / 72, trim.height * 25.4 / 72)))
                     }
@@ -58,8 +90,6 @@ public actor PreflightEngine {
                 output.append(item(.review, nil, "NOT CHECKED: actual artwork bleed, RGB/CMYK, ink coverage, spot colors, fonts, image DPI, overprint, PDF/X."))
                 return output
             }
-            findings.append(contentsOf: result)
-        }
-        return findings
+            return result
     }
 }

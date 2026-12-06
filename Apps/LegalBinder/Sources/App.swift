@@ -4,9 +4,13 @@ import FoundryUI
 import FoundryDocuments
 
 @main struct LegalBinderApp: App {
-    var body: some Scene { WindowGroup { BinderWorkspace().frame(minWidth: 800, minHeight: 520) } }
+    var body: some Scene {
+        WindowGroup { BinderWorkspace().frame(minWidth: 800, minHeight: 520) }
+        Window("Visual Masking Lab", id: "mask-lab") { MaskWorkspace().frame(minWidth: 800, minHeight: 650) }
+    }
 }
 struct BinderWorkspace: View {
+    @Environment(\.openWindow) private var openWindow
     @State private var files: [URL] = []
     @State private var scans: [ExhibitScan] = []
     @State private var prefix = "EX-"
@@ -26,6 +30,7 @@ struct BinderWorkspace: View {
             ProductNotice("Exhibit assembly only. Output is NOT redacted. Review every page before filing or disclosure.")
             HStack {
                 Button("Add PDFs", systemImage: "folder.badge.plus") { importing = true }.disabled(busy)
+                Button("Visual masking lab", systemImage: "eye.slash") { openWindow(id: "mask-lab") }
                 Button("Clear") { files = []; invalidate() }.disabled(busy || files.isEmpty)
                 Spacer()
                 Button("Scan text") { runScan() }.disabled(busy || files.isEmpty)
