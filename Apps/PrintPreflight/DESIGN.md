@@ -24,7 +24,7 @@ The primary object is the printable page, not a severity dashboard. A native thr
 
 Commands: native Open/Add, Find, zoom, next/previous page; domain Inspect and Export Review commands in menu and toolbar, with checked focus-scoped shortcuts. Import by Finder drop or picker; folder enumeration must show skipped/unsupported items and scope. Cancel preserves explicitly completed results only. Changed thresholds invalidate stale findings. Never silently fix source PDFs. Any future fix gets a before/after preview, explanation and a separate output copy.
 
-**Identity:** registration corners surrounding a single page, restrained teal/graphite custom art accents (root palette), no ink-splash gradients. Status colors remain semantic. Icon concept: one precise registration frame with a visible bleed offset, legible at 16 px.
+**Identity:** registration corners surrounding a single page, restrained teal/graphite custom art accents (root palette), no ink-splash gradients. The selected icon uses outer registration crosses around an inset trim frame; see [brand/ICON.md](brand/ICON.md). Status colors remain semantic. Icon concept: one precise registration frame with a visible bleed offset, legible at 16 px.
 
 **Acceptance:** demonstrate a synthetic mixed batch with correct/insufficient/missing-box cases, navigate a warning to evidence with keyboard, resize without losing required controls, verify measured report fields and inspect actual output. Color, font, resolution, ink coverage and PDF/X checks need their own fixtures before claims. Compare time-to-find-and-explain a defect with a real printer's current workflow; involve a print specialist before launch.
 
