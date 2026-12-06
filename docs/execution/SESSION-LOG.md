@@ -251,3 +251,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - App source `43dafd83eca763e51551e96b71e7deed4228c98f` has local ShareReady tests 7/7, unsigned build pass and QA validator tests 10/10. Its duplicate audio-track confirmation is removed. No live AVPlayer/audio, force-quit, visual/accessibility or release gate is verified.
 - Local shared `swift test` last ran on parent `1b64d56` with 13 scan failures and 19 passes; the retry hit host temp-space exhaustion. Hosted shared tests pass on the current PR tree; the local result remains unresolved.
 - Next: continue live preview/audio and interruption review. Keep PR #5 draft; no merge or app submission.
+
+### 2026-12-06 21:41 +07:00 — Push local icon work to PR #5
+- Integrated current remote PR head `b6f03e8` with local ClipFlow and QuietWeb icon commits in merge commit `fc1a0c035bf10fc602c27e23ebd9e4f0c6f66729`. No force push was used.
+- GitHub readback: PR #5 is open/draft, based on `e6f34b7`, at head `fc1a0c0`; `mergeable=true`, `mergeable_state=unstable`.
+- Exact-head Mac Foundry CI run `47662179712` is pending; Foundry Release QA run `47662179704` is in progress. Maestro web was skipped; evidence-validator was in progress at readback. Prior head `64d7808` passed hosted CI and QA, with native UI/Maestro skipped.
+- Last verified App Store Connect state remains 15 draft records with URLs and no uploaded builds or submissions; it was not reread here. The local signing scan had no valid identity or provisioning profiles. Browser wallet is `-$2.632`, so no metered session started; no Issuer ID is configured.
+- Next: poll the two runs for exact head `fc1a0c0`, then continue the remaining listing assets and signing/API setup. Keep all app records unsubmitted until each candidate clears its hard gates.
