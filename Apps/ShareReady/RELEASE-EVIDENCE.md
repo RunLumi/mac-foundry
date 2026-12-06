@@ -93,3 +93,9 @@ The shared `swift test` suite was not rerun after this UI-copy-only change. Its 
 - PR head `64d7808a68f98ac57aeda992b2dd3f10d34bfd6b` contains app source `43dafd83eca763e51551e96b71e7deed4228c98f` plus documentation. Mac Foundry CI [run 47660201111](https://github.com/RunLumi/mac-foundry/actions/runs/47660201111) passed shared tests, smoke build, all 15 app builds and app-specific tests.
 - Foundry Release QA [run 47660201276](https://github.com/RunLumi/mac-foundry/actions/runs/47660201276) passed its evidence-validator tests and catalog check. Native UI and Maestro jobs were skipped; this does not verify candidate UI or product acceptance.
 - These hosted checks do not establish live AVPlayer/audio use, visual/accessibility review, crash recovery or any release gate.
+
+## Hosted CI after ClipFlow and QuietWeb integration — PR head `518e82f` (2026-12-06)
+
+- Mac Foundry CI [run 47662387237](https://github.com/RunLumi/mac-foundry/actions/runs/47662387237) passed shared tests, smoke build, all 15 app builds and app-specific tests. It covered the unchanged ShareReady app source `43dafd83eca763e51551e96b71e7deed4228c98f` plus the later icon/documentation integration.
+- Foundry Release QA [run 47662387295](https://github.com/RunLumi/mac-foundry/actions/runs/47662387295) passed validator/catalog checks; native UI and Maestro jobs were skipped.
+- No live AVPlayer/audio use, visual/accessibility review, crash recovery or release gate was verified by these runs.
