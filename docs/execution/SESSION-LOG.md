@@ -50,6 +50,21 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Next action: poll `47627735313`, then continue integrating the five isolated app tasks and validate each against its own acceptance checks.
 - Handoff: main checkpoint branch `codex/portfolio-execution-checkpoint` at the current execution-ledger commit; additional unstaged worktree edits across ten `project.yml` files and `docs/RELEASE.md` remain unverified and untouched.
 
+### 2026-12-06 15:58 +07:00 — Integrate five app slices and ScreenText preview
+- Agent / owner: Codex lead; all five scoped worker commits reviewed and cherry-picked into the PR worktree.
+- Starting and ending refs: PR branch advanced from `44d44a5` to local/remote `9fd7f147b37aa37c1bcb3777c2a9d3d85f7a1d8f`; PR #5 remains open and draft.
+- Completed changes: ArchiveFlow adversarial ZIP fixture tests; Reclaim scan-scope disclosure/filter/CSV tests; ClipFlow menu-bar index with an explicit process-scoped 15-minute session; WorkspaceFlow visible-display frame preflight; VoiceLocal natural playback cleanup; ScreenText 1600 px-capped source preview beside editable text, with close-window memory cleanup and two preview tests. Updated product/design/release evidence and the portfolio summary. Added CI discovery/execution for app-specific XCTest targets.
+- Local validation on source commit `2b6d411ce0481113b59c5da2529bdf9b561ca08a`: shared `swift test` passed 30 tests; ClipFlow, ScreenText, VoiceLocal and WorkspaceFlow XCTest targets passed 14 tests total; all 15 app targets built unsigned on macOS 27.2.1 / Xcode 27.2.1. Workflow YAML parses. Tests cover synthetic fixtures/state, not full product/runtime acceptance.
+- Hosted CI: run `47627735313` passed at earlier PR head `44d44a5`. New run [47630445194](https://github.com/RunLumi/mac-foundry/actions/runs/47630445194) is currently building apps; its app-specific test step is pending.
+- Status changes: PORT-BASELINE-01 is V for the recorded `44d44a5` CI result. AF-CORE-02 and RC-CORE-01 are V for their local synthetic-test/build slices. CF-CORE-01, WF-CORE-01, VL-CORE-01 and ST-UX-01 are I pending live menu-bar/clipboard, AX/display, audio-device and visual/OCR-accuracy checks.
+- Risks: QuietWeb Safari selector enforcement, PhotoTidy candidate accuracy, and CutFast force-quit cleanup/output assurance remain open. The screenshot helper still cannot capture the app window; no visual gate is passed. No app is signed or released.
+- Next executable action: poll run `47630445194`; fix any hosted test/build failure, update the exact CI evidence, and keep PR #5 draft and unmerged.
+- Handoff: local portfolio ledger branch `codex/portfolio-execution-checkpoint`; unrelated main-worktree display-name and App Store Connect documentation edits remain unstaged and unverified.
+
+### 2026-12-06 15:59 +07:00 — Additional main-worktree edits observed
+- The checkpoint worktree now shows unstaged app project/name edits, per-app `RELEASE.md` edits, a `RasterMaskTests.swift` assertion edit, and `docs/RELEASE.md` claims about draft App Store Connect records. Some overlap with this task's topic, but the files are outside `/private/tmp/mac-foundry-pr5` and were not independently verified here.
+- No additional main-worktree files were staged, reverted, or merged. The canonical ledger and journal are the only files committed on `codex/portfolio-execution-checkpoint`; preserve all other edits.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome
