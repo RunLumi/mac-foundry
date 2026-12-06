@@ -171,3 +171,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Unsigned Debug build passed on macOS 27.2.1 / Xcode 27.2 (27B52). `CFBundleIconName=AppIcon`; `Assets.car` contains ten icon renditions through 1024 px; packaged `AppIcon.icns` was visually inspected. Main executable SHA-256: `c1457ed4af1b490c3244c5f005b0a1044fb525ffd5595b6caf7d1aae02ea7eda`.
 - No app logic changed and tests were not rerun. Finder/Dock/system appearance and independent review are open. The artwork is in the worktree but not yet committed or hosted.
 - Next: commit ShareReady icon with exact build evidence, then push the combined icon checkpoint without force and poll fresh CI. Eleven app icons and all store screenshots remain absent.
+
+
+### 2026-12-06 20:42 +07:00 — Record ShareReady icon build
+- ShareReady icon source commit `153c1e8fd6f33bf33760395a8ae5086a2730159f` adds the selected document-with-inward-arrows master, three concepts and the macOS AppIcon set. The project names `AppIcon`.
+- Unsigned Debug build passed on macOS 27.2.1 / Xcode 27.2 (27B52). `CFBundleIconName=AppIcon`; the asset catalog contains ten renditions through 1024 px; the extracted 256 px icon was visually inspected. Executable SHA-256: `c1457ed4af1b490c3244c5f005b0a1044fb525ffd5595b6caf7d1aae02ea7eda`.
+- No app logic changed and tests were not rerun. ShareReady's four preview lifecycle tests at `03b4af8` remain the latest app-test evidence. Codec playback/audio, native UI, Finder/Dock/system variants and all release gates remain open.
+- Current remote PR head is `02cdc70`; local Reclaim and ShareReady icon commits are pending push. PR remains draft; GitHub still reports `mergeable_state=dirty` and no current-head checks are returned.
+- Next: push the icon/evidence commits without force, read back PR/CI, then continue the remaining eleven icon assets and store screenshots.
