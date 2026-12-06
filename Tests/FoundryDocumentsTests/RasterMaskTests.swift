@@ -24,3 +24,18 @@ import CoreGraphics
     #expect((doc.page(at: 0)?.string ?? "").isEmpty)
     #expect(doc.page(at: 0)?.annotations.isEmpty == true)
 }
+
+@Test func maskActuallyReplacesSelectedPixels() throws {
+    let ctx = try #require(CGContext(data: nil, width: 10, height: 10, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+    ctx.setFillColor(CGColor(gray: 1, alpha: 1))
+    ctx.fill(CGRect(x: 0, y: 0, width: 10, height: 10))
+    try PageRaster.mask([MaskRegion(x: 0.2, y: 0.2, width: 0.6, height: 0.6)], in: ctx)
+    let pointer = try #require(ctx.data).assumingMemoryBound(to: UInt8.self)
+    let center = 5 * ctx.bytesPerRow + 5 * 4
+    #expect(pointer[center] == 0)
+    #expect(pointer[center + 1] == 0)
+    #expect(pointer[center + 2] == 0)
+    #expect(pointer[0] == 255)
+    #expect(pointer[1] == 255)
+    #expect(pointer[2] == 255)
+}

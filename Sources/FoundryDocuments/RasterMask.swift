@@ -69,13 +69,7 @@ public actor RasterMaskEngine {
     public init() {}
     public func open(_ url: URL) throws -> Int {
         source = nil
-        let data = try LocalFiles.withAccess(to: url) { file in
-            let size = try file.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
-            guard size > 0, size <= 80_000_000 else { throw ReportError.invalidInput }
-            let data = try Data(contentsOf: file)
-            guard data.count <= 80_000_000 else { throw ReportError.invalidInput }
-            return data
-        }
+        let data = try BatchFiles.readBounded(url, maximum: 80_000_000)
         guard let doc = PDFDocument(data: data), !doc.isLocked, (1...100).contains(doc.pageCount) else { throw ReportError.invalidInput }
         source = doc
         return doc.pageCount

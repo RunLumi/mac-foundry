@@ -5,7 +5,7 @@ import FoundryDocuments
 import FoundryUI
 
 struct MaskWorkspace: View {
-    private let engine = RasterMaskEngine()
+    @State private var engine = RasterMaskEngine()
     @State private var pageCount = 0
     @State private var index = 0
     @State private var image: NSImage?
