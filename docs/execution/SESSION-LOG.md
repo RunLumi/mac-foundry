@@ -141,3 +141,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Source `349761e603e110749a8ab71679b49b7d17428643` is committed locally and remains one commit ahead of remote head `3660667`. Both ArchiveFlow and PhotoTidy icon asset sets build unsigned; exact commands, bundle details, sizes and executable hashes are in their RELEASE-EVIDENCE.md files.
 - `Contents.json` references ten image files for each AppIcon set; Xcode compiles ten renditions through 1024 px. The masters, concept boards, size sheets and packaged 256 px AppIcon.icns images were inspected. Finder/Dock, system appearance variants, independent design review and hard gates remain unverified.
 - Next: push source plus evidence without force, inspect PR mergeability/checks and poll any new run; keep App Store records unsubmitted. Then continue the next missing app icon.
+
+
+### 2026-12-06 20:28 +07:00 — Build Reclaim App Store icon
+- Reclaim's product contract describes a storage evidence table, not automatic deletion. Reviewed three concepts and selected a measured platter with one amber slice highlighted in place; the icon does not imply a delete or cleanup action.
+- Added the renderer, 1024 px RGB master, concept board, size review and 10-image macOS AppIcon set using the shared exporter. XcodeGen project now names `AppIcon`.
+- `xcodegen generate --spec project.yml` completed. Unsigned Debug build passed on macOS 27.2.1 / Xcode 27.2 (27B52); `CFBundleIconName=AppIcon`, asset catalog has ten renditions from 16 to 1024 px. Main executable SHA-256: `bf3966e616261b982b7a86748ef00ad4eb280da8e77008d250fbe13fa273080c`.
+- The 1024 px master, concepts, size preview and extracted 256 px `AppIcon.icns` were visually inspected. Finder/Dock/appearance review, independent design review and all release gates remain open; no tests were rerun because logic did not change.
+- Next: add exact Reclaim build evidence, commit it with the current PhotoTidy/shared-exporter work, push the combined checkpoint and poll hosted CI. Keep all store records unsubmitted.

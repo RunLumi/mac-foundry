@@ -4,7 +4,7 @@ Inherits [root DESIGN](../../DESIGN.md) and [security](../../docs/SECURITY.md). 
 
 - Working metaphor: Storage evidence table.
 - Signature: Rank files by logical size with proportional bars, search and Finder reveal.
-- Icon direction (concept only, not an asset): Segmented disk with one highlighted slice.
+- Icon direction: a four-segment storage platter with one amber slice highlighted in place on a deep-sage field. Three concepts and selection rationale are recorded in [brand/ICON.md](brand/ICON.md); renderer and 1024 px master are in `brand/`. The macOS AppIcon asset set is integrated. Finder, Dock, app-switcher, system-mask, dark/tinted and App Store render checks remain open.
 - Layout: task object dominates; native lists, inspector or output preview as appropriate. Visible import/action, scope and status; no dashboard or account wall. Cmd+O for selection, keyboard-operable controls, semantic labels, no color-only outcomes.
 - States: empty, processing, cancelled, result needing review, failed, permission denied, stale when inputs change. Never label a result verified beyond actual checks.
 - Source and data lifecycle: Logical sizes, not allocated/reclaimable disk bytes. The scan announces its 20,000-item bound and skips hidden items, package interiors and symbolic links; unreadable or oversized scopes abort without partial totals. No Full Disk Access, system-data analysis, cache removal or deletion. Results are a snapshot. CSV keeps full absolute paths unchanged and is user-exported only. No network, telemetry or account.
