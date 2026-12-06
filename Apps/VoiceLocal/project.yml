@@ -21,6 +21,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.voicelocal
         INFOPLIST_KEY_CFBundleDisplayName: "VoiceLocal"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
         INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Recognize selected audio on this Mac when on-device recognition is available."
         SWIFT_VERSION: "6.0"
