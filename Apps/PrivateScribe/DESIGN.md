@@ -25,7 +25,7 @@ Primary object: the source transcript and editable professional draft, not an AI
 
 Commands: Import Audio, Record/Stop (focused, deliberate, conflict-checked), Find, Copy Reviewed Note, Export, Clear Session. Do not capture globally or start a session automatically. Respect standard text editing and undo. If notes/transcript change, reset dependent approvals and indicate stale drafts; avoid erasing independently authored work without consent. Handle audio permissions at point of need. Imported audio is never deleted; app-created audio deletion is not secure erasure. Do not expose transcript or note text in diagnostic exports.
 
-**Identity:** one continuous line resolving into structured note marks; sage/neutral custom accent, no medical-cross icon or generic AI sparkles. Privacy and human review must be readable without color. No gamified streaks, fake typing animation or manipulative upsell inside a session.
+**Identity:** one continuous line resolving into structured note marks; sage/neutral custom accent, no medical-cross icon or generic AI sparkles. The App Store icon uses this trace-to-note motif; see [brand/ICON.md](brand/ICON.md). Privacy and human review must be readable without color. No gamified streaks, fake typing animation or manipulative upsell inside a session.
 
 **Acceptance:** synthetic session audio, permission denied and no model, timeout/cancel, transcript correction, editable draft, stale review reset, export failure, successful export and opt-in recording cleanup. Validate long sessions, languages, accuracy and retention on supported hardware before commercial claims. Domain experts evaluate omissions and invented facts. Do not claim HIPAA compliance based only on on-device processing.
 
