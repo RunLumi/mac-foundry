@@ -163,3 +163,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Current remote PR head is `02cdc708aee5fc48b9858942b3db33f58ba1d3dc`, which contains the shared icon exporter and PhotoTidy icon/evidence. The local Reclaim icon source `1ff9d40` and evidence `023f2c7` are descendants; `git merge-base --is-ancestor origin/foundry/utility-feature-completion HEAD` returned true.
 - GitHub still reports `mergeable_state=dirty`, although the local merge-tree against `origin/main` is clean. No CI run or check status was returned for remote head `02cdc70`.
 - Next: push the local Reclaim/evidence commits without force, read back the PR head/mergeability/checks, and poll current-head CI. Keep the PR draft and all App Store records unsubmitted.
+
+
+### 2026-12-06 20:39 +07:00 — Build ShareReady App Store icon
+- ShareReady's design contract calls for a document between inward arrows. Reviewed three concepts and selected the text-free compression mark; no size, quality or lossless claim is drawn.
+- Added its renderer, 1024 px master, concept/size boards and 10-image AppIcon catalog using the shared exporter. XcodeGen project names `AppIcon`.
+- Unsigned Debug build passed on macOS 27.2.1 / Xcode 27.2 (27B52). `CFBundleIconName=AppIcon`; `Assets.car` contains ten icon renditions through 1024 px; packaged `AppIcon.icns` was visually inspected. Main executable SHA-256: `c1457ed4af1b490c3244c5f005b0a1044fb525ffd5595b6caf7d1aae02ea7eda`.
+- No app logic changed and tests were not rerun. Finder/Dock/system appearance and independent review are open. The artwork is in the worktree but not yet committed or hosted.
+- Next: commit ShareReady icon with exact build evidence, then push the combined icon checkpoint without force and poll fresh CI. Eleven app icons and all store screenshots remain absent.
