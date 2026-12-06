@@ -246,7 +246,7 @@
       "commercial": true,
       "threshold": 95,
       "smoke": {
-        "control": "Capture text",
+        "control": "Capture for 15 min",
         "disabled": [
           "Clear history"
         ],

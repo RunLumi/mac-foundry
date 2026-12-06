@@ -9,7 +9,9 @@ final class FoundryUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
-        XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 15), "No native application window")
+        app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), "Application did not become foreground")
+        XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 15), "No native application window; app state: \(app.state.rawValue)")
         return app
     }
 
@@ -53,10 +55,12 @@ final class FoundryUITests: XCTestCase {
         // Failure to automate the real panel is a failed test, not a silent skip.
         let cancel = app.buttons["Cancel"].firstMatch
         XCTAssertTrue(cancel.waitForExistence(timeout: 10), "Native file picker Cancel not found")
-        cancel.click()
-        XCTAssertTrue(element(QAConfig.control, in: app).waitForExistence(timeout: 10))
+        // Escape is the native keyboard cancel command; a broad "Cancel" query can resolve
+        // to a Touch Bar element on hosted macOS runners and cannot be clicked by XCUIAutomation.
+        app.typeKey(XCUIKeyboardKey.escape.rawValue, modifierFlags: [])
         let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: cancel)
-        XCTAssertEqual(XCTWaiter.wait(for: [gone], timeout: 10), .completed, "File picker did not close")
+        XCTAssertEqual(XCTWaiter.wait(for: [gone], timeout: 10), .completed, "Escape did not close the file picker")
+        XCTAssertTrue(element(QAConfig.control, in: app).waitForExistence(timeout: 10))
         for label in QAConfig.disabled {
             let target = element(label, in: app)
             XCTAssertTrue(target.waitForExistence(timeout: 5))
@@ -82,7 +86,7 @@ final class FoundryUITests: XCTestCase {
         let original: Data
         let other: Data
         if isPhoto {
-            original = try XCTUnwrap(Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aR2sAAAAASUVORK5CYII="))
+            original = try XCTUnwrap(Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAALElEQVR42mMMLm1mIAUwMZAIBqEGFjR+S4QemkjNikvDzdMUhxJamAxPTwMA5zUGZdqpzQUAAAAASUVORK5CYII="))
             other = original
         } else {
             original = Data(repeating: 42, count: 32_768)
@@ -106,8 +110,17 @@ final class FoundryUITests: XCTestCase {
         if open.waitForExistence(timeout: 5) && open.isEnabled { open.click() }
         else if choose.waitForExistence(timeout: 5) && choose.isEnabled { choose.click() }
         else { XCTFail("No enabled folder confirmation in native picker"); return }
+        let selectedFolder = element(root.lastPathComponent, in: app)
+        XCTAssertTrue(selectedFolder.waitForExistence(timeout: 10), "The app did not show the selected synthetic fixture folder")
+        capture("native-synthetic-folder-selected", app: app)
         let expected = isPhoto ? "2 matching files" : "large-qa.bin"
-        XCTAssertTrue(element(expected, in: app).waitForExistence(timeout: 20), "Missing expected scan result: \(expected)")
+        let expectedResult = element(expected, in: app)
+        if !expectedResult.waitForExistence(timeout: 20) {
+            capture("native-synthetic-folder-result-missing", app: app)
+            let visibleText = app.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " | ")
+            XCTFail("Missing expected scan result: \(expected). Visible app text: \(visibleText)")
+            return
+        }
         if !isPhoto {
             XCTAssertTrue(element("small-qa.txt", in: app).waitForExistence(timeout: 5))
         }
