@@ -258,3 +258,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Exact-head Mac Foundry CI run `47662179712` is pending; Foundry Release QA run `47662179704` is in progress. Maestro web was skipped; evidence-validator was in progress at readback. Prior head `64d7808` passed hosted CI and QA, with native UI/Maestro skipped.
 - Last verified App Store Connect state remains 15 draft records with URLs and no uploaded builds or submissions; it was not reread here. The local signing scan had no valid identity or provisioning profiles. Browser wallet is `-$2.632`, so no metered session started; no Issuer ID is configured.
 - Next: poll the two runs for exact head `fc1a0c0`, then continue the remaining listing assets and signing/API setup. Keep all app records unsubmitted until each candidate clears its hard gates.
+
+### 2026-12-06 21:53 +07:00 — Pull latest concurrent PR work
+- Fast-forwarded the clean integration clone from `b6f03e8` to remote PR head `518e82f`. The remote added ClipFlow and QuietWeb icon assets/evidence, integrated with ShareReady work; main remains `e6f34b7`. The separate dirty checkpoint worktree was left untouched.
+- PR #5 is open/draft, unmerged and mergeable. Mac Foundry CI `47662387237` passed shared tests, smoke build, all 15 app builds and app-specific tests. Release QA `47662387295` passed validator/catalog checks; native UI and Maestro jobs were skipped.
+- ShareReady source `43dafd8` remains the tested app revision: local app XCTest 7/7, unsigned build pass, QA validator 10/10. Its duplicate audio-track confirmation is removed. Hosted tests do not establish live playback, audio listening, visual/accessibility review, force-quit recovery or release gates.
+- The local shared Swift suite's last run on `1b64d56` remains 13 scan assertion failures and 19 passes; hosted shared tests pass on `518e82f`. No cause for this local/hosted difference was established.
+- Next: review actual AVPlayer playback/audio and interruption cleanup; continue store assets and candidate release gates. Keep PR #5 draft and do not merge.
