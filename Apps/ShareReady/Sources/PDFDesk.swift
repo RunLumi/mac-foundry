@@ -6,13 +6,13 @@ import UniformTypeIdentifiers
 import FoundryCore
 import FoundryUI
 
-private struct PDFBudgetResult: Sendable {
+struct PDFBudgetResult: Sendable {
     let data: Data
     let originalBytes: Int
     let pages: Int
     let dpi: Int
 }
-private enum PDFBudget {
+enum PDFBudget {
     static func compress(_ url: URL, limit: Int) throws -> PDFBudgetResult {
         let input = try BatchFiles.readBounded(url, maximum: 64 * 1024 * 1024)
         guard let provider = CGDataProvider(data: input as CFData),
@@ -80,6 +80,7 @@ struct PDFDesk: View {
     @State private var input: URL?
     @State private var budget = 2_000_000
     @State private var consent = false
+    @State private var reviewedOutput = false
     @State private var saved: URL?
 
     var body: some View {
@@ -97,7 +98,7 @@ struct PDFDesk: View {
     private var heading: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Fit a PDF to a byte limit").font(.title2.weight(.semibold))
-            ProductNotice("Creates a lossy image-only PDF. Text selection, links, forms, signatures, annotations and accessibility structure may be lost. Not redaction, not suitable for records requiring original fidelity.")
+            ProductNotice("Creates a lossy image-only PDF. Text, links, forms, signatures, annotations, metadata and accessibility structure are not preserved. Not redaction or a fidelity copy. Inspect every page before saving.")
         }
     }
 
@@ -135,7 +136,7 @@ struct PDFDesk: View {
 
     @ViewBuilder private var outputReadback: some View {
         if let result = job.result {
-            PDFReadback(result: result, saved: saved, canSave: consent,
+            PDFReadback(result: result, saved: saved, canSave: consent, reviewed: $reviewedOutput,
                         onSave: { save(result) }, onReveal: revealSavedPDF)
         }
     }
@@ -151,6 +152,7 @@ struct PDFDesk: View {
         guard let input else { return }
         let selectedBudget = budget
         saved = nil
+        reviewedOutput = false
         job.run("Rendering and encoding each page…") {
             try PDFBudget.compress(input, limit: selectedBudget)
         }
@@ -159,6 +161,7 @@ struct PDFDesk: View {
     private func invalidateOutput() {
         job.reset()
         saved = nil
+        reviewedOutput = false
     }
 
     private func save(_ result: PDFBudgetResult) {
@@ -177,20 +180,47 @@ private struct PDFReadback: View {
     let result: PDFBudgetResult
     let saved: URL?
     let canSave: Bool
+    @Binding var reviewed: Bool
     let onSave: () -> Void
     let onReveal: () -> Void
 
     var body: some View {
-        GroupBox("Output readback") {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(Int64(result.data.count), format: .byteCount(style: .file)).font(.largeTitle).monospacedDigit()
-                Text("\(result.pages) pages · render target \(result.dpi) dpi (large pages capped)")
-                Text("Original: \(result.originalBytes.formatted(.byteCount(style: .file))) · within selected byte limit")
-                Button("Save image-only PDF…", action: onSave).disabled(!canSave)
-                if saved != nil { Button("Reveal PDF for review", action: onReveal) }
+        GroupBox("Output readback and page review") {
+            HStack(alignment: .top, spacing: 14) {
+                outputDetails
+                Divider()
+                pagePreview
             }
             .padding(8)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
+    }
+
+    private var outputDetails: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(Int64(result.data.count), format: .byteCount(style: .file))
+                .font(.largeTitle).monospacedDigit()
+            Text("\(result.pages) pages · render target \(result.dpi) dpi")
+            Text("Original: \(result.originalBytes.formatted(.byteCount(style: .file))) · within selected byte limit")
+            Toggle("I reviewed every page.", isOn: $reviewed)
+                .disabled(!canSave)
+                .help("Scroll through the full preview before saving.")
+            Button("Save image-only PDF…", action: onSave)
+                .buttonStyle(.borderedProminent)
+                .disabled(!canSave || !reviewed)
+            if saved != nil { Button("Reveal saved PDF", action: onReveal) }
+        }
+        .frame(width: 230, alignment: .leading)
+    }
+
+    private var pagePreview: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Read-only page preview").font(.headline)
+            Text("Scroll through all pages. Visual review does not verify text, accessibility, or original fidelity.")
+                .font(.callout).foregroundStyle(.secondary)
+            PDFOutputPreview(data: result.data)
+                .frame(minWidth: 280, minHeight: 180, maxHeight: .infinity)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
