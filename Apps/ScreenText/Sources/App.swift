@@ -6,25 +6,66 @@ import UniformTypeIdentifiers
 import FoundryCore
 import FoundryUI
 
-private enum ScreenshotOCR {
-    static func recognize(_ url: URL, language: String) throws -> String {
+struct OCRPayload: Sendable, Equatable {
+    let text: String
+    let previewJPEG: Data
+}
+
+enum ScreenshotOCR {
+    static func recognize(_ url: URL, language: String) throws -> OCRPayload {
         try recognize(try BatchFiles.readBounded(url, maximum: 64 * 1024 * 1024), language: language)
     }
-    static func recognize(_ bytes: Data, language: String) throws -> String {
+    static func recognize(_ bytes: Data, language: String) throws -> OCRPayload {
         guard bytes.count <= 64 * 1024 * 1024 else { throw UtilityError.invalid("Image exceeds 64 MiB.") }
         guard let source = CGImageSourceCreateWithData(bytes as CFData, nil),
               CGImageSourceGetCount(source) == 1,
               let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
               let w = props[kCGImagePropertyPixelWidth] as? Int,
               let h = props[kCGImagePropertyPixelHeight] as? Int,
-              w > 0, h > 0, w <= 40_000_000 / h,
-              let image = CGImageSourceCreateThumbnailAtIndex(source, 0, [
-                kCGImageSourceCreateThumbnailFromImageAlways: true,
-                kCGImageSourceCreateThumbnailWithTransform: true,
-                kCGImageSourceThumbnailMaxPixelSize: 4096
-              ] as CFDictionary) else {
+              w > 0, h > 0, w <= 40_000_000 / h else {
             throw UtilityError.invalid("Select a supported still image of at most 40 megapixels.")
         }
+        let text = try recognizeText(source, language: language)
+        try Task.checkCancellation()
+        let previewData = try previewJPEG(from: source)
+        try Task.checkCancellation()
+        return OCRPayload(text: text, previewJPEG: previewData)
+    }
+
+    static func previewJPEG(from bytes: Data) throws -> Data {
+        guard bytes.count <= 64 * 1024 * 1024,
+              let source = CGImageSourceCreateWithData(bytes as CFData, nil),
+              CGImageSourceGetCount(source) == 1,
+              let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = props[kCGImagePropertyPixelWidth] as? Int,
+              let height = props[kCGImagePropertyPixelHeight] as? Int,
+              width > 0, height > 0, width <= 40_000_000 / height else {
+            throw UtilityError.invalid("Select a supported still image of at most 40 megapixels.")
+        }
+        return try previewJPEG(from: source)
+    }
+
+    private static func previewJPEG(from source: CGImageSource) throws -> Data {
+        guard let preview = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: 1600
+        ] as CFDictionary) else { throw UtilityError.invalid("Could not prepare the source preview.") }
+        let previewData = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(previewData, UTType.jpeg.identifier as CFString, 1, nil) else {
+            throw UtilityError.invalid("Could not encode the source preview.")
+        }
+        CGImageDestinationAddImage(destination, preview, [kCGImageDestinationLossyCompressionQuality: 0.78] as CFDictionary)
+        guard CGImageDestinationFinalize(destination) else { throw UtilityError.invalid("Could not encode the source preview.") }
+        return previewData as Data
+    }
+
+    private static func recognizeText(_ source: CGImageSource, language: String) throws -> String {
+        guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: 4096
+        ] as CFDictionary) else { throw UtilityError.invalid("Could not decode the source image.") }
         try Task.checkCancellation()
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
@@ -45,10 +86,11 @@ private enum ScreenshotOCR {
     var body: some Scene { WindowGroup { OCRDesk().frame(minWidth: 680, minHeight: 480) }.defaultSize(width: 860, height: 600) }
 }
 struct OCRDesk: View {
-    @State private var job = UtilityJob<String>()
+    @State private var job = UtilityJob<OCRPayload>()
     @State private var filename = ""
     @State private var text = ""
     @State private var language = ""
+    @State private var sourcePreview: NSImage?
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
@@ -59,7 +101,7 @@ struct OCRDesk: View {
                 Spacer()
                 Button("Open image", systemImage: "photo") {
                     guard let file = UtilityPicker.files([.image]).first else { return }
-                    filename = file.lastPathComponent; text = ""
+                    filename = file.lastPathComponent; text = ""; sourcePreview = nil
                     let locale = language
                     job.run("Recognizing text locally…") { try ScreenshotOCR.recognize(file, language: locale) }
                 }.keyboardShortcut("o", modifiers: .command).buttonStyle(.borderedProminent).disabled(job.busy)
@@ -69,11 +111,11 @@ struct OCRDesk: View {
                           data.count <= 64 * 1024 * 1024, board.changeCount == count else {
                         job.error = "No stable PNG or TIFF image under 64 MiB in clipboard."; return
                     }
-                    filename = "Clipboard image"; text = ""
+                    filename = "Clipboard image"; text = ""; sourcePreview = nil
                     let locale = language
                     job.run("Recognizing pasted screenshot…") { try ScreenshotOCR.recognize(data, language: locale) }
                 }.keyboardShortcut("v", modifiers: [.command, .shift]).disabled(job.busy)
-                Button("Clear") { filename = ""; text = ""; job.reset() }.disabled(job.busy)
+                Button("Clear") { filename = ""; text = ""; sourcePreview = nil; job.reset() }.disabled(job.busy)
             }
             Picker("Recognition language", selection: $language) {
                 Text("Auto").tag(""); Text("English").tag("en-US"); Text("Vietnamese").tag("vi-VN")
@@ -84,20 +126,56 @@ struct OCRDesk: View {
             if job.busy {
                 ContentUnavailableView("Reading image", systemImage: "text.viewfinder", description: Text("Cancellation takes effect after the current Vision operation."))
             } else if job.result != nil {
-                if text.isEmpty { Text("No text recognized, or the editor is empty.").foregroundStyle(.secondary) }
-                TextEditor(text: $text).font(.system(size: 15)).border(.quaternary).accessibilityLabel("Editable recognized text")
-                HStack {
-                    Button("Copy text", systemImage: "doc.on.doc") { UtilityPicker.copy(text) }.buttonStyle(.borderedProminent)
-                    Button("Save text…") {
-                        guard let url = UtilityPicker.destination("ScreenText.txt", type: .plainText) else { return }
-                        do { try LocalFiles.exportNew(Data(text.utf8), to: url) } catch { job.error = error.localizedDescription }
-                    }
-                    Spacer()
-                    Text("\(text.count) characters").foregroundStyle(.secondary)
-                }.disabled(text.isEmpty)
+                resultWorkspace
             } else { ContentUnavailableView("Copy the words in any image", systemImage: "text.viewfinder", description: Text("Choose a screenshot to begin.")) }
             UtilityJobStatus(job)
-        }.padding(20).onChange(of: job.result) { _, value in if let value { text = value } }
+        }.padding(20).onChange(of: job.result) { _, value in
+            if let value {
+                text = value.text
+                sourcePreview = NSImage(data: value.previewJPEG)
+            } else {
+                sourcePreview = nil
+            }
+        }
             .onDisappear { job.cancel() }
+    }
+
+    private var resultWorkspace: some View {
+        HSplitView {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Source image").font(.headline)
+                if let sourcePreview {
+                    Image(nsImage: sourcePreview)
+                        .resizable()
+                        .scaledToFit()
+                        .accessibilityLabel("Source image used for OCR")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    ContentUnavailableView("Preview unavailable", systemImage: "photo", description: Text("The OCR text is still available for review."))
+                }
+            }
+            .padding(12)
+            .frame(minWidth: 220, idealWidth: 300)
+            textWorkspace
+        }
+    }
+
+    private var textWorkspace: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Recognized text").font(.headline)
+            if text.isEmpty { Text("No text recognized, or the editor is empty.").foregroundStyle(.secondary) }
+            TextEditor(text: $text).font(.system(size: 15)).border(.quaternary).accessibilityLabel("Editable recognized text")
+            HStack {
+                Button("Copy text", systemImage: "doc.on.doc") { UtilityPicker.copy(text) }.buttonStyle(.borderedProminent)
+                Button("Save text…") {
+                    guard let url = UtilityPicker.destination("ScreenText.txt", type: .plainText) else { return }
+                    do { try LocalFiles.exportNew(Data(text.utf8), to: url) } catch { job.error = error.localizedDescription }
+                }
+                Spacer()
+                Text("\(text.count) characters").foregroundStyle(.secondary)
+            }.disabled(text.isEmpty)
+        }
+        .padding(12)
+        .frame(minWidth: 340)
     }
 }
