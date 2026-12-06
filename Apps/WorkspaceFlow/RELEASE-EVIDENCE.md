@@ -1,6 +1,6 @@
 # WorkspaceFlow release evidence
 
-Local source commit `3c67b6f804ac7f6cb0bb91a963876c8eb99fc7be`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug. The WorkspaceFlow XCTest target passed 4 frame-validation tests and the app built. No Accessibility-authorized window move, signed runtime, screenshot or human review is recorded.
+Local source commit `2b6d411ce0481113b59c5da2529bdf9b561ca08a`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug. The WorkspaceFlow XCTest target passed 4 frame-validation tests and the app built. No Accessibility-authorized window move, signed runtime, screenshot or human review is recorded.
 
 | Gate | Status | Evidence |
 |---|---|---|

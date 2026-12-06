@@ -1,6 +1,6 @@
 # VoiceLocal release evidence
 
-Local source commit `3c67b6f804ac7f6cb0bb91a963876c8eb99fc7be`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug. The VoiceLocal XCTest target passed 3 lifecycle-state tests and the app built. These tests do not exercise real AVAudioPlayer device output. No signed offline/network inspection or visual review is recorded.
+Local source commit `2b6d411ce0481113b59c5da2529bdf9b561ca08a`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug. The VoiceLocal XCTest target passed 3 lifecycle-state tests and the app built. These tests do not exercise real AVAudioPlayer device output. No signed offline/network inspection or visual review is recorded.
 
 | Gate | Status | Evidence |
 |---|---|---|

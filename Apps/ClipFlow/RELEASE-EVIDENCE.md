@@ -1,6 +1,6 @@
 # ClipFlow release evidence
 
-Local source commit `3c67b6f804ac7f6cb0bb91a963876c8eb99fc7be`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug. The ClipFlow XCTest target passed 5 tests and the app built. Tests use a synthetic pasteboard; live pasteboard privacy/network inspection and a menu-bar screenshot/manual accessibility review are not recorded.
+Local source commit `2b6d411ce0481113b59c5da2529bdf9b561ca08a`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug. The ClipFlow XCTest target passed 5 tests and the app built. Tests use a synthetic pasteboard; live pasteboard privacy/network inspection and a menu-bar screenshot/manual accessibility review are not recorded.
 
 | Gate | Status | Evidence |
 |---|---|---|

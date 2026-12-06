@@ -1,6 +1,6 @@
 # LegalBinder release evidence
 
-Local source commit `3c67b6f804ac7f6cb0bb91a963876c8eb99fc7be`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug. Shared `swift test` passed 30 tests and all 15 app targets built. No signed runtime or independent PDF renderer review is recorded.
+Local source commit `2b6d411ce0481113b59c5da2529bdf9b561ca08a`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug. Shared `swift test` passed 30 tests and all 15 app targets built. No signed runtime or independent PDF renderer review is recorded.
 
 Record a link or reproducible command and observed outcome for each gate in [release gates](../../docs/RELEASE-GATES.md). Unknown blocks commercial release.
 
@@ -25,7 +25,7 @@ Record a link or reproducible command and observed outcome for each gate in [rel
 ## Primary workflow
 Synthetic fixture, expected artifact, independent verification, actual time/error observations:
 
-Synthetic raster-mask text check, source commit `3c67b6f804ac7f6cb0bb91a963876c8eb99fc7be`: `swift test` passed the one-page `imageOnlyMaskRemovesSearchableText` fixture. It reopens the exported PDF with PDFKit and asserts that the page has no extractable text or annotations. This does not cover hidden streams, metadata, attachments, malformed inputs, pixel-placement accuracy, or independent rendering; G11 and G14 remain unknown.
+Synthetic raster-mask text check, source commit `2b6d411ce0481113b59c5da2529bdf9b561ca08a`: `swift test` passed the one-page `imageOnlyMaskRemovesSearchableText` fixture. It reopens the exported PDF with PDFKit and asserts that the page has no extractable text or annotations. This does not cover hidden streams, metadata, attachments, malformed inputs, pixel-placement accuracy, or independent rendering; G11 and G14 remain unknown.
 
 ## User validation
 Sample, target segment, unassisted completion, baseline comparator, repeated jobs, paid conversion, retention, refunds/support (record actual observations only):

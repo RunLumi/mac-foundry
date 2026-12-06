@@ -1,6 +1,6 @@
 # Reclaim release evidence
 
-Local source commit `3c67b6f804ac7f6cb0bb91a963876c8eb99fc7be`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug. `swift test` passed 30 tests, including four `UtilityFilesTests`; all 15 app targets built. No real-volume scan, signed runtime, screenshot or visual review is recorded.
+Local source commit `2b6d411ce0481113b59c5da2529bdf9b561ca08a`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug. `swift test` passed 30 tests, including four `UtilityFilesTests`; all 15 app targets built. No real-volume scan, signed runtime, screenshot or visual review is recorded.
 
 | Gate | Status | Evidence |
 |---|---|---|

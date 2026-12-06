@@ -1,6 +1,6 @@
 # ScreenText release evidence
 
-Local source commit `3c67b6f804ac7f6cb0bb91a963876c8eb99fc7be`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52). Unsigned Debug build; the ScreenText XCTest target passed 2 preview tests for malformed input, decoding and the 1600 px cap. Shared `swift test` passed 30 tests; all 15 app targets built. No native OCR-accuracy or UI review is recorded; Screen Recording capture failed on this host.
+Local source commit `2b6d411ce0481113b59c5da2529bdf9b561ca08a`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52). Unsigned Debug build; the ScreenText XCTest target passed 2 preview tests for malformed input, decoding and the 1600 px cap. Shared `swift test` passed 30 tests; all 15 app targets built. No native OCR-accuracy or UI review is recorded; Screen Recording capture failed on this host.
 
 | Gate | Status | Evidence |
 |---|---|---|
