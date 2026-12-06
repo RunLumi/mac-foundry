@@ -112,3 +112,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Local `git merge --no-ff --no-commit origin/foundry/utility-feature-completion` produced conflicts only in PROGRESS.md and SESSION-LOG.md. All ShareReady source/test/RELEASE-EVIDENCE/portfolio changes are retained; this entry consolidates progress and both work streams. Local ArchiveFlow icon source `347d445` is also retained.
 - GitHub reports PR `mergeable=false` and no workflow run for head `771ecb7` was returned. Do not force-push or merge the PR.
 - Next: stage and create a merge commit, read back PR state, push without force, then poll fresh CI on the combined head. Keep all store records unsubmitted.
+
+
+### 2026-12-06 19:59 +07:00 — Merge concurrent ShareReady and ArchiveFlow work
+- Completed merge commit `8bec39f7f44f066159a388ec25c427ab47d8b6b4` with parents local ArchiveFlow icon/evidence `1ac86df` and remote ShareReady preview evidence `771ecb7`.
+- Preserved ShareReady source `03b4af8`, its four lifecycle tests and evidence, plus ArchiveFlow source/artwork `347d445` and exact icon build evidence. Progress and session records now include both workstreams.
+- `git merge-tree origin/main HEAD` returned a clean tree. GitHub still reports the remote pre-merge head as `mergeable=false`; the merge commit is not pushed and has no hosted CI yet.
+- Next: push `8bec39f` without force, read back the PR head/mergeability, then poll fresh CI. Keep PR #5 draft and all App Store records unsubmitted.
