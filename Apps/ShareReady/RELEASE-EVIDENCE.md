@@ -29,9 +29,9 @@ Image-to-JPEG, image-only PDF (up to 30 pages) and lossy short MP4 (up to five m
 Required evidence: Verify image quality/orientation, PDF page appearance/geometry and video playback/audio/duration independently; exact byte budget and unchanged source for each; test permission, disk, cancellation and crash recovery. No live AVPlayer playback, perceptual media review or force-quit test was run.
 The exact local app test/build evidence is below; no release gate is passed.
 
-## Exact local video/audio validation — source `a164cce0f2cb6e4b920154b0a5d6dc2ae7468e69`
+## Exact local video/audio validation — source `a1d5100fbd6a9f071dcabe1c7d9ad4d167ba58fc`
 
-Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), unsigned Debug. The generated Info.plist display name is `ShareReady for Mac`. XcodeGen generated the project. The app-specific XCTest target passed 7/7: PDFBudgetTests 2, VideoBudgetTests 1, VideoPreviewLifecycleTests 4. The media test writes 24 H.264 frames and a sine-wave WAV track, composes a one-second MOV source, compresses to MP4, then checks the 2 MB ceiling, duration, video track, decoded frame, decoded PCM audio sample and unchanged source hash. The unsigned app build passed. Main executable SHA-256: `b7c4693429deb03dd056b1592a0ae152b18f6e688f11c4a99d20fb6725a147b2` at `/private/tmp/mac-foundry-share-ready-head-build/Build/Products/Debug/ShareReady.app/Contents/MacOS/ShareReady`.
+Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), unsigned Debug. The generated Info.plist display name is `ShareReady for Mac`. XcodeGen generated the project. The app-specific XCTest target passed 7/7: PDFBudgetTests 2, VideoBudgetTests 1, VideoPreviewLifecycleTests 4. The media test writes 24 H.264 frames and a sine-wave WAV track, composes a one-second MOV source, compresses to MP4, then checks the 2 MB ceiling, duration, video track, decoded frame, decoded PCM audio sample and unchanged source hash. The unsigned app build passed. Main executable SHA-256: `8184f5ef39180f8eb9f6ea3b0b0040d5a5d25e14201442e41e5784e58dba5da8` at `/private/tmp/mac-foundry-share-ready-current-build/Build/Products/Debug/ShareReady.app/Contents/MacOS/ShareReady`.
 
 The shared `swift test` run was not clean on this host: the normal invocation stopped before compilation with `sandbox_apply: Operation not permitted`. Retrying with `--disable-sandbox --manifest-cache=local` built and ran 32 tests, but 13 scan assertions failed in unchanged `PhotoSimilarityTests` and `UtilityFilesTests` because scans returned zero files; the other 19 passed. Hosted run `47651104168` passed on remote head `771ecb7`, but predates this source.
 
@@ -39,7 +39,7 @@ No live AVPlayer interaction, perceptual picture/audio fidelity, broad codec mat
 
 ## Hosted CI — 2026-12-06
 
-Hosted run [47651104168](https://github.com/RunLumi/mac-foundry/actions/runs/47651104168) passed on remote PR head `771ecb7` (macOS 15 / Xcode 16.4), including shared tests, scaffold, all app builds and app-specific XCTest. It predates local source `a164cce`; fresh CI for the media fixture is pending.
+Hosted run [47651104168](https://github.com/RunLumi/mac-foundry/actions/runs/47651104168) passed on remote PR head `771ecb7` (macOS 15 / Xcode 16.4), including shared tests, scaffold, all app builds and app-specific XCTest. It predates local source `a1d5100`; fresh CI for the media fixture is pending.
 
 ## App Store display-name build check — source `6df2b60` (2026-12-06)
 
