@@ -11,6 +11,10 @@ struct PreflightWorkspace: View {
     @State private var files: [URL] = []
     @State private var findings: [PreflightFinding] = []
     @State private var bleed = 3.0
+    @State private var targetWidth = 0.0
+    @State private var targetHeight = 0.0
+    @State private var checkedCriteria = ""
+    @State private var warningsOnly = false
     @State private var importing = false
     @State private var exporting = false
     @State private var report: ExportDocument?
@@ -25,7 +29,7 @@ struct PreflightWorkspace: View {
             Text("Print Preflight").font(.largeTitle.bold())
             ProductNotice("Local PDF geometry preview. This does not certify print readiness.")
             HStack {
-                Button("Choose PDFs", systemImage: "folder") { importing = true }.disabled(busy)
+                Button("Choose PDFs or folders", systemImage: "folder") { importing = true }.disabled(busy)
                 Text("\(files.count) selected").foregroundStyle(.secondary)
                 Spacer()
                 Text("Minimum bleed")
@@ -35,13 +39,22 @@ struct PreflightWorkspace: View {
                     .buttonStyle(.borderedProminent).disabled(busy || files.isEmpty)
                 if busy { Button("Cancel") { work?.cancel() } }
             }
+            HStack {
+                Text("Target trim (optional)")
+                TextField("Width", value: $targetWidth, format: .number).frame(width: 72)
+                Text("×")
+                TextField("Height", value: $targetHeight, format: .number).frame(width: 72)
+                Text("mm • 0 × 0 = any").foregroundStyle(.secondary)
+                Spacer()
+                Toggle("Hide informational results", isOn: $warningsOnly)
+            }.disabled(busy)
             TextField("Client / job reference (optional)", text: $client)
             if busy { ProgressView("Inspecting locally…") }
             if findings.isEmpty {
-                ContentUnavailableView("No findings yet", systemImage: "doc.text.magnifyingglass", description: Text("Choose one or more print PDFs and inspect their effective page boxes."))
+                ContentUnavailableView("No findings yet", systemImage: "doc.text.magnifyingglass", description: Text("Choose PDFs or a job folder and check effective page boxes against the job specification."))
                     .frame(maxHeight: .infinity)
             } else {
-                List(findings) { finding in
+                List(findings.filter { !warningsOnly || $0.level != .info }) { finding in
                     HStack(alignment: .top) {
                         Text(finding.level.rawValue.uppercased()).font(.caption.bold())
                             .foregroundStyle(finding.level == .warning ? Color.orange : Color.secondary)
@@ -60,7 +73,10 @@ struct PreflightWorkspace: View {
                     .disabled(findings.isEmpty || busy)
             }
         }.padding(22)
-        .fileImporter(isPresented: $importing, allowedContentTypes: [.pdf], allowsMultipleSelection: true) { result in
+        .onChange(of: bleed) { _, _ in if !busy { findings = [] } }
+        .onChange(of: targetWidth) { _, _ in if !busy { findings = [] } }
+        .onChange(of: targetHeight) { _, _ in if !busy { findings = [] } }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.pdf, .folder], allowsMultipleSelection: true) { result in
             do { files = try result.get(); findings = [] } catch { self.error = error.localizedDescription }
         }
         .fileExporter(isPresented: $exporting, document: report, contentType: .pdf, defaultFilename: "Preflight-Review") { result in
@@ -74,16 +90,17 @@ struct PreflightWorkspace: View {
 
     private func inspect() {
         busy = true; findings = []
-        let input = files, mm = bleed
+        let input = files, mm = bleed, w = targetWidth, h = targetHeight
+        checkedCriteria = "Minimum bleed: \(mm) mm; target trim: \(w) × \(h) mm (0 × 0 = any)"
         work = Task {
             defer { busy = false }
-            do { findings = try await engine.inspect(input, minimumBleedMM: mm) }
+            do { findings = try await engine.inspect(input, minimumBleedMM: mm, targetWidthMM: w, targetHeightMM: h) }
             catch is CancellationError {} catch { self.error = error.localizedDescription }
         }
     }
     private func makeReport() {
         do {
-            let lines = ["Job: \(client)", "Geometric review only — NOT print certification.", "Manual printer approval required.", ""] + findings.map(\.line)
+            let lines = ["Job: \(client)", "Geometric review only — NOT print certification.", "Manual printer approval required.", checkedCriteria, ""] + findings.map(\.line)
             report = ExportDocument(data: try ReportPDF.make(title: "Print Preflight • Review", lines: lines))
             exporting = true
         } catch { self.error = error.localizedDescription }
