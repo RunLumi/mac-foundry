@@ -17,6 +17,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
             expectedSHA256: fixture.group.id,
             duplicateGroupCount: fixture.group.files.count,
             confirmed: false,
+            coordinator: InlinePhotoTidyMoveCoordinator(),
             mover: mover
         )
 
@@ -41,6 +42,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
             expectedSHA256: fixture.group.id,
             duplicateGroupCount: fixture.group.files.count,
             confirmed: true,
+            coordinator: InlinePhotoTidyMoveCoordinator(),
             mover: mover
         )) { error in
             XCTAssertEqual(error as? PhotoTidyCleanupError, PhotoTidyCleanupError.changedSinceScan)
@@ -62,6 +64,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
             expectedSHA256: fixture.group.id,
             duplicateGroupCount: fixture.group.files.count,
             confirmed: true,
+            coordinator: InlinePhotoTidyMoveCoordinator(),
             mover: mover
         )
 
@@ -83,6 +86,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
             expectedSHA256: fixture.group.id,
             duplicateGroupCount: fixture.group.files.count,
             confirmed: true,
+            coordinator: InlinePhotoTidyMoveCoordinator(),
             mover: mover
         ))
         XCTAssertTrue(FileManager.default.fileExists(atPath: candidate.url.path))
@@ -101,6 +105,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
             expectedSHA256: fixture.group.id,
             duplicateGroupCount: 1,
             confirmed: true,
+            coordinator: InlinePhotoTidyMoveCoordinator(),
             mover: mover
         )) { error in
             XCTAssertEqual(error as? PhotoTidyCleanupError, PhotoTidyCleanupError.notAnExactDuplicateGroup)
@@ -127,6 +132,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
             expectedSHA256: fixture.group.id,
             duplicateGroupCount: fixture.group.files.count,
             confirmed: true,
+            coordinator: InlinePhotoTidyMoveCoordinator(),
             mover: mover
         )) { error in
             XCTAssertEqual(error as? PhotoTidyCleanupError, PhotoTidyCleanupError.unsupportedFile)
@@ -163,6 +169,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
             expectedSHA256: group.id,
             duplicateGroupCount: group.files.count,
             confirmed: true,
+            coordinator: InlinePhotoTidyMoveCoordinator(),
             mover: mover
         )) { error in
             XCTAssertEqual(error as? PhotoTidyCleanupError, PhotoTidyCleanupError.unsupportedFile)
@@ -185,6 +192,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
             expectedSHA256: fixture.group.id,
             duplicateGroupCount: fixture.group.files.count,
             confirmed: true,
+            coordinator: InlinePhotoTidyMoveCoordinator(),
             mover: mover
         )) { error in
             XCTAssertEqual(error as? PhotoTidyCleanupError, PhotoTidyCleanupError.unsupportedFile)
@@ -230,4 +238,10 @@ private struct FailingTrashMover: PhotoTidyTrashMoving {
 
 private enum TrashTestError: Error {
     case simulatedFailure
+}
+
+private struct InlinePhotoTidyMoveCoordinator: PhotoTidyMoveCoordinating {
+    func coordinateMove(at url: URL, operation: (URL) throws -> Void) throws {
+        try operation(url)
+    }
 }

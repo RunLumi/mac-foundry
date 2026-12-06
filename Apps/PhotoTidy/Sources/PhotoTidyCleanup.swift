@@ -27,6 +27,25 @@ protocol PhotoTidyTrashMoving: Sendable {
     func moveToTrash(_ url: URL) throws
 }
 
+protocol PhotoTidyMoveCoordinating: Sendable {
+    func coordinateMove(at url: URL, operation: (URL) throws -> Void) throws
+}
+
+/// Production coordination remains mandatory for real Finder Trash moves.
+struct SystemPhotoTidyMoveCoordinator: PhotoTidyMoveCoordinating {
+    func coordinateMove(at url: URL, operation: (URL) throws -> Void) throws {
+        let coordinator = NSFileCoordinator(filePresenter: nil)
+        var coordinationError: NSError?
+        var operationError: Error?
+        coordinator.coordinate(writingItemAt: url, options: .forMoving, error: &coordinationError) { coordinatedURL in
+            do { try operation(coordinatedURL) }
+            catch { operationError = error }
+        }
+        if let coordinationError { throw coordinationError }
+        if let operationError { throw operationError }
+    }
+}
+
 struct SystemPhotoTidyTrashMover: PhotoTidyTrashMoving {
     func moveToTrash(_ url: URL) throws {
         var resultingURL: NSURL?
@@ -54,6 +73,7 @@ enum PhotoTidyCleanup {
         expectedSHA256: String,
         duplicateGroupCount: Int,
         confirmed: Bool,
+        coordinator: any PhotoTidyMoveCoordinating = SystemPhotoTidyMoveCoordinator(),
         mover: any PhotoTidyTrashMoving
     ) throws -> PhotoTidyTrashResult? {
         guard confirmed else { return nil }
@@ -69,7 +89,6 @@ enum PhotoTidyCleanup {
 
         let standardizedRoot = accessRoot.standardizedFileURL
         let standardizedFile = file.url.standardizedFileURL
-        var coordinationError: NSError?
         var operationError: Error?
         var moved = false
         // Keep the exact folder selected in the open panel scoped through verification and Trash move.
@@ -94,8 +113,7 @@ enum PhotoTidyCleanup {
             guard let initialSize = initial.fileSize, Int64(initialSize) == file.bytes else {
                 throw PhotoTidyCleanupError.changedSinceScan
             }
-            let coordinator = NSFileCoordinator(filePresenter: nil)
-            coordinator.coordinate(writingItemAt: standardizedFile, options: .forMoving, error: &coordinationError) { coordinatedURL in
+            try coordinator.coordinateMove(at: standardizedFile) { coordinatedURL in
                 do {
                     try Task.checkCancellation()
                     let before = try metadata(for: coordinatedURL)
@@ -122,7 +140,6 @@ enum PhotoTidyCleanup {
                 }
             }
         }
-        if let coordinationError { throw coordinationError }
         if let operationError { throw operationError }
         guard moved else { throw PhotoTidyCleanupError.couldNotVerify }
         return PhotoTidyTrashResult(fileName: file.url.lastPathComponent)
