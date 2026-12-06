@@ -1,0 +1,179 @@
+import SwiftUI
+import AppKit
+import ApplicationServices
+import FoundryCore
+import FoundryUI
+
+private struct TargetApp: Sendable {
+    let pid: pid_t
+    let bundle: String
+    let name: String
+}
+private struct WindowFrame: Identifiable, Sendable {
+    let id = UUID()
+    let app: TargetApp
+    let title: String
+    let position: CGPoint
+    let size: CGSize
+}
+private struct LayoutSnapshot: Sendable {
+    let windows: [WindowFrame]
+    let scope: String
+    let displays: [String]
+}
+private struct RestoreReport: Identifiable, Sendable {
+    let id = UUID()
+    let label: String
+    let outcome: String
+}
+private enum WindowAccess {
+    static func attribute(_ element: AXUIElement, _ key: String) -> CFTypeRef? {
+        var value: CFTypeRef?
+        return AXUIElementCopyAttributeValue(element, key as CFString, &value) == .success ? value : nil
+    }
+    static func list(_ app: TargetApp) -> [AXUIElement] {
+        let element = AXUIElementCreateApplication(app.pid)
+        AXUIElementSetMessagingTimeout(element, 0.3)
+        return attribute(element, kAXWindowsAttribute) as? [AXUIElement] ?? []
+    }
+    static func title(_ window: AXUIElement) -> String? {
+        guard let title = attribute(window, kAXTitleAttribute) as? String, !title.isEmpty else { return nil }
+        return title
+    }
+    static func frame(_ window: AXUIElement) -> (CGPoint, CGSize)? {
+        guard let p = attribute(window, kAXPositionAttribute), CFGetTypeID(p) == AXValueGetTypeID(),
+              let s = attribute(window, kAXSizeAttribute), CFGetTypeID(s) == AXValueGetTypeID() else { return nil }
+        var position = CGPoint.zero, size = CGSize.zero
+        guard AXValueGetValue(p as! AXValue, .cgPoint, &position),
+              AXValueGetValue(s as! AXValue, .cgSize, &size),
+              position.x.isFinite, position.y.isFinite, size.width.isFinite, size.height.isFinite,
+              size.width > 0, size.height > 0 else { return nil }
+        return (position, size)
+    }
+    static func eligible(_ window: AXUIElement) -> Bool {
+        (attribute(window, kAXMinimizedAttribute) as? Bool) == false &&
+        (attribute(window, "AXFullScreen") as? Bool) != true &&
+        (attribute(window, kAXSubroleAttribute) as? String) == (kAXStandardWindowSubrole as String)
+    }
+    static func capture(apps: [TargetApp], displays: [String]) throws -> LayoutSnapshot {
+        guard AXIsProcessTrusted() else { throw UtilityError.invalid("Accessibility permission is not granted.") }
+        var frames: [WindowFrame] = []
+        let limited = Array(apps.prefix(20))
+        for app in limited {
+            try Task.checkCancellation()
+            let all = list(app)
+            let titles = all.compactMap { title($0) }
+            for window in all.prefix(60) {
+                try Task.checkCancellation()
+                guard frames.count < 60 else { break }
+                guard eligible(window), let name = title(window),
+                      titles.filter({ $0 == name }).count == 1,
+                      let (p, s) = frame(window) else { continue }
+                frames.append(WindowFrame(app: app, title: name, position: p, size: s))
+            }
+            if frames.count >= 60 { break }
+        }
+        return LayoutSnapshot(windows: frames, scope: "Eligible windows only · up to 20 of \(apps.count) apps, 60 windows. Unavailable or ambiguous windows are omitted.", displays: displays)
+    }
+    static func restore(_ snapshot: LayoutSnapshot, running: [TargetApp]) throws -> [RestoreReport] {
+        guard AXIsProcessTrusted() else { throw UtilityError.invalid("Accessibility permission was revoked.") }
+        var reports: [RestoreReport] = []
+        for saved in snapshot.windows {
+            try Task.checkCancellation()
+            let label = "\(saved.app.name) — \(saved.title)"
+            guard running.contains(where: { $0.pid == saved.app.pid && $0.bundle == saved.app.bundle }) else {
+                reports.append(RestoreReport(label: label, outcome: "Skipped: original process is no longer running")); continue
+            }
+            let matches = list(saved.app).filter { title($0) == saved.title }
+            guard matches.count == 1, let window = matches.first, eligible(window) else {
+                reports.append(RestoreReport(label: label, outcome: "Skipped: window unavailable or ambiguous")); continue
+            }
+            var p = saved.position, s = saved.size
+            guard let point = AXValueCreate(.cgPoint, &p), let size = AXValueCreate(.cgSize, &s) else {
+                reports.append(RestoreReport(label: label, outcome: "Skipped: invalid geometry")); continue
+            }
+            var canMove = DarwinBoolean(false), canResize = DarwinBoolean(false)
+            guard AXUIElementIsAttributeSettable(window, kAXPositionAttribute as CFString, &canMove) == .success, canMove.boolValue,
+                  AXUIElementIsAttributeSettable(window, kAXSizeAttribute as CFString, &canResize) == .success, canResize.boolValue else {
+                reports.append(RestoreReport(label: label, outcome: "Skipped: app does not allow move and resize")); continue
+            }
+            let resized = AXUIElementSetAttributeValue(window, kAXSizeAttribute as CFString, size)
+            let moved = AXUIElementSetAttributeValue(window, kAXPositionAttribute as CFString, point)
+            let observed = frame(window)
+            let exact = observed.map { abs($0.0.x - p.x) <= 2 && abs($0.0.y - p.y) <= 2 &&
+                abs($0.1.width - s.width) <= 2 && abs($0.1.height - s.height) <= 2 } ?? false
+            let result = resized == .success && moved == .success && exact
+                ? "Restored within 2 points at readback" : "Partial or unverified: app may have constrained geometry"
+            reports.append(RestoreReport(label: label, outcome: result))
+        }
+        return reports
+    }
+}
+@main struct WorkspaceFlowApp: App {
+    var body: some Scene { WindowGroup { LayoutDesk().frame(minWidth: 720, minHeight: 500) }.defaultSize(width: 940, height: 630) }
+}
+struct LayoutDesk: View {
+    @State private var capture = UtilityJob<LayoutSnapshot>()
+    @State private var restore = UtilityJob<[RestoreReport]>()
+    @State private var permission = AXIsProcessTrusted()
+    @State private var confirmation = false
+    private var running: [TargetApp] {
+        NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular && $0.processIdentifier != ProcessInfo.processInfo.processIdentifier }
+            .compactMap { app in
+                guard let bundle = app.bundleIdentifier else { return nil }
+                return TargetApp(pid: app.processIdentifier, bundle: bundle, name: app.localizedName ?? bundle)
+            }
+    }
+    private var displays: [String] {
+        NSScreen.screens.map { NSStringFromRect($0.frame) + "|" + NSStringFromRect($0.visibleFrame) }.sorted()
+    }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("Workspace snapshot").font(.title2.weight(.semibold))
+                Spacer()
+                Button("Check permission") { permission = AXIsProcessTrusted() }
+                if !permission {
+                    Button("Request Accessibility") {
+                        _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
+                        permission = AXIsProcessTrusted()
+                    }
+                }
+                Button("Capture windows", systemImage: "rectangle.on.rectangle") {
+                    let apps = running, screens = displays
+                    restore.reset()
+                    capture.run("Reading accessible window frames…") { try WindowAccess.capture(apps: apps, displays: screens) }
+                }.disabled(!permission || capture.busy || restore.busy)
+                Button("Restore snapshot") { confirmation = true }.buttonStyle(.borderedProminent)
+                    .disabled(capture.result?.windows.isEmpty != false || capture.busy || restore.busy || !permission)
+            }
+            ProductNotice("Direct-distribution engineering preview. Accessibility permission is needed to control other apps. Titles and geometry stay in this window's memory. Restoring moves/resizes matching windows; cancelling may leave already moved windows changed.")
+            if let snapshot = capture.result {
+                Text(snapshot.scope).foregroundStyle(.secondary)
+                Table(snapshot.windows) {
+                    TableColumn("Application") { w in Text(w.app.name) }
+                    TableColumn("Window") { w in Text(w.title).lineLimit(1) }
+                    TableColumn("Position") { w in Text("\(Int(w.position.x)), \(Int(w.position.y))").monospacedDigit() }
+                    TableColumn("Size") { w in Text("\(Int(w.size.width)) × \(Int(w.size.height))").monospacedDigit() }
+                }
+            } else { ContentUnavailableView("Capture a layout", systemImage: "rectangle.3.group", description: Text("After granting Accessibility permission, capture eligible windows on your current displays.")) }
+            if let reports = restore.result {
+                Text("Restore outcomes").font(.headline)
+                List(reports) { report in
+                    VStack(alignment: .leading) { Text(report.label); Text(report.outcome).font(.caption).foregroundStyle(.secondary) }
+                }.frame(minHeight: 100, maxHeight: 170)
+            }
+            UtilityJobStatus(capture)
+            UtilityJobStatus(restore)
+        }.padding(20).confirmationDialog("Move and resize eligible windows?", isPresented: $confirmation) {
+            Button("Restore matching windows") {
+                guard let snapshot = capture.result, snapshot.displays == displays else {
+                    restore.error = "Display arrangement changed. Capture a new snapshot."; return
+                }
+                let apps = running
+                restore.run("Restoring eligible windows…") { try WindowAccess.restore(snapshot, running: apps) }
+            }
+        } message: { Text("Only the same running processes and uniquely titled windows are eligible. Other windows remain unchanged where possible.") }
+        .onDisappear { capture.cancel(); restore.cancel() }
+    }
+}

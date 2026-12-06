@@ -37,3 +37,7 @@ See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [distrib
 ## Building Mac apps people love
 
 Read the [research playbook](docs/research/MAC-APP-EXCELLENCE-2026-12-06.md), [execution roadmap](docs/EXCELLENCE-ROADMAP.md), and [hard release gates](docs/RELEASE-GATES.md). Each app records actual evidence in RELEASE-EVIDENCE.md. Research is not implementation or a commercial release approval.
+
+## $9.99 lifetime utility track
+
+See [market research and ranked opportunities](docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md) and [implementation status](docs/LIFETIME-UTILITY-PORTFOLIO.md). These ten separate engineering previews complement the original four professional products; they are not approved for sale. Build with the existing `scripts/foundry.py build <Name>` command. WorkspaceFlow requires separate direct-distribution and Accessibility review; QuietWeb requires a signed Safari extension.
