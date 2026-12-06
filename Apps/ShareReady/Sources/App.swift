@@ -1,0 +1,116 @@
+import SwiftUI
+import AppKit
+import ImageIO
+import UniformTypeIdentifiers
+import FoundryCore
+import FoundryUI
+
+private struct CompressedImage: Sendable {
+    let data: Data
+    let sourceBytes: Int
+    let width: Int
+    let height: Int
+    let budget: Int
+}
+private enum ImageBudget {
+    static func compress(_ url: URL, limit: Int) throws -> CompressedImage {
+        let input = try BatchFiles.readBounded(url, maximum: 64 * 1024 * 1024)
+        guard let source = CGImageSourceCreateWithData(input as CFData, nil),
+            CGImageSourceGetCount(source) == 1,
+            let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+            let w = props[kCGImagePropertyPixelWidth] as? Int,
+            let h = props[kCGImagePropertyPixelHeight] as? Int,
+            w > 0, h > 0, w <= 40_000_000 / h else {
+            throw UtilityError.invalid("Use a supported single still image of at most 40 megapixels.")
+        }
+        var dimension = min(4096, max(w, h))
+        while dimension >= 1 {
+            try Task.checkCancellation()
+            let options: [CFString: Any] = [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceCreateThumbnailWithTransform: true,
+                kCGImageSourceThumbnailMaxPixelSize: dimension
+            ]
+            guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary),
+                let canvas = CGContext(data: nil, width: image.width, height: image.height, bitsPerComponent: 8,
+                    bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else {
+                throw UtilityError.invalid("Cannot decode this image.")
+            }
+            let rect = CGRect(x: 0, y: 0, width: CGFloat(image.width), height: CGFloat(image.height))
+            canvas.setFillColor(CGColor(gray: 1, alpha: 1)); canvas.fill(rect); canvas.draw(image, in: rect)
+            guard let flattened = canvas.makeImage() else { throw UtilityError.invalid("Cannot render the image.") }
+            var low = 0.10, high = 0.95
+            var best: Data?
+            for _ in 0..<9 {
+                try Task.checkCancellation()
+                let quality = (low + high) / 2
+                let buffer = NSMutableData()
+                guard let writer = CGImageDestinationCreateWithData(buffer, UTType.jpeg.identifier as CFString, 1, nil) else {
+                    throw UtilityError.invalid("JPEG encoder is unavailable.")
+                }
+                CGImageDestinationAddImage(writer, flattened, [kCGImageDestinationLossyCompressionQuality: quality] as CFDictionary)
+                guard CGImageDestinationFinalize(writer) else { throw UtilityError.invalid("JPEG encoding failed.") }
+                if buffer.length <= limit { best = buffer as Data; low = quality } else { high = quality }
+            }
+            if let data = best, data.count <= limit,
+                let check = CGImageSourceCreateWithData(data as CFData, nil),
+                CGImageSourceCreateImageAtIndex(check, 0, nil) != nil {
+                return CompressedImage(data: data, sourceBytes: input.count, width: image.width, height: image.height, budget: limit)
+            }
+            if dimension == 1 { break }
+            dimension = max(1, dimension * 3 / 4)
+        }
+        throw UtilityError.invalid("Could not satisfy the chosen byte budget.")
+    }
+}
+@main struct ShareReadyApp: App {
+    var body: some Scene { WindowGroup { CompressionDesk().frame(minWidth: 680, minHeight: 480) }.defaultSize(width: 880, height: 620) }
+}
+struct CompressionDesk: View {
+    @State private var job = UtilityJob<CompressedImage>()
+    @State private var input: URL?
+    @State private var budget = 500_000
+    @State private var output: URL?
+    var body: some View {
+        HSplitView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Make it fit").font(.title2.weight(.semibold))
+                ProductNotice("Creates a lossy JPEG. Transparency becomes white. Original is unchanged.")
+                Button("Choose image", systemImage: "photo") {
+                    if let file = UtilityPicker.files([.image]).first { input = file; job.reset(); output = nil }
+                }.keyboardShortcut("o", modifiers: .command).disabled(job.busy)
+                Text(input?.lastPathComponent ?? "No image selected").textSelection(.enabled)
+                Picker("Maximum file size", selection: $budget) {
+                    Text("500 KB").tag(500_000); Text("1 MB").tag(1_000_000)
+                    Text("2 MB").tag(2_000_000); Text("10 MB").tag(10_000_000)
+                }.disabled(job.busy).onChange(of: budget) { _, _ in job.reset(); output = nil }
+                Button("Fit to budget") {
+                    guard let input else { return }
+                    let limit = budget; output = nil
+                    job.run("Encoding and checking JPEG…") { try ImageBudget.compress(input, limit: limit) }
+                }.buttonStyle(.borderedProminent).disabled(input == nil || job.busy)
+                Spacer()
+                UtilityJobStatus(job)
+            }.padding(20).frame(minWidth: 260, idealWidth: 300)
+            VStack(alignment: .leading, spacing: 12) {
+                if let result = job.result, let image = NSImage(data: result.data) {
+                    Image(nsImage: image).resizable().scaledToFit().accessibilityLabel("Compressed image preview")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    Text("\(result.width) × \(result.height) pixels").foregroundStyle(.secondary)
+                    HStack {
+                        Text(Int64(result.sourceBytes), format: .byteCount(style: .file))
+                        Image(systemName: "arrow.right")
+                        Text(Int64(result.data.count), format: .byteCount(style: .file)).fontWeight(.semibold)
+                    }.font(.title3).monospacedDigit()
+                    Text("Meets selected \(result.budget) byte limit.")
+                    Button("Save new JPEG…") {
+                        guard let url = UtilityPicker.destination("ShareReady.jpg", type: .jpeg) else { return }
+                        do { try LocalFiles.exportNew(result.data, to: url); output = url }
+                        catch { job.error = error.localizedDescription }
+                    }.buttonStyle(.borderedProminent)
+                    if let output { Button("Reveal saved image") { UtilityPicker.reveal(output) } }
+                } else { ContentUnavailableView("Output preview", systemImage: "arrow.down.right.and.arrow.up.left", description: Text("Choose an image and a target size.")) }
+            }.padding(20).frame(minWidth: 320)
+        }.onDisappear { job.cancel() }
+    }
+}
