@@ -1,0 +1,37 @@
+name: LegalBinder
+options:
+  deploymentTarget:
+    macOS: "15.0"
+packages:
+  MacFoundry:
+    path: ../..
+targets:
+  LegalBinder:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources
+    dependencies:
+      - package: MacFoundry
+        product: FoundryUI
+      - package: MacFoundry
+        product: FoundryDocuments
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.legalbinder
+        INFOPLIST_KEY_CFBundleDisplayName: "Legal Binder"
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: App.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: YES
+schemes:
+  LegalBinder:
+    build:
+      targets:
+        LegalBinder: all
