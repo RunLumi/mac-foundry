@@ -1,6 +1,7 @@
 import SwiftUI
 import Observation
 @preconcurrency import Speech
+@preconcurrency import AVFoundation
 import UniformTypeIdentifiers
 import FoundryCore
 import FoundryUI
@@ -13,6 +14,13 @@ import FoundryUI
     var busy = false
     var final = false
     var reviewed = false
+    var language = "en-US"
+    var rawTranscript = ""
+    var subtitle: String?
+    var playing = false
+    private var audioURL: URL?
+    private var playbackScope: URL?
+    private var player: AVAudioPlayer?
     private var recognition: SFSpeechRecognitionTask?
     private var recognizer: SFSpeechRecognizer?
     private var scope: URL?
@@ -20,7 +28,7 @@ import FoundryUI
     private var generation = UUID()
     func start(_ url: URL) {
         guard consent, !busy else { return }
-        transcript = ""; error = nil; reviewed = false; final = false
+        stopPlayback(); audioURL = url; transcript = ""; rawTranscript = ""; subtitle = nil; error = nil; reviewed = false; final = false
         let token = UUID(); generation = token; busy = true
         status = "Checking recognition permission…"
         timeout = Task { [weak self] in
@@ -38,9 +46,9 @@ import FoundryUI
         }
     }
     private func recognize(_ url: URL, token: UUID) {
-        guard let engine = SFSpeechRecognizer(locale: Locale(identifier: "en-US")),
+        guard let engine = SFSpeechRecognizer(locale: Locale(identifier: language)),
               engine.isAvailable, engine.supportsOnDeviceRecognition else {
-            finish(final: false, message: "English on-device recognition is unavailable. No cloud fallback."); return
+            finish(final: false, message: "On-device recognition for the selected language is unavailable. No cloud fallback."); return
         }
         if url.startAccessingSecurityScopedResource() { scope = url }
         do {
@@ -57,12 +65,19 @@ import FoundryUI
         recognition = engine.recognitionTask(with: request) { [weak self] result, failure in
             let text = result?.bestTranscription.formattedString
             let completed = result?.isFinal ?? false
+            let words: [TimedWord] = completed ? (result?.bestTranscription.segments.map {
+                TimedWord(text: $0.substring, start: $0.timestamp, duration: $0.duration)
+            } ?? []) : []
             let message = failure?.localizedDescription
             Task { @MainActor in
                 guard let self, self.generation == token, self.busy else { return }
                 if let text { self.transcript = text }
                 if let message { self.finish(final: false, message: message) }
-                else if completed { self.finish(final: true, message: nil) }
+                else if completed {
+                    self.rawTranscript = text ?? ""
+                    self.subtitle = try? TranscriptTiming.srt(words)
+                    self.finish(final: true, message: nil)
+                }
             }
         }
     }
@@ -74,7 +89,28 @@ import FoundryUI
         status = completed ? "Recognition completed. Review against the audio before export." : "Incomplete transcript. No final export available."
     }
     func cancel() { if busy { finish(final: false, message: nil) } }
-    func clear() { guard !busy else { return }; transcript = ""; final = false; reviewed = false; error = nil; status = "Session cleared." }
+    func playAudio() {
+        guard !busy, consent, let audioURL else { return }
+        stopPlayback()
+        if audioURL.startAccessingSecurityScopedResource() { playbackScope = audioURL }
+        do {
+            let info = try audioURL.resourceValues(forKeys: [.fileSizeKey, .isRegularFileKey, .isSymbolicLinkKey])
+            guard info.isRegularFile == true, info.isSymbolicLink != true, let size = info.fileSize, size <= 64 * 1024 * 1024 else {
+                throw UtilityError.invalid("Audio exceeds the supported size or file type.")
+            }
+            let device = try AVAudioPlayer(contentsOf: audioURL)
+            guard device.prepareToPlay(), device.play() else { throw UtilityError.invalid("Could not play this audio.") }
+            player = device; playing = true; status = "Playing source audio. Press Stop when finished."
+        } catch { stopPlayback(); self.error = error.localizedDescription }
+    }
+    func stopPlayback() {
+        player?.stop(); player = nil; playbackScope?.stopAccessingSecurityScopedResource(); playbackScope = nil; playing = false
+    }
+    func clear() {
+        guard !busy else { return }
+        stopPlayback(); audioURL = nil; transcript = ""; rawTranscript = ""; subtitle = nil
+        final = false; reviewed = false; error = nil; status = "Session cleared."
+    }
 }
 @main struct VoiceLocalApp: App {
     var body: some Scene { WindowGroup { TranscriptDesk().frame(minWidth: 700, minHeight: 480) }.defaultSize(width: 900, height: 620) }
@@ -94,12 +130,27 @@ struct TranscriptDesk: View {
                 }.keyboardShortcut("o", modifiers: .command).buttonStyle(.borderedProminent).disabled(!model.consent || model.busy)
                 Button("Clear") { model.clear(); filename = "" }.disabled(model.busy)
             }
-            ProductNotice("English on-device recognition only. Short files work best; no cloud fallback. Audio and transcript are not uploaded by this app.")
-            Toggle("I have permission to process this recording.", isOn: $session.consent).disabled(model.busy)
+            ProductNotice("Selected language must support on-device recognition. Short files work best; no cloud fallback. Audio is not uploaded. Recognizer timestamps are estimates.")
+            HStack {
+                Toggle("I have permission to process this recording.", isOn: $session.consent).disabled(model.busy)
+                    .onChange(of: model.consent) { _, allowed in if !allowed { model.clear(); filename = "" } }
+                Spacer()
+                Picker("Language", selection: $session.language) {
+                    Text("English (US)").tag("en-US"); Text("English (UK)").tag("en-GB"); Text("Vietnamese").tag("vi-VN")
+                    Text("Japanese").tag("ja-JP"); Text("Mandarin").tag("zh-CN"); Text("Korean").tag("ko-KR")
+                    Text("French").tag("fr-FR"); Text("German").tag("de-DE"); Text("Spanish").tag("es-ES")
+                    Text("Italian").tag("it-IT"); Text("Portuguese (BR)").tag("pt-BR")
+                }.frame(maxWidth: 240).disabled(model.busy)
+            }
             HStack {
                 Text(filename.isEmpty ? "No audio selected" : filename).textSelection(.enabled)
                 Spacer()
                 if model.busy { ProgressView().controlSize(.small); Button("Cancel") { model.cancel() } }
+                else if !filename.isEmpty {
+                    Button(model.playing ? "Stop audio" : "Play source audio") {
+                        if model.playing { model.stopPlayback() } else { model.playAudio() }
+                    }.disabled(!model.consent)
+                }
             }
             Text(model.status).font(.callout).foregroundStyle(.secondary)
             TextEditor(text: $session.transcript).font(.system(size: 16)).disabled(model.busy)
@@ -113,8 +164,17 @@ struct TranscriptDesk: View {
                     do { try LocalFiles.exportNew(Data(model.transcript.utf8), to: url) }
                     catch { model.error = error.localizedDescription }
                 }.buttonStyle(.borderedProminent)
+                Button("Save timed SRT…") {
+                    guard let subtitle = model.subtitle, model.transcript == model.rawTranscript,
+                          let url = UtilityPicker.destination("VoiceLocal.srt", type: UTType(filenameExtension: "srt") ?? .data) else { return }
+                    do { try LocalFiles.exportNew(Data(subtitle.utf8), to: url) }
+                    catch { model.error = error.localizedDescription }
+                }.disabled(model.subtitle == nil || model.transcript != model.rawTranscript)
                 Spacer()
             }.disabled(!model.reviewed || !model.final || model.busy || !model.consent || model.transcript.isEmpty)
+            if model.final && model.transcript != model.rawTranscript {
+                Text("Timed SRT is unavailable after editing because recognized timestamps no longer align.").font(.caption).foregroundStyle(.secondary)
+            }
             if let error = model.error { Label(error, systemImage: "exclamationmark.triangle").textSelection(.enabled) }
         }.padding(20).onDisappear { model.cancel(); model.clear() }
     }

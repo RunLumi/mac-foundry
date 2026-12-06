@@ -37,3 +37,22 @@ The existing CI workflow builds all committed apps on pull requests; source-leve
 ## Prioritize market evidence over feature count
 
 First make ArchiveFlow or ShareReady independently useful enough for a complete 30–60 second demo. A STORE-only ZIP builder is not competitive with Keka yet; a JPEG byte-budget tool is the narrower complete task. Choose the first paid launch using qualified user response, search intent, reliable output and support cost. Avoid launching all ten before validating the first. Capture organic impressions, product-page conversion, paid units, refunds and support requests. Continue only when user feedback justifies the next investment.
+
+## Feature-completion revision (December 6, 2026)
+
+All ten source workflows extended; the earlier preview table is historical. This revision requires its own CI and native runtime evidence. No production claims.
+
+| App | New implemented workflow | Outstanding |
+|---|---|---|
+| ArchiveFlow | DEFLATE/STORE and CRC-checked flat extraction | adversarial archives, nested/other formats |
+| PhotoTidy | Visual candidate pairs and thumbnails | labeled corpus, false matches, safe cleanup |
+| Reclaim | Type/size filters, proportional summary, CSV | allocated-space accuracy, reversible cleanup |
+| ShareReady | JPEG, image-only PDF, short MP4 byte-budget output | fidelity, malformed media, signed sandbox |
+| ClipFlow | Pinned text, find and timed opt-in capture | menu bar, privacy and capture lifecycle |
+| QuietWeb | Independent YouTube and social Safari rule packs | signed extension enforcement, selector review |
+| ScreenText | Explicit clipboard screenshot import and selectable language | measured OCR, global hotkey not implemented |
+| WorkspaceFlow | Validated versioned JSON layout and unique restarted-app matching | direct distribution, actual AX/display tests |
+| VoiceLocal | Locale selection, source playback, provisional timed SRT | device-specific offline language support, timestamps, long recordings |
+| CutFast | Player, in/out playhead marks, MOV/MP4 passthrough | codec/keyframe and cancellation fixtures |
+
+Current feature revisions live in app PRODUCT.md / FEATURE-REVISION.md; where older design/evidence scope differs, the revision is authoritative about source implementation, not release validation. Prior PR #4 CI passed on its old head; it does not establish this revision's build or commercial readiness. No payment, signing or submissions authorized.
