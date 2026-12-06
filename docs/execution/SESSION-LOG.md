@@ -87,6 +87,13 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Observed synthetic results: exact copies, JPEG re-encoding and EXIF-restored orientation paired at threshold 6; the 2× resize did not, but matched at threshold 10. Raw quarter-turn and horizontal-stripe fixtures did not match at either threshold. This is not real-world precision/recall evidence; leave thresholds unchanged until a representative labeled corpus exists.
 - Next action: integrate CutFast and QuietWeb results when complete, then rerun tests/builds and check current hosted CI.
 
+### 2026-12-06 16:21 +07:00 — Reconcile PR with current main
+- `origin/main` is `ec1e08f`; changes since PR base `23bddde` are limited to root agent instructions, README and execution-ledger docs. No app source overlap was present.
+- Merged latest main into the local PR branch; merge base is now `ec1e08f`. The PR diff remains focused on utility work. Pushed that branch update; hosted run [47632027411](https://github.com/RunLumi/mac-foundry/actions/runs/47632027411) passed all steps, including the new XCTest-target step. PR #5 remains draft and unmerged.
+- Local PR branch now contains the unpushed PhotoTidy test commit `5253fd4`; focused tests and full 32-test package suite pass, and PhotoTidy builds. The synthetic result shows resize and rotation misses; thresholds remain unchanged pending a representative corpus.
+- Active isolated work: CutFast stale-temp recovery, QuietWeb static rule validation, and ShareReady PDF review. These are not in the remote PR yet.
+- Next executable action: review those worker commits, integrate only verified changes, rerun exact tests/builds, then push and poll fresh CI.
+
 ### 2026-12-06 15:59 +07:00 — Additional main-worktree edits observed
 - The checkpoint worktree now shows unstaged app project/name edits, per-app `RELEASE.md` edits, a `RasterMaskTests.swift` assertion edit, and `docs/RELEASE.md` claims about draft App Store Connect records. Some overlap with this task's topic, but the files are outside `/private/tmp/mac-foundry-pr5` and were not independently verified here.
 - No additional main-worktree files were staged, reverted, or merged. The canonical ledger and journal are the only files committed on `codex/portfolio-execution-checkpoint`; preserve all other edits.
