@@ -321,3 +321,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - xcodegen generate --spec Apps/PrivateScribe/project.yml passed. I did not attempt a local app build with 333 MiB free after the ScreenText Xcode build hit protected Swift caches. No PrivateScribe build or tests are claimed.
 - At last API readback, PR head 31571ea had Release QA 47667171599 pass and Mac Foundry CI 47667171557 in progress; native UI/Maestro were skipped. This run predates PrivateScribe source a871ebc.
 - Next: push PrivateScribe icon and evidence, then verify exact-head CI. Keep ICON status partial; one commercial app icon and all listing screenshots remain.
+
+### 2026-12-06 22:37 +07:00 — Verify WorkspaceFlow Mac App Store eligibility
+- Read the current App Review Guidelines, App Sandbox documentation and Apple Developer Technical Support discussion for a window-manager app. The guidelines require Mac App Store apps to be appropriately sandboxed. The current WorkspaceFlow source uses AXUIElement to inspect and set other apps' window frames and is documented as non-sandboxed direct-distribution preview.
+- Apple DTS says Accessibility APIs cannot be used from a sandboxed macOS app and recommends Developer ID direct distribution for that window-management case. This is a strong technical blocker for the present App Store architecture, not a final App Review ruling.
+- Recorded the evidence and interim blocked status in Apps/WorkspaceFlow/RELEASE-EVIDENCE.md and docs/execution/PROGRESS.md. No code, signing configuration or distribution channel changed.
+- PR #5 last readback: head f93635c, open/draft and mergeable; Release QA 47667569931 passed, Mac Foundry CI 47667569865 is running; native UI/Maestro were skipped.
+- Asked the user whether to explore a sandbox-compatible redesign, hold WorkspaceFlow out of the Mac App Store, or consider Developer ID direct distribution. Other app preparation continues.

@@ -37,3 +37,11 @@ Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-sh
 - Unsigned app build: passed. Executable SHA-256: `bc357b4a4854740b21ecd649872be11813a9973e690e214956b1a1811edd9ad9`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-6df2b60/WorkspaceFlow/Build/Products/Debug/WorkspaceFlow.app/Contents/MacOS/WorkspaceFlow`.
 
 This is compile and synthetic unit-test evidence only. No hard release gate is passed by this checkpoint. Signed sandbox behavior, actual UI, manual accessibility, performance, and customer/domain acceptance remain unverified where applicable.
+
+## Mac App Store eligibility review — 2026-12-06
+
+Current source uses AXUIElement to inspect and set positions and sizes of other apps' windows (see Sources/App.swift). The app's product/design contract describes the current build as a direct-distribution preview without App Sandbox.
+
+Apple's current [Mac App Review Guidelines, 2.4.5(i)](https://developer.apple.com/app-store/review/guidelines/) require Mac App Store apps to be appropriately sandboxed. Apple's [App Sandbox documentation](https://developer.apple.com/documentation/security/protecting-user-data-with-app-sandbox) lists Accessibility API use among sandbox-incompatible functions for assistive apps. In an Apple Developer Technical Support [answer about a macOS window manager](https://developer.apple.com/forums/thread/805556), DTS states that Accessibility APIs cannot be used from a sandboxed app and recommends Developer ID direct distribution. The current WorkspaceFlow implementation depends on those APIs for its core restore workflow.
+
+Interim decision: BLOCKED for Mac App Store submission unless the core workflow is redesigned to use a supported sandbox-compatible API or Apple confirms an applicable exception. This is an engineering eligibility assessment, not a final App Review ruling. No upload or submission has been attempted.
