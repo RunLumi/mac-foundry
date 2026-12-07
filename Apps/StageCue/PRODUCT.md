@@ -3,7 +3,7 @@
 Status: engineering preview; not released, paid or clinically/legal validated.
 
 Buyer: Live event AV operators.
-Price: $39/month hypothesis; test rather than assume.
+Price: proposed for parking outside the initial wedge (decision 0001 §B, pending founder confirmation); any future price follows strategy §7.
 
 ## Implemented scope
 CSV run of show, operator controls and dedicated confidence-monitor window.

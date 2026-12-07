@@ -17,8 +17,56 @@ public enum BatesNumber {
     }
 }
 
+public enum ExhibitLabel {
+    /// Spreadsheet-style labels: 0 → A, 25 → Z, 26 → AA, 27 → AB.
+    public static func letters(_ index: Int) -> String {
+        precondition(index >= 0)
+        var value = index + 1, label = ""
+        while value > 0 {
+            let remainder = (value - 1) % 26
+            label = String(UnicodeScalar(UInt8(65 + remainder))) + label
+            value = (value - 1) / 26
+        }
+        return label
+    }
+}
+
+public struct BinderOptions: Sendable, Equatable {
+    public var labelExhibits: Bool
+    public var includeIndex: Bool
+    public init(labelExhibits: Bool = true, includeIndex: Bool = true) {
+        self.labelExhibits = labelExhibits
+        self.includeIndex = includeIndex
+    }
+}
+
+/// One exhibit's place in the binder; Bates numbers cover exhibit pages only, never the index.
+public struct ExhibitRange: Sendable, Equatable {
+    public let label: String
+    public let name: String
+    public let pages: Int
+    public let firstNumber: Int
+    public var lastNumber: Int { firstNumber + pages - 1 }
+
+    public func batesRange(prefix: String) -> String {
+        BatesNumber.format(prefix: prefix, number: firstNumber) + " – " + BatesNumber.format(prefix: prefix, number: lastNumber)
+    }
+
+    public static func plan(names: [String], pageCounts: [Int], start: Int) -> [ExhibitRange] {
+        var next = start
+        return zip(names, pageCounts).enumerated().map { index, item in
+            defer { next += item.1 }
+            return ExhibitRange(label: ExhibitLabel.letters(index), name: item.0, pages: item.1, firstNumber: next)
+        }
+    }
+}
+
 public actor ExhibitEngine {
+    static let margin: CGFloat = 34
+    static let indexRowsPerPage = 36
+
     public init() {}
+
     public func scan(_ urls: [URL]) throws -> [ExhibitScan] {
         try urls.map { url in
             try Task.checkCancellation()
@@ -41,63 +89,128 @@ public actor ExhibitEngine {
 
     /// Reconstructs page graphics and adds a new bottom margin; NOT a redaction engine.
     /// Existing interactive annotations, forms, links and signatures are not preserved.
-    public func build(_ urls: [URL], prefix: String, start: Int) throws -> Data {
+    public func build(_ urls: [URL], prefix: String, start: Int, options: BinderOptions = BinderOptions()) throws -> Data {
         guard !urls.isEmpty, (1...999_499).contains(start),
               prefix.range(of: #"^[A-Za-z0-9_-]{1,24}$"#, options: .regularExpression) != nil else { throw ReportError.invalidInput }
         let scans = try scan(urls)
         let total = scans.reduce(0) { $0 + $1.pages }
         guard total <= 500 else { throw ReportError.tooManyPages }
+        let ranges = ExhibitRange.plan(names: urls.map { $0.deletingPathExtension().lastPathComponent },
+                                       pageCounts: scans.map(\.pages), start: start)
         let buffer = NSMutableData()
         let consumer = try PDFDrawing.consumer(buffer)
         var defaultBox = CGRect(x: 0, y: 0, width: 612, height: 792)
         guard let context = CGContext(consumer: consumer, mediaBox: &defaultBox, nil) else { throw ReportError.cannotCreate }
-        var starts: [(String, Int)] = []
-        var index = 0
-        for url in urls {
+        let indexPages = options.includeIndex ? Self.drawIndex(ranges, prefix: prefix, labelled: options.labelExhibits, in: context) : 0
+        var drawn = 0
+        for (url, range) in zip(urls, ranges) {
             try Task.checkCancellation()
-            starts.append((url.deletingPathExtension().lastPathComponent, index))
-            try LocalFiles.withAccess(to: url) { file in
-                guard let doc = PDFDocument(url: file), !doc.isLocked, doc.pageCount > 0 else { throw ReportError.invalidInput }
-                for i in 0..<doc.pageCount {
-                    try Task.checkCancellation()
-                    guard index < total, let ref = doc.page(at: i)?.pageRef else { throw ReportError.invalidInput }
-                    let source = ref.getBoxRect(.cropBox)
-                    guard source.width.isFinite, source.height.isFinite, source.width > 0, source.height > 0,
-                          source.width <= 5000, source.height <= 5000 else { throw ReportError.invalidInput }
-                    let rotation = ((ref.rotationAngle % 360) + 360) % 360
-                    let swapped = rotation == 90 || rotation == 270
-                    let width = swapped ? source.height : source.width
-                    let height = swapped ? source.width : source.height
-                    // Minimum width ensures the stamp fits even for small source pages.
-                    let pageWidth = max(width, 300)
-                    var box = CGRect(x: 0, y: 0, width: pageWidth, height: height + 34)
-                    let boxData = Data(bytes: &box, count: MemoryLayout<CGRect>.size)
-                    context.beginPDFPage([kCGPDFContextMediaBox: boxData] as CFDictionary)
-                    context.saveGState()
-                    let target = CGRect(x: (pageWidth - width) / 2, y: 34, width: width, height: height)
-                    context.clip(to: target)
-                    context.concatenate(ref.getDrawingTransform(.cropBox, rect: target, rotate: 0, preserveAspectRatio: true))
-                    context.drawPDFPage(ref)
-                    context.restoreGState()
-                    PDFDrawing.text(BatesNumber.format(prefix: prefix, number: start + index),
-                                    at: CGPoint(x: 14, y: 12), size: 10, in: context)
-                    context.endPDFPage()
-                    index += 1
-                }
-            }
+            drawn += try Self.drawExhibit(url, range: range, prefix: prefix, stamp: options.labelExhibits, in: context)
         }
         context.closePDF()
-        guard index == total, let doc = PDFDocument(data: buffer as Data), doc.pageCount == total else { throw ReportError.cannotCreate }
+        guard drawn == total, let drawnDoc = PDFDocument(data: buffer as Data), drawnDoc.pageCount == total + indexPages else {
+            throw ReportError.cannotCreate
+        }
+        // PDFKit drops an outline attached to a document opened straight from Core Graphics data when it
+        // is saved; re-homing the pages in a fresh document keeps the bookmarks (verified by tests).
+        let doc = PDFDocument()
+        for i in 0..<drawnDoc.pageCount {
+            guard let page = drawnDoc.page(at: i)?.copy() as? PDFPage else { throw ReportError.cannotCreate }
+            doc.insert(page, at: i)
+        }
+        try Self.addOutline(to: doc, ranges: ranges, indexPages: indexPages, labelled: options.labelExhibits)
+        guard let data = doc.dataRepresentation(), let saved = PDFDocument(data: data),
+              saved.pageCount == total + indexPages,
+              saved.outlineRoot?.numberOfChildren == ranges.count + (indexPages > 0 ? 1 : 0) else {
+            throw ReportError.cannotCreate
+        }
+        return data
+    }
+
+    /// Draws every page of one exhibit with its Bates number; returns pages drawn.
+    static func drawExhibit(_ url: URL, range: ExhibitRange, prefix: String, stamp: Bool, in context: CGContext) throws -> Int {
+        try LocalFiles.withAccess(to: url) { file in
+            guard let doc = PDFDocument(url: file), !doc.isLocked, doc.pageCount == range.pages else { throw ReportError.invalidInput }
+            for i in 0..<doc.pageCount {
+                try Task.checkCancellation()
+                guard let ref = doc.page(at: i)?.pageRef else { throw ReportError.invalidInput }
+                let width = try drawPage(ref, in: context)
+                PDFDrawing.text(BatesNumber.format(prefix: prefix, number: range.firstNumber + i),
+                                at: CGPoint(x: 14, y: 12), size: 10, in: context)
+                if stamp && i == 0 {
+                    let text = "EXHIBIT \(range.label)"
+                    let x = width - 14 - PDFDrawing.width(text, size: 11)
+                    PDFDrawing.text(text, at: CGPoint(x: x, y: 12), size: 11, in: context)
+                }
+                context.endPDFPage()
+            }
+            return doc.pageCount
+        }
+    }
+
+    /// Begins a page, draws the source above a new bottom margin and returns the page width.
+    /// The caller draws the margin text and ends the page.
+    static func drawPage(_ ref: CGPDFPage, in context: CGContext) throws -> CGFloat {
+        let source = ref.getBoxRect(.cropBox)
+        guard source.width.isFinite, source.height.isFinite, source.width > 0, source.height > 0,
+              source.width <= 5000, source.height <= 5000 else { throw ReportError.invalidInput }
+        let rotation = ((ref.rotationAngle % 360) + 360) % 360
+        let swapped = rotation == 90 || rotation == 270
+        let width = swapped ? source.height : source.width
+        let height = swapped ? source.width : source.height
+        // Minimum width ensures the Bates number and exhibit stamp fit even for small source pages.
+        let pageWidth = max(width, 300)
+        var box = CGRect(x: 0, y: 0, width: pageWidth, height: height + margin)
+        let boxData = Data(bytes: &box, count: MemoryLayout<CGRect>.size)
+        context.beginPDFPage([kCGPDFContextMediaBox: boxData] as CFDictionary)
+        context.saveGState()
+        let target = CGRect(x: (pageWidth - width) / 2, y: margin, width: width, height: height)
+        context.clip(to: target)
+        context.concatenate(ref.getDrawingTransform(.cropBox, rect: target, rotate: 0, preserveAspectRatio: true))
+        context.drawPDFPage(ref)
+        context.restoreGState()
+        return pageWidth
+    }
+
+    /// Draws unnumbered index pages listing each exhibit's Bates range; returns pages drawn.
+    static func drawIndex(_ ranges: [ExhibitRange], prefix: String, labelled: Bool, in context: CGContext) -> Int {
+        let rows = ranges.map { range in
+            let name = range.name.count > 46 ? String(range.name.prefix(45)) + "…" : range.name
+            let pages = range.pages == 1 ? "1 page" : "\(range.pages) pages"
+            return (labelled ? "Exhibit \(range.label)" : "", name, "\(range.batesRange(prefix: prefix))  (\(pages))")
+        }
+        let pageCount = max(1, (rows.count + indexRowsPerPage - 1) / indexRowsPerPage)
+        for page in 0..<pageCount {
+            context.beginPDFPage(nil)
+            PDFDrawing.text("Exhibit Index", at: CGPoint(x: 54, y: 730), size: 20, in: context)
+            let nameX: CGFloat = labelled ? 136 : 54
+            for (offset, row) in rows.dropFirst(page * indexRowsPerPage).prefix(indexRowsPerPage).enumerated() {
+                let y = 690 - CGFloat(offset) * 18
+                if labelled { PDFDrawing.text(row.0, at: CGPoint(x: 54, y: y), size: 10.5, in: context) }
+                PDFDrawing.text(row.1, at: CGPoint(x: nameX, y: y), size: 10.5, in: context)
+                PDFDrawing.text(row.2, at: CGPoint(x: 360, y: y), size: 10.5, in: context)
+            }
+            PDFDrawing.text("Index \(page + 1) / \(pageCount) · not Bates-numbered", at: CGPoint(x: 54, y: 40), size: 9, in: context)
+            context.endPDFPage()
+        }
+        return pageCount
+    }
+
+    static func addOutline(to doc: PDFDocument, ranges: [ExhibitRange], indexPages: Int, labelled: Bool) throws {
         let root = PDFOutline()
-        for (name, offset) in starts {
-            guard let page = doc.page(at: offset) else { throw ReportError.cannotCreate }
+        func add(_ label: String, page index: Int) throws {
+            guard let page = doc.page(at: index) else { throw ReportError.cannotCreate }
             let outline = PDFOutline()
-            outline.label = name
+            outline.label = label
             outline.destination = PDFDestination(page: page, at: CGPoint(x: 0, y: page.bounds(for: .mediaBox).height))
             root.insertChild(outline, at: root.numberOfChildren)
         }
+        if indexPages > 0 { try add("Exhibit Index", page: 0) }
+        var offset = indexPages
+        for range in ranges {
+            try add(labelled ? "Exhibit \(range.label) — \(range.name)" : range.name, page: offset)
+            offset += range.pages
+        }
         doc.outlineRoot = root
-        guard let data = doc.dataRepresentation(), PDFDocument(data: data)?.pageCount == total else { throw ReportError.cannotCreate }
-        return data
     }
 }
