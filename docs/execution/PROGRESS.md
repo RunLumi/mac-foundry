@@ -258,3 +258,8 @@ Four read-only JWT probes using available local key files returned HTTP 401. No 
 
 - `python3 scripts/qa.py native all --action build-for-testing` succeeded for 15/15 app targets on source tree `c340e260`. All logs and result bundles are under `/private/tmp/mac-foundry-native-ui-build-20261208/`.
 - This is compile-only. No UI test case ran; native UX, permissions, accessibility, recovery and every G01–G15 gate remain unknown. The PhotoTidy signing prompt is still pending.
+
+### ASC price-point preflight (2026-12-08 04:05 +07:00)
+
+- Paginated the USA app-price-point catalog for all 15 ASC records. Price points at $0, $9.99, $49.99, $79.99 and $99.99 are available for each app.
+- No price schedule was changed. The current ArchiveFlow schedule relationship returned a USA base-territory link, but its manual/automatic price subresources returned 404, so the current sell price was not inferred. The user's pricing-policy answer remains pending.

@@ -562,3 +562,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - `python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-build-20261208` completed successfully for all 15 targets on source tree `c340e260` (Apple Silicon, macOS 27.2.1, Xcode 27.2, Swift 6.4.2). Each app has an `xcodebuild.log` and `Tests.xcresult` under the output directory.
 - This compiled test-only XCTest overlays with ad-hoc test signing; no test case ran. It is not native runtime evidence and passes no G05/G06 or other G01–G15 gate.
 - The PhotoTidy App Store archive remains at the Keychain `codesign` prompt. No app was production-signed, uploaded or submitted.
+
+### 2026-12-08 04:05 +07:00 — Verify App Store price-point availability
+- Read-only ASC pagination covered all 15 app records and five USA price points: $0, $9.99, $49.99, $79.99 and $99.99 are available for each. No price schedules were changed.
+- A sample price-schedule read returned a USA base-territory relationship, but manual/automatic price subresources were not available; the current effective price remains unverified. The pricing-policy prompt is still unanswered.
+- Next: apply only the founder-selected prices; keep all app versions in draft and do not submit until release gates pass.
