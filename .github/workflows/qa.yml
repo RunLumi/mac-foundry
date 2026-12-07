@@ -40,7 +40,9 @@ jobs:
       - run: python3 -m unittest discover -s qa/tests -v
       - run: python3 scripts/qa.py catalog
   native-ui:
-    if: github.event_name == 'workflow_dispatch' && inputs.native_action != 'none'
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.native_action != 'none') ||
+      (github.event_name == 'pull_request' && github.event.pull_request.number == 5)
     runs-on: macos-15
     timeout-minutes: 90
     steps:
@@ -53,8 +55,8 @@ jobs:
           xcodegen --version
       - name: Native QA (test or compile-only)
         env:
-          TARGET: ${{ inputs.target }}
-          ACTION: ${{ inputs.native_action }}
+          TARGET: ${{ inputs.target || 'all' }}
+          ACTION: ${{ inputs.native_action || 'test' }}
         run: python3 scripts/qa.py native "$TARGET" --action "$ACTION" --out "$RUNNER_TEMP/foundry-native"
       - name: Capture recent Mac Foundry crash reports
         if: always()
