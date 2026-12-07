@@ -730,3 +730,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - The remote ASC note reports USA price points $0, $9.99, $49.99, $79.99 and $99.99 available for 15/15 records, with no schedules changed. It reports ArchiveFlow's manual/automatic price subresources returned 404, so the effective price is unknown. This task made no ASC request or mutation; founder price-policy input remains pending.
 - The local 15-target native overlay compile is on source `256a5a88171beec67b43056fb00e4d2c2c049761` and supersedes the remote source-`c340e26` overlay note. It compiled overlays only; no UI tests ran. No push, app release, production signing, upload or submission occurred.
 - Next: finish the local merge commit and verify ancestry/working-tree state, then continue an independently actionable app safety task without pushing PR #5.
+
+### 2026-12-08 04:56 +07:00 — Complete local PR #5 handoff reconciliation
+- Merge commit `ebd6875ed5587f576ed1ff69d8af59f64212ed79` integrates local `99efa0e` with remote PR head `a8bc748`. The working tree is clean, there are no unmerged index entries, and the branch is 63 ahead / 0 behind `origin/foundry/utility-feature-completion`.
+- The PR remains open/draft/clean with zero check runs and statuses as read at 04:55. The GitHub API base (`582578e`) still differs from fetched `origin/main` (`8e6677d`). This local merge was not pushed; no app was signed, uploaded, submitted or released.
+- The ASC price-point result remains remote-recorded evidence only. No pricing choice or schedule change was made. Newer local compile-only overlays remain linked to source tree `256a5a8`; no UI assertions ran.
+- Next: select an independently actionable product-verification task from the canonical ledger and continue without pushing PR #5.
