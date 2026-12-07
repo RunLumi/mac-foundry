@@ -1,6 +1,9 @@
+import CoreGraphics
 import CryptoKit
 import Foundation
 import FoundryCore
+import ImageIO
+import UniformTypeIdentifiers
 import XCTest
 @testable import PhotoTidy
 
@@ -263,7 +266,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
         let reviewedFolder = root.appendingPathComponent("reviewed", isDirectory: true)
         try FileManager.default.createDirectory(at: reviewedFolder, withIntermediateDirectories: true)
         try FileManager.default.createDirectory(at: outside, withIntermediateDirectories: false)
-        let bytes = Data("parent-link-photo".utf8)
+        let bytes = try syntheticPNGData()
         try bytes.write(to: reviewedFolder.appendingPathComponent("a.png"))
         try bytes.write(to: reviewedFolder.appendingPathComponent("b.png"))
         let group = try XCTUnwrap(UtilityFiles.exactImageDuplicates(in: root).first)
@@ -302,7 +305,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
         let reviewedFolder = root.appendingPathComponent("reviewed", isDirectory: true)
         try FileManager.default.createDirectory(at: reviewedFolder, withIntermediateDirectories: true)
         try FileManager.default.createDirectory(at: outside, withIntermediateDirectories: false)
-        let bytes = Data("race-photo-fixture".utf8)
+        let bytes = try syntheticPNGData()
         try bytes.write(to: reviewedFolder.appendingPathComponent("a.png"))
         try bytes.write(to: reviewedFolder.appendingPathComponent("b.png"))
         try bytes.write(to: outside.appendingPathComponent("a.png"))
@@ -357,12 +360,31 @@ final class PhotoTidyCleanupTests: XCTestCase {
         let root = FileManager.default.temporaryDirectory
             .appendingPathComponent("PhotoTidy-CleanupTests-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
-        let bytes = Data("same-size-photo-fixture".utf8)
+        let bytes = try syntheticPNGData()
         try bytes.write(to: root.appendingPathComponent("a.png"))
         try bytes.write(to: root.appendingPathComponent("b.png"))
         let group = try XCTUnwrap(UtilityFiles.exactImageDuplicates(in: root).first)
         return (root, group, bytes)
     }
+
+    private func syntheticPNGData() throws -> Data {
+        guard let context = CGContext(data: nil, width: 8, height: 8, bitsPerComponent: 8, bytesPerRow: 0,
+            space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else {
+            throw FixtureError.cannotCreatePNG
+        }
+        context.setFillColor(red: 0.15, green: 0.42, blue: 0.68, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: 8, height: 8))
+        guard let image = context.makeImage() else { throw FixtureError.cannotCreatePNG }
+        let data = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil) else {
+            throw FixtureError.cannotCreatePNG
+        }
+        CGImageDestinationAddImage(destination, image, nil)
+        guard CGImageDestinationFinalize(destination) else { throw FixtureError.cannotCreatePNG }
+        return data as Data
+    }
+
+    private enum FixtureError: Error { case cannotCreatePNG }
 }
 
 private final class RecordingTrashMover: PhotoTidyTrashMoving, @unchecked Sendable {
