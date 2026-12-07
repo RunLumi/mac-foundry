@@ -12,6 +12,7 @@ import FoundryUI
 struct TranscriptDesk: View {
     @State private var model = TranscriptSession()
     @State private var filename = ""
+    @State private var clipboardMessage = ""
     var body: some View {
         @Bindable var session = model
         VStack(alignment: .leading, spacing: 12) {
@@ -20,14 +21,16 @@ struct TranscriptDesk: View {
                 Spacer()
                 Button("Choose audio", systemImage: "waveform") {
                     guard let url = UtilityPicker.files([.audio]).first else { return }
-                    filename = url.lastPathComponent; model.start(url)
+                    filename = url.lastPathComponent; clipboardMessage = ""; model.start(url)
                 }.keyboardShortcut("o", modifiers: .command).buttonStyle(.borderedProminent).disabled(!model.consent || !model.canChooseAudio)
-                Button("Clear") { model.clear(); filename = "" }.disabled(!model.canClear)
+                Button("Clear") { model.clear(); filename = ""; clipboardMessage = "" }.disabled(!model.canClear)
             }
             ProductNotice("On-device recognition only; no cloud fallback. Files up to 512 MiB and two hours are prepared as temporary 55-second M4A segments. Pause or resume at segment boundaries while this window stays open; partial text is kept in memory only and is lost if the app closes. Segment boundaries and temporary M4A encoding may affect words. Review the transcript and SRT timings against the original audio.")
             HStack {
                 Toggle("I have permission to process this recording.", isOn: $session.consent).disabled(!model.canClear)
-                    .onChange(of: model.consent) { _, allowed in if !allowed { model.clear(); filename = "" } }
+                    .onChange(of: model.consent) { _, allowed in
+                        if !allowed { model.clear(); filename = ""; clipboardMessage = "" }
+                    }
                 Spacer()
                 Picker("Language", selection: $session.language) {
                     Text("English (US)").tag("en-US"); Text("English (UK)").tag("en-GB"); Text("Vietnamese").tag("vi-VN")
@@ -64,11 +67,18 @@ struct TranscriptDesk: View {
             }
             Text(model.status).font(.callout).foregroundStyle(.secondary)
             TextEditor(text: $session.transcript).font(.system(size: 16)).disabled(model.busy || model.canResume)
-                .accessibilityLabel("Transcript editor").onChange(of: model.transcript) { _, _ in model.reviewed = false }
+                .accessibilityLabel("Transcript editor").onChange(of: model.transcript) { _, _ in
+                    model.reviewed = false
+                    clipboardMessage = ""
+                }
             Toggle("I reviewed the completed transcript against the audio.", isOn: $session.reviewed)
                 .disabled(!model.final || model.busy || model.transcript.isEmpty)
             HStack {
-                Button("Copy reviewed text") { UtilityPicker.copy(model.transcript) }
+                Button("Copy reviewed text") {
+                    clipboardMessage = UtilityPicker.copy(model.transcript)
+                        ? "Copied reviewed transcript."
+                        : "Copy failed; the transcript remains available here."
+                }
                 Button("Save transcript…") {
                     guard let url = UtilityPicker.destination("VoiceLocal.txt", type: .plainText) else { return }
                     do { try LocalFiles.exportNew(Data(model.transcript.utf8), to: url) }
@@ -82,6 +92,9 @@ struct TranscriptDesk: View {
                 }.disabled(model.subtitle == nil || model.transcript != model.rawTranscript)
                 Spacer()
             }.disabled(!model.reviewed || !model.final || model.busy || !model.consent || model.transcript.isEmpty)
+            if !clipboardMessage.isEmpty {
+                Text(clipboardMessage).font(.caption).foregroundStyle(.secondary)
+            }
             if model.final && model.transcript != model.rawTranscript {
                 Text("Timed SRT is unavailable after editing because recognized timestamps no longer align.").font(.caption).foregroundStyle(.secondary)
             }

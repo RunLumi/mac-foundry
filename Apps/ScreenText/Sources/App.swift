@@ -136,6 +136,7 @@ struct OCRDesk: View {
     @State private var languageOptions: [ScreenTextLanguageOption] = []
     @State private var languageOptionsLoaded = false
     @State private var sourcePreview: NSImage?
+    @State private var clipboardMessage = ""
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
@@ -146,7 +147,7 @@ struct OCRDesk: View {
                 Spacer()
                 Button("Open image", systemImage: "photo") {
                     guard let file = UtilityPicker.files([.image]).first else { return }
-                    filename = file.lastPathComponent; text = ""; sourcePreview = nil
+                    filename = file.lastPathComponent; text = ""; sourcePreview = nil; clipboardMessage = ""
                     let locale = language
                     job.run("Recognizing text locally…") { try ScreenshotOCR.recognize(file, language: locale) }
                 }.keyboardShortcut("o", modifiers: .command).buttonStyle(.borderedProminent).disabled(job.busy)
@@ -156,11 +157,11 @@ struct OCRDesk: View {
                           data.count <= 64 * 1024 * 1024, board.changeCount == count else {
                         job.error = "No stable PNG or TIFF image under 64 MiB in clipboard."; return
                     }
-                    filename = "Clipboard image"; text = ""; sourcePreview = nil
+                    filename = "Clipboard image"; text = ""; sourcePreview = nil; clipboardMessage = ""
                     let locale = language
                     job.run("Recognizing pasted screenshot…") { try ScreenshotOCR.recognize(data, language: locale) }
                 }.keyboardShortcut("v", modifiers: [.command, .shift]).disabled(job.busy)
-                Button("Clear") { filename = ""; text = ""; sourcePreview = nil; job.reset() }.disabled(job.busy)
+                Button("Clear") { filename = ""; text = ""; sourcePreview = nil; clipboardMessage = ""; job.reset() }.disabled(job.busy)
             }
             Picker("Recognition language", selection: $language) {
                 Text("Auto").tag("")
@@ -199,6 +200,7 @@ struct OCRDesk: View {
         filename = ""
         text = ""
         sourcePreview = nil
+        clipboardMessage = ""
         job.reset()
     }
 
@@ -227,8 +229,13 @@ struct OCRDesk: View {
             Text("Recognized text").font(.headline)
             if text.isEmpty { Text("No text recognized, or the editor is empty.").foregroundStyle(.secondary) }
             TextEditor(text: $text).font(.system(size: 15)).border(.quaternary).accessibilityLabel("Editable recognized text")
+                .onChange(of: text) { clipboardMessage = "" }
             HStack {
-                Button("Copy text", systemImage: "doc.on.doc") { UtilityPicker.copy(text) }.buttonStyle(.borderedProminent)
+                Button("Copy text", systemImage: "doc.on.doc") {
+                    clipboardMessage = UtilityPicker.copy(text)
+                        ? "Copied recognized text."
+                        : "Copy failed; recognized text remains available here."
+                }.buttonStyle(.borderedProminent)
                 Button("Save text…") {
                     guard let url = UtilityPicker.destination("ScreenText.txt", type: .plainText) else { return }
                     do { try LocalFiles.exportNew(Data(text.utf8), to: url) } catch { job.error = error.localizedDescription }
@@ -236,6 +243,9 @@ struct OCRDesk: View {
                 Spacer()
                 Text("\(text.count) characters").foregroundStyle(.secondary)
             }.disabled(text.isEmpty)
+            if !clipboardMessage.isEmpty {
+                Text(clipboardMessage).font(.caption).foregroundStyle(.secondary)
+            }
         }
         .padding(12)
         .frame(minWidth: 340)
