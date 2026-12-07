@@ -122,10 +122,17 @@ xcodebuild test \
 - The reviewed-transcript copy button now reports success only when `UtilityPicker.copy` verifies the text by reading it back. A failed write displays an error while leaving the transcript in the editor.
 - Shared `swift test` at helper source `282d8cf` passed 52/52, including three FoundryUI tests for failed-write recovery and concurrent-owner preservation. The tests use a fake pasteboard; they do not touch `NSPasteboard.general`.
 - A temporary SwiftPM executable target compiled the VoiceLocal sources. Its Mach-O executable SHA-256 is `05836f598485c7f1e775bc27cca6879a8731d604bbb9a734133a789c18576246`; this is not a packaged app, signed build or UI validation.
-- The configured Xcode build/test target remains blocked before package resolution by the host's unwritable shared SwiftPM manifest cache. Real clipboard behavior, copy feedback in a running window, accessibility and all G01–G15 gates remain unverified.
+- An earlier configured Xcode attempt stopped before package resolution because the host's shared SwiftPM manifest cache was unwritable. The later QA-only Xcode run below passed the app test target. Real clipboard behavior, copy feedback in a running window, accessibility and all G01–G15 gates remain unverified.
 
 ## Native UI test overlay build-for-testing - source `256a5a88171beec67b43056fb00e4d2c2c049761`
 
 `python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. The VoiceLocal overlay log and result bundle are under `/private/tmp/mac-foundry-native-ui-local-20261208-0429/VoiceLocal/` (`xcodebuild.log`, `Tests.xcresult`). Xcode used ad-hoc test signing (`CODE_SIGN_IDENTITY=-`); no production identity was used.
 
 This action compiles the app and XCTest overlay only. **No test case ran.** It does not validate the running UI, accessibility, permissions, recovery or any G01-G15 gate.
+
+## App XCTest after copy-feedback change — source tree `bb32a50406ed499dd47e6e0e37c4ab9dbf624487` (2026-12-08)
+
+- Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). A temporary XcodeGen overlay used app/test bundle IDs `com.runlumi.qa.voicelocal` and `com.runlumi.qa.voicelocal.tests`; generated project/spec files were removed after testing.
+- The `VoiceLocalTests` target passed **12/12** with ad-hoc test signing: nine audio-recognition chunk/export cases and three playback-lifecycle cases. The app executable SHA-256 is `ac92116dca7dd379c1c206f5080b92466c3b0bb209565f2fa7e8da15432b07c5`.
+- The generated audio export case logged CoreMedia asset-creation/export permission messages plus URLAsset/AudioQueue diagnostics; its source-preservation and bounded-segment assertions passed. The suite did not request microphone permission or invoke a speech recognizer. The app host reported new saved state under the QA-only container; existing state was not touched.
+- Logs and `.xcresult` are under `/private/tmp/mac-foundry-voicelocal-unit-run-20261208/`. This is app XCTest evidence only; copy feedback in a running window, real transcription/playback, accessibility, microphone permissions and all G01–G15 gates remain unverified.

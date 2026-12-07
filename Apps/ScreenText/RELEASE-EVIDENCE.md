@@ -152,10 +152,17 @@ All gates remain unknown. The synthetic fixtures do not establish accuracy on re
 - The copy button now displays success only when `UtilityPicker.copy` verifies the text by reading it back. A failed write displays a plain error while the recognized text remains available in the editor.
 - Shared `swift test` at helper source `282d8cf` passed 52/52, including three FoundryUI tests for failed-write recovery and concurrent-owner preservation. The tests use a fake pasteboard; they do not touch `NSPasteboard.general`.
 - A temporary SwiftPM executable target compiled the ScreenText sources. Its Mach-O executable SHA-256 is `37f5756e792ab174848edb7625096923f8c41b49c42e53499eaf9602d35f9e1f`; this is not a packaged app, signed build or UI validation.
-- The configured Xcode build/test target remains blocked before package resolution by the host's unwritable shared SwiftPM manifest cache. Real clipboard behavior, copy feedback in a running window, accessibility and all G01–G15 gates remain unverified.
+- An earlier configured Xcode attempt stopped before package resolution because the host's shared SwiftPM manifest cache was unwritable. The later QA-only Xcode run below passed the app test target. Real clipboard behavior, copy feedback in a running window, accessibility and all G01–G15 gates remain unverified.
 
 ## Native UI test overlay build-for-testing - source `256a5a88171beec67b43056fb00e4d2c2c049761`
 
 `python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. The ScreenText overlay log and result bundle are under `/private/tmp/mac-foundry-native-ui-local-20261208-0429/ScreenText/` (`xcodebuild.log`, `Tests.xcresult`). Xcode used ad-hoc test signing (`CODE_SIGN_IDENTITY=-`); no production identity was used.
 
 This action compiles the app and XCTest overlay only. **No test case ran.** It does not validate the running UI, accessibility, permissions, recovery or any G01-G15 gate.
+
+## App XCTest after copy-feedback change — source tree `bb32a50406ed499dd47e6e0e37c4ab9dbf624487` (2026-12-08)
+
+- Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). A temporary XcodeGen overlay used app/test bundle IDs `com.runlumi.qa.screentext` and `com.runlumi.qa.screentext.tests`; generated project/spec files were removed after testing.
+- The `ScreenTextTests` target passed **10/10** with ad-hoc test signing. The generated OCR fixtures measured CER 0.000 in en-US, vi-VT, fr-FR, de-DE and es-ES, and 0.077 in ja-JP and zh-Hans. The app executable SHA-256 is `448da4792871401a94a692d9adb95c5a976b66f258974cafb92322bab8884d54`.
+- Vision logged E5RT model-bundle warnings during the generated OCR cases; the assertions passed. The run used generated image data and did not request screen recording or read user screenshots. The app test host reported new saved state under the QA-only container; existing state was not touched.
+- Logs and `.xcresult` are under `/private/tmp/mac-foundry-screentext-unit-run-20261208/`. This is app XCTest evidence only; it did not exercise the copy button or verify a running window, accessibility, screen-capture permission flow or any G01–G15 gate.
