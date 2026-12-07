@@ -83,3 +83,61 @@ Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/
 - [Mac Foundry CI run 47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404): macOS 15.8.2 arm64, Xcode 16.4, Swift 6.1.2. The shared Swift package tests, smoke build, all committed app builds, and app-specific unit-test steps passed. The full workflow run is the evidence for this app’s build/test target; it is not signed App Store distribution evidence.
 - [Release QA run 47682942412](https://github.com/RunLumi/mac-foundry/actions/runs/47682942412) passed QA validator tests and catalog checks; Native UI and Maestro were skipped. No candidate-specific QA JSON, signed package, manual accessibility review, or clean-Mac distribution check is established here.
 - This is engineering CI evidence only. **No G01–G15 hard gate is passed by this CI result; all statuses above remain unchanged.**
+
+## Runtime-filtered language menu and synthetic locale OCR — source 1d63cf01fac6fdffdb6d268ba77d6b0a95e24bc6 (2026-12-08)
+
+Environment: arm64 Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52). The XcodeGen spec used absolute local package and entitlement paths under /private/tmp/mac-foundry-screentext-locale-run; checked-in project files were not changed.
+
+- The menu now shows Auto plus configured identifiers that VNRecognizeTextRequest.supportedRecognitionLanguages reports. Vietnamese uses Vision's vi-VT identifier; the old vi-VN picker value was never in this host's supported list.
+- On this OS, the menu listed seven configured locales and none were filtered: en-US, vi-VT, ja-JP, zh-Hans, fr-FR, de-DE and es-ES.
+- The normal ScreenText Xcode suite passed 10/10 with no skips. The synthetic high-contrast 1400 × 320 text fixtures passed the 10% CER bound:
+  - en-US: 0.000, ORDER 4821 PAID
+  - vi-VT: 0.000, HÓA ĐƠN SỐ 4821
+  - ja-JP: 0.077, 注文番号 4821 支払済
+  - zh-Hans: 0.077, 订单编号 4821 已付款
+  - fr-FR: 0.000, RÉSUMÉ DE COMMANDE 4821
+  - de-DE: 0.000, BESTELLUNG NUMMER 4821
+  - es-ES: 0.000, PEDIDO PAGADO 4821
+- The seven generated fixture rasters were visually inspected; the text and accents rendered legibly and centered. This is fixture inspection, not app UI or human accessibility review.
+- The first OCR test attempt failed three recognition cases with Vision E5RT model-bundle errors. A later same-host run passed all 10 tests with no skips, although E5RT bundle warnings remained in the log. The cause of the different runtime result is unknown; this does not establish stable behavior on other installs or OS versions.
+- Vision inference failures now produce a plain local-recognition error that says the source image is unchanged. No cloud fallback was added. App UI behavior for this error is not runtime-tested.
+- The Debug app build passed with strict local ad-hoc signature verification. Main executable SHA-256: 5a2e7d2f61218e77330b1c901de239f6b1941456161fa22ff070c013ebf7f3a3. Result bundle: /private/tmp/mac-foundry-screentext-locale-run/ScreenTextTests-default-final.xcresult. Shared Swift tests passed 34/34.
+
+Commands run from /private/tmp/mac-foundry-evidence-clean:
+
+```sh
+xcodegen generate --spec /private/tmp/mac-foundry-screentext-locale-run/project.yml \
+  --project /private/tmp/mac-foundry-screentext-locale-run/project \
+  --project-root /private/tmp/mac-foundry-evidence-clean/Apps/ScreenText
+
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-screentext-locale-run/modules \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-screentext-locale-run/modules \
+xcodebuild test \
+  -project /private/tmp/mac-foundry-screentext-locale-run/project/ScreenText.xcodeproj \
+  -scheme ScreenText -destination 'platform=macOS,arch=arm64' \
+  -derivedDataPath /private/tmp/mac-foundry-screentext-locale-run/derived \
+  -resultBundlePath /private/tmp/mac-foundry-screentext-locale-run/ScreenTextTests-default-final.xcresult \
+  -packageCachePath /private/tmp/mac-foundry-screentext-locale-run/package-cache \
+  -clonedSourcePackagesDirPath /private/tmp/mac-foundry-screentext-locale-run/source-packages \
+  -parallel-testing-enabled NO \
+  CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-screentext-locale-run/modules \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-screentext-locale-run/modules \
+xcodebuild build \
+  -project /private/tmp/mac-foundry-screentext-locale-run/project/ScreenText.xcodeproj \
+  -scheme ScreenText -configuration Debug -destination 'platform=macOS,arch=arm64' \
+  -derivedDataPath /private/tmp/mac-foundry-screentext-locale-run/derived \
+  -packageCachePath /private/tmp/mac-foundry-screentext-locale-run/package-cache \
+  -clonedSourcePackagesDirPath /private/tmp/mac-foundry-screentext-locale-run/source-packages \
+  CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-screentext-locale-run/modules \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-screentext-locale-run/modules \
+swift test --disable-sandbox --manifest-cache=local \
+  --scratch-path /private/tmp/mac-foundry-screentext-locale-run/shared-swift-scratch
+
+codesign --verify --deep --strict /private/tmp/mac-foundry-screentext-locale-run/derived/Build/Products/Debug/ScreenText.app
+```
+
+All gates remain unknown. The synthetic fixtures do not establish accuracy on real screenshots, mixed layouts, varied fonts, low contrast, small text, or captures with artifacts. The native UI, accessibility and disclosure workflow remain unreviewed.
