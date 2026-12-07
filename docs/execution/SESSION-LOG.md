@@ -188,6 +188,26 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Result: no metadata was changed. The local names/descriptions are not approval for release; pricing, category, measured Apple Ads keywords, privacy/age declarations, screenshots, review notes and release gates remain open.
 - Next executable action: obtain Apple Ads read-only access for measured keywords; finish listing and policy review against the exact signed candidate build before any upload.
 
+### 2026-12-08 00:35 +07:00 — PORT-INTEGRATION-02 / VoiceLocal WIP verification
+- Agent / owner: Codex lead; PR worktree edits remain owned by their existing local task.
+- Starting refs: PR #5 remote head c06ea4f; local PR worktree codex/pr5-share-ready at 3675e45 with modified and untracked files.
+- Objective and acceptance: verify existing VoiceLocal hardening tests without changing its source or overstating device/runtime readiness.
+- Actual validation: in /private/tmp/mac-foundry-pr5, python3 scripts/foundry.py test passed 32 tests (17 core, 8 documents, 7 additional Swift tests); XcodeGen generated the VoiceLocal project, and xcodebuild test with CODE_SIGNING_ALLOWED=NO passed 10 VoiceLocal XCTest cases. No app-specific runtime/device or signed test was run.
+- Status changes: PORT-INTEGRATION-02 remains P; VL-CORE-01 records local test evidence only and remains I. PR #5 remote head is unchanged and still has no check runs.
+- Risks / limits: test source and app changes remain uncommitted in the separate PR worktree. The suite uses synthetic audio; it does not validate real recognition accuracy, device/model availability, privacy boundary, long-session performance or App Store eligibility.
+- Next executable action: review the complete PR worktree diff, commit only accepted files, rerun exact checks, and push a fresh PR head; then continue signed per-app gates.
+- Handoff / rollback: no changes were made to the PR worktree source; only ignored Xcode project/DerivedData artifacts were generated. Preserve all existing uncommitted work.
+
+### 2026-12-08 00:47 +07:00 — PORT-INTEGRATION-02 / native test harness compile
+- Agent / owner: Codex lead; local PR worktree remains uncommitted and unreviewed.
+- Starting refs: PR #5 remote c06ea4f; local PR worktree codex/pr5-share-ready at 3675e45.
+- Objective: compile the existing native UI-test overlays across the app catalog without executing UI interactions on the personal Mac.
+- Actual validation: in /private/tmp/mac-foundry-pr5, python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-build-20261208 completed for all 15 targets with exit 0 and TEST BUILD SUCCEEDED in each result log. XcodeGen used temporary test-only overlays; no app UI test cases ran. Separately, the PR worktree shared suite passed 32 tests and VoiceLocal XCTest passed 10 tests.
+- Limits: build-for-testing is compile evidence only. The QA README requires native UI cases to run serially on a disposable QA user/Mac; this personal session was not used for UI interactions. No UI/runtime gate passes from these runs.
+- Status changes: PORT-INTEGRATION-02 now records local unit-test and UI-test-build evidence; it remains P because the WIP is not reviewed, committed, pushed, or hosted.
+- Next executable action: obtain a disposable QA user/Mac or approved isolated runtime, then run native test cases and inspect .xcresult artifacts. Reconcile the local WIP to remote c06ea4f before any push.
+- Handoff / rollback: all generated result bundles are under /private/tmp; only ignored XcodeGen project artifacts were created inside the PR worktree. No source changes were made by this validation.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome
