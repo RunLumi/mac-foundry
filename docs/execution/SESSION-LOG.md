@@ -532,3 +532,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Reference remains an internal smoke-test product; this profile does not pass its product/release gates. No app was signed, uploaded or submitted.
 - PhotoTidy `codesign` remains live while SecurityAgent runs. The action-time approval for private-key access is still pending. PR #5 remains open/draft/mergeable; no source code or secrets were added by this step.
 - Next: resume PhotoTidy only after the user approves once or asks to stop; continue exact-candidate QA for all 15. Do not submit apps with unknown gates.
+
+### 2026-12-08 03:07 +07:00 — Sync App Store primary categories
+- A read-only audit found no primary category on the 15 app-info records. Each `Apps/<Name>/project.yml` already specified a macOS category; mapped those values to available App Store Connect IDs: Productivity → `PRODUCTIVITY`, Utilities → `UTILITIES`, and Video/Photography → `PHOTO_AND_VIDEO`.
+- Patched only `primaryCategory` on each draft app-info record and read it back for all 15/15 bundle IDs. Updated the 14 commercial `STORE-LISTING.md` drafts and `docs/APP-STORE-LISTINGS.md` with the selected categories and current metadata state. Reference remains internal smoke-test with no public copy.
+- No price, keywords, privacy/age declarations, screenshots or review notes were changed. Versions remain `PREPARE_FOR_SUBMISSION` without builds; no app was submitted. G01–G15 remain unknown.
+- Next: continue toward exact candidate QA and a verified signed app package after the pending Keychain access decision; keep the guarded upload path in force.

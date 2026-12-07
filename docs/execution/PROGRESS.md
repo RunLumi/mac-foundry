@@ -231,3 +231,9 @@ Four read-only JWT probes using available local key files returned HTTP 401. No 
 - The explicit goal covers all 15 repository apps. Reference was previously only smoke-tested and had no App Store profile. Created an ACTIVE `MAC_APP_STORE` profile for `com.runlumi.macfoundry.reference` using the already installed Mac App Distribution certificate; no certificate was created or revoked.
 - Read-only API readback now finds at least one ACTIVE MAC_APP_STORE profile for all 15 bundle IDs. Local CMS and installed-identity checks match all 15 profiles. The Reference profile backup is owner-only and installed under the user provisioning-profile directory.
 - This makes signing assets available; it does not change Reference's internal smoke-test product status. ASC still shows 15 `MAC_OS` 0.1.0 records in `PREPARE_FOR_SUBMISSION`, with no attached builds. No app is release-ready; all G01–G15 remain unknown. The PhotoTidy archive is still waiting at Keychain access; no app is signed or submitted.
+
+### ASC primary categories synced (2026-12-08 03:07 +07:00)
+
+- The 15 App Store Connect app-info records had no primary categories. Mapped each existing `LSApplicationCategoryType` to an available ASC category and PATCHed the primary-category relationship. Readback verified the selected category for 15/15 apps: Productivity, Utilities, or Photo & Video.
+- This changes editable draft metadata only. No pricing, age/privacy declaration, screenshots, keywords or review fields were changed. Reference remains an internal smoke-test app; its category does not pass any release gate.
+- All 15 versions still have no attached builds and remain `PREPARE_FOR_SUBMISSION`. All G01–G15 remain unknown; no app was submitted.

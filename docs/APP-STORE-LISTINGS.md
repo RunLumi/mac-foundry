@@ -1,6 +1,6 @@
 # Mac App Store listing preparation
 
-All 14 commercial apps have an English (US) copy draft. These files are not uploaded or approved for submission. Reference is an internal smoke target and is not a public listing.
+All 14 commercial apps have an English (US) copy draft. All 15 ASC records have a primary category synced from the app project category. These files are drafts, not approvals for submission. Reference remains an internal smoke target with no public listing copy.
 
 Apple's current references set limits of 30 characters for app name and subtitle, 170 for promotional text, 4,000 for description, and 100 bytes for keywords. The description is plain text. See [App information](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/), [platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information), and [Apple product-page guidance](https://developer.apple.com/app-store/product-page/).
 
@@ -21,17 +21,37 @@ Apple's current references set limits of 30 characters for app name and subtitle
 | Private Scribe for Mac | [STORE-LISTING.md](../Apps/PrivateScribe/STORE-LISTING.md) |
 | Stage Cue for Mac | [STORE-LISTING.md](../Apps/StageCue/STORE-LISTING.md) |
 
+## ASC primary categories synced — 2026-12-08
+
+| App | ASC primary category | Source category |
+|---|---|---|
+| ArchiveFlow | Utilities | `public.app-category.utilities` |
+| ClipFlow | Productivity | `public.app-category.productivity` |
+| CutFast | Photo & Video | `public.app-category.video` |
+| LegalBinder | Productivity | `public.app-category.productivity` |
+| PhotoTidy | Photo & Video | `public.app-category.photography` |
+| PrintPreflight | Productivity | `public.app-category.productivity` |
+| PrivateScribe | Productivity | `public.app-category.productivity` |
+| QuietWeb | Productivity | `public.app-category.productivity` |
+| Reclaim | Utilities | `public.app-category.utilities` |
+| Reference | Productivity | `public.app-category.productivity` |
+| ScreenText | Productivity | `public.app-category.productivity` |
+| ShareReady | Utilities | `public.app-category.utilities` |
+| StageCue | Productivity | `public.app-category.productivity` |
+| VoiceLocal | Productivity | `public.app-category.productivity` |
+| WorkspaceFlow | Productivity | `public.app-category.productivity` |
+
 ## Release state
 
-- Current authenticated readback (2026-12-07): 15 MAC_OS 0.1.0 versions are in PREPARE_FOR_SUBMISSION with no builds. Fourteen commercial records have en-US names, synced subtitles/descriptions, canonical privacy/support URLs, and ACTIVE MAC_APP_STORE profiles linked to the existing MAC_APP_DISTRIBUTION certificate. The private signing identity is not installed locally. Keywords remain blank; pricing/category/screenshots/privacy labels/age rating/localization/review notes and candidate QA remain incomplete. Reference is internal-only and untouched; no version was submitted.
-- Keywords remain blank; Apple Ads popularity and trademark/competitor checks are incomplete. Candidate terms remain unranked; Google search volume is not a substitute for Apple Ads popularity.
-- Pricing, category, localization, privacy labels, age ratings, screenshots, review notes and candidate-specific gates remain open.
-- A signed archive and exact-build QA evidence are required before an upload or review submission. WorkspaceFlow remains on hold until its Mac App Store route is resolved.
+- Authenticated API readback on 2026-12-08 found 15 MAC_OS 0.1.0 versions in PREPARE_FOR_SUBMISSION, with no attached builds. The 14 commercial en-US names, subtitles, descriptions, support URLs and privacy URLs match their drafts. All 15 bundle IDs have at least one ACTIVE MAC_APP_STORE profile and a primary category. Reference is still an internal smoke-test app with no public listing copy.
+- Keywords and promotional text remain blank. Pricing, localization, privacy labels, age-rating answers, screenshots, review notes and exact-candidate QA remain incomplete. A local PhotoTidy archive is waiting at codesign for one-time Keychain access; no signed app or package is verified.
+- No app has been uploaded or submitted. WorkspaceFlow MAS eligibility remains unresolved. All applicable G01–G15 release gates remain unknown.
+- A signed archive and exact-candidate QA evidence are required before binary upload or review submission. Keep the guarded upload path in force.
 
-These drafts are based on current product/design documentation. Metadata is synced to editable App Store Connect records, but ASO decisions, exact-build review and remaining release gates still block submission.
+These drafts are based on current product/design documentation. ASC metadata is editable draft data, not product approval or release authorization.
 
 ## Common support and privacy URLs
 
 - **Support:** [Mac app support](https://cjs.vn/mac-app-support/)
 - **Privacy policy:** [Mac app privacy](https://cjs.vn/mac-app-privacy/)
-- Both routes returned HTTP 200 on 2026-12-07; cjs.vn main contains commit `b2fffb04ad4f4b56c083c3d3ba953cb1375553fc` with these pages. The last App Store Connect readback was 2026-12-06; current records have not been re-read and no metadata was written in this task turn.
+- Both routes returned HTTP 200 on 2026-12-07; cjs.vn main contains commit `b2fffb04ad4f4b56c083c3d3ba953cb1375553fc` with these pages. Authenticated ASC readback on 2026-12-08 confirmed the canonical support/privacy URLs on the 14 commercial records.

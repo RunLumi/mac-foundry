@@ -1,9 +1,10 @@
 # ScreenText for Mac — Mac App Store listing draft
 
-**Status:** Draft metadata synced to App Store Connect on 2026-12-07; not submitted for App Review.  
+**Status:** English (US) copy and primary category synced to App Store Connect on 2026-12-08; no build attached; not submitted.
 **Locale:** en-US.  
 **Source:** [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md).  
-**Name check:** Uses the current Xcode display name; confirm the exact App Store Connect record before upload. Last account readback on 2026-12-06 showed 15 macOS 0.1.0 draft records; current records were not rechecked.
+**Primary App Store category:** Productivity (`PRODUCTIVITY`), mapped from `LSApplicationCategoryType` and read back on 2026-12-08.
+**Name check:** Authenticated App Store Connect readback on 2026-12-08 matched the en-US name, subtitle, description, support URL and privacy URL to this draft.
 
 ## Customer-facing copy
 
