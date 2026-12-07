@@ -124,4 +124,12 @@ Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/
 ## App Store provisioning profile — 2026-12-07
 
 - App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.phototidy`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. profile created Profile backup is local at `key-backup/profiles/com.runlumi.phototidy.provisionprofile` with owner-only permissions; the folder is Git-ignored.
-- The matching private signing identity is not installed in this Mac's Keychain. **No G01–G15 hard gate is passed by profile creation; the app remains unsigned and unsubmitted.**
+- At that 2026-12-07 checkpoint, the matching private signing identity was not installed in this Mac's Keychain. **No G01–G15 hard gate was passed by profile creation; the app remained unsigned and unsubmitted.**
+
+## Image classification regression — source `4e56314` (2026-12-08)
+
+The exact merged PR source `f3f9400` exposed a shared image-type bug: `UTType(filenameExtension:)` produced a dynamic type that did not report image conformance on this Mac, so `PhotoSimilarity` filtered out every image. The same check also made exact image duplicate scanning unreliable. Both paths now validate image data through ImageIO. The regression fixture writes real synthetic PNGs and confirms that corrupt files named `.png` are not treated as images.
+
+On Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), Swift 6.4.2, `swift test` on source `4e56314db4186827ff2d60afadfab587ec98807a` passed all 38 shared tests: 17 FoundryCore XCTest, 14 FoundryDocuments tests and 7 FoundryCommerce tests. All 15 apps built unsigned in Debug from this source. Build logs and DerivedData are under `/private/tmp/mac-foundry-f3f9400-xcode-logs/` and `/private/tmp/mac-foundry-f3f9400-xcode-caches/`.
+
+This is synthetic unit-test and compile evidence only. PhotoTidy app-specific tests, native UI, real-image corpus precision/recall, signed runtime, accessibility and all G01–G15 gates remain unverified. No app was signed, uploaded or submitted.
