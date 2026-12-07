@@ -71,3 +71,8 @@ Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/
 - [Mac Foundry CI run 47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404): macOS 15.8.2 arm64, Xcode 16.4, Swift 6.1.2. The shared Swift package tests, smoke build, all committed app builds, and app-specific unit-test steps passed. The full workflow run is the evidence for this app’s build/test target; it is not signed App Store distribution evidence.
 - [Release QA run 47682942412](https://github.com/RunLumi/mac-foundry/actions/runs/47682942412) passed QA validator tests and catalog checks; Native UI and Maestro were skipped. No candidate-specific QA JSON, signed package, manual accessibility review, or clean-Mac distribution check is established here.
 - This is engineering CI evidence only. **No G01–G15 hard gate is passed by this CI result; all statuses above remain unchanged.**
+
+## Local Native UI attempt — 2026-12-07
+
+- PR checkout/source: `9ac0193dff269d7219c75b8c2e7cac09c7f0d15b`; ArchiveFlow app code is unchanged from tested source `b6dcd3a`. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2. `scripts/qa.py native ArchiveFlow --action test` built the Debug app and XCTest runner with ad-hoc signing. Main executable SHA-256: `2c647764fcdd120ccb52297aa31a8cd4da1c62dec769b411d8fc8a0473ce9d0a`.
+- XCTest started, then failed before any test case because it timed out enabling automation mode. No ArchiveFlow UI assertion ran; this is a host automation failure, not an app pass or an observed app defect. Keep all G01–G15 statuses unknown. Raw log and `.xcresult` remain in the local temporary QA directory; no artifact was committed.
