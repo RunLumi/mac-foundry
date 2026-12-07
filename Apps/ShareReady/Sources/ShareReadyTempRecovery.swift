@@ -11,9 +11,8 @@ struct ShareReadyTempMarker: Codable, Equatable, Sendable {
     let directoryInode: UInt64
 }
 
-/// Recovers only stale, marked ShareReady preview folders under the system temporary directory.
+/// Removes only validated ShareReady preview folders whose recorded owner process is inactive.
 enum ShareReadyTempRecovery {
-    static let retention: TimeInterval = 24 * 60 * 60
     static let markerName = ".share-ready-owner.json"
     private static let prefix = "ShareReady-"
     private static let maximumMarkerBytes = 1024
@@ -82,7 +81,7 @@ enum ShareReadyTempRecovery {
         return readMarker(in: descriptor)
     }
 
-    /// Removes only old, inactive job directories with a valid owner marker and known files.
+    /// Removes marked jobs only after validating their contents and confirming the owner process is inactive.
     @discardableResult
     static func removeStale(
         in temporaryDirectory: URL = FileManager.default.temporaryDirectory,
@@ -343,7 +342,6 @@ enum ShareReadyTempRecovery {
         guard fstat(jobDescriptor, &directoryInfo) == 0,
               isOwnedDirectory(directoryInfo),
               directoryInfo.st_mode & 0o777 == 0o700,
-              age(of: directoryInfo, at: now) >= retention,
               let entries = directoryEntries(in: jobDescriptor),
               entries.count <= 5,
               Set(entries).count == entries.count,
@@ -362,8 +360,7 @@ enum ShareReadyTempRecovery {
               isEligible(currentMarker, for: id, directoryInfo: directoryInfo, at: now, isProcessActive: isProcessActive),
               fstat(jobDescriptor, &directoryInfo) == 0,
               isOwnedDirectory(directoryInfo),
-              directoryInfo.st_mode & 0o777 == 0o700,
-              age(of: directoryInfo, at: now) >= retention else { return false }
+              directoryInfo.st_mode & 0o777 == 0o700 else { return false }
 
         let outputs = currentEntries.filter { $0 != markerName }.sorted()
         for output in outputs {
@@ -413,7 +410,6 @@ enum ShareReadyTempRecovery {
         marker.directoryInode == UInt64(directoryInfo.st_ino) &&
         marker.processIdentifier > 0 &&
         now >= marker.createdAt &&
-        now.timeIntervalSince(marker.createdAt) >= retention &&
         !isProcessActive(marker.processIdentifier)
     }
 
@@ -428,13 +424,6 @@ enum ShareReadyTempRecovery {
             namedInfo.st_ino == openedInfo.st_ino
     }
 
-    private static func age(of info: stat, at now: Date) -> TimeInterval {
-        let modified = Date(
-            timeIntervalSince1970:
-                TimeInterval(info.st_mtimespec.tv_sec) + TimeInterval(info.st_mtimespec.tv_nsec) / 1_000_000_000
-        )
-        return now.timeIntervalSince(modified)
-    }
 
     private static func fileStatus(_ url: URL) -> stat? {
         var info = stat()

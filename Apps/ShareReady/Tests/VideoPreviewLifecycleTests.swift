@@ -62,21 +62,20 @@ final class VideoPreviewLifecycleTests: XCTestCase {
         XCTAssertFalse(lease.remove())
         XCTAssertTrue(FileManager.default.fileExists(atPath: output.path))
     }
-    func testLaunchRecoveryRemovesOnlyOldInactiveMarkedPreviewAndKeepsSource() throws {
+    func testLaunchRecoveryRemovesFreshInactiveMarkedPreviewAndKeepsSource() throws {
         let fixture = try makeRoot()
         defer { try? FileManager.default.removeItem(at: fixture) }
         let parent = fixture.appendingPathComponent("preview-root", isDirectory: true)
         try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: false)
 
         let now = Date(timeIntervalSince1970: 1_800_000_000)
-        let old = now.addingTimeInterval(-ShareReadyTempRecovery.retention - 60)
+        let createdAt = now.addingTimeInterval(-60)
         let id = UUID()
         let directory = try VideoPreviewLease.makeDirectory(
-            in: parent, id: id, processIdentifier: 45_001, createdAt: old
+            in: parent, id: id, processIdentifier: 45_001, createdAt: createdAt
         )
         let preview = directory.appendingPathComponent("attempt-0.mp4")
-        try Data("stale synthetic preview".utf8).write(to: preview)
-        try setModificationDate(old, at: directory)
+        try Data("fresh interrupted synthetic preview".utf8).write(to: preview)
         let source = fixture.appendingPathComponent("source.mov")
         let sourceBytes = Data("untouched source".utf8)
         try sourceBytes.write(to: source)
@@ -92,52 +91,62 @@ final class VideoPreviewLifecycleTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: source), sourceBytes)
     }
 
-    func testLaunchRecoveryPreservesFreshAndActivePreviews() throws {
+    func testLaunchRecoveryPreservesActiveAndRemovesFreshInactivePreview() throws {
         let parent = try makeRoot()
         defer { try? FileManager.default.removeItem(at: parent) }
 
         let now = Date(timeIntervalSince1970: 1_800_000_000)
-        let activeID = UUID()
+        let createdAt = now.addingTimeInterval(-60)
         let activePID: Int32 = 45_002
-        let activeDate = now.addingTimeInterval(-ShareReadyTempRecovery.retention - 60)
         let active = try VideoPreviewLease.makeDirectory(
-            in: parent, id: activeID, processIdentifier: activePID, createdAt: activeDate
+            in: parent, processIdentifier: activePID, createdAt: createdAt
         )
         try Data([1]).write(to: active.appendingPathComponent("attempt-0.mp4"))
-        try setModificationDate(activeDate, at: active)
 
-        let fresh = try VideoPreviewLease.makeDirectory(
-            in: parent, processIdentifier: 45_003, createdAt: now.addingTimeInterval(-60)
+        let inactive = try VideoPreviewLease.makeDirectory(
+            in: parent, processIdentifier: 45_003, createdAt: createdAt
         )
-        try Data([2]).write(to: fresh.appendingPathComponent("attempt-0.mp4"))
+        try Data([2]).write(to: inactive.appendingPathComponent("attempt-0.mp4"))
 
-        XCTAssertEqual(
-            ShareReadyTempRecovery.removeStale(in: parent, now: now, isProcessActive: { $0 == activePID }),
-            0
+        let removed = ShareReadyTempRecovery.removeStale(
+            in: parent,
+            now: now,
+            isProcessActive: { $0 == activePID }
         )
+
+        XCTAssertEqual(removed, 1)
         XCTAssertTrue(FileManager.default.fileExists(atPath: active.path))
-        XCTAssertTrue(FileManager.default.fileExists(atPath: fresh.path))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: inactive.path))
     }
 
-
-    func testLaunchRecoveryChecksRealProcessLiveness() throws {
+    func testLaunchRecoveryChecksRealProcessLivenessForFreshJobs() throws {
         let parent = try makeRoot()
         defer { try? FileManager.default.removeItem(at: parent) }
 
         let now = Date(timeIntervalSince1970: 1_800_000_000)
-        let old = now.addingTimeInterval(-ShareReadyTempRecovery.retention - 60)
+        let createdAt = now.addingTimeInterval(-60)
         let activePID = Int32(ProcessInfo.processInfo.processIdentifier)
-        let active = try VideoPreviewLease.makeDirectory(in: parent, processIdentifier: activePID, createdAt: old)
+        let active = try VideoPreviewLease.makeDirectory(in: parent, processIdentifier: activePID, createdAt: createdAt)
         try Data("active preview".utf8).write(to: active.appendingPathComponent("attempt-0.mp4"))
-        try setModificationDate(old, at: active)
 
-        let inactive = try VideoPreviewLease.makeDirectory(in: parent, processIdentifier: Int32.max, createdAt: old)
+        let inactive = try VideoPreviewLease.makeDirectory(in: parent, processIdentifier: Int32.max, createdAt: createdAt)
         try Data("orphaned preview".utf8).write(to: inactive.appendingPathComponent("attempt-0.mp4"))
-        try setModificationDate(old, at: inactive)
 
         XCTAssertEqual(ShareReadyTempRecovery.removeStale(in: parent, now: now), 1)
         XCTAssertTrue(FileManager.default.fileExists(atPath: active.path))
         XCTAssertFalse(FileManager.default.fileExists(atPath: inactive.path))
+    }
+
+    func testRecoveryNoticeIsShownOnlyWhenAnInterruptedPreviewWasRemoved() {
+        XCTAssertNil(ShareReadyRecoveryNotice.message(for: 0))
+        XCTAssertEqual(
+            ShareReadyRecoveryNotice.message(for: 1),
+            "A temporary video preview from a previous session was removed. Your original video is unchanged; compress again to create a new preview."
+        )
+        XCTAssertEqual(
+            ShareReadyRecoveryNotice.message(for: 2),
+            "2 temporary video previews from previous sessions were removed. Your originals are unchanged; compress again to create new previews."
+        )
     }
 
     func testLaunchRecoveryPreservesUnknownFilesAndSymlinkOutputs() throws {
@@ -146,12 +155,11 @@ final class VideoPreviewLifecycleTests: XCTestCase {
         let parent = fixture.appendingPathComponent("preview-root", isDirectory: true)
         try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: false)
         let now = Date(timeIntervalSince1970: 1_800_000_000)
-        let old = now.addingTimeInterval(-ShareReadyTempRecovery.retention - 60)
+        let old = now.addingTimeInterval(-60)
 
         let unknown = try VideoPreviewLease.makeDirectory(in: parent, createdAt: old)
         let unexpected = unknown.appendingPathComponent("keep.txt")
         try Data("keep".utf8).write(to: unexpected)
-        try setModificationDate(old, at: unknown)
 
         let symlinkJob = try VideoPreviewLease.makeDirectory(in: parent, createdAt: old)
         let target = fixture.appendingPathComponent("source.mov")
@@ -159,7 +167,6 @@ final class VideoPreviewLifecycleTests: XCTestCase {
         try sourceBytes.write(to: target)
         let output = symlinkJob.appendingPathComponent("attempt-0.mp4")
         try FileManager.default.createSymbolicLink(at: output, withDestinationURL: target)
-        try setModificationDate(old, at: symlinkJob)
 
         XCTAssertEqual(ShareReadyTempRecovery.removeStale(in: parent, now: now, isProcessActive: { _ in false }), 0)
         XCTAssertEqual(try Data(contentsOf: unexpected), Data("keep".utf8))
@@ -176,18 +183,16 @@ final class VideoPreviewLifecycleTests: XCTestCase {
         try FileManager.default.createDirectory(at: outside, withIntermediateDirectories: false)
 
         let now = Date(timeIntervalSince1970: 1_800_000_000)
-        let old = now.addingTimeInterval(-ShareReadyTempRecovery.retention - 60)
+        let old = now.addingTimeInterval(-60)
         let id = UUID()
         let candidate = try VideoPreviewLease.makeDirectory(in: parent, id: id, processIdentifier: 45_004, createdAt: old)
         let candidateOutput = candidate.appendingPathComponent("attempt-0.mp4")
         try Data("stale preview".utf8).write(to: candidateOutput)
-        try setModificationDate(old, at: candidate)
 
         let target = try VideoPreviewLease.makeDirectory(in: outside, id: id, processIdentifier: 45_005, createdAt: old)
         let targetOutput = target.appendingPathComponent("attempt-0.mp4")
         let targetBytes = Data("unrelated target".utf8)
         try targetBytes.write(to: targetOutput)
-        try setModificationDate(old, at: target)
 
         let displaced = fixture.appendingPathComponent("displaced-preview", isDirectory: true)
         let candidatePath = parent.appendingPathComponent("ShareReady-\(id.uuidString)", isDirectory: true)
@@ -386,10 +391,6 @@ final class VideoPreviewLifecycleTests: XCTestCase {
         )
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
         return root
-    }
-
-    private func setModificationDate(_ date: Date, at url: URL) throws {
-        try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: url.path)
     }
 
 }
