@@ -585,3 +585,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - ShareReady XCTest passed 18/18 (15 lifecycle); shared Swift passed 34/34; standalone Debug build and strict local ad-hoc signature passed. App executable SHA-256: 3bdc43cb4e1096094c30575d89da362e09b0321400fabe312aec8dfc057948c4.
 - No actual app process was force-quit/relaunched, no notice was viewed in a native session, and no release gate passed. The disposable-user QA requirement remains; G03 and the same-user AVFoundation URL-write race stay open.
 - Next: validate force-quit/relaunch and the notice in a disposable QA user; do not use customer media.
+
+### 2026-12-07 23:50 +07:00 — Claim ScreenText multilingual OCR slice
+- Existing ScreenText tests cover high-contrast English and EXIF orientation only. The language picker advertises vi-VN, but a local Vision supported-language read returned vi-VT; the production code rejects any picker value absent from that exact supported list. This is a source/runtime mismatch for Vietnamese on this host.
+- Claimed ST-CORE-03 to map the picker to Vision's runtime-supported identifiers and measure synthetic CER per advertised locale using generated images only. Real-world screenshot accuracy remains unknown.
+- Next: add a dynamic supported-language list, correct Vietnamese, then run the focused and full ScreenText XCTest suites, shared Swift tests and Debug build. Keep G14 and UI/accessibility gates open.
