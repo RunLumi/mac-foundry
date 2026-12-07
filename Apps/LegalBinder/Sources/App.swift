@@ -22,7 +22,7 @@ struct BinderCommands: Commands {
 
     var body: some Commands {
         CommandGroup(after: .newItem) {
-            Button("Add Exhibits…") { addExhibits?() }.keyboardShortcut("o")
+            Button("Add Exhibits…") { addExhibits?() }.keyboardShortcut("o").disabled(model.busy)
         }
         CommandMenu("Binder") {
             Button("Move Exhibit Up") { model.moveSelected(by: -1) }

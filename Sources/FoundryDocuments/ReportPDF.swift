@@ -2,13 +2,14 @@ import Foundation
 import CoreGraphics
 import CoreText
 
-public enum ReportError: Error, LocalizedError {
-    case cannotCreate, invalidInput, tooManyPages
+public enum ReportError: Error, LocalizedError, Equatable {
+    case cannotCreate, invalidInput, tooManyPages, sourceChanged
     public var errorDescription: String? {
         switch self {
         case .cannotCreate: "Could not create PDF."
         case .invalidInput: "Invalid or unsupported input."
         case .tooManyPages: "This preview supports at most 500 pages."
+        case .sourceChanged: "A source PDF changed after review. Scan it again before building."
         }
     }
 }

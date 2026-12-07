@@ -162,9 +162,40 @@ private func digest(_ url: URL) throws -> String { SHA256.hash(data: try Data(co
     let (folder, urls) = try SyntheticExhibits.folder(specs)
     defer { try? FileManager.default.removeItem(at: folder) }
     let doc = try #require(PDFDocument(data: try await ExhibitEngine().build(urls, prefix: "P", start: 1)))
-    #expect(doc.pageCount == 42)
-    #expect(text(doc, 1).contains("Exhibit AN") && text(doc, 1).contains("P000040"))
-    #expect(text(doc, 2).contains("P000001"))
+    #expect(doc.pageCount == 43)
+    #expect(text(doc, 2).contains("Exhibit AN") && text(doc, 2).contains("P000040"))
+    #expect(text(doc, 3).contains("P000001"))
+}
+
+@Test func longIndexLabelsFitAndReviewRejectsChangedSource() async throws {
+    let longName = "Wide " + String(repeating: "W", count: 120)
+    let (folder, urls) = try SyntheticExhibits.folder([
+        SyntheticExhibits.Spec(name: longName, pages: [SyntheticExhibits.letter])
+    ])
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let engine = ExhibitEngine()
+    let reviewed = try await engine.scan(urls)
+    let prefix = String(repeating: "W", count: 24)
+    let data = try await engine.build(urls, prefix: prefix, start: 999_499, reviewedScans: reviewed)
+    if let output = ProcessInfo.processInfo.environment["FOUNDRY_LONG_INDEX_OUTPUT"] {
+        try data.write(to: URL(fileURLWithPath: output), options: .atomic)
+    }
+    let doc = try #require(PDFDocument(data: data))
+    #expect(doc.pageCount == 2)
+    let index = text(doc, 0)
+    #expect(index.contains("Exhibit A"))
+    #expect(index.contains("…"))
+    #expect(index.contains(BatesNumber.format(prefix: prefix, number: 999_499)))
+    #expect(index.contains("1 page"))
+
+    let (replacementFolder, replacementURLs) = try SyntheticExhibits.folder([
+        SyntheticExhibits.Spec(name: longName, pages: [SyntheticExhibits.letter, SyntheticExhibits.letter])
+    ])
+    defer { try? FileManager.default.removeItem(at: replacementFolder) }
+    try Data(contentsOf: replacementURLs[0]).write(to: urls[0], options: .atomic)
+    await #expect(throws: ReportError.sourceChanged) {
+        _ = try await engine.build(urls, prefix: prefix, start: 999_499, reviewedScans: reviewed)
+    }
 }
 
 @Test func rejectsInvalidPrefixAndStart() async throws {

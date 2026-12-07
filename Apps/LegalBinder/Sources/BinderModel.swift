@@ -36,6 +36,7 @@ struct Finding: Identifiable, Equatable {
     var output: ExportDocument?
     var exporting = false
     private var work: Task<Void, Never>?
+    private var inputGeneration: UInt64 = 0
     private let engine = ExhibitEngine()
 
     var scanned: Bool { !exhibits.isEmpty && exhibits.allSatisfy { $0.scan != nil } }
@@ -60,14 +61,17 @@ struct Finding: Identifiable, Equatable {
     var canBuild: Bool { scanned && openFindings == 0 && acknowledged && prefixValid && (1...999_499).contains(start) && !busy }
 
     func add(_ urls: [URL]) {
+        guard !busy else { return }
         let known = Set(exhibits.map(\.url.standardizedFileURL))
         let fresh = urls.filter { $0.pathExtension.lowercased() == "pdf" && !known.contains($0.standardizedFileURL) }
+        guard !fresh.isEmpty else { return }
         exhibits += fresh.map { Exhibit(url: $0, granted: $0.startAccessingSecurityScopedResource()) }
         if selection == nil { selection = exhibits.first?.id }
         invalidate()
     }
 
     func remove(_ ids: Set<UUID>) {
+        guard !busy, exhibits.contains(where: { ids.contains($0.id) }) else { return }
         for exhibit in exhibits where ids.contains(exhibit.id) && exhibit.granted {
             exhibit.url.stopAccessingSecurityScopedResource()
         }
@@ -77,15 +81,19 @@ struct Finding: Identifiable, Equatable {
     }
 
     func move(from source: IndexSet, to destination: Int) {
+        guard !busy else { return }
         exhibits.move(fromOffsets: source, toOffset: destination)
+        inputGeneration &+= 1
         invalidateOutput()
     }
 
     func moveSelected(by offset: Int) {
+        guard !busy else { return }
         guard let index = exhibits.firstIndex(where: { $0.id == selection }) else { return }
         let target = index + offset
         guard exhibits.indices.contains(target) else { return }
         exhibits.swapAt(index, target)
+        inputGeneration &+= 1
         invalidateOutput()
     }
 
@@ -103,6 +111,7 @@ struct Finding: Identifiable, Equatable {
     }
 
     func toggleReviewed(_ finding: Finding) {
+        guard !busy else { return }
         if reviewed.contains(finding.id) { reviewed.remove(finding.id) } else { reviewed.insert(finding.id) }
     }
 
@@ -110,12 +119,14 @@ struct Finding: Identifiable, Equatable {
 
     /// Scanning resets every review disposition: a new scan is new evidence.
     func scan() {
+        guard !busy, !exhibits.isEmpty else { return }
         invalidate(); busy = true
-        let urls = exhibits.map(\.url), ids = exhibits.map(\.id)
+        let urls = exhibits.map(\.url), ids = exhibits.map(\.id), generation = inputGeneration
         work = Task {
             defer { busy = false }
             do {
                 let scans = try await engine.scan(urls)
+                guard inputGeneration == generation else { return }
                 for (id, scan) in zip(ids, scans) {
                     if let index = exhibits.firstIndex(where: { $0.id == id }) { exhibits[index].scan = scan }
                 }
@@ -128,21 +139,29 @@ struct Finding: Identifiable, Equatable {
         guard canBuild else { return }
         busy = true
         let urls = exhibits.map(\.url), p = prefix, n = start, o = options
+        let scans = exhibits.compactMap(\.scan), generation = inputGeneration
+        guard scans.count == urls.count else { busy = false; return }
+        output = nil
         work = Task {
             defer { busy = false }
             do {
-                let data = try await engine.build(urls, prefix: p, start: n, options: o)
+                let data = try await engine.build(urls, prefix: p, start: n, options: o, reviewedScans: scans)
                 try Task.checkCancellation()
+                guard inputGeneration == generation else { return }
                 output = ExportDocument(data: data)
                 exporting = true
             } catch is CancellationError {
-            } catch { self.error = error.localizedDescription }
+            } catch {
+                invalidate()
+                self.error = error.localizedDescription
+            }
         }
     }
 
     func invalidateOutput() { output = nil }
 
     private func invalidate() {
+        inputGeneration &+= 1
         for index in exhibits.indices { exhibits[index].scan = nil }
         reviewed = []; acknowledged = false; output = nil
     }
