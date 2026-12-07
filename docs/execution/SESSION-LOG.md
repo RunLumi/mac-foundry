@@ -572,3 +572,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Shared swift test --disable-sandbox --manifest-cache=local --scratch-path /private/tmp/mac-foundry-phototidy-trash-run/shared-swift-scratch passed 34/34 with host access. The restrictive CLI run failed the image-type cases because its UTType registry lookup returned dynamic types; an elevated probe returned the expected public PNG/image types. Shared code was unchanged.
 - The standalone Debug app build passed; its main executable hash is ced97e647feddbdfc5d0ae288601feed68838fa5234a50b14eff9bcecb30684f. Strict bundle verification passed with local ad-hoc signing only. The app was not visually reviewed or launched through the confirmation UI.
 - All hard release gates remain unknown. Next: validate PhotoTidy confirmation/cancel and Finder restore presentation in native UI, or select the next unblocked app gate; do not use customer photos.
+
+### 2026-12-07 23:27 +07:00 — Claim ShareReady interrupted-preview notice
+- Current ShareReady startup calls stale cleanup but ignores its removal count. The safety checks validate owner marker, directory identity, known files and inactive PID, but a valid fresh inactive job remains silently for 24 hours.
+- Claimed SR-CORE-05 to remove validated inactive jobs on the next app launch and show a persisted, dismissible notice that the preview was discarded and source files are unchanged. Keep active, malformed, symlinked and unrelated directories.
+- No real app process was force-quit in this task; the native QA contract requires a disposable QA user/Mac, and the current session is not one. G03 remains unknown.
+- Next: remove the age-only retention gate, add visible recovery state and focused synthetic tests, then run ShareReady XCTest, shared Swift tests and app build.
