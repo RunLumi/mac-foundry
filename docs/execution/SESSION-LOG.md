@@ -208,6 +208,17 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Next executable action: obtain a disposable QA user/Mac or approved isolated runtime, then run native test cases and inspect .xcresult artifacts. Reconcile the local WIP to remote c06ea4f before any push.
 - Handoff / rollback: all generated result bundles are under /private/tmp; only ignored XcodeGen project artifacts were created inside the PR worktree. No source changes were made by this validation.
 
+### 2026-12-08 00:55 +07:00 — MAS-SIGNING-01 / synthetic installer signature verified
+- Agent / owner: Codex lead.
+- Starting state: checkpoint branch a64fa9a; PR #5 remote head c06ea4f remains open/draft with no check runs.
+- Objective: verify the recovered Mac Installer Distribution identity can sign a package without installing or uploading it.
+- Completed: pkgbuild wrote /private/tmp/mac-foundry-installer-tty/MacFoundrySigningCheck.pkg using the existing Mac Installer Distribution identity. pkgutil --check-signature returned success and showed the expected installer certificate and Apple WWDR/root chain. Package SHA-256: c2af4c030c30bf5633966be7a6a927de2ae150a5e2dfca1beedb3a1ea4a0eed2.
+- Actual validation: the TTY pkgbuild session ended; a follow-up process check found no pkgbuild/pkgutil process. The SecurityAgent window was no longer present. No app was signed, installed, uploaded, or submitted.
+- Status changes: MAS-SIGNING-01 advanced to V for local signing asset setup. No app hard gate was promoted; release readiness remains 0/10.
+- Limits: this was a synthetic payload, not a Mac Foundry app package. It proves the installer identity can sign a package; it does not prove app entitlements, embedded provisioning, runtime behavior, or App Store acceptance.
+- Next executable action: continue per-app exact-build signed QA only after the relevant UI/runtime and listing gates pass. Keep the upload guard in force.
+- Handoff / rollback: synthetic package remains in /private/tmp; local keys and profiles remain ignored under key-backup. Preserve unrelated dirty app work; no push or submission.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome
