@@ -22,7 +22,8 @@ public enum DebugSnapshot {
             let folder = URL(fileURLWithPath: dir, isDirectory: true)
             try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             for window in NSApp.windows where window.isVisible { write(window, to: folder) }
-            NSApp.terminate(nil)
+            // terminate(nil) is refused while a sheet is open; a snapshot run must always end.
+            exit(0)
         }
     }
 

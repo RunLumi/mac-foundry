@@ -1,0 +1,76 @@
+import SwiftUI
+import FoundryInvoice
+
+/// Left column: clients with their unbilled hours and an estimate at card rates (before rounding).
+struct ClientColumn: View {
+    @Bindable var model: BillableModel
+
+    var body: some View {
+        List(selection: Binding(get: { model.selectedClient }, set: { model.select($0) })) {
+            if let imported = model.imported {
+                Section {
+                    ForEach(model.clients) { client in
+                        ClientRow(client: client, currency: model.currency).tag(client.name)
+                    }
+                } header: {
+                    Text("Unbilled").font(Ledger.columnLabel)
+                } footer: {
+                    Text("\(model.sourceName) · \(imported.entries.count) entries. Amounts are estimates at card rates before rounding.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            if !model.store.ledger.isEmpty {
+                Section {
+                    ForEach(model.store.ledger.suffix(8).reversed()) { issued in
+                        IssuedRow(issued: issued)
+                    }
+                } header: {
+                    Text("Issued (\(model.store.ledger.count))").font(Ledger.columnLabel)
+                }
+                .selectionDisabled()
+            }
+        }
+        .overlay {
+            if model.imported == nil && model.store.ledger.isEmpty {
+                Text("No clients yet").foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+private struct ClientRow: View {
+    let client: BillableModel.ClientSummary
+    let currency: CurrencyFormat
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(client.name).lineLimit(2)
+            HStack {
+                Text(Ledger.hours(client.unbilledSeconds) + " h").font(Ledger.smallFigure)
+                Spacer()
+                Text(currency.format(client.unbilledAmount)).font(Ledger.smallFigure)
+            }
+            .foregroundStyle(.secondary)
+            if client.billedEntries > 0 {
+                Label("\(client.billedEntries) already billed", systemImage: "checkmark.seal")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 2)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(client.name), \(Ledger.hours(client.unbilledSeconds)) hours unbilled, about \(currency.format(client.unbilledAmount))")
+    }
+}
+
+private struct IssuedRow: View {
+    let issued: IssuedInvoice
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(issued.number).font(Ledger.smallFigure)
+            Text("\(issued.client) · \(DecimalMath.plain(issued.total)) \(issued.currencyCode) · \(issued.issueDate.iso)")
+                .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}

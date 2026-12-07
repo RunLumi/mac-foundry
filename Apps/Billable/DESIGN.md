@@ -1,0 +1,73 @@
+# Billable design — The Ledger Desk
+
+Inherits the [Mac Foundry design standard](../../DESIGN.md) and [security contract](../../docs/SECURITY.md). This brief describes the intended experience and what this build implements. It does not certify visual or runtime quality: no screenshots, VoiceOver or keyboard passes have been recorded yet (see RELEASE-EVIDENCE.md).
+
+## Identity brief
+
+- **User and moment:** a consultant at month end, with a tracker export in Downloads, a client waiting for an invoice, and a worry about billing the same hours twice or rounding wrongly.
+- **Job:** time entries → one correct, numbered invoice PDF, plus a ledger record of what was billed.
+- **Emotional promise:** exact, accountable, unhurried.
+- **Working metaphor:** an accountant's ledger desk. Clients are the accounts, entries are the journal, and the invoice is the page being written up and totalled.
+- **Signature interaction:** the **billed-entry check**. Every entry carries a fingerprint; entries already on an issued invoice are flagged in the journal ("Billed on INV-2026-003") and on the live invoice, and issuing them again needs an explicit tick. Re-importing last month's export can't silently double-bill.
+- **Anti-reference:** a SaaS revenue dashboard (KPI cards, charts, gradients); a time-tracker timer UI; a generic invoice template gallery.
+- **Archetype:** a document workbench crossed with a library. Source list → journal table → live invoice inspector.
+
+## Layout
+
+```
+[ Import ] [ Issue Invoice ⌘↩ ]
+┌──────────────┬────────────────────────────────┬──────────────────────┐
+│ UNBILLED     │ From [date]  To [date]          │ Rounding · Lines ·   │
+│ Northwind    │ ☑ Nov 3  Website  Wireframes 1:30│ Discount · Tax       │
+│  12:30 h $1.5k│ ☐ Nov 4  Audit    Review   0:45 │ ───────────────────  │
+│ Bluebird     │   ⚠ Billed on INV-2026-002      │ Invoice   next: INV… │
+│ ISSUED (3)   │ 14 of 16 entries · 21:15 h      │ lines … hours rate amt│
+│ INV-2026-003 │                                  │ Subtotal / Tax       │
+│              │                                  │ Total due ══════     │
+└──────────────┴────────────────────────────────┴──────────────────────┘
+[ status: 58 of 60 rows imported · 1 non-billable skipped · 1 could not be read ]
+```
+
+Default window 1280 × 780; minimum 980 × 560. Native `NavigationSplitView` with resizable columns, a native `Table` for entries, and a single-window app (one store, one ledger).
+
+## Visual fingerprint
+
+- **Ledger paper:** warm cream content surfaces (dark: deep green-black), not white cards.
+- **Green ruling:** hairline green rules between invoice lines; an ink-green rule above the total and the accountant's **double rule under the total due**, in both the app and the PDF.
+- **Type pairing:** serif (New York, the system serif) for headings and the total; the system sans for text; **tabular (monospaced) digits for every figure** (hours, rates, amounts, invoice numbers) so columns align.
+- **Accent:** ledger green, light #2F5D4A / dark #8CC7A8, used for headings, the total and the issued state. It is never used for warnings; already-billed and problem states use the system orange plus a symbol and text.
+- **Icon (not yet made):** a ruled ledger page with a double-underlined total. Three silhouettes must be explored per root DESIGN.md §14.
+
+## Commands
+
+| Command | Shortcut |
+|---|---|
+| Import Time Export… | ⌘O (also drag a CSV onto the window) |
+| Issue Invoice… | ⌘↩ |
+| Export Lines as CSV… / Export JSON Snapshot… | Invoice menu (after an invoice is issued) |
+| Settings | ⌘, |
+| Save Settings | ⌘S in Settings |
+
+## States
+
+| State | Behavior |
+|---|---|
+| First launch | Centre invitation: "Bring the time export you already have", with a picker button and drop target. No account, no tutorial. |
+| Reading | Status line progress with Cancel; the file is read off the main thread. |
+| Mapping | Sheet listing roles and the detected preset (marked best-effort), a date-order picker with the ambiguity report, and every problem row. Import is disabled while required columns are missing. |
+| Ready | Live invoice with rounding difference, rate source per line and zero-rate notices. |
+| Review needed | Already-billed entries flagged in orange; issue requires a confirmation toggle. |
+| Issuing | Sheet with number preview, issue and due dates, client address and total. |
+| Success | Status line names the invoice, total and saved file; Lines CSV / JSON Snapshot exports appear. |
+| Cancelled save | "Not issued … number was not used"; ledger unchanged. |
+| Store unreadable | Orange status: "Ledger not saved"; saving is blocked so the damaged file is preserved. |
+
+## Accessibility
+
+Native controls throughout. Include checkboxes are labelled with the entry description and date, and invoice lines read as one element ("Website: 2.25 hours at $120.00, $270.00"). Warnings use symbol + text, not color alone. **Not yet verified** with VoiceOver, Full Keyboard Access, Increase Contrast or contrast measurement.
+
+## Honest notices (always visible)
+
+- Not tax or legal advice; check invoice requirements in your jurisdiction.
+- Billable does not track time.
+- Files are read locally; nothing is uploaded. No network code.

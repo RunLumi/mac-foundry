@@ -1,0 +1,124 @@
+import SwiftUI
+import UniformTypeIdentifiers
+import FoundryInvoice
+
+/// Draft, issue and export. The draft is recomputed from current controls on every read, so the
+/// preview can never show figures that differ from what "Issue invoice" would produce.
+extension BillableModel {
+    var request: Result<InvoiceRequest, Error> {
+        Result {
+            guard let client = selectedClient else { throw InvoiceError.noEntries(client: "the selected client") }
+            return InvoiceRequest(client: client, period: period, grouping: grouping, rounding: rounding,
+                                  useCSVRates: useCSVRates, excluded: excluded, discount: try discount(),
+                                  tax: try tax(), currency: currency)
+        }
+    }
+
+    var draft: Result<InvoiceDraft, Error> {
+        request.flatMap { request in
+            Result { try InvoiceBuilder.build(entries: imported?.entries ?? [], request: request, rates: store.rates) }
+        }
+    }
+
+    var doubleBilling: DoubleBillingCheck? {
+        guard case .success(let draft) = draft else { return nil }
+        return store.check(draft)
+    }
+
+    private func discount() throws -> Discount? {
+        guard discountKind != .none else { return nil }
+        guard case .success(let value) = DecimalParser.parse(discountText, allowCurrency: discountKind == .fixed) else {
+            throw InvoiceError.invalidDiscount("\"\(discountText)\" is not a number")
+        }
+        return discountKind == .percent ? .percent(value) : .fixed(value)
+    }
+
+    private func tax() throws -> TaxLine? {
+        guard taxEnabled else { return nil }
+        guard case .success(let value) = DecimalParser.parse(taxPercentText) else {
+            throw InvoiceError.invalidTax("\"\(taxPercentText)\" is not a percentage")
+        }
+        return TaxLine(label: taxLabel, percent: value)
+    }
+
+    /// The number the next invoice will get (shown before issuing; assigned only on save).
+    func previewNumber(on day: DayDate) -> String {
+        (try? store.nextNumber(on: day)) ?? "invalid pattern — fix it in Settings"
+    }
+
+    // MARK: Issue
+
+    /// Numbers the draft and asks where to save the PDF. Nothing enters the ledger until the PDF is saved.
+    func issue(on day: DayDate, clientAddress: String, acknowledgeRebilling: Bool) {
+        dismissedItem = nil
+        if let storeProblem {
+            error = "Invoices cannot be issued while the saved ledger is unreadable (\(storeProblem)). Nothing was issued."
+            return
+        }
+        do {
+            let draft = try draft.get()
+            let invoice = try store.prepareInvoice(draft, issueDate: day, clientAddress: clientAddress,
+                                                   acknowledgeRebilling: acknowledgeRebilling)
+            let pdf = try InvoicePDF.render(invoice, paper: store.preferences.paperSize)
+            exportItem = ExportItem(kind: .invoicePDF(invoice), data: pdf, type: .pdf,
+                                    fileName: "\(invoice.number) \(Self.safe(invoice.clientName)).pdf")
+            issuing = false
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    func exportLines() {
+        guard let invoice = lastIssued else { return }
+        exportItem = ExportItem(kind: .linesCSV, data: InvoiceCSV.data(invoice), type: .commaSeparatedText,
+                                fileName: "\(invoice.number) lines.csv")
+    }
+
+    func exportSnapshot() {
+        guard let invoice = lastIssued else { return }
+        do {
+            let data = try InvoiceSnapshot(invoice: invoice, rates: store.rates).encoded()
+            exportItem = ExportItem(kind: .snapshotJSON, data: data, type: .json, fileName: "\(invoice.number) snapshot.json")
+        } catch { self.error = error.localizedDescription }
+    }
+
+    /// Called by the save panel. Only a saved invoice PDF records the invoice in the ledger.
+    /// The save panel reports a save through `finishExport`; a cancel may only close the panel.
+    /// Either order is handled: a late success for a dismissed item still records the invoice.
+    func finishExport(_ result: Result<URL, Error>) {
+        guard let item = exportItem ?? dismissedItem else { return }
+        exportItem = nil
+        dismissedItem = nil
+        switch (item.kind, result) {
+        case (.invoicePDF(let invoice), .success(let url)):
+            do {
+                try commit(try store.recording(invoice))
+                lastIssued = invoice
+                excluded.formUnion(invoice.draft.entries.map(\.id))
+                message = "\(invoice.number) issued for \(invoice.currency.format(invoice.totals.total)) and saved as \(url.lastPathComponent)."
+            } catch {
+                self.error = "The PDF was saved as \(url.lastPathComponent), but the ledger could not be updated: "
+                    + "\(error.localizedDescription) Treat \(invoice.number) as not recorded."
+            }
+        case (.invoicePDF(let invoice), .failure):
+            message = "Not issued: the PDF was not saved. \(invoice.number) was not used."
+        case (_, .success(let url)):
+            message = "Saved \(url.lastPathComponent)."
+        case (_, .failure(let failure)):
+            if (failure as? CocoaError)?.code != .userCancelled { self.error = failure.localizedDescription }
+        }
+    }
+
+    func exporterDismissed() {
+        guard let item = exportItem else { return }
+        dismissedItem = item
+        exportItem = nil
+        if case .invoicePDF(let invoice) = item.kind {
+            message = "Not issued unless the PDF was saved. \(invoice.number) is used only after a save."
+        }
+    }
+
+    static func safe(_ name: String) -> String {
+        String(name.map { "/:\\".contains($0) ? "-" : $0 }.prefix(60))
+    }
+}
