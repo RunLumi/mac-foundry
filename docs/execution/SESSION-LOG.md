@@ -736,3 +736,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - The PR remains open/draft/clean with zero check runs and statuses as read at 04:55. The GitHub API base (`582578e`) still differs from fetched `origin/main` (`8e6677d`). This local merge was not pushed; no app was signed, uploaded, submitted or released.
 - The ASC price-point result remains remote-recorded evidence only. No pricing choice or schedule change was made. Newer local compile-only overlays remain linked to source tree `256a5a8`; no UI assertions ran.
 - Next: select an independently actionable product-verification task from the canonical ledger and continue without pushing PR #5.
+
+### 2026-12-08 05:01 +07:00 — Claim PhotoTidy Xcode unit verification
+- B-32 remains actionable: the local `PhotoTidyCleanup` ImageIO fix has 10 passing task-local tests, but the `NSFileCoordinator` case failed with Cocoa error 256 in the standalone harness. The full Xcode unit target has not been run against that fix.
+- `qa/README.md` reserves `scripts/qa.py native ... --action test` for serial runs on a disposable QA user/Mac because it launches UI automation. `Apps/PhotoTidy/project.yml` separately defines a `PhotoTidyTests` unit target. This task will run only that unit target with generated synthetic files, temporary project/DerivedData/package cache under `/private/tmp`, and no `PHOTOTIDY_REAL_TRASH_TEST` flag.
+- Acceptance: the complete Xcode unit suite passes, including the system coordinator with the test-directory mover; otherwise retain the exact failure and continue with another unblocked task. No customer files, system Trash, UI automation, signing, upload or publication.
+- Next: generate an isolated Xcode project and run only `PhotoTidyTests` at the current local source tree.
