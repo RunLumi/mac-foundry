@@ -119,6 +119,27 @@ final class VideoPreviewLifecycleTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: fresh.path))
     }
 
+
+    func testLaunchRecoveryChecksRealProcessLiveness() throws {
+        let parent = try makeRoot()
+        defer { try? FileManager.default.removeItem(at: parent) }
+
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let old = now.addingTimeInterval(-ShareReadyTempRecovery.retention - 60)
+        let activePID = Int32(ProcessInfo.processInfo.processIdentifier)
+        let active = try VideoPreviewLease.makeDirectory(in: parent, processIdentifier: activePID, createdAt: old)
+        try Data("active preview".utf8).write(to: active.appendingPathComponent("attempt-0.mp4"))
+        try setModificationDate(old, at: active)
+
+        let inactive = try VideoPreviewLease.makeDirectory(in: parent, processIdentifier: Int32.max, createdAt: old)
+        try Data("orphaned preview".utf8).write(to: inactive.appendingPathComponent("attempt-0.mp4"))
+        try setModificationDate(old, at: inactive)
+
+        XCTAssertEqual(ShareReadyTempRecovery.removeStale(in: parent, now: now), 1)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: active.path))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: inactive.path))
+    }
+
     func testLaunchRecoveryPreservesUnknownFilesAndSymlinkOutputs() throws {
         let fixture = try makeRoot()
         defer { try? FileManager.default.removeItem(at: fixture) }
