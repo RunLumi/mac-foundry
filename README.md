@@ -11,6 +11,20 @@ python3 scripts/strategy.py check
 python3 scripts/strategy.py economics --price 29.99 --cpc 0.60 --cvr 0.04
 ```
 
+### Top five demo builds ([decision 0002](strategy/decisions/0002-build-top-five-before-gate.md))
+
+The five shortlisted niches each have a working, tested demo build. None is released or validated by paying customers; the production gate still controls launch.
+
+| App | Niche | Engine | Job |
+|---|---|---|---|
+| [Legal Binder](Apps/LegalBinder/PRODUCT.md) | `bates-exhibit-binder` | FoundryDocuments | Folder of PDFs → Bates-numbered, labelled, indexed, bookmarked exhibit binder |
+| [Redline](Apps/Redline/PRODUCT.md) | `document-compare` | FoundryCompare | Two contract versions (PDF, Word, text) → local word-level redline PDF |
+| [Form Merge](Apps/FormMerge/PRODUCT.md) | `pdf-mail-merge` | FoundryMerge | Fillable PDF + spreadsheet → one filled PDF per row |
+| [Billable](Apps/Billable/PRODUCT.md) | `time-to-invoice` | FoundryInvoice | Time-tracker CSV export → invoice PDF, with double-billing warnings |
+| [Typecase](Apps/Typecase/PRODUCT.md) | `font-management` | FoundryFonts | Font library, per-project activation and licence coverage reports |
+
+Each app's `RELEASE-EVIDENCE.md` records exactly what was tested and what was not.
+
 ## Quick start
 
 Requirements: Apple Silicon Mac (Intel support is per product), latest stable Xcode compatible with your Mac, Python 3, and XcodeGen (`brew install xcodegen`). The compatibility baseline is macOS 15 and Swift 6 language mode, not a claim about the latest SDK version.

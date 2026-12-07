@@ -1,0 +1,100 @@
+import SwiftUI
+import FoundryInvoice
+
+/// The live invoice as a ledger page: ruled lines, tabular figures, a single rule above the
+/// totals and a double rule under the total due.
+struct LedgerSheet: View {
+    let model: BillableModel
+    let draft: InvoiceDraft
+    var currency: CurrencyFormat { draft.request.currency }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Invoice").font(Ledger.heading).foregroundStyle(Ledger.ink)
+                Spacer()
+                Text("next: \(model.previewNumber(on: DayDate(Date())))").font(Ledger.smallFigure).foregroundStyle(.secondary)
+            }
+            Text(draft.request.client).font(Ledger.subheading)
+            columnHeader
+            ForEach(draft.lines) { line in
+                LineRow(line: line, currency: currency)
+                LedgerRule()
+            }
+            totals
+            rounding
+            if let warning = model.doubleBilling?.warning {
+                Label(warning + " Issuing will ask you to confirm.", systemImage: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange).font(.callout)
+            }
+            ForEach(draft.notices, id: \.self) { notice in
+                Label(notice, systemImage: "exclamationmark.circle").font(.callout).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private var columnHeader: some View {
+        HStack {
+            Text("Description")
+            Spacer()
+            Text("Hours").frame(width: 56, alignment: .trailing)
+            Text("Rate").frame(width: 72, alignment: .trailing)
+            Text("Amount").frame(width: 88, alignment: .trailing)
+        }
+        .font(Ledger.columnLabel).foregroundStyle(.secondary)
+        .overlay(alignment: .bottom) { LedgerRule(color: Ledger.ink).offset(y: 4) }
+        .padding(.bottom, 4)
+        .accessibilityHidden(true)
+    }
+
+    private var totals: some View {
+        let t = draft.totals
+        return VStack(alignment: .trailing, spacing: 5) {
+            FigureRow(label: "Subtotal", value: currency.format(t.subtotal))
+            if t.discount > 0 { FigureRow(label: "Discount", value: "−" + currency.format(t.discount)) }
+            if let tax = draft.request.tax {
+                if t.discount > 0 { FigureRow(label: "Taxable amount", value: currency.format(t.taxable)) }
+                FigureRow(label: tax.title, value: currency.format(t.tax))
+            }
+            LedgerRule(color: Ledger.ink)
+            FigureRow(label: "Total due", value: currency.format(t.total), emphasized: true)
+            LedgerRule(double: true, color: Ledger.ink).frame(width: 140)
+        }
+        .padding(.leading, 60)
+    }
+
+    /// The rounding difference, always shown explicitly.
+    private var rounding: some View {
+        let t = draft.totals
+        return VStack(alignment: .leading, spacing: 3) {
+            Text(draft.request.rounding.summary)
+            Text("Tracked \(Ledger.hours(t.trackedSeconds)) h · billed \(Ledger.hours(t.billedSeconds)) h · "
+                 + "rounding \(Ledger.signedHours(t.roundingSeconds)) h = \(t.roundingAmount >= 0 ? "+" : "")\(currency.format(t.roundingAmount))")
+                .font(Ledger.smallFigure)
+        }
+        .font(.callout).foregroundStyle(.secondary)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct LineRow: View {
+    let line: InvoiceLine
+    let currency: CurrencyFormat
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text(line.title).lineLimit(3)
+                Text("\(line.detail) · \(line.rateSource.label)\(line.roundingSeconds != 0 ? " · rounding " + Ledger.signedHours(line.roundingSeconds) : "")")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 6)
+            Text(currency.formatHours(line.hours)).frame(width: 56, alignment: .trailing)
+            Text(currency.format(line.rate)).frame(width: 72, alignment: .trailing)
+            Text(currency.format(line.amount)).frame(width: 88, alignment: .trailing)
+        }
+        .font(Ledger.figure)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(line.title): \(currency.formatHours(line.hours)) hours at \(currency.format(line.rate)), \(currency.format(line.amount))")
+    }
+}

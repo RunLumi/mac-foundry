@@ -1,0 +1,52 @@
+import SwiftUI
+
+@main
+struct RedlineApp: App {
+    var body: some Scene {
+        WindowGroup("Redline") {
+            BenchView()
+                .frame(minWidth: 820, minHeight: 540)
+        }
+        .defaultSize(width: 1180, height: 760)
+        .commands { CompareCommands() }
+    }
+}
+
+extension FocusedValues {
+    @Entry var compareModel: CompareModel?
+}
+
+/// Menu routes for every bench action; toolbar buttons call the same model methods.
+struct CompareCommands: Commands {
+    @FocusedValue(\.compareModel) private var model
+
+    var body: some Commands {
+        CommandGroup(after: .newItem) {
+            Button("Choose Original…") { model?.importing = .original }
+                .keyboardShortcut("o", modifiers: .command)
+                .disabled(model?.isBusy ?? true)
+            Button("Choose Revised…") { model?.importing = .revised }
+                .keyboardShortcut("o", modifiers: [.command, .shift])
+                .disabled(model?.isBusy ?? true)
+        }
+        CommandMenu("Compare") {
+            Button("Compare") { model?.compare() }
+                .keyboardShortcut("r", modifiers: .command)
+                .disabled(!(model?.canCompare ?? false))
+            Divider()
+            Button("Previous Change") { model?.step(-1) }
+                .keyboardShortcut("[", modifiers: .command)
+                .disabled(!(model?.hasChanges ?? false))
+            Button("Next Change") { model?.step(1) }
+                .keyboardShortcut("]", modifiers: .command)
+                .disabled(!(model?.hasChanges ?? false))
+            Divider()
+            Button("Swap Original and Revised") { model?.swap() }
+                .disabled(model?.isBusy ?? true)
+            Divider()
+            Button("Export Redline PDF…") { model?.export() }
+                .keyboardShortcut("e", modifiers: .command)
+                .disabled(!(model?.canExport ?? false))
+        }
+    }
+}

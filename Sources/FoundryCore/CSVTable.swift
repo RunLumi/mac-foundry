@@ -105,13 +105,22 @@ public struct CSVTable: Sendable, Equatable {
         return ","
     }
 
-    /// Writes RFC 4180 CSV, quoting any field that needs it.
-    public static func encode(headers: [String], rows: [[String]]) -> String {
-        func quote(_ value: String) -> String {
+    /// Writes RFC 4180 CSV, quoting any field that needs it. Text that a spreadsheet would run as a
+    /// formula (leading `=`, `+`, `-`, `@`, tab or CR) gets a leading apostrophe; plain numbers such as
+    /// "-342.75" are left as they are.
+    public static func encode(headers: [String], rows: [[String]], neutralizeFormulas: Bool = true) -> String {
+        func quote(_ raw: String) -> String {
+            let value = neutralizeFormulas ? neutralized(raw) : raw
             guard value.contains(where: { $0 == "," || $0 == "\"" || $0 == "\n" || $0 == "\r" || $0 == "\r\n" }) else { return value }
             return "\"" + value.replacingOccurrences(of: "\"", with: "\"\"") + "\""
         }
         return ([headers] + rows).map { $0.map(quote).joined(separator: ",") }.joined(separator: "\r\n") + "\r\n"
+    }
+
+    static func neutralized(_ value: String) -> String {
+        guard let first = value.first, "=+-@\t\r".contains(first) else { return value }
+        if Double(value.trimmingCharacters(in: .whitespaces)) != nil { return value }
+        return "'" + value
     }
 }
 
