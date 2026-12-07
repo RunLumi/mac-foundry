@@ -512,3 +512,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Status: provisioning assets verified; PhotoTidy's actual signed archive remains unverified. All G01–G15 remain unknown, and no app has been uploaded or submitted.
 - Next: if approved, allow Xcode/codesign once in the macOS Keychain prompt, then verify the archive and embedded profile; if not approved, stop the local archive. Continue product-specific QA and store decisions before any upload.
 - Handoff: ignored credentials and profiles remain out of Git. Temporary project signing overrides and archive artifacts are under `/private/tmp`, not in the product source or PR.
+
+### 2026-12-08 02:18 +07:00 — Reconcile remote handoff while signing approval is pending
+- GitHub readback after the documentation push confirms PR #5 head `2130299915a549841fa867314dee95ace6bdba89`, open, draft and mergeable. This docs-only head is `[skip ci]`; there are no check runs on it. The latest source-bearing commit remains `4e56314db4186827ff2d60afadfab587ec98807a`.
+- The `4e56314` hosted smoke, evidence-validator and ledger jobs failed before any step; logs returned 404. Native UI and Maestro were skipped. Local exact-source shared tests and all 15 unsigned app builds passed.
+- A local PhotoTidy App Store archive reached `codesign` with the matching app identity and installed profile, then stalled while SecurityAgent ran. The native CUA surface cannot inspect the prompt. The required action-time approval to let `codesign` use the private key is pending; no app signature, upload or submission is claimed.
+- Next: wait for the user's one-time Keychain approval or stop the archive. Do not continue signing until the user responds.
