@@ -1,8 +1,8 @@
 # StageCue release evidence
 
-Build/commit: unknown
-OS, hardware and distribution: unknown
-Reviewer/date: unknown
+Build/commit: local source `77f9806a9e320f6d821db9573610f8ecb4ce85d1`, ad-hoc Debug only
+OS, hardware and distribution: Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52); no distribution build
+Evidence author/date: Codex, 2026-12-08; independent and domain review remain open
 
 Record a link or reproducible command and observed outcome for each gate in [release gates](../../docs/RELEASE-GATES.md). Unknown blocks commercial release.
 
@@ -62,3 +62,16 @@ Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/
 
 - App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.stagecue`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. Profile backup is stored locally at `key-backup/profiles/com.runlumi.stagecue.provisionprofile` with owner-only permissions; the folder is Git-ignored.
 - The matching private signing identity is not installed in this Mac's Keychain. **No G01–G15 hard gate is passed by profile creation; the app remains unsigned and unsubmitted.**
+
+## Selected-cue reorder and deterministic timer state — source `77f9806a9e320f6d821db9573610f8ecb4ce85d1` (2026-12-08)
+
+- Added explicit Move up/Move down controls for the selected cue. The model preserves selection through reordering and rejects moves while the timer runs. Time adjustments clamp safely even when integer arithmetic overflows. The product price hypothesis now matches the portfolio brief: US $9.99 lifetime; this is not a sale or validated willingness-to-pay result.
+- XcodeGen `xcodegen generate --spec project.yml` passed. The StageCue XCTest suite passed **3/3, zero failures, no skips** using generated cues and injected `ContinuousClock.Instant` values. The tests cover elapsed time, pause/resume/reset, overtime, adjustment bounds, selection after movement and reorder refusal while running. Result bundle: `/private/tmp/mac-foundry-stagecue-results/StageCue.xcresult`.
+- Shared `swift test --disable-sandbox --manifest-cache=local` passed **34/34**. Standalone Debug build passed with local ad-hoc signing (`CODE_SIGN_IDENTITY=-`). Strict bundle verification passed. Main executable SHA-256: `5b684c0cacc91ac3e9f70daf147c5579c27e92868cc801f52e5c6a64fbfc46bd`; artifact: `/private/tmp/mac-foundry-stagecue-derived/Build/Products/Debug/StageCue.app/Contents/MacOS/StageCue`.
+- Commands, run from `Apps/StageCue` where noted:
+  - `xcodegen generate --spec project.yml`
+  - `env TMPDIR=/private/tmp/mac-foundry-stagecue-derived/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-stagecue-derived/ModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-stagecue-derived/ModuleCache xcodebuild -project StageCue.xcodeproj -scheme StageCue -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-stagecue-derived -packageCachePath /private/tmp/mac-foundry-stagecue-derived/PackageCache -clonedSourcePackagesDirPath /private/tmp/mac-foundry-stagecue-derived/SourcePackages -resultBundlePath /private/tmp/mac-foundry-stagecue-results/StageCue.xcresult CODE_SIGN_IDENTITY=- test`
+  - `env TMPDIR=/private/tmp/mac-foundry-stagecue-derived/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-stagecue-derived/ModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-stagecue-derived/ModuleCache xcodebuild -quiet -project StageCue.xcodeproj -scheme StageCue -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-stagecue-derived -packageCachePath /private/tmp/mac-foundry-stagecue-derived/PackageCache -clonedSourcePackagesDirPath /private/tmp/mac-foundry-stagecue-derived/SourcePackages CODE_SIGN_IDENTITY=- build`
+  - `env TMPDIR=/private/tmp/mac-foundry-stagecue-derived/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-stagecue-derived/ModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-stagecue-derived/ModuleCache swift test --disable-sandbox --manifest-cache=local --scratch-path /private/tmp/mac-foundry-stagecue-results/shared-swift-scratch` (run from the repository root)
+- Test caches and result bundle are task-scoped under `/private/tmp`.
+- The test host logged a connection failure for `com.apple.linkd.autoShortcut`; all test assertions passed. No external display, live event, two-hour run, sleep/wake, focus conflict, native visual or accessibility check was performed. No hosted CI or independent/domain review exists for this local source. All G01–G15 gates remain unknown.
