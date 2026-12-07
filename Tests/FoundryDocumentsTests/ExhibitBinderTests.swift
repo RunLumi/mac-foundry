@@ -146,6 +146,17 @@ private func digest(_ url: URL) throws -> String { SHA256.hash(data: try Data(co
     #expect(doc.outlineRoot?.child(at: 0)?.label == "01 Complaint")
 }
 
+@Test func numberedLabelsStampAndIndex() async throws {
+    let (folder, urls) = try SyntheticExhibits.folder(Array(SyntheticExhibits.demo.prefix(3)))
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let data = try await ExhibitEngine().build(urls, prefix: "DEF", start: 1, options: BinderOptions(labelStyle: .numbers))
+    let doc = try #require(PDFDocument(data: data))
+    #expect(text(doc, 0).contains("Exhibit 3") && !text(doc, 0).contains("Exhibit C"))
+    #expect(text(doc, 1).contains("EXHIBIT 1") && text(doc, 4).contains("EXHIBIT 2"))
+    #expect(doc.outlineRoot?.child(at: 3)?.label == "Exhibit 3 — 03 Invoice 2026-114")
+    #expect(ExhibitLabelStyle.numbers.label(26) == "27" && ExhibitLabelStyle.letters.label(26) == "AA")
+}
+
 @Test func indexPaginatesLongExhibitLists() async throws {
     let specs = (1...40).map { SyntheticExhibits.Spec(name: String(format: "%02d Exhibit", $0), pages: [SyntheticExhibits.letter]) }
     let (folder, urls) = try SyntheticExhibits.folder(specs)
