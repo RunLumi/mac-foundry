@@ -559,3 +559,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Claimed PT-CORE-04 to exercise the actual system Trash call and restore only a UUID-named synthetic image. The test must opt in and confirm the test process is using an isolated QA home before moving anything. It will not enumerate or empty Trash or inspect existing items.
 - Context7 confirms `FileManager.trashItem(at:resultingItemURL:)` returns the specific item URL in Trash, which can be used for immediate restoration. No app file or Trash item has been changed yet.
 - Next: probe isolated-home behavior without moving files, add the opt-in integration case, then run that exact case and the app/shared tests and build.
+
+### 2026-12-07 22:49 +07:00 — Record PhotoTidy Xcode sandbox failure
+- Added an opt-in system Trash test using two valid synthetic 1×1 PNGs. It checks the actual test-process home before scanning or moving files and restores only the URL returned by the system Trash call.
+- XcodeGen generated the temporary project. `xcodebuild test` exited 74 during package resolution with `sandbox-exec: sandbox_apply: Operation not permitted`; no source compiled, no test began, and the Trash call was not reached. CoreSimulator log errors were secondary.
+- The first attempt passed `CFFIXED_USER_HOME` to xcodebuild itself, which interfered with Xcode's own log locations. Next: set the isolated home only in the temporary scheme's TestAction and retry under Xcode's package-sandbox permission.
