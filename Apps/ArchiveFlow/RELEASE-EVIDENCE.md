@@ -76,3 +76,9 @@ Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/
 
 - PR checkout/source: `9ac0193dff269d7219c75b8c2e7cac09c7f0d15b`; ArchiveFlow app code is unchanged from tested source `b6dcd3a`. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2. `scripts/qa.py native ArchiveFlow --action test` built the Debug app and XCTest runner with ad-hoc signing. Main executable SHA-256: `2c647764fcdd120ccb52297aa31a8cd4da1c62dec769b411d8fc8a0473ce9d0a`.
 - XCTest started, then failed before any test case because it timed out enabling automation mode. No ArchiveFlow UI assertion ran; this is a host automation failure, not an app pass or an observed app defect. Keep all G01–G15 statuses unknown. Raw log and `.xcresult` remain in the local temporary QA directory; no artifact was committed.
+
+
+## App Store provisioning profile — 2026-12-07
+
+- App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.archiveflow`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. existing profile verified Profile backup is local at `key-backup/profiles/com.runlumi.archiveflow.provisionprofile` with owner-only permissions; the folder is Git-ignored.
+- The matching private signing identity is not installed in this Mac's Keychain. **No G01–G15 hard gate is passed by profile creation; the app remains unsigned and unsubmitted.**
