@@ -26,15 +26,18 @@ final class VideoPreviewLease: @unchecked Sendable {
         self.fileURL = fileURL
     }
 
-    static func makeDirectory() throws -> URL {
-        let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ShareReady-" + UUID().uuidString, isDirectory: true)
-        try FileManager.default.createDirectory(
-            at: directory,
-            withIntermediateDirectories: false,
-            attributes: [.posixPermissions: 0o700]
+    static func makeDirectory(
+        in temporaryDirectory: URL = FileManager.default.temporaryDirectory,
+        id: UUID = UUID(),
+        processIdentifier: Int32 = Int32(ProcessInfo.processInfo.processIdentifier),
+        createdAt: Date = Date()
+    ) throws -> URL {
+        try ShareReadyTempRecovery.makeJobDirectory(
+            in: temporaryDirectory,
+            id: id,
+            processIdentifier: processIdentifier,
+            createdAt: createdAt
         )
-        return directory
     }
 
     @discardableResult
@@ -42,45 +45,9 @@ final class VideoPreviewLease: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         guard !removed else { return true }
-
-        let fileManager = FileManager.default
-        let temporaryDirectory = fileManager.temporaryDirectory.standardizedFileURL
-        let standardizedDirectory = directory.standardizedFileURL
-        let standardizedFile = fileURL.standardizedFileURL
-        let prefix = "ShareReady-"
-        guard standardizedDirectory.deletingLastPathComponent().path == temporaryDirectory.path,
-              standardizedDirectory.lastPathComponent.hasPrefix(prefix),
-              UUID(uuidString: String(standardizedDirectory.lastPathComponent.dropFirst(prefix.count))) != nil,
-              standardizedFile.deletingLastPathComponent().path == standardizedDirectory.path,
-              standardizedFile.lastPathComponent.hasPrefix("attempt-"),
-              standardizedFile.pathExtension == "mp4" else { return false }
-
-        if !fileManager.fileExists(atPath: standardizedDirectory.path) {
-            removed = true
-            return true
-        }
-        guard let directoryValues = try? standardizedDirectory.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey]),
-              directoryValues.isDirectory == true,
-              directoryValues.isSymbolicLink != true,
-              let entries = try? fileManager.contentsOfDirectory(
-                at: standardizedDirectory,
-                includingPropertiesForKeys: [.isRegularFileKey, .isSymbolicLinkKey]
-              ) else { return false }
-
-        for entry in entries {
-            guard entry.standardizedFileURL.path == standardizedFile.path,
-                  let values = try? entry.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey]),
-                  values.isRegularFile == true,
-                  values.isSymbolicLink != true else { return false }
-        }
-
-        do {
-            try fileManager.removeItem(at: standardizedDirectory)
-            removed = true
-            return true
-        } catch {
-            return false
-        }
+        guard ShareReadyTempRecovery.removeLease(directory: directory, fileURL: fileURL) else { return false }
+        removed = true
+        return true
     }
 
     deinit { _ = remove() }

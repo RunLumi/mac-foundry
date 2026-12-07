@@ -64,6 +64,12 @@ private enum ImageBudget {
     }
 }
 @main struct ShareReadyApp: App {
+    init() {
+        Task.detached(priority: .utility) {
+            _ = ShareReadyTempRecovery.removeStale()
+        }
+    }
+
     var body: some Scene { WindowGroup { TabView {
             CompressionDesk().tabItem { Label("Image", systemImage: "photo") }
             PDFDesk().tabItem { Label("PDF", systemImage: "doc") }
