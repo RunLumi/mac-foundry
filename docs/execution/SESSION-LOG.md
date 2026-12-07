@@ -756,3 +756,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - The app host emitted an AppKit `layoutSubtreeIfNeeded` recursion warning before tests began. A search found no direct layout calls in ClipFlow sources or tests; the cause is unknown. This run did not inspect the window or claim visual/UI validation. The test log and `.xcresult` are under `/private/tmp/mac-foundry-clipflow-unit-run-20261208/`; the generated project/spec were removed.
 - No user clipboard content, customer data, UI automation, production signing or publication was used. Clipboard privacy/race and native accessibility gates remain open.
 - Next: run current ScreenText and VoiceLocal unit targets with QA-only bundle IDs and synthetic fixtures, while keeping their copy-feedback UI claims unverified.
+
+### 2026-12-08 05:19 +07:00 — Claim ScreenText and VoiceLocal app-test rerun
+- Copy feedback changed in both apps at `eb478ee`; the shared `PasteboardTextCopy` tests pass 3/3 and all 15 native XCTest overlays compile, but their current app XCTest targets have not been rerun.
+- The exact local tree at claim is `1da69f817af7694ed50415911636f88eb8d7811b`. `ScreenTextTests` uses generated OCR images and `VoiceLocalTests` uses generated audio; this task will not request screen capture/microphone permission or test live copy UI.
+- Acceptance: both app-specific XCTest schemes pass in serial runs under QA-only bundle IDs, with temporary DerivedData/package caches and ad-hoc signing. Preserve any failures and leave native UI/accessibility claims unknown.
+- Next: build and run `ScreenTextTests`, then `VoiceLocalTests`, and remove only the generated project/overlay files from this clone.
