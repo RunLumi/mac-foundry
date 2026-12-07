@@ -40,6 +40,17 @@ Synthetic raster-mask text check, source commit `2b6d411ce0481113b59c5da2529bdf9
 - Visual check: index, A-1, E-1 (landscape) and F-3 rasterized and inspected. Stamps and numbers sit in the added margin and do not overlap content. This used the same Core Graphics stack as the writer, so it is not an independent parser check (G11 stays unknown).
 - `python3 scripts/foundry.py build LegalBinder`: BUILD SUCCEEDED (unsigned debug). The app UI (toggles for stamps and index) was not exercised by hand.
 
+2026-12-08, Case Desk UI (unsigned Debug build, branch `foundry/build-top-five`):
+
+- Engine: exhibit labels can be letters (A, B … AA) or numbers (1, 2, 3). Test `numberedLabelsStampAndIndex` checks the stamp, index and bookmarks for numbers. Binder tests: 8 of 8 passed.
+- UI rebuilt to the Case Desk design:
+  - an exhibit navigator with drag reorder, PDF drop, ⌥⌘↑/↓ moves and a per-exhibit Bates span after the scan;
+  - a read-only PDF canvas;
+  - a page-linked review ledger (⌘] / ⌘[ step through findings). Building stays disabled until every finding is ticked as reviewed and the not-redacted acknowledgment is on;
+  - an export plan with prefix, start, label style, stamp/index toggles and the planned Bates range.
+- Runtime check: the Debug app was launched with `FOUNDRY_DEMO_INPUT` (the 12 synthetic exhibits) and `FOUNDRY_SNAPSHOT_DIR` (`DebugSnapshot` in FoundryUI, Debug builds only), then snapshotted at 1200 × 780 in light appearance. Observed: the scan ran and gave 25 pages; the ledger listed exactly one item ("No text layer · 04 Site photo (scanned) · page 1"); Build stayed disabled. Two layout defects were found and fixed: panels not filling the window height, and wrapped notices truncated.
+- Limits of that check: the snapshot draws the view hierarchy, not the screen. It does not render the sidebar's material or PDFView page content, so the navigator rows and page canvas are **not visually verified**. A hand walkthrough (reorder, review, build, export, open the result) is still **not done**. Keyboard-only use, VoiceOver and dark appearance are **not tested**.
+
 ## User validation
 Sample, target segment, unassisted completion, baseline comparator, repeated jobs, paid conversion, retention, refunds/support (record actual observations only):
 
