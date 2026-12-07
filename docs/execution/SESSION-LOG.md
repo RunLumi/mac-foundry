@@ -462,3 +462,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Read-only HTTP checks returned 200 for `https://cjs.vn/mac-app-privacy/` and `https://cjs.vn/mac-app-support/` (the no-slash paths redirect to these canonical routes).
 - Added the exact canonical URLs to all 14 per-app Store listing drafts and `docs/APP-STORE-LISTINGS.md`. Listings remain Draft; no App Store Connect API request or metadata write occurred. The last account readback is still 2026-12-06.
 - Next: after authentication, reconcile current ASC records and update only approved metadata; complete candidate release gates before any upload or submission.
+
+### 2026-12-07 11:15 +07:00 — Revert automatic Native UI trigger after no-step Actions failures
+- On PR #5, temporary pull_request-triggered runs `47747045036`, `47747331865`, and `47747803082` failed within one to two seconds; smoke/evidence-validator/native-ui jobs had empty step lists and log downloads returned 404. A rerun of the first failed runs repeated the same no-step outcome.
+- Restored `.github/workflows/qa.yml` to workflow_dispatch-only for Native UI; the earlier CI failure is runner-startup evidence, not an app test result. The exact-source local ArchiveFlow build also reached the XCTest runner but timed out enabling automation mode before the first test case. No app UI behavior is verified.
+- URL work remains: all 14 listing drafts now include the verified cjs.vn privacy/support routes, but no current ASC record was read or written. Next: user-authenticated GitHub Actions dispatch or Xcode GUI authorization, plus the team API Issuer ID and matching Key ID. Keep PR #5 draft.
