@@ -19,6 +19,13 @@ Assemble PDFs into a Bates-numbered exhibit packet with bookmarks and sensitive-
 
 Review flags are prompts, not legal determinations. This is not secure redaction. Do not rely on a black overlay or report to remove underlying text or metadata. Independently review sensitive documents before sharing.
 
+
+## Support and privacy URLs
+
+- **Support URL:** https://cjs.vn/mac-app-support/
+- **Privacy policy URL:** https://cjs.vn/mac-app-privacy/
+- Both public pages returned HTTP 200 on 2026-12-07. The source pages are in cjs.vn commit `b2fffb04ad4f4b56c083c3d3ba953cb1375553fc`. This verifies page availability; it does not verify the current App Store Connect record.
+
 ## Fields still open
 
 **Keywords (100-byte field):** Not ready. Apple Ads popularity and trademark/competitor checks are incomplete. Do not upload candidate terms as final keywords.

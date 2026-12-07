@@ -20,6 +20,13 @@ Save a session snapshot of eligible windows from running Mac apps and review mat
 
 WorkspaceFlow requires Accessibility permission. Some apps reject window moves; untitled, ambiguous, minimized, fullscreen, closed, or unsupported windows are skipped. It does not launch apps, move Spaces, or restore fullscreen windows. Exported layout files include app identifiers, window titles, and geometry; treat them as sensitive.
 
+
+## Support and privacy URLs
+
+- **Support URL:** https://cjs.vn/mac-app-support/
+- **Privacy policy URL:** https://cjs.vn/mac-app-privacy/
+- Both public pages returned HTTP 200 on 2026-12-07. The source pages are in cjs.vn commit `b2fffb04ad4f4b56c083c3d3ba953cb1375553fc`. This verifies page availability; it does not verify the current App Store Connect record.
+
 ## Fields still open
 
 **Keywords (100-byte field):** Not ready. Apple Ads popularity and trademark/competitor checks are incomplete. Do not upload candidate terms as final keywords.

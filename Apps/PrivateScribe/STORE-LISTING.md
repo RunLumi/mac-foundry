@@ -19,6 +19,13 @@ Record or import audio with consent and create a locally processed transcript an
 
 Recognition depends on available on-device models and supported formats. Transcripts and drafts can omit or mishear information. Private Scribe does not diagnose or provide treatment advice, and local processing alone does not establish HIPAA or legal compliance.
 
+
+## Support and privacy URLs
+
+- **Support URL:** https://cjs.vn/mac-app-support/
+- **Privacy policy URL:** https://cjs.vn/mac-app-privacy/
+- Both public pages returned HTTP 200 on 2026-12-07. The source pages are in cjs.vn commit `b2fffb04ad4f4b56c083c3d3ba953cb1375553fc`. This verifies page availability; it does not verify the current App Store Connect record.
+
 ## Fields still open
 
 **Keywords (100-byte field):** Not ready. Apple Ads popularity and trademark/competitor checks are incomplete. Do not upload candidate terms as final keywords.

@@ -29,3 +29,9 @@ Apple's current references set limits of 30 characters for app name and subtitle
 - A signed archive and exact-build QA evidence are required before an upload or review submission. WorkspaceFlow remains on hold until its Mac App Store route is resolved.
 
 These drafts are based on current product/design documentation and preserve known limits. They must be checked against the exact build and App Store Connect record before use.
+
+## Common support and privacy URLs
+
+- **Support:** [Mac app support](https://cjs.vn/mac-app-support/)
+- **Privacy policy:** [Mac app privacy](https://cjs.vn/mac-app-privacy/)
+- Both routes returned HTTP 200 on 2026-12-07; cjs.vn main contains commit `b2fffb04ad4f4b56c083c3d3ba953cb1375553fc` with these pages. The last App Store Connect readback was 2026-12-06; current records have not been re-read and no metadata was written in this task turn.

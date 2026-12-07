@@ -21,6 +21,13 @@ Choose STORE or DEFLATE compression and inspect the manifest. Extraction checks 
 
 ArchiveFlow does not support ZIP64, encrypted archives, nested paths, RAR, or 7z. The preview is not a complete inspection of every ZIP feature or a guarantee against every malicious archive. Source files remain separate from exports.
 
+
+## Support and privacy URLs
+
+- **Support URL:** https://cjs.vn/mac-app-support/
+- **Privacy policy URL:** https://cjs.vn/mac-app-privacy/
+- Both public pages returned HTTP 200 on 2026-12-07. The source pages are in cjs.vn commit `b2fffb04ad4f4b56c083c3d3ba953cb1375553fc`. This verifies page availability; it does not verify the current App Store Connect record.
+
 ## Fields still open
 
 **Keywords (100-byte field):** Not ready. Apple Ads popularity and trademark/competitor checks are incomplete. Do not upload candidate terms as final keywords.

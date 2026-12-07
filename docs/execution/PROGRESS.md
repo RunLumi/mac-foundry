@@ -176,3 +176,8 @@ Four read-only JWT probes using available local key files returned HTTP 401. No 
 - Updated `.github/workflows/qa.yml` so PR #5 schedules the existing all-app Native UI job with `test`; manual inputs remain available. PR head `27abe4c2473910f75ab4e49b2f81fd1b92f89be3` created Mac Foundry CI run `47747045057` and Release QA run `47747045036`.
 - The smoke, evidence-validator and native-ui jobs failed in about one second before any steps. GitHub returned 404 for job logs. Rerunning failed jobs repeated the same no-step failure. This is not an app assertion result.
 - Next: the current ledger push will trigger a new PR run. Inspect logs and app test results if runner steps start. Local `gh` credentials are invalid and no Chrome/Browser handle is exposed. Keep the PR draft and every app release gate unknown.
+
+### Support/privacy URL verification (2026-12-07 11:13 +07:00)
+
+- cjs.vn main commit `b2fffb04ad4f4b56c083c3d3ba953cb1375553fc` contains the Mac app privacy and support pages. HTTP GET returned 200 for `https://cjs.vn/mac-app-privacy/` and `https://cjs.vn/mac-app-support/`.
+- Added these exact routes to all 14 Store listing drafts and the listing index. The pages are now ready to use, but App Store Connect was not updated or re-read this turn; last readback remains 2026-12-06.

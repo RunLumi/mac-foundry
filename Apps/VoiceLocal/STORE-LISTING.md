@@ -19,6 +19,13 @@ Transcribe imported audio on this Mac when on-device speech recognition is avail
 
 Input is capped at 512 MiB and two hours; source playback is limited to 64 MiB. There is no cloud fallback. Recognition may be inaccurate, and completed segments stay in memory only until the app closes. Speaker diarization is not supported.
 
+
+## Support and privacy URLs
+
+- **Support URL:** https://cjs.vn/mac-app-support/
+- **Privacy policy URL:** https://cjs.vn/mac-app-privacy/
+- Both public pages returned HTTP 200 on 2026-12-07. The source pages are in cjs.vn commit `b2fffb04ad4f4b56c083c3d3ba953cb1375553fc`. This verifies page availability; it does not verify the current App Store Connect record.
+
 ## Fields still open
 
 **Keywords (100-byte field):** Not ready. Apple Ads popularity and trademark/competitor checks are incomplete. Do not upload candidate terms as final keywords.

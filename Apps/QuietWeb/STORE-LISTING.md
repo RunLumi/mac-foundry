@@ -19,6 +19,13 @@ Choose the YouTube or Social shortcuts pack, then enable it in Safari. The bundl
 
 These rules do not block entire sites, general ads, network requests, or video playback. Page changes can stop selectors from matching. An enabled extension does not prove the rules still work. QuietWeb does not read browsing history.
 
+
+## Support and privacy URLs
+
+- **Support URL:** https://cjs.vn/mac-app-support/
+- **Privacy policy URL:** https://cjs.vn/mac-app-privacy/
+- Both public pages returned HTTP 200 on 2026-12-07. The source pages are in cjs.vn commit `b2fffb04ad4f4b56c083c3d3ba953cb1375553fc`. This verifies page availability; it does not verify the current App Store Connect record.
+
 ## Fields still open
 
 **Keywords (100-byte field):** Not ready. Apple Ads popularity and trademark/competitor checks are incomplete. Do not upload candidate terms as final keywords.

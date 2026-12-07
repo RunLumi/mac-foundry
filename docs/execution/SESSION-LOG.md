@@ -456,3 +456,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - PR head `27abe4c2473910f75ab4e49b2f81fd1b92f89be3` created Mac Foundry CI run `47747045057` and Release QA run `47747045036`. Smoke, evidence-validator and native-ui jobs failed within one second with empty step lists; job-log requests returned 404. Rerunning failed jobs produced the same result. No app test ran.
 - The separate local ArchiveFlow attempt built the Debug app/test runner but XCTest timed out enabling automation mode before tests; no app behavior was evaluated. All hard gates remain unknown.
 - The next PR update will trigger another hosted attempt. If it starts, inspect each target and record outcomes. If Actions again fails before steps, require a user-authenticated GitHub Actions session; `gh auth status` is invalid and this chat has no Chrome handle.
+
+### 2026-12-07 11:13 +07:00 — Verify and add shared Mac app support/privacy URLs
+- Read cjs.vn local main: clean at `b2fffb04ad4f4b56c083c3d3ba953cb1375553fc`; GitHub `Locuno/cjs.vn` main readback matches that SHA. The commit added `src/pages/mac-app-privacy.astro` and `src/pages/mac-app-support.astro`.
+- Read-only HTTP checks returned 200 for `https://cjs.vn/mac-app-privacy/` and `https://cjs.vn/mac-app-support/` (the no-slash paths redirect to these canonical routes).
+- Added the exact canonical URLs to all 14 per-app Store listing drafts and `docs/APP-STORE-LISTINGS.md`. Listings remain Draft; no App Store Connect API request or metadata write occurred. The last account readback is still 2026-12-06.
+- Next: after authentication, reconcile current ASC records and update only approved metadata; complete candidate release gates before any upload or submission.
