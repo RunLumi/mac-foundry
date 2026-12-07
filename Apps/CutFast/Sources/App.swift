@@ -6,18 +6,18 @@ import UniformTypeIdentifiers
 import FoundryCore
 import FoundryUI
 
-private enum TrimFormat: String, CaseIterable, Identifiable, Sendable {
+enum TrimFormat: String, CaseIterable, Identifiable, Sendable {
     case mov = "MOV", mp4 = "MP4"
     var id: String { rawValue }
     var fileType: AVFileType { self == .mov ? .mov : .mp4 }
     var type: UTType { self == .mov ? .quickTimeMovie : .mpeg4Movie }
     var ext: String { rawValue.lowercased() }
 }
-private struct MediaInfo: Sendable {
+struct MediaInfo: Sendable {
     let duration: Double
     let bytes: Int
 }
-private struct TrimResult: Sendable {
+struct TrimResult: Sendable {
     let destination: URL
     let duration: Double
     let requested: Double
@@ -302,7 +302,7 @@ enum CutFastTempRecovery {
     }
 }
 
-private enum VideoTrim {
+enum VideoTrim {
     static func inspect(_ url: URL) async throws -> MediaInfo {
         let granted = url.startAccessingSecurityScopedResource()
         defer { if granted { url.stopAccessingSecurityScopedResource() } }
@@ -332,6 +332,7 @@ private enum VideoTrim {
         guard start.isFinite, end.isFinite, start >= 0, end > start, end <= info.duration,
               end - start >= 0.1 else { throw UtilityError.invalid("Choose an interval of at least 0.1 seconds within the video.") }
         let asset = AVURLAsset(url: url)
+        let sourceAudioTracks = try await asset.loadTracks(withMediaType: .audio)
         guard let exporter = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetPassthrough),
               exporter.supportedFileTypes.contains(format.fileType) else {
             throw UtilityError.invalid("This video cannot be exported in the selected format using passthrough. No re-encoding fallback.")
@@ -348,8 +349,10 @@ private enum VideoTrim {
         let outputAsset = AVURLAsset(url: temp)
         let actual = try await outputAsset.load(.duration).seconds
         let tracks = try await outputAsset.loadTracks(withMediaType: .video)
-        guard actual.isFinite, actual > 0, !tracks.isEmpty else {
-            throw UtilityError.invalid("Export did not pass basic video readback. No destination published.")
+        let outputAudioTracks = try await outputAsset.loadTracks(withMediaType: .audio)
+        guard actual.isFinite, actual > 0, !tracks.isEmpty,
+              sourceAudioTracks.isEmpty || !outputAudioTracks.isEmpty else {
+            throw UtilityError.invalid("Export did not retain the required tracks or pass basic video readback. No destination published.")
         }
         // Stage in the chosen destination directory, then publish without replacing another file.
         // Signed sandbox access to the staging location must be verified before release.
