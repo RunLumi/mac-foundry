@@ -710,3 +710,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - `xcodegen generate --spec project.yml` passed for ClipFlow. `xcodebuild test` stopped before package resolution because the shared SwiftPM manifest cache was not writable. A direct unique-pasteboard test in the SwiftPM harness failed, so it was removed; the prior Xcode unique-board test predates this shared refactor. No general clipboard was read or written by these tests.
 - No Xcode app/test bundle, running UI, live clipboard behavior, rich-format restoration, accessibility behavior or release gate was validated. PR #5 remains open/draft, and no source was pushed or app released.
 - Next: run the ClipFlow app-specific Xcode suite in a writable cache environment; preserve the general clipboard, and retain the documented limit that rollback covers plain text only.
+
+### 2026-12-08 04:29 +07:00 — Verify ClipFlow copy-back logic without the GUI target
+- A temporary SwiftPM harness compiled a copy of the current ClipFlow source (with only its `@main` attribute removed) plus the existing `ClipHistoryTests`. Seven mock-backed tests passed, including both failure-preservation cases. The real unique-pasteboard test was skipped because `NSPasteboard` writes fail in this headless SwiftPM harness; it never accessed the general clipboard.
+- Temporary SwiftPM executable targets also compiled the current ClipFlow, ScreenText and VoiceLocal sources. The configured ClipFlow Xcode test again stopped before compilation because the shared manifest cache was not writable. These are source-compile and mock-test results, not app-bundle or UI validation.
+- No source files were changed after `282d8cf` and `eb478ee` for this test run; the local branch remains unpushed. No release gate changed.
+- Next: use a writable Xcode/GUI test session for the current ClipFlow adapter and the ScreenText/VoiceLocal copy feedback; continue the remaining app gates afterward.
