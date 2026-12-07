@@ -139,6 +139,29 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Alternate unblocked action: continue a source-backed review of each store listing draft and address missing metadata fields.
 - Handoff / uncommitted work / rollback: signing assets and profile files remain under ignored key-backup; the temporary package and stalled processes are gone. Preserve all unrelated dirty app/project/test/release work. This checkpoint is not pushed.
 
+### 2026-12-08 00:04 +07:00 — MAS-SIGNING-01 / visible package-signing retry
+- Agent / owner: Codex lead; pending user observation of any Keychain prompt.
+- Starting ref: checkpoint branch b9142c3; app build source ref 5993948. PR #5 remains open/draft at c06ea4f with no check runs.
+- Objective: verify that the existing Mac Installer Distribution identity can create and validate an App Store package without uploading it.
+- Completed: the earlier non-TTY pkgbuild/pkgutil/xar sessions were terminated after more than 20 minutes without output. Their temporary package was removed. A new TTY pkgbuild attempt (session 19144) visibly selected the expected Mac Installer identity and added Apple's WWDR and root certificates.
+- Actual validation: session 19144 remains live and has not returned; pkgutil signature verification has not run for the new artifact. Do not claim package signing verified. App Store identity/profile validation and the 17 shared tests plus 15 unsigned builds remain as previously recorded.
+- Status changes: B-07 remains open; no release gate changed.
+- Decisions: preserve the signing identities and encrypted backups. Do not grant broad Keychain access or upload a package based on an incomplete signature check.
+- Open blockers / risks: the visible pkgbuild command has not completed. A Keychain authorization prompt may require founder action; no prompt has been confirmed.
+- Next executable action: poll session 19144; when it exits, run pkgutil --check-signature on the resulting package. If it remains pending, ask whether the system displayed a Keychain prompt and follow its text.
+- Alternate unblocked action: continue store-listing review without submission.
+- Handoff / uncommitted work / rollback: latest temporary package is in /private/tmp/mac-foundry-installer-tty; no package was installed or uploaded. Preserve unrelated dirty app and PR work.
+
+### 2026-12-08 00:07 +07:00 — MAS-SIGNING-01 / system dialog check
+- Agent / owner: Codex lead; founder can inspect the visible system dialog.
+- Starting ref: checkpoint branch b9142c3; current app build source remains 5993948 with local project settings.
+- Objective: determine whether the pending TTY pkgbuild can access the imported installer identity.
+- Observation: session 19144 remains live. Screenshot window listing showed a SecurityAgent window (id 36716) while pkgbuild was waiting. Capturing that window or region failed; AppleScript UI text access also failed. The dialog's text is unknown, so no prompt purpose is asserted.
+- Validation status: the installer identity and encrypted P12 remain valid. The temporary package signature is still unverified. Earlier stalled package/xar/pkgutil sessions were terminated, and their temporary artifacts were removed.
+- User action: inspect the visible SecurityAgent window. If it requests pkgbuild access to the installer key, approve it locally (do not send any password in chat) and tell Codex.
+- Next executable action: poll the existing session 19144 after the user reports the dialog state; if it exits successfully, run pkgutil --check-signature. If not, continue diagnosis without uploading.
+- Handoff / rollback: no package installed or uploaded. Keep unrelated app/project/test/release edits untouched.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome
