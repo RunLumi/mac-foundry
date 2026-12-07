@@ -165,3 +165,63 @@ The suite uses synthetic media and filesystem fixtures. It does not actually for
 - [Mac Foundry CI run 47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404): macOS 15.8.2 arm64, Xcode 16.4, Swift 6.1.2. The shared Swift package tests, smoke build, all committed app builds, and app-specific unit-test steps passed. The full workflow run is the evidence for this app’s build/test target; it is not signed App Store distribution evidence.
 - [Release QA run 47682942412](https://github.com/RunLumi/mac-foundry/actions/runs/47682942412) passed QA validator tests and catalog checks; Native UI and Maestro were skipped. No candidate-specific QA JSON, signed package, manual accessibility review, or clean-Mac distribution check is established here.
 - This is engineering CI evidence only. **No G01–G15 hard gate is passed by this CI result; all statuses above remain unchanged.**
+
+## Immediate cleanup and notice for interrupted previews — source 4e1934bfcd112678a3af3512f82a77c07761fbec (2026-12-07)
+
+On launch, recovery now removes a marked preview as soon as its recorded owner process is inactive. It still requires the recognized UUID directory, owned 0700 permissions, matching marker/job/device/inode, a non-future marker time, a dead PID, and only known regular attempt files. Active-owner jobs and malformed, unknown, symlinked, copied-marker, and swapped-directory contents remain protected. The 24-hour age gate is removed.
+
+The app stores the number of removed jobs in UserDefaults and shows a dismissible workspace notice: the temporary preview was removed, source video is unchanged, and the user can compress again. This is code and notice-copy evidence only; the running UI and UserDefaults update were not visually/runtime exercised.
+
+On arm64 macOS 27.2.1 (26B131), Xcode 27.2 (27B52), the ShareReady Xcode suite passed 18/18 with no skips. The lifecycle suite passed 15/15, including immediate cleanup of a fresh inactive job, preservation of an active current PID, preservation of unknown/symlinked content, directory-swap resistance, and notice-copy assertions. Result bundle: /private/tmp/mac-foundry-share-recovery-run/ShareReadyTests-current.xcresult.
+
+The shared Swift suite passed 34/34. The standalone Debug app build passed with strict local ad-hoc signature verification. Main executable SHA-256: 3bdc43cb4e1096094c30575d89da362e09b0321400fabe312aec8dfc057948c4. Build log: /private/tmp/mac-foundry-share-recovery-run/ShareReady-build-current.log. Shared test log: /private/tmp/mac-foundry-share-recovery-run/shared-swift-test-current.log.
+
+No app process was actually force-quit or relaunched, and no native UI or visual review ran. G03 and all other release gates remain unknown. The same-user AVFoundation file-URL write race remains open.
+
+## Immediate interrupted-preview cleanup and notice — source 4e1934bfcd112678a3af3512f82a77c07761fbec (2026-12-07)
+
+Environment: arm64 Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52). XcodeGen used a temporary spec with absolute local package and entitlement paths; checked-in project settings were not changed.
+
+- On launch, ShareReady removes a marked preview only when the owner PID is inactive and the directory, marker, inode, permissions and allowlisted regular files still match. Active-owner, malformed, unknown, symlinked and swapped directories remain.
+- Startup stores the number of removed previews and shows a dismissible notice. It says the temporary preview was discarded, source video is unchanged, and compression can be run again. Notice copy has unit coverage; AppStorage persistence and the displayed view were not runtime-tested.
+- Xcode XCTest passed 18/18 with no skips; VideoPreviewLifecycleTests passed 15/15. New cases verify fresh inactive cleanup, preservation of a live owner PID, and the recovery notice copy. Result bundle: /private/tmp/mac-foundry-share-recovery-run/ShareReadyTests-current.xcresult.
+- Shared Swift tests passed 34/34. The standalone Debug build passed and codesign --verify --deep --strict passed with local ad-hoc signing only. Main executable SHA-256: 3bdc43cb4e1096094c30575d89da362e09b0321400fabe312aec8dfc057948c4. Build log: /private/tmp/mac-foundry-share-recovery-run/ShareReady-build-current.log.
+
+Commands run from /private/tmp/mac-foundry-evidence-clean:
+
+```sh
+xcodegen generate --spec /private/tmp/mac-foundry-share-recovery-run/project.yml \
+  --project /private/tmp/mac-foundry-share-recovery-run/project \
+  --project-root /private/tmp/mac-foundry-evidence-clean/Apps/ShareReady
+
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-share-recovery-run/modules \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-share-recovery-run/modules \
+xcodebuild test \
+  -project /private/tmp/mac-foundry-share-recovery-run/project/ShareReady.xcodeproj \
+  -scheme ShareReady -destination 'platform=macOS,arch=arm64' \
+  -derivedDataPath /private/tmp/mac-foundry-share-recovery-run/derived \
+  -resultBundlePath /private/tmp/mac-foundry-share-recovery-run/ShareReadyTests-current.xcresult \
+  -packageCachePath /private/tmp/mac-foundry-share-recovery-run/package-cache \
+  -clonedSourcePackagesDirPath /private/tmp/mac-foundry-share-recovery-run/source-packages \
+  -parallel-testing-enabled NO \
+  CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-share-recovery-run/modules \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-share-recovery-run/modules \
+xcodebuild build \
+  -project /private/tmp/mac-foundry-share-recovery-run/project/ShareReady.xcodeproj \
+  -scheme ShareReady -configuration Debug -destination 'platform=macOS,arch=arm64' \
+  -derivedDataPath /private/tmp/mac-foundry-share-recovery-run/derived \
+  -packageCachePath /private/tmp/mac-foundry-share-recovery-run/package-cache \
+  -clonedSourcePackagesDirPath /private/tmp/mac-foundry-share-recovery-run/source-packages \
+  CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-share-recovery-run/modules \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-share-recovery-run/modules \
+swift test --disable-sandbox --manifest-cache=local \
+  --scratch-path /private/tmp/mac-foundry-share-recovery-run/shared-swift-scratch
+
+codesign --verify --deep --strict /private/tmp/mac-foundry-share-recovery-run/derived/Build/Products/Debug/ShareReady.app
+```
+
+No app process was actually force-quit/relaunched, and the notice was not viewed in a native UI. G03 and all other release gates remain unknown. The same-user AVFoundation file-URL write race remains open.

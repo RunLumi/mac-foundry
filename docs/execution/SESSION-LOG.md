@@ -578,3 +578,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Claimed SR-CORE-05 to remove validated inactive jobs on the next app launch and show a persisted, dismissible notice that the preview was discarded and source files are unchanged. Keep active, malformed, symlinked and unrelated directories.
 - No real app process was force-quit in this task; the native QA contract requires a disposable QA user/Mac, and the current session is not one. G03 remains unknown.
 - Next: remove the age-only retention gate, add visible recovery state and focused synthetic tests, then run ShareReady XCTest, shared Swift tests and app build.
+
+### 2026-12-07 23:44 +07:00 — Remove and disclose interrupted ShareReady previews
+- Source 4e1934bfcd112678a3af3512f82a77c07761fbec removes the 24-hour age gate. Startup still requires an owned 0700 UUID directory, matching marker/inode, allowlisted regular attempts, valid marker time and an inactive owner PID. Active owners, unknown contents, symlinks, copied markers and directory swaps remain protected.
+- Added a dismissible, UserDefaults-backed notice when cleanup removes an interrupted preview; it states that the source is unchanged and the user can recompress. Unit tests cover fresh inactive removal, live owner retention, unsafe-content retention and singular/plural copy.
+- ShareReady XCTest passed 18/18 (15 lifecycle); shared Swift passed 34/34; standalone Debug build and strict local ad-hoc signature passed. App executable SHA-256: 3bdc43cb4e1096094c30575d89da362e09b0321400fabe312aec8dfc057948c4.
+- No actual app process was force-quit/relaunched, no notice was viewed in a native session, and no release gate passed. The disposable-user QA requirement remains; G03 and the same-user AVFoundation URL-write race stay open.
+- Next: validate force-quit/relaunch and the notice in a disposable QA user; do not use customer media.
