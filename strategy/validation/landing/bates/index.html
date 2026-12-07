@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal Binder — Bates-numbered exhibit binders on your Mac</title>
+<meta name="description" content="Turn a folder of exhibit PDFs into one Bates-numbered, stamped, indexed and bookmarked binder in minutes. Runs locally on your Mac. One-time price.">
+<!--
+  DRAFT for the Stage C paid test (strategy/validation/bates-exhibit-binder.md). Not published.
+  Before publishing, the founder must:
+    1. Replace every element with class="todo" (delivery date, checkout link).
+    2. Point the checkout link at a compliant checkout the founder controls; add UTM per keyword cluster.
+    3. Confirm the product name after trademark review ("Legal Binder" is a working name).
+  Never add testimonials, logos or claims that have not happened.
+-->
+<style>
+:root {
+  --paper: oklch(97.5% 0.012 85);
+  --paper-deep: oklch(93% 0.018 85);
+  --ink: oklch(22% 0.03 260);
+  --ink-soft: oklch(42% 0.025 260);
+  --rule: oklch(84% 0.02 85);
+  --sticker: oklch(58% 0.16 35);
+  --sticker-ink: oklch(99% 0.005 85);
+  --font-display: ui-serif, "New York", Georgia, "Times New Roman", serif;
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-base: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+  --text-hero: clamp(2.4rem, 1.2rem + 4.6vw, 4.6rem);
+  --text-h2: clamp(1.6rem, 1.1rem + 1.8vw, 2.5rem);
+  --space-section: clamp(4rem, 2.5rem + 6vw, 8.5rem);
+  --measure: 34rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); }
+body { margin: 0; font: var(--text-base)/1.6 var(--font-text); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sticker); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+.mono { font-family: var(--font-mono); font-size: 0.92em; letter-spacing: 0.01em; }
+.todo { outline: 2px dashed var(--sticker); outline-offset: 2px; background: oklch(95% 0.05 60); }
+
+header { border-bottom: 1px solid var(--rule); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 1.1rem; gap: 1rem; }
+.brand { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.01em; text-decoration: none; }
+.brand small { font-family: var(--font-text); font-weight: 400; color: var(--ink-soft); margin-left: 0.6rem; font-size: 0.8rem; }
+
+.hero { padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) var(--space-section); }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: center; }
+.eyebrow { font: 600 0.78rem/1 var(--font-text); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sticker); margin: 0 0 1.4rem; }
+h1 { font: 500 var(--text-hero)/1.02 var(--font-display); letter-spacing: -0.02em; margin: 0 0 1.5rem; text-wrap: balance; }
+.lede { max-width: var(--measure); color: var(--ink-soft); font-size: 1.15em; margin: 0 0 2.2rem; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.button {
+  display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.95rem 1.5rem; border-radius: 999px;
+  background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none;
+  transition: transform 300ms var(--ease-out), background-color 150ms;
+}
+.button:hover { transform: translateY(-2px); background: oklch(30% 0.05 260); }
+.button:active { transform: translateY(0); }
+.price-note { color: var(--ink-soft); font-size: 0.92rem; }
+
+.stack { position: relative; aspect-ratio: 5 / 6; }
+.stack figure { margin: 0; position: absolute; width: 74%; border: 1px solid var(--rule); background: #fff;
+  box-shadow: 0 1px 2px oklch(20% 0.02 260 / 0.08), 0 18px 40px -18px oklch(20% 0.03 260 / 0.35); }
+.stack .back { top: 0; left: 0; transform: rotate(-3deg); }
+.stack .front { bottom: 0; right: 0; transform: rotate(2deg); }
+.sticker {
+  position: absolute; right: 6%; top: 34%; z-index: 2; padding: 0.55rem 0.9rem; transform: rotate(-6deg);
+  background: var(--sticker); color: var(--sticker-ink); font: 700 0.8rem/1 var(--font-text); letter-spacing: 0.16em;
+  box-shadow: 0 6px 16px -6px oklch(40% 0.12 35 / 0.6);
+}
+
+section { padding-block: var(--space-section); }
+section + section { border-top: 1px solid var(--rule); }
+h2 { font: 500 var(--text-h2)/1.1 var(--font-display); letter-spacing: -0.01em; margin: 0 0 1.25rem; max-width: 22ch; text-wrap: balance; }
+.split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start; }
+.prose { max-width: var(--measure); color: var(--ink-soft); }
+.prose strong { color: var(--ink); font-weight: 600; }
+
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: step; display: grid; gap: 0; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 3.2rem 1fr; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
+.steps li::before { content: counter(step, upper-alpha); font: 500 1.6rem/1 var(--font-display); color: var(--sticker); }
+.steps b { display: block; font-weight: 600; margin-bottom: 0.2rem; }
+.steps span { color: var(--ink-soft); }
+
+.result { background: var(--paper-deep); }
+.result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.25rem, 0.5rem + 2vw, 2.5rem); margin-top: 2.5rem; }
+.result-grid figure { margin: 0; }
+.result-grid img { border: 1px solid var(--rule); background: #fff; box-shadow: 0 16px 36px -22px oklch(20% 0.03 260 / 0.4); }
+figcaption { margin-top: 0.8rem; font-size: 0.88rem; color: var(--ink-soft); }
+
+.compare { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: 0.96rem; }
+.compare th, .compare td { text-align: left; padding: 0.9rem 0.75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.compare thead th { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+.compare td:first-child { font-weight: 600; width: 34%; }
+
+.offer { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: center; }
+.ticket { position: relative; padding: 2.2rem; border: 1px solid var(--ink); background: #fff; }
+.ticket::before { content: "FOUNDING OFFER"; position: absolute; top: -0.75rem; left: 1.5rem; padding: 0.3rem 0.7rem; background: var(--sticker);
+  color: var(--sticker-ink); font: 700 0.72rem/1 var(--font-text); letter-spacing: 0.16em; }
+.amount { font: 500 clamp(2.6rem, 1.8rem + 3vw, 3.6rem)/1 var(--font-display); margin: 0.6rem 0 0.3rem; }
+.amount s { font-size: 0.45em; color: var(--ink-soft); margin-left: 0.5rem; }
+.ticket ul { padding-left: 1.1rem; margin: 1.2rem 0 1.6rem; color: var(--ink-soft); }
+.ticket li { margin-bottom: 0.35rem; }
+
+.trust { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 2.5rem; }
+.trust li { padding-top: 1rem; border-top: 2px solid var(--ink); }
+.trust b { display: block; margin-bottom: 0.25rem; }
+.trust span { color: var(--ink-soft); font-size: 0.95rem; }
+.not { margin-top: 2.5rem; padding: 1.25rem 1.5rem; border-left: 3px solid var(--sticker); background: var(--paper-deep); color: var(--ink-soft); max-width: 44rem; }
+
+footer { border-top: 1px solid var(--rule); padding-block: 2.5rem; color: var(--ink-soft); font-size: 0.88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+@media (max-width: 860px) {
+  .hero .wrap, .split, .offer { grid-template-columns: 1fr; }
+  .stack { max-width: 26rem; width: 100%; margin-inline: auto; }
+  .result-grid { grid-template-columns: 1fr; }
+  .trust { grid-template-columns: 1fr; }
+  .compare td:first-child { width: auto; }
+}
+@media (max-width: 560px) {
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .compare, .compare tbody, .compare tr, .compare td { display: block; width: 100%; }
+  .compare tr { padding-block: 0.9rem; border-bottom: 1px solid var(--rule); }
+  .compare td { border: 0; padding: 0.2rem 0; }
+  .compare td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; color: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+  .button:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Mac Foundry <small>Powerful little tools for independent work</small></a>
+    <a href="#offer">Founding offer</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">For solo litigators &amp; paralegals on Mac</p>
+        <h1 id="hero-heading">Exhibit binders, Bates-numbered before your coffee cools.</h1>
+        <p class="lede">Drop a folder of exhibit PDFs. Get one binder with continuous Bates numbers, an Exhibit A, B, C stamp on each first page, an index of every range and a bookmark for each exhibit. It all runs on your Mac. Your originals are never touched.</p>
+        <div class="cta-row">
+          <a class="button" href="#offer">Reserve a founding copy</a>
+          <span class="price-note">One-time price. No subscription. Full refund promise.</span>
+        </div>
+      </div>
+      <div class="stack" aria-label="Sample binder pages">
+        <figure class="back"><img src="index-page.jpg" width="740" height="1000" alt="Exhibit index page listing exhibits A to L with their Bates ranges, SMITH000001 to SMITH000025" loading="eager" fetchpriority="high"></figure>
+        <figure class="front"><img src="exhibit-a.jpg" width="772" height="1000" alt="First page of Exhibit A with Bates number SMITH000001 bottom left and EXHIBIT A stamp bottom right" loading="eager"></figure>
+        <span class="sticker" aria-hidden="true">EXHIBIT A</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="problem-heading">
+    <div class="wrap split">
+      <h2 id="problem-heading">The binder is due tomorrow. The PDF suite wants a script.</h2>
+      <div class="prose">
+        <p>Labelling exhibits one by one, renumbering after a late reorder, and rebuilding the index by hand is billable time nobody wants to bill for. General PDF suites can add Bates numbers, but <strong>giving each exhibit its own label and a matching index</strong> usually means custom actions, scripts or a subscription to a much larger product.</p>
+        <p>Legal Binder does one job: it turns an ordered folder into a binder you can review and file.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-heading">
+    <div class="wrap split">
+      <h2 id="how-heading">Three steps. Reorder freely; numbers follow.</h2>
+      <ol class="steps">
+        <li><div><b>Add the exhibits</b><span>Drop PDFs of any size or orientation. Letter, legal, A4 and landscape pages all keep their shape.</span></div></li>
+        <li><div><b>Set prefix and start</b><span>For example <span class="mono">SMITH000001</span>. Reorder exhibits and every number, label and index line updates.</span></div></li>
+        <li><div><b>Review, then build</b><span>Pages with possible identifiers or no text layer are flagged before you export a new PDF.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="result" aria-labelledby="result-heading">
+    <div class="wrap">
+      <h2 id="result-heading">What you get, exactly</h2>
+      <p class="prose">This is a real output from the current build, made from 12 fictitious exhibits (25 pages).</p>
+      <div class="result-grid">
+        <figure>
+          <img src="index-page.jpg" width="740" height="1000" alt="Exhibit index with exhibit letter, file name and Bates range for each of 12 exhibits" loading="lazy">
+          <figcaption>An index page in front, unnumbered, listing each exhibit's Bates range and page count.</figcaption>
+        </figure>
+        <figure>
+          <img src="exhibit-a.jpg" width="772" height="1000" alt="Exhibit A first page showing Bates number and exhibit stamp in a margin below the original page" loading="lazy">
+          <figcaption>Numbers and stamps go in an added margin, so they never cover the evidence.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-heading">
+    <div class="wrap">
+      <h2 id="why-heading">Why not the tools you already have?</h2>
+      <table class="compare">
+        <thead><tr><th scope="col">Instead of</th><th scope="col">The trade-off</th><th scope="col">Legal Binder</th></tr></thead>
+        <tbody>
+          <tr><td>Stamping by hand in a PDF editor</td><td data-label="The trade-off">Slow, and one reorder means redoing the numbers and the index.</td><td data-label="Legal Binder">Numbers, labels, index and bookmarks are rebuilt in one pass.</td></tr>
+          <tr><td>A full subscription PDF suite</td><td data-label="The trade-off">Bates numbering is there, but per-exhibit labels and an index need actions or scripts, and you keep paying monthly.</td><td data-label="Legal Binder">One focused job and a one-time price.</td></tr>
+          <tr><td>A litigation software suite</td><td data-label="The trade-off">Built for whole trial workflows and priced to match.</td><td data-label="Legal Binder">Just the binder, for the solo or small-firm budget.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="offer" aria-labelledby="offer-heading">
+    <div class="wrap offer">
+      <div>
+        <h2 id="offer-heading">Founding customers shape version 1.</h2>
+        <p class="prose">We are taking a small number of founding orders before general release. You pay once, get a working build by <span class="todo">[delivery date]</span>, and tell us what your court and your clients need next.</p>
+      </div>
+      <div class="ticket">
+        <p class="amount">$47.99 <s>$79.99</s></p>
+        <p class="price-note">One-time purchase for one person. Excludes applicable tax.</p>
+        <ul>
+          <li>Version 1.x for life on macOS 15 or later</li>
+          <li>A working build by <span class="todo">[delivery date]</span></li>
+          <li><strong>Full refund</strong> if we miss that date, or if it doesn't build a binder you would file from your own exhibit set</li>
+        </ul>
+        <!-- TODO(founder): replace href with the checkout link + utm_source/utm_campaign for this keyword cluster. -->
+        <a class="button todo" href="#checkout" data-todo="checkout-link">Reserve a founding copy</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="trust-heading">
+    <div class="wrap">
+      <h2 id="trust-heading">Your exhibits stay on your Mac.</h2>
+      <ul class="trust">
+        <li><b>Local processing</b><span>No upload, no cloud OCR and no AI processing of your documents.</span></li>
+        <li><b>No account</b><span>Buy it, open it, use it. Nothing to sign in to.</span></li>
+        <li><b>Originals untouched</b><span>Every build is a new PDF. Your source files are only read, never modified.</span></li>
+        <li><b>Review before export</b><span>Possible identifiers and pages without a text layer are flagged for your review.</span></li>
+      </ul>
+      <p class="not"><strong>What it does not do:</strong> it does not redact. Text in your exhibits is reproduced as is, and you must review every page before filing or disclosure. It does not claim compliance with any court's formatting rules. Interactive form fields, annotations and signatures are flattened away.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Mac Foundry · Legal Binder (working name)</span>
+    <span>Sample pages use fictitious exhibits. No customer data is shown.</span>
+  </div>
+</footer>
+</body>
+</html>

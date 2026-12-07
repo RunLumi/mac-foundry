@@ -1,0 +1,3487 @@
+{
+  "schema_version": 1,
+  "retrieved": "2026-12-07",
+  "method": "Stage A desk research: vendor pages, App Store listings, community threads and review sites, compiled on 2026-12-07 by AI research agents, then link-checked and spot-checked by Claude (Draftable Mac gap, Adobe mail-merge thread activity, Bundle Builder and LIT SUITE listings). Not yet reviewed by the founder. Reddit was inaccessible to the research tools. No search volume, CPC, revenue or conversion data was available, so none is recorded. Scores cap willingness to pay at 3 and distribution at 1 until our own paid and channel evidence exists. Stop flags are the reviewer's judgement against §5.5.",
+  "link_check": "All 203 cited URLs were requested on 2026-12-07. 7 citations whose URL returned 404 were removed; 33 URLs block automated requests (403/timeout) and are kept and marked.",
+  "niches": [
+    {
+      "id": "bates-exhibit-binder",
+      "title": "Bates numbering and exhibit binders",
+      "family": "document-operations",
+      "job": "Turn a folder of exhibits into one Bates-numbered, stamped, bookmarked and indexed PDF binder.",
+      "buyer": "Solo/small-firm lawyers and paralegals; solo lawyer can approve a ~$30-100 purchase alone, in-house/firm IT may block unknown apps.",
+      "status": "shortlisted",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [
+        "Apps/LegalBinder (engineering preview: Bates-numbered exhibit PDF with bookmarks)"
+      ],
+      "competitors": [
+        {
+          "name": "Adobe Acrobat Pro",
+          "url": "https://wildandfreetools.com/blog/bates-numbering-mac-free",
+          "price": "$19.99/month per a third-party blog (Adobe India page shows INR pricing; US price not directly verified)",
+          "model": "subscription",
+          "platform": "Mac-native, direct"
+        },
+        {
+          "name": "Foxit PDF Pro for Mac",
+          "url": "https://wildandfreetools.com/blog/bates-numbering-mac-free",
+          "price": "about $79/year per third-party blog",
+          "model": "subscription",
+          "platform": "Mac, direct"
+        },
+        {
+          "name": "Bundle Builder (Francis Wildman)",
+          "url": "https://apps.apple.com/app/id6780907186",
+          "price": "$9.99/month or $99.99/year IAP; free download",
+          "model": "subscription",
+          "platform": "Mac-native, App Store (macOS 15+); exhibit stamps, auto index, key-doc bookmarks; Bates not mentioned"
+        },
+        {
+          "name": "DocReviewPad / LIT SUITE",
+          "url": "https://apps.apple.com/us/app/docreviewpad-review-docs/id1319316126",
+          "price": "$600.00 IAP 'access to all LIT SUITE apps' with 7-day trial (auto-renewing)",
+          "model": "subscription",
+          "platform": "iPhone/iPad/Mac (macOS 26+), App Store; 81 ratings, 4.4"
+        },
+        {
+          "name": "SysTools PDF Bates Numberer",
+          "url": "https://platform.softwareone.com/product/pdf-bates-numberer/PCP-7964-4721",
+          "price": "not listed (Enquire now)",
+          "model": "unknown",
+          "platform": "Windows and Mac, direct"
+        },
+        {
+          "name": "Final Exhibits 2 (Done by 5)",
+          "url": "http://www.doneby5.com/",
+          "price": "not shown on page",
+          "model": "unknown",
+          "platform": "Windows only (exhibit stamping utility)"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Competitor (LIT Software) charges $600 for a legal exhibit/Bates app suite, showing legal buyers pay for this workflow (indirect; legal-trial scope broader than our niche) (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/docreviewpad-review-docs/id1319316126",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Adobe Community thread from 2020 where a legal user wanted batch exhibit number + per-exhibit page numbers; Acrobat needed a custom Action/script (retrieved 2026-12-07)",
+          "url": "https://community.adobe.com/t5/acrobat-discussions/legal-exhibit-document-numbering/m-p/11213518/highlight/true",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Court websites publish PDF exhibit-stamp guidance, indicating procedural need (retrieved 2026-12-07)",
+          "url": "https://www.mssd.uscourts.gov/pdf-exhibit-stamps",
+          "kind": "indirect"
+        },
+        {
+          "signal": "New Mac App Store entrant Bundle Builder targets courts/tribunals binders with subscription, indicating others see a market (also competition); version 2.0.1 Nov 19 (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/app/id6780907186",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Acrobat Bates tool can't give each PDF a fixed exhibit label with restarting page numbers in batch without a custom action/script",
+          "url": "https://community.adobe.com/t5/acrobat-discussions/legal-exhibit-document-numbering/m-p/11213518/highlight/true"
+        },
+        {
+          "summary": "Third-party blog says Preview lacks Bates and PDF Expert does not natively support Bates numbering as of 2026 (conflicts with Apple Community reply and Readdle 2018 blog claiming support); free browser tool only single-PDF",
+          "url": "https://wildandfreetools.com/blog/bates-numbering-mac-free"
+        }
+      ],
+      "substitutes": "Acrobat Pro Bates + Action Wizard; PDFelement/PDF Expert (conflicting claims); free browser Bates tools; Word/PDF page numbers manually. macOS Preview has no Bates.",
+      "ai_prompt_risk": "low - a chat prompt cannot stamp files or produce a bookmarked, indexed PDF deterministically; though a Claude Code/script (pypdf) could for technical users",
+      "keywords": [
+        "bates numbering software mac",
+        "add bates numbers to pdf mac",
+        "exhibit stamp pdf mac",
+        "exhibit binder pdf bookmarks index",
+        "batch exhibit labels pdf"
+      ],
+      "risk": "Legal-work accuracy expectations (wrong stamp = sanctions risk), court-specific formats vary (jurisdiction rules), large-PDF reliability, trust of confidential files; moderate PDFKit/qpdf work.",
+      "scores": {
+        "wtp": {
+          "score": 3,
+          "why": "Multiple paid options ($600 LIT Suite, $100/yr Bundle Builder, Acrobat); willingness to pay exists but no commitment of ours"
+        },
+        "pain": {
+          "score": 4,
+          "why": "Recurring filing/production deadlines; manual exhibit labeling is tedious and error-prone (indirect evidence)"
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 3,
+          "why": "Acrobat is subscription-heavy; Acrobat can't easily do exhibit+page batch; but Bundle Builder is a fresh direct competitor"
+        },
+        "low_burden": {
+          "score": 3,
+          "why": "Local, deterministic PDF ops; correctness and jurisdiction format support are the burden"
+        },
+        "adjacency": {
+          "score": 4,
+          "why": "Direct adjacency to solo lawyers/paralegals; local-only confidentiality is a native-Mac advantage"
+        }
+      },
+      "notes": "Reddit not accessible to our search tool (domain blocked); no Reddit evidence. Rank/rating counts are not sales. Bundle Builder is UK court-oriented (Bundle/lever arch wording)."
+    },
+    {
+      "id": "pdf-redaction",
+      "title": "Batch true PDF redaction",
+      "family": "document-operations",
+      "job": "Remove (not cover) names, numbers and patterns across many PDFs and prove nothing recoverable remains.",
+      "buyer": "Consultants, HR, legal staff and solo professionals; individual can buy at $5-$100 but firm may require vetting.",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [
+        "Sources/FoundryDocuments raster masking (no secure-redaction claim yet)"
+      ],
+      "competitors": [
+        {
+          "name": "Total Redact",
+          "url": "https://apps.apple.com/app/6764473248",
+          "price": "$4.99",
+          "model": "one-time (no subscription stated)",
+          "platform": "Mac-native, App Store (macOS 14+, M1+); ML detection + watchlist; batch not mentioned"
+        },
+        {
+          "name": "Redacto",
+          "url": "https://apps.apple.com/us/app/redacto/id6776589465",
+          "price": "$4.99",
+          "model": "one-time (IAP not mentioned)",
+          "platform": "Mac-native, App Store (macOS 15+); PDF/image/DOCX/CSV import, OCR, rasterized export; batch not mentioned"
+        },
+        {
+          "name": "RedactSense",
+          "url": "https://setapp.com/apps/redactsense",
+          "price": "from $40.00/month (Setapp listing)",
+          "model": "subscription",
+          "platform": "Mac, via Setapp; offline, folder redaction, OCR"
+        },
+        {
+          "name": "UPDF",
+          "url": "https://updf.com/protect-pdf/redaction-software/",
+          "price": "$64.99/year or $94.99 lifetime",
+          "model": "subscription or one-time",
+          "platform": "Mac/Windows, direct; search & redact; batch unclear"
+        },
+        {
+          "name": "Adobe Acrobat Pro",
+          "url": "https://www.adobe.com/acrobat/pricing.html",
+          "price": "US price not captured (India page: INR 7,660.56/yr prepaid); other source lists $23.99/month",
+          "model": "subscription",
+          "platform": "Mac, direct; pattern search and folder-wide redaction per vendor guide",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "PDF Expert",
+          "url": "https://sourceforge.net/software/pdf-redaction/mac/",
+          "price": "$79.99 one-time per SourceForge listing; yearly plan exists",
+          "model": "one-time or subscription",
+          "platform": "Mac-native, direct"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Many 2026 Mac App Store redaction apps at $4.99 plus Setapp RedactSense at $40/mo show active supply and paying-range spread (retrieved 2026-12-07)",
+          "url": "https://sourceforge.net/software/pdf-redaction/mac/",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Microsoft Tech Community thread asks how to properly redact PDFs; replies point to Acrobat Pro/PDFgear (retrieved 2026-12-07)",
+          "url": "https://techcommunity.microsoft.com/discussions/microsoft-365/how-to-properly-redact-a-pdf/4551171/replies/4551677",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Apple Community threads about Preview redaction issues (e.g. redactions revealed on hover) (retrieved 2026-12-07)",
+          "url": "https://discussions.apple.com/thread/254782149",
+          "kind": "indirect"
+        },
+        {
+          "signal": "SourceForge lists AI redaction at $19-$35/month (Redactly AI, Lex Cloak), BlurData $39/yr (retrieved 2026-12-07)",
+          "url": "https://sourceforge.net/software/pdf-redaction/mac/",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Eclectic Light test: Preview removed visible text but left off-page hidden text that Acrobat Sanitize recovered; author doesn't call it safe for sensitive docs",
+          "url": "https://eclecticlight.co/2020/12/11/how-effective-and-safe-is-previews-redaction-tool/"
+        },
+        {
+          "summary": "Competitor (UPDF, biased) says Preview redaction leaves metadata and lacks batch/whole-page redaction",
+          "url": "https://updf.com/br/protect-pdf/how-to-redact-in-preview/"
+        },
+        {
+          "summary": "Readers of Eclectic Light report Preview-redacted files ballooning ~3x or failing to open in Adobe",
+          "url": "https://eclecticlight.co/2020/12/11/how-effective-and-safe-is-previews-redaction-tool/"
+        }
+      ],
+      "substitutes": "macOS Preview redact tool (since Big Sur), PDFgear (free), Acrobat Pro, print-to-PDF/rasterize workaround.",
+      "ai_prompt_risk": "high - sending PDFs to an LLM is a confidentiality problem and cannot guarantee content removal; but a local rasterize script is trivial for devs",
+      "keywords": [
+        "redact pdf mac",
+        "batch redact pdf",
+        "permanently redact pdf mac",
+        "redact social security numbers pdf",
+        "pdf redaction software offline"
+      ],
+      "risk": "Liability for failed redaction (leaked data), hidden-text/layer/metadata coverage, OCR accuracy for scans; trust bar high for unknown dev. Heavy price compression at $4.99.",
+      "scores": {
+        "wtp": {
+          "score": 3,
+          "why": "Many paid options; but cheap $4.99 apps compress price; no commitments of ours"
+        },
+        "pain": {
+          "score": 4,
+          "why": "Failed redaction is a high-severity risk; frequency moderate"
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 2,
+          "why": "Several 2026 entrants at $4.99 and Preview is free; differentiation would have to be batch + verified sanitize"
+        },
+        "low_burden": {
+          "score": 2,
+          "why": "Liability and hidden-content edge cases create high support/legal burden"
+        },
+        "adjacency": {
+          "score": 3,
+          "why": "Adjacent to consultants/legal; local processing is a trust advantage but incumbents offer it"
+        }
+      },
+      "notes": "Reddit blocked for our search. None of the $4.99 app pages show batch mode (not mentioned != absent). Release years are not shown on App Store pages fetched; copyright 2026 suggests recent."
+    },
+    {
+      "id": "pdf-metadata-scrub",
+      "title": "Hidden-data scrub before sending",
+      "family": "document-operations",
+      "job": "Strip metadata, comments and hidden content from PDFs and Office files before they go to a client.",
+      "buyer": "Consultants, lawyers, accountants individually; low-price impulse purchase possible.",
+      "status": "candidate",
+      "confidence": "low",
+      "stop_flags": [],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "MetaWipe (SecureMac)",
+          "url": "https://apps.apple.com/app/metawipe/id6499045306",
+          "price": "$2.99 (50 wipes), $6.99 (200), $24.99 unlimited; free download",
+          "model": "credits / one-time unlimited",
+          "platform": "Mac-native, App Store; PDFs and photos, Office not mentioned"
+        },
+        {
+          "name": "Metadata Cleaner: Word & PDF",
+          "url": "https://apps.apple.com/gb/app/id6773155853",
+          "price": "GBP 2.99/month, GBP 9.99/year, GBP 4.99 one-time batch add-on (needs subscription)",
+          "model": "subscription + IAP",
+          "platform": "iPhone/iPad/Mac (macOS 14+), App Store"
+        },
+        {
+          "name": "Draftable Clean",
+          "url": "https://draftable.com/pricing",
+          "price": "US$60/year",
+          "model": "subscription",
+          "platform": "Windows desktop; Mac not stated"
+        },
+        {
+          "name": "Adobe Acrobat Pro Sanitize",
+          "url": "https://compresto.app/blog/remove-metadata-from-pdf",
+          "price": "price not stated there",
+          "model": "subscription",
+          "platform": "Mac, direct"
+        },
+        {
+          "name": "ExifTool / qpdf",
+          "url": "https://compresto.app/blog/remove-metadata-from-pdf",
+          "price": "free",
+          "model": "open source CLI",
+          "platform": "Mac via Homebrew"
+        },
+        {
+          "name": "Microsoft Word Inspect Document",
+          "url": "https://apps.apple.com/gb/app/id6773155853",
+          "price": "included in Word",
+          "model": "bundled",
+          "platform": "Mac; built-in"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Draftable sells a metadata-cleaning product at $60/year to legal teams (retrieved 2026-12-07)",
+          "url": "https://draftable.com/pricing",
+          "kind": "indirect"
+        },
+        {
+          "signal": "SecureMac launched MetaWipe in 2025 as a paid credits app (retrieved 2026-12-07)",
+          "url": "https://www.mactech.com/2025/06/23/securemac-announces-metadata-privacy-app-metawipe-for-macs",
+          "kind": "indirect",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "signal": "Compresto and others publish how-to content, suggesting SEO interest (retrieved 2026-12-07)",
+          "url": "https://compresto.app/blog/remove-metadata-from-pdf",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "MetaWipe reviewers dislike pushy credit upsells, want one-time pro, and one hit an unsupported file type; one asked refund",
+          "url": "https://apps.apple.com/app/metawipe/id6499045306"
+        },
+        {
+          "summary": "Preview Inspector edit leaves XMP, annotations and hidden text; print-to-PDF loses bookmarks",
+          "url": "https://compresto.app/blog/remove-metadata-from-pdf"
+        }
+      ],
+      "substitutes": "Word Inspect Document; Preview print-to-PDF; ExifTool + qpdf; Acrobat Sanitize; PDFgear.",
+      "ai_prompt_risk": "high - LLM can't edit binary/OOXML metadata reliably; but Claude Code can write exiftool commands for technical users",
+      "keywords": [
+        "remove metadata from pdf mac",
+        "remove hidden data word document before sending",
+        "scrub document metadata",
+        "remove comments tracked changes before sending client",
+        "inspect document mac word"
+      ],
+      "risk": "Completeness (XMP, embedded files, OOXML parts, revision IDs), litigation-hold misuse, verifying output; low legal exposure if clearly scoped.",
+      "scores": {
+        "wtp": {
+          "score": 2,
+          "why": "Paid products exist (Draftable Clean $60/yr, MetaWipe) but weak evidence for sustained WTP; free built-ins/CLI"
+        },
+        "pain": {
+          "score": 3,
+          "why": "Embarrassing leaks happen but infrequent; urgency low"
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 3,
+          "why": "MetaWipe has credit-upsell complaints and no Office coverage; Word-only built-in"
+        },
+        "low_burden": {
+          "score": 4,
+          "why": "Local file transformation, small surface; edge cases but contained"
+        },
+        "adjacency": {
+          "score": 4,
+          "why": "Fits independent professionals sending Word/PDF to clients; local advantage"
+        }
+      },
+      "notes": "Likely best as a feature bundle (e.g. with deliverable packaging), not standalone. Reddit unavailable."
+    },
+    {
+      "id": "deliverable-packaging",
+      "title": "Client deliverable packaging",
+      "family": "document-operations",
+      "job": "Merge, cover, bookmark, number and compress a deliverable PDF under a portal's upload limit.",
+      "buyer": "Consultants and agencies; individual approval at ~$30.",
+      "status": "candidate",
+      "confidence": "low",
+      "stop_flags": [],
+      "existing_assets": [
+        "Apps/ShareReady (byte-budget compression)",
+        "Apps/LegalBinder (PDF assembly, bookmarks)"
+      ],
+      "competitors": [
+        {
+          "name": "PDF Squeezer 4",
+          "url": "https://apps.apple.com/us/app/pdf-squeezer-4/id1502111349",
+          "price": "$19.99 (US App Store); other sources show $9.99 direct",
+          "model": "one-time",
+          "platform": "Mac-native, App Store/direct; batch compression, CLI, Shortcuts"
+        },
+        {
+          "name": "MergePDF (App Store)",
+          "url": "https://apps.apple.com/us/app/mergepdf-combine-pdf-files/id721068733",
+          "price": "free; $0.99 quarterly / $1.99 yearly / $3.99 lifetime",
+          "model": "IAP",
+          "platform": "Mac, App Store; bookmark/outline merge"
+        },
+        {
+          "name": "PDFGenius 4",
+          "url": "https://apps.apple.com/app/id522090209",
+          "price": "not captured",
+          "model": "unknown",
+          "platform": "Mac, App Store; merges bookmarks"
+        },
+        {
+          "name": "macOS Preview",
+          "url": "https://www.adobe.com/au/acrobat/hub/merge-pdf-files-on-a-mac.html",
+          "price": "free",
+          "model": "bundled",
+          "platform": "Mac built-in; merge by dragging pages",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "Adobe Acrobat Pro",
+          "url": "https://www.adobe.com/acrobat/pricing.html",
+          "price": "subscription (INR pricing captured only)",
+          "model": "subscription",
+          "platform": "Mac, direct",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "Nitro PDF Pro",
+          "url": "https://sourceforge.net/software/pdf-redaction/mac/",
+          "price": "$15/user/month listed on SourceForge",
+          "model": "subscription",
+          "platform": "direct"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Paid single-purpose compression app (PDF Squeezer) persists at $19.99 with Mac-native batch/Shortcuts support (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/pdf-squeezer-4/id1502111349",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Adobe Community post about combining files without file-name bookmarks suggests user friction (retrieved 2026-12-07)",
+          "url": "https://community.adobe.com/t5/acrobat-discussions/combine-files-without-file-name-bookmarks/m-p/14661745",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "MergePDF 2016 reviewer wanted preview and image drop-in; mostly positive otherwise",
+          "url": "https://apps.apple.com/us/app/mergepdf-combine-pdf-files/id721068733"
+        },
+        {
+          "summary": "Adobe thread: users want to combine files without auto filename bookmarks",
+          "url": "https://community.adobe.com/t5/acrobat-discussions/combine-files-without-file-name-bookmarks/m-p/14661745"
+        }
+      ],
+      "substitutes": "Preview merge + cover page; PDF Squeezer; Acrobat Combine; Shortcuts/Quick Actions (merge); Ghostscript.",
+      "ai_prompt_risk": "medium - an LLM can write a script, but not manipulate files itself; non-technical users unlikely to script",
+      "keywords": [
+        "merge pdfs with bookmarks mac",
+        "compress pdf to under 10mb mac",
+        "combine pdfs cover page page numbers",
+        "client deliverable pdf package",
+        "reduce pdf size upload limit"
+      ],
+      "risk": "Crowded with strong free substitutes (Preview, Shortcuts); compression quality; weak differentiation.",
+      "scores": {
+        "wtp": {
+          "score": 2,
+          "why": "PDF Squeezer is a real paid comp but WTP is for compress only; many free substitutes"
+        },
+        "pain": {
+          "score": 2,
+          "why": "Annoying but low economic pain"
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 2,
+          "why": "Existing apps each cover pieces; integrated 'packaging' workflow unproven"
+        },
+        "low_burden": {
+          "score": 4,
+          "why": "Deterministic local ops; low support risk"
+        },
+        "adjacency": {
+          "score": 4,
+          "why": "Adjacent to consultants/agencies"
+        }
+      },
+      "notes": "Little direct demand evidence beyond existing apps. Compression-to-target-size is the sellable hook; no data to confirm. Reddit blocked."
+    },
+    {
+      "id": "batch-pdf-stamp",
+      "title": "Batch PDF stamping and watermarking",
+      "family": "document-operations",
+      "job": "Stamp DRAFT/CONFIDENTIAL or per-recipient names on many PDFs at once.",
+      "buyer": "Consultants, agencies, small publishers; individual approves $10-30 alone.",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "Personalized PDF Watermarks (Flavio Copes)",
+          "url": "https://flaviocopes.com/apps/personalized-pdf-watermarks/",
+          "price": "$19 personal (3 computers); $99 office/team",
+          "model": "one-time",
+          "platform": "Mac (macOS 14+) and Windows, direct notarized download; one grey text line, CSV names, no logos/diagonal"
+        },
+        {
+          "name": "PDF Watermark Studio",
+          "url": "https://apps.apple.com/us/app/pdf-watermark-studio/id6767738052",
+          "price": "$9.99",
+          "model": "one-time",
+          "platform": "Mac-native, App Store (macOS 14+); CSV/TXT recipients, batch jobs"
+        },
+        {
+          "name": "WatermarkPDF Pro (RootRise)",
+          "url": "https://apps.apple.com/app/id594440588",
+          "price": "$9.99",
+          "model": "one-time",
+          "platform": "Mac, App Store (macOS 14.6+); batch presets, text/image"
+        },
+        {
+          "name": "PDF Watermark (App Store)",
+          "url": "https://apps.apple.com/app/id570429486",
+          "price": "not captured",
+          "model": "unknown",
+          "platform": "Mac, App Store"
+        },
+        {
+          "name": "Acrobat Pro / UPDF / PDF Expert",
+          "url": "https://updf.com/protect-pdf/redaction-software/",
+          "price": "UPDF $94.99 lifetime or $64.99/yr",
+          "model": "subscription or one-time",
+          "platform": "Mac, direct"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "At least five Mac watermark apps (two dedicated to per-recipient batch) launched in 2026 suggests developer-perceived demand (also heavy competition) (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/pdf-watermark-studio/id6767738052",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Competitor sells Office & Team license at $99 (retrieved 2026-12-07)",
+          "url": "https://flaviocopes.com/apps/personalized-pdf-watermarks/",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Vendor admits stamp is removable with a PDF editor and encrypted PDFs are skipped",
+          "url": "https://flaviocopes.com/apps/personalized-pdf-watermarks/"
+        },
+        {
+          "summary": "No App Store rating counts yet on most watermark apps, so no user complaint corpus found",
+          "url": "https://apps.apple.com/us/app/pdf-watermark-studio/id6767738052"
+        }
+      ],
+      "substitutes": "Preview (no watermark), Acrobat watermark, Shortcuts with Quartz filters, qpdf/pdftk overlays, free web tools.",
+      "ai_prompt_risk": "low-medium - requires file processing; script route for devs",
+      "keywords": [
+        "watermark pdf mac batch",
+        "add confidential watermark pdf",
+        "personalized pdf watermark each recipient",
+        "stamp draft on pdf mac",
+        "batch stamp pdf names"
+      ],
+      "risk": "Weak security value (watermarks removable), low price points ($9.99-$19), saturated.",
+      "scores": {
+        "wtp": {
+          "score": 2,
+          "why": "Cheap apps exist; WTP at $10-19 only"
+        },
+        "pain": {
+          "score": 2,
+          "why": "Leak deterrence matters little; low frequency"
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 1,
+          "why": "Several recent direct competitors already do CSV per-recipient at $9.99-$19"
+        },
+        "low_burden": {
+          "score": 4,
+          "why": "Simple local ops; main burden is edge cases"
+        },
+        "adjacency": {
+          "score": 3,
+          "why": "Adjacent to consultants/agencies"
+        }
+      },
+      "notes": "Crowded; two direct per-recipient competitors found. Reddit blocked."
+    },
+    {
+      "id": "pdf-mail-merge",
+      "title": "PDF form mail merge",
+      "family": "document-operations",
+      "job": "Fill a fillable PDF from a spreadsheet: one finished PDF per row.",
+      "buyer": "Small businesses, HR, schools, freelancers; individual approval.",
+      "status": "shortlisted",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "Mergeform (Transfinite LLC)",
+          "url": "https://apps.apple.com/app/id6759203950",
+          "price": "$29.99 lifetime; $39.99/yr; $4.99/mo",
+          "model": "IAP (lifetime + subscription)",
+          "platform": "Mac-native, App Store (macOS 26.2+); DOCX template + Excel rows, not fillable PDF"
+        },
+        {
+          "name": "Instafill.ai batch fill",
+          "url": "https://instafill.ai/docs/batch-fill",
+          "price": "per-row credits on a paid plan; plan prices not captured",
+          "model": "subscription/credits",
+          "platform": "web (local vs cloud unstated)"
+        },
+        {
+          "name": "PDF Mail Merge Chrome extension",
+          "url": "https://chromewebstore.google.com/detail/oilohbffbpbcjdicdfcmpiedbhlghohk",
+          "price": "not captured",
+          "model": "unknown",
+          "platform": "browser extension, claims local"
+        },
+        {
+          "name": "Bulk PDF Generator (open source)",
+          "url": "https://awesome.ecosyste.ms/projects/github.com%2Fmrdavearms%2Fbulk-pdf-extractor-and-generator",
+          "price": "free",
+          "model": "open source",
+          "platform": "Windows/Mac per listing",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "PlainMerge / AutoMailMerge",
+          "url": "https://community.adobe.com/questions-9/pdf-mail-merge-1313024",
+          "price": "paid, price not captured",
+          "model": "paid",
+          "platform": "PlainMerge offline per thread; AutoMailMerge Windows"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Adobe Community thread opened 2017 still receiving replies through Aug 2026 asking for PDF mail merge; Acrobat lacks native feature for individuals (retrieved 2026-12-07)",
+          "url": "https://community.adobe.com/questions-9/pdf-mail-merge-1313024",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Fiverr sellers offer bulk PDF form fill from Excel/CSV as a service (retrieved 2026-12-07)",
+          "url": "https://fiverr.com/rifat_automates/auto-fill-bulk-pdf-forms-from-your-excel-or-csv-data",
+          "kind": "indirect",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "signal": "Mergeform launched with lifetime $29.99 IAP (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/app/id6759203950",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Adobe users frustrated Acrobat lacks mail merge for individual/small business; options locked to enterprise or add-ons",
+          "url": "https://community.adobe.com/questions-9/pdf-mail-merge-1313024"
+        },
+        {
+          "summary": "2019 Adobe thread: Windows-only plugins and no Mac equivalent",
+          "url": "https://community.adobe.com/t5/acrobat/mail-or-data-merge-acrobat-pro-on-mac/td-p/10356714"
+        }
+      ],
+      "substitutes": "Word mail merge to PDF; Python pypdf/pdftk; Acrobat JavaScript; InDesign data merge.",
+      "ai_prompt_risk": "medium - an LLM can write a script; fillable-form quirks make it fiddly",
+      "keywords": [
+        "fill pdf form from csv",
+        "pdf mail merge mac",
+        "batch fill fillable pdf spreadsheet",
+        "generate pdf per row excel",
+        "bulk fill pdf forms"
+      ],
+      "risk": "Form-field edge cases (XFA, calculated fields, fonts), template variety; moderate.",
+      "scores": {
+        "wtp": {
+          "score": 3,
+          "why": "Long-running unmet-need thread, paid Windows/Mac tools and Mergeform lifetime; no sales data"
+        },
+        "pain": {
+          "score": 3,
+          "why": "Recurring for some users; economic pain unclear"
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 3,
+          "why": "Acrobat lacks it natively; Mac options sparse and Mergeform uses DOCX templates not fillable PDFs"
+        },
+        "low_burden": {
+          "score": 3,
+          "why": "Form-field quirks create support"
+        },
+        "adjacency": {
+          "score": 3,
+          "why": "Wider than independent professionals (HR/schools)"
+        }
+      },
+      "notes": "Strongest signal is the long-lived Adobe thread. Reddit blocked."
+    },
+    {
+      "id": "ocr-searchable-pdf",
+      "title": "Batch OCR to searchable PDF",
+      "family": "document-operations",
+      "job": "Make folders of scanned documents searchable and selectable, locally.",
+      "buyer": "Lawyers, accountants, consultants, researchers; individual approval.",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [
+        "Apps/ScreenText (Vision OCR)",
+        "Apps/Reference (PDF OCR smoke test)"
+      ],
+      "competitors": [
+        {
+          "name": "OnDevice OCR Pro",
+          "url": "https://apps.apple.com/app/id6756887557",
+          "price": "free; Pro lifetime $12.99",
+          "model": "one-time IAP",
+          "platform": "Mac-native, App Store (macOS 14.6+); hotfolder, Shortcuts, local Vision OCR"
+        },
+        {
+          "name": "OwlOCR",
+          "url": "https://apps.apple.com/ca/app/owlocr/id6462355119",
+          "price": "free; Pro $24.99 and $69.99 (annual vs lifetime unlabeled)",
+          "model": "IAP",
+          "platform": "Mac-native, App Store"
+        },
+        {
+          "name": "FineReader PDF (ABBYY)",
+          "url": "https://apps.apple.com/us/app/finereader-pdf-ocr-converter/id1524776689",
+          "price": "$11.99/month or $69.99/year",
+          "model": "subscription",
+          "platform": "Mac, App Store"
+        },
+        {
+          "name": "OCRKit",
+          "url": "https://apps.apple.com/us/app/ocrkit/id410309628?mt=12",
+          "price": "$39.99",
+          "model": "one-time",
+          "platform": "Mac; last update 2019"
+        },
+        {
+          "name": "PDFpen/PDFpenPro",
+          "url": "https://www.softwaresuggest.com/pdfpen",
+          "price": "about $80 one-time per aggregator; not verified on vendor site",
+          "model": "one-time",
+          "platform": "Mac, direct/App Store"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "ABBYY sells FineReader on Mac as $69.99/yr subscription, indicating sustained paid OCR demand (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/finereader-pdf-ocr-converter/id1524776689",
+          "kind": "indirect"
+        },
+        {
+          "signal": "PDFpen long-lived one-time product (v8 in 2016, v9/10 later) per Macworld/Eclectic Light (retrieved 2026-12-07)",
+          "url": "https://www.macworld.com/article/227912/pdfpen-8-and-pdfpen-pro-8-review-corporate-grade-pdf-handling-at-a-small-business-price.html",
+          "kind": "indirect"
+        },
+        {
+          "signal": "OnDevice OCR Pro MacRumors announcement thread (competitor activity) (retrieved 2026-12-07)",
+          "url": "https://forums.macrumors.com/threads/ondevice-ocr-pro-an-offline-text-recognition-automation-software.2485273/",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "FineReader Mac reviewers cite crashes, large file failures, noise text, slow support, and forced paid update",
+          "url": "https://apps.apple.com/us/app/finereader-pdf-ocr-converter/id1524776689"
+        },
+        {
+          "summary": "OwlOCR reviewers say batch/searchable export stalls on large files, weak non-English OCR, CLI broke, support slow",
+          "url": "https://apps.apple.com/ca/app/owlocr/id6462355119"
+        },
+        {
+          "summary": "OCRKit reviewers report errors on complex docs and blank pages with illustrations",
+          "url": "https://apps.apple.com/us/app/ocrkit/id410309628?mt=12"
+        }
+      ],
+      "substitutes": "macOS Live Text, Preview text selection, Acrobat Pro, free OCRmyPDF (brew) CLI.",
+      "ai_prompt_risk": "medium - LLM vision can read scans but cannot output searchable PDFs; OCRmyPDF free for technical users",
+      "keywords": [
+        "ocr pdf mac batch",
+        "make scanned pdf searchable mac",
+        "batch ocr pdfs folder",
+        "abbyy finereader alternative mac",
+        "searchable pdf ocr offline"
+      ],
+      "risk": "Commodity (Apple Vision/Tesseract); price compression ($3.99-$12.99); large-file reliability.",
+      "scores": {
+        "wtp": {
+          "score": 3,
+          "why": "Established paid products (FineReader $69.99/yr, PDFpen) but cheap apps compress price"
+        },
+        "pain": {
+          "score": 3,
+          "why": "Common need but substitutes (Live Text, Acrobat) exist"
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 2,
+          "why": "Competitor complaints exist but several cheap local apps already"
+        },
+        "low_burden": {
+          "score": 3,
+          "why": "Moderate; large-file edge cases"
+        },
+        "adjacency": {
+          "score": 3,
+          "why": "Broad audience, not specific to professionals"
+        }
+      },
+      "notes": "Commodity niche; price floor $3.99. Reddit blocked."
+    },
+    {
+      "id": "document-compare",
+      "title": "Contract compare and redline",
+      "family": "document-operations",
+      "job": "Compare two versions of a contract (PDF or Word) and produce a clean redline locally.",
+      "buyer": "Lawyers, contract managers, consultants; solo can approve.",
+      "status": "shortlisted",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "Draftable",
+          "url": "https://draftable.com/pricing",
+          "price": "Basic Compare US$129/yr; Compare with redlining US$261/yr; Clean US$60/yr",
+          "model": "subscription (annual)",
+          "platform": "Windows desktop today; Mac listed as coming late 2027"
+        },
+        {
+          "name": "DocCompare: PDF & Word Diff",
+          "url": "https://apps.apple.com/app/id6742566060",
+          "price": "Lifetime $59.99; yearly $39.99; monthly $9.99; weekly $6.99",
+          "model": "IAP subscription + lifetime",
+          "platform": "iPhone/iPad/Mac (macOS 14+), App Store; 5 ratings avg 3.4"
+        },
+        {
+          "name": "Microsoft Word Compare",
+          "url": "https://support.microsoft.com/en-US/Word/compare-and-merge-two-versions-of-a-document",
+          "price": "included with Word (M365 Personal $9.99/mo per Guideflow)",
+          "model": "bundled/subscription",
+          "platform": "Mac and Windows; outputs tracked changes"
+        },
+        {
+          "name": "Litera Compare",
+          "url": "https://www.guideflow.com/blog/legal-document-comparison-software",
+          "price": "one-year subscription, price via sales",
+          "model": "subscription",
+          "platform": "Mac not stated"
+        },
+        {
+          "name": "Adobe Acrobat Pro compare",
+          "url": "https://www.adobe.com/acrobat/pricing.html",
+          "price": "subscription",
+          "model": "subscription",
+          "platform": "Mac, direct",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "Diffchecker",
+          "url": "https://www.guideflow.com/blog/legal-document-comparison-software",
+          "price": "Pro+Desktop $15/user/mo; Legal $20/user/mo (annual)",
+          "model": "subscription",
+          "platform": "desktop offered; Mac not stated"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Draftable charges $261/yr for legal redlining and lists Mac as future; indicates paid legal demand and a Mac gap (retrieved 2026-12-07)",
+          "url": "https://draftable.com/pricing",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Clio and other legal sites publish guides on comparing Word documents for lawyers (retrieved 2026-12-07)",
+          "url": "https://www.clio.com/blog/how-to-compare-two-word-documents-for-lawyers/",
+          "kind": "indirect",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "signal": "DocCompare launched on Mac with lifetime $59.99 (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/app/id6742566060",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Word compare is built-in on Mac but many legal guides point to paid tools; no concrete user complaints captured",
+          "url": "https://www.clio.com/blog/how-to-compare-two-word-documents-for-lawyers/",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "summary": "DocCompare has only 5 ratings (3.4 avg) - weak signal",
+          "url": "https://apps.apple.com/app/id6742566060"
+        }
+      ],
+      "substitutes": "Word Review > Compare (free with Word, produces tracked changes); Acrobat compare; free diff web tools.",
+      "ai_prompt_risk": "medium - LLMs summarize differences but cannot guarantee exact redline; confidentiality concerns when pasting contracts",
+      "keywords": [
+        "compare two word documents redline mac",
+        "contract comparison software mac",
+        "compare pdf versions mac",
+        "legal redline tool",
+        "document compare offline"
+      ],
+      "risk": "Accuracy of redline across PDF layouts; Word's built-in already free; hard docx diff correctness.",
+      "scores": {
+        "wtp": {
+          "score": 3,
+          "why": "Draftable $261/yr legal; DocCompare lifetime $59.99; but Word has free built-in"
+        },
+        "pain": {
+          "score": 3,
+          "why": "Frequent in contract work, but substitutes cover most"
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 3,
+          "why": "Mac gap at Draftable (coming late 2027); PDF compare outside Word is the angle"
+        },
+        "low_burden": {
+          "score": 2,
+          "why": "Diff engine correctness and layout edge cases are significant"
+        },
+        "adjacency": {
+          "score": 4,
+          "why": "Strong adjacency to independent lawyers/consultants"
+        }
+      },
+      "notes": "Draftable page says Mac 'coming late 2027' - verify. Reddit blocked."
+    },
+    {
+      "id": "bank-statement-converter",
+      "title": "Bank statement PDF to CSV",
+      "family": "finance-operations",
+      "job": "Convert bank and card statement PDFs into clean CSV/Excel for bookkeeping.",
+      "buyer": "Bookkeepers, small accounting firms, small businesses; individual or practice owner approves.",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [
+        "founder_intervention"
+      ],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "Bank Statement PDF Converter",
+          "url": "https://apps.apple.com/app/bank-statement-pdf-converter/id6746816390",
+          "price": "free 12 pages/mo; $9.99 (80 pages), $19.99 (200), $49.99 (600), $99.99 (1,400)",
+          "model": "IAP page tiers (monthly vs one-time not labeled)",
+          "platform": "Mac-native, App Store (macOS 13.5+); small text sent to cloud formatter per listing"
+        },
+        {
+          "name": "LedgerSprout",
+          "url": "https://alternativeto.net/software/ledgersprout/about/",
+          "price": "$129 one-time and/or $349/year; free tier",
+          "model": "one-time + subscription",
+          "platform": "Mac/Windows/Linux, local per vendor",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "DocuClipper",
+          "url": "https://www.docuclipper.com/lp/convert-bank-statements-to-csv/",
+          "price": "from $29/month for 60 pages",
+          "model": "subscription",
+          "platform": "web/cloud; claims 4.7/5 on G2 from 124 reviews (vendor claim)"
+        },
+        {
+          "name": "pdf2csv",
+          "url": "https://www.macupdate.com/app/mac/61028/pdf2csv",
+          "price": "$24.95 per search summary (last update 2020; page not fetched)",
+          "model": "one-time",
+          "platform": "Mac, direct"
+        },
+        {
+          "name": "Finstatly",
+          "url": "https://peerlist.io/imperium_soft/project/finstatly",
+          "price": "not retrieved (403)",
+          "model": "unknown",
+          "platform": "bookkeepers/accountants target; platform unconfirmed",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "pdfexcel.ai",
+          "url": "https://dev.to/martin_pdfexcel/how-to-convert-bank-statement-pdfs-to-excel-a-bookkeepers-complete-guide-2049",
+          "price": "free 10 docs/mo; $69/month standard",
+          "model": "subscription",
+          "platform": "web"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "DocuClipper targets accounting firms at $29+/mo and claims 3.3M statements converted (vendor claim, unverified) (retrieved 2026-12-07)",
+          "url": "https://www.docuclipper.com/lp/convert-bank-statements-to-csv/",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Many Mac App Store bank-statement converters exist (10+ in search results), implying developers see demand (and crowding) (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/app/bank-statement-pdf-converter/id6746816390",
+          "kind": "indirect"
+        },
+        {
+          "signal": "QuickBooks community thread on bank statements PDF to CSV (retrieved 2026-12-07)",
+          "url": "https://quickbooks.intuit.com/community/banking-4/bank-statements-pdf-to-csv-31419",
+          "kind": "indirect",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "signal": "Bookkeeper-targeted guide describes statement conversion as routine cost (retrieved 2026-12-07)",
+          "url": "https://dev.to/martin_pdfexcel/how-to-convert-bank-statement-pdfs-to-excel-a-bookkeepers-complete-guide-2049",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Bookkeeper guide (vendor-authored): layouts vary by bank, tools fail silently on unfamiliar banks, scans need OCR, repeated headers and sign/date issues",
+          "url": "https://dev.to/martin_pdfexcel/how-to-convert-bank-statement-pdfs-to-excel-a-bookkeepers-complete-guide-2049"
+        },
+        {
+          "summary": "Excel PDF import estimated to work only ~60-70% of the time on digital PDFs (author estimate)",
+          "url": "https://dev.to/martin_pdfexcel/how-to-convert-bank-statement-pdfs-to-excel-a-bookkeepers-complete-guide-2049"
+        }
+      ],
+      "substitutes": "Excel Power Query PDF import (Windows/Mac limits), Tabula, pdfplumber, banks' own CSV downloads, Acrobat export, ChatGPT/Claude upload.",
+      "ai_prompt_risk": "high - generic LLMs with PDF upload can extract tables reasonably, but accuracy/privacy limits; accountants often reconcile totals",
+      "keywords": [
+        "convert bank statement pdf to csv",
+        "bank statement pdf to excel mac",
+        "pdf to qbo converter",
+        "convert credit card statement to csv",
+        "bank statement converter offline"
+      ],
+      "risk": "Parser accuracy across thousands of bank layouts (long-tail maintenance), financial data privacy, QBO/OFX format specs, liability for numerical errors.",
+      "scores": {
+        "wtp": {
+          "score": 3,
+          "why": "Multiple paid tools, $129 one-time to $29+/mo, accounting firm use"
+        },
+        "pain": {
+          "score": 4,
+          "why": "Time-consuming for bookkeepers, recurring monthly"
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 2,
+          "why": "Many entrants incl. local ones; accuracy is the differentiator and unproven"
+        },
+        "low_burden": {
+          "score": 1,
+          "why": "Long-tail bank layout maintenance + financial privacy = high burden"
+        },
+        "adjacency": {
+          "score": 3,
+          "why": "Bookkeepers adjacent but not independent-professional core in our brief"
+        }
+      },
+      "notes": "Stop condition: Per-bank statement layouts change; parser upkeep would need continuous founder work. Most crowded of batch. Reddit blocked. Most tools are cloud; local is a plausible angle but LedgerSprout claims it."
+    },
+    {
+      "id": "receipt-invoice-extraction",
+      "title": "Receipt and invoice extraction",
+      "family": "finance-operations",
+      "job": "Pull vendor, date, amount and tax from receipts and supplier invoices into CSV.",
+      "buyer": "Freelancers, small business owners, bookkeepers; individual approval.",
+      "status": "candidate",
+      "confidence": "low",
+      "stop_flags": [
+        "ai_prompt_replaceable"
+      ],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "Stub: Tax Receipt Capture",
+          "url": "https://apps.apple.com/app/id6764365478",
+          "price": "free 30 days; $29.99 one-time unlock",
+          "model": "one-time IAP",
+          "platform": "iPhone/iPad/Mac (macOS 26.2+), App Store; on-device vendor/date/total/tax, CSV export"
+        },
+        {
+          "name": "Receipts OnHand",
+          "url": "https://apps.apple.com/app/id6779985810",
+          "price": "$19.99 one-time unlock; 14-day trial",
+          "model": "one-time IAP",
+          "platform": "iPhone/iPad/Mac companion (macOS 14+, M1+), App Store"
+        },
+        {
+          "name": "ReceiptMatrix",
+          "url": "https://apps.apple.com/app/id6758662836",
+          "price": "$12.99 premium; $89.99 annual",
+          "model": "IAP (one-time vs subscription not labeled)",
+          "platform": "Mac (macOS 26.1+), App Store; local processing, folder watch"
+        },
+        {
+          "name": "Receipting",
+          "url": "https://apps.apple.com/us/app/receipting/id6466231245",
+          "price": "not captured",
+          "model": "unknown",
+          "platform": "Mac, CSV export"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "At least five 2026 Mac/iOS receipt-to-CSV apps priced $12.99-$29.99 one-time (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/app/id6764365478",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Receipts OnHand and ReceiptMatrix market Schedule C/tax-category workflows, targeting self-employed (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/app/id6758662836",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Bank converter and receipt apps appear together in search, supporting bookkeeping tooling interest (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/app/id6757854548",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "No user complaints captured; all candidate apps lack enough ratings to display an overview",
+          "url": "https://apps.apple.com/app/id6779985810"
+        }
+      ],
+      "substitutes": "Photos/Live Text, Numbers manual entry, Dext/Hubdoc/QuickBooks receipt capture, ChatGPT/Claude vision.",
+      "ai_prompt_risk": "high - vision LLMs extract vendor/date/total well; main gap is local privacy and batch folder workflow",
+      "keywords": [
+        "receipt scanner to csv mac",
+        "extract data from invoices to excel",
+        "bookkeeping receipt organizer mac",
+        "invoice data extraction offline",
+        "receipts to spreadsheet"
+      ],
+      "risk": "Extraction accuracy across formats, vision-model dependencies, tax-category advice liability; commoditized by LLMs.",
+      "scores": {
+        "wtp": {
+          "score": 2,
+          "why": "Cheap one-time apps ($12.99-$29.99) with no sales evidence; LLM alternatives"
+        },
+        "pain": {
+          "score": 3,
+          "why": "Recurring bookkeeping pain but low per-item value"
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 2,
+          "why": "Many new local apps; LLM substitutes undercut"
+        },
+        "low_burden": {
+          "score": 2,
+          "why": "Accuracy/format variety and AI-model dependency"
+        },
+        "adjacency": {
+          "score": 3,
+          "why": "Freelancers adjacent; narrower fit"
+        }
+      },
+      "notes": "Stop condition: Vision LLMs extract receipt fields well; several 2026 local apps already compete. Several fetches failed (BillKit, Dext 404); data incomplete. Reddit blocked."
+    },
+    {
+      "id": "print-preflight",
+      "title": "Affordable print PDF preflight",
+      "family": "agency-production",
+      "job": "Catch fonts, colour space, bleed, resolution and ink problems before a job goes to press.",
+      "buyer": "Small print shop owner or packaging/prepress designer; usually can approve a <$100 tool alone; shops may already hold Acrobat Pro/PitStop.",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [
+        "Apps/PrintPreflight (engineering preview: batch geometry checks, review report)"
+      ],
+      "competitors": [
+        {
+          "name": "Enfocus PitStop Pro",
+          "url": "https://www.enfocus.com/en/pitstop-pro",
+          "price": "$40/month or $480/year (ex VAT) as shown on vendor page",
+          "model": "subscription; Acrobat plug-in (Acrobat Standard/Pro required)",
+          "platform": "Mac+Windows, direct"
+        },
+        {
+          "name": "PDF Checkpoint 2 (Zevrix)",
+          "url": "https://zevrix.com/PDFCheckpoint/",
+          "price": "$39.95 new; 30-day trial; upgrade $19.97",
+          "model": "one-time",
+          "platform": "Mac-native, direct (v1 also on App Store at apps.apple.com/app/id793149951, listed ~$39.99 via search summary)"
+        },
+        {
+          "name": "callas pdfToolbox Desktop",
+          "url": "https://www.pdfa.org/product/callas-pdftoolbox-desktop/?lang=de",
+          "price": "unknown (not seen on vendor page; a PrintWeek review cited ~EUR499, dated, second-hand)",
+          "model": "unknown",
+          "platform": "Mac+Windows, direct; standalone or Acrobat plug-in",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "Markzware FlightCheck",
+          "url": "https://alternativeto.net/software/flightcheck/",
+          "price": "unknown (PrintWeek review cited GBP295 perpetual / GBP147 per 12 months, dated, second-hand)",
+          "model": "perpetual or subscription",
+          "platform": "Mac+Windows, direct",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "PrintReady247",
+          "url": "https://alternativeto.net/software/printready247/",
+          "price": "unknown",
+          "model": "web service",
+          "platform": "web",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "PitStop Pro priced at $480/yr and claims 130,000+ print shops use it; shows commercial market for preflight (retrieved 2026-12-07)",
+          "url": "https://www.enfocus.com/en/pitstop-pro",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Multiple paid preflight tools (PitStop, pdfToolbox, FlightCheck, PDF Checkpoint, web PrintReady247) all listed as alternatives to each other (retrieved 2026-12-07)",
+          "url": "https://alternativeto.net/software/pitstop-pro/",
+          "kind": "indirect",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "signal": "Print Planet thread: poster wanted a lower-cost pdfToolbox alternative because side-project budgets are limited; Enfocus Connect (~$150 per an Enfocus employee comment) suggested (retrieved 2026-12-07)",
+          "url": "https://printplanet.com/threads/pdftoolbox-alternatives.277624/",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Print Planet thread: budget-driven search for cheaper, scriptable preflight; one commenter found Enfocus Connect droplet-per-task model confusing (single thread, weak evidence) (retrieved 2026-12-07)",
+          "url": "https://printplanet.com/threads/pdftoolbox-alternatives.277624/"
+        }
+      ],
+      "substitutes": "Acrobat Pro built-in Preflight (built on callas tech per a Print Planet commenter); macOS Preview/ColorSync show some info only; Ghostscript/poppler (pdffonts, pdfimages) free CLI; PDF Checkpoint already covers fonts/colour/resolution cheaply. PDF Checkpoint page does not mention bleed or ink coverage.",
+      "ai_prompt_risk": "low-medium: a chatbot cannot reliably preflight a binary PDF (ink coverage, overprint, fonts embedding), but Claude Code with Ghostscript/pdfium scripts could approximate; liability for missed errors is the real issue.",
+      "keywords": [
+        "pdf preflight mac",
+        "pdfx check bleed mac",
+        "check pdf fonts embedded mac",
+        "ink coverage pdf checker",
+        "pitstop alternative mac"
+      ],
+      "risk": "Technical: correct PDF/X, spot colour, overprint, TAC rendering needs a robust PDF engine (pdfium/Ghostscript licensing; AGPL on Ghostscript). A false 'pass' causes costly reprints, so liability/trust is high. Incumbents have deep profile ecosystems (Ghent, PDF/X).",
+      "scores": {
+        "wtp": {
+          "score": 3,
+          "why": "Credible paid market: PitStop $480/yr, PDF Checkpoint $39.95, FlightCheck/pdfToolbox; capped at 3."
+        },
+        "pain": {
+          "score": 3,
+          "why": "Misprints cost real money and preflight is per-job; but only per-job frequency in print shops, unmeasured."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 2,
+          "why": "Gap between $40 PDF Checkpoint (no bleed/ink coverage listed) and $480/yr PitStop is plausible but PDF Checkpoint already occupies the cheap slot."
+        },
+        "low_burden": {
+          "score": 2,
+          "why": "Needs robust PDF engine, standards profiles, ongoing edge-case support; high trust burden."
+        },
+        "adjacency": {
+          "score": 3,
+          "why": "Prepress/print is adjacent to agency production; local Mac processing of confidential files is an advantage."
+        }
+      },
+      "notes": "Reddit/forum search was blocked for this research tool (reddit.com not accessible), so Reddit threads were NOT checked; no search volume, CPC or ad data seen. Prices for callas and FlightCheck are second-hand/dated. Consider Zevrix PDF Checkpoint as direct cheap incumbent."
+    },
+    {
+      "id": "batch-image-export",
+      "title": "Batch image export presets",
+      "family": "agency-production",
+      "job": "Resize, convert and export image sets to repeatable web/social presets.",
+      "buyer": "Freelance designers/social managers, small agencies; individual can buy at <$30.",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [
+        "free_equivalent"
+      ],
+      "existing_assets": [
+        "Apps/ShareReady"
+      ],
+      "competitors": [
+        {
+          "name": "Retrobatch (Flying Meat)",
+          "url": "https://flyingmeat.com/retrobatch/",
+          "price": "App Store page shows $24.99 one-time (App Store note says it is no longer a subscription); direct store price not visible (older MacStories report: $29.99 regular, $49.99 Pro, unverified)",
+          "model": "one-time; 7-day trial",
+          "platform": "Mac-native, App Store (Retrobatch Pro id6466106779) + direct"
+        },
+        {
+          "name": "ImageOptim",
+          "url": "https://imageoptim.com/",
+          "price": "free (per search summary, vendor page not opened)",
+          "model": "free/open source",
+          "platform": "Mac-native, direct"
+        },
+        {
+          "name": "XnConvert",
+          "url": "https://alternativeto.net/software/xnconvert/",
+          "price": "free for personal use (per AlternativeTo summary)",
+          "model": "free / paid commercial",
+          "platform": "cross-platform, direct + App Store (id436203431)",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "BatchResizerPro",
+          "url": "https://apps.apple.com/dz/app/batchresizerpro/id6740145796",
+          "price": "$6.99 (per search summary)",
+          "model": "one-time",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "ImageSize",
+          "url": "https://apps.apple.com/us/app/id1197449714",
+          "price": "$4.99 (per search summary)",
+          "model": "one-time",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "Permute / Squoosh-type apps (various)",
+          "url": "https://compresto.app/blog/squoosh-alternative-mac",
+          "price": "various, $2.99-ish listings",
+          "model": "one-time",
+          "platform": "Mac App Store"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Dozens of paid batch resize/convert apps on Mac App Store at $2.99-$25 show long-running low-price market (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/resizegenius/id6463165079",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Apple Discussions thread asking how to batch resize images on a Mac; answers point to Preview and Resize Master (retrieved 2026-12-07)",
+          "url": "https://discussions.apple.com/thread/252501502",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Retrobatch App Store review (Dec 2023): app would not launch on macOS 14.2 / M2 Max; single review only (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/app/retrobatch-pro/id6466106779"
+        },
+        {
+          "summary": "SizeMyPics reviewer: lacks pad-to-square and resize-longest-edge options needed for e-commerce (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/sizemypics/id467403642?mt=12"
+        }
+      ],
+      "substitutes": "macOS Preview (Tools > Adjust Size, multi-select export), Finder Quick Actions/Convert Image, Shortcuts 'Resize Image', Automator, ImageOptim (free), XnConvert (free), sips CLI, ImageMagick.",
+      "ai_prompt_risk": "medium: ChatGPT/Claude can write a sips/ImageMagick script quickly, but cannot process files directly in chat; Claude Code users can. Many users would avoid scripts.",
+      "keywords": [
+        "batch resize images mac",
+        "convert images to webp mac batch",
+        "export images for web and social mac",
+        "batch image converter mac",
+        "resize photos for instagram mac"
+      ],
+      "risk": "Crowded; low differentiation; free built-ins and Retrobatch cover it. Technical risk low (ImageIO). Format fidelity (colour profile, HEIC/AVIF/WebP encoders) needs care.",
+      "scores": {
+        "wtp": {
+          "score": 3,
+          "why": "Many paid tools at $3-$50 and Retrobatch's long history show purchase behaviour; capped at 3."
+        },
+        "pain": {
+          "score": 3,
+          "why": "Frequent recurring task for web/social deliverables, but easily done with Preview/Shortcuts."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 1,
+          "why": "Free tools (Preview, ImageOptim, XnConvert) and Retrobatch mean little reason to switch."
+        },
+        "low_burden": {
+          "score": 4,
+          "why": "Local ImageIO processing, low support/security burden."
+        },
+        "adjacency": {
+          "score": 3,
+          "why": "Fits designers/agencies; local advantage minor."
+        }
+      },
+      "notes": "Stop condition: Preview, Shortcuts, ImageOptim and XnConvert already do this for free. Reddit/forum search was blocked for this research tool (reddit.com not accessible), so Reddit threads were NOT checked; no search volume, CPC or ad data seen. Flying Meat store price not shown; ImageOptim and XnConvert details only via search summaries."
+    },
+    {
+      "id": "deliverable-spec-qa",
+      "title": "Deliverable spec QA",
+      "family": "agency-production",
+      "job": "Check a folder of deliverables against the client's spec (dimensions, profile, size, naming, duration) before handoff.",
+      "buyer": "Production managers, freelance designers/photographers, agency producers; can buy at <$100 alone.",
+      "status": "candidate",
+      "confidence": "low",
+      "stop_flags": [],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "Graphic Inspector 2 (Zevrix)",
+          "url": "https://zevrix.com/graphicinspector",
+          "price": "$19.95; upgrade $9.97; 30-day trial",
+          "model": "one-time",
+          "platform": "Mac-native, direct, macOS 10.10-27"
+        },
+        {
+          "name": "Photo Delivery Checker (Flavio Copes)",
+          "url": "https://flaviocopes.com/apps/photo-delivery-checker/",
+          "price": "$19 Personal / $99 Office & Team",
+          "model": "one-time perpetual",
+          "platform": "Mac (macOS 14+) + Windows, direct via Creem, no trial (refund)"
+        },
+        {
+          "name": "Color Profile Checker (Flavio Copes)",
+          "url": "https://flaviocopes.com/apps/color-profile-checker/",
+          "price": "$19 (per search summary)",
+          "model": "one-time",
+          "platform": "Mac, direct"
+        },
+        {
+          "name": "Video Export Checker (Flavio Copes)",
+          "url": "https://flaviocopes.com/apps/video-export-checker/",
+          "price": "unknown",
+          "model": "unknown",
+          "platform": "Mac, direct"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "At least two vendors (Zevrix, a solo dev with several niche checker apps) sell folder-level spec checkers; Photo Delivery Checker v-dates Nov-Dec 2026 show active development (retrieved 2026-12-07)",
+          "url": "https://flaviocopes.com/apps/photo-delivery-checker/",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Adobe Community threads ask how to automatically check file dimensions/colour mode (retrieved 2026-12-07)",
+          "url": "https://community.adobe.com/questions-558/is-there-a-way-to-automatically-check-a-file-s-dimensions-color-mode-etc-171961",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "No repeated user complaints found; Finder/Preview only inspect one file at a time (Preview Inspector, ColorSync Utility), forcing manual checks (retrieved 2026-12-07)",
+          "url": "https://dev.to/pixelshouters-re/a-practical-qa-pipeline-for-real-estate-image-deliveries-4onf"
+        }
+      ],
+      "substitutes": "Preview Inspector and ColorSync Utility (one file at a time); Finder columns (limited); exiftool/mdls/sips scripts; Photoshop scripts; spreadsheet manifests. A Claude Code script could build a custom checker.",
+      "ai_prompt_risk": "medium-high: spec checking is a deterministic scripting task; ChatGPT/Claude can write an exiftool/ffprobe script but non-technical users need a GUI with saved spec presets.",
+      "keywords": [
+        "check image dimensions folder mac",
+        "verify color profile sRGB batch",
+        "deliverables checklist spec checker",
+        "check file naming convention folder",
+        "ffprobe check video specs gui"
+      ],
+      "risk": "Wide scope (image + video + docs) creates support load for formats; niche awareness is low. Competitors are tiny and cheap.",
+      "scores": {
+        "wtp": {
+          "score": 2,
+          "why": "Competitors sell at $19-$99 but evidence of volume is absent."
+        },
+        "pain": {
+          "score": 3,
+          "why": "Failed handoffs cause rework; frequency unmeasured but real in agency production."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 3,
+          "why": "Existing tools cover single media types separately; unified image+video+naming spec-with-presets is an arguable gap."
+        },
+        "low_burden": {
+          "score": 3,
+          "why": "ImageIO/AVFoundation/ffprobe-class checks are local and read-only; moderate format edge cases."
+        },
+        "adjacency": {
+          "score": 4,
+          "why": "Direct fit for agency production QA; local file handling."
+        }
+      },
+      "notes": "Reddit/forum search was blocked for this research tool (reddit.com not accessible), so Reddit threads were NOT checked; no search volume, CPC or ad data seen. Flavio Copes pages are vendor claims; the tool family indicates a competitor already testing this niche."
+    },
+    {
+      "id": "batch-rename",
+      "title": "Rule-based batch rename",
+      "family": "agency-production",
+      "job": "Rename deliverables and assets to a naming convention in one reviewed pass.",
+      "buyer": "Photographers, video editors, agency producers; can buy alone at ~$20-30.",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "A Better Finder Rename",
+          "url": "https://www.publicspace.net/ABetterFinderRename/",
+          "price": "$29.95; v12.36 requires macOS 15; 60-day guarantee; developer active since 1996",
+          "model": "one-time (direct); Mac App Store version is subscription per a developer-authored article",
+          "platform": "Mac-native, direct"
+        },
+        {
+          "name": "Renamer (Incredible Bee)",
+          "url": "https://www.publicspace.net/blog/best-mac-file-renamer/",
+          "price": "$21.99 or via Setapp (per developer-authored comparison)",
+          "model": "one-time / Setapp",
+          "platform": "Mac, direct"
+        },
+        {
+          "name": "Name Mangler",
+          "url": "https://www.publicspace.net/blog/best-mac-file-renamer/",
+          "price": "about $19 (per same article)",
+          "model": "one-time",
+          "platform": "Mac, direct"
+        },
+        {
+          "name": "NameChanger",
+          "url": "https://www.publicspace.net/blog/best-mac-file-renamer/",
+          "price": "free (per same article)",
+          "model": "free",
+          "platform": "Mac"
+        },
+        {
+          "name": "Advanced Renamer",
+          "url": "https://www.publicspace.net/blog/best-mac-file-renamer/",
+          "price": "free personal, paid business (per same article)",
+          "model": "free/paid",
+          "platform": "Windows primarily (not verified)"
+        },
+        {
+          "name": "Finder built-in Rename",
+          "url": "https://www.publicspace.net/blog/best-mac-file-renamer/",
+          "price": "free",
+          "model": "built into macOS",
+          "platform": "macOS"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "A Better Finder Rename has been sold since 1996 at $29.95 with active releases (macOS 27 compatible), indicating durable paid demand (retrieved 2026-12-07)",
+          "url": "https://www.publicspace.net/ABetterFinderRename/",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Several paid renamers on Mac App Store (Rename Master, Rename X, etc.) (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/rename-master/id715325887?mt=12",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Finder rename lacks metadata (EXIF dates), regex and multi-step patterns (per ABFR developer's own comparison - biased source) (retrieved 2026-12-07)",
+          "url": "https://www.publicspace.net/blog/best-mac-file-renamer/"
+        }
+      ],
+      "substitutes": "Finder Rename (Replace/Add Text/Format), NameChanger (free), Shortcuts, Automator, mv/rename shell, exiftool -d rename; AI can write a rename script.",
+      "ai_prompt_risk": "medium: simple rename rules are easy to script with an AI; but destructive operations without preview/undo are risky, which a GUI handles.",
+      "keywords": [
+        "batch rename files mac",
+        "rename photos by date exif mac",
+        "rename files regex mac",
+        "bulk rename files mac app",
+        "rename files from spreadsheet mac"
+      ],
+      "risk": "Destructive file ops need bulletproof undo; mature entrenched incumbents with 25+ years of features; low differentiation.",
+      "scores": {
+        "wtp": {
+          "score": 3,
+          "why": "ABFR $29.95 since 1996, Renamer $21.99, Name Mangler $19 show durable payment; capped at 3."
+        },
+        "pain": {
+          "score": 2,
+          "why": "Frequent task but low economic pain; free Finder rename handles simple cases."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 1,
+          "why": "Free NameChanger/Finder plus mature paid tools leave little switching reason."
+        },
+        "low_burden": {
+          "score": 4,
+          "why": "Local file operations, small surface; undo is the main care point."
+        },
+        "adjacency": {
+          "score": 2,
+          "why": "Generic across users; weak specific agency adjacency."
+        }
+      },
+      "notes": "Reddit/forum search was blocked for this research tool (reddit.com not accessible), so Reddit threads were NOT checked; no search volume, CPC or ad data seen. Most price data comes from the A Better Finder Rename developer's own comparison article, which is biased."
+    },
+    {
+      "id": "subtitles-srt",
+      "title": "Local captions and subtitles",
+      "family": "agency-production",
+      "job": "Generate, correct and export SRT/VTT captions for client videos without uploading them.",
+      "buyer": "Video creators, small agencies, social managers; can buy alone.",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [
+        "Apps/VoiceLocal (on-device transcription, subtitle export)"
+      ],
+      "competitors": [
+        {
+          "name": "MacWhisper (Gumroad)",
+          "url": "https://www.getvoibe.com/resources/macwhisper-pricing/",
+          "price": "Free (Tiny/Base models); Pro EUR64 one-time (per third-party competitor page; SRT/VTT export listed under Pro there but other sources say free tier exports SRT - conflicting)",
+          "model": "freemium; one-time Pro",
+          "platform": "Mac-native, direct (Gumroad)"
+        },
+        {
+          "name": "Whisper Transcription (MacWhisper App Store)",
+          "url": "https://apps.apple.com/us/app/whisper-transcription/id1668083311",
+          "price": "Free + IAP: Pro $6.99/mo, $29.99/yr, lifetime $89.99/$99.99; rated 3.9/5 from 178 ratings",
+          "model": "subscription or lifetime IAP",
+          "platform": "Mac-native, App Store"
+        },
+        {
+          "name": "SRTWhisper",
+          "url": "https://nono-today.github.io/SRTWhisper/en/index.html",
+          "price": "unknown",
+          "model": "unknown",
+          "platform": "Mac, offline Whisper + subtitle editor (SRT/VTT/ASS)"
+        },
+        {
+          "name": "Whisper Mate",
+          "url": "https://apps.apple.com/us/app/whisper-mate/id6450404233?mt=12",
+          "price": "free (per search summary)",
+          "model": "free",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "Subtitle Edit Pro",
+          "url": "https://apps.apple.com/app/subtitle-edit-pro/id1065306078?mt=12",
+          "price": "$29.99 (per search summary)",
+          "model": "one-time",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "Subs Factory",
+          "url": "https://apps.apple.com/ca/app/subs-factory/id687457926?mt=12",
+          "price": "$24.99 (per search summary)",
+          "model": "one-time",
+          "platform": "Mac App Store"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "MacWhisper has paid Pro, a separate App Store edition, bulk licences and student discounts; indicates sustained paying base (retrieved 2026-12-07)",
+          "url": "https://www.getvoibe.com/resources/macwhisper-pricing/",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Many local-Whisper subtitle apps (SRTWhisper, Whisper Mate, TinyStudio, Overcaption, Subanana) launched, showing builder interest and some user pull (retrieved 2026-12-07)",
+          "url": "https://alternativeto.net/software/macwhisper/?p=2",
+          "kind": "indirect",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "MacWhisper App Store reviews (visible, paraphrased): wrong speaker attribution, slower than cloud services, no CLI, transcripts lost speaker names after an update (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/whisper-transcription/id1668083311"
+        },
+        {
+          "summary": "Whisper Mate reviewer: subtitle editor slow, long model initialisation (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/whisper-mate/id6450404233?mt=12"
+        }
+      ],
+      "substitutes": "macOS 26-era Live Captions/Speech APIs, free MacWhisper tier, whisper.cpp, YouTube auto-captions, Premiere/Final Cut/DaVinci built-in captioning, Subtitle Edit (free, Windows). AI chat cannot transcribe local video directly.",
+      "ai_prompt_risk": "low: needs local audio processing; chat prompts cannot do it, though editing/cleaning SRT text with an LLM is feasible.",
+      "keywords": [
+        "generate srt subtitles mac",
+        "whisper subtitles mac app",
+        "edit srt file mac",
+        "auto captions video offline mac",
+        "burn in subtitles mac"
+      ],
+      "risk": "Crowded with MacWhisper and many local Whisper clones; model/licence updates and accuracy support; Apple frameworks (SpeechAnalyzer) commoditising transcription; large model downloads.",
+      "scores": {
+        "wtp": {
+          "score": 3,
+          "why": "MacWhisper Pro/lifetime pricing and many paid alternatives show purchase intent; capped at 3."
+        },
+        "pain": {
+          "score": 3,
+          "why": "Captioning is frequent for creators; accuracy/timing edit loop is time-costly."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 2,
+          "why": "Complaints exist (speaker labels, speed, no CLI) but are weak and mostly about transcription not subtitle editing; strong incumbent."
+        },
+        "low_burden": {
+          "score": 3,
+          "why": "Whisper/Core ML integration, model updates, accuracy complaints; moderate."
+        },
+        "adjacency": {
+          "score": 3,
+          "why": "Video creators/agencies adjacent; local privacy is a real advantage."
+        }
+      },
+      "notes": "Reddit/forum search was blocked for this research tool (reddit.com not accessible), so Reddit threads were NOT checked; no search volume, CPC or ad data seen. MacWhisper SRT gating conflicting across sources; verify directly. Third-party competitor pages (Voibe) are biased."
+    },
+    {
+      "id": "video-transcode-proxy",
+      "title": "Batch transcode and proxies",
+      "family": "agency-production",
+      "job": "Batch-convert footage to proxy or delivery formats.",
+      "buyer": "Freelance editors, small post houses; can buy alone.",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [
+        "free_equivalent"
+      ],
+      "existing_assets": [
+        "Apps/CutFast (AVFoundation passthrough)"
+      ],
+      "competitors": [
+        {
+          "name": "Apple Compressor",
+          "url": "https://apps.apple.com/us/app/compressor/id424390742?mt=12",
+          "price": "$49.99 on US App Store page; also included in Apple Creator Studio subscription ($12.99/mo or $129/yr per Apple/search summaries)",
+          "model": "one-time or subscription",
+          "platform": "Mac-native, App Store"
+        },
+        {
+          "name": "Shutter Encoder",
+          "url": "https://www.shutterencoder.com/en/",
+          "price": "free, donation-supported; v20.5; Apple Silicon macOS 11.3+",
+          "model": "free/open source (GPL per AlternativeTo)",
+          "platform": "Mac/Win/Linux, direct"
+        },
+        {
+          "name": "HandBrake",
+          "url": "https://setapp.com/app-reviews/handbrake-alternatives-for-mac",
+          "price": "free",
+          "model": "open source",
+          "platform": "Mac/Win/Linux, direct"
+        },
+        {
+          "name": "ProxyForge",
+          "url": "https://apps.apple.com/app/proxyforge/id6755895301",
+          "price": "$4.99 on US listing (per search summary); requires macOS 26",
+          "model": "one-time",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "Blackmagic Proxy Generator",
+          "url": "https://fractale.itch.io/fcp-importer",
+          "price": "free with DaVinci Resolve (per third-party mention only)",
+          "model": "free",
+          "platform": "Mac/Win"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Compressor sold at $49.99 and bundled in Apple Creator Studio; proves video-delivery encoding is a paid category (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/compressor/id424390742?mt=12",
+          "kind": "indirect"
+        },
+        {
+          "signal": "ProxyForge exists as a paid niche proxy app for FCP/Resolve/Premiere (new entrant) (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/app/proxyforge/id6755895301",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Compressor reviews: queue/droplet submission errors on M1, unresponsive, H.264 quality complaints in 2019 (fixed later per the reviewer), price judged high (3 reviews) (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/compressor/id424390742?mt=12"
+        }
+      ],
+      "substitutes": "Final Cut Pro built-in proxy/transcode and batch share; DaVinci Resolve proxy generator; QuickTime Player export; Shutter Encoder and HandBrake (free); ffmpeg; Finder 'Encode Selected Video Files' Quick Action.",
+      "ai_prompt_risk": "medium: ChatGPT/Claude can produce reliable ffmpeg commands; GUI presets still valued by non-technical editors.",
+      "keywords": [
+        "batch video converter mac",
+        "create proxy files mac",
+        "convert prores to h264 mac batch",
+        "compressor alternative mac",
+        "shutter encoder alternative"
+      ],
+      "risk": "ffmpeg licensing (GPL/LGPL, patents for codecs), codec correctness, huge edge-case matrix; free strong competitors.",
+      "scores": {
+        "wtp": {
+          "score": 2,
+          "why": "Compressor $49.99 and Permute $22.99 are paid, but the best alternatives are free; weak evidence of purchase intent at our price."
+        },
+        "pain": {
+          "score": 3,
+          "why": "Transcoding is frequent and time-consuming for editors."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 1,
+          "why": "Shutter Encoder/HandBrake free and powerful; Compressor complaints exist but are few."
+        },
+        "low_burden": {
+          "score": 2,
+          "why": "Codec/licensing edge cases and heavy support for media formats."
+        },
+        "adjacency": {
+          "score": 3,
+          "why": "Fits freelance editors; local processing is natural but not differentiating."
+        }
+      },
+      "notes": "Stop condition: Shutter Encoder and HandBrake are free, and NLEs make proxies natively. Reddit/forum search was blocked for this research tool (reddit.com not accessible), so Reddit threads were NOT checked; no search volume, CPC or ad data seen. Permute page 404 on fetch; price from search summary only."
+    },
+    {
+      "id": "font-management",
+      "title": "Font management and licence tracking",
+      "family": "agency-production",
+      "job": "Activate the right fonts per project and know which licences cover which client.",
+      "buyer": "Designers and boutique agencies; individual designers can buy alone, agency font compliance often needs an owner.",
+      "status": "shortlisted",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "RightFont",
+          "url": "https://rightfontapp.com",
+          "price": "$59 one-time per Mac (vendor page; includes a year of updates, 15-day trial); FontBase's comparison page claims $59/yr, conflicting",
+          "model": "one-time with year of updates (vendor)",
+          "platform": "Mac-native, direct (also Mac App Store listing, free)"
+        },
+        {
+          "name": "FontBase",
+          "url": "https://fontba.se/vs/rightfont",
+          "price": "Free tier; $3/mo, $29/yr or $180 one-time (per FontBase's own page)",
+          "model": "freemium / subscription / one-time",
+          "platform": "Mac/Win/Linux, direct"
+        },
+        {
+          "name": "Typeface",
+          "url": "https://www.g2.com/products/typeface/pricing",
+          "price": "unknown (G2 shows no published pricing; reportedly in Setapp)",
+          "model": "unknown",
+          "platform": "Mac-native",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "Extensis Connect Fonts / Monotype Connect",
+          "url": "https://www.monotype.com/products/monotype-connect",
+          "price": "about $150-$200 per user per year (G2 / search summary, unverified)",
+          "model": "subscription",
+          "platform": "Mac/Win + cloud"
+        },
+        {
+          "name": "Fontstand",
+          "url": "https://www.g2.com/products/fontstand/pricing",
+          "price": "unknown",
+          "model": "rental/purchase",
+          "platform": "Mac/Win",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "FontBase markets a Font Licensing feature and positions RightFont as lacking font license management (retrieved 2026-12-07)",
+          "url": "https://fontba.se/vs/rightfont",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Monotype Connect lists license-usage tracking and reporting; enterprise price implies agency willingness to pay (retrieved 2026-12-07)",
+          "url": "https://www.monotype.com/products/monotype-connect",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "RightFont App Store reviews (2019-2022): slow with large libraries, failed import of 2,000+ fonts, shared Dropbox libraries not updating, annual update fee considered high (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/id1475782381?mt=12"
+        },
+        {
+          "summary": "FontBase claims RightFont lacks font license management and is slower to load large libraries (vendor-biased benchmark) (retrieved 2026-12-07)",
+          "url": "https://fontba.se/vs/rightfont"
+        }
+      ],
+      "substitutes": "Font Book (free, built in), FontBase free tier, Adobe Fonts activation, spreadsheet/Notion for licences; AI can draft a licence log but cannot manage activation.",
+      "ai_prompt_risk": "low: needs local font activation and a persistent library; AI could help read licence PDFs but not replace the tool.",
+      "keywords": [
+        "font manager mac",
+        "font license tracker designers",
+        "rightfont alternative",
+        "manage font licenses agency",
+        "font book alternative mac"
+      ],
+      "risk": "Font activation integration with CoreText/Adobe apps, macOS changes; EULA complexity (licence tracking is not legal advice); sync/performance with 10k+ fonts.",
+      "scores": {
+        "wtp": {
+          "score": 3,
+          "why": "RightFont $59, FontBase $29-$180, Connect ~$150-$200/user/yr show clear payment; capped at 3."
+        },
+        "pain": {
+          "score": 3,
+          "why": "Licence compliance and font chaos cause real agency risk, though frequency varies."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 3,
+          "why": "RightFont reviews show real performance/update-fee complaints and FontBase has a free tier; but licence tracking is only claimed as FontBase gap, partially filled."
+        },
+        "low_burden": {
+          "score": 2,
+          "why": "Library performance, activation edge cases and licence data model = high support."
+        },
+        "adjacency": {
+          "score": 4,
+          "why": "Core designer/agency tool; Mac-native advantage real."
+        }
+      },
+      "notes": "Reddit/forum search was blocked for this research tool (reddit.com not accessible), so Reddit threads were NOT checked; no search volume, CPC or ad data seen. RightFont price conflicts between vendor page ($59 one-time with year of updates) and FontBase comparison ($59/yr); vendor page preferred."
+    },
+    {
+      "id": "background-removal-batch",
+      "title": "Batch background removal",
+      "family": "agency-production",
+      "job": "Cut out backgrounds on many product photos locally.",
+      "buyer": "E-commerce merchants, product photographers, small agencies; can buy alone.",
+      "status": "candidate",
+      "confidence": "low",
+      "stop_flags": [
+        "free_equivalent"
+      ],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "Pixelmator Pro",
+          "url": "https://www.apple.com/pixelmator-pro/",
+          "price": "$49.99 one-time, or Apple Creator Studio $12.99/mo / $129/yr (Apple page); one-click Remove Background; batch not confirmed",
+          "model": "one-time or subscription",
+          "platform": "Mac-native"
+        },
+        {
+          "name": "BgEraser",
+          "url": "https://apps.apple.com/us/app/id1498901226",
+          "price": "free + IAP (per search summary); offline, batch",
+          "model": "freemium",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "Oxel AI Background Eraser",
+          "url": "https://apps.apple.com/app/apple-store/id6761516236",
+          "price": "free, no watermark (per search summary); folder batch, local",
+          "model": "free",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "Local Background Remover",
+          "url": "https://www.producthunt.com/products/local-background-remover-2",
+          "price": "one-time pricing, amount not shown; Mac app + CLI; launched 2026, 1 upvote",
+          "model": "one-time",
+          "platform": "Mac, direct",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "PhotoScissors",
+          "url": "https://apps.apple.com/lu/app/photoscissors/id1499327097?mt=12",
+          "price": "1-year subscription $49.99 (per search summary)",
+          "model": "subscription/credits",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "Retrobatch Pro (ML nodes)",
+          "url": "https://apps.apple.com/app/retrobatch-pro/id6466106779",
+          "price": "$24.99",
+          "model": "one-time",
+          "platform": "Mac-native"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Many background-removal Mac apps, several free/offline and batch, indicates strong builder interest but price pressure (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/app/id1498901226",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Apple Discussions thread asks for an AI image background remover for macOS (retrieved 2026-12-07)",
+          "url": "https://discussions.apple.com/thread/255168160",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "No repeated complaints collected; Super PhotoCut is interactive not batch (listing) (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/au/app/super-photocut/id966457795"
+        }
+      ],
+      "substitutes": "macOS Preview/Finder/Photos 'Remove Background' (Quick Action in Sonoma+), Shortcuts Remove Image Background action, Pixelmator Pro, free web tools (cloud), rembg open source. Claude Code can script rembg.",
+      "ai_prompt_risk": "medium: chat cannot cut out files, but scriptable with rembg/Vision; edge quality is the differentiator.",
+      "keywords": [
+        "batch remove background mac",
+        "remove background product photos offline",
+        "background remover mac app",
+        "white background product photo batch",
+        "bulk background remover no upload"
+      ],
+      "risk": "ML model licensing (many open models non-commercial), model size, edge quality on hair/glass/shadows; Apple's built-in Remove Background commoditises it.",
+      "scores": {
+        "wtp": {
+          "score": 2,
+          "why": "Paid apps exist but several free offline options and a built-in macOS feature depress willingness to pay."
+        },
+        "pain": {
+          "score": 3,
+          "why": "Product photo volume makes batch cutouts valuable for merchants."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 1,
+          "why": "Free/offline apps plus macOS built-in; local isn't unique."
+        },
+        "low_burden": {
+          "score": 3,
+          "why": "Model weights, licensing, quality support; moderate."
+        },
+        "adjacency": {
+          "score": 2,
+          "why": "Merchant audience less aligned with agencies; local privacy is a modest edge."
+        }
+      },
+      "notes": "Stop condition: macOS has a built-in Remove Background, and free offline apps exist. Reddit/forum search was blocked for this research tool (reddit.com not accessible), so Reddit threads were NOT checked; no search volume, CPC or ad data seen. Pixelmator price from Apple page. Model licence check needed before any build."
+    },
+    {
+      "id": "proof-contact-sheet",
+      "title": "Proof contact sheets",
+      "family": "agency-production",
+      "job": "Produce branded contact-sheet PDFs for client photo selection.",
+      "buyer": "Wedding/event/portrait photographers; solo buyer at <$30.",
+      "status": "candidate",
+      "confidence": "low",
+      "stop_flags": [],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "Contact Sheet Studio",
+          "url": "https://flaviocopes.com/apps/contact-sheet-studio/",
+          "price": "$20 one-time (search summary); sibling apps by same dev $19 Personal / $99 Office",
+          "model": "one-time",
+          "platform": "Mac (macOS 15+), direct"
+        },
+        {
+          "name": "Photo Contact Sheets",
+          "url": "https://apps.apple.com/ca/app/id1575610526",
+          "price": "$3.99 (per search summary)",
+          "model": "one-time",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "Consheeta",
+          "url": "https://apps.apple.com/mr/app/consheeta/id962158169?mt=12",
+          "price": "$2.99 (per search summary)",
+          "model": "one-time",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "Print Window 5",
+          "url": "https://apps.apple.com/us/app/print-window-5/id834048325?mt=12",
+          "price": "$19.99 (per search summary)",
+          "model": "one-time",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "DiapoSheet",
+          "url": "https://mac.softpedia.com/get/Graphics/DiapoSheet.shtml",
+          "price": "shareware; price unknown",
+          "model": "shareware",
+          "platform": "Mac",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "Adobe Lightroom Classic",
+          "url": "https://dev.to/pixotter/contact-sheet-photography-what-it-is-and-how-to-make-one-4ob",
+          "price": "$9.99/mo (per DEV article, possibly outdated)",
+          "model": "subscription",
+          "platform": "Mac/Win"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Contact Sheet Studio has releases Nov 2026 aimed at wedding/event photographers; a recent competitor invests here (retrieved 2026-12-07)",
+          "url": "https://flaviocopes.com/apps/contact-sheet-studio/",
+          "kind": "indirect"
+        },
+        {
+          "signal": "MacRumors thread asking for a PDF contact sheet program (retrieved 2026-12-07)",
+          "url": "https://forums.macrumors.com/threads/pdf-contact-sheet-program.2416546",
+          "kind": "indirect",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Print Window reviewer: only easy way found to print thumbnails with folder headings and PDF output (suggests unmet need) (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/print-window-5/id834048325?mt=12"
+        }
+      ],
+      "substitutes": "Lightroom Classic Print module, Photoshop contact sheet, Photo Mechanic contact sheets, Preview/Pages manual layout, Photos print, free gallery hosts (Pixieset free tier, not verified).",
+      "ai_prompt_risk": "low-medium: needs local image layout; scriptable but few photographers would script.",
+      "keywords": [
+        "contact sheet pdf mac",
+        "photo proof sheet pdf",
+        "client proof contact sheet photographer",
+        "create contact sheet from folder mac",
+        "wedding proof sheet pdf"
+      ],
+      "risk": "Low technical; tiny willingness-to-pay ($3-$20 competitors); online galleries (Pixieset, etc.) shifted proofing to web.",
+      "scores": {
+        "wtp": {
+          "score": 2,
+          "why": "Paid apps exist at $2.99-$20 only; low price ceiling."
+        },
+        "pain": {
+          "score": 2,
+          "why": "Occasional per-shoot task; modest pain."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 2,
+          "why": "Competitors are minimal (filename-only captions), so a richer proof output is plausible but small."
+        },
+        "low_burden": {
+          "score": 5,
+          "why": "PDF rendering of local images is simple."
+        },
+        "adjacency": {
+          "score": 3,
+          "why": "Directly serves independent photographers; local files."
+        }
+      },
+      "notes": "Reddit/forum search was blocked for this research tool (reddit.com not accessible), so Reddit threads were NOT checked; no search volume, CPC or ad data seen. Note recent solo-dev competitor with identical price positioning."
+    },
+    {
+      "id": "photo-metadata-iptc",
+      "title": "IPTC captioning and keywording",
+      "family": "agency-production",
+      "job": "Apply caption, credit and keyword templates to a shoot before delivery.",
+      "buyer": "Working photographers (news/sports/event); solo buyers, price-sensitive to subscriptions.",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "Photo Mechanic (Standard)",
+          "url": "https://docs.camerabits.com/support/solutions/articles/48001252734-photo-mechanic-pricing-and-information",
+          "price": "$14.99/mo, $149/yr, or $299 perpetual (1 year updates); 30-day trial",
+          "model": "subscription or perpetual",
+          "platform": "Mac+Windows, direct"
+        },
+        {
+          "name": "Photo Mechanic Plus",
+          "url": "https://home.camerabits.com/get-photomechanic",
+          "price": "$399 perpetual / $249 per year per search summaries of Camera Bits pages (not confirmed on pricing page)",
+          "model": "subscription or perpetual",
+          "platform": "Mac+Windows, direct"
+        },
+        {
+          "name": "Photo Meta Edit",
+          "url": "https://apps.apple.com/app/photo-meta-edit/id553760117",
+          "price": "$4.99 (per search summary)",
+          "model": "one-time",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "CaptionWriter",
+          "url": "https://apps.apple.com/us/app/captionwriter/id1498793857?mt=12",
+          "price": "free + IAP (per search summary)",
+          "model": "freemium",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "Parergon Metadata Editor",
+          "url": "https://alternativeto.net/software/parergon/about/",
+          "price": "freemium (5 edits/day free, per summary)",
+          "model": "freemium",
+          "platform": "Mac",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "Graphic Inspector (metadata view)",
+          "url": "https://zevrix.com/graphicinspector",
+          "price": "$19.95",
+          "model": "one-time",
+          "platform": "Mac-native"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Photo Mechanic has a decades-long paid market at $149/yr or $299; Camera Bits switched to subscription in 2023 (PetaPixel coverage) (retrieved 2026-12-07)",
+          "url": "https://petapixel.com/2023/11/15/photo-mechanic-caves-to-industry-trends-shifts-to-subscription-model",
+          "kind": "indirect",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "signal": "Multiple IPTC/XMP editors listed as Photo Mechanic alternatives (retrieved 2026-12-07)",
+          "url": "https://alternativeto.net/software/parergon/?p=6",
+          "kind": "indirect",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Photo Mechanic subscription shift criticised in photographer coverage (PetaPixel headline 'caves to industry trends'); Camera Bits later extended free updates for some perpetual licences (retrieved 2026-12-07)",
+          "url": "https://petapixel.com/2023/11/15/photo-mechanic-caves-to-industry-trends-shifts-to-subscription-model",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        }
+      ],
+      "substitutes": "Lightroom Classic metadata panel/presets, Adobe Bridge (free with Adobe account), ExifTool CLI, Finder/Preview limited info, free editors (Exif Pilot, Metadata Lab). AI can generate keywords/captions but cannot embed them without tooling.",
+      "ai_prompt_risk": "medium: AI vision can draft captions/keywords; embedding into IPTC needs exiftool script or a tool.",
+      "keywords": [
+        "iptc metadata editor mac",
+        "batch caption photos mac",
+        "photo mechanic alternative",
+        "add keywords to photos mac",
+        "iptc template copyright batch"
+      ],
+      "risk": "RAW/XMP sidecar interoperability, metadata corruption risk across thousands of files; Photo Mechanic speed benchmark; ExifTool is Perl GPL; trust barrier.",
+      "scores": {
+        "wtp": {
+          "score": 3,
+          "why": "Photo Mechanic's $149/yr/$299 and a stream of paid alternatives show purchase intent; capped at 3."
+        },
+        "pain": {
+          "score": 3,
+          "why": "Deadline-driven daily captioning workflow, per-job time savings."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 3,
+          "why": "Photo Mechanic subscription backlash and many weak $5 editors; but PM speed/templates moat is real."
+        },
+        "low_burden": {
+          "score": 2,
+          "why": "Metadata integrity across RAW/XMP and file corruption risk; high trust."
+        },
+        "adjacency": {
+          "score": 3,
+          "why": "Independent photographers; Mac-native local speed is an advantage."
+        }
+      },
+      "notes": "Reddit/forum search was blocked for this research tool (reddit.com not accessible), so Reddit threads were NOT checked; no search volume, CPC or ad data seen. Plus pricing is second-hand and conflicting; Standard price confirmed on Camera Bits docs."
+    },
+    {
+      "id": "website-screenshot-qa",
+      "title": "Website screenshot QA",
+      "family": "agency-production",
+      "job": "Capture full-page screenshots of a site at every breakpoint for QA and client sign-off.",
+      "buyer": "Freelance web designers/developers and boutique agency leads or QA/PMs; a freelancer or small-agency owner can approve a $19-$49 purchase alone; larger agencies may need approval.",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "Website Screenshot Runner (Flavio Copes)",
+          "url": "https://flaviocopes.com/apps/website-screenshot-runner/",
+          "price": "$19 Personal (3 computers); $99 Office & Team",
+          "model": "one-time, no trial, refund offered",
+          "platform": "Mac+Windows native, direct (Creem), notarized"
+        },
+        {
+          "name": "Sizzy",
+          "url": "https://sizzy.co/pricing",
+          "price": "$15/mo, $144/yr, or $499 lifetime",
+          "model": "subscription or lifetime",
+          "platform": "Mac/Linux/Windows desktop browser, direct"
+        },
+        {
+          "name": "Chrome DevTools / Firefox Responsive Design Mode",
+          "url": "https://sizzy.co/blog/full-page-screenshot",
+          "price": "free",
+          "model": "built in",
+          "platform": "browser"
+        },
+        {
+          "name": "Apify Multi-Resolution Website Screenshot actor",
+          "url": "https://apify.com/incredible_moment/screenshot-actor",
+          "price": "pricing not opened (unknown)",
+          "model": "usage-based cloud actor",
+          "platform": "web/cloud"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "A directly sold one-time-price Mac app exists specifically for multi-width full-page capture, implying at least one indie dev saw a paying audience; no sales data (retrieved 2026-12-07)",
+          "url": "https://flaviocopes.com/apps/website-screenshot-runner/",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Sizzy sells a $499 lifetime tier and monthly plans for a browser including multi-device full-page screenshots (retrieved 2026-12-07)",
+          "url": "https://sizzy.co/pricing",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Multiple cloud screenshot actors/APIs exist for multi-viewport capture (retrieved 2026-12-07)",
+          "url": "https://apify.com/incredible_moment/screenshot-actor",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "No specific user complaints found for the dedicated apps; only generic 'DevTools is one page at a time' limitation noted by search summary (not verified on the page) (retrieved 2026-12-07)",
+          "url": "https://sizzy.co/blog/full-page-screenshot"
+        }
+      ],
+      "substitutes": "Chrome DevTools 'Capture full size screenshot', Firefox RDM screenshot, Playwright/Puppeteer scripts, free CLI (pageres), Sizzy. Manual but free.",
+      "ai_prompt_risk": "medium - ChatGPT/Claude can write a Playwright script for this reliably, but a non-developer agency PM still needs a GUI; chat prompts cannot capture pages themselves.",
+      "keywords": [
+        "full page screenshot multiple screen sizes mac",
+        "responsive website screenshot tool",
+        "screenshot website at different breakpoints",
+        "website qa screenshots client sign-off",
+        "batch website screenshots mac app"
+      ],
+      "risk": "Rendering fidelity (lazy-loaded content, sticky headers, cookie banners, auth-gated pages); WebKit vs Chromium engine mismatch; need for headless engine bundling; very low technical barrier means easy cloning (a solo competitor already sells at $19).",
+      "scores": {
+        "wtp": {
+          "score": 2,
+          "why": "A $19 one-time direct Mac competitor and a $499-lifetime Sizzy exist, but no sales evidence; plausible, unvalidated."
+        },
+        "pain": {
+          "score": 3,
+          "why": "Agency QA/client sign-off is a recurring chore per project, but a free DevTools path exists so pain is moderate."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 1,
+          "why": "Direct $19 competitor already covers multi-width batch with CLI and overlay hiding; little reason to switch."
+        },
+        "low_burden": {
+          "score": 3,
+          "why": "Local app, no accounts; moderate support burden from page-rendering edge cases."
+        },
+        "adjacency": {
+          "score": 4,
+          "why": "Core audience is agencies/freelance web pros; local Mac app advantage (privacy of unreleased client sites) is real."
+        }
+      },
+      "notes": "Closest competitor is by a solo indie with direct Creem checkout. Flavio Copes also sells Mailbox to PDF (niche 30) - same dev, same price points ($19/$99), suggesting a portfolio-of-small-Mac-apps competitor in the same price band."
+    },
+    {
+      "id": "catalog-csv-mapping",
+      "title": "Catalogue CSV mapping",
+      "family": "merchant-operations",
+      "job": "Move product catalogues between Shopify, Etsy, WooCommerce and Amazon CSV formats.",
+      "buyer": "Small merchants and freelance e-commerce VAs/migrators; a merchant can purchase alone; migration freelancers are a better adjacency than merchants.",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [
+        "ai_prompt_replaceable"
+      ],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "SKUMart",
+          "url": "https://dev.to/skumart/how-to-convert-supplier-csvs-to-shopifyamazonwoocommerce-without-uploading-to-a-server-5a0f",
+          "price": "free tier 50 rows per article; paid pricing not stated",
+          "model": "freemium (unverified)",
+          "platform": "browser, client-side"
+        },
+        {
+          "name": "Shelvio - CSV & Excel Importer",
+          "url": "https://apps.shopify.com/shelvio",
+          "price": "not opened (unknown)",
+          "model": "Shopify app, probably subscription",
+          "platform": "Shopify app"
+        },
+        {
+          "name": "Format My Fuzzy CSV",
+          "url": "https://apps.shopify.com/csv-formatter",
+          "price": "not opened (unknown)",
+          "model": "Shopify app",
+          "platform": "Shopify app"
+        },
+        {
+          "name": "Vostari CSV Converter: Woo",
+          "url": "https://apps.shopify.com/csv-converter-woo",
+          "price": "not opened (unknown)",
+          "model": "Shopify app",
+          "platform": "Shopify app"
+        },
+        {
+          "name": "ShopCSV: Shopify to WooCommerce CSV Converter",
+          "url": "https://chromewebstore.google.com/detail/amkcggfppdojlhalbiajjednagpigock",
+          "price": "one-time purchase per search summary; amount not opened",
+          "model": "one-time",
+          "platform": "Chrome extension, local processing"
+        },
+        {
+          "name": "Fiverr freelancers (CSV conversion gigs)",
+          "url": "https://fiverr.com/john_celia6/convert-vendor-file-into-ecommerce-csv-shopify-csv-google-sheet-excel-file",
+          "price": "gig price not opened",
+          "model": "per-job service",
+          "platform": "service",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Many paid Shopify-app-store converters and Fiverr gigs for the task (retrieved 2026-12-07)",
+          "url": "https://apps.shopify.com/csv-formatter",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Shopify Community has repeated threads on CSV header/import errors incl. Etsy exports (retrieved 2026-12-07)",
+          "url": "https://community.shopify.com/t/how-to-solve-csv-transfer-issues-from-etsy/143408",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Shopify help has a dedicated page of common CSV import problems (retrieved 2026-12-07)",
+          "url": "https://help.shopify.com/en/manual/products/import-export/common-import-issues",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Etsy export columns not readable by Shopify importer; users told to reorder columns to match template (retrieved 2026-12-07)",
+          "url": "https://community.shopify.com/t/how-to-solve-csv-transfer-issues-from-etsy/143408"
+        },
+        {
+          "summary": "Fixing one error line reveals more errors repeatedly; 'Missing headers: Title' and illegal-quoting errors common (retrieved 2026-12-07)",
+          "url": "https://community.shopify.com/t/invalid-csv-header-missing-headers-title/145236.md"
+        },
+        {
+          "summary": "Supplier files have inconsistent headers, merged cells, UTF-16 encodings that Excel refuses to open (author of a competing tool) (retrieved 2026-12-07)",
+          "url": "https://dev.to/skumart/how-to-convert-supplier-csvs-to-shopifyamazonwoocommerce-without-uploading-to-a-server-5a0f"
+        }
+      ],
+      "substitutes": "Shopify's own import with product CSV template and header-picker (https://help.shopify.com/en/manual/products/import-export/import-products; 15 MB limit, exact headers, UTF-8); Excel/Numbers/Google Sheets manual mapping; platform plugins (Etsy Integration for WooCommerce, LitCommerce per Jotform).",
+      "ai_prompt_risk": "high - for small files an LLM can map headers and reformat CSVs well; risk is Amazon category-specific flat-file templates and large files / data privacy. Reduces willingness to pay for simple cases.",
+      "keywords": [
+        "convert etsy csv to shopify",
+        "woocommerce csv to shopify converter",
+        "shopify product csv template mapping",
+        "amazon flat file to shopify csv",
+        "clean product csv mac"
+      ],
+      "risk": "Platform templates change often (Amazon category flat files vary hugely); ongoing maintenance of mappings; verifying output correctness (variants, images, categories); platform-native importers and cloud apps already free/cheap.",
+      "scores": {
+        "wtp": {
+          "score": 2,
+          "why": "Many paid apps/gigs show spend exists, but mostly Shopify-app subscriptions, not Mac one-time; nothing verified on revenue."
+        },
+        "pain": {
+          "score": 3,
+          "why": "Repeated import-error threads show real friction, but it is episodic (migrations), not daily."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 2,
+          "why": "Crowded with free/cheap web tools; a local Mac tool's privacy angle is modest."
+        },
+        "low_burden": {
+          "score": 2,
+          "why": "Template drift across four platforms means continuous upkeep."
+        },
+        "adjacency": {
+          "score": 2,
+          "why": "Merchants only loosely adjacent; migration freelancers/agencies are the better target."
+        }
+      },
+      "notes": "Stop condition: General LLMs map small CSVs reliably enough; the AI-prompt risk is rated high. No Reddit threads were returned by search; evidence is Shopify forums and vendor pages. Prices of Shopify-app competitors not opened - unknown."
+    },
+    {
+      "id": "marketplace-image-prep",
+      "title": "Marketplace image preparation",
+      "family": "merchant-operations",
+      "job": "Make product photos meet marketplace size, background and file rules.",
+      "buyer": "Solo Etsy/Amazon/Shopify sellers, small brands, product photographers; can approve alone.",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [
+        "free_equivalent"
+      ],
+      "existing_assets": [
+        "Apps/ShareReady"
+      ],
+      "competitors": [
+        {
+          "name": "PrepBatch: Watermark Photos (Bulk Resize, Crop & Convert)",
+          "url": "https://apps.apple.com/app/id6787014012",
+          "price": "$4.99",
+          "model": "paid app, no IAP",
+          "platform": "Mac-only, Mac App Store"
+        },
+        {
+          "name": "Resize Master",
+          "url": "https://apps.apple.com/app/resize-master/id1025306797",
+          "price": "Free (no IAP listed); last update v1.3 Aug 2018",
+          "model": "free",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "ResizeGenius",
+          "url": "https://apps.apple.com/us/app/resizegenius/id6463165079",
+          "price": "$4.99 per search summary (not opened)",
+          "model": "paid",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "Image Tool+",
+          "url": "https://apps.apple.com/us/app/id1524216218",
+          "price": "$7.99 per search summary (not opened)",
+          "model": "paid",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "Photoroom batch image resizer",
+          "url": "https://www.photoroom.com/batch/image-resizer",
+          "price": "pricing not listed on page (unknown)",
+          "model": "subscription (assumed, unverified)",
+          "platform": "web/iOS/Android/Shopify app"
+        },
+        {
+          "name": "Instasize batch editor",
+          "url": "https://instasize.com/tools/batch-editor",
+          "price": "unknown",
+          "model": "unknown",
+          "platform": "web"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Photoroom advertises marketplace-sized batch outputs for Amazon, Etsy, Shopify (retrieved 2026-12-07)",
+          "url": "https://www.photoroom.com/batch/image-resizer",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Amazon Seller Central has a dedicated technical image requirements page; Helium10, JungleScout, SellerLabs all publish guides (steady content demand) (retrieved 2026-12-07)",
+          "url": "https://sellercentral.amazon.com/gp/help/external/G9FUUH87RBNXGKB7",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Many cheap ($4.99-$7.99) Mac batch resizers exist, indicating a low price anchor (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/app/id6787014012",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Resize Master: crash when overwriting originals, no output size/quality preview (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/app/resize-master/id1025306797"
+        },
+        {
+          "summary": "Search summary reports SizeMyPics lacks a pad-to-square feature (not verified on page) (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/app/sizemypics/id467403642"
+        }
+      ],
+      "substitutes": "macOS Preview (batch resize via Adjust Size), Shortcuts/Automator image actions, Photos; free tools like Photopea; Shopify/Etsy auto-resize on upload; Amazon says 1000 px longest side is a preference, white background needed for main image (https://sellercentral.amazon.com/gp/help/external/G9FUUH87RBNXGKB7).",
+      "ai_prompt_risk": "low-medium - chat models cannot process image batches directly; a script from Claude works for developers but not for sellers.",
+      "keywords": [
+        "resize images for amazon listing batch mac",
+        "square white background product photo batch",
+        "etsy listing image size resize",
+        "product image resizer for marketplace",
+        "pad image to square white background mac"
+      ],
+      "risk": "Background removal quality (needs ML model, licensing); marketplace spec drift; low price anchor ($5) and free Preview/Shortcuts; legal: none significant.",
+      "scores": {
+        "wtp": {
+          "score": 1,
+          "why": "Anchors are $4.99-$7.99 and free; no evidence sellers pay more."
+        },
+        "pain": {
+          "score": 2,
+          "why": "Image compliance is recurring for sellers but cheap/free fixes exist."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 1,
+          "why": "Many cheap Mac resizers; differentiation only via marketplace presets/pad/white-fill."
+        },
+        "low_burden": {
+          "score": 4,
+          "why": "Local image processing, low support; background removal adds burden."
+        },
+        "adjacency": {
+          "score": 2,
+          "why": "Sellers are merchants, not independent professionals/agencies; some product photographers fit."
+        }
+      },
+      "notes": "Stop condition: Preview/Shortcuts and $5 resizers cover the job; buyers are price-anchored low. Marketplace spec claims from third parties not verified against Etsy docs; Amazon page opened only via search snippet."
+    },
+    {
+      "id": "shipping-label-batch",
+      "title": "Batch shipping labels",
+      "family": "merchant-operations",
+      "job": "Print a day's shipping labels to a thermal printer in one batch.",
+      "buyer": "Small Etsy/Shopify/eBay sellers; can approve alone; very price sensitive (printer hardware ~hundreds, labels via free Pirate Ship).",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [
+        "free_equivalent",
+        "founder_intervention"
+      ],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "Pirate Ship (web) with Mac Rollo guide",
+          "url": "https://support.pirateship.com/en/articles/2606844-mac-how-to-print-shipping-labels-with-a-rollo-printer",
+          "price": "free to use (shipping-rate based; details not opened)",
+          "model": "web, free",
+          "platform": "web"
+        },
+        {
+          "name": "Rollo Ship",
+          "url": "https://support.rollo.com/support/solutions/articles/29000051037-print-etsy-shipping-labels-to-your-rollo-browser-and-etsy-app-limitations-",
+          "price": "free software; per search summary first 200 labels covered then $0.05 each (vendor claim, not verified)",
+          "model": "freemium",
+          "platform": "Rollo's software; Etsy connection currently unavailable"
+        },
+        {
+          "name": "LabelPrint - Crop & Print",
+          "url": "https://apps.apple.com/app/id6760954632",
+          "price": "Free (5 labels/day); Unlimited $7.99/mo; Unlimited Printing $99.99",
+          "model": "free + IAP/subscription",
+          "platform": "Mac/iOS Mac App Store"
+        },
+        {
+          "name": "Label LIVE",
+          "url": "https://apps.apple.com/us/app/label-live/id1438785281?mt=12",
+          "price": "Free; Personal $49.99; Business $149.99",
+          "model": "IAP one-time tiers",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "ShipStation (per Apple Discussions thread)",
+          "url": "https://discussions.apple.com/thread/255126709",
+          "price": "not opened (unknown)",
+          "model": "subscription",
+          "platform": "web/app"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Rollo documents that Rollo Ship no longer connects to Etsy due to Etsy policy change, leaving a browser-print workaround (retrieved 2026-12-07)",
+          "url": "https://support.rollo.com/support/solutions/articles/29000051037-print-etsy-shipping-labels-to-your-rollo-browser-and-etsy-app-limitations-",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Pirate Ship, Shopify, ShippingEasy all publish Mac thermal setup guides (retrieved 2026-12-07)",
+          "url": "https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/label-printers/rollo-label-printer",
+          "kind": "indirect"
+        },
+        {
+          "signal": "A new Mac app (LabelPrint) targets cropping and batch-printing marketplace label PDFs, with $99.99 unlimited tier (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/app/id6760954632",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Etsy bulk label printing works for a few days then fails; one user restarts computer after each batch (Etsy community) (retrieved 2026-12-07)",
+          "url": "https://community.etsy.com/t5/Technical-Issues/Etsy-labels/m-p/139287050"
+        },
+        {
+          "summary": "ShipStation + Rollo on M1 iMac does not print correctly (Apple Discussions) (retrieved 2026-12-07)",
+          "url": "https://discussions.apple.com/thread/255126709"
+        },
+        {
+          "summary": "Etsy Seller app printing may not reach Rollo; 8.5x11 prints too small (retrieved 2026-12-07)",
+          "url": "https://support.rollo.com/support/solutions/articles/29000051037-print-etsy-shipping-labels-to-your-rollo-browser-and-etsy-app-limitations-"
+        }
+      ],
+      "substitutes": "Etsy/Pirate Ship/Shopify built-in label buying and 4x6 printing from the browser with Rollo selected; macOS Preview to crop/print; Rollo and Dymo drivers; Pirate Ship batch printing.",
+      "ai_prompt_risk": "low - AI prompt cannot drive printers; but platform tools already cover most.",
+      "keywords": [
+        "print etsy shipping labels rollo mac",
+        "batch print shipping labels 4x6 mac",
+        "crop shipping label pdf 4x6",
+        "thermal label printer mac setup",
+        "shipping label printing software for mac"
+      ],
+      "risk": "Printer driver and USB/CUPS quirks across Rollo/Zebra/Dymo; carrier/marketplace policy changes (Etsy revoked third-party access); support burden is hardware-driven; free incumbents.",
+      "scores": {
+        "wtp": {
+          "score": 1,
+          "why": "Pirate Ship and platform tools are free; only $50-$150 tiers seen for label software."
+        },
+        "pain": {
+          "score": 3,
+          "why": "Daily/weekly chore with recurring failures, but free workarounds exist."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 2,
+          "why": "Real, repeated driver/batch complaints and policy-induced gap, but weakness is in printers/platforms rather than a missing app."
+        },
+        "low_burden": {
+          "score": 1,
+          "why": "Hardware/driver variation yields heavy support."
+        },
+        "adjacency": {
+          "score": 2,
+          "why": "Merchants, not professionals/agencies; Mac advantage only on local printing."
+        }
+      },
+      "notes": "Stop condition: Pirate Ship and platform label tools are free; printer drivers and carrier/platform APIs need constant upkeep. No Reddit evidence retrieved. LabelPrint IAP prices from listing; unreviewed."
+    },
+    {
+      "id": "barcode-labels",
+      "title": "Barcode and price labels",
+      "family": "merchant-operations",
+      "job": "Design and print barcode, price and product labels from a product list.",
+      "buyer": "Small retailers, makers, warehouses, small-brand owners; owner can approve alone; some buy for GS1 compliance.",
+      "status": "candidate",
+      "confidence": "low",
+      "stop_flags": [],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "Barcode Producer 26 (Superiorware)",
+          "url": "https://www.barcodeproducer.com/",
+          "price": "price not on page; Capterra snippet says $299 one-time (unverified, page 403)",
+          "model": "likely one-time",
+          "platform": "Mac+Windows, direct"
+        },
+        {
+          "name": "Label LIVE",
+          "url": "https://apps.apple.com/us/app/label-live/id1438785281?mt=12",
+          "price": "Free trial; Personal $49.99; Business $149.99; Remove Watermark $47.99; Business Upgrade $99.99",
+          "model": "IAP tiers",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "LabelPrint - Crop & Print",
+          "url": "https://apps.apple.com/app/id6760954632",
+          "price": "Free (5/day); $7.99/mo; $99.99 unlimited",
+          "model": "freemium",
+          "platform": "Mac/iOS Mac App Store"
+        },
+        {
+          "name": "Barcode Maker for Mac (Capterra listing)",
+          "url": "https://www.capterra.com/p/134270/Barcode-Maker-for-Mac/",
+          "price": "unknown (not opened)",
+          "model": "unknown",
+          "platform": "Mac",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Barcode Producer sells a Mac/PC barcode designer with data-merge/Automator add-on, long-lived commercial product (retrieved 2026-12-07)",
+          "url": "https://www.barcodeproducer.com/",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Label LIVE supports dozens of thermal printers (Dymo, Zebra, Rollo, Brother, TSC) and sells $49.99-$149.99 tiers (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/label-live/id1438785281?mt=12",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Capterra carries a Mac label-printing software category (retrieved 2026-12-07)",
+          "url": "https://www.capterra.in/directory/32939/label-printing/deployment-options/mac/software",
+          "kind": "indirect",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Label LIVE 1-star: freezing and Excel import does not work in App Store version (developer says fixed off-store) (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/label-live/id1438785281?mt=12"
+        },
+        {
+          "summary": "Label LIVE: useful features need an expensive purchase; asked for 30-day trial (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/label-live/id1438785281?mt=12"
+        }
+      ],
+      "substitutes": "Pages/Numbers mail merge with free barcode fonts, Avery templates in Word/Pages, free web generators, Dymo/Brother vendor apps. POS systems (Shopify/Square) print their own labels.",
+      "ai_prompt_risk": "low-medium - AI can generate barcodes/SVG via script but not layout-and-print workflows for non-technical retailers.",
+      "keywords": [
+        "barcode label maker mac",
+        "print barcode labels from excel mac",
+        "price label printing software for small shop",
+        "upc ean barcode generator mac",
+        "dymo zebra label design mac"
+      ],
+      "risk": "Printer driver variance; barcode symbology correctness/GS1 compliance (invalid UPC liabilities); retail POS integration expectations.",
+      "scores": {
+        "wtp": {
+          "score": 2,
+          "why": "Label LIVE $49.99-$149.99 and Barcode Producer ~$299 (unverified) show paid tiers exist."
+        },
+        "pain": {
+          "score": 3,
+          "why": "Retail labeling is recurring, but small shops often use POS or Dymo's own software."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 3,
+          "why": "Label LIVE reviews show import bugs, paywall frustration; established Barcode Producer pricey."
+        },
+        "low_burden": {
+          "score": 2,
+          "why": "Printer compatibility drives support."
+        },
+        "adjacency": {
+          "score": 2,
+          "why": "Retailers are not independent professionals; modest fit."
+        }
+      },
+      "notes": "Capterra pages returned 403 on direct fetch; Barcode Producer price is from search snippet only."
+    },
+    {
+      "id": "freelancer-reconciliation",
+      "title": "Freelancer bank reconciliation",
+      "family": "finance-operations",
+      "job": "Match bank/card CSV lines to issued invoices without full accounting software.",
+      "buyer": "Freelancers, micro-business owners, their bookkeepers; can approve alone.",
+      "status": "candidate",
+      "confidence": "low",
+      "stop_flags": [
+        "ai_prompt_replaceable"
+      ],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "ReconcileCSV",
+          "url": "https://www.capterra.ca/software/1113212/ReconcileCSV",
+          "price": "$39 one-time per search summary (page 403, unverified)",
+          "model": "one-time",
+          "platform": "browser, local processing",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "Debit & Credit",
+          "url": "https://apps.apple.com/us/app/debit-credit/id882637653",
+          "price": "not opened (unknown)",
+          "model": "unknown/subscription per summary",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "BeanCounter",
+          "url": "https://apps.apple.com/au/app/beancounter/id557945049?mt=12",
+          "price": "free tier 25 txns; Pro $79.99 per summary (not opened)",
+          "model": "IAP",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "EasyReconcile (Google Sheets add-on)",
+          "url": "https://workspace.google.com/marketplace/app/easyreconcile/6370630245",
+          "price": "unknown",
+          "model": "unknown",
+          "platform": "Google Sheets"
+        },
+        {
+          "name": "QuickBooks / Xero bank feeds",
+          "url": "https://quickbooks.intuit.com/community/other-questions-111/matching-invoice-slips-to-bank-184761",
+          "price": "subscription (not opened)",
+          "model": "subscription",
+          "platform": "web",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Freelancer.com job postings pay people to match ~50 supplier invoices to bank transactions in Excel (retrieved 2026-12-07)",
+          "url": "https://www.freelancer.com.au/projects/accounting/invoice-bank-transactions-matching-file",
+          "kind": "indirect"
+        },
+        {
+          "signal": "QuickBooks community has many threads on matching invoices to bank transactions (retrieved 2026-12-07)",
+          "url": "https://quickbooks.intuit.com/community/banking-4/matching-transactions-30910",
+          "kind": "indirect",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "signal": "n8n community workflow for reconciling bank deposits to open invoices (retrieved 2026-12-07)",
+          "url": "https://n8n.io/workflows/19220",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "QuickBooks users find bank statement text confusing, making matching impossible; one deposit covering several invoices breaks 1:1 match (retrieved 2026-12-07)",
+          "url": "https://quickbooks.intuit.com/community/other-questions-111/matching-invoice-slips-to-bank-184761",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "summary": "Debit & Credit reviewer stopped using it over subscription model (per search summary, unverified) (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/debit-credit/id882637653"
+        }
+      ],
+      "substitutes": "Spreadsheet (Numbers/Excel) with VLOOKUP/XLOOKUP and a status column; accounting SaaS (QuickBooks, Xero, Wave) bank feeds; hiring a bookkeeper.",
+      "ai_prompt_risk": "high - Claude/ChatGPT can match small CSVs and suggest reconciliation reliably; privacy/size are only barriers.",
+      "keywords": [
+        "match bank transactions to invoices csv",
+        "reconcile bank statement with invoices freelancer",
+        "bank csv invoice matching mac",
+        "reconcile stripe payouts bank csv",
+        "freelancer bookkeeping without accounting software"
+      ],
+      "risk": "Financial-accuracy liability; bank CSV format variety across countries; users expect accounting integration; low differentiation vs spreadsheet/AI; privacy of financial data.",
+      "scores": {
+        "wtp": {
+          "score": 1,
+          "why": "Only ReconcileCSV $39 (unverified) and gig postings; weak and indirect."
+        },
+        "pain": {
+          "score": 3,
+          "why": "Recurring monthly pain; many tolerate it in spreadsheets or accounting software."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 2,
+          "why": "Dedicated one-time Mac tool is rare, but AI and spreadsheets are strong substitutes."
+        },
+        "low_burden": {
+          "score": 2,
+          "why": "Financial-data accuracy and many bank formats imply heavy support/risk."
+        },
+        "adjacency": {
+          "score": 3,
+          "why": "Targets freelancers/micro-businesses; local-privacy is a real Mac advantage."
+        }
+      },
+      "notes": "Stop condition: Spreadsheets plus a general AI prompt cover small-volume matching. Capterra 403; most competitor prices unverified. No Reddit evidence returned."
+    },
+    {
+      "id": "time-to-invoice",
+      "title": "Time tracking to invoice",
+      "family": "finance-operations",
+      "job": "Turn tracked client hours into accurate invoices.",
+      "buyer": "Consultants, freelancers, agency principals; owner approves.",
+      "status": "shortlisted",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "Timing (Timing GmbH)",
+          "url": "https://timingapp.com/pricing",
+          "price": "Professional $10/mo monthly; Connect $168/yr annual (page structured data; Expert price not shown)",
+          "model": "subscription",
+          "platform": "Mac native, direct"
+        },
+        {
+          "name": "Harvest",
+          "url": "https://www.getharvest.com/pricing",
+          "price": "Free (1 seat, 2 projects); Teams from $9/seat/mo annual; Enterprise from $14/seat/mo",
+          "model": "freemium subscription",
+          "platform": "web + Mac/iOS apps"
+        },
+        {
+          "name": "GrandTotal (Media Atelier)",
+          "url": "https://mediaatelier.com/",
+          "price": "approx $50 one-time per rival page (unverified)",
+          "model": "one-time",
+          "platform": "Mac native, direct"
+        },
+        {
+          "name": "TimeBill (Setapp listing)",
+          "url": "https://setapp.com/apps/timebill",
+          "price": "from $29.99/year per summary (unverified)",
+          "model": "subscription",
+          "platform": "Mac"
+        },
+        {
+          "name": "Client Time Pro",
+          "url": "https://apps.apple.com/us/app/client-time-pro/id6740147441",
+          "price": "Free + IAP (amounts not opened)",
+          "model": "freemium",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "Time Sink / Zeiti / Chrono Plus",
+          "url": "https://apps.apple.com/app/id6753998254",
+          "price": "Time Sink $5 one-time per Hubstaff summary; others unknown",
+          "model": "varied",
+          "platform": "Mac"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Timing sells subscription tiers with Mac invoicing integration; long-running Macworld-reviewed product (retrieved 2026-12-07)",
+          "url": "https://www.macworld.com/article/230097/timing-2-0-review-mac-software-for-professionals-to-track-billable-time.html",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Harvest bills $9-$14/seat/mo for time-to-invoice (retrieved 2026-12-07)",
+          "url": "https://www.getharvest.com/pricing",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Numerous Mac time trackers listed in Setapp and Hubstaff roundups (retrieved 2026-12-07)",
+          "url": "https://setapp.com/app-reviews/toggl-tracker-alternatives-for-mac",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Macworld flagged Timing's complicated pricing (Timing 2.0 era) (retrieved 2026-12-07)",
+          "url": "https://www.macworld.com/article/230097/timing-2-0-review-mac-software-for-professionals-to-track-billable-time.html"
+        },
+        {
+          "summary": "Timing Expert tier lacks GrandTotal invoicing; only top Connect tier includes it (vendor page) (retrieved 2026-12-07)",
+          "url": "https://timingapp.com/pricing"
+        }
+      ],
+      "substitutes": "Harvest free tier (invoices included), Toggl/Clockify free, Numbers/Sheets timesheet, Apple Calendar logs plus invoicing app.",
+      "ai_prompt_risk": "medium - AI can turn a timesheet export into an invoice draft, but not track time.",
+      "keywords": [
+        "time tracking and invoicing app mac",
+        "track billable hours and invoice clients mac",
+        "timing app alternative one-time purchase",
+        "freelancer time tracker invoice mac",
+        "automatic time tracker mac no subscription"
+      ],
+      "risk": "Crowded; Accessibility/Screen-recording permissions for automatic tracking; invoice legal/tax formats (VAT); sync across devices.",
+      "scores": {
+        "wtp": {
+          "score": 3,
+          "why": "Timing, Harvest, GrandTotal and others show sustained paid demand; no own commitments."
+        },
+        "pain": {
+          "score": 4,
+          "why": "Billable time capture is a direct revenue pain for consultants."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 1,
+          "why": "Strong incumbents plus free Harvest tier; reasons to switch are mainly subscription fatigue."
+        },
+        "low_burden": {
+          "score": 2,
+          "why": "Tracking plus invoicing plus sync is heavy support/privacy surface."
+        },
+        "adjacency": {
+          "score": 5,
+          "why": "Exact target customers; Mac-native advantage via app tracking."
+        }
+      },
+      "notes": "Chronicle and Daily not found in search results; omitted rather than invented."
+    },
+    {
+      "id": "app-store-screenshots",
+      "title": "App Store screenshots and metadata",
+      "family": "software-releases",
+      "job": "Produce localized App Store screenshots and metadata for each release.",
+      "buyer": "Indie iOS/Mac developers; solo approval; but price-sensitive with free Figma templates.",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "Picasso App Screenshot Studio",
+          "url": "https://apps.apple.com/us/app/picasso-app-screenshot-studio/id6472062986",
+          "price": "Free + IAP: Pro monthly $7.99/$9.99, yearly $79.99/$99.99, Lifetime $199.99, Design Package $9.99",
+          "model": "IAP/subscription/lifetime",
+          "platform": "iPhone/iPad/Mac Mac App Store; 47 ratings avg 4.2"
+        },
+        {
+          "name": "fastlane snapshot/frameit",
+          "url": "https://docs.fastlane.tools/actions/snapshot/",
+          "price": "free",
+          "model": "open source",
+          "platform": "CLI, Mac"
+        },
+        {
+          "name": "AppLaunchpad",
+          "url": "https://theapplaunchpad.com/pricing",
+          "price": "pricing not shown on fetched page; blog claims from $29/mo (vendor claim)",
+          "model": "subscription",
+          "platform": "web"
+        },
+        {
+          "name": "Screenshots Pro",
+          "url": "https://www.producthunt.com/products/screenshots-pro/alternatives",
+          "price": "unverified; one competitor blog says Pro from $7/mo",
+          "model": "subscription",
+          "platform": "web/Mac (unverified)",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "name": "AppScreens",
+          "url": "https://www.capterra.com/p/204076/AppScreens/",
+          "price": "unknown (403)",
+          "model": "unknown",
+          "platform": "web",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Picasso has Pro lifetime $199.99 and token packs, showing willingness of devs to sell premium tiers (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/picasso-app-screenshot-studio/id6472062986",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Many ASO screenshot tools and 2026 comparison posts exist (retrieved 2026-12-07)",
+          "url": "https://dev.to/shotlingo/best-ios-screenshot-generators-in-2026-free-paid-tools-compared-4438",
+          "kind": "indirect"
+        },
+        {
+          "signal": "fastlane snapshot long-standing OSS for localized screenshots (retrieved 2026-12-07)",
+          "url": "https://docs.fastlane.tools/actions/snapshot/",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Picasso reviewers: buggy/slow, distorted exports rejected by Apple, crash after update (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/picasso-app-screenshot-studio/id6472062986"
+        },
+        {
+          "summary": "Picasso: non-framed images not localized per language; subscription not recognized (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/picasso-app-screenshot-studio/id6472062986"
+        },
+        {
+          "summary": "Picasso reviewer says too expensive vs alternatives (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/picasso-app-screenshot-studio/id6472062986"
+        }
+      ],
+      "substitutes": "Figma/Sketch templates, Keynote, fastlane snapshot+frameit, Apple's own Preview/Screenshot; App Store Connect itself needs raw screenshots only.",
+      "ai_prompt_risk": "medium - AI can write fastlane configs or HTML templates but not render localized framed assets visually.",
+      "keywords": [
+        "app store screenshot generator",
+        "localize app store screenshots",
+        "mac app store screenshots maker",
+        "app screenshot mockup tool",
+        "app store connect screenshot upload"
+      ],
+      "risk": "Apple spec changes (sizes/device frames); Apple device-frame licensing/guidelines; crowded.",
+      "scores": {
+        "wtp": {
+          "score": 2,
+          "why": "Picasso lifetime $199.99 and others suggest spend; developers also have free alternatives."
+        },
+        "pain": {
+          "score": 2,
+          "why": "Periodic (per release) pain; not daily."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 1,
+          "why": "Picasso has review complaints, but many incumbents."
+        },
+        "low_burden": {
+          "score": 3,
+          "why": "Moderate; spec updates."
+        },
+        "adjacency": {
+          "score": 3,
+          "why": "Indie devs are adjacent not professionals/agencies; Mac advantage is device rendering."
+        }
+      },
+      "notes": "Screenshots Pro and AppLaunchpad pricing unverified; fetched pages failed or empty."
+    },
+    {
+      "id": "interview-transcription",
+      "title": "Interview transcription with speakers",
+      "family": "document-operations",
+      "job": "Transcribe interviews and calls locally with speaker labels and timestamps.",
+      "buyer": "Journalists, researchers, consultants, podcasters; self-approve (some require institutional budgets).",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [
+        "Apps/VoiceLocal",
+        "Apps/PrivateScribe (consent-based local transcription)"
+      ],
+      "competitors": [
+        {
+          "name": "MacWhisper (Gumroad)",
+          "url": "https://www.getvoibe.com/resources/macwhisper-pricing/",
+          "price": "Free; Pro EUR 64 one-time (25% off for students/journalists)",
+          "model": "one-time + free tier",
+          "platform": "Mac native, direct (page is a competitor's)"
+        },
+        {
+          "name": "Whisper Transcription / MacWhisper App Store",
+          "url": "https://www.getvoibe.com/resources/macwhisper-pricing/",
+          "price": "Pro Monthly $6.99; Yearly $29.99; Lifetime $99.99",
+          "model": "subscription + lifetime IAP",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "Aiko (Sindre Sorhus)",
+          "url": "https://sindresorhus.com/aiko",
+          "price": "$24 one-time; 14-day TestFlight trial; no speaker diarization",
+          "model": "one-time",
+          "platform": "Mac/iOS/visionOS"
+        },
+        {
+          "name": "Otter.ai",
+          "url": "https://otter.ai/pricing",
+          "price": "Pro $16.99/mo or $8.33/mo annual; Business $30/mo; Basic free (300 min)",
+          "model": "subscription",
+          "platform": "web/app, cloud"
+        },
+        {
+          "name": "Rev",
+          "url": "https://www.rev.com/",
+          "price": "not opened (unknown)",
+          "model": "per-minute/subscription",
+          "platform": "web"
+        },
+        {
+          "name": "Whisper Notes",
+          "url": "https://whispernotes.app/blog/whisper-speaker-diarization",
+          "price": "unknown",
+          "model": "unknown",
+          "platform": "app"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "9to5Mac calls MacWhisper the leading AI transcription app; speaker recognition the most requested feature (retrieved 2026-12-07)",
+          "url": "https://9to5mac.com/2025/03/18/macwhisper-12-delivers-the-most-requested-feature-to-the-leading-ai-transcription-app/",
+          "kind": "indirect"
+        },
+        {
+          "signal": "MacWhisper has continued major releases through 16 (Sept 2026 update) (retrieved 2026-12-07)",
+          "url": "https://9to5mac.com/2026/09/23/macwhisper-update-brings-real-time-meeting-transcripts-improved-speaker-recognition-more/",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Otter publishes tiered paid plans with import caps (30-90 min per file) (retrieved 2026-12-07)",
+          "url": "https://otter.ai/pricing",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Diarization can split one speaker into several; less accurate than cloud services (reviewer) (retrieved 2026-12-07)",
+          "url": "https://toolguide.io/?p=8292"
+        },
+        {
+          "summary": "MacWhisper pricing confusing: two products with overlapping names and different prices (retrieved 2026-12-07)",
+          "url": "https://www.getvoibe.com/resources/macwhisper-pricing/"
+        },
+        {
+          "summary": "Diarization degrades on phone audio/overlap/mono (DEV Community post) (retrieved 2026-12-07)",
+          "url": "https://dev.to/pawmelmeller/the-ai-wont-tell-you-who-said-what-the-honest-gap-in-free-interview-transcription-tools-1fof"
+        }
+      ],
+      "substitutes": "Apple Notes/Voice Memos built-in transcription, macOS dictation, Aiko ($24), free whisper.cpp CLI, Descript, ChatGPT/Claude audio upload.",
+      "ai_prompt_risk": "medium - general AI audio tools can transcribe but local privacy and diarization workflow matter.",
+      "keywords": [
+        "transcribe interview mac offline",
+        "speaker labels transcription mac",
+        "macwhisper alternative",
+        "local transcription app journalists",
+        "transcribe audio with speakers locally"
+      ],
+      "risk": "Dominant incumbent (MacWhisper) with frequent releases; diarization model quality/licensing; model size and compute; Apple SpeechAnalyzer built-in improving.",
+      "scores": {
+        "wtp": {
+          "score": 3,
+          "why": "MacWhisper EUR 64 and $99.99 lifetime plus Otter subscriptions show repeated purchases; Aiko $24."
+        },
+        "pain": {
+          "score": 4,
+          "why": "Transcribing interviews is frequent and time-consuming."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 1,
+          "why": "Incumbent covers diarization; only differentiation is price/UX."
+        },
+        "low_burden": {
+          "score": 2,
+          "why": "Model updates, large downloads, diarization support."
+        },
+        "adjacency": {
+          "score": 4,
+          "why": "Journalists/consultants fit; local privacy is genuine Mac advantage."
+        }
+      },
+      "notes": "Pricing source for MacWhisper is a competitor blog; verify on macwhisper.com."
+    },
+    {
+      "id": "email-to-pdf-archive",
+      "title": "Email to PDF archive",
+      "family": "document-operations",
+      "job": "Archive email threads with attachments as PDF records for matters, audits and disputes.",
+      "buyer": "Solicitors, accountants, consultants, compliance-minded freelancers; can approve alone.",
+      "status": "candidate",
+      "confidence": "medium",
+      "stop_flags": [],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "Mailbox to PDF (Flavio Copes)",
+          "url": "https://flaviocopes.com/apps/mailbox-to-pdf/",
+          "price": "$19 Personal (3 Macs); $99 Office & Team",
+          "model": "one-time, refund offered",
+          "platform": "Mac native macOS 14+, direct"
+        },
+        {
+          "name": "Mail Archiver X Easy",
+          "url": "https://apps.apple.com/us/app/mail-archiver-x-easy/id1468112599",
+          "price": "$22.99",
+          "model": "one-time (10,000 email limit per reviewer)",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "MailSteward",
+          "url": "https://mailsteward.macupdate.com",
+          "price": "$49.95 per MacUpdate snippet (unverified)",
+          "model": "one-time with paid upgrades",
+          "platform": "Mac, direct"
+        },
+        {
+          "name": "EagleFiler",
+          "url": "https://apps.apple.com/us/app/eaglefiler/id414232012?mt=12&uo=4",
+          "price": "$59.99 per summary",
+          "model": "one-time",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "Email Archiver Pro / Mail to PDF",
+          "url": "https://apps.apple.com/app/id908336836",
+          "price": "~EUR 17.99 per summary (unverified)",
+          "model": "one-time",
+          "platform": "Mac App Store"
+        },
+        {
+          "name": "EML to PDF - Mail Converter",
+          "url": "https://apps.apple.com/app/eml-to-pdf-mail-converter/id6740640802",
+          "price": "unknown",
+          "model": "unknown",
+          "platform": "Mac App Store"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "Several one-time-priced Mac email archiving apps ($19-$60) coexist (retrieved 2026-12-07)",
+          "url": "https://flaviocopes.com/apps/mailbox-to-pdf/",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Apple Community and MacRumors threads on converting mailboxes to PDF in bulk (retrieved 2026-12-07)",
+          "url": "https://discussions-jp-prz.apple.com/thread/256186829",
+          "kind": "indirect",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        },
+        {
+          "signal": "Mail Archiver X has long history (MacTech coverage 2018) with PDF archive added (retrieved 2026-12-07)",
+          "url": "https://www.mactech.com/2018/06/20/mail-archiver-for-macos-adds-support-for-archiving-directly-to-pdf",
+          "kind": "indirect",
+          "link_check": "blocks automated check (2026-12-07); kept as reported by researcher"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Mail Archiver X: setup hard (needs server settings/passwords); stops at 10,000 emails then asks $50 more (retrieved 2026-12-07)",
+          "url": "https://apps.apple.com/us/app/mail-archiver-x-easy/id1468112599"
+        },
+        {
+          "summary": "Apple Mail export-to-PDF produces one file per email, multi-select print merges into one (users ask for bulk workflows) (retrieved 2026-12-07)",
+          "url": "https://support.apple.com/guide/mail/mlhlp1044/mac"
+        }
+      ],
+      "substitutes": "Apple Mail File > Export as PDF / Print to PDF; Preview merge; free (Apple support doc https://support.apple.com/guide/mail/mlhlp1044/mac).",
+      "ai_prompt_risk": "low - needs local mail access and PDF rendering.",
+      "keywords": [
+        "save emails as pdf mac in bulk",
+        "archive apple mail to pdf with attachments",
+        "export email thread to pdf mac",
+        "email archive for legal records mac",
+        "mbox to pdf converter mac"
+      ],
+      "risk": "Legal admissibility/chain-of-custody claims; Apple Mail/Mail database access permissions; HTML rendering fidelity; direct competitor in same price band.",
+      "scores": {
+        "wtp": {
+          "score": 2,
+          "why": "Cluster of $19-$60 one-time apps; no sales data."
+        },
+        "pain": {
+          "score": 3,
+          "why": "Occasional but high-stakes (legal discovery/accounting records)."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "No Keyword Planner, CPC or channel test yet. Buyer communities can be named but are unmeasured, so distribution stays at weak/indirect until a capped test runs."
+        },
+        "competitive_weakness": {
+          "score": 2,
+          "why": "Existing apps have limits and setup friction, but Mailbox to PDF is strong."
+        },
+        "low_burden": {
+          "score": 3,
+          "why": "Local render only; legal claims risk."
+        },
+        "adjacency": {
+          "score": 4,
+          "why": "Matches professionals; local privacy advantage."
+        }
+      },
+      "notes": "MailSteward price from MacUpdate snippet only. Mailbox to PDF is a competitor in the exact $19/$99 price pattern as website screenshot runner."
+    }
+  ]
+}

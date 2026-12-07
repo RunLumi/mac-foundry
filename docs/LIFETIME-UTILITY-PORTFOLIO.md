@@ -1,5 +1,7 @@
 # Lifetime utility portfolio — implementation and release plan
 
+> Status: parked by [decision 0001](../strategy/decisions/0001-adopt-strategy-v1-1.md) (proposed). No launch work; open PRs are finished or closed on their merits. See [strategy/README.md](../strategy/README.md).
+
 Decision record: [market research](research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md). Separate from professional product hypotheses in [PRODUCTS.md](PRODUCTS.md).
 
 | Priority | App | Implemented source slice | Next meaningful gate |

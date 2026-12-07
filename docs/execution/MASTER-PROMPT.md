@@ -1,5 +1,7 @@
 # Mac Foundry — World-Class Product Completion
 
+> **Superseded scope (2026-12-07).** [Strategy v1.1](../../strategy/STRATEGY.md) and [decision 0001](../../strategy/decisions/0001-adopt-strategy-v1-1.md) put demand validation ahead of finishing all ten utilities. Use this prompt only to finish or close already-open utility PRs. Do not start new utility scope.
+
 Owner: Founder. Scope: the ten $9.99 lifetime consumer utilities. Initial brief: 2026-12-06.
 
 ## Mission

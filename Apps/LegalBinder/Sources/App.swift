@@ -15,6 +15,8 @@ struct BinderWorkspace: View {
     @State private var scans: [ExhibitScan] = []
     @State private var prefix = "EX-"
     @State private var start = 1
+    @State private var labelExhibits = true
+    @State private var includeIndex = true
     @State private var importing = false
     @State private var exporting = false
     @State private var report: ExportDocument?
@@ -72,6 +74,8 @@ struct BinderWorkspace: View {
                 TextField("Prefix", text: $prefix).frame(width: 110)
                 Text("Start")
                 TextField("Start", value: $start, format: .number).frame(width: 100)
+                Toggle("Stamp Exhibit A, B, C…", isOn: $labelExhibits).onChange(of: labelExhibits) { report = nil }
+                Toggle("Index page", isOn: $includeIndex).onChange(of: includeIndex) { report = nil }
                 Spacer()
                 Text("\(scans.reduce(0) { $0 + $1.pages }) scanned pages").foregroundStyle(.secondary)
             }.disabled(busy)
@@ -109,10 +113,11 @@ struct BinderWorkspace: View {
     private func build() {
         busy = true
         let input = files, p = prefix, n = start
+        let options = BinderOptions(labelExhibits: labelExhibits, includeIndex: includeIndex)
         work = Task {
             defer { busy = false }
             do {
-                report = ExportDocument(data: try await engine.build(input, prefix: p, start: n))
+                report = ExportDocument(data: try await engine.build(input, prefix: p, start: n, options: options))
                 try Task.checkCancellation()
                 exporting = true
             } catch is CancellationError {} catch { self.error = error.localizedDescription }
