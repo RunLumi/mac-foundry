@@ -162,6 +162,17 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Next executable action: poll the existing session 19144 after the user reports the dialog state; if it exits successfully, run pkgutil --check-signature. If not, continue diagnosis without uploading.
 - Handoff / rollback: no package installed or uploaded. Keep unrelated app/project/test/release edits untouched.
 
+### 2026-12-08 00:19 +07:00 — STORE-METADATA-01 / current API readback
+- Agent / owner: Codex lead; metadata remains draft pending evidence and release gates.
+- Starting ref: checkpoint branch 38fe1b4; PR #5 remote head c06ea4f remains open/draft with no checks.
+- Objective: refresh the 14 commercial App Store records and identify outstanding listing fields without guessing keywords.
+- Actual validation: per-app App Store Connect routes confirmed 14/14 versions are MAC_OS 0.1.0 in PREPARE_FOR_SUBMISSION with no build attached. Each app has one en-US app-info and version localization; subtitles, privacy URLs, descriptions, and support URLs are populated. Keywords and promotional text are empty. The global appStoreVersions collection GET returned 403 GET_COLLECTION; app-specific relation reads succeeded.
+- Credential/access check: no Apple Ads access token/account ID was present in the shell environment or checked project configuration; game-foundry .env.store contains only App Store Connect and Google Play variable names. No keyword popularity data was retrieved; no keyword guesses were written.
+- Status changes: B-06 now records the verified empty keyword/promo fields and remaining metadata/assets. No App Store version or listing field was modified in this readback.
+- Open blockers / risks: version states remain PREPARE_FOR_SUBMISSION with zero builds. Price/category, keyword popularity, localization coverage, privacy declarations, age ratings, screenshots, review notes, and per-app hard release gates remain incomplete. Package-signing session 19144 is still live; a SecurityAgent window is visible but its text could not be captured.
+- Next executable action: poll session 19144 after the founder inspects the visible system dialog; then verify the package signature. Separately, obtain Apple Ads API access for measured keywords and complete required listing assets before upload/submission.
+- Handoff / rollback: no remote store changes occurred. No credentials were printed or committed; preserve local ignored signing backups and unrelated dirty app work.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome
