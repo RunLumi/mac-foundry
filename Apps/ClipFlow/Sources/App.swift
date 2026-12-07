@@ -45,8 +45,12 @@ struct Clip: Identifiable, Equatable {
     @discardableResult func copy(_ text: String) -> Bool
 }
 
-@MainActor private final class SystemClipPasteboard: ClipPasteboard {
-    private let board = NSPasteboard.general
+@MainActor final class SystemClipPasteboard: ClipPasteboard {
+    private let board: NSPasteboard
+
+    init(board: NSPasteboard = .general) {
+        self.board = board
+    }
 
     var changeCount: Int { board.changeCount }
     var typeNames: Set<String> { Set((board.types ?? []).map(\.rawValue)) }

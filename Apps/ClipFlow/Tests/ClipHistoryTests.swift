@@ -1,3 +1,4 @@
+import AppKit
 import XCTest
 @testable import ClipFlow
 
@@ -118,6 +119,27 @@ final class ClipHistoryTests: XCTestCase {
         board.externalWrite("second")
         history.tick(at: start.advanced(by: .seconds(2)))
         XCTAssertEqual(history.clips.map(\.text), ["second"])
+    }
+
+    func testSystemPasteboardAdapterCapturesAndCopiesBackOnUniquePasteboard() throws {
+        let board = NSPasteboard.withUniqueName()
+        defer { board.releaseGlobally() }
+
+        let adapter = SystemClipPasteboard(board: board)
+        let history = ClipHistory(pasteboard: adapter)
+        let start = ContinuousClock.now
+        history.startCapture(at: start)
+
+        board.declareTypes([.string], owner: nil)
+        XCTAssertTrue(board.setString("synthetic external copy", forType: .string))
+        history.tick(at: start.advanced(by: .seconds(1)))
+
+        let item = try XCTUnwrap(history.clips.first)
+        XCTAssertEqual(item.text, "synthetic external copy")
+        history.copyBack(item.id)
+        XCTAssertEqual(board.string(forType: .string), "synthetic external copy")
+        XCTAssertEqual(history.status, "Copied selected text back to the clipboard.")
+        history.pauseCapture()
     }
 
     func testCopyBackDoesNotCaptureItsOwnPasteboardWrite() throws {
