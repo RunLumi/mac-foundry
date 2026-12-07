@@ -158,3 +158,10 @@ Xcode 27.2 arm64 XCTest passed 17/17 with no skips (14 lifecycle, 2 PDF and 1 vi
 One residual same-user race remains: `AVAssetExportSession` accepts a file URL, so a same-user process may replace the job path between the pre-export check and AVFoundation opening the output. A post-export check rejects changed jobs before readback or publication, and cleanup remains descriptor-anchored; the file-URL write itself cannot be bound to the already-open directory descriptor in this implementation. No such race was reproduced. Do not claim same-user path-swap immunity.
 
 The suite uses synthetic media and filesystem fixtures. It does not actually force-quit and relaunch the app, inspect AVPlayer fidelity, survey real codecs, or provide visual/accessibility acceptance. G03 and all other release gates remain unknown.
+
+## Hosted CI — exact source b6dcd3a (2026-12-06)
+
+- Source SHA: b6dcd3af002d67b593b15f4c56f0f7393cf98caf; PR test merge ref: c8e38b59204e7f101b4ce1bf1a90d54fb8110d31. Current PR head before this evidence-only update was c74344ebde3e1540a5cfbef7a63be4586af43583. The comparison contains documentation/listing/icon-source-note/upload-tool changes only; app source and project settings are unchanged from the tested source.
+- [Mac Foundry CI run 47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404): macOS 15.8.2 arm64, Xcode 16.4, Swift 6.1.2. The shared Swift package tests, smoke build, all committed app builds, and app-specific unit-test steps passed. The full workflow run is the evidence for this app’s build/test target; it is not signed App Store distribution evidence.
+- [Release QA run 47682942412](https://github.com/RunLumi/mac-foundry/actions/runs/47682942412) passed QA validator tests and catalog checks; Native UI and Maestro were skipped. No candidate-specific QA JSON, signed package, manual accessibility review, or clean-Mac distribution check is established here.
+- This is engineering CI evidence only. **No G01–G15 hard gate is passed by this CI result; all statuses above remain unchanged.**

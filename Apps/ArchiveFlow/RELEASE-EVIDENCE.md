@@ -73,3 +73,15 @@ The full Swift package suite passed 34 tests with no failures (`FoundryCoreTests
 On arm64 macOS 27.2.1 (26B131), Xcode 27.2 (27B52), the Debug ArchiveFlow app built with local ad-hoc signing. `codesign --verify --deep --strict` passed. Main executable SHA-256: `116ae43d7ae3000784c35c815be5f2cf7f29a9ccf84e537348560655aa86c4b7`. Artifact: `/private/tmp/mac-foundry-archiveflow-derived/Build/Products/Debug/ArchiveFlow.app/Contents/MacOS/ArchiveFlow`. Build log: `/private/tmp/mac-foundry-archiveflow-xcodebuild.log`.
 
 XcodeGen used a temporary spec based on `Apps/ArchiveFlow/project.yml` with absolute local package and entitlement paths; no project configuration changed. Existing `unzip -t`, external ZIP, CRC, traversal and metadata tests remain in the passing suite. This does not establish safety for every ZIP feature or archive bomb, nor does it pass any release gate. UI, accessibility, cancellation/runtime, signed distribution and visual review remain open.
+
+## Hosted CI — exact source b6dcd3a (2026-12-06)
+
+- Source SHA: b6dcd3af002d67b593b15f4c56f0f7393cf98caf; PR test merge ref: c8e38b59204e7f101b4ce1bf1a90d54fb8110d31. Current PR head before this evidence-only update was c74344ebde3e1540a5cfbef7a63be4586af43583. The comparison contains documentation/listing/icon-source-note/upload-tool changes only; app source and project settings are unchanged from the tested source.
+- [Mac Foundry CI run 47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404): macOS 15.8.2 arm64, Xcode 16.4, Swift 6.1.2. The shared Swift package tests, smoke build, all committed app builds, and app-specific unit-test steps passed. The full workflow run is the evidence for this app’s build/test target; it is not signed App Store distribution evidence.
+- [Release QA run 47682942412](https://github.com/RunLumi/mac-foundry/actions/runs/47682942412) passed QA validator tests and catalog checks; Native UI and Maestro were skipped. No candidate-specific QA JSON, signed package, manual accessibility review, or clean-Mac distribution check is established here.
+- This is engineering CI evidence only. **No G01–G15 hard gate is passed by this CI result; all statuses above remain unchanged.**
+
+## Local Native UI attempt — 2026-12-07
+
+- PR checkout/source: `9ac0193dff269d7219c75b8c2e7cac09c7f0d15b`; ArchiveFlow app code is unchanged from tested source `b6dcd3a`. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2. `scripts/qa.py native ArchiveFlow --action test` built the Debug app and XCTest runner with ad-hoc signing. Main executable SHA-256: `2c647764fcdd120ccb52297aa31a8cd4da1c62dec769b411d8fc8a0473ce9d0a`.
+- XCTest started, then failed before any test case because it timed out enabling automation mode. No ArchiveFlow UI assertion ran; this is a host automation failure, not an app pass or an observed app defect. Keep all G01–G15 statuses unknown. Raw log and `.xcresult` remain in the local temporary QA directory; no artifact was committed.
