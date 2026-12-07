@@ -97,3 +97,9 @@ Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/
 - Generated a 12-exhibit synthetic binder with a 24-character prefix, start `999499`, and a 125-character exhibit name. `pdfinfo` reported two letter pages; the PDF SHA-256 is `07e18f2e42a7ad53d92b9c1b37273e51a0d4d17718cfadb6d79049be8d621edd`. The rendered index page was visually inspected at `/private/tmp/mac-foundry-visual/legal-binder-long-index-page1.png`: the long name is ellipsized, the Bates range fits its detail line, and the columns do not overlap.
 - Launching the temporary executable directly crashed with signal 6. Launch Services rejected the manually assembled temporary `.app` with `kLSNoExecutableErr`. No actual Case Desk window, export flow, accessibility path or dark appearance was inspected.
 - Tests used generated PDFs only and do not verify complex client files or legal sufficiency. Secure redaction remains out of scope; no legal compliance claim is made. G01–G15 remain unknown, and no Legal Binder app was signed, uploaded or submitted.
+
+## Native UI test overlay build-for-testing - source `256a5a88171beec67b43056fb00e4d2c2c049761`
+
+`python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. The LegalBinder overlay log and result bundle are under `/private/tmp/mac-foundry-native-ui-local-20261208-0429/LegalBinder/` (`xcodebuild.log`, `Tests.xcresult`). Xcode used ad-hoc test signing (`CODE_SIGN_IDENTITY=-`); no production identity was used.
+
+This action compiles the app and XCTest overlay only. **No test case ran.** It does not validate the running UI, accessibility, permissions, recovery or any G01-G15 gate.

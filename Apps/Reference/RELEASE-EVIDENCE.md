@@ -45,3 +45,9 @@ This is signing setup only. Reference remains an internal smoke-test app under i
 ## Age-rating declaration — 2026-12-08
 
 The App Store Connect age declaration now has all content-frequency answers set to `NONE` and capability flags set to `false`; ASC readback calculates `FOUR_PLUS`. Reference only opens user-selected PDFs and performs first-page OCR locally. This draft classification does not make the internal smoke-test app release-ready or pass any G01–G15 gate.
+
+## Native UI test overlay build-for-testing - source `256a5a88171beec67b43056fb00e4d2c2c049761`
+
+`python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. The Reference overlay log and result bundle are under `/private/tmp/mac-foundry-native-ui-local-20261208-0429/Reference/` (`xcodebuild.log`, `Tests.xcresult`). Xcode used ad-hoc test signing (`CODE_SIGN_IDENTITY=-`); no production identity was used.
+
+This action compiles the app and XCTest overlay only. **No test case ran.** It does not validate the running UI, accessibility, permissions, recovery or any G01-G15 gate.

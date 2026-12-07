@@ -93,3 +93,9 @@ Apple documents [`withUniqueName()`](https://developer.apple.com/documentation/a
 - A temporary SwiftPM test harness compiled the current ClipFlow source and `ClipHistoryTests`; seven mock-backed tests passed, including both copy-back failure cases. It removed only the `@main` annotation in the copied app source and skipped `testSystemPasteboardAdapterCapturesAndCopiesBackOnUniquePasteboard`; this is not a full Xcode target run.
 - A direct `NSPasteboard.withUniqueName()` probe in the SwiftPM host failed because the pasteboard write returned false; it was removed. The previous Xcode unique-pasteboard test above predates this shared refactor. Current Xcode tests stop before package resolution because the host's shared manifest cache is not writable.
 - Live general-pasteboard privacy markers, system contention, rich-format recovery, running-window feedback, accessibility and all G01–G15 gates remain unverified.
+
+## Native UI test overlay build-for-testing - source `256a5a88171beec67b43056fb00e4d2c2c049761`
+
+`python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. The ClipFlow overlay log and result bundle are under `/private/tmp/mac-foundry-native-ui-local-20261208-0429/ClipFlow/` (`xcodebuild.log`, `Tests.xcresult`). Xcode used ad-hoc test signing (`CODE_SIGN_IDENTITY=-`); no production identity was used.
+
+This action compiles the app and XCTest overlay only. **No test case ran.** It does not validate the running UI, accessibility, permissions, recovery or any G01-G15 gate.

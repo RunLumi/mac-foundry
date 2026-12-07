@@ -91,3 +91,9 @@ XcodeGen used a temporary spec based on `Apps/ArchiveFlow/project.yml` with abso
 
 - App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.archiveflow`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. existing profile verified Profile backup is local at `key-backup/profiles/com.runlumi.archiveflow.provisionprofile` with owner-only permissions; the folder is Git-ignored.
 - The matching private signing identity is not installed in this Mac's Keychain. **No G01–G15 hard gate is passed by profile creation; the app remains unsigned and unsubmitted.**
+
+## Native UI test overlay build-for-testing - source `256a5a88171beec67b43056fb00e4d2c2c049761`
+
+`python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. The ArchiveFlow overlay log and result bundle are under `/private/tmp/mac-foundry-native-ui-local-20261208-0429/ArchiveFlow/` (`xcodebuild.log`, `Tests.xcresult`). Xcode used ad-hoc test signing (`CODE_SIGN_IDENTITY=-`); no production identity was used.
+
+This action compiles the app and XCTest overlay only. **No test case ran.** It does not validate the running UI, accessibility, permissions, recovery or any G01-G15 gate.

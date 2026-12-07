@@ -123,3 +123,9 @@ xcodebuild test \
 - Shared `swift test` at helper source `282d8cf` passed 52/52, including three FoundryUI tests for failed-write recovery and concurrent-owner preservation. The tests use a fake pasteboard; they do not touch `NSPasteboard.general`.
 - A temporary SwiftPM executable target compiled the VoiceLocal sources. Its Mach-O executable SHA-256 is `05836f598485c7f1e775bc27cca6879a8731d604bbb9a734133a789c18576246`; this is not a packaged app, signed build or UI validation.
 - The configured Xcode build/test target remains blocked before package resolution by the host's unwritable shared SwiftPM manifest cache. Real clipboard behavior, copy feedback in a running window, accessibility and all G01–G15 gates remain unverified.
+
+## Native UI test overlay build-for-testing - source `256a5a88171beec67b43056fb00e4d2c2c049761`
+
+`python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. The VoiceLocal overlay log and result bundle are under `/private/tmp/mac-foundry-native-ui-local-20261208-0429/VoiceLocal/` (`xcodebuild.log`, `Tests.xcresult`). Xcode used ad-hoc test signing (`CODE_SIGN_IDENTITY=-`); no production identity was used.
+
+This action compiles the app and XCTest overlay only. **No test case ran.** It does not validate the running UI, accessibility, permissions, recovery or any G01-G15 gate.

@@ -716,3 +716,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Temporary SwiftPM executable targets also compiled the current ClipFlow, ScreenText and VoiceLocal sources. The configured ClipFlow Xcode test again stopped before compilation because the shared manifest cache was not writable. These are source-compile and mock-test results, not app-bundle or UI validation.
 - No source files were changed after `282d8cf` and `eb478ee` for this test run; the local branch remains unpushed. No release gate changed.
 - Next: use a writable Xcode/GUI test session for the current ClipFlow adapter and the ScreenText/VoiceLocal copy feedback; continue the remaining app gates afterward.
+
+### 2026-12-08 04:36 +07:00 — Build native XCTest overlays for the current tree
+- `python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on source tree `256a5a88171beec67b43056fb00e4d2c2c049761`. Each target has an Xcode log and `.xcresult`; app-specific RELEASE-EVIDENCE files link to those paths.
+- The build used a test-only XcodeGen overlay and ad-hoc test signing. No UI test case ran, no production signing key was used, and no upload/submission occurred. This is compilation evidence only; G01–G15 and native runtime remain open.
+- The repository QA contract reserves native UI tests for a disposable QA user/Mac. This run did not launch test apps in the personal session. The clipboard general board remained untouched.
+- Current remote PR #5 head is `a8bc748`, open/draft with zero checks. The local branch at `256a5a88171beec67b43056fb00e4d2c2c049761` is 61 ahead and 2 behind, with only documentation commits pending.
+- Next: integrate the latest PR documentation and price-point notes locally, then continue with the next unblocked exact-candidate safety task.

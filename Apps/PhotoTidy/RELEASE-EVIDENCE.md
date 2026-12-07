@@ -203,3 +203,9 @@ On Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), Swift 6.4.2, source
 - Source commit `1addb19` replaces the cleanup validator's `UTType` conformance check with ImageIO content detection. It checks the scanned SHA-256 before classifying the current bytes, so a changed file returns `changedSinceScan` even when its new contents are not an image.
 - The task-local SwiftPM harness compiled the exact cleanup service and test source. Before the source fix, 4/11 failed because valid PNGs were treated as unsupported. After the fix, 10/11 passed; the sole failure was `NSFileCoordinator` reporting Cocoa error 256 while opening a sibling file in the standalone SwiftPM test host. Rerunning with only that coordinator test excluded passed 10/10. The configured Xcode test command still cannot reach compilation because the shared manifest cache is not writable. The fetched Xcode 11/11 run was on the test-only `eb35766` source before this fix.
 - The local harness did not define `PHOTOTIDY_REAL_TRASH_TEST` and did not invoke Finder Trash. It used only generated PNGs and test-directory/injected movers. No native UI, customer photo, signed sandbox or release gate was validated.
+
+## Native UI test overlay build-for-testing - source `256a5a88171beec67b43056fb00e4d2c2c049761`
+
+`python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. The PhotoTidy overlay log and result bundle are under `/private/tmp/mac-foundry-native-ui-local-20261208-0429/PhotoTidy/` (`xcodebuild.log`, `Tests.xcresult`). Xcode used ad-hoc test signing (`CODE_SIGN_IDENTITY=-`); no production identity was used.
+
+This action compiles the app and XCTest overlay only. **No test case ran.** It does not validate the running UI, accessibility, permissions, recovery or any G01-G15 gate.

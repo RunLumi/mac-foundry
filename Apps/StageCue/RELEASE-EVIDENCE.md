@@ -75,3 +75,9 @@ Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/
   - `env TMPDIR=/private/tmp/mac-foundry-stagecue-derived/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-stagecue-derived/ModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-stagecue-derived/ModuleCache swift test --disable-sandbox --manifest-cache=local --scratch-path /private/tmp/mac-foundry-stagecue-results/shared-swift-scratch` (run from the repository root)
 - Test caches and result bundle are task-scoped under `/private/tmp`.
 - The test host logged a connection failure for `com.apple.linkd.autoShortcut`; all test assertions passed. No external display, live event, two-hour run, sleep/wake, focus conflict, native visual or accessibility check was performed. No hosted CI or independent/domain review exists for this local source. All G01–G15 gates remain unknown.
+
+## Native UI test overlay build-for-testing - source `256a5a88171beec67b43056fb00e4d2c2c049761`
+
+`python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. The StageCue overlay log and result bundle are under `/private/tmp/mac-foundry-native-ui-local-20261208-0429/StageCue/` (`xcodebuild.log`, `Tests.xcresult`). Xcode used ad-hoc test signing (`CODE_SIGN_IDENTITY=-`); no production identity was used.
+
+This action compiles the app and XCTest overlay only. **No test case ran.** It does not validate the running UI, accessibility, permissions, recovery or any G01-G15 gate.
