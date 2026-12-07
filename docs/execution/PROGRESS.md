@@ -10,7 +10,15 @@ Canonical resumable state for the ten lifetime apps. Read the [master prompt](MA
 - Distribution risks: WorkspaceFlow Accessibility/direct distribution; QuietWeb signed Safari extension; recognition engines have device/locale limits; archive and media/file transformations require independent checks.
 - Initial highest-value action: reconcile PR #5 against latest main and CI, then validate an end-to-end workflow on a Mac for each affected app. After resolving baseline build defects, prioritize ArchiveFlow and ShareReady as first product-quality slices while other independent tasks proceed.
 
-## Latest reconciliation (2026-12-06)
+## Latest reconciliation (2026-12-07)
+
+- GitHub reports main at e6f34b7 as PR #5's base. PR #5 is open, draft, unmerged and mergeable at remote head c06ea4f. GitHub returns zero check runs for that head; older CI evidence belongs to earlier commits and does not verify the current head.
+- The shared checkout is on codex/portfolio-execution-checkpoint at b10bdb9 with unrelated unstaged app/project/release/test edits. Preserve them. The separate PR worktree at /private/tmp/mac-foundry-pr5 is at 3675e45 with additional modified and untracked app evidence, listing, code and script files; these were not reviewed or pushed in this checkpoint.
+- Signing checkpoint MAS-SIGNING-01: the App Store Connect API key is copied into the ignored key-backup folder; an additional Mac App Distribution identity is installed in login Keychain and 14 ACTIVE MAC_APP_STORE profiles are stored and installed for the commercial apps. No app has been signed, uploaded or submitted.
+- Apple rejected a new Mac Installer Distribution certificate request with HTTP 409 because a current certificate or pending request exists. No installer identity or matching backup was found locally or in the searched app-foundry/game-foundry project files. No existing certificate was revoked.
+- Portfolio release readiness remains 0/10. No hard release gate was promoted; app-specific signed runtime, visual, accessibility, locale, icon, commercial, and distribution evidence is still incomplete or unknown.
+
+## Reconciliation history (2026-12-06)
 
 - Current main: `ec1e08f51474ddc1249f1507c20c1e7e155b504c`. Hosted run [47624191849](https://github.com/RunLumi/mac-foundry/actions/runs/47624191849) passed shared tests, scaffold build, and all committed app builds. Local `swift test` also passed on macOS 27.2.1 / Xcode 27.2.1 when module/cache paths were routed to `/private/tmp`; 17 tests passed. A first sandboxed invocation failed because its default clang module cache was outside the writable roots.
 - Historical PR #5 head `19bda12` failed CI run [47623846627](https://github.com/RunLumi/mac-foundry/actions/runs/47623846627) at the ShareReady PDF compiler expression. The repair passed hosted run [47627735313](https://github.com/RunLumi/mac-foundry/actions/runs/47627735313) on head `44d44a5`.
@@ -74,8 +82,9 @@ No task assigned by this initialization. Before starting, add a row with owner, 
 
 | Task ID | Owner | Branch/worktree | Status | Acceptance / evidence | Next action / last checkpoint |
 |---|---|---|---|---|---|
+| MAS-SIGNING-01 | Codex + founder | codex/portfolio-execution-checkpoint · /Volumes/SANDISK-Data/mac-foundry | B | For 14 commercial Mac apps, the local API key is ignored by Git; a Mac App Distribution identity and 14 ACTIVE MAC_APP_STORE profiles are in Keychain/backup. No app has been signed or submitted. A Mac Installer Distribution identity is still missing. | Founder: provide the existing installer .p12, or authorize replacing the current/pending installer certificate; then continue only after app release gates pass. |
 | PORT-BASELINE-01 | Codex | PR #5 head `44d44a5` / run `47627735313` | V | Fixed ShareReady compilation; 20 tests, 15 app builds and hosted CI passed on the recorded refs | Historical checkpoint complete; integrated work continues under PORT-INTEGRATION-02 |
-| PORT-INTEGRATION-02 | Codex | `codex/pr5-share-ready` · `/private/tmp/mac-foundry-pr5` | P | Local head `5253fd4`; 32 shared tests, PhotoTidy focused tests and PhotoTidy build pass; remote head `fb28bf7` run `47632027411` passed against latest main | Integrate CutFast/QuietWeb/ShareReady slices, rerun checks and update draft PR |
+| PORT-INTEGRATION-02 | Codex | PR #5 remote c06ea4f; local codex/pr5-share-ready · /private/tmp/mac-foundry-pr5 at 3675e45 | P | PR #5 is open/draft/mergeable with no checks on the current head; the local PR worktree has unreviewed modified and untracked files | Reconcile local changes against remote c06ea4f, review and validate exact changes, then push and obtain fresh CI |
 | AF-CORE-02 | Codex | `c2c3b78` in PR branch | V | Nine ZIP tests cover system ZIP interoperability, CRC, special files, normalized collisions, offsets/overlap and expanded-size limit | Broaden malformed/archive-bomb corpus after buyer workflow validation |
 | RC-CORE-01 | Codex | `9870135` in PR branch | V | Scan exclusions visible; four `UtilityFilesTests` cover bounds, filters, totals and CSV quoting | Validate against a real but authorized folder and avoid recoverable-space claims |
 | CF-CORE-01 | Codex | `3c67b6f` in PR branch | I | Menu-bar search/pins/copy-back; five synthetic pasteboard tests pass | Live menu-bar, VoiceOver and pasteboard privacy review pending |
@@ -91,6 +100,7 @@ No task assigned by this initialization. Before starting, add a row with owner, 
 
 | ID | Affected scope | Condition / evidence | Next action |
 |---|---|---|---|
+| B-06 | Mac App Store packaging for 14 commercial apps | Apple API rejected creation of a Mac Installer Distribution certificate with HTTP 409 (current certificate or pending request); no local installer signing identity or matching project backup was found. Existing certificates were not revoked. | Founder: supply the matching installer .p12, or explicitly authorize revoking/replacing the current/pending certificate. |
 | B-01 | All ten QA/release | Native signed runtime/design/accessibility evidence not recorded in ledger | Obtain macOS test environment and capture exact-build evidence; continue independent implementation if unavailable |
 | B-02 | WF-STORE, WF-QA | Accessibility/direct-distribution exception; MAS eligibility not established | Verify supported architecture and store rules before making claims |
 | B-03 | QW-CORE, QW-QA | Signed Safari extension enforcement not established | Test actual extension enable/disable/rule behavior on Mac |

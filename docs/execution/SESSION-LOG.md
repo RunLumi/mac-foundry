@@ -98,6 +98,19 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - The checkpoint worktree now shows unstaged app project/name edits, per-app `RELEASE.md` edits, a `RasterMaskTests.swift` assertion edit, and `docs/RELEASE.md` claims about draft App Store Connect records. Some overlap with this task's topic, but the files are outside `/private/tmp/mac-foundry-pr5` and were not independently verified here.
 - No additional main-worktree files were staged, reverted, or merged. The canonical ledger and journal are the only files committed on `codex/portfolio-execution-checkpoint`; preserve all other edits.
 
+### 2026-12-07 23:07 +07:00 — MAS-SIGNING-01 / Mac App Store signing checkpoint
+- Agent / owner: Codex lead; founder input is needed for the installer identity.
+- Starting/ending refs: workspace branch codex/portfolio-execution-checkpoint at b10bdb9; PR #5 remains open/draft/unmerged at c06ea4f, based on main e6f34b7; no check runs are attached to that PR head.
+- Objective and acceptance: prepare signing assets for the 14 commercial Mac apps without publishing or changing app release gates.
+- Completed: copied the App Store Connect API key into the ignored key-backup folder; created an additional Mac App Distribution certificate through the API; stored its encrypted PKCS#12 backup, passphrase in the local login Keychain, and 14 active Mac App Store profiles in the ignored folder. Imported the identity into login Keychain and installed the profiles. API readback and local CMS verification passed for all 14 profiles. An elevated Keychain check also found a pre-existing Mac App Distribution identity; the new certificate remains active and neither certificate was revoked.
+- Actual validation: git check-ignore covers the API key, certificate backup and profiles. security find-identity -v -p codesigning shows five valid identities, including the new Mac App Distribution identity. OpenSSL verified the encrypted PKCS#12 backup and all 14 profile CMS signatures. Apple API readback confirmed 14/14 ACTIVE MAC_APP_STORE profiles with matching bundle IDs and the new certificate. No app build was signed, uploaded or submitted. No tests were run.
+- Status changes: added MAS-SIGNING-01 as B; added B-06 for the missing Mac Installer Distribution identity. All app release gates remain unchanged and unknown.
+- Decisions: use the App Store Connect API because this chat has no Browser/Chrome control; the Codex browser tab was queued. TinyFish automation is unavailable with its negative wallet. Do not revoke an existing installer certificate without explicit founder authorization.
+- Open blockers / risks: Apple returned HTTP 409 when creating the Mac Installer Distribution certificate because a current certificate or request exists. No installer identity was found in Keychain or the searched app-foundry/game-foundry project files. Unrelated app/project/test/release edits remain unstaged in the shared checkout.
+- Next executable action: founder supplies the matching Mac Installer Distribution .p12 from the machine that created it, or explicitly authorizes replacement of the current/pending certificate; then import it and continue signed package validation after the app-specific release gates are evidenced.
+- Alternate unblocked action: continue app-specific QA and evidence work without signing or submission.
+- Handoff / uncommitted work / rollback: key/certificate/profile material is under ignored key-backup; no credential or certificate was committed. Preserve the dirty app/project/test/release edits; no push or submission occurred.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome

@@ -16,3 +16,4 @@ xcuserdata/
 .env.*
 ! .env.example
 __pycache__/
+/key-backup/
