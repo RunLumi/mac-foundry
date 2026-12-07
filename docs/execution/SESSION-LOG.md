@@ -608,3 +608,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - The remote change records 14 ACTIVE Mac App Store profiles linked to an existing team distribution certificate. It contains no profile or private-key blobs; no signing identities or Installer key are installed, so no signed build exists.
 - Merged the latest remote head locally in cdb4126e1d0426fbd84afeddc58c613a637cae8d. The local branch is 32 commits ahead and unpushed; the shared checkout remains untouched. Profile evidence and local PhotoTidy/ShareReady/ScreenText records are preserved.
 - No app was signed, uploaded, submitted or released. PR #5 remains draft. Next: continue an independently actionable app gate; keep signing and publication authorization separate.
+
+### 2026-12-08 00:41 +07:00 — Integrate current PR #5 profile documentation
+- GitHub readback confirms PR #5 open/draft, cleanly mergeable at c06ea4f7a9b4be9bf0597b1e53129cf934ae1a54 with zero check runs and no workflow runs for its skip-CI commit. Base main is e6f34b7.
+- Merged c06ea4f locally in cdb4126e1d0426fbd84afeddc58c613a637cae8d. Its changes are documentation-only and record 14 active Mac App Store profiles; no signing identity, signed package, or build is available.
+- The local branch is 33 commits ahead and has not been pushed. The shared checkout remains untouched. No app was signed, uploaded, submitted, or released.
+- Next: continue the highest-value independent app task; keep authorization for signing/publication separate.
