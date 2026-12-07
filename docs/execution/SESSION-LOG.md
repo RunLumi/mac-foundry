@@ -553,3 +553,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Reconciled duplicate blockers and stale ASC claims: 14 en-US subtitle/description and support/privacy updates were synced and independently read back on 2026-12-07; no binaries or submissions exist. All hard release gates remain open.
 - Read-only review of `scripts/asc-upload-macos.sh` found package identity/provenance, transporter trust, approval, path-race, key-directory and post-upload verification gaps. The script was not run; no network upload or submission occurred. Keep `--upload` unused.
 - Next: continue with one independently actionable app gate using only synthetic fixtures; do not publish.
+
+### 2026-12-07 22:43 +07:00 — Claim PhotoTidy real Trash/restore evidence
+- Read the PhotoTidy product/design and release evidence, root design/security/gates, and current execution contract. Its cleanup already checks the chosen exact duplicate, retains an unchanged sibling, and uses the production file coordinator; all prior tests used a fake/test-folder mover.
+- Claimed PT-CORE-04 to exercise the actual system Trash call and restore only a UUID-named synthetic image. The test must opt in and confirm the test process is using an isolated QA home before moving anything. It will not enumerate or empty Trash or inspect existing items.
+- Context7 confirms `FileManager.trashItem(at:resultingItemURL:)` returns the specific item URL in Trash, which can be used for immediate restoration. No app file or Trash item has been changed yet.
+- Next: probe isolated-home behavior without moving files, add the opt-in integration case, then run that exact case and the app/shared tests and build.
