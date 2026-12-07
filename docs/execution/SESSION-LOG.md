@@ -546,3 +546,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Current local ShareReady code `f2c424c` plus test extension `8864ebb` passes 17/17 Xcode tests, Swift 34/34 and standalone build. It uses stale marker recovery, descriptor-anchored active cleanup and rejects changed jobs before readback/publication. A same-user race between precheck and AVFoundation opening its URL remains unproven and documented. G03 and visual checks remain open.
 - No Store upload script was run; no App Store write, push, submission or publication occurred. The dirty shared checkout remains untouched.
 - Next: commit the current evidence checkpoint, merge the fetched remote branch, resolve docs without dropping local evidence, inspect the upload helper without executing it, and proceed to the next app gate.
+
+### 2026-12-07 22:36 +07:00 — Integrate latest PR #5 remote state
+- Refetched/reconciled PR #5 head `1376a7a83f2aaef95880c4208135c39cfb679df3` against main `e6f34b7`. GitHub readback still shows open/draft, cleanly mergeable, zero check runs and no workflow runs for this `[skip ci]` head.
+- Merged the remote branch locally in `3b9521375bba6e3de9b341708fd65abaf46bb018`, preserving remote Store listing/upload/Native UI additions and local app evidence. Local branch is 20 commits ahead of the remote; it has not been pushed. The shared checkout remains untouched.
+- Reconciled duplicate blockers and stale ASC claims: 14 en-US subtitle/description and support/privacy updates were synced and independently read back on 2026-12-07; no binaries or submissions exist. All hard release gates remain open.
+- Read-only review of `scripts/asc-upload-macos.sh` found package identity/provenance, transporter trust, approval, path-race, key-directory and post-upload verification gaps. The script was not run; no network upload or submission occurred. Keep `--upload` unused.
+- Next: continue with one independently actionable app gate using only synthetic fixtures; do not publish.
