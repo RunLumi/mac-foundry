@@ -50,6 +50,10 @@ Apple's current references set limits of 30 characters for app name and subtitle
 
 These drafts are based on current product/design documentation. ASC metadata is editable draft data, not product approval or release authorization.
 
+## Privacy declaration preflight — 2026-12-08
+
+A static source scan found no `URLSession`, `URLRequest`, `NWConnection`, third-party analytics SDK, or network-client entitlement references in the app sources. All 17 app/extension privacy manifests declare tracking false, zero collected data types, zero tracking domains and zero required-reason API types. These checks are source evidence only; they do not verify runtime network behavior or complete App Store Connect privacy answers. No privacy declaration was changed. Apple defines collection in terms of transmitting data off device and says on-device-only processing is not collection; the exact app behavior still requires runtime review before using that declaration. See [Apple's App Privacy Details](https://developer.apple.com/app-store/app-privacy-details/).
+
 ## Common support and privacy URLs
 
 - **Support:** [Mac app support](https://cjs.vn/mac-app-support/)

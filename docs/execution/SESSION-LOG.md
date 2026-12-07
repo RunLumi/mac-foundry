@@ -538,3 +538,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Patched only `primaryCategory` on each draft app-info record and read it back for all 15/15 bundle IDs. Updated the 14 commercial `STORE-LISTING.md` drafts and `docs/APP-STORE-LISTINGS.md` with the selected categories and current metadata state. Reference remains internal smoke-test with no public copy.
 - No price, keywords, privacy/age declarations, screenshots or review notes were changed. Versions remain `PREPARE_FOR_SUBMISSION` without builds; no app was submitted. G01–G15 remain unknown.
 - Next: continue toward exact candidate QA and a verified signed app package after the pending Keychain access decision; keep the guarded upload path in force.
+
+### 2026-12-08 03:12 +07:00 — Static privacy preflight
+- Scanned app sources for common network/analytics APIs and network-client entitlements; no matches. Parsed all 17 app and QuietWeb extension privacy manifests: tracking false, zero collected data types, zero tracking domains and zero required-reason API declarations.
+- This does not prove runtime data flows or establish App Store privacy labels. No privacy response was written to ASC. The official definition treats only on-device processing as not collected; runtime and human policy review remain open.
+- Status: G10 remains unknown for all apps. No app was signed, uploaded or submitted. PhotoTidy signing still waits on the one-time Keychain approval.

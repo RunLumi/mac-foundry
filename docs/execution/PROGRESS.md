@@ -237,3 +237,8 @@ Four read-only JWT probes using available local key files returned HTTP 401. No 
 - The 15 App Store Connect app-info records had no primary categories. Mapped each existing `LSApplicationCategoryType` to an available ASC category and PATCHed the primary-category relationship. Readback verified the selected category for 15/15 apps: Productivity, Utilities, or Photo & Video.
 - This changes editable draft metadata only. No pricing, age/privacy declaration, screenshots, keywords or review fields were changed. Reference remains an internal smoke-test app; its category does not pass any release gate.
 - All 15 versions still have no attached builds and remain `PREPARE_FOR_SUBMISSION`. All G01–G15 remain unknown; no app was submitted.
+
+### Static privacy preflight (2026-12-08 03:12 +07:00)
+
+- Static scan of app sources found no URLSession/URLRequest/NWConnection or third-party analytics SDK references and no network-client entitlements. All 17 app/extension privacy manifests declare tracking false, zero collected-data types, zero tracking domains and zero required-reason API types.
+- This is not runtime network evidence and does not complete App Store Connect privacy responses. No privacy declaration was changed; G10 remains unknown for every candidate.
