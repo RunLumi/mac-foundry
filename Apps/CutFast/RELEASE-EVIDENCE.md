@@ -62,3 +62,13 @@ Icon source commit: 6afc1928aa8e4152edf1a8f11b295867bad78e08. Hosted Mac Foundry
 ## Latest hosted build/test validation — 2026-12-07
 
 Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404) on PR head `b6dcd3af002d67b593b15f4c56f0f7393cf98caf` passed shared package tests, the smoke build, all 15 app builds and the workflow's app-specific unit-test step. This app's target is included. This is compile and synthetic unit-test evidence only; it does not pass any product-specific hard release gate. Signed runtime, accessibility, privacy, recovery, domain assurance, localization, listing readiness and independent review remain open as applicable.
+
+## Passthrough trim media verification — source `8132b3aa02195c5580432ba47fc933d816112506` (2026-12-07)
+
+CutFast now checks that a source audio track remains in the output before publishing; video track presence and positive output duration remain required. Xcode 27.2 arm64 XCTest passed 11/11 with no skips: eight temp-recovery cases and three media cases.
+
+Synthetic media cases create a four-second H.264 MOV with a WAV tone, request the 1–3 second interval, then verify output duration within 0.5 seconds of the requested two seconds, output video and audio tracks, a decoded video frame, a decoded PCM audio sample, and unchanged source hash. The MOV and compatible MP4 containers both pass. A separate case verifies an existing destination remains byte-for-byte unchanged and export fails.
+
+Full Swift package tests passed 34/34. `xcodebuild test` result bundle: `/private/tmp/mac-foundry-cutfast-tests-all.xcresult`; log: `/private/tmp/mac-foundry-cutfast-xcodebuild-all.log`. Separate Debug `xcodebuild build` passed; log: `/private/tmp/mac-foundry-cutfast-build-final.log`. Strict ad-hoc app signature verification passed. Main executable SHA-256: `686a6f801cfccfc6fb32ba43e814a2dd45f26c0b153c4ec705ed371a0a5208ee`. Test executable SHA-256: `abfe5031383e1619789370ecda3c2aa0b8a4dcdacf8da7acdc8a211e86c61b29`. Artifacts are under `/private/tmp/mac-foundry-cutfast-derived/Build/Products/Debug/`.
+
+The fixture uses synthetic H.264/audio only. No real-media codec matrix, keyframe behavior across inputs, listening/visual fidelity, signed sandbox flow, force-quit recovery or native accessibility review is established. The product still disclaims frame-accurate cuts; applicable release gates remain unknown.
