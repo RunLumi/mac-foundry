@@ -1,6 +1,6 @@
 # PhotoTidy release evidence
 
-Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS runtime, signed build or UI review evidence yet.
+Unsigned Debug build evidence is recorded below. No signed build, macOS runtime or UI review has been verified.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -23,3 +23,11 @@ Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS run
 Primary acceptance: Scan synthetic exact and near-duplicate fixtures; only identical bytes group. Symlinks excluded, no source mutation, duplicate groups and byte counts match independent hashes.
 
 Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.
+
+### Local unsigned Debug build evidence — 2026-12-07
+- Source: worktree HEAD 59939487a8e6644620f3292930eeed9d422df205; this shared checkout had uncommitted app project/release/test edits. App project.yml SHA-256: 40f0227eea803a1b50a768d16def6a1ccc96a32bd9640652ad219f240c8a3fb8.
+- Environment: macOS 27.2.1, arm64, Xcode 27.2 (27B52), Swift 6.4.2.
+- Command: python3 scripts/foundry.py build PhotoTidy (XcodeGen + Debug; CODE_SIGNING_ALLOWED=NO). Result: PASS.
+- Product: com.runlumi.phototidy version 0.1.0 (1); executable SHA-256 619c4f4a7dc53f0c0c22f08987fd0d8b084aaa853964f2804dd4252470eb906d; app bundle tree SHA-256 014fb8bd101f08a0a0dba1493f25c404454bc2f5d8e65240b46150217f1296cb.
+- Shared tests: python3 scripts/foundry.py test passed 17 tests on this worktree. No app-specific XCTest or UI test was run in this checkpoint.
+- Limits: unsigned compile evidence only. No signed app launch, installer package verification, runtime/UI/accessibility/privacy/performance/domain review or App Store upload. G01-G15 remain unknown; release remains blocked.

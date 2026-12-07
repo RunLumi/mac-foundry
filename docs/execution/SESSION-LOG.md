@@ -111,6 +111,20 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Alternate unblocked action: continue app-specific QA and evidence work without signing or submission.
 - Handoff / uncommitted work / rollback: key/certificate/profile material is under ignored key-backup; no credential or certificate was committed. Preserve the dirty app/project/test/release edits; no push or submission occurred.
 
+### 2026-12-07 23:49 +07:00 — MAS-SIGNING-01 continuation / recovered installer identity
+- Agent / owner: Codex lead; no certificate replacement or revocation was needed.
+- Starting refs: local checkpoint commit 59939487a8e6644620f3292930eeed9d422df205; PR #5 remote head c06ea4f remains open/draft with no check runs.
+- Objective and acceptance: establish local Mac App Store app and package signing assets for all commercial records, then verify the current worktree builds without implying release readiness.
+- Completed: found an existing Mac Installer Distribution P12 in the Lumi Agents backup. Its public fingerprint matched Apple's current certificate record and its public key matched the private key. Rewrapped it as an encrypted P12 in ignored key-backup/signing, stored the passphrase in login Keychain, and imported the identity. No installer certificate was created or revoked. The Mac App Distribution identity and 14 active profiles remain installed.
+- Actual validation: security find-identity -v -p basic reports six valid identities, including Mac Installer Distribution; the codesigning policy reports five app-signing identities. API readback/CMS checks for 14/14 profiles passed previously. On macOS 27.2.1 / arm64, Xcode 27.2 (27B52), Swift 6.4.2, python3 scripts/foundry.py test passed 17 shared tests and python3 scripts/foundry.py build passed all 15 targets unsigned in Debug. Per-app bundle and project-spec fingerprints were added to RELEASE-EVIDENCE.md. No app was launched, signed, uploaded, or submitted.
+- Pending verification: a synthetic pkgbuild was created under /private/tmp, but pkgbuild, pkgutil --check-signature, and xar inspection remain live without output. Sessions: 22747, 64822, 97670. The package signature is unverified; a Keychain first-use prompt may be waiting for founder action.
+- Status changes: MAS-SIGNING-01 advanced from B to I. The prior missing-installer-key blocker is resolved. B-06 now tracks incomplete store listings; B-07 tracks the live package-signature check. All G01-G15 statuses remain unknown.
+- Decisions: reuse the exact existing team installer identity, preserve its certificate, and keep all P12/API-key files ignored and owner-only. No App Store upload or review submission is safe until per-app release gates and listings are complete.
+- Open blockers / risks: current release status is still 0/10 apps ready. PR #5 head c06ea4f has no check runs; the local PR worktree remains dirty/unreviewed. One metadata API collection read was rejected with 403 because appStoreVersions does not allow GET_COLLECTION.
+- Next executable action: poll the three live package-signature sessions; if no Keychain prompt is visible, diagnose the exact wait and verify the temporary package with a non-hanging method. Then complete per-app signed runtime, UX, privacy, metadata and hard-gate evidence before any build upload.
+- Alternate unblocked action: continue reviewing each App Store listing draft and correct only claims supported by the matching product implementation.
+- Handoff / uncommitted work / rollback: P12/API keys remain under ignored key-backup; no secrets or certificate files are committed. All unrelated app/source/test/release edits remain unstaged. No push occurred.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome

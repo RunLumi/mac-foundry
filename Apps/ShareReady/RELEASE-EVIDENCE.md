@@ -1,6 +1,6 @@
 # ShareReady release evidence
 
-Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS runtime, signed build or UI review evidence yet.
+Unsigned Debug build evidence is recorded below. No signed build, macOS runtime or UI review has been verified.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -23,3 +23,11 @@ Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS run
 Primary acceptance: Use synthetic PNG/JPEG/HEIC fixtures, check output decoding, exact byte budget and source hashes. Test alpha, orientation, corrupted and oversized inputs, and existing destination refusal.
 
 Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.
+
+### Local unsigned Debug build evidence — 2026-12-07
+- Source: worktree HEAD 59939487a8e6644620f3292930eeed9d422df205; this shared checkout had uncommitted app project/release/test edits. App project.yml SHA-256: d6db973b3962ea81439d110636bccb6a33ff01d9897ba4fd1dc9626aefde3f88.
+- Environment: macOS 27.2.1, arm64, Xcode 27.2 (27B52), Swift 6.4.2.
+- Command: python3 scripts/foundry.py build ShareReady (XcodeGen + Debug; CODE_SIGNING_ALLOWED=NO). Result: PASS.
+- Product: com.runlumi.shareready version 0.1.0 (1); executable SHA-256 ca0d004b13c00a6b6f436573d0869028942dbe9789a7b6adaa678a99d6b63e03; app bundle tree SHA-256 f42b048ba2c5ba2e9815e1b3205f47bb54e64c4c25b5e68a06967e7dac204a8f.
+- Shared tests: python3 scripts/foundry.py test passed 17 tests on this worktree. No app-specific XCTest or UI test was run in this checkpoint.
+- Limits: unsigned compile evidence only. No signed app launch, installer package verification, runtime/UI/accessibility/privacy/performance/domain review or App Store upload. G01-G15 remain unknown; release remains blocked.

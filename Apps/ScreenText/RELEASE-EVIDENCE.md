@@ -1,6 +1,6 @@
 # ScreenText release evidence
 
-Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS runtime, signed build or UI review evidence yet.
+Unsigned Debug build evidence is recorded below. No signed build, macOS runtime or UI review has been verified.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -23,3 +23,11 @@ Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS run
 Primary acceptance: Recognize a synthetic screenshot with known text, compare character errors, test orientation, malformed and oversized images and cancellation. Verify only explicit copy/export leaves the window.
 
 Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.
+
+### Local unsigned Debug build evidence — 2026-12-07
+- Source: worktree HEAD 59939487a8e6644620f3292930eeed9d422df205; this shared checkout had uncommitted app project/release/test edits. App project.yml SHA-256: 3056c82b502c6d7cc0184d8131ab3308105b187c3817267c12f223d3be3944a0.
+- Environment: macOS 27.2.1, arm64, Xcode 27.2 (27B52), Swift 6.4.2.
+- Command: python3 scripts/foundry.py build ScreenText (XcodeGen + Debug; CODE_SIGNING_ALLOWED=NO). Result: PASS.
+- Product: com.runlumi.screentext version 0.1.0 (1); executable SHA-256 19894376611d47d7b5ca065cdff93d5fdf0c4228a94b38d2f02630ddd483a47d; app bundle tree SHA-256 c3a994ba658d7863482fa4cc3eb38ab88d10e30aa2a6270d972b72021168f0cc.
+- Shared tests: python3 scripts/foundry.py test passed 17 tests on this worktree. No app-specific XCTest or UI test was run in this checkpoint.
+- Limits: unsigned compile evidence only. No signed app launch, installer package verification, runtime/UI/accessibility/privacy/performance/domain review or App Store upload. G01-G15 remain unknown; release remains blocked.
