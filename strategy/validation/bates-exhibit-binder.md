@@ -22,12 +22,12 @@ Economics at $79.99 (`python3 scripts/strategy.py economics --price 79.99`): con
 
 ## Demo
 
-1. Use 12 synthetic exhibits: mixed page sizes, one scanned image PDF, one landscape page, one password-free PDF with existing bookmarks.
-2. Drop the folder, set the prefix `SMITH` and start at `000001`, reorder two exhibits, export.
-3. Show the result: continuous Bates numbers, an "Exhibit A–L" stamp on each first page, bookmarks per exhibit, and an index page.
-4. Say what it does not do: no court-rule compliance claim, no redaction, and no e-filing size optimisation yet.
+1. Generate the synthetic exhibit set: `FOUNDRY_DEMO_OUTPUT=~/Desktop/bates-demo swift test --filter demoBinder`. It contains 12 exhibits (25 pages): mixed letter, legal, A4 and landscape pages, plus one text-less "scanned" page. All names and content are fictitious. The command also writes the expected binder, so you can show a finished result first.
+2. In Legal Binder: Add PDFs → select the 12 → Scan text → set the prefix `SMITH`, start `1` → leave "Stamp Exhibit A, B, C…" and "Index page" on → tick the review box → Build exhibit PDF.
+3. Show the result: an index page listing each exhibit's Bates range, continuous Bates numbers SMITH000001–SMITH000025, "EXHIBIT A–L" on each first page in a margin that never covers content, and bookmarks per exhibit.
+4. Say what it does not do: no court-rule compliance claim, no redaction, no e-filing size optimisation, and interactive form fields and signatures are flattened away.
 
-Before any prospect sees it, run the Legal Binder build and walk this script on the exact build. Record what fails in the app's `RELEASE-EVIDENCE.md`, not here.
+Engine-level evidence (tests, defect fixed, visual check) is in [Legal Binder RELEASE-EVIDENCE.md](../../Apps/LegalBinder/RELEASE-EVIDENCE.md#primary-workflow). Before a prospect sees it, walk steps 2–3 by hand in the built app once. That walkthrough has not been done yet.
 
 ## Prospects (10–20)
 
