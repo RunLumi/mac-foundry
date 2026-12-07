@@ -371,6 +371,7 @@ final class VideoPreviewLifecycleTests: XCTestCase {
         let replacementBytes = Data("replacement output".utf8)
         try replacementBytes.write(to: replacementOutput)
 
+        XCTAssertFalse(ShareReadyTempRecovery.validateActiveJobDirectory(replacement, in: parent))
         XCTAssertFalse(ShareReadyTempRecovery.removeActiveJob(directory: replacement, in: parent))
         XCTAssertEqual(try Data(contentsOf: replacementOutput), replacementBytes)
         XCTAssertEqual(

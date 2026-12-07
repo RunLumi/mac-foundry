@@ -92,6 +92,9 @@ enum VideoBudget {
                 continue
             }
             try Task.checkCancellation()
+            guard ShareReadyTempRecovery.validateActiveJobDirectory(root) else {
+                throw UtilityError.invalid("The private preview folder changed during export; output was rejected.")
+            }
             let result = AVURLAsset(url: output)
             let actual = try await result.load(.duration).seconds
             let resultVideoTracks = try await result.loadTracks(withMediaType: .video)
