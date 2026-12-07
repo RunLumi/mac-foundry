@@ -6,12 +6,50 @@ import UniformTypeIdentifiers
 import FoundryCore
 import FoundryUI
 
+struct ScreenTextLanguageOption: Identifiable, Sendable, Equatable {
+    let title: String
+    let identifier: String
+    var id: String { identifier }
+}
+
+enum ScreenTextLanguages {
+    static let choices = [
+        ScreenTextLanguageOption(title: "English", identifier: "en-US"),
+        ScreenTextLanguageOption(title: "Vietnamese", identifier: "vi-VT"),
+        ScreenTextLanguageOption(title: "Japanese", identifier: "ja-JP"),
+        ScreenTextLanguageOption(title: "Simplified Chinese", identifier: "zh-Hans"),
+        ScreenTextLanguageOption(title: "French", identifier: "fr-FR"),
+        ScreenTextLanguageOption(title: "German", identifier: "de-DE"),
+        ScreenTextLanguageOption(title: "Spanish", identifier: "es-ES")
+    ]
+
+    static func available(from supportedIdentifiers: [String]) -> [ScreenTextLanguageOption] {
+        let supported = Set(supportedIdentifiers)
+        return choices.filter { supported.contains($0.identifier) }
+    }
+}
+
+enum ScreenTextRecognitionError: LocalizedError, Equatable {
+    case unavailable
+
+    var errorDescription: String? {
+        "Vision could not complete local text recognition. Your source image is unchanged; try again or choose Auto."
+    }
+}
+
 struct OCRPayload: Sendable, Equatable {
     let text: String
     let previewJPEG: Data
 }
 
 enum ScreenshotOCR {
+    static func supportedRecognitionLanguages() throws -> [String] {
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.usesLanguageCorrection = true
+        return try request.supportedRecognitionLanguages()
+    }
+
     static func recognize(_ url: URL, language: String) throws -> OCRPayload {
         try recognize(try BatchFiles.readBounded(url, maximum: 64 * 1024 * 1024), language: language)
     }
@@ -77,7 +115,12 @@ enum ScreenshotOCR {
             }
             request.recognitionLanguages = [language]
         }
-        try VNImageRequestHandler(cgImage: image).perform([request])
+        do {
+            try VNImageRequestHandler(cgImage: image).perform([request])
+        } catch {
+            try Task.checkCancellation()
+            throw ScreenTextRecognitionError.unavailable
+        }
         try Task.checkCancellation()
         return (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
     }
@@ -90,6 +133,8 @@ struct OCRDesk: View {
     @State private var filename = ""
     @State private var text = ""
     @State private var language = ""
+    @State private var languageOptions: [ScreenTextLanguageOption] = []
+    @State private var languageOptionsLoaded = false
     @State private var sourcePreview: NSImage?
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -118,9 +163,10 @@ struct OCRDesk: View {
                 Button("Clear") { filename = ""; text = ""; sourcePreview = nil; job.reset() }.disabled(job.busy)
             }
             Picker("Recognition language", selection: $language) {
-                Text("Auto").tag(""); Text("English").tag("en-US"); Text("Vietnamese").tag("vi-VN")
-                Text("Japanese").tag("ja-JP"); Text("Simplified Chinese").tag("zh-Hans")
-                Text("French").tag("fr-FR"); Text("German").tag("de-DE"); Text("Spanish").tag("es-ES")
+                Text("Auto").tag("")
+                ForEach(languageOptions) { option in
+                    Text(option.title).tag(option.identifier)
+                }
             }.frame(maxWidth: 280).disabled(job.busy)
             ProductNotice("Control–Shift–Command–4 copies a macOS screen region. Then choose Paste screenshot. No background capture. Language applies to the next recognition. Review OCR before using it.")
             if job.busy {
@@ -136,6 +182,14 @@ struct OCRDesk: View {
             } else {
                 sourcePreview = nil
             }
+        }
+        .task {
+            guard !languageOptionsLoaded else { return }
+            languageOptionsLoaded = true
+            let supported = await Task.detached(priority: .utility) {
+                (try? ScreenshotOCR.supportedRecognitionLanguages()) ?? []
+            }.value
+            languageOptions = ScreenTextLanguages.available(from: supported)
         }
         .onDisappear { clearWorkspace() }
     }

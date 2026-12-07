@@ -16,7 +16,7 @@ final class ScreenTextOCRAccuracyTests: XCTestCase {
             throw XCTSkip("Vision does not expose \(language) on this macOS version.")
         }
 
-        let result = try ScreenshotOCR.recognize(try makeScreenshot(), language: language)
+        let result = try recognizeWhenVisionModelIsAvailable(try makeScreenshot(text: expectedText), language: language)
         XCTAssertLessThanOrEqual(characterErrorRate(expectedText, result.text), 0.10,
                                   "Synthetic fixture CER exceeded 10%: got \(result.text.debugDescription).")
         XCTAssertFalse(result.previewJPEG.isEmpty)
@@ -28,7 +28,10 @@ final class ScreenTextOCRAccuracyTests: XCTestCase {
             throw XCTSkip("Vision does not expose \(language) on this macOS version.")
         }
 
-        let result = try ScreenshotOCR.recognize(try makeScreenshot(exifOrientation: 6), language: language)
+        let result = try recognizeWhenVisionModelIsAvailable(
+            try makeScreenshot(text: expectedText, exifOrientation: 6),
+            language: language
+        )
         let previewSource = try XCTUnwrap(CGImageSourceCreateWithData(result.previewJPEG as CFData, nil))
         let preview = try XCTUnwrap(CGImageSourceCreateImageAtIndex(previewSource, 0, nil))
 
@@ -37,11 +40,68 @@ final class ScreenTextOCRAccuracyTests: XCTestCase {
                                   "EXIF-oriented fixture CER exceeded 10%: got \(result.text.debugDescription).")
     }
 
+    func testLanguageMenuUsesAvailableVisionIdentifiers() throws {
+        let supported = try ScreenshotOCR.supportedRecognitionLanguages()
+        let options = ScreenTextLanguages.available(from: supported)
+        let supportedSet = Set(supported)
+
+        XCTAssertTrue(options.contains { $0.identifier == "en-US" })
+        XCTAssertTrue(options.allSatisfy { supportedSet.contains($0.identifier) })
+        XCTAssertEqual(
+            ScreenTextLanguages.choices.first { $0.title == "Vietnamese" }?.identifier,
+            "vi-VT"
+        )
+        XCTAssertFalse(ScreenTextLanguages.choices.contains { $0.identifier == "vi-VN" })
+        print("ScreenText menu locales available on this macOS: " + options.map(\.identifier).joined(separator: ", "))
+        let unavailable = ScreenTextLanguages.choices
+            .filter { !supportedSet.contains($0.identifier) }
+            .map(\.identifier)
+        print("ScreenText menu locales unavailable on this macOS: " + unavailable.joined(separator: ", "))
+    }
+
+    func testSyntheticScreenshotsMeetCharacterErrorBoundForAvailableMenuLocales() throws {
+        let fixtures = [
+            "en-US": "ORDER 4821 PAID",
+            "vi-VT": "HÓA ĐƠN SỐ 4821",
+            "ja-JP": "注文番号 4821 支払済",
+            "zh-Hans": "订单编号 4821 已付款",
+            "fr-FR": "RÉSUMÉ DE COMMANDE 4821",
+            "de-DE": "BESTELLUNG NUMMER 4821",
+            "es-ES": "PEDIDO PAGADO 4821"
+        ]
+        let supported = try ScreenshotOCR.supportedRecognitionLanguages()
+        let options = ScreenTextLanguages.available(from: supported)
+        XCTAssertTrue(options.contains { $0.identifier == "en-US" })
+        XCTAssertTrue(options.allSatisfy { fixtures[$0.identifier] != nil })
+
+        for option in options {
+            let expected = try XCTUnwrap(fixtures[option.identifier])
+            let result = try recognizeWhenVisionModelIsAvailable(
+                makeScreenshot(text: expected),
+                language: option.identifier
+            )
+            let errorRate = characterErrorRate(expected, result.text)
+            print(String(format: "ScreenText OCR CER %@ %.3f: %@", option.identifier as NSString, errorRate, result.text as NSString))
+            XCTAssertLessThanOrEqual(
+                errorRate,
+                0.10,
+                "\(option.identifier) synthetic fixture CER exceeded 10%: \(result.text.debugDescription)"
+            )
+        }
+    }
+
     func testUnsupportedLanguageIsRejectedBeforeRecognition() throws {
-        let screenshot = try makeScreenshot()
+        let screenshot = try makeScreenshot(text: expectedText)
         XCTAssertThrowsError(try ScreenshotOCR.recognize(screenshot, language: "zz-ZZ")) { error in
             XCTAssertTrue(error.localizedDescription.contains("Language unavailable"), error.localizedDescription)
         }
+    }
+
+    func testVisionFailureCopyIsLocalAndActionable() {
+        XCTAssertEqual(
+            ScreenTextRecognitionError.unavailable.localizedDescription,
+            "Vision could not complete local text recognition. Your source image is unchanged; try again or choose Auto."
+        )
     }
 
     func testMalformedInputIsRejectedByRecognition() {
@@ -53,7 +113,19 @@ final class ScreenTextOCRAccuracyTests: XCTestCase {
         XCTAssertEqual(characterErrorRate(" AB   CD\n", "AB CD"), 0, accuracy: 0.0001)
     }
 
-    private func makeScreenshot(exifOrientation: Int? = nil) throws -> Data {
+    private func recognizeWhenVisionModelIsAvailable(_ bytes: Data, language: String) throws -> OCRPayload {
+        do {
+            return try ScreenshotOCR.recognize(bytes, language: language)
+        } catch let error as ScreenTextRecognitionError {
+            #if SCREEN_TEXT_ALLOW_VISION_MODEL_SKIP
+            throw XCTSkip("Vision's local recognition model is unavailable on this host; OCR accuracy is unverified.")
+            #else
+            throw error
+            #endif
+        }
+    }
+
+    private func makeScreenshot(text: String, exifOrientation: Int? = nil) throws -> Data {
         let uprightWidth = 1400
         let uprightHeight = 320
         let storageWidth = exifOrientation == 6 ? uprightHeight : uprightWidth
@@ -80,7 +152,7 @@ final class ScreenTextOCRAccuracyTests: XCTestCase {
             NSAttributedString.Key(rawValue: kCTFontAttributeName as String): font,
             NSAttributedString.Key(rawValue: kCTForegroundColorAttributeName as String): CGColor(gray: 0.02, alpha: 1)
         ]
-        let line = CTLineCreateWithAttributedString(NSAttributedString(string: expectedText, attributes: attributes))
+        let line = CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: attributes))
         let bounds = CTLineGetBoundsWithOptions(line, [])
         context.textPosition = CGPoint(
             x: (CGFloat(uprightWidth) - bounds.width) / 2 - bounds.minX,
