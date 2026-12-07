@@ -2,6 +2,15 @@
 
 A private studio for native, local-first professional Mac applications. Our business is solving expensive, recurring problems for small audiences—not shipping generic AI wrappers.
 
+## Strategy
+
+Start with [strategy/](strategy/README.md). [STRATEGY.md](strategy/STRATEGY.md) is the operating doctrine: professional Mac tools for independent professionals and boutique agencies, demand before invention, profitable first purchase. [LEDGER.md](strategy/LEDGER.md) ranks 30 researched niches; [evidence.json](strategy/evidence.json) records real paid commitments and experiments. Nothing is built for launch until a niche passes the production gate: rubric score ≥ 70 and three independent paying customers for the same job.
+
+```sh
+python3 scripts/strategy.py check
+python3 scripts/strategy.py economics --price 29.99 --cpc 0.60 --cvr 0.04
+```
+
 ## Quick start
 
 Requirements: Apple Silicon Mac (Intel support is per product), latest stable Xcode compatible with your Mac, Python 3, and XcodeGen (`brew install xcodegen`). The compatibility baseline is macOS 15 and Swift 6 language mode, not a claim about the latest SDK version.
@@ -39,6 +48,8 @@ See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [distrib
 Read the [research playbook](docs/research/MAC-APP-EXCELLENCE-2026-12-06.md), [execution roadmap](docs/EXCELLENCE-ROADMAP.md), and [hard release gates](docs/RELEASE-GATES.md). Each app records actual evidence in RELEASE-EVIDENCE.md. Research is not implementation or a commercial release approval.
 
 ## $9.99 lifetime utility track
+
+Parked by [decision 0001](strategy/decisions/0001-adopt-strategy-v1-1.md) (proposed). At $9.99 a paid-acquired customer loses money (strategy §8), and general consumers are the lowest-priority segment. The apps remain engineering IP; their engines may be reused for a shortlisted professional niche.
 
 See [market research and ranked opportunities](docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md) and [implementation status](docs/LIFETIME-UTILITY-PORTFOLIO.md). These ten separate engineering previews complement the original four professional products; they are not approved for sale. Build with the existing `scripts/foundry.py build <Name>` command. WorkspaceFlow requires separate direct-distribution and Accessibility review; QuietWeb requires a signed Safari extension.
 

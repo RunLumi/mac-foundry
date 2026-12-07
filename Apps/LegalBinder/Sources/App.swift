@@ -4,118 +4,108 @@ import FoundryUI
 import FoundryDocuments
 
 @main struct LegalBinderApp: App {
+    @State private var model = BinderModel()
+
     var body: some Scene {
-        WindowGroup { BinderWorkspace().frame(minWidth: 800, minHeight: 520) }
+        Window("Legal Binder", id: "case-desk") {
+            CaseDesk(model: model).frame(minWidth: 800, minHeight: 560)
+        }
+        .defaultSize(width: 1200, height: 780)
+        .commands { BinderCommands(model: model) }
         Window("Visual Masking Lab", id: "mask-lab") { MaskWorkspace().frame(minWidth: 800, minHeight: 650) }
     }
 }
-struct BinderWorkspace: View {
+
+struct BinderCommands: Commands {
+    let model: BinderModel
+    @FocusedValue(\.addExhibits) private var addExhibits
+
+    var body: some Commands {
+        CommandGroup(after: .newItem) {
+            Button("Add Exhibits…") { addExhibits?() }.keyboardShortcut("o")
+        }
+        CommandMenu("Binder") {
+            Button("Move Exhibit Up") { model.moveSelected(by: -1) }
+                .keyboardShortcut(.upArrow, modifiers: [.command, .option]).disabled(model.busy)
+            Button("Move Exhibit Down") { model.moveSelected(by: 1) }
+                .keyboardShortcut(.downArrow, modifiers: [.command, .option]).disabled(model.busy)
+            Divider()
+            Button("Scan Text") { model.scan() }.keyboardShortcut("r").disabled(model.busy || model.exhibits.isEmpty)
+            Button("Next Finding") { model.step(finding: 1) }.keyboardShortcut("]").disabled(model.findings.isEmpty)
+            Button("Previous Finding") { model.step(finding: -1) }.keyboardShortcut("[").disabled(model.findings.isEmpty)
+            Divider()
+            Button("Build Exhibit PDF…") { model.build() }.keyboardShortcut("b").disabled(!model.canBuild)
+        }
+    }
+}
+
+struct AddExhibitsKey: FocusedValueKey { typealias Value = () -> Void }
+extension FocusedValues {
+    var addExhibits: (() -> Void)? {
+        get { self[AddExhibitsKey.self] }
+        set { self[AddExhibitsKey.self] = newValue }
+    }
+}
+
+/// The Case Desk: exhibit navigator → evidence canvas → review ledger and export plan.
+struct CaseDesk: View {
+    @Bindable var model: BinderModel
     @Environment(\.openWindow) private var openWindow
-    @State private var files: [URL] = []
-    @State private var scans: [ExhibitScan] = []
-    @State private var prefix = "EX-"
-    @State private var start = 1
     @State private var importing = false
-    @State private var exporting = false
-    @State private var report: ExportDocument?
-    @State private var busy = false
-    @State private var reviewed = false
-    @State private var error: String?
-    @State private var work: Task<Void, Never>?
-    private let engine = ExhibitEngine()
+    @State private var showLedger = true
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("Legal Binder").font(.largeTitle.bold())
-            ProductNotice("Exhibit assembly only. Output is NOT redacted. Review every page before filing or disclosure.")
-            HStack {
-                Button("Add PDFs", systemImage: "folder.badge.plus") { importing = true }.disabled(busy)
-                Button("Visual masking lab", systemImage: "eye.slash") { openWindow(id: "mask-lab") }
-                Button("Clear") { files = []; invalidate() }.disabled(busy || files.isEmpty)
-                Spacer()
-                Button("Scan text") { runScan() }.disabled(busy || files.isEmpty)
-                if busy { Button("Cancel") { work?.cancel() } }
+        NavigationSplitView {
+            ExhibitNavigator(model: model).navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 340)
+        } detail: {
+            HSplitView {
+                EvidenceCanvas(model: model).frame(minWidth: 360)
+                if showLedger { ReviewLedger(model: model).frame(minWidth: 280, idealWidth: 310, maxWidth: 380) }
             }
-            if files.isEmpty {
-                ContentUnavailableView("Create an exhibit binder", systemImage: "books.vertical", description: Text("Add PDFs, set their order and review possible sensitive content."))
-                    .frame(maxHeight: .infinity)
-            } else {
-                List {
-                    ForEach(Array(files.enumerated()), id: \.offset) { index, url in
-                        HStack {
-                            Text(String(index + 1)).monospacedDigit().foregroundStyle(.secondary)
-                            VStack(alignment: .leading) {
-                                Text(url.lastPathComponent).lineLimit(1)
-                                if scans.indices.contains(index) {
-                                    let scan = scans[index]
-                                    Text("\(scan.pages) pages • possible identifiers: \(scan.possibleSensitivePages.map(String.init).joined(separator: ", ")) • no text: \(scan.noTextPages.map(String.init).joined(separator: ", "))")
-                                        .font(.caption).foregroundStyle(.secondary)
-                                }
-                            }
-                            Spacer()
-                            Button("Up", systemImage: "chevron.up") {
-                                files.swapAt(index, index - 1); invalidate()
-                            }.labelStyle(.iconOnly).disabled(index == 0 || busy)
-                            Button("Down", systemImage: "chevron.down") {
-                                files.swapAt(index, index + 1); invalidate()
-                            }.labelStyle(.iconOnly).disabled(index == files.count - 1 || busy)
-                            Button("Remove", systemImage: "minus.circle") {
-                                files.remove(at: index); invalidate()
-                            }.labelStyle(.iconOnly).disabled(busy)
-                        }
-                    }
-                }
-            }
-            if busy { ProgressView("Processing locally…") }
-            HStack {
-                Text("Bates prefix")
-                TextField("Prefix", text: $prefix).frame(width: 110)
-                Text("Start")
-                TextField("Start", value: $start, format: .number).frame(width: 100)
-                Spacer()
-                Text("\(scans.reduce(0) { $0 + $1.pages }) scanned pages").foregroundStyle(.secondary)
-            }.disabled(busy)
-            Toggle("I understand text flags are incomplete, scanned pages need OCR, and output is not redacted.", isOn: $reviewed)
-                .disabled(busy || scans.isEmpty)
-            HStack {
-                ProductNotice("Page graphics are reconstructed; interactive forms, annotations, signatures and links may be lost.")
-                Spacer()
-                Button("Build exhibit PDF", systemImage: "doc.on.doc") { build() }
-                    .buttonStyle(.borderedProminent).disabled(busy || !reviewed || scans.isEmpty)
-            }
-        }.padding(22)
+        }
+        .navigationTitle(model.exhibits.isEmpty ? "Legal Binder" : "Legal Binder — \(model.exhibits.count) exhibits")
+        .toolbar { toolbar }
+        .focusedSceneValue(\.addExhibits) { importing = true }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.pdf], allowsMultipleSelection: true) { result in
-            do { files += try result.get(); invalidate() } catch { self.error = error.localizedDescription }
+            do { model.add(try result.get()) } catch { model.error = error.localizedDescription }
         }
-        .fileExporter(isPresented: $exporting, document: report, contentType: .pdf, defaultFilename: "Exhibit-Binder-UNREDACTED") { result in
-            if case .failure(let failure) = result { error = failure.localizedDescription }
-            report = nil
+        .fileExporter(isPresented: $model.exporting, document: model.output, contentType: .pdf,
+                      defaultFilename: "\(model.prefix) Exhibit Binder - UNREDACTED") { result in
+            if case .failure(let failure) = result { model.error = failure.localizedDescription }
+            model.invalidateOutput()
         }
-        .alert("Legal Binder", isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {
-            Button("OK") { error = nil }
-        } message: { Text(error ?? "") }
-        .onDisappear { work?.cancel() }
+        .alert("Legal Binder", isPresented: Binding(get: { model.error != nil }, set: { if !$0 { model.error = nil } })) {
+            Button("OK") { model.error = nil }
+        } message: { Text(model.error ?? "") }
+        #if DEBUG
+        .task { loadDemoIfRequested() }
+        #endif
     }
-    private func invalidate() { scans = []; reviewed = false; report = nil }
-    private func runScan() {
-        invalidate(); busy = true
-        let input = files
-        work = Task {
-            defer { busy = false }
-            do { scans = try await engine.scan(input) }
-            catch is CancellationError {} catch { self.error = error.localizedDescription }
-        }
+
+    #if DEBUG
+    /// `FOUNDRY_DEMO_INPUT=<folder of PDFs>` loads and scans the synthetic demo set (Debug builds only).
+    private func loadDemoIfRequested() {
+        DebugSnapshot.scheduleIfRequested(after: .seconds(4))
+        guard let dir = ProcessInfo.processInfo.environment["FOUNDRY_DEMO_INPUT"],
+              let names = try? FileManager.default.contentsOfDirectory(atPath: dir) else { return }
+        model.add(names.filter { $0.hasSuffix(".pdf") && !$0.contains("Binder") }.sorted()
+            .map { URL(fileURLWithPath: dir).appendingPathComponent($0) })
+        model.prefix = "SMITH"
+        model.scan()
     }
-    private func build() {
-        busy = true
-        let input = files, p = prefix, n = start
-        work = Task {
-            defer { busy = false }
-            do {
-                report = ExportDocument(data: try await engine.build(input, prefix: p, start: n))
-                try Task.checkCancellation()
-                exporting = true
-            } catch is CancellationError {} catch { self.error = error.localizedDescription }
+    #endif
+
+    @ToolbarContentBuilder private var toolbar: some ToolbarContent {
+        ToolbarItemGroup {
+            Button("Add Exhibits", systemImage: "folder.badge.plus") { importing = true }.disabled(model.busy)
+            Button("Scan Text", systemImage: "text.magnifyingglass") { model.scan() }
+                .disabled(model.busy || model.exhibits.isEmpty)
+            if model.busy {
+                ProgressView().controlSize(.small)
+                Button("Cancel", systemImage: "xmark.circle") { model.cancel() }
+            }
+            Button("Visual Masking Lab", systemImage: "eye.slash") { openWindow(id: "mask-lab") }
+            Toggle(isOn: $showLedger) { Label("Review Ledger", systemImage: "sidebar.trailing") }
         }
     }
 }

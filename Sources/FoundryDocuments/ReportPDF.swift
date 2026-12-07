@@ -25,6 +25,12 @@ enum PDFDrawing {
         context.textPosition = point
         CTLineDraw(line, context)
     }
+    static func width(_ text: String, size: CGFloat) -> CGFloat {
+        let font = CTFontCreateWithName("Helvetica" as CFString, size, nil)
+        let attributes = [kCTFontAttributeName: font] as CFDictionary
+        let line = CTLineCreateWithAttributedString(CFAttributedStringCreate(nil, text as CFString, attributes))
+        return CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil))
+    }
     static func consumer(_ data: NSMutableData) throws -> CGDataConsumer {
         guard let consumer = CGDataConsumer(data: data as CFMutableData) else { throw ReportError.cannotCreate }
         return consumer

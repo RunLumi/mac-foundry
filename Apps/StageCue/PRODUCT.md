@@ -3,10 +3,10 @@
 Status: engineering preview; not released, paid or clinically/legal validated.
 
 Buyer: Live event AV operators.
-Price: US $9.99 lifetime hypothesis, matching the portfolio brief. Test buyer commitment and support cost before launch; no payment collection is configured.
+Price: proposed for parking outside the initial wedge (decision 0001 §B, pending founder confirmation); any future price follows strategy §7.
 
 ## Implemented scope
-CSV run of show, operator controls, selected-cue reordering and a dedicated confidence-monitor window. The countdown uses a monotonic clock and pauses/resumes without wall-clock drift.
+CSV run of show, operator controls, selected-cue reordering and a monotonic countdown in a separate confidence-monitor window. External-display output remains a preview capability and is not verified.
 
 ## Validation
 Interview 10–20 qualified buyers; show the real app with synthetic inputs; ask for a paid pilot. Do not use real sensitive files before security review. Require five independent paid commitments or reframe the wedge. See RELEASE.md for feature gates.

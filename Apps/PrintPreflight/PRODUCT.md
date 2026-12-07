@@ -3,7 +3,7 @@
 Status: engineering preview; not released, paid or clinically/legal validated.
 
 Buyer: Print shops and packaging designers.
-Price: US $9.99 lifetime hypothesis, matching the portfolio brief. Test buyer commitment and support cost before launch; no payment collection is configured.
+Price: Specialist Core one-time hypothesis ($49.99–99.99), test rather than assume. Subscription only for maintained, recurring checks (strategy §9).
 
 ## Implemented scope
 Batch PDF geometry checks and client review report. Not a PDF/X validator.

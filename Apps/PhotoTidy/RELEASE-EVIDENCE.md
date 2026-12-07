@@ -185,6 +185,12 @@ Build log: /private/tmp/mac-foundry-phototidy-trash-run/PhotoTidy-build-committe
 
 This validates the cleanup service and system Trash API for synthetic data. It does not validate the confirmation/cancel interface, Finder's Restore UI, a signed sandbox build, accessibility, or any release gate. G01–G15 remain unknown.
 
+## Image classification regression — source `4e56314` (2026-12-08)
+
+The exact merged PR source `f3f9400` exposed a shared image-type bug: on this host, `UTType(filenameExtension:)` produced a dynamic type without image conformance, so visual similarity and exact-duplicate scans filtered out images. Both paths now validate image data through ImageIO. Synthetic fixtures write valid PNGs and reject corrupt files named `.png`.
+
+On Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), Swift 6.4.2, source `4e56314db4186827ff2d60afadfab587ec98807a` passed 38 shared tests and unsigned Debug builds for all 15 app targets. This is synthetic test/compile evidence only and does not replace the separate actual Trash/restore test above or verify real-image precision/recall. No signed app, upload or submission is recorded.
+
 ## App Store provisioning profile — 2026-12-07
 
 - App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.phototidy`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. Profile backup is stored locally at `key-backup/profiles/com.runlumi.phototidy.provisionprofile` with owner-only permissions; the folder is Git-ignored.
