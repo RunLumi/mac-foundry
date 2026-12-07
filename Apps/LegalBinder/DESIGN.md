@@ -28,4 +28,4 @@ Commands: Add Exhibits, Move Up/Down, Find, Next/Previous Finding, Export Plan, 
 
 **Acceptance:** synthetic multi-file cases with missing, duplicate, rotated, locked and scanned pages; expected order/Bates continuity/bookmarks; original hashes unchanged; cancellation and recovery; explicit unredacted export state; keyboard-only reordering and review. For masking, adversarial fixtures must test hidden objects, transforms, pixel coverage, original-text removal, metadata and independent reinspection. Do not ship secure-redaction claims until domain and security review. No real client evidence during preview testing.
 
-**Implementation status:** design target; feature presence and secure export require separate verification.
+**Implementation status (2026-12-08):** navigator, evidence canvas, page-linked review ledger and export plan are implemented (see RELEASE-EVIDENCE.md for what was and was not verified). Not yet built: in-canvas search, finding dispositions beyond reviewed/unreviewed, and keyboard-only review tests. Secure export still needs separate verification.

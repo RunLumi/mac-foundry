@@ -31,12 +31,26 @@ public enum ExhibitLabel {
     }
 }
 
+/// Letters (A, B … AA) are common for one side, numbers (1, 2, 3) for the other.
+public enum ExhibitLabelStyle: String, Sendable, Equatable, CaseIterable, Identifiable {
+    case letters, numbers
+    public var id: String { rawValue }
+    public func label(_ index: Int) -> String {
+        switch self {
+        case .letters: ExhibitLabel.letters(index)
+        case .numbers: String(index + 1)
+        }
+    }
+}
+
 public struct BinderOptions: Sendable, Equatable {
     public var labelExhibits: Bool
     public var includeIndex: Bool
-    public init(labelExhibits: Bool = true, includeIndex: Bool = true) {
+    public var labelStyle: ExhibitLabelStyle
+    public init(labelExhibits: Bool = true, includeIndex: Bool = true, labelStyle: ExhibitLabelStyle = .letters) {
         self.labelExhibits = labelExhibits
         self.includeIndex = includeIndex
+        self.labelStyle = labelStyle
     }
 }
 
@@ -52,11 +66,12 @@ public struct ExhibitRange: Sendable, Equatable {
         BatesNumber.format(prefix: prefix, number: firstNumber) + " – " + BatesNumber.format(prefix: prefix, number: lastNumber)
     }
 
-    public static func plan(names: [String], pageCounts: [Int], start: Int) -> [ExhibitRange] {
+    public static func plan(names: [String], pageCounts: [Int], start: Int,
+                            style: ExhibitLabelStyle = .letters) -> [ExhibitRange] {
         var next = start
         return zip(names, pageCounts).enumerated().map { index, item in
             defer { next += item.1 }
-            return ExhibitRange(label: ExhibitLabel.letters(index), name: item.0, pages: item.1, firstNumber: next)
+            return ExhibitRange(label: style.label(index), name: item.0, pages: item.1, firstNumber: next)
         }
     }
 }
@@ -96,7 +111,7 @@ public actor ExhibitEngine {
         let total = scans.reduce(0) { $0 + $1.pages }
         guard total <= 500 else { throw ReportError.tooManyPages }
         let ranges = ExhibitRange.plan(names: urls.map { $0.deletingPathExtension().lastPathComponent },
-                                       pageCounts: scans.map(\.pages), start: start)
+                                       pageCounts: scans.map(\.pages), start: start, style: options.labelStyle)
         let buffer = NSMutableData()
         let consumer = try PDFDrawing.consumer(buffer)
         var defaultBox = CGRect(x: 0, y: 0, width: 612, height: 792)
