@@ -78,3 +78,5 @@ Commands, run from `Apps/PrivateScribe` unless noted:
 - `env TMPDIR=/private/tmp/mac-foundry-privatescribe-derived/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-privatescribe-derived/ModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-privatescribe-derived/ModuleCache swift test --disable-sandbox --manifest-cache=local --scratch-path /private/tmp/mac-foundry-privatescribe-results/shared-swift-scratch` (repository root)
 - `xcrun xcresulttool get test-results summary --path /private/tmp/mac-foundry-privatescribe-results/PrivateScribe-final2.xcresult`
 - `codesign --verify --deep --strict --verbose=2 /private/tmp/mac-foundry-privatescribe-derived/Build/Products/Debug/PrivateScribe.app`
+
+This is local engineering evidence only. The Xcode test host's empty Application Support directory is the only host-side artifact; it contains no audio. The app's behavior under microphone permission changes, actual recording interruption, real process restart and speech recognition is still unknown.
