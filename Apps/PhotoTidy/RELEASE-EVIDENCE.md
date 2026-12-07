@@ -133,3 +133,7 @@ The exact merged PR source `f3f9400` exposed a shared image-type bug: `UTType(fi
 On Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), Swift 6.4.2, `swift test` on source `4e56314db4186827ff2d60afadfab587ec98807a` passed all 38 shared tests: 17 FoundryCore XCTest, 14 FoundryDocuments tests and 7 FoundryCommerce tests. All 15 apps built unsigned in Debug from this source. Build logs and DerivedData are under `/private/tmp/mac-foundry-f3f9400-xcode-logs/` and `/private/tmp/mac-foundry-f3f9400-xcode-caches/`.
 
 This is synthetic unit-test and compile evidence only. PhotoTidy app-specific tests, native UI, real-image corpus precision/recall, signed runtime, accessibility and all G01–G15 gates remain unverified. No app was signed, uploaded or submitted.
+
+## Local App Store archive attempt — pending confirmation (2026-12-08)
+
+The active PhotoTidy profile matches `com.runlumi.phototidy`, its bundled certificate matches an installed Mac App Distribution identity, and its UUID is installed locally. The first archive command incorrectly applied the app profile to Swift package targets and failed before signing. A retry with a temporary app-target-only signing spec reached `codesign` using the expected identity and profile, then waited in macOS SecurityAgent. No archive or app signature is claimed until that process completes and the resulting artifact is verified. The local archive is under `/private/tmp`; it has not been uploaded or submitted.

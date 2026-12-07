@@ -218,3 +218,9 @@ Four read-only JWT probes using available local key files returned HTTP 401. No 
 - The 14 commercial ASC records remain `MAC_OS` 0.1.0 in `PREPARE_FOR_SUBMISSION` with no attached builds. English names, subtitles, descriptions, support and privacy URLs match local drafts. Keywords, promotional text, pricing, categories, screenshots, privacy/age declarations and review notes remain incomplete. Reference stays internal-only; WorkspaceFlow MAS eligibility is unresolved.
 - Release state: no commercial app is release-ready; applicable G01–G15 remain unknown. No app was submitted. The built-in browser inventory is empty, so portal UI work could not be performed; signing and listing operations used the API.
 - Next: complete exact-candidate product QA and required human/domain review, resolve listing decisions, and only then sign/upload candidates. Keep the PR draft and guarded upload path.
+
+### PhotoTidy signing attempt (2026-12-08 02:17 +07:00)
+
+- Read-only checks confirm the 14 installed MAC_APP_STORE profiles match all 14 bundle IDs and each profile certificate matches an installed app-signing identity. The installer identity also verifies the synthetic `.pkg` signature.
+- PhotoTidy's first archive attempt failed because a command-line profile was applied to Swift package targets. A temporary XcodeGen spec then restricted manual signing settings to the PhotoTidy app target. Xcode reached `codesign` with the expected app identity/profile but is waiting in macOS SecurityAgent; no archive/signature pass is established.
+- Required action-time approval for Xcode to use the private key is pending. No keychain prompt could be inspected through the current CUA surface. No app was uploaded or submitted; all G01–G15 remain unknown.
