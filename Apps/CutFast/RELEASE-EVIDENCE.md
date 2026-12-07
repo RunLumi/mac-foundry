@@ -71,4 +71,36 @@ Synthetic media cases create a four-second H.264 MOV with a WAV tone, request th
 
 Full Swift package tests passed 34/34. `xcodebuild test` result bundle: `/private/tmp/mac-foundry-cutfast-tests-all.xcresult`; log: `/private/tmp/mac-foundry-cutfast-xcodebuild-all.log`. Separate Debug `xcodebuild build` passed; log: `/private/tmp/mac-foundry-cutfast-build-final.log`. Strict ad-hoc app signature verification passed. Main executable SHA-256: `686a6f801cfccfc6fb32ba43e814a2dd45f26c0b153c4ec705ed371a0a5208ee`. Test executable SHA-256: `abfe5031383e1619789370ecda3c2aa0b8a4dcdacf8da7acdc8a211e86c61b29`. Artifacts are under `/private/tmp/mac-foundry-cutfast-derived/Build/Products/Debug/`.
 
+Commands (temporary XcodeGen spec used absolute local package and entitlement paths):
+
+```sh
+xcodegen generate --spec /private/tmp/mac-foundry-cutfast-project.yml \
+  --project /private/tmp/mac-foundry-cutfast-project \
+  --project-root /private/tmp/mac-foundry-evidence-clean/Apps/CutFast
+
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-cutfast-module-cache \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-cutfast-module-cache \
+xcodebuild test -project /private/tmp/mac-foundry-cutfast-project/CutFast.xcodeproj \
+  -scheme CutFast -destination 'platform=macOS,arch=arm64' \
+  -derivedDataPath /private/tmp/mac-foundry-cutfast-derived \
+  -resultBundlePath /private/tmp/mac-foundry-cutfast-tests-all.xcresult \
+  -packageCachePath /private/tmp/mac-foundry-cutfast-package-cache \
+  -clonedSourcePackagesDirPath /private/tmp/mac-foundry-cutfast-source-packages \
+  -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-cutfast-module-cache \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-cutfast-module-cache \
+xcodebuild build -project /private/tmp/mac-foundry-cutfast-project/CutFast.xcodeproj \
+  -scheme CutFast -configuration Debug -destination 'platform=macOS,arch=arm64' \
+  -derivedDataPath /private/tmp/mac-foundry-cutfast-derived \
+  -packageCachePath /private/tmp/mac-foundry-cutfast-package-cache \
+  -clonedSourcePackagesDirPath /private/tmp/mac-foundry-cutfast-source-packages \
+  CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-cutfast-module-cache \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-cutfast-module-cache \
+swift test --disable-sandbox --manifest-cache=local \
+  --scratch-path /private/tmp/mac-foundry-cutfast-swift-scratch-final
+```
+
 The fixture uses synthetic H.264/audio only. No real-media codec matrix, keyframe behavior across inputs, listening/visual fidelity, signed sandbox flow, force-quit recovery or native accessibility review is established. The product still disclaims frame-accurate cuts; applicable release gates remain unknown.
