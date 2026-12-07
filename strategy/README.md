@@ -50,4 +50,5 @@ These are founder actions. Agents prepare materials but never send offers or tak
 1. Check Keyword Planner for the keyword phrases listed under the three briefed niches. Record bids and volumes as an `acquisition` experiment in `evidence.json`.
 2. Walk the [Bates demo](validation/bates-exhibit-binder.md#demo) by hand in the built Legal Binder app. The engine is ready: exhibit stamps, index page and working bookmarks are tested, and the synthetic 12-exhibit set and expected binder generate with one command. A hand walkthrough of the app UI has not been done.
 3. Hold 10–20 qualified conversations across the three niches using the [validation kit](validation/README.md). Make the paid founding offer in each one.
-4. Record every commitment and every failed offer. Rerun `ledger --write`. The first niche with three independent paid commitments becomes the one product in launch development.
+4. Publish the [Bates landing draft](validation/landing/bates/index.html) once its delivery date and checkout link are set, and send qualified prospects to it.
+5. Record every commitment and every failed offer. Rerun `ledger --write`. The first niche with three independent paid commitments becomes the one product in launch development.

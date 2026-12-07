@@ -58,7 +58,7 @@ Rules:
 
 ## 5. Landing page brief (one page per keyword cluster)
 
-Each page answers six questions (§10), in this order:
+Each page answers six questions (§10), in this order. The first worked example is the [Bates binder draft](landing/bates/index.html).
 
 1. What problem does this solve? (Use the buyer's words from step 2.)
 2. Who is it for?

@@ -29,6 +29,10 @@ Economics at $79.99 (`python3 scripts/strategy.py economics --price 79.99`): con
 
 Engine-level evidence (tests, defect fixed, visual check) is in [Legal Binder RELEASE-EVIDENCE.md](../../Apps/LegalBinder/RELEASE-EVIDENCE.md#primary-workflow). Before a prospect sees it, walk steps 2–3 by hand in the built app once. That walkthrough has not been done yet.
 
+## Landing page (draft)
+
+[landing/bates/index.html](landing/bates/index.html) answers the six §10 questions using the real demo output. Its images were rendered from the synthetic binder, and it makes no testimonial, logo or court-compliance claim. It is not published. Before it goes live, the founder sets the delivery date and points the dashed `todo` checkout button at a compliant checkout, with a UTM per keyword cluster. Checked for overflow at 320, 375, 768, 1024, 1440 and 1920 px in headless Chrome. Not yet checked: Safari, Firefox, screen readers.
+
 ## Prospects (10–20)
 
 Sources to qualify, without bulk-scraping personal data:
