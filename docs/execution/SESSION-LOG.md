@@ -181,6 +181,13 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Next executable action: use the authorized Apple Ads account setup to create or retrieve a read-only API token/account ID; then measure candidate terms by country/period and keep absent top-K results unknown. If no access is supplied, leave keywords blank.
 - Handoff: no credentials were printed or written. The App Store Connect API key remains separate and is not an Apple Ads token.
 
+### 2026-12-08 00:28 +07:00 — STORE-METADATA-01 / exact listing match readback
+- Agent / owner: Codex lead.
+- Objective: verify the current English App Store copy against its local candidate draft before any listing update or submission.
+- Actual validation: for all 14 commercial apps, the App Store Connect en-US name, subtitle, and description exactly match the local STORE-LISTING.md draft; support and privacy URLs are present. Each has one 0.1.0 MAC_OS version in PREPARE_FOR_SUBMISSION with no attached build. Keywords and promotional text remain empty.
+- Result: no metadata was changed. The local names/descriptions are not approval for release; pricing, category, measured Apple Ads keywords, privacy/age declarations, screenshots, review notes and release gates remain open.
+- Next executable action: obtain Apple Ads read-only access for measured keywords; finish listing and policy review against the exact signed candidate build before any upload.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome
