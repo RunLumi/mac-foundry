@@ -63,3 +63,13 @@ This is compile and asset-catalog evidence only. No tests were rerun because app
 ## Latest hosted build/test validation — 2026-12-07
 
 Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404) on PR head `b6dcd3af002d67b593b15f4c56f0f7393cf98caf` passed shared package tests, the smoke build, all 15 app builds and the workflow's app-specific unit-test step. This app's target is included. This is compile and synthetic unit-test evidence only; it does not pass any product-specific hard release gate. Signed runtime, accessibility, privacy, recovery, domain assurance, localization, listing readiness and independent review remain open as applicable.
+
+## ZIP writer/extractor filename parity — source `dd4fe89a045c6fb20dab02a745d2ba2f7472768e` (2026-12-07)
+
+A shared filename validator now governs both ZIP creation and flat extraction: single-component UTF-8 names only, no leading-dot names, colon, control characters, path separators, names over 255 UTF-8 bytes, or case/Unicode-normalized collisions. ZIP creation preserves the accepted source spelling, while collision keys use the same NFC/case-folded comparison as extraction. A 255-byte filename round-trips; writer tests reject hidden names and the validator tests cover colon/control/path/length cases and NFC/NFD collisions.
+
+The full Swift package suite passed 34 tests with no failures (`FoundryCoreTests` 19, FoundryDocuments 8, FoundryUI 7). Command: `CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-utility-fixes-module-cache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-utility-fixes-module-cache swift test --disable-sandbox --manifest-cache=local --scratch-path /private/tmp/mac-foundry-utility-fixes-swift-scratch-2`. Log: `/private/tmp/mac-foundry-utility-fixes-swift-test-2.log`.
+
+On arm64 macOS 27.2.1 (26B131), Xcode 27.2 (27B52), the Debug ArchiveFlow app built with local ad-hoc signing. `codesign --verify --deep --strict` passed. Main executable SHA-256: `116ae43d7ae3000784c35c815be5f2cf7f29a9ccf84e537348560655aa86c4b7`. Artifact: `/private/tmp/mac-foundry-archiveflow-derived/Build/Products/Debug/ArchiveFlow.app/Contents/MacOS/ArchiveFlow`. Build log: `/private/tmp/mac-foundry-archiveflow-xcodebuild.log`.
+
+XcodeGen used a temporary spec based on `Apps/ArchiveFlow/project.yml` with absolute local package and entitlement paths; no project configuration changed. Existing `unzip -t`, external ZIP, CRC, traversal and metadata tests remain in the passing suite. This does not establish safety for every ZIP feature or archive bomb, nor does it pass any release gate. UI, accessibility, cancellation/runtime, signed distribution and visual review remain open.

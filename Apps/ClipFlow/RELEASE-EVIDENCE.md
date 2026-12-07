@@ -52,3 +52,13 @@ This is an unsigned build and raster review only. The real clipboard UI, memory-
 ## Latest hosted build/test validation — 2026-12-07
 
 Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404) on PR head `b6dcd3af002d67b593b15f4c56f0f7393cf98caf` passed shared package tests, the smoke build, all 15 app builds and the workflow's app-specific unit-test step. This app's target is included. This is compile and synthetic unit-test evidence only; it does not pass any product-specific hard release gate. Signed runtime, accessibility, privacy, recovery, domain assurance, localization, listing readiness and independent review remain open as applicable.
+
+## Failed copy-back recovery — source `dd4fe89a045c6fb20dab02a745d2ba2f7472768e` (2026-12-07)
+
+ClipFlow now declares the plain-text pasteboard type before writing and reads the result back before reporting success. If a write fails and the pasteboard change count shows no new owner, it attempts to restore the prior plain text. If another app changed ownership, ClipFlow leaves that newer clipboard untouched. This recovery covers plain text only; it does not snapshot arbitrary non-text pasteboard representations.
+
+The ad-hoc-signed ClipFlow Xcode test suite passed 7/7 with no skips on arm64 macOS 27.2.1 (26B131), Xcode 27.2 (27B52). The new deterministic tests cover a failed write with no ownership change and a concurrent new owner; the existing tests cover opt-in, deduplication, pause/clear and copy-back. Result bundle: `/private/tmp/mac-foundry-clipflow-tests-fixed.xcresult`; log: `/private/tmp/mac-foundry-clipflow-xcodebuild-fixed.log`.
+
+Main executable SHA-256: `7c4a1df67a60bc7bfb0ff4f51fe29fe01547afa84f121244d4343d5be8151ab0`. Test executable SHA-256: `a92bcdc2f523294be07192bad9b502a45f2b0c19fb39f07de48c24e74a32b54c`. Strict app and test-bundle code-signature checks passed with local ad-hoc signing only. Artifacts are under `/private/tmp/mac-foundry-clipflow-derived/Build/Products/Debug/`.
+
+The temporary XcodeGen project used absolute local package/entitlement paths and did not change repository project files. Apple documents `declareTypes` as preparing the new pasteboard types and `setString` as returning false when pasteboard ownership changes: [NSPasteboard `declareTypes`](https://developer.apple.com/documentation/appkit/nspasteboard/declaretypes%28_%3Aowner%3A%29), [NSPasteboard `setString`](https://developer.apple.com/documentation/appkit/nspasteboard/setstring%28_%3Afortype%3A%29). The suite uses a synthetic pasteboard adapter; it does not test actual system pasteboard contention, multi-format recovery, menu-bar visual/accessibility behavior, or privacy markers in live apps. All release gates remain unknown.
