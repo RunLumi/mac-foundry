@@ -12,6 +12,15 @@ public struct ZIPEntry: Sendable, Identifiable {
 /// Bounded ZIP32 preview, STORE/DEFLATE writer, and deliberately flat extraction.
 public enum StoredZIP {
     public static let maximumBytes = 64 * 1024 * 1024
+
+    /// Returns a collision key for the exact filename rules shared by writing and extraction.
+    static func canonicalFilenameKey(for name: String) -> String? {
+        guard !name.isEmpty, name != ".", name != "..", !name.hasPrefix("."),
+              !name.contains("/"), !name.contains("\\"), !name.contains(":"),
+              !name.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }),
+              let nameData = name.data(using: .utf8), nameData.count <= 255 else { return nil }
+        return name.precomposedStringWithCanonicalMapping.lowercased()
+    }
     public static func make(files: [URL]) throws -> Data {
         guard !files.isEmpty, files.count <= 500 else { throw UtilityError.invalid("Select 1–500 regular files.") }
         var zip = Data(), directory = Data()
@@ -20,9 +29,9 @@ public enum StoredZIP {
         for file in files {
             try Task.checkCancellation()
             let name = file.lastPathComponent
-            guard !name.isEmpty, name != ".", name != "..", !name.contains("/"), !name.contains("\\"),
-                !name.contains("\0"), names.insert(name.lowercased()).inserted,
-                let nameData = name.data(using: .utf8), nameData.count <= 1024 else {
+            guard let nameKey = canonicalFilenameKey(for: name),
+                  names.insert(nameKey).inserted,
+                  let nameData = name.data(using: .utf8) else {
                 throw UtilityError.invalid("Duplicate or unsupported filename: \(name)")
             }
             let data = try LocalFiles.withAccess(to: file) { url in
@@ -127,11 +136,8 @@ public enum StoredZIP {
             let nameLength = Int(bytes.u16(cursor + 28))
             let nameBytes = bytes.subdata(in: (cursor + 46)..<(cursor + 46 + nameLength))
             guard let name = String(data: nameBytes, encoding: .utf8),
-                  !name.isEmpty, name != ".", name != "..", !name.hasPrefix("."),
-                  !name.contains("/"), !name.contains("\\"), !name.contains(":"), !name.contains("\0"),
-                  !name.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }),
-                  nameBytes.count <= 255,
-                  names.insert(name.precomposedStringWithCanonicalMapping.lowercased()).inserted else {
+                  let nameKey = canonicalFilenameKey(for: name),
+                  names.insert(nameKey).inserted else {
                 throw bad("unsafe, nested, or duplicate filename.")
             }
             let flags = bytes.u16(cursor + 8)

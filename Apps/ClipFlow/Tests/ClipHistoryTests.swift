@@ -7,7 +7,11 @@ private final class MockClipPasteboard: ClipPasteboard {
     private(set) var typeNames: Set<String> = []
     private(set) var plainText: String?
     private(set) var copiedText: String?
-    var copySucceeds = true
+    private enum PendingWriteFailure {
+        case noOwnerChange
+        case concurrentWrite(String)
+    }
+    private var pendingWriteFailure: PendingWriteFailure?
 
     func externalWrite(_ text: String, types: Set<String> = ["public.utf8-plain-text"]) {
         plainText = text
@@ -15,14 +19,40 @@ private final class MockClipPasteboard: ClipPasteboard {
         changeCount += 1
     }
 
+    func prepareForStringWrite() -> Int {
+        plainText = nil
+        typeNames = []
+        changeCount += 1
+        return changeCount
+    }
+
     @discardableResult
-    func copy(_ text: String) -> Bool {
-        guard copySucceeds else { return false }
+    func setPlainText(_ text: String) -> Bool {
+        if let failure = pendingWriteFailure {
+            pendingWriteFailure = nil
+            if case .concurrentWrite(let replacement) = failure {
+                externalWrite(replacement)
+            }
+            return false
+        }
         copiedText = text
         plainText = text
         typeNames = ["public.utf8-plain-text"]
         changeCount += 1
         return true
+    }
+
+    @discardableResult
+    func copy(_ text: String) -> Bool {
+        ClipPasteboardCopy.replaceText(text, on: self)
+    }
+
+    func failNextWriteWithoutOwnershipChange() {
+        pendingWriteFailure = .noOwnerChange
+    }
+
+    func failNextWriteWithConcurrentText(_ text: String) {
+        pendingWriteFailure = .concurrentWrite(text)
     }
 }
 
@@ -105,6 +135,42 @@ final class ClipHistoryTests: XCTestCase {
         history.tick(at: start.advanced(by: .seconds(2)))
         XCTAssertEqual(history.clips.count, 1)
         XCTAssertEqual(history.clips.first?.id, item.id)
+    }
+
+    func testFailedCopyBackRestoresPreviousClipboardTextIfOwnershipIsUnchanged() throws {
+        let board = MockClipPasteboard()
+        let history = ClipHistory(pasteboard: board)
+        let start = ContinuousClock.now
+        history.startCapture(at: start)
+
+        board.externalWrite("recover this")
+        history.tick(at: start.advanced(by: .seconds(1)))
+        let item = try XCTUnwrap(history.clips.first)
+        board.externalWrite("previous clipboard")
+        board.failNextWriteWithoutOwnershipChange()
+
+        history.copyBack(item.id)
+
+        XCTAssertEqual(board.plainText, "previous clipboard")
+        XCTAssertEqual(history.status, "Could not copy this item back to the clipboard.")
+    }
+
+    func testFailedCopyBackDoesNotOverwriteConcurrentClipboardOwner() throws {
+        let board = MockClipPasteboard()
+        let history = ClipHistory(pasteboard: board)
+        let start = ContinuousClock.now
+        history.startCapture(at: start)
+
+        board.externalWrite("recover this")
+        history.tick(at: start.advanced(by: .seconds(1)))
+        let item = try XCTUnwrap(history.clips.first)
+        board.externalWrite("previous clipboard")
+        board.failNextWriteWithConcurrentText("new app clipboard")
+
+        history.copyBack(item.id)
+
+        XCTAssertEqual(board.plainText, "new app clipboard")
+        XCTAssertEqual(history.status, "Could not copy this item back to the clipboard.")
     }
 
     func testSearchAndPinnedFilterShareTheSameHistory() {

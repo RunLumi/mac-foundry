@@ -17,10 +17,31 @@ struct Clip: Identifiable, Equatable {
     }
 }
 
-@MainActor protocol ClipPasteboard: AnyObject {
+@MainActor protocol ClipPasteboardWriting: AnyObject {
     var changeCount: Int { get }
-    var typeNames: Set<String> { get }
     var plainText: String? { get }
+    func prepareForStringWrite() -> Int
+    @discardableResult func setPlainText(_ text: String) -> Bool
+}
+
+@MainActor enum ClipPasteboardCopy {
+    static func replaceText(_ text: String, on pasteboard: any ClipPasteboardWriting) -> Bool {
+        let previousText = pasteboard.plainText
+        let preparedChangeCount = pasteboard.prepareForStringWrite()
+        guard pasteboard.setPlainText(text) else {
+            // Don't overwrite a clipboard update from another app. If ownership did not
+            // change, restore the previous plain text after our failed write.
+            if pasteboard.changeCount == preparedChangeCount, let previousText {
+                _ = pasteboard.setPlainText(previousText)
+            }
+            return false
+        }
+        return pasteboard.plainText == text
+    }
+}
+
+@MainActor protocol ClipPasteboard: ClipPasteboardWriting {
+    var typeNames: Set<String> { get }
     @discardableResult func copy(_ text: String) -> Bool
 }
 
@@ -31,10 +52,18 @@ struct Clip: Identifiable, Equatable {
     var typeNames: Set<String> { Set((board.types ?? []).map(\.rawValue)) }
     var plainText: String? { board.string(forType: .string) }
 
+    func prepareForStringWrite() -> Int {
+        board.declareTypes([.string], owner: nil)
+    }
+
+    @discardableResult
+    func setPlainText(_ text: String) -> Bool {
+        board.setString(text, forType: .string)
+    }
+
     @discardableResult
     func copy(_ text: String) -> Bool {
-        board.clearContents()
-        return board.setString(text, forType: .string)
+        ClipPasteboardCopy.replaceText(text, on: self)
     }
 }
 

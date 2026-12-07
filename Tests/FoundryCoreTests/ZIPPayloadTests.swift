@@ -115,6 +115,40 @@ final class ZIPPayloadTests: XCTestCase {
         }
     }
 
+    func testWriterRejectsNamesItsExtractorWouldReject() throws {
+        let root = try temporaryFolder()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let hidden = root.appendingPathComponent(".hidden.txt")
+        try Data([1]).write(to: hidden)
+
+        XCTAssertThrowsError(try StoredZIP.make(files: [hidden]))
+    }
+
+    func testWriterAndExtractorShareFilenameLimitsAndCollisionKeys() throws {
+        XCTAssertNil(StoredZIP.canonicalFilenameKey(for: ".hidden.txt"))
+        XCTAssertNil(StoredZIP.canonicalFilenameKey(for: "drive:name.txt"))
+        XCTAssertNil(StoredZIP.canonicalFilenameKey(for: "line\nbreak.txt"))
+        XCTAssertNil(StoredZIP.canonicalFilenameKey(for: "nested/name.txt"))
+        XCTAssertNil(StoredZIP.canonicalFilenameKey(for: "nested\\name.txt"))
+        XCTAssertNil(StoredZIP.canonicalFilenameKey(for: String(repeating: "a", count: 256)))
+        XCTAssertEqual(
+            StoredZIP.canonicalFilenameKey(for: "é.txt"),
+            StoredZIP.canonicalFilenameKey(for: "e\u{301}.txt")
+        )
+
+        let root = try temporaryFolder()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let name = String(repeating: "a", count: 251) + ".txt"
+        let file = root.appendingPathComponent(name)
+        let content = Data("round trip".utf8)
+        try content.write(to: file)
+
+        let archive = try StoredZIP.make(files: [file])
+        let payload = try XCTUnwrap(StoredZIP.flatPayloads(in: archive).first)
+        XCTAssertEqual(payload.name, name)
+        XCTAssertEqual(payload.data, content)
+    }
+
     func testRejectsNamesThatCollideAfterCaseOrUnicodeNormalization() throws {
         let caseCollision = makeArchive([
             FixtureEntry(name: "A.txt", data: Data([1])),
