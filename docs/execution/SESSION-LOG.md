@@ -723,3 +723,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - The repository QA contract reserves native UI tests for a disposable QA user/Mac. This run did not launch test apps in the personal session. The clipboard general board remained untouched.
 - Current remote PR #5 head is `a8bc748`, open/draft with zero checks. The local branch at `256a5a88171beec67b43056fb00e4d2c2c049761` is 61 ahead and 2 behind, with only documentation commits pending.
 - Next: integrate the latest PR documentation and price-point notes locally, then continue with the next unblocked exact-candidate safety task.
+
+### 2026-12-08 04:55 +07:00 — Reconcile latest PR #5 handoff
+- `git fetch origin --prune` refreshed the isolated clone. GitHub readback shows PR #5 open/draft/clean at `a8bc74856c457d5078ced984ea38c01f8f614255`, with zero check runs and no statuses. The PR API base is `582578ecc9b0ba5b108245d955a4915a0245aab2`; fetched `origin/main` is `8e6677d79eed4b4743174c125a2749875ed21346`. They still differ.
+- Local `HEAD` before integration was `99efa0e3bf7d4e9f9664bbf54c1ba58852e48f90`. The remote adds only two docs commits. Conflict resolutions retain the newer local per-app evidence from source tree `256a5a88171beec67b43056fb00e4d2c2c049761`; no unmerged paths remain. `MERGE_HEAD` is `a8bc74856c457d5078ced984ea38c01f8f614255` pending the local merge commit.
+- The remote ASC note reports USA price points $0, $9.99, $49.99, $79.99 and $99.99 available for 15/15 records, with no schedules changed. It reports ArchiveFlow's manual/automatic price subresources returned 404, so the effective price is unknown. This task made no ASC request or mutation; founder price-policy input remains pending.
+- The local 15-target native overlay compile is on source `256a5a88171beec67b43056fb00e4d2c2c049761` and supersedes the remote source-`c340e26` overlay note. It compiled overlays only; no UI tests ran. No push, app release, production signing, upload or submission occurred.
+- Next: finish the local merge commit and verify ancestry/working-tree state, then continue an independently actionable app safety task without pushing PR #5.
