@@ -190,6 +190,174 @@ final class VideoPreviewLifecycleTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: displaced.appendingPathComponent("attempt-0.mp4")), Data("stale preview".utf8))
     }
 
+
+    func testActiveJobCleanupRemovesOnlyKnownRegularAttempts() throws {
+        let parent = try makeRoot()
+        defer { try? FileManager.default.removeItem(at: parent) }
+        let directory = try VideoPreviewLease.makeDirectory(in: parent)
+        try Data("attempt zero".utf8).write(to: directory.appendingPathComponent("attempt-0.mp4"))
+        try Data("attempt one".utf8).write(to: directory.appendingPathComponent("attempt-1.mp4"))
+
+        XCTAssertTrue(ShareReadyTempRecovery.removeActiveJob(directory: directory, in: parent))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: directory.path))
+    }
+
+    func testFailedAttemptCleanupResistsDirectorySwap() throws {
+        let fixture = try makeRoot()
+        defer { try? FileManager.default.removeItem(at: fixture) }
+        let parent = fixture.appendingPathComponent("scan", isDirectory: true)
+        let replacementParent = fixture.appendingPathComponent("replacement-source", isDirectory: true)
+        try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: false)
+        try FileManager.default.createDirectory(at: replacementParent, withIntermediateDirectories: false)
+
+        let id = UUID()
+        let processID = Int32(ProcessInfo.processInfo.processIdentifier)
+        let candidate = try VideoPreviewLease.makeDirectory(in: parent, id: id, processIdentifier: processID)
+        let candidateOutput = candidate.appendingPathComponent("attempt-0.mp4")
+        let candidateBytes = Data("original partial".utf8)
+        try candidateBytes.write(to: candidateOutput)
+
+        let replacement = try VideoPreviewLease.makeDirectory(in: replacementParent, id: id, processIdentifier: processID)
+        let replacementOutput = replacement.appendingPathComponent("attempt-0.mp4")
+        let replacementBytes = Data("replacement output".utf8)
+        try replacementBytes.write(to: replacementOutput)
+
+        let candidatePath = parent.appendingPathComponent("ShareReady-\(id.uuidString)", isDirectory: true)
+        let displaced = fixture.appendingPathComponent("displaced-attempt", isDirectory: true)
+        let removed = ShareReadyTempRecovery.removeAttempt(
+            directory: candidate,
+            fileURL: candidateOutput,
+            in: parent,
+            beforeDelete: { name in
+                XCTAssertEqual(name, candidatePath.lastPathComponent)
+                do {
+                    try FileManager.default.moveItem(at: candidate, to: displaced)
+                    try FileManager.default.moveItem(at: replacement, to: candidatePath)
+                } catch {
+                    XCTFail("Could not create deterministic attempt-directory swap: \(error)")
+                }
+            }
+        )
+
+        XCTAssertFalse(removed)
+        XCTAssertEqual(try Data(contentsOf: candidatePath.appendingPathComponent("attempt-0.mp4")), replacementBytes)
+        XCTAssertEqual(try Data(contentsOf: displaced.appendingPathComponent("attempt-0.mp4")), candidateBytes)
+    }
+
+    func testActiveJobCleanupResistsDirectorySwap() throws {
+        let fixture = try makeRoot()
+        defer { try? FileManager.default.removeItem(at: fixture) }
+        let parent = fixture.appendingPathComponent("scan", isDirectory: true)
+        let replacementParent = fixture.appendingPathComponent("replacement-source", isDirectory: true)
+        try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: false)
+        try FileManager.default.createDirectory(at: replacementParent, withIntermediateDirectories: false)
+
+        let id = UUID()
+        let processID = Int32(ProcessInfo.processInfo.processIdentifier)
+        let candidate = try VideoPreviewLease.makeDirectory(in: parent, id: id, processIdentifier: processID)
+        let candidateOutput = candidate.appendingPathComponent("attempt-0.mp4")
+        try Data("original preview".utf8).write(to: candidateOutput)
+
+        let replacement = try VideoPreviewLease.makeDirectory(in: replacementParent, id: id, processIdentifier: processID)
+        let replacementOutput = replacement.appendingPathComponent("attempt-0.mp4")
+        let replacementBytes = Data("replacement preview".utf8)
+        try replacementBytes.write(to: replacementOutput)
+
+        let candidatePath = parent.appendingPathComponent("ShareReady-\(id.uuidString)", isDirectory: true)
+        let displaced = fixture.appendingPathComponent("displaced-preview", isDirectory: true)
+        let removed = ShareReadyTempRecovery.removeActiveJob(
+            directory: candidate,
+            in: parent,
+            beforeDelete: { name in
+                XCTAssertEqual(name, candidatePath.lastPathComponent)
+                do {
+                    try FileManager.default.moveItem(at: candidate, to: displaced)
+                    try FileManager.default.moveItem(at: replacement, to: candidatePath)
+                } catch {
+                    XCTFail("Could not create deterministic preview-directory swap: \(error)")
+                }
+            }
+        )
+
+        XCTAssertFalse(removed)
+        XCTAssertEqual(try Data(contentsOf: candidatePath.appendingPathComponent("attempt-0.mp4")), replacementBytes)
+        XCTAssertEqual(try Data(contentsOf: displaced.appendingPathComponent("attempt-0.mp4")), Data("original preview".utf8))
+    }
+
+
+
+    func testAttemptCleanupRevalidatesDirectoryWhenOutputIsMissing() throws {
+        let fixture = try makeRoot()
+        defer { try? FileManager.default.removeItem(at: fixture) }
+        let parent = fixture.appendingPathComponent("scan", isDirectory: true)
+        let replacementParent = fixture.appendingPathComponent("replacement-source", isDirectory: true)
+        try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: false)
+        try FileManager.default.createDirectory(at: replacementParent, withIntermediateDirectories: false)
+
+        let id = UUID()
+        let processID = Int32(ProcessInfo.processInfo.processIdentifier)
+        let candidate = try VideoPreviewLease.makeDirectory(in: parent, id: id, processIdentifier: processID)
+        let missingOutput = candidate.appendingPathComponent("attempt-0.mp4")
+        let replacement = try VideoPreviewLease.makeDirectory(in: replacementParent, id: id, processIdentifier: processID)
+        let replacementOutput = replacement.appendingPathComponent("attempt-0.mp4")
+        let replacementBytes = Data("replacement output".utf8)
+        try replacementBytes.write(to: replacementOutput)
+
+        let candidatePath = parent.appendingPathComponent("ShareReady-\(id.uuidString)", isDirectory: true)
+        let displaced = fixture.appendingPathComponent("displaced-empty-job", isDirectory: true)
+        let removed = ShareReadyTempRecovery.removeAttempt(
+            directory: candidate,
+            fileURL: missingOutput,
+            in: parent,
+            beforeDelete: { name in
+                XCTAssertEqual(name, candidatePath.lastPathComponent)
+                do {
+                    try FileManager.default.moveItem(at: candidate, to: displaced)
+                    try FileManager.default.moveItem(at: replacement, to: candidatePath)
+                } catch {
+                    XCTFail("Could not create deterministic empty-job directory swap: \(error)")
+                }
+            }
+        )
+
+        XCTAssertFalse(removed)
+        XCTAssertEqual(try Data(contentsOf: candidatePath.appendingPathComponent("attempt-0.mp4")), replacementBytes)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: displaced.appendingPathComponent(ShareReadyTempRecovery.markerName).path))
+    }
+
+    func testActiveCleanupRejectsCopiedMarkerForReplacementDirectory() throws {
+        let parent = try makeRoot()
+        defer { try? FileManager.default.removeItem(at: parent) }
+
+        let id = UUID()
+        let original = try VideoPreviewLease.makeDirectory(in: parent, id: id)
+        let originalMarker = original.appendingPathComponent(ShareReadyTempRecovery.markerName)
+        try Data("original output".utf8).write(to: original.appendingPathComponent("attempt-0.mp4"))
+        let markerData = try Data(contentsOf: originalMarker)
+        let displaced = parent.appendingPathComponent("displaced-preview", isDirectory: true)
+        try FileManager.default.moveItem(at: original, to: displaced)
+
+        let replacement = parent.appendingPathComponent("ShareReady-\(id.uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(
+            at: replacement,
+            withIntermediateDirectories: false,
+            attributes: [.posixPermissions: 0o700]
+        )
+        let replacementMarker = replacement.appendingPathComponent(ShareReadyTempRecovery.markerName)
+        try markerData.write(to: replacementMarker)
+        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: replacementMarker.path)
+        let replacementOutput = replacement.appendingPathComponent("attempt-0.mp4")
+        let replacementBytes = Data("replacement output".utf8)
+        try replacementBytes.write(to: replacementOutput)
+
+        XCTAssertFalse(ShareReadyTempRecovery.removeActiveJob(directory: replacement, in: parent))
+        XCTAssertEqual(try Data(contentsOf: replacementOutput), replacementBytes)
+        XCTAssertEqual(
+            try Data(contentsOf: displaced.appendingPathComponent("attempt-0.mp4")),
+            Data("original output".utf8)
+        )
+    }
+
     private func makeRoot() throws -> URL {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(
             "ShareReadyRecoveryTests-\(UUID().uuidString)", isDirectory: true

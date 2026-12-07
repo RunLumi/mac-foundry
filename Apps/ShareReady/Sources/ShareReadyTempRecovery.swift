@@ -7,6 +7,8 @@ struct ShareReadyTempMarker: Codable, Equatable, Sendable {
     let jobID: UUID
     let processIdentifier: Int32
     let createdAt: Date
+    let directoryDevice: UInt64
+    let directoryInode: UInt64
 }
 
 /// Recovers only stale, marked ShareReady preview folders under the system temporary directory.
@@ -33,11 +35,22 @@ enum ShareReadyTempRecovery {
             withIntermediateDirectories: false,
             attributes: [.posixPermissions: 0o700]
         )
+        guard let directoryInfo = fileStatus(directory),
+              isOwnedDirectory(directoryInfo),
+              directoryInfo.st_mode & 0o777 == 0o700 else {
+            _ = removeDirectory(directory)
+            throw UtilityError.invalid("Could not establish a private preview folder.")
+        }
 
         let markerURL = directory.appendingPathComponent(markerName, isDirectory: false)
         do {
             let marker = ShareReadyTempMarker(
-                version: 1, jobID: id, processIdentifier: processIdentifier, createdAt: createdAt
+                version: 1,
+                jobID: id,
+                processIdentifier: processIdentifier,
+                createdAt: createdAt,
+                directoryDevice: UInt64(directoryInfo.st_dev),
+                directoryInode: UInt64(directoryInfo.st_ino)
             )
             let data = try JSONEncoder().encode(marker)
             try data.write(to: markerURL, options: .withoutOverwriting)
@@ -106,19 +119,29 @@ enum ShareReadyTempRecovery {
 
     /// Removes the one live preview owned by this process, through directory descriptors.
     static func removeLease(directory: URL, fileURL: URL) -> Bool {
-        let temporaryDirectory = FileManager.default.temporaryDirectory.resolvingSymlinksInPath().standardizedFileURL
-        let standardizedDirectory = directory.resolvingSymlinksInPath().standardizedFileURL
+        removeActiveJob(directory: directory, requiredOutput: fileURL)
+    }
+
+    /// Removes a failed attempt through its opened job directory, never by deleting a path recursively.
+    @discardableResult
+    static func removeAttempt(
+        directory: URL,
+        fileURL: URL,
+        in temporaryDirectory: URL = FileManager.default.temporaryDirectory,
+        beforeDelete: (String) -> Void = { _ in }
+    ) -> Bool {
+        let parent = temporaryDirectory.resolvingSymlinksInPath().standardizedFileURL
+        let standardizedDirectory = directory.standardizedFileURL
         let standardizedFile = fileURL.standardizedFileURL
-        guard standardizedDirectory.deletingLastPathComponent().path == temporaryDirectory.path,
+        guard standardizedDirectory.deletingLastPathComponent().path == parent.path,
               let id = jobID(from: standardizedDirectory.lastPathComponent),
               standardizedFile.deletingLastPathComponent().path == standardizedDirectory.path,
               allowedOutputNames(for: id).contains(standardizedFile.lastPathComponent),
               standardizedFile.lastPathComponent != markerName else { return false }
 
-        let parentDescriptor = openDirectory(temporaryDirectory)
+        let parentDescriptor = openDirectory(parent)
         guard parentDescriptor >= 0 else { return false }
         defer { _ = close(parentDescriptor) }
-
         let name = standardizedDirectory.lastPathComponent
         let jobDescriptor = openDirectory(named: name, relativeTo: parentDescriptor)
         guard jobDescriptor >= 0 else { return false }
@@ -130,22 +153,178 @@ enum ShareReadyTempRecovery {
               directoryInfo.st_mode & 0o777 == 0o700,
               directoryEntryMatches(name, parentDescriptor: parentDescriptor, openedInfo: directoryInfo),
               let entries = directoryEntries(in: jobDescriptor),
-              Set(entries) == Set([markerName, standardizedFile.lastPathComponent]),
+              entries.count <= 5,
+              Set(entries).count == entries.count,
+              entries.contains(markerName),
+              entries.allSatisfy(allowedOutputNames(for: id).contains),
               let marker = readMarker(in: jobDescriptor),
-              marker.version == 1,
-              marker.jobID == id,
-              marker.processIdentifier == Int32(ProcessInfo.processInfo.processIdentifier),
-              marker.createdAt <= Date(),
-              let outputInfo = fileStatus(at: standardizedFile.lastPathComponent, relativeTo: jobDescriptor),
-              isOwnedRegularFile(outputInfo) else { return false }
+              isActiveMarker(marker, for: id, directoryInfo: directoryInfo),
+              let markerInfo = fileStatus(at: markerName, relativeTo: jobDescriptor),
+              isOwnedRegularFile(markerInfo),
+              markerInfo.st_mode & 0o777 == 0o600 else { return false }
+
+        errno = 0
+        guard let outputInfo = fileStatus(at: standardizedFile.lastPathComponent, relativeTo: jobDescriptor) else {
+            let wasMissing = errno == ENOENT
+            beforeDelete(name)
+            guard wasMissing,
+                  directoryEntryMatches(name, parentDescriptor: parentDescriptor, openedInfo: directoryInfo),
+                  let currentMarker = readMarker(in: jobDescriptor),
+                  currentMarker == marker,
+                  isActiveMarker(currentMarker, for: id, directoryInfo: directoryInfo) else { return false }
+            return true
+        }
+        guard isOwnedRegularFile(outputInfo) else { return false }
+        beforeDelete(name)
+        guard directoryEntryMatches(name, parentDescriptor: parentDescriptor, openedInfo: directoryInfo),
+              let currentMarker = readMarker(in: jobDescriptor),
+              currentMarker == marker,
+              let currentOutputInfo = fileStatus(at: standardizedFile.lastPathComponent, relativeTo: jobDescriptor),
+              currentOutputInfo.st_dev == outputInfo.st_dev,
+              currentOutputInfo.st_ino == outputInfo.st_ino else { return false }
+        return unlinkAt(standardizedFile.lastPathComponent, relativeTo: jobDescriptor)
+    }
+
+    /// Confirms that the next export attempt still targets the active, marked job directory.
+    static func validateActiveJobDirectory(
+        _ directory: URL,
+        in temporaryDirectory: URL = FileManager.default.temporaryDirectory
+    ) -> Bool {
+        let parent = temporaryDirectory.resolvingSymlinksInPath().standardizedFileURL
+        let standardizedDirectory = directory.standardizedFileURL
+        guard standardizedDirectory.deletingLastPathComponent().path == parent.path,
+              let id = jobID(from: standardizedDirectory.lastPathComponent) else { return false }
+
+        let parentDescriptor = openDirectory(parent)
+        guard parentDescriptor >= 0 else { return false }
+        defer { _ = close(parentDescriptor) }
+        let name = standardizedDirectory.lastPathComponent
+        let jobDescriptor = openDirectory(named: name, relativeTo: parentDescriptor)
+        guard jobDescriptor >= 0 else { return false }
+        defer { _ = close(jobDescriptor) }
+
+        var directoryInfo = stat()
+        guard fstat(jobDescriptor, &directoryInfo) == 0,
+              isOwnedDirectory(directoryInfo),
+              directoryInfo.st_mode & 0o777 == 0o700,
+              directoryEntryMatches(name, parentDescriptor: parentDescriptor, openedInfo: directoryInfo),
+              let entries = directoryEntries(in: jobDescriptor),
+              entries.count <= 5,
+              Set(entries).count == entries.count,
+              entries.contains(markerName),
+              entries.allSatisfy(allowedOutputNames(for: id).contains),
+              let marker = readMarker(in: jobDescriptor),
+              isActiveMarker(marker, for: id, directoryInfo: directoryInfo),
+              let markerInfo = fileStatus(at: markerName, relativeTo: jobDescriptor),
+              isOwnedRegularFile(markerInfo),
+              markerInfo.st_mode & 0o777 == 0o600 else { return false }
+        for output in entries where output != markerName {
+            guard let info = fileStatus(at: output, relativeTo: jobDescriptor), isOwnedRegularFile(info) else {
+                return false
+            }
+        }
+        return directoryEntryMatches(name, parentDescriptor: parentDescriptor, openedInfo: directoryInfo) &&
+            directoryEntries(in: jobDescriptor)?.sorted() == entries.sorted() &&
+            readMarker(in: jobDescriptor) == marker
+    }
+
+    /// Removes a current job after a failed compression or when its preview lease closes.
+    /// A requested output limits lease removal to that one preview file.
+    @discardableResult
+    static func removeActiveJob(
+        directory: URL,
+        in temporaryDirectory: URL = FileManager.default.temporaryDirectory,
+        requiredOutput: URL? = nil,
+        beforeDelete: (String) -> Void = { _ in }
+    ) -> Bool {
+        let parent = temporaryDirectory.resolvingSymlinksInPath().standardizedFileURL
+        let standardizedDirectory = directory.standardizedFileURL
+        guard standardizedDirectory.deletingLastPathComponent().path == parent.path,
+              let id = jobID(from: standardizedDirectory.lastPathComponent) else { return false }
+
+        let requiredName: String?
+        if let requiredOutput {
+            let standardizedFile = requiredOutput.standardizedFileURL
+            guard standardizedFile.deletingLastPathComponent().path == standardizedDirectory.path,
+                  allowedOutputNames(for: id).contains(standardizedFile.lastPathComponent),
+                  standardizedFile.lastPathComponent != markerName else { return false }
+            requiredName = standardizedFile.lastPathComponent
+        } else {
+            requiredName = nil
+        }
+
+        let parentDescriptor = openDirectory(parent)
+        guard parentDescriptor >= 0 else { return false }
+        defer { _ = close(parentDescriptor) }
+        let name = standardizedDirectory.lastPathComponent
+        let jobDescriptor = openDirectory(named: name, relativeTo: parentDescriptor)
+        guard jobDescriptor >= 0 else { return false }
+        defer { _ = close(jobDescriptor) }
+
+        var directoryInfo = stat()
+        guard fstat(jobDescriptor, &directoryInfo) == 0,
+              isOwnedDirectory(directoryInfo),
+              directoryInfo.st_mode & 0o777 == 0o700,
+              directoryEntryMatches(name, parentDescriptor: parentDescriptor, openedInfo: directoryInfo),
+              let entries = directoryEntries(in: jobDescriptor),
+              entries.count <= 5,
+              Set(entries).count == entries.count,
+              entries.contains(markerName),
+              entries.allSatisfy(allowedOutputNames(for: id).contains),
+              let marker = readMarker(in: jobDescriptor),
+              isActiveMarker(marker, for: id, directoryInfo: directoryInfo),
+              let markerInfo = fileStatus(at: markerName, relativeTo: jobDescriptor),
+              isOwnedRegularFile(markerInfo),
+              markerInfo.st_mode & 0o777 == 0o600 else { return false }
+
+        let outputs = entries.filter { $0 != markerName }.sorted()
+        if let requiredName, outputs != [requiredName] { return false }
+        for output in outputs {
+            guard let info = fileStatus(at: output, relativeTo: jobDescriptor), isOwnedRegularFile(info) else {
+                return false
+            }
+        }
+
+        beforeDelete(name)
+
+        guard directoryEntryMatches(name, parentDescriptor: parentDescriptor, openedInfo: directoryInfo),
+              let currentEntries = directoryEntries(in: jobDescriptor),
+              currentEntries.sorted() == entries.sorted(),
+              let currentMarker = readMarker(in: jobDescriptor),
+              currentMarker == marker,
+              isActiveMarker(currentMarker, for: id, directoryInfo: directoryInfo),
+              fstat(jobDescriptor, &directoryInfo) == 0,
+              isOwnedDirectory(directoryInfo),
+              directoryInfo.st_mode & 0o777 == 0o700 else { return false }
+        for output in outputs {
+            guard let info = fileStatus(at: output, relativeTo: jobDescriptor), isOwnedRegularFile(info) else {
+                return false
+            }
+        }
+        guard let currentMarkerInfo = fileStatus(at: markerName, relativeTo: jobDescriptor),
+              isOwnedRegularFile(currentMarkerInfo),
+              currentMarkerInfo.st_mode & 0o777 == 0o600 else { return false }
 
         return removeContentsAndDirectory(
             name: name,
             parentDescriptor: parentDescriptor,
             jobDescriptor: jobDescriptor,
             openedInfo: directoryInfo,
-            outputs: [standardizedFile.lastPathComponent]
+            outputs: outputs
         )
+    }
+
+    private static func isActiveMarker(
+        _ marker: ShareReadyTempMarker,
+        for id: UUID,
+        directoryInfo: stat
+    ) -> Bool {
+        marker.version == 1 &&
+        marker.jobID == id &&
+        marker.directoryDevice == UInt64(directoryInfo.st_dev) &&
+        marker.directoryInode == UInt64(directoryInfo.st_ino) &&
+        marker.processIdentifier == Int32(ProcessInfo.processInfo.processIdentifier) &&
+        marker.createdAt <= Date()
     }
 
     private static func removeStaleJob(
@@ -171,7 +350,7 @@ enum ShareReadyTempRecovery {
               entries.contains(markerName),
               entries.allSatisfy(allowedOutputNames(for: id).contains),
               let marker = readMarker(in: jobDescriptor),
-              isEligible(marker, for: id, at: now, isProcessActive: isProcessActive) else { return false }
+              isEligible(marker, for: id, directoryInfo: directoryInfo, at: now, isProcessActive: isProcessActive) else { return false }
 
         beforeDelete(name)
 
@@ -180,7 +359,7 @@ enum ShareReadyTempRecovery {
               currentEntries.sorted() == entries.sorted(),
               let currentMarker = readMarker(in: jobDescriptor),
               currentMarker == marker,
-              isEligible(currentMarker, for: id, at: now, isProcessActive: isProcessActive),
+              isEligible(currentMarker, for: id, directoryInfo: directoryInfo, at: now, isProcessActive: isProcessActive),
               fstat(jobDescriptor, &directoryInfo) == 0,
               isOwnedDirectory(directoryInfo),
               directoryInfo.st_mode & 0o777 == 0o700,
@@ -224,11 +403,14 @@ enum ShareReadyTempRecovery {
     private static func isEligible(
         _ marker: ShareReadyTempMarker,
         for id: UUID,
+        directoryInfo: stat,
         at now: Date,
         isProcessActive: (Int32) -> Bool
     ) -> Bool {
         marker.version == 1 &&
         marker.jobID == id &&
+        marker.directoryDevice == UInt64(directoryInfo.st_dev) &&
+        marker.directoryInode == UInt64(directoryInfo.st_ino) &&
         marker.processIdentifier > 0 &&
         now >= marker.createdAt &&
         now.timeIntervalSince(marker.createdAt) >= retention &&

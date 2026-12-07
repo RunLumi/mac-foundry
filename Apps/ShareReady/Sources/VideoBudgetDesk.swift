@@ -70,7 +70,7 @@ enum VideoBudget {
         }
         let root = try VideoPreviewLease.makeDirectory()
         var preserveRoot = false
-        defer { if !preserveRoot { try? FileManager.default.removeItem(at: root) } }
+        defer { if !preserveRoot { _ = ShareReadyTempRecovery.removeActiveJob(directory: root) } }
         let presets = [(AVAssetExportPreset1280x720, "720p"), (AVAssetExportPreset960x540, "540p"),
                        (AVAssetExportPreset640x480, "480p"), (AVAssetExportPresetLowQuality, "Low quality")]
         for (index, preset) in presets.enumerated() {
@@ -78,11 +78,16 @@ enum VideoBudget {
             guard let exporter = AVAssetExportSession(asset: asset, presetName: preset.0),
                   exporter.supportedFileTypes.contains(.mp4) else { continue }
             let output = root.appendingPathComponent("attempt-\(index).mp4")
+            guard ShareReadyTempRecovery.validateActiveJobDirectory(root) else {
+                throw UtilityError.invalid("The private preview folder changed; compression stopped.")
+            }
             exporter.fileLengthLimit = Int64(limit)
             do {
                 try await exporter.export(to: output, as: .mp4)
             } catch {
-                try? FileManager.default.removeItem(at: output)
+                guard ShareReadyTempRecovery.removeAttempt(directory: root, fileURL: output) else {
+                    throw UtilityError.invalid("ShareReady could not safely remove a failed preview attempt; compression stopped.")
+                }
                 try Task.checkCancellation()
                 continue
             }
@@ -95,7 +100,9 @@ enum VideoBudget {
             guard actual.isFinite, abs(actual - duration) < max(0.15, duration * 0.005),
                   !resultVideoTracks.isEmpty, audioRetained,
                   let size = try output.resourceValues(forKeys: [.fileSizeKey]).fileSize, size <= limit else {
-                try? FileManager.default.removeItem(at: output)
+                guard ShareReadyTempRecovery.removeAttempt(directory: root, fileURL: output) else {
+                    throw UtilityError.invalid("ShareReady could not safely remove an invalid preview attempt; compression stopped.")
+                }
                 continue
             }
             let data = try BatchFiles.readBounded(output, maximum: limit)
