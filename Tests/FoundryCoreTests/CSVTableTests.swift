@@ -33,3 +33,10 @@ import Foundation
     let text = CSVTable.encode(headers: ["a", "b", "c"], rows: rows)
     #expect(try CSVTable.parse(text) == CSVTable(headers: ["a", "b", "c"], rows: rows))
 }
+
+@Test func csvEncodeNeutralizesFormulasButNotNumbers() throws {
+    let text = CSVTable.encode(headers: ["a", "b", "c", "d"], rows: [["=HYPERLINK(\"x\")", "-342.75", "@cmd", "+1 call"]])
+    let row = try #require(try CSVTable.parse(text).rows.first)
+    #expect(row == ["'=HYPERLINK(\"x\")", "-342.75", "'@cmd", "'+1 call"])
+    #expect(try CSVTable.parse(CSVTable.encode(headers: ["a"], rows: [["=1"]], neutralizeFormulas: false)).rows == [["=1"]])
+}

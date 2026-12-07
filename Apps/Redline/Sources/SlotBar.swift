@@ -1,0 +1,91 @@
+import SwiftUI
+import AppKit
+import UniformTypeIdentifiers
+import FoundryCompare
+
+/// Visual vocabulary of the proofreader's desk. Deletion red and insertion blue are semantic marks,
+/// always paired with strikethrough or underline; the brand accent is galley ochre, used for slip labels.
+enum Desk {
+    static let notice = "Text comparison only. Formatting, tables, images and tracked changes inside the files "
+        + "are not compared. Review before relying on it."
+    static let acceptedTypes: [UTType] = SourceFormat.supportedExtensions.compactMap { UTType(filenameExtension: $0) }
+    static let deletion = Color(nsColor: .systemRed)
+    static let insertion = Color(nsColor: .systemBlue)
+    static let ochre = Color(nsColor: NSColor(name: "RedlineOchre") { appearance in
+        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+            ? NSColor(srgbRed: 0.89, green: 0.72, blue: 0.38, alpha: 1)
+            : NSColor(srgbRed: 0.54, green: 0.35, blue: 0.0, alpha: 1)
+    })
+    static let surface = Color(nsColor: .underPageBackgroundColor)
+    static let paper = Color(nsColor: .textBackgroundColor)
+    static let highlight = Color.yellow.opacity(0.32)
+}
+
+/// Two proof slips side by side, Original and Revised, each a drop target with a file picker.
+struct SlotBar: View {
+    let model: CompareModel
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 12) {
+            SlotSlip(slot: .original, model: model)
+            Button("Swap Original and Revised", systemImage: "arrow.left.arrow.right") { model.swap() }
+                .labelStyle(.iconOnly)
+                .buttonStyle(.borderless)
+                .help("Swap Original and Revised")
+                .disabled(model.isBusy || (model.original == nil && model.revised == nil))
+            SlotSlip(slot: .revised, model: model)
+        }
+        .padding(.horizontal, 16).padding(.vertical, 12)
+    }
+}
+
+struct SlotSlip: View {
+    let slot: Slot
+    let model: CompareModel
+    @State private var targeted = false
+
+    var body: some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(slot.title.uppercased())
+                    .font(.caption.weight(.semibold)).tracking(1.2)
+                    .foregroundStyle(Desk.ochre)
+                if let url = model.url(for: slot) {
+                    Text(url.lastPathComponent).font(.headline).lineLimit(1).truncationMode(.middle)
+                    Text(format(url)).font(.caption).foregroundStyle(.secondary)
+                } else {
+                    Text("Drop a file here").font(.headline).foregroundStyle(.secondary)
+                    Text("PDF, Word, RTF or text").font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            Spacer(minLength: 8)
+            if model.url(for: slot) != nil {
+                Button("Remove \(slot.title)", systemImage: "xmark.circle") { model.clear(slot) }
+                    .labelStyle(.iconOnly).buttonStyle(.borderless)
+                    .disabled(model.isBusy)
+            }
+            Button("Choose…") { model.importing = slot }
+                .disabled(model.isBusy)
+                .accessibilityLabel("Choose \(slot.title) file")
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, minHeight: 64)
+        .background(Desk.paper, in: .rect(cornerRadius: 6))
+        .overlay {
+            RoundedRectangle(cornerRadius: 6)
+                .strokeBorder(targeted ? Desk.ochre : Color.secondary.opacity(0.35),
+                              style: StrokeStyle(lineWidth: targeted ? 2 : 1, dash: model.url(for: slot) == nil ? [5, 3] : []))
+        }
+        .shadow(color: .black.opacity(0.06), radius: 1.5, y: 1)
+        .dropDestination(for: URL.self) { urls, _ in
+            guard !model.isBusy, let url = urls.first else { return false }
+            return model.place(url, in: slot)
+        } isTargeted: { targeted = $0 }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("\(slot.title) file slip")
+    }
+
+    private func format(_ url: URL) -> String {
+        SourceFormat.detect(pathExtension: url.pathExtension)?.displayName ?? "Unsupported"
+    }
+}
