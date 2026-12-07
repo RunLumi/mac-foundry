@@ -1,8 +1,7 @@
 # PrintPreflight release evidence
 
-Build/commit: unknown
-OS, hardware and distribution: unknown
-Reviewer/date: unknown
+Current local source commit `f49f399bcd42263b65d845e6e48bfd2c7e4c4333`; Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), local ad-hoc Debug only.
+Shared Swift tests: 37/37; PrintPreflight XCTest: 1/1, zero skips, zero runtime warnings. No production-signed build or printer-domain review is recorded.
 
 Record a link or reproducible command and observed outcome for each gate in [release gates](../../docs/RELEASE-GATES.md). Unknown blocks commercial release.
 
@@ -23,6 +22,23 @@ Record a link or reproducible command and observed outcome for each gate in [rel
 | G13 | unknown | Not validated |
 | G14 | unknown | Not validated |
 | G15 | unknown | Not validated |
+
+## Explicit geometry profile and review report — source `f49f399bcd42263b65d845e6e48bfd2c7e4c4333` (2026-12-08)
+
+- Added synthetic PDFs with explicit media/trim/bleed boxes. `PreflightEngine.inspect` tests a passing 3 mm bleed and exact 500 × 700 pt trim profile, an insufficient bleed, a trim-size mismatch, missing box declarations, invalid profile input and unchanged source bytes. These are geometry tests; they do not inspect artwork pixels or printer requirements.
+- Extracted the report composer so the app path and its test use the same code. XCTest reopens the report PDF and verifies the client/job reference, criteria, findings, `NOT CHECKED` coverage and the explicit no-certification warning. XcodeGen generated the project; the app target passed **1/1** with no skips and zero runtime warnings. The test host initially warned that `checkmark.magnifyingglass` was unavailable; it is now `doc.text.magnifyingglass`.
+- Shared `swift test` passed **37/37**. Standalone Debug build passed with local ad-hoc signing; strict signature verification passed. Main executable SHA-256: `d4dbd07e548525579df1be83fdafa33742d107063b1842d9922efb1a7434a18f`; artifact: `/private/tmp/mac-foundry-printpreflight-derived/Build/Products/Debug/PrintPreflight.app/Contents/MacOS/PrintPreflight`.
+- A matching generated review report was rendered and visually inspected: title, job, selected criteria, warning, coverage limits and final page marker are visible without clipping. The separate `pdfinfo` check reported one letter-size page. This does not inspect the app's live window, save panel, keyboard behavior or accessibility.
+- Commands:
+  - `xcodegen generate --spec project.yml`
+  - `env TMPDIR=/private/tmp/mac-foundry-printpreflight-derived/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-printpreflight-derived/ModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-printpreflight-derived/ModuleCache swift test --disable-sandbox --manifest-cache=local --scratch-path /private/tmp/mac-foundry-printpreflight-results/shared-swift-scratch` (repository root)
+  - `env TMPDIR=/private/tmp/mac-foundry-printpreflight-derived/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-printpreflight-derived/ModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-printpreflight-derived/ModuleCache xcodebuild -quiet -project PrintPreflight.xcodeproj -scheme PrintPreflight -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-printpreflight-derived -packageCachePath /private/tmp/mac-foundry-printpreflight-derived/PackageCache -clonedSourcePackagesDirPath /private/tmp/mac-foundry-printpreflight-derived/SourcePackages -resultBundlePath /private/tmp/mac-foundry-printpreflight-results/PrintPreflight-fixed.xcresult CODE_SIGN_IDENTITY=- test`
+  - `env TMPDIR=/private/tmp/mac-foundry-printpreflight-derived/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-printpreflight-derived/ModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-printpreflight-derived/ModuleCache xcodebuild -quiet -project PrintPreflight.xcodeproj -scheme PrintPreflight -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-printpreflight-derived -packageCachePath /private/tmp/mac-foundry-printpreflight-derived/PackageCache -clonedSourcePackagesDirPath /private/tmp/mac-foundry-printpreflight-derived/SourcePackages CODE_SIGN_IDENTITY=- build`
+  - `xcrun xcresulttool get test-results summary --path /private/tmp/mac-foundry-printpreflight-results/PrintPreflight-fixed.xcresult`
+  - `codesign --verify --deep --strict --verbose=2 /private/tmp/mac-foundry-printpreflight-derived/Build/Products/Debug/PrintPreflight.app`
+  - `/Users/james/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override/pdfinfo /private/tmp/mac-foundry-legalbinder-debug/output/print-preflight-report.pdf`
+- Test result bundle: `/private/tmp/mac-foundry-printpreflight-results/PrintPreflight-fixed.xcresult`. All build/test caches are task-scoped under `/private/tmp`.
+- No real print job, artwork analysis, printer profile, PDF/X, color, font, DPI, ink, external monitor, printer-specialist or customer test was used. No hosted CI result exists for this local source. G01–G15 remain unknown.
 
 ## Primary workflow
 Synthetic fixture, expected artifact, independent verification, actual time/error observations:
