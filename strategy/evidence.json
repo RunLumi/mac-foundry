@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "_readme": "Only real events. A commitment is money received or a signed paid-beta order; never a compliment, waitlist sign-up or hypothetical intent. customer_ref is a pseudonym; names, emails and payment details stay in the private CRM named in proof.",
+  "commitments": [],
+  "experiments": []
+}

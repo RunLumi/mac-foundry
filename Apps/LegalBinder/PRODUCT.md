@@ -3,7 +3,7 @@
 Status: engineering preview; not released, paid or clinically/legal validated.
 
 Buyer: Boutique litigation firms.
-Price: $39/month hypothesis; test rather than assume.
+Price: Specialist Core one-time hypothesis ($49.99–79.99), test rather than assume; see [validation brief](../../strategy/validation/bates-exhibit-binder.md). Subscription only for a proven recurring service.
 
 ## Implemented scope
 Assemble a Bates-numbered exhibit PDF with bookmarks and sensitive-text review flags. No secure redaction claim.

@@ -3,7 +3,7 @@
 Status: engineering preview; not released, paid or clinically/legal validated.
 
 Buyer: Solo therapists and mediators.
-Price: $39/month hypothesis; test rather than assume.
+Price: proposed for parking outside the initial wedge (decision 0001 §B, pending founder confirmation); any future price follows strategy §7.
 
 ## Implemented scope
 Consent-based local microphone/audio transcription, draft notes and manual review.
