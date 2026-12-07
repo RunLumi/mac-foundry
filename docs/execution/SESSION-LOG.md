@@ -125,6 +125,20 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Alternate unblocked action: continue reviewing each App Store listing draft and correct only claims supported by the matching product implementation.
 - Handoff / uncommitted work / rollback: P12/API keys remain under ignored key-backup; no secrets or certificate files are committed. All unrelated app/source/test/release edits remain unstaged. No push occurred.
 
+### 2026-12-07 23:58 +07:00 — MAS-SIGNING-01 checkpoint / unsigned build verification
+- Agent / owner: Codex lead; founder input may be needed for first-use Keychain access.
+- Starting refs: checkpoint branch HEAD 0044c5b; app build source ref 5993948 with existing uncommitted project changes; PR #5 remains at remote head c06ea4f with no checks.
+- Objective and acceptance: verify local build readiness across all app targets and complete a non-uploading installer package signature check.
+- Completed: shared Swift suite passed 17 tests; all 15 apps built unsigned in Debug on macOS 27.2.1 / arm64 with Xcode 27.2 (27B52) and Swift 6.4.2. Per-app RELEASE-EVIDENCE records include project spec and app bundle fingerprints. The matching Mac Installer Distribution P12 from the team backup was rewrapped, imported and found as a valid identity under Keychain basic policy. No app was signed, installed, uploaded or submitted.
+- Actual validation: security find-identity -v -p basic reports six valid identities, including Mac Installer Distribution; security find-identity -v -p codesigning reports five app-signing identities. All 14 provisioning profiles remain ACTIVE and installed.
+- Failed check: synthetic pkgbuild, pkgutil --check-signature and xar commands stayed live without output for over 20 minutes. Sessions 22747, 64822, 97670, and 11110 were terminated after an ACL-limited retry; the temporary package was removed. No package signature pass is claimed.
+- Status changes: package signing identity recovery is verified; B-07 remains open for local package verification. App-specific runtime and all G01-G15 gates remain unknown.
+- Decisions: no broad Keychain access was granted. The installer identity was not revoked or replaced. No App Store upload/submission occurred.
+- Open blockers / risks: a first-use macOS Keychain prompt may be present, but this was not confirmed. Pricing/category, Apple Ads keyword evidence, localizations, privacy labels, age ratings, screenshots, review notes and all app-specific release gates remain incomplete or unapproved.
+- Next executable action: founder confirms whether a Keychain prompt is visible and, if so, approves the package tool. Then retry a single pkgbuild and signature check; if no prompt exists, inspect the Keychain ACL and package-signing diagnostics before continuing.
+- Alternate unblocked action: continue a source-backed review of each store listing draft and address missing metadata fields.
+- Handoff / uncommitted work / rollback: signing assets and profile files remain under ignored key-backup; the temporary package and stalled processes are gone. Preserve all unrelated dirty app/project/test/release work. This checkpoint is not pushed.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome
