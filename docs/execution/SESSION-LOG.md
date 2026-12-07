@@ -550,3 +550,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - This records draft age metadata only. It is not an independent age-policy review or an app submission. Privacy labels, pricing, screenshots, review notes, candidate-specific QA and all G01–G15 gates remain open.
 - PhotoTidy’s local `codesign` process remains at the action-time Keychain prompt; no app archive is signed or uploaded.
 - Next: continue candidate QA after the pending Keychain approval; hold all submissions until the applicable gates pass.
+
+### 2026-12-08 03:35 +07:00 — Pass nine app-specific unit-test targets
+- On source commit `eb35766`, unsigned Xcode unit-test targets passed for ClipFlow 5/5, CutFast 8/8, PhotoTidy 11/11, QuietWeb 2/2, Reclaim 7/7, ScreenText 7/7, ShareReady 7/7, VoiceLocal 10/10 and WorkspaceFlow 4/4 (61 total). Logs and result bundles are under `/private/tmp/mac-foundry-unit-qa-20261208/`.
+- PhotoTidy's first app-specific test run failed 11/11 because cleanup fixtures were text bytes named `.png`, which the corrected ImageIO filter properly ignored. Replaced those fixtures with generated synthetic PNGs; the rerun passed. Production image detection remains based on file data.
+- Six apps have no app-specific XCTest target. No native UI automation ran, no Finder Trash action ran, and no exact-candidate hard gate changed.
+- The local PhotoTidy App Store archive still waits at SecurityAgent for the action-time Keychain approval. No app is signed, uploaded or submitted; all G01–G15 remain unknown.
+- Next: after approval, finish local archive/package verification; independently address native UI, runtime, privacy and other exact-candidate release gates before any upload.

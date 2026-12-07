@@ -132,8 +132,14 @@ The exact merged PR source `f3f9400` exposed a shared image-type bug: `UTType(fi
 
 On Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), Swift 6.4.2, `swift test` on source `4e56314db4186827ff2d60afadfab587ec98807a` passed all 38 shared tests: 17 FoundryCore XCTest, 14 FoundryDocuments tests and 7 FoundryCommerce tests. All 15 apps built unsigned in Debug from this source. Build logs and DerivedData are under `/private/tmp/mac-foundry-f3f9400-xcode-logs/` and `/private/tmp/mac-foundry-f3f9400-xcode-caches/`.
 
-This is synthetic unit-test and compile evidence only. PhotoTidy app-specific tests, native UI, real-image corpus precision/recall, signed runtime, accessibility and all G01–G15 gates remain unverified. No app was signed, uploaded or submitted.
+This is synthetic shared-unit-test and compile evidence only. At this checkpoint, PhotoTidy app-specific tests, native UI, real-image corpus precision/recall, signed runtime, accessibility and all G01–G15 gates remained unverified. No app was signed, uploaded or submitted.
 
 ## Local App Store archive attempt — pending confirmation (2026-12-08)
 
 The active PhotoTidy profile matches `com.runlumi.phototidy`, its bundled certificate matches an installed Mac App Distribution identity, and its UUID is installed locally. The first archive command incorrectly applied the app profile to Swift package targets and failed before signing. A retry with a temporary app-target-only signing spec reached `codesign` using the expected identity and profile, then waited in macOS SecurityAgent. No archive or app signature is claimed until that process completes and the resulting artifact is verified. The local archive is under `/private/tmp`; it has not been uploaded or submitted.
+
+## PhotoTidy cleanup unit tests — source `eb35766` (2026-12-08)
+
+`xcodebuild test` on the unsigned Debug scheme passed all 11 `PhotoTidyCleanupTests`. The tests use valid synthetic PNG fixtures, injected or test-directory movers, and temporary folders; they do not invoke Finder Trash. The initial run failed 11/11 because the old fixture labeled arbitrary text bytes as `.png`; the fixture correction is test-only.
+
+Across the nine app-specific unit-test targets in this checkout, 61 tests passed: ClipFlow 5, CutFast 8, PhotoTidy 11, QuietWeb 2, Reclaim 7, ScreenText 7, ShareReady 7, VoiceLocal 10, WorkspaceFlow 4. Six apps have no app-specific unit-test target. Native UI automation, real customer-like fixtures, signed runtime and every G01–G15 release gate remain unverified.

@@ -248,3 +248,8 @@ Four read-only JWT probes using available local key files returned HTTP 401. No 
 - All 15 ASC age-rating declarations were blank. Based on the documented app scopes, set the 13 content fields to `NONE` and 13 capability fields to `false`; API readback verified all 26 answers for every app and ASC calculated `FOUR_PLUS` for all 15.
 - This is an editable draft declaration, not review approval. The source-based assessment found no mature content, ads, messaging/social features, gambling, broad UGC distribution or in-app browser; QuietWeb only configures Safari content blockers, and PrivateScribe drafts user-provided notes without medical advice. Keep the age-content review tied to exact candidates.
 - No versions were submitted. Pricing, privacy labels, screenshots, review notes, exact-candidate QA and all G01–G15 gates remain open.
+
+### App-specific unit-test targets (2026-12-08 03:35 +07:00)
+
+- Unsigned Xcode unit-test targets passed across the nine apps that define one: ClipFlow 5, CutFast 8, PhotoTidy 11, QuietWeb 2, Reclaim 7, ScreenText 7, ShareReady 7, VoiceLocal 10 and WorkspaceFlow 4 (61 tests total). PhotoTidy’s first rerun failed because cleanup tests used arbitrary text bytes with `.png` names; valid synthetic PNG fixtures fixed that, and the rerun passed 11/11.
+- This did not run native UI automation; six apps have no app-specific unit-test target. It did not pass G01–G15. The local PhotoTidy App Store archive still waits at Keychain access and is not signed/verified.
