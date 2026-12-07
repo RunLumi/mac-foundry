@@ -219,6 +219,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Next executable action: continue per-app exact-build signed QA only after the relevant UI/runtime and listing gates pass. Keep the upload guard in force.
 - Handoff / rollback: synthetic package remains in /private/tmp; local keys and profiles remain ignored under key-backup. Preserve unrelated dirty app work; no push or submission.
 
+### 2026-12-08 01:03 +07:00 — STORE-METADATA-01 / browser and Apple Ads access
+- Browser state: CUA inventory returned no browsers. Creating the in-app Browser tab and Chrome tab both returned “Browser is not available”; no Apple Ads login or credential entry was attempted.
+- Apple Ads state: no access token/account ID was found in the shell environment, checked project files or login Keychain. The local fetch script requires APPLE_ADS_ACCESS_TOKEN and APPLE_ADS_ACCOUNT_ID. No search popularity data was requested and no keywords were guessed.
+- Next action: founder may authorize a dedicated read-only Apple Ads API setup or provide the token through a local secret environment; do not paste credentials into chat. Leave keyword metadata blank until measured data is available.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome
