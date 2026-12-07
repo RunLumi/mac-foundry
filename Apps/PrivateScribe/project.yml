@@ -31,8 +31,25 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  PrivateScribeTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: PrivateScribe
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.privatescribe.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PrivateScribe.app/Contents/MacOS/PrivateScribe"
+        BUNDLE_LOADER: "$(TEST_HOST)"
 schemes:
   PrivateScribe:
     build:
       targets:
         PrivateScribe: all
+    test:
+      targets:
+        - PrivateScribeTests

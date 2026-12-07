@@ -655,3 +655,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - `CoreGraphics` logged a PDF parsing warning for an intentionally malformed geometry fixture; the expected-invalid path passed. No real artwork, customer file or printer profile was used. No print-specialist review or PDF/X check was done; all G01–G15 gates remain unknown.
 - Local source is unpushed. PR #5 remains open/draft and the GitHub `dirty` mergeability status still conflicts with the local clean merge tree. No upload or submission occurred.
 - Next: reconcile the PR mergeability mismatch without pushing, then move to the next unblocked product gate. Keep printer-domain and native UI validation open.
+
+### 2026-12-08 01:58 +07:00 — Claim Private Scribe recording retention fix
+- The current workspace's `onDisappear` stops/cancels work and calls `removeRecording()`, silently deleting the app-created recording when the window closes. The session model also lives inside the window view.
+- Claimed PS-CORE-01: keep the session model at app scope, stop/cancel without deleting on window close, store the app-created recording in the app's sandboxed Application Support folder, and recover a pending recording on relaunch with consent reset. Transcripts and notes remain in memory; no microphone or Speech APIs will run in tests.
+- Next: add injected-directory lifecycle tests for window close/reopen, process relaunch and explicit deletion, plus an app report/test target; then run app/shared tests and build.
