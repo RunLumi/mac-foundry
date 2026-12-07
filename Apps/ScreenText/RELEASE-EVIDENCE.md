@@ -146,3 +146,10 @@ All gates remain unknown. The synthetic fixtures do not establish accuracy on re
 
 - App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.screentext`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. Profile backup is stored locally at `key-backup/profiles/com.runlumi.screentext.provisionprofile` with owner-only permissions; the folder is Git-ignored.
 - The matching private signing identity is not installed in this Mac's Keychain. **No G01–G15 hard gate is passed by profile creation; the app remains unsigned and unsubmitted.**
+
+## Shared clipboard copy confirmation — source `eb478ee` (2026-12-08)
+
+- The copy button now displays success only when `UtilityPicker.copy` verifies the text by reading it back. A failed write displays a plain error while the recognized text remains available in the editor.
+- Shared `swift test` at helper source `282d8cf` passed 52/52, including three FoundryUI tests for failed-write recovery and concurrent-owner preservation. The tests use a fake pasteboard; they do not touch `NSPasteboard.general`.
+- A temporary SwiftPM executable target compiled the ScreenText sources. Its Mach-O executable SHA-256 is `37f5756e792ab174848edb7625096923f8c41b49c42e53499eaf9602d35f9e1f`; this is not a packaged app, signed build or UI validation.
+- The configured Xcode build/test target remains blocked before package resolution by the host's unwritable shared SwiftPM manifest cache. Real clipboard behavior, copy feedback in a running window, accessibility and all G01–G15 gates remain unverified.
