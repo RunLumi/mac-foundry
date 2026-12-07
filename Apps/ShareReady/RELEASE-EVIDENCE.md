@@ -25,7 +25,7 @@ Primary acceptance: Use synthetic image, PDF and video fixtures. Independently c
 Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.
 
 ## Current revision
-Image-to-JPEG, image-only PDF (up to 30 pages) and lossy short MP4 (up to five minutes) compression with actual output byte limit and basic readback. Video output has a native AVKit review player backed by a 0700 temporary directory, removed on source/budget reset or window close; force-quit cleanup remains unverified. Output readback checks that a source audio track remains. A synthetic H.264/MOV plus WAV fixture verifies output byte limit, duration, video frame decoding, audio sample decoding and unchanged source hash. This does not establish perceptual picture/audio fidelity or broad codec coverage. PDF loses interactive/text structures; not redaction.
+Image-to-JPEG, image-only PDF (up to 30 pages) and lossy short MP4 (up to five minutes) compression with actual output byte limit and basic readback. Video output has a native AVKit review player backed by a 0700 temporary directory, removed on source/budget reset or window close. A later launch removes only marked preview jobs older than 24 hours with an inactive owner process and allowlisted regular contents; actual force-quit/relaunch remains unverified. Output readback checks that a source audio track remains. A synthetic H.264/MOV plus WAV fixture verifies output byte limit, duration, video frame decoding, audio sample decoding and unchanged source hash. This does not establish perceptual picture/audio fidelity or broad codec coverage. PDF loses interactive/text structures; not redaction.
 Required evidence: Verify image quality/orientation, PDF page appearance/geometry and video playback/audio/duration independently; exact byte budget and unchanged source for each; test permission, disk, cancellation and crash recovery. No live AVPlayer playback, perceptual media review or force-quit test was run.
 The exact local app test/build evidence is below; no release gate is passed.
 
@@ -103,3 +103,58 @@ The shared `swift test` suite was not rerun after this UI-copy-only change. Its 
 ## Latest hosted build/test validation — 2026-12-07
 
 Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404) on PR head `b6dcd3af002d67b593b15f4c56f0f7393cf98caf` passed shared package tests, the smoke build, all 15 app builds and the workflow's app-specific unit-test step. This app's target is included. This is compile and synthetic unit-test evidence only; it does not pass any product-specific hard release gate. Signed runtime, accessibility, privacy, recovery, domain assurance, localization, listing readiness and independent review remain open as applicable.
+
+## Stale video-preview recovery — source `0948ca8c24973b34edbf5401d469afaabd4dab1e` (2026-12-07)
+
+ShareReady preview directories now contain a mode-0600 owner marker inside a mode-0700 `ShareReady-<UUID>` directory. On launch, recovery removes only jobs older than 24 hours whose recorded process is inactive, whose marker matches the directory ID, and whose entries are limited to known regular MP4 attempt files. Descriptor-relative `openat`/`fstatat(AT_SYMLINK_NOFOLLOW)`/`unlinkat` checks reject symlink and directory-swap targets. Cleanup is not secure deletion.
+
+The ShareReady Xcode 27.2 XCTest suite passed 11/11 with no skips. Four new lifecycle cases cover removal of an old inactive job, retention of fresh/active jobs, retention of unknown/symlink contents, and a deterministic directory swap to a symlink. Existing lease and synthetic video/PDF tests also pass. Full Swift package tests passed 34/34. The standalone Debug app build passed and the app passes strict code-signature verification with local ad-hoc signing only. Main executable SHA-256: `5f68823b06314826a6037fe85114834d3ccf002e702573002fadad7522148d35`. Result bundle: `/private/tmp/mac-foundry-shareready-tests-fixed.xcresult`. Build log: `/private/tmp/mac-foundry-shareready-build.log`; test log: `/private/tmp/mac-foundry-shareready-xcodebuild-fixed.log`.
+
+These fixtures test the recovery function without killing and relaunching the actual app. No force-quit/relaunch test, live AVPlayer review, perceptual media review, codec matrix or visual/accessibility review is claimed. All release gates, including G03, remain unknown.
+
+Commands (the temporary XcodeGen spec used absolute local package and entitlement paths):
+
+```sh
+xcodegen generate --spec /private/tmp/mac-foundry-shareready-project.yml \
+  --project /private/tmp/mac-foundry-shareready-project \
+  --project-root /private/tmp/mac-foundry-evidence-clean/Apps/ShareReady
+
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-shareready-module-cache \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-shareready-module-cache \
+xcodebuild test -project /private/tmp/mac-foundry-shareready-project/ShareReady.xcodeproj \
+  -scheme ShareReady -destination 'platform=macOS,arch=arm64' \
+  -derivedDataPath /private/tmp/mac-foundry-shareready-derived \
+  -resultBundlePath /private/tmp/mac-foundry-shareready-tests-fixed.xcresult \
+  -packageCachePath /private/tmp/mac-foundry-shareready-package-cache \
+  -clonedSourcePackagesDirPath /private/tmp/mac-foundry-shareready-source-packages \
+  -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-shareready-module-cache \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-shareready-module-cache \
+xcodebuild build -project /private/tmp/mac-foundry-shareready-project/ShareReady.xcodeproj \
+  -scheme ShareReady -configuration Debug -destination 'platform=macOS,arch=arm64' \
+  -derivedDataPath /private/tmp/mac-foundry-shareready-derived \
+  -packageCachePath /private/tmp/mac-foundry-shareready-package-cache \
+  -clonedSourcePackagesDirPath /private/tmp/mac-foundry-shareready-source-packages \
+  CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+```
+
+## Failed-export cleanup race closure — source `0e2139ea75c1fa1e2c068c7cd3d21f707a49c37` (2026-12-07)
+
+A second review found that export failure paths still deleted attempt/root URLs directly. The exporter now removes a failed attempt through an opened job-directory descriptor; it stops instead of trying another preset if cleanup cannot verify ownership. It verifies the marked private job directory before each export attempt and removes failed jobs through the same descriptor-relative path. The owner marker now binds the job ID to the directory's device/inode, and cleanup checks that identity, marker, PID, permissions, allowlisted names and regular-file types before unlinking. Missing attempt files are accepted only after the directory/marker identity is rechecked.
+
+ShareReady Xcode 27.2 XCTest passed 16/16 with no skips. Thirteen lifecycle tests now cover stale removal, active/fresh retention, unknown/symlink content, directory swaps before/after validation, copied markers, active attempts and missing-attempt races. PDF and synthetic video tests passed. Full Swift tests passed 34/34; standalone Debug build passed. The app passes strict signature verification with local ad-hoc signing; no production identity was used. Main executable SHA-256: `4cf7951859bce1a76bcac05f7e7368c63e1ec302c67ea09f84291cd3e355edcc`.
+
+Result bundle: `/private/tmp/mac-foundry-shareready-pathsafe-tests.xcresult`. Build log: `/private/tmp/mac-foundry-shareready-build-pathsafe.log`; test log: `/private/tmp/mac-foundry-shareready-pathsafe-xcodebuild.log`; shared test log: `/private/tmp/mac-foundry-shareready-swift-test-pathsafe.log`.
+
+The tests exercise recovery and cleanup seams with synthetic files; no actual force-quit/relaunch has occurred. G03 remains unknown. No real media, AVPlayer perception, codec breadth, visual/accessibility review or release gate is claimed.
+
+## Final failed-export path checks — app source `f2c424c36f82ff63fa954888bc310cc1e831e41f`, test extension `8864ebb` (2026-12-07)
+
+The final source revalidates the marked job directory before each AVAsset export attempt and after export, before readback or preview publication. Failed and invalid attempts are removed by file name through an open job-directory descriptor; if cleanup cannot verify the marker, inode, ownership, file type or allowlisted name, compression stops rather than trying another preset. If the output file is absent, cleanup still rechecks the directory identity and marker. Directory owner markers bind the UUID to the directory device/inode; tests reject copied markers on replacement directories.
+
+Xcode 27.2 arm64 XCTest passed 17/17 with no skips (14 lifecycle, 2 PDF and 1 video test). New cases cover a live owner PID versus an inactive PID, active and failed attempt cleanup, path swaps, copied markers, and the missing-output cleanup race. Full Swift tests passed 34/34. Standalone Debug build and strict ad-hoc app signature verification passed. Main executable SHA-256: `c6aa729987a3166a39834f277e7b1b8da306e715cbadaf92cd74180f936cf428`. Test executable SHA-256: `b1c9c7b218716bfbe3bdb32d120f3ce728aba12679cf2873786e9758f10c1366`. Result bundle: `/private/tmp/mac-foundry-shareready-tests-final2.xcresult`; standalone build log: `/private/tmp/mac-foundry-shareready-build-final2.log`.
+
+One residual same-user race remains: `AVAssetExportSession` accepts a file URL, so a same-user process may replace the job path between the pre-export check and AVFoundation opening the output. A post-export check rejects changed jobs before readback or publication, and cleanup remains descriptor-anchored; the file-URL write itself cannot be bound to the already-open directory descriptor in this implementation. No such race was reproduced. Do not claim same-user path-swap immunity.
+
+The suite uses synthetic media and filesystem fixtures. It does not actually force-quit and relaunch the app, inspect AVPlayer fidelity, survey real codecs, or provide visual/accessibility acceptance. G03 and all other release gates remain unknown.
