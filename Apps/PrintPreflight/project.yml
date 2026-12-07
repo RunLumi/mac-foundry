@@ -31,8 +31,27 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  PrintPreflightTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: PrintPreflight
+      - package: MacFoundry
+        product: FoundryDocuments
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.printpreflight.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PrintPreflight.app/Contents/MacOS/PrintPreflight"
+        BUNDLE_LOADER: "$(TEST_HOST)"
 schemes:
   PrintPreflight:
     build:
       targets:
         PrintPreflight: all
+    test:
+      targets:
+        - PrintPreflightTests

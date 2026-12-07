@@ -35,7 +35,7 @@ struct PreflightWorkspace: View {
                 Text("Minimum bleed")
                 TextField("mm", value: $bleed, format: .number).frame(width: 65).disabled(busy)
                 Text("mm")
-                Button("Inspect", systemImage: "checkmark.magnifyingglass") { inspect() }
+                Button("Inspect", systemImage: "doc.text.magnifyingglass") { inspect() }
                     .buttonStyle(.borderedProminent).disabled(busy || files.isEmpty)
                 if busy { Button("Cancel") { work?.cancel() } }
             }
@@ -100,8 +100,8 @@ struct PreflightWorkspace: View {
     }
     private func makeReport() {
         do {
-            let lines = ["Job: \(client)", "Geometric review only — NOT print certification.", "Manual printer approval required.", checkedCriteria, ""] + findings.map(\.line)
-            report = ExportDocument(data: try ReportPDF.make(title: "Print Preflight • Review", lines: lines))
+            let data = try PreflightReviewReport.make(client: client, criteria: checkedCriteria, findings: findings)
+            report = ExportDocument(data: data)
             exporting = true
         } catch { self.error = error.localizedDescription }
     }

@@ -3,7 +3,7 @@
 Status: engineering preview; not released, paid or clinically/legal validated.
 
 Buyer: Print shops and packaging designers.
-Price: $49/month hypothesis; test rather than assume.
+Price: US $9.99 lifetime hypothesis, matching the portfolio brief. Test buyer commitment and support cost before launch; no payment collection is configured.
 
 ## Implemented scope
 Batch PDF geometry checks and client review report. Not a PDF/X validator.
