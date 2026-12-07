@@ -547,6 +547,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - No Store upload script was run; no App Store write, push, submission or publication occurred. The dirty shared checkout remains untouched.
 - Next: commit the current evidence checkpoint, merge the fetched remote branch, resolve docs without dropping local evidence, inspect the upload helper without executing it, and proceed to the next app gate.
 
+### 2026-12-07 22:34 +07:00 — Create all 14 commercial Mac App Store profiles
+- API readback verified 14/14 commercial bundle IDs have ACTIVE MAC_APP_STORE profiles linked to the existing team MAC_APP_DISTRIBUTION certificate, expiring 2027-09-21. ArchiveFlow already had one active profile; the remaining 13 were created without creating or revoking certificates. Profile files remain in ignored local key-backup with owner-only permissions.
+- The active profiles do not provide the certificate private key. No valid Mac App Distribution identity or Mac Installer private key is installed on this Mac, so no signed build or package is available. No build was uploaded or submitted; all hard gates remain unknown.
+- Next: install the selected private identities or decide on a non-revoking certificate path, then complete candidate QA and signed builds before any upload.
+
 ### 2026-12-07 22:36 +07:00 — Integrate latest PR #5 remote state
 - Refetched/reconciled PR #5 head `1376a7a83f2aaef95880c4208135c39cfb679df3` against main `e6f34b7`. GitHub readback still shows open/draft, cleanly mergeable, zero check runs and no workflow runs for this `[skip ci]` head.
 - Merged the remote branch locally in `3b9521375bba6e3de9b341708fd65abaf46bb018`, preserving remote Store listing/upload/Native UI additions and local app evidence. Local branch is 20 commits ahead of the remote; it has not been pushed. The shared checkout remains untouched.

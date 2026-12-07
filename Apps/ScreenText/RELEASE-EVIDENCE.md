@@ -141,3 +141,8 @@ codesign --verify --deep --strict /private/tmp/mac-foundry-screentext-locale-run
 ```
 
 All gates remain unknown. The synthetic fixtures do not establish accuracy on real screenshots, mixed layouts, varied fonts, low contrast, small text, or captures with artifacts. The native UI, accessibility and disclosure workflow remain unreviewed.
+
+## App Store provisioning profile — 2026-12-07
+
+- App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.screentext`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. Profile backup is stored locally at `key-backup/profiles/com.runlumi.screentext.provisionprofile` with owner-only permissions; the folder is Git-ignored.
+- The matching private signing identity is not installed in this Mac's Keychain. **No G01–G15 hard gate is passed by profile creation; the app remains unsigned and unsubmitted.**

@@ -184,3 +184,8 @@ swift test --disable-sandbox --manifest-cache=local \
 Build log: /private/tmp/mac-foundry-phototidy-trash-run/PhotoTidy-build-committed.log. App artifact: /private/tmp/mac-foundry-phototidy-trash-run/derived/Build/Products/Debug/PhotoTidy.app/Contents/MacOS/PhotoTidy. Integration-test log: /private/tmp/mac-foundry-phototidy-trash-run/PhotoTidyTests-system-trash-final2.log. Shared test log: /private/tmp/mac-foundry-phototidy-trash-run/shared-swift-test-final.log.
 
 This validates the cleanup service and system Trash API for synthetic data. It does not validate the confirmation/cancel interface, Finder's Restore UI, a signed sandbox build, accessibility, or any release gate. G01–G15 remain unknown.
+
+## App Store provisioning profile — 2026-12-07
+
+- App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.phototidy`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. Profile backup is stored locally at `key-backup/profiles/com.runlumi.phototidy.provisionprofile` with owner-only permissions; the folder is Git-ignored.
+- The matching private signing identity is not installed in this Mac's Keychain. **No G01–G15 hard gate is passed by profile creation; the app remains unsigned and unsubmitted.**

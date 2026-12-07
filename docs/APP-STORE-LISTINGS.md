@@ -23,12 +23,12 @@ Apple's current references set limits of 30 characters for app name and subtitle
 
 ## Release state
 
-- Current authenticated readback (2026-12-07): 15 MAC_OS 0.1.0 versions are in PREPARE_FOR_SUBMISSION with no builds. Fourteen commercial records have their en-US names, subtitles, descriptions, and canonical support/privacy URLs synced and verified by API readback. Reference remains internal-only and was not modified. No version was submitted.
+- Current authenticated readback (2026-12-07): 15 MAC_OS 0.1.0 versions are in PREPARE_FOR_SUBMISSION with no builds. Fourteen commercial records have en-US names, synced subtitles/descriptions, canonical privacy/support URLs, and ACTIVE MAC_APP_STORE profiles linked to the existing MAC_APP_DISTRIBUTION certificate. The private signing identity is not installed locally. Keywords remain blank; pricing/category/screenshots/privacy labels/age rating/localization/review notes and candidate QA remain incomplete. Reference is internal-only and untouched; no version was submitted.
 - Keywords remain blank; Apple Ads popularity and trademark/competitor checks are incomplete. Candidate terms remain unranked; Google search volume is not a substitute for Apple Ads popularity.
 - Pricing, category, localization, privacy labels, age ratings, screenshots, review notes and candidate-specific gates remain open.
 - A signed archive and exact-build QA evidence are required before an upload or review submission. WorkspaceFlow remains on hold until its Mac App Store route is resolved.
 
-These drafts are based on current product/design documentation. Draft metadata is now synced to App Store Connect but has not been submitted for review. Verify every claim against the exact build and finish remaining release gates before submission.
+These drafts are based on current product/design documentation. Metadata is synced to editable App Store Connect records, but ASO decisions, exact-build review and remaining release gates still block submission.
 
 ## Common support and privacy URLs
 

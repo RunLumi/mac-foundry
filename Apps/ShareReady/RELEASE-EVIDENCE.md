@@ -166,18 +166,6 @@ The suite uses synthetic media and filesystem fixtures. It does not actually for
 - [Release QA run 47682942412](https://github.com/RunLumi/mac-foundry/actions/runs/47682942412) passed QA validator tests and catalog checks; Native UI and Maestro were skipped. No candidate-specific QA JSON, signed package, manual accessibility review, or clean-Mac distribution check is established here.
 - This is engineering CI evidence only. **No G01–G15 hard gate is passed by this CI result; all statuses above remain unchanged.**
 
-## Immediate cleanup and notice for interrupted previews — source 4e1934bfcd112678a3af3512f82a77c07761fbec (2026-12-07)
-
-On launch, recovery now removes a marked preview as soon as its recorded owner process is inactive. It still requires the recognized UUID directory, owned 0700 permissions, matching marker/job/device/inode, a non-future marker time, a dead PID, and only known regular attempt files. Active-owner jobs and malformed, unknown, symlinked, copied-marker, and swapped-directory contents remain protected. The 24-hour age gate is removed.
-
-The app stores the number of removed jobs in UserDefaults and shows a dismissible workspace notice: the temporary preview was removed, source video is unchanged, and the user can compress again. This is code and notice-copy evidence only; the running UI and UserDefaults update were not visually/runtime exercised.
-
-On arm64 macOS 27.2.1 (26B131), Xcode 27.2 (27B52), the ShareReady Xcode suite passed 18/18 with no skips. The lifecycle suite passed 15/15, including immediate cleanup of a fresh inactive job, preservation of an active current PID, preservation of unknown/symlinked content, directory-swap resistance, and notice-copy assertions. Result bundle: /private/tmp/mac-foundry-share-recovery-run/ShareReadyTests-current.xcresult.
-
-The shared Swift suite passed 34/34. The standalone Debug app build passed with strict local ad-hoc signature verification. Main executable SHA-256: 3bdc43cb4e1096094c30575d89da362e09b0321400fabe312aec8dfc057948c4. Build log: /private/tmp/mac-foundry-share-recovery-run/ShareReady-build-current.log. Shared test log: /private/tmp/mac-foundry-share-recovery-run/shared-swift-test-current.log.
-
-No app process was actually force-quit or relaunched, and no native UI or visual review ran. G03 and all other release gates remain unknown. The same-user AVFoundation file-URL write race remains open.
-
 ## Immediate interrupted-preview cleanup and notice — source 4e1934bfcd112678a3af3512f82a77c07761fbec (2026-12-07)
 
 Environment: arm64 Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52). XcodeGen used a temporary spec with absolute local package and entitlement paths; checked-in project settings were not changed.
@@ -225,3 +213,8 @@ codesign --verify --deep --strict /private/tmp/mac-foundry-share-recovery-run/de
 ```
 
 No app process was actually force-quit/relaunched, and the notice was not viewed in a native UI. G03 and all other release gates remain unknown. The same-user AVFoundation file-URL write race remains open.
+
+## App Store provisioning profile — 2026-12-07
+
+- App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.shareready`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. Profile backup is stored locally at `key-backup/profiles/com.runlumi.shareready.provisionprofile` with owner-only permissions; the folder is Git-ignored.
+- The matching private signing identity is not installed in this Mac's Keychain. **No G01–G15 hard gate is passed by profile creation; the app remains unsigned and unsubmitted.**
