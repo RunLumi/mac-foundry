@@ -158,3 +158,9 @@ Four read-only JWT probes using available local key files returned HTTP 401. No 
 - Apple documents individual-key tokens with `sub=user` and no `iss`. A separate two-minute token scoped to `GET /v1/apps` for each key returned `401 NOT_AUTHORIZED`; no App Store Connect data was returned and no write was attempted. `ASC_API_ISSUER_ID` is absent from the environment and login shell.
 - TinyFish currently has a negative wallet balance and its Mac Foundry App Store Connect profile has no recorded sign-in, so no TinyFish browser run was started. The Codex API access page remains queued.
 - Next: provide the team Issuer ID and matching Key ID for one existing local key; then make only a read-only API request. Do not create duplicate keys unless the existing team key is confirmed revoked or inaccessible.
+
+### Exact-source portfolio CI recorded (2026-12-07 10:48 +07:00)
+
+- Exact source `b6dcd3af002d67b593b15f4c56f0f7393cf98caf` was exercised by [Mac Foundry CI run 47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404) on macOS 15.8.2 arm64 / Xcode 16.4 / Swift 6.1.2. Shared tests, smoke build, all app builds and app-specific XCTest steps passed. The current PR head at readback differed from this source only in documentation/listing/icon-note/upload-tool changes. The result is copied into all 14 commercial app evidence files.
+- [Release QA run 47682942412](https://github.com/RunLumi/mac-foundry/actions/runs/47682942412) passed validator/catalog checks; Native UI and Maestro were skipped. No hard release gate is upgraded by these runs, and no candidate-specific QA JSON or signed package exists.
+- Next: obtain a valid team-key Issuer ID for read-only ASC reconciliation; continue signed runtime and human gates separately.
