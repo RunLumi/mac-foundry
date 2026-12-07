@@ -602,3 +602,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - The first Xcode attempt failed three OCR tests because Vision returned E5RT model-bundle errors. A later retry and a default no-skip run both passed 10/10; E5RT bundle warnings remained. Cause of the first failure is unknown. Do not treat these fixtures as real-world accuracy evidence.
 - App build and strict local ad-hoc signature passed; executable SHA-256 is 5a2e7d2f61218e77330b1c901de239f6b1941456161fa22ff070c013ebf7f3a3. Shared Swift tests passed 34/34. No user screenshots were read; app UI and accessibility remain unreviewed.
 - All release gates remain unknown. Next: create a diverse, labeled screenshot corpus for field accuracy; keep native visual/accessibility work in an authorized disposable QA session.
+
+### 2026-12-08 00:38 +07:00 — Integrate current PR #5 profile documentation
+- GitHub readback showed PR #5 open/draft, cleanly mergeable at c06ea4f7a9b4be9bf0597b1e53129cf934ae1a54, with zero check runs and no workflow runs for its documentation-only skip-CI commit.
+- The remote change records 14 ACTIVE Mac App Store profiles linked to an existing team distribution certificate. It contains no profile or private-key blobs; no signing identities or Installer key are installed, so no signed build exists.
+- Merged the latest remote head locally in cdb4126e1d0426fbd84afeddc58c613a637cae8d. The local branch is 32 commits ahead and unpushed; the shared checkout remains untouched. Profile evidence and local PhotoTidy/ShareReady/ScreenText records are preserved.
+- No app was signed, uploaded, submitted or released. PR #5 remains draft. Next: continue an independently actionable app gate; keep signing and publication authorization separate.
