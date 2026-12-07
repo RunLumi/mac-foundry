@@ -120,3 +120,67 @@ Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/
 - [Mac Foundry CI run 47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404): macOS 15.8.2 arm64, Xcode 16.4, Swift 6.1.2. The shared Swift package tests, smoke build, all committed app builds, and app-specific unit-test steps passed. The full workflow run is the evidence for this app’s build/test target; it is not signed App Store distribution evidence.
 - [Release QA run 47682942412](https://github.com/RunLumi/mac-foundry/actions/runs/47682942412) passed QA validator tests and catalog checks; Native UI and Maestro were skipped. No candidate-specific QA JSON, signed package, manual accessibility review, or clean-Mac distribution check is established here.
 - This is engineering CI evidence only. **No G01–G15 hard gate is passed by this CI result; all statuses above remain unchanged.**
+
+## Exact-duplicate system Trash and restore integration — source 24d8ee06fa72fc9822012c48803fb7ca7b3a896d (2026-12-07)
+
+Environment: arm64 Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52). The XcodeGen spec was copied to /private/tmp/mac-foundry-phototidy-trash-run/project.yml with absolute local package and entitlement paths; repository project files were not changed.
+
+Commands run from /private/tmp/mac-foundry-evidence-clean. The XcodeGen spec and generated project live under /private/tmp; the absolute package and entitlement paths do not modify the checked-in project configuration.
+
+```sh
+xcodegen generate --spec /private/tmp/mac-foundry-phototidy-trash-run/project.yml \
+  --project /private/tmp/mac-foundry-phototidy-trash-run/project \
+  --project-root /private/tmp/mac-foundry-evidence-clean/Apps/PhotoTidy
+
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-phototidy-trash-run/modules \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-phototidy-trash-run/modules \
+xcodebuild test \
+  -project /private/tmp/mac-foundry-phototidy-trash-run/project/PhotoTidy.xcodeproj \
+  -scheme PhotoTidy -destination 'platform=macOS,arch=arm64' \
+  -derivedDataPath /private/tmp/mac-foundry-phototidy-trash-run/derived \
+  -resultBundlePath /private/tmp/mac-foundry-phototidy-trash-run/PhotoTidyTests-default-final.xcresult \
+  -packageCachePath /private/tmp/mac-foundry-phototidy-trash-run/package-cache \
+  -clonedSourcePackagesDirPath /private/tmp/mac-foundry-phototidy-trash-run/source-packages \
+  -parallel-testing-enabled NO \
+  CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-phototidy-trash-run/modules \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-phototidy-trash-run/modules \
+xcodebuild test \
+  -project /private/tmp/mac-foundry-phototidy-trash-run/project/PhotoTidy.xcodeproj \
+  -scheme PhotoTidy -destination 'platform=macOS,arch=arm64' \
+  -derivedDataPath /private/tmp/mac-foundry-phototidy-trash-run/derived \
+  -resultBundlePath /private/tmp/mac-foundry-phototidy-trash-run/PhotoTidyTests-system-trash-final2.xcresult \
+  -packageCachePath /private/tmp/mac-foundry-phototidy-trash-run/package-cache \
+  -clonedSourcePackagesDirPath /private/tmp/mac-foundry-phototidy-trash-run/source-packages \
+  -parallel-testing-enabled NO \
+  'SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG PHOTOTIDY_REAL_TRASH_TEST' \
+  CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-phototidy-trash-run/modules \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-phototidy-trash-run/modules \
+xcodebuild build \
+  -project /private/tmp/mac-foundry-phototidy-trash-run/project/PhotoTidy.xcodeproj \
+  -scheme PhotoTidy -configuration Debug -destination 'platform=macOS,arch=arm64' \
+  -derivedDataPath /private/tmp/mac-foundry-phototidy-trash-run/derived \
+  -packageCachePath /private/tmp/mac-foundry-phototidy-trash-run/package-cache \
+  -clonedSourcePackagesDirPath /private/tmp/mac-foundry-phototidy-trash-run/source-packages \
+  CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+
+CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-phototidy-trash-run/modules \
+SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-phototidy-trash-run/modules \
+swift test --disable-sandbox --manifest-cache=local \
+  --scratch-path /private/tmp/mac-foundry-phototidy-trash-run/shared-swift-scratch
+```
+
+
+- The ordinary PhotoTidy XCTest suite passed 11/11 with no skips. Result bundle: /private/tmp/mac-foundry-phototidy-trash-run/PhotoTidyTests-default-final.xcresult.
+- A compile-time opt-in integration case (SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG PHOTOTIDY_REAL_TRASH_TEST) passed with the entire suite: 12/12, 0 failures, 0 skips. Result bundle: /private/tmp/mac-foundry-phototidy-trash-run/PhotoTidyTests-system-trash-final2.xcresult.
+- The case creates two identical UUID-named valid 1x1 PNGs under a temporary directory, scans them with UtilityFiles.exactImageDuplicates, and calls PhotoTidyCleanup.moveToTrash with the production SystemPhotoTidyMoveCoordinator. A test-only capturing mover invokes the same FileManager.trashItem(at:resultingItemURL:) call and retains only its returned URL for restoration. Assertions verify that only the selected file leaves the source folder, the sibling hash remains unchanged, the returned Trash item contains the expected bytes, restoration returns it to the selected path, the returned URL is gone, and both restored/source hashes match.
+- The test never lists or empties Trash and does not touch existing items; it uses only its generated file and restores it before deleting the temporary fixture directory. The ordinary suite does not include the opt-in test.
+- Shared swift test --disable-sandbox --manifest-cache=local --scratch-path /private/tmp/mac-foundry-phototidy-trash-run/shared-swift-scratch passed 34/34 under the Xcode runner's host access. A restricted CLI attempt failed only the image-type fixtures because its UTType lookup returned dynamic types; an elevated probe returned public.png conforming to public.image. No shared source was changed.
+- The standalone Debug app build passed. Main executable SHA-256: ced97e647feddbdfc5d0ae288601feed68838fa5234a50b14eff9bcecb30684f. codesign --verify --deep --strict passed with local ad-hoc signing only.
+
+Build log: /private/tmp/mac-foundry-phototidy-trash-run/PhotoTidy-build-committed.log. App artifact: /private/tmp/mac-foundry-phototidy-trash-run/derived/Build/Products/Debug/PhotoTidy.app/Contents/MacOS/PhotoTidy. Integration-test log: /private/tmp/mac-foundry-phototidy-trash-run/PhotoTidyTests-system-trash-final2.log. Shared test log: /private/tmp/mac-foundry-phototidy-trash-run/shared-swift-test-final.log.
+
+This validates the cleanup service and system Trash API for synthetic data. It does not validate the confirmation/cancel interface, Finder's Restore UI, a signed sandbox build, accessibility, or any release gate. G01–G15 remain unknown.
