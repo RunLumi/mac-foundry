@@ -74,3 +74,13 @@ The temporary XcodeGen project used absolute local package/entitlement paths and
 
 - App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.clipflow`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. Profile backup is stored locally at `key-backup/profiles/com.runlumi.clipflow.provisionprofile` with owner-only permissions; the folder is Git-ignored.
 - The matching private signing identity is not installed in this Mac's Keychain. **No G01–G15 hard gate is passed by profile creation; the app remains unsigned and unsubmitted.**
+
+## Isolated system pasteboard adapter — source `eb29cc3` (2026-12-08)
+
+- `SystemClipPasteboard` accepts an injected `NSPasteboard`; production still defaults to `NSPasteboard.general`. The added XCTest creates `NSPasteboard.withUniqueName()`, writes only generated text, verifies capture and copy-back through the production adapter, and calls `releaseGlobally()` in `defer`. It never reads or writes the user's general clipboard.
+- On arm64 macOS 27.2.1 (26B131), Xcode 27.2 (27B52), the ClipFlow test suite passed **8/8, zero failures, no skips**. The new adapter test passed. Result bundle: `/private/tmp/mac-foundry-clipflow-current/ClipFlow-reviewed.xcresult`.
+- Standalone Debug build passed with local ad-hoc signing (`CODE_SIGN_IDENTITY=-`). Strict bundle verification passed. Main executable SHA-256: `84599d029ffded93b1bd7a136e508810001979ac282a3b5fd152863bbf380fe3`; artifact: `/private/tmp/mac-foundry-clipflow-derived/Build/Products/Debug/ClipFlow.app/Contents/MacOS/ClipFlow`.
+- Shared `swift test --disable-sandbox --manifest-cache=local` passed **34/34** using a task-scoped scratch path. Initial Xcode and SwiftPM attempts stopped before compilation because the host sandbox blocked Xcode's configured manifest cache; the approved retry used task-scoped package caches.
+- This validates the adapter against an isolated named pasteboard only. It does not establish privacy-marker handling or ownership-race behavior on the general clipboard, restoration of rich/non-text formats, visual/accessibility behavior, or release readiness. All hard gates remain unknown.
+
+Apple documents [`withUniqueName()`](https://developer.apple.com/documentation/appkit/nspasteboard/withuniquename()) as creating a system-unique pasteboard and [`releaseGlobally()`](https://developer.apple.com/documentation/appkit/nspasteboard/releaseglobally()) as releasing its pasteboard-server resources.
