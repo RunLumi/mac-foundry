@@ -173,6 +173,14 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Next executable action: poll session 19144 after the founder inspects the visible system dialog; then verify the package signature. Separately, obtain Apple Ads API access for measured keywords and complete required listing assets before upload/submission.
 - Handoff / rollback: no remote store changes occurred. No credentials were printed or committed; preserve local ignored signing backups and unrelated dirty app work.
 
+### 2026-12-08 00:24 +07:00 — STORE-METADATA-01 / Apple Ads credential check
+- Agent / owner: Codex lead; Apple Ads read-only access is unavailable in this session.
+- Objective: obtain measured Apple Ads popularity for the 14 commercial listing keywords without substituting web-search estimates.
+- Checks: no APPLE_ADS_ACCESS_TOKEN or APPLE_ADS_ACCOUNT_ID was present in the shell environment; game-foundry and app-foundry project config searches exposed no Apple Ads credential; the game-foundry .env.store contains only ASC and Google Play variable names; login Keychain label search found no Apple Ads/Search Ads item. The game-foundry read-only fetch script requires the two Apple Ads environment variables.
+- Result: no Apple Ads popularity request was made and no keyword metadata was written. All 14 App Store records still have empty keywords and promotional text, per the 2026-12-08 API readback.
+- Next executable action: use the authorized Apple Ads account setup to create or retrieve a read-only API token/account ID; then measure candidate terms by country/period and keep absent top-K results unknown. If no access is supplied, leave keywords blank.
+- Handoff: no credentials were printed or written. The App Store Connect API key remains separate and is not an Apple Ads token.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome
