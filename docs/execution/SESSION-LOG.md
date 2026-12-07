@@ -622,3 +622,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - PR #5 remains open/draft at remote `c06ea4f`, based on `e6f34b7`, with zero checks. GitHub currently reports `mergeable_state=dirty`; local `git merge-tree --write-tree origin/main origin/foundry/utility-feature-completion` returned a conflict-free tree. Do not push while this mismatch is unexplained.
 - The shared `/Volumes/SANDISK-Data/mac-foundry` checkout contains unrelated release, project, and test working changes; it was not changed. All release gates remain unknown. No UI or accessibility review was performed.
 - Next: choose the next independently actionable app slice; keep general-pasteboard privacy, contention, menu-bar UI, and visual/accessibility checks open for a disposable QA session.
+
+### 2026-12-08 01:06 +07:00 — Claim Stage Cue's run-of-show and timer slice
+- The roadmap ranks Stage Cue as the earliest low-domain-liability pilot candidate. Existing shared tests cover CSV and clock formatting, but the app has no unit-test target; its run-of-show UI also lacks the reorder action required by its design contract.
+- Claimed STG-CORE-01 for selected-cue reordering, guarded while the timer runs, deterministic elapsed/pause/resume/overtime tests, and safe time-adjustment bounds. Only generated cues and injected monotonic instants are used.
+- Next: generate the Xcode project, run the app-specific suite, shared Swift tests and standalone Debug build, then record evidence and remaining external-display/visual gates.
