@@ -143,3 +143,10 @@ The active PhotoTidy profile matches `com.runlumi.phototidy`, its bundled certif
 `xcodebuild test` on the unsigned Debug scheme passed all 11 `PhotoTidyCleanupTests`. The tests use valid synthetic PNG fixtures, injected or test-directory movers, and temporary folders; they do not invoke Finder Trash. The initial run failed 11/11 because the old fixture labeled arbitrary text bytes as `.png`; the fixture correction is test-only.
 
 Across the nine app-specific unit-test targets in this checkout, 61 tests passed: ClipFlow 5, CutFast 8, PhotoTidy 11, QuietWeb 2, Reclaim 7, ScreenText 7, ShareReady 7, VoiceLocal 10, WorkspaceFlow 4. Six apps have no app-specific unit-test target. Native UI automation, real customer-like fixtures, signed runtime and every G01–G15 release gate remain unverified.
+
+
+## Native UI test overlay build — source `c340e260` (2026-12-08)
+
+`python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-build-20261208` completed successfully for all 15 targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. Per-app logs and `.xcresult` bundles are under `/private/tmp/mac-foundry-native-ui-build-20261208/<App>/`.
+
+This compiled the test-only XCTest overlays; **no UI test case ran**. It does not establish native runtime behavior, accessibility, permissions, recovery or any G01–G15 gate. No production signing, upload or submission occurred.

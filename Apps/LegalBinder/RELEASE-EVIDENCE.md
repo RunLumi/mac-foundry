@@ -75,3 +75,9 @@ Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/
 
 - App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.legalbinder`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. profile created Profile backup is local at `key-backup/profiles/com.runlumi.legalbinder.provisionprofile` with owner-only permissions; the folder is Git-ignored.
 - At the 2026-12-07 profile readback the matching private signing identity was not installed. On 2026-12-08 the existing Mac Installer Distribution identity was recovered and a synthetic package signature verified; this did not sign or validate the LegalBinder app. G01–G15 remain unknown and the app is unsubmitted.
+
+## Native UI test overlay build — source `c340e260` (2026-12-08)
+
+`python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-build-20261208` completed successfully for all 15 targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. Per-app logs and `.xcresult` bundles are under `/private/tmp/mac-foundry-native-ui-build-20261208/<App>/`.
+
+This compiled the test-only XCTest overlays; **no UI test case ran**. It does not establish native runtime behavior, accessibility, permissions, recovery or any G01–G15 gate. No production signing, upload or submission occurred.

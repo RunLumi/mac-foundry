@@ -557,3 +557,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Six apps have no app-specific XCTest target. No native UI automation ran, no Finder Trash action ran, and no exact-candidate hard gate changed.
 - The local PhotoTidy App Store archive still waits at SecurityAgent for the action-time Keychain approval. No app is signed, uploaded or submitted; all G01–G15 remain unknown.
 - Next: after approval, finish local archive/package verification; independently address native UI, runtime, privacy and other exact-candidate release gates before any upload.
+
+### 2026-12-08 03:47 +07:00 — Compile native UI test overlays for all apps
+- `python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-build-20261208` completed successfully for all 15 targets on source tree `c340e260` (Apple Silicon, macOS 27.2.1, Xcode 27.2, Swift 6.4.2). Each app has an `xcodebuild.log` and `Tests.xcresult` under the output directory.
+- This compiled test-only XCTest overlays with ad-hoc test signing; no test case ran. It is not native runtime evidence and passes no G05/G06 or other G01–G15 gate.
+- The PhotoTidy App Store archive remains at the Keychain `codesign` prompt. No app was production-signed, uploaded or submitted.

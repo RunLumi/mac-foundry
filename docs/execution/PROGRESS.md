@@ -253,3 +253,8 @@ Four read-only JWT probes using available local key files returned HTTP 401. No 
 
 - Unsigned Xcode unit-test targets passed across the nine apps that define one: ClipFlow 5, CutFast 8, PhotoTidy 11, QuietWeb 2, Reclaim 7, ScreenText 7, ShareReady 7, VoiceLocal 10 and WorkspaceFlow 4 (61 tests total). PhotoTidy’s first rerun failed because cleanup tests used arbitrary text bytes with `.png` names; valid synthetic PNG fixtures fixed that, and the rerun passed 11/11.
 - This did not run native UI automation; six apps have no app-specific unit-test target. It did not pass G01–G15. The local PhotoTidy App Store archive still waits at Keychain access and is not signed/verified.
+
+### Native UI test overlays compiled (2026-12-08 03:47 +07:00)
+
+- `python3 scripts/qa.py native all --action build-for-testing` succeeded for 15/15 app targets on source tree `c340e260`. All logs and result bundles are under `/private/tmp/mac-foundry-native-ui-build-20261208/`.
+- This is compile-only. No UI test case ran; native UX, permissions, accessibility, recovery and every G01–G15 gate remain unknown. The PhotoTidy signing prompt is still pending.
