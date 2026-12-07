@@ -150,11 +150,11 @@ Four read-only JWT probes using available local key files returned HTTP 401. No 
 
 - Apple currently documents App Store version creation, version-localization updates, review-submission creation, and API-keyed Transporter uploads. The repository already contains the guarded Transporter wrapper and 14 listing drafts; no duplicate tool commit is needed.
 - This checkout has no exposed Chrome/Browser automation handle. The App Store Connect API access page was queued in Codex for the user. Apple requires an Account Holder or Admin to create a team key; team keys apply to all apps and cannot be app-scoped. App Manager covers app information, pricing, and delivery, but the key has portfolio-wide reach.
-- Next: create the least-privileged team key that supports app metadata/build delivery, place its private .p8 at ~/private_keys/AuthKey_<KEY_ID>.p8 with owner-only permissions, and send only the Key ID and Issuer ID. Keep certificates/profiles local. After authentication, read back the 15 ASC records before any mutation.
+- Next: provide the Issuer ID and matching Key ID for an existing team key. The four local keys returned 401 only when tried with the individual-key token format; confirm which one is a team key instead of creating a duplicate. After successful read-only authentication, reread the 15 ASC records before any mutation.
 
 ### Authentication probe (2026-12-07 10:39 +07:00)
 
-- Four existing API key files were found in `~/.appstoreconnect/private_keys`. All four now have owner-only permissions; two had allowed group/other access before this task. Their contents remained local and were not printed.
+- Four existing API key files were found in `~/.appstoreconnect/private_keys`. All four now have owner-only permissions; two had allowed group/other access before this task. Private key bytes were used only in-process to sign short-lived tokens, never printed or copied to another file.
 - Apple documents individual-key tokens with `sub=user` and no `iss`. A separate two-minute token scoped to `GET /v1/apps` for each key returned `401 NOT_AUTHORIZED`; no App Store Connect data was returned and no write was attempted. `ASC_API_ISSUER_ID` is absent from the environment and login shell.
 - TinyFish currently has a negative wallet balance and its Mac Foundry App Store Connect profile has no recorded sign-in, so no TinyFish browser run was started. The Codex API access page remains queued.
 - Next: provide the team Issuer ID and matching Key ID for one existing local key; then make only a read-only API request. Do not create duplicate keys unless the existing team key is confirmed revoked or inaccessible.
