@@ -23,12 +23,12 @@ Apple's current references set limits of 30 characters for app name and subtitle
 
 ## Release state
 
-- Existing records: last readback on 2026-12-06 showed 15 macOS 0.1.0 drafts with privacy/support URLs, no builds and no submissions. Current App Store Connect state has not been reread.
-- Keywords: no Apple Ads popularity data or competitor check is recorded. Candidate terms in each draft are unranked. Google search volume is not used as a substitute for Apple Ads popularity.
+- Current authenticated readback (2026-12-07): 15 MAC_OS 0.1.0 versions are in PREPARE_FOR_SUBMISSION with no builds. Fourteen commercial records have their en-US names, subtitles, descriptions, and canonical support/privacy URLs synced and verified by API readback. Reference remains internal-only and was not modified. No version was submitted.
+- Keywords remain blank; Apple Ads popularity and trademark/competitor checks are incomplete. Candidate terms remain unranked; Google search volume is not a substitute for Apple Ads popularity.
 - Pricing, category, localization, privacy labels, age ratings, screenshots, review notes and candidate-specific gates remain open.
 - A signed archive and exact-build QA evidence are required before an upload or review submission. WorkspaceFlow remains on hold until its Mac App Store route is resolved.
 
-These drafts are based on current product/design documentation and preserve known limits. They must be checked against the exact build and App Store Connect record before use.
+These drafts are based on current product/design documentation. Draft metadata is now synced to App Store Connect but has not been submitted for review. Verify every claim against the exact build and finish remaining release gates before submission.
 
 ## Common support and privacy URLs
 

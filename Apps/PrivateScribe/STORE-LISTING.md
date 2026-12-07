@@ -1,6 +1,6 @@
 # Private Scribe for Mac — Mac App Store listing draft
 
-**Status:** Draft only; not uploaded or approved.  
+**Status:** Draft metadata synced to App Store Connect on 2026-12-07; not submitted for App Review.  
 **Locale:** en-US.  
 **Source:** [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md).  
 **Name check:** Uses the current Xcode display name; confirm the exact App Store Connect record before upload. Last account readback on 2026-12-06 showed 15 macOS 0.1.0 draft records; current records were not rechecked.
