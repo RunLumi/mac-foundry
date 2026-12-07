@@ -1,6 +1,6 @@
 # LegalBinder release evidence
 
-Local source commit `2b6d411ce0481113b59c5da2529bdf9b561ca08a`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug. Shared `swift test` passed 30 tests and all 15 app targets built. No signed runtime or independent PDF renderer review is recorded.
+Current tested source commit `9e629deda143d2608e42f3bb8053da03373b807c`; Apple Silicon Mac mini, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. Shared `swift test` passed 49/49. A temporary SwiftPM executable target compiled the exact Legal Binder sources and package dependencies. It did not build the configured Xcode app bundle. No successful app-window launch, signed runtime, or independent PDF renderer review is recorded.
 
 Record a link or reproducible command and observed outcome for each gate in [release gates](../../docs/RELEASE-GATES.md). Unknown blocks commercial release.
 
@@ -84,5 +84,15 @@ Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/
 
 ## App Store provisioning profile — 2026-12-07
 
-- App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.legalbinder`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. profile created Profile backup is local at `key-backup/profiles/com.runlumi.legalbinder.provisionprofile` with owner-only permissions; the folder is Git-ignored.
-- At the 2026-12-07 profile readback the matching private signing identity was not installed. On 2026-12-08 the existing Mac Installer Distribution identity was recovered and a synthetic package signature verified; this did not sign or validate the LegalBinder app. G01–G15 remain unknown and the app is unsubmitted.
+- App Store Connect API readback confirmed an ACTIVE `MAC_APP_STORE` profile for `com.runlumi.legalbinder`, expiring 2027-09-21 and linked to the team `MAC_APP_DISTRIBUTION` certificate. Its ignored backup is owner-only.
+- At that 2026-12-07 checkpoint, the matching private signing identity was not installed. A later remote handoff reported signing assets installed and a synthetic installer package verified, but that did not sign or validate Legal Binder.
+
+## Case Desk source integrity and index layout — 2026-12-08
+
+- Source `9e629deda143d2608e42f3bb8053da03373b807c` records a streamed SHA-256 for each scanned PDF. Build copies each source into a unique mode-0700 temporary directory, verifies the copy against the reviewed digest, and renders from that stable snapshot. A changed source is rejected; it cannot inherit the old review approval.
+- The Case Desk now blocks add/remove/reorder/review actions while a scan or build is running and drops a result if its input generation changed. Index rows measure heading width, truncate long names with an ellipsis, and place long Bates ranges on a second line; 18 exhibits fit on each index page.
+- The shared suite passed 49/49, including `longIndexLabelsFitAndReviewRejectsChangedSource` and the 40-exhibit index pagination case. Strategy ledger validation passed (`python3 scripts/strategy.py check`), and its unit suite passed 31/31.
+- XcodeGen generated the configured project. Its `xcodebuild` stopped during SwiftPM dependency resolution because the shared manifest-cache diagnostic under `/Volumes/SSD/symlinks/swiftpm-cache` was not writable. A temporary package-free XcodeGen build then failed in the host's Observation macro server. A temporary SwiftPM executable target compiled the app sources successfully using task-local caches, but did not exercise the configured Xcode app packaging or entitlements.
+- Generated a 12-exhibit synthetic binder with a 24-character prefix, start `999499`, and a 125-character exhibit name. `pdfinfo` reported two letter pages; the PDF SHA-256 is `07e18f2e42a7ad53d92b9c1b37273e51a0d4d17718cfadb6d79049be8d621edd`. The rendered index page was visually inspected at `/private/tmp/mac-foundry-visual/legal-binder-long-index-page1.png`: the long name is ellipsized, the Bates range fits its detail line, and the columns do not overlap.
+- Launching the temporary executable directly crashed with signal 6. Launch Services rejected the manually assembled temporary `.app` with `kLSNoExecutableErr`. No actual Case Desk window, export flow, accessibility path or dark appearance was inspected.
+- Tests used generated PDFs only and do not verify complex client files or legal sufficiency. Secure redaction remains out of scope; no legal compliance claim is made. G01–G15 remain unknown, and no Legal Binder app was signed, uploaded or submitted.

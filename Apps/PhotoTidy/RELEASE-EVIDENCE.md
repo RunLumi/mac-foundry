@@ -191,7 +191,8 @@ The exact merged PR source `f3f9400` exposed a shared image-type bug: on this ho
 
 On Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), Swift 6.4.2, source `4e56314db4186827ff2d60afadfab587ec98807a` passed 38 shared tests and unsigned Debug builds for all 15 app targets. This is synthetic test/compile evidence only and does not replace the separate actual Trash/restore test above or verify real-image precision/recall. No signed app, upload or submission is recorded.
 
-## App Store provisioning profile — 2026-12-07
+## App Store provisioning and archive attempt — 2026-12-07 to 2026-12-08
 
-- App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.phototidy`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. Profile backup is stored locally at `key-backup/profiles/com.runlumi.phototidy.provisionprofile` with owner-only permissions; the folder is Git-ignored.
-- The matching private signing identity is not installed in this Mac's Keychain. **No G01–G15 hard gate is passed by profile creation; the app remains unsigned and unsubmitted.**
+- The 2026-12-07 App Store Connect readback confirmed an ACTIVE `MAC_APP_STORE` profile for `com.runlumi.phototidy`, expiring 2027-09-21 and linked to the team `MAC_APP_DISTRIBUTION` certificate. Its ignored backup is owner-only. At that checkpoint the matching private identity was not installed.
+- A later remote handoff records that the profile and installed identity matched, but a local archive attempt first failed when the app profile was also applied to Swift package targets. A temporary app-target-only signing spec reached `codesign`, then waited for a macOS SecurityAgent approval. The handoff did not verify a completed archive or app signature.
+- This checkout did not approve or use the private signing key, and did not inspect the pending process. No signed PhotoTidy app, upload or submission is established. G01–G15 remain unknown.
