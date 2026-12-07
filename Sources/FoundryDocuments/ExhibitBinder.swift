@@ -87,7 +87,14 @@ public actor ExhibitEngine {
             }
         }
         context.closePDF()
-        guard index == total, let doc = PDFDocument(data: buffer as Data), doc.pageCount == total else { throw ReportError.cannotCreate }
+        guard index == total, let rendered = PDFDocument(data: buffer as Data), rendered.pageCount == total else { throw ReportError.cannotCreate }
+        // Re-home pages in a fresh PDFDocument before adding outlines. PDFKit may
+        // drop outlineRoot changes when serializing the document loaded from data.
+        let doc = PDFDocument()
+        for pageIndex in 0..<total {
+            guard let page = rendered.page(at: pageIndex) else { throw ReportError.cannotCreate }
+            doc.insert(page, at: pageIndex)
+        }
         let root = PDFOutline()
         for (name, offset) in starts {
             guard let page = doc.page(at: offset) else { throw ReportError.cannotCreate }
@@ -97,7 +104,22 @@ public actor ExhibitEngine {
             root.insertChild(outline, at: root.numberOfChildren)
         }
         doc.outlineRoot = root
-        guard let data = doc.dataRepresentation(), PDFDocument(data: data)?.pageCount == total else { throw ReportError.cannotCreate }
+        guard let data = doc.dataRepresentation(),
+              let check = PDFDocument(data: data), check.pageCount == total,
+              let checkOutline = check.outlineRoot,
+              checkOutline.numberOfChildren == starts.count else { throw ReportError.cannotCreate }
+        for (outlineIndex, (name, offset)) in starts.enumerated() {
+            guard let item = checkOutline.child(at: outlineIndex), item.label == name,
+                  let destination = item.destination?.page, check.index(for: destination) == offset else {
+                throw ReportError.cannotCreate
+            }
+        }
+        for pageIndex in 0..<total {
+            let expectedBates = BatesNumber.format(prefix: prefix, number: start + pageIndex)
+            guard let page = check.page(at: pageIndex), page.string?.contains(expectedBates) == true else {
+                throw ReportError.cannotCreate
+            }
+        }
         return data
     }
 }

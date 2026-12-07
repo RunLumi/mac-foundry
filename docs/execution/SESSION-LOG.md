@@ -634,3 +634,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - The test host logged a connection error for `com.apple.linkd.autoShortcut`; it did not fail tests. The expected Stage Cue saved-state path was absent afterward. No external-display, live-event, visual/accessibility, focus, sleep/wake or human readability checks were performed. A read-only peer-review request could not run because the task host had exhausted agent credits; this evidence has no independent review.
 - Local branch is 38 commits ahead and unpushed. PR #5 remains open/draft; GitHub's `dirty` mergeability status still conflicts with the local conflict-free merge tree. No release gates pass; no app was pushed, signed with production credentials, uploaded, submitted or published.
 - Next: reconcile the PR mergeability discrepancy without pushing, then continue the next unblocked product gate. Keep Stage Cue display/live-event validation open for a disposable QA setup.
+
+### 2026-12-08 01:13 +07:00 — Claim Legal Binder assembly verification
+- The roadmap places Legal Binder's unredacted assembly after the Stage Cue pilot. `ExhibitEngine` has scan/build support, but existing tests cover only Bates formatting and the separate masking prototype; the primary assembly output lacks a synthetic end-to-end fixture.
+- Claimed LB-CORE-01 to exercise generated text/blank PDFs through scan and build, verify Bates continuity and bookmark order, compare original bytes before/after, and reject malformed input. No real client document or redaction claim is in scope.
+- Next: add the production-engine fixture test, run shared tests and the Legal Binder app build, then reopen the output and record exact limitations.

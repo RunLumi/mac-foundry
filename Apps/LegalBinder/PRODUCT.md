@@ -3,7 +3,7 @@
 Status: engineering preview; not released, paid or clinically/legal validated.
 
 Buyer: Boutique litigation firms.
-Price: $39/month hypothesis; test rather than assume.
+Price: US $9.99 lifetime hypothesis, matching the portfolio brief. Test buyer commitment and support cost before launch; no payment collection is configured.
 
 ## Implemented scope
 Assemble a Bates-numbered exhibit PDF with bookmarks and sensitive-text review flags. No secure redaction claim.
