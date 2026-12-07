@@ -769,3 +769,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - VoiceLocal's generated chunk/export and playback lifecycle tests passed. CoreMedia asset-creation/export permission messages and URLAsset/AudioQueue diagnostics appeared in the exporter test; its bounds and source-preservation assertions passed. No microphone or live speech recognition was invoked.
 - Both app hosts reported new saved-state paths under QA-only containers and said existing state would not be touched. Their test logs and `.xcresult` bundles are under `/private/tmp/mac-foundry-screentext-unit-run-20261208/` and `/private/tmp/mac-foundry-voicelocal-unit-run-20261208/`. Generated projects/specs were removed. Copy feedback in a running window, accessibility, signed sandbox behavior and release gates remain unverified.
 - Next: run the repository's non-interactive QA evidence validator, then continue with the next source-level safety issue; do not attempt native UI outside a disposable QA session.
+
+### 2026-12-08 05:26 +07:00 — Pass repository QA evidence checks
+- `python3 -m unittest discover -s qa/tests -v` passed 10/10. `python3 scripts/qa.py catalog` reported the 14 commercial apps with 26 checks each and Reference as smoke-only.
+- These checks validate evidence schema and catalog coverage only. They do not pass app release gates or validate runtime behavior. No app artifact, store record, signing profile or PR was changed.
+- Next: refresh GitHub PR #5 and remote branch state, then choose the next independent source-safety task from the ledger.
