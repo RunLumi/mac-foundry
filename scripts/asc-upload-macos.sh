@@ -23,8 +23,9 @@ Required environment for --upload:
   ASC_API_KEY_ID       App Store Connect API key ID
   ASC_API_ISSUER_ID    App Store Connect Issuer ID
 
-The matching AuthKey_<key-id>.p8 file must be in one of Transporter's standard
-private_keys directories. Never commit the key or paste its contents into chat.
+The matching AuthKey_<key-id>.p8 file may be in the repository's ignored
+key-backup directory or a standard Transporter private_keys directory. Never commit
+the key or paste its contents into chat.
 USAGE
 }
 
@@ -143,7 +144,7 @@ api_issuer_id="${ASC_API_ISSUER_ID:-}"
 [[ "$api_issuer_id" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]] || \
   fail "ASC_API_ISSUER_ID is missing or malformed"
 
-key_dirs=("$PWD/private_keys")
+key_dirs=("$repo_root/key-backup" "$PWD/private_keys")
 if [[ -n "${HOME:-}" ]]; then
   key_dirs+=("$HOME/private_keys" "$HOME/.private_keys" "$HOME/.appstoreconnect/private_keys")
 fi
@@ -155,7 +156,7 @@ for key_dir in "${key_dirs[@]}"; do
     break
   fi
 done
-[[ -n "$key_file" ]] || fail "matching API key file is not in a standard Transporter private_keys directory"
+[[ -n "$key_file" ]] || fail "matching API key file is not in key-backup or a standard Transporter private_keys directory"
 
 key_mode="$(stat -f '%Lp' "$key_file")"
 if [[ "$key_mode" =~ ^[0-7]+$ ]] && (( (8#$key_mode & 077) != 0 )); then
@@ -163,5 +164,14 @@ if [[ "$key_mode" =~ ^[0-7]+$ ]] && (( (8#$key_mode & 077) != 0 )); then
 fi
 
 printf 'Uploading signed package for %s through Apple Transporter using API-key auth.\n' "$app"
-"${transporter[@]}" -m upload -apiKey "$api_key_id" -apiIssuer "$api_issuer_id" \
-  -assetFile "$package" -v informational
+if [[ "$key_file" == "$repo_root/key-backup/AuthKey_${api_key_id}.p8" ]]; then
+  temp_root="$(mktemp -d "${TMPDIR:-/tmp}/asc-transporter.XXXXXX")"
+  trap 'rm -rf "$temp_root"' EXIT
+  mkdir "$temp_root/private_keys"
+  ln -s "$key_file" "$temp_root/private_keys/AuthKey_${api_key_id}.p8"
+  (cd "$temp_root" && "${transporter[@]}" -m upload -apiKey "$api_key_id" -apiIssuer "$api_issuer_id" \
+    -assetFile "$package" -v informational)
+else
+  "${transporter[@]}" -m upload -apiKey "$api_key_id" -apiIssuer "$api_issuer_id" \
+    -assetFile "$package" -v informational
+fi

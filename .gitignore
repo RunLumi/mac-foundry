@@ -18,3 +18,4 @@ xcuserdata/
 __pycache__/
 QAResults/
 Apps/*/.foundry-qa-*
+/key-backup/
