@@ -17,26 +17,11 @@ struct Clip: Identifiable, Equatable {
     }
 }
 
-@MainActor protocol ClipPasteboardWriting: AnyObject {
-    var changeCount: Int { get }
-    var plainText: String? { get }
-    func prepareForStringWrite() -> Int
-    @discardableResult func setPlainText(_ text: String) -> Bool
-}
+@MainActor protocol ClipPasteboardWriting: PasteboardTextWriting {}
 
 @MainActor enum ClipPasteboardCopy {
     static func replaceText(_ text: String, on pasteboard: any ClipPasteboardWriting) -> Bool {
-        let previousText = pasteboard.plainText
-        let preparedChangeCount = pasteboard.prepareForStringWrite()
-        guard pasteboard.setPlainText(text) else {
-            // Don't overwrite a clipboard update from another app. If ownership did not
-            // change, restore the previous plain text after our failed write.
-            if pasteboard.changeCount == preparedChangeCount, let previousText {
-                _ = pasteboard.setPlainText(previousText)
-            }
-            return false
-        }
-        return pasteboard.plainText == text
+        PasteboardTextCopy.replaceText(text, on: pasteboard)
     }
 }
 
