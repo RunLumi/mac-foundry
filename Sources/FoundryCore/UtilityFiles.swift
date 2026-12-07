@@ -1,6 +1,6 @@
 import Foundation
 import CryptoKit
-import UniformTypeIdentifiers
+import ImageIO
 
 public enum UtilityError: LocalizedError {
     case invalid(String)
@@ -115,11 +115,16 @@ public enum UtilityFiles {
         "\"" + value.replacingOccurrences(of: "\"", with: "\"\"") + "\""
     }
 
+    private static func isImageData(at url: URL) -> Bool {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary) else {
+            return false
+        }
+        return CGImageSourceGetCount(source) > 0
+    }
+
     public static func exactImageDuplicates(in root: URL) throws -> [DuplicateGroup] {
         try LocalFiles.withAccess(to: root) { root in
-            let images = try scan(root).filter {
-                UTType(filenameExtension: $0.url.pathExtension)?.conforms(to: .image) == true
-            }
+            let images = try scan(root).filter { isImageData(at: $0.url) }
             let buckets = Dictionary(grouping: images, by: \.bytes).values.filter { $0.count > 1 }
             var matches: [String: [ScannedFile]] = [:]
             var bytesRead: Int64 = 0

@@ -1,4 +1,7 @@
+import CoreGraphics
 import Foundation
+import ImageIO
+import UniformTypeIdentifiers
 import XCTest
 @testable import FoundryCore
 
@@ -13,20 +16,43 @@ final class UtilityFilesTests: XCTestCase {
         let a = root.appendingPathComponent("a.png"), b = root.appendingPathComponent("b.png")
         let c = root.appendingPathComponent("different.png")
         let hidden = root.appendingPathComponent(".hidden.txt")
-        try Data([1, 2, 3]).write(to: a); try Data([1, 2, 3]).write(to: b); try Data([1, 2, 4]).write(to: c)
+        let duplicatePNG = try pngData(red: 0.1, green: 0.3, blue: 0.7)
+        try duplicatePNG.write(to: a); try duplicatePNG.write(to: b)
+        try pngData(red: 0.8, green: 0.2, blue: 0.1).write(to: c)
+        try Data("not a PNG".utf8).write(to: root.appendingPathComponent("corrupt.png"))
+        try Data("not a PNG".utf8).write(to: root.appendingPathComponent("corrupt-copy.png"))
         try Data([5]).write(to: hidden)
         try FileManager.default.createSymbolicLink(at: root.appendingPathComponent("link.png"), withDestinationURL: a)
         let package = root.appendingPathComponent("Example.app", isDirectory: true)
         try FileManager.default.createDirectory(at: package, withIntermediateDirectories: false)
         try Data([9]).write(to: package.appendingPathComponent("inside.txt"))
-        XCTAssertEqual(try UtilityFiles.scan(root).count, 3)
+        XCTAssertEqual(try UtilityFiles.scan(root).count, 5)
         XCTAssertFalse(try UtilityFiles.scan(root).contains { $0.url.lastPathComponent == hidden.lastPathComponent })
         XCTAssertFalse(try UtilityFiles.scan(root).contains { $0.url.path.contains("Example.app") })
         let groups = try UtilityFiles.exactImageDuplicates(in: root)
         XCTAssertEqual(groups.count, 1); XCTAssertEqual(groups.first?.files.count, 2)
-        XCTAssertEqual(groups.first?.duplicateBytes, 3)
+        XCTAssertEqual(groups.first?.duplicateBytes, Int64(duplicatePNG.count))
         XCTAssertThrowsError(try UtilityFiles.scan(root, maximumEntries: 1))
     }
+
+    private func pngData(red: CGFloat, green: CGFloat, blue: CGFloat) throws -> Data {
+        guard let context = CGContext(data: nil, width: 4, height: 4, bitsPerComponent: 8, bytesPerRow: 0,
+            space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else {
+            throw FixtureError.cannotCreateImage
+        }
+        context.setFillColor(red: red, green: green, blue: blue, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: 4, height: 4))
+        guard let image = context.makeImage() else { throw FixtureError.cannotCreateImage }
+        let data = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil) else {
+            throw FixtureError.cannotCreateImage
+        }
+        CGImageDestinationAddImage(destination, image, nil)
+        guard CGImageDestinationFinalize(destination) else { throw FixtureError.cannotCreateImage }
+        return data as Data
+    }
+
+    private enum FixtureError: Error { case cannotCreateImage }
 
     func testReclaimFiltersAndLogicalByteTotals() throws {
         let root = try folder(); defer { try? FileManager.default.removeItem(at: root) }

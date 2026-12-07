@@ -26,8 +26,9 @@ public enum PhotoSimilarity {
     public static func scan(_ root: URL, threshold: Int = 6) throws -> VisualScan {
         guard (0...12).contains(threshold) else { throw UtilityError.invalid("Unsupported similarity threshold.") }
         return try LocalFiles.withAccess(to: root) { root in
-            let files = try UtilityFiles.scan(root).filter { UTType(filenameExtension: $0.url.pathExtension)?.conforms(to: .image) == true }
-                .sorted { $0.url.path < $1.url.path }
+            // Inspect file data rather than trusting a filename extension. A dynamic UTType
+            // derived from an extension is not guaranteed to carry image conformance.
+            let files = try UtilityFiles.scan(root).sorted { $0.url.path < $1.url.path }
             guard files.count <= 1000 else { throw UtilityError.invalid("Visual search supports up to 1,000 images. Choose a smaller folder.") }
             var photos: [VisualPhoto] = []
             var skipped = 0
