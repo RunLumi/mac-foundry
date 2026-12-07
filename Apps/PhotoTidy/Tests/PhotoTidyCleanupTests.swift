@@ -121,6 +121,70 @@ final class PhotoTidyCleanupTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: sibling.url), fixture.bytes)
     }
 
+#if PHOTOTIDY_REAL_TRASH_TEST
+    func testSystemTrashMovesAndRestoresOnlySyntheticDuplicate() throws {
+        let fileManager = FileManager.default
+        let fixtureID = UUID().uuidString
+        let root = fileManager.temporaryDirectory
+            .appendingPathComponent("PhotoTidy-RealTrash-\(fixtureID)", isDirectory: true)
+        try fileManager.createDirectory(at: root, withIntermediateDirectories: false)
+        let imageBytes = try XCTUnwrap(Data(base64Encoded:
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg=="
+        ))
+        let selectedURL = root.appendingPathComponent("selected-\(fixtureID).png")
+        let retainedURL = root.appendingPathComponent("retained-\(fixtureID).png")
+        try imageBytes.write(to: selectedURL)
+        try imageBytes.write(to: retainedURL)
+
+        let group = try XCTUnwrap(UtilityFiles.exactImageDuplicates(in: root).first)
+        XCTAssertEqual(group.files.count, 2)
+        let selected = try XCTUnwrap(group.files.first {
+            $0.url.standardizedFileURL == selectedURL.standardizedFileURL
+        })
+        let expectedHash = SHA256.hash(data: imageBytes)
+        let mover = CapturingSystemTrashMover()
+        var trashedURL: URL?
+
+        defer {
+            let recoveryURL = trashedURL ?? mover.resultingURL
+            if let recoveryURL, fileManager.fileExists(atPath: recoveryURL.path),
+               !fileManager.fileExists(atPath: selectedURL.path) {
+                do { try fileManager.moveItem(at: recoveryURL, to: selectedURL) }
+                catch { XCTFail("Could not restore the synthetic image from Trash: \(error)") }
+            }
+            if fileManager.fileExists(atPath: selectedURL.path),
+               fileManager.fileExists(atPath: retainedURL.path) {
+                try? fileManager.removeItem(at: root)
+            }
+        }
+
+        let result = try PhotoTidyCleanup.moveToTrash(
+            selected,
+            groupID: group.id,
+            groupFiles: group.files,
+            accessRoot: root,
+            confirmed: true,
+            mover: mover
+        )
+        trashedURL = try XCTUnwrap(mover.resultingURL)
+        XCTAssertEqual(result?.fileName, selectedURL.lastPathComponent)
+        XCTAssertFalse(fileManager.fileExists(atPath: selectedURL.path))
+        XCTAssertTrue(fileManager.fileExists(atPath: retainedURL.path))
+        XCTAssertEqual(SHA256.hash(data: try Data(contentsOf: retainedURL)), expectedHash)
+
+        let movedURL = try XCTUnwrap(trashedURL)
+        XCTAssertTrue(fileManager.fileExists(atPath: movedURL.path))
+        XCTAssertEqual(try Data(contentsOf: movedURL), imageBytes)
+
+        try fileManager.moveItem(at: movedURL, to: selectedURL)
+        trashedURL = nil
+        XCTAssertFalse(fileManager.fileExists(atPath: movedURL.path))
+        XCTAssertTrue(fileManager.fileExists(atPath: selectedURL.path))
+        XCTAssertEqual(SHA256.hash(data: try Data(contentsOf: selectedURL)), expectedHash)
+        XCTAssertEqual(SHA256.hash(data: try Data(contentsOf: retainedURL)), expectedHash)
+    }
+#endif
+
     func testTrashMoverFailureLeavesSourceUntouched() throws {
         let fixture = try duplicateFixture()
         defer { try? FileManager.default.removeItem(at: fixture.root) }
@@ -317,6 +381,34 @@ private final class RecordingTrashMover: PhotoTidyTrashMoving, @unchecked Sendab
         urls.append(url)
     }
 }
+
+#if PHOTOTIDY_REAL_TRASH_TEST
+private final class CapturingSystemTrashMover: PhotoTidyTrashMoving, @unchecked Sendable {
+    private let lock = NSLock()
+    private var trashedURL: NSURL?
+
+    var resultingURL: URL? {
+        lock.lock()
+        defer { lock.unlock() }
+        return trashedURL.map { $0 as URL }
+    }
+
+    func moveToTrash(_ url: URL) throws {
+        var result: NSURL?
+        do {
+            try FileManager.default.trashItem(at: url, resultingItemURL: &result)
+        } catch {
+            lock.lock()
+            trashedURL = result
+            lock.unlock()
+            throw error
+        }
+        lock.lock()
+        trashedURL = result
+        lock.unlock()
+    }
+}
+#endif
 
 private struct TestDirectoryTrashMover: PhotoTidyTrashMoving {
     let destinationDirectory: URL
