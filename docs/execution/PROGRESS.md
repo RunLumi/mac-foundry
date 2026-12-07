@@ -225,3 +225,9 @@ Four read-only JWT probes using available local key files returned HTTP 401. No 
 - Read-only checks confirm the 14 installed MAC_APP_STORE profiles match all 14 bundle IDs and each profile certificate matches an installed app-signing identity. The installer identity also verifies the synthetic `.pkg` signature.
 - PhotoTidy's first archive attempt failed because a command-line profile was applied to Swift package targets. A temporary XcodeGen spec then restricted manual signing settings to the PhotoTidy app target. Xcode reached `codesign` with the expected app identity/profile but is waiting in macOS SecurityAgent; no archive/signature pass is established.
 - Required action-time approval for Xcode to use the private key is pending. No keychain prompt could be inspected through the current CUA surface. No app was uploaded or submitted; all G01–G15 remain unknown.
+
+### All-app profile coverage (2026-12-08 02:45 +07:00)
+
+- The explicit goal covers all 15 repository apps. Reference was previously only smoke-tested and had no App Store profile. Created an ACTIVE `MAC_APP_STORE` profile for `com.runlumi.macfoundry.reference` using the already installed Mac App Distribution certificate; no certificate was created or revoked.
+- Read-only API readback now finds at least one ACTIVE MAC_APP_STORE profile for all 15 bundle IDs. Local CMS and installed-identity checks match all 15 profiles. The Reference profile backup is owner-only and installed under the user provisioning-profile directory.
+- This makes signing assets available; it does not change Reference's internal smoke-test product status. ASC still shows 15 `MAC_OS` 0.1.0 records in `PREPARE_FOR_SUBMISSION`, with no attached builds. No app is release-ready; all G01–G15 remain unknown. The PhotoTidy archive is still waiting at Keychain access; no app is signed or submitted.

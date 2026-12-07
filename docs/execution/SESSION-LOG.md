@@ -524,3 +524,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - This validates the evidence tooling and catalog only; no exact-candidate QA record, native app runtime or release gate passed.
 - The PhotoTidy `codesign` process remains live while SecurityAgent runs. The required one-time Keychain access approval is still pending; no app signature, upload or submission is claimed.
 - Next: continue after the user answers the pending approval request; preserve the current release blockers and keep PR #5 draft.
+
+### 2026-12-08 02:45 +07:00 — Prepare signing profile for Reference
+- The user's objective covers all 15 repository apps. A fresh ASC readback showed `com.runlumi.macfoundry.reference` had no active App Store profile, while the other 14 bundle IDs had active profiles.
+- Created `Mac Foundry Reference App Store` through the App Store Connect API, reusing the Mac App Distribution certificate already linked to installed profiles. The API profile readback is ACTIVE; the CMS payload matches the Reference bundle ID and its certificate matches a valid installed identity. The profile is backed up mode 600 under ignored `key-backup/profiles/` and installed mode 600.
+- A fresh read-only API check confirms 15/15 bundle IDs have at least one ACTIVE `MAC_APP_STORE` profile. ASC still shows all 15 versions `PREPARE_FOR_SUBMISSION` with no builds.
+- Reference remains an internal smoke-test product; this profile does not pass its product/release gates. No app was signed, uploaded or submitted.
+- PhotoTidy `codesign` remains live while SecurityAgent runs. The action-time approval for private-key access is still pending. PR #5 remains open/draft/mergeable; no source code or secrets were added by this step.
+- Next: resume PhotoTidy only after the user approves once or asks to stop; continue exact-candidate QA for all 15. Do not submit apps with unknown gates.

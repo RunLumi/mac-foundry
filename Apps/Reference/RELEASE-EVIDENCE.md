@@ -35,3 +35,9 @@ Not scored until hard gates pass.
 
 ## Release decision
 BLOCKED pending applicable evidence. Do not store customer data here.
+
+## App Store profile prepared — 2026-12-08
+
+App Store Connect now has an ACTIVE `MAC_APP_STORE` profile for `com.runlumi.macfoundry.reference`. The CMS payload decodes, its application identifier matches the bundle ID, and its distribution certificate matches an installed Mac App Distribution identity. The owner-only profile backup is in ignored `key-backup/profiles/`; the installed profile is mode 600.
+
+This is signing setup only. Reference remains an internal smoke-test app under its product contract. No exact candidate, public listing assets, signed app, native workflow or applicable G01–G15 gate is verified. No app was uploaded or submitted.
