@@ -1,0 +1,34 @@
+# Mac App Store upload path
+
+The 14 commercial apps already have App Store Connect records. The Apps API does not create new records; Apple says to create them in App Store Connect. Apple documents the Build Uploads resources, while its upload guide also supports Transporter with App Store Connect API keys. This wrapper uses that API-keyed Transporter path for the binary; metadata/version updates and review submission remain separate API work. See [Apps API](https://developer.apple.com/documentation/appstoreconnectapi/apps), [Build Uploads](https://developer.apple.com/documentation/appstoreconnectapi/build-uploads), and [Apple's upload-builds guide](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds).
+
+## Guarded binary upload
+
+[`scripts/asc-upload-macos.sh`](../scripts/asc-upload-macos.sh) accepts one signed `.pkg` at a time. It requires an exact candidate QA JSON that passes `scripts/qa.py check`, a listing marked `Approved for submission`, and a verified package signature. It defaults to preflight-only. It never creates an app record or submits an app for review.
+
+Preflight:
+
+```sh
+bash scripts/asc-upload-macos.sh \
+  --app ClipFlow \
+  --package /path/to/ClipFlow.pkg \
+  --source-commit <full-source-sha> \
+  --qa-evidence /path/to/clipflow-qa.json
+```
+
+Only after the archive is signed for the Mac App Store, the listing is approved, and every applicable hard gate passes:
+
+```sh
+export ASC_API_KEY_ID=<key-id>
+export ASC_API_ISSUER_ID=<issuer-uuid>
+bash scripts/asc-upload-macos.sh \
+  --app ClipFlow \
+  --package /path/to/ClipFlow.pkg \
+  --source-commit <full-source-sha> \
+  --qa-evidence /path/to/clipflow-qa.json \
+  --upload
+```
+
+Transporter reads `AuthKey_<key-id>.p8` from its documented private-key directories; keep that file outside the repository and readable only by its owner. The wrapper never prints key contents. Apple requires JWT authentication; the Issuer ID is not a private key. See [token generation](https://developer.apple.com/documentation/appstoreconnectapi/generating-tokens-for-api-requests) and the [Transporter guide](https://help.apple.com/itc/transporteruserguide/en.lproj/static.html).
+
+An upload is not an App Review submission. After Apple processes the build, metadata and the App Store version submission still need separate API calls and verified status readbacks. The current listing drafts remain unapproved, no complete QA evidence files exist, the Issuer ID is missing, and no valid Mac App Store signing identity/profile is installed; therefore no upload can pass this wrapper today.
