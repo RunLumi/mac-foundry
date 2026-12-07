@@ -1,8 +1,7 @@
 # PrivateScribe release evidence
 
-Build/commit: unknown
-OS, hardware and distribution: unknown
-Reviewer/date: unknown
+Current local source commit `50c2939d02a535cde47d177dc186a4ec75b7b387`; Apple Silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), local ad-hoc Debug only.
+Shared Swift tests: 37/37; PrivateScribe XCTest: 4/4, zero skips and zero runtime warnings. No production-signed build, real microphone run or domain review is recorded.
 
 Record a link or reproducible command and observed outcome for each gate in [release gates](../../docs/RELEASE-GATES.md). Unknown blocks commercial release.
 
@@ -62,3 +61,20 @@ Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/
 
 - App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.privatescribe`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. Profile backup is stored locally at `key-backup/profiles/com.runlumi.privatescribe.provisionprofile` with owner-only permissions; the folder is Git-ignored.
 - The matching private signing identity is not installed in this Mac's Keychain. **No G01–G15 hard gate is passed by profile creation; the app remains unsigned and unsubmitted.**
+
+## App-created recording retention and recovery — source `50c2939d02a535cde47d177dc186a4ec75b7b387` (2026-12-08)
+
+- The session model now belongs to the app rather than the window view. Closing a window stops recording and cancels transcription without deleting the app-created audio. A single pending recording is stored as `pending.m4a` in the app's sandboxed Application Support directory; session initialization loads only a regular, non-symlink file and leaves consent off. Notes and transcript remain in memory and are not saved. After export, deletion is opt-in and defaults off. A failed storage setup disables microphone recording; an existing pending path is never replaced.
+- The new PrivateScribe Xcode suite passed **4/4, zero failures, no skips, zero runtime warnings**. Synthetic tests cover window-close preservation, reinitialization recovery with consent reset, explicit deletion while an unrelated imported-source fixture remains unchanged, and unavailable-storage refusal. They do not invoke AVAudioRecorder, microphone access, Speech, or any recognition model. Result bundle: `/private/tmp/mac-foundry-privatescribe-results/PrivateScribe-final2.xcresult`.
+- Shared `swift test --disable-sandbox --manifest-cache=local` passed **37/37**. Standalone Debug build passed with local ad-hoc signing. Strict signature verification passed. Main executable SHA-256: `5cc297ab608d6d323476dbee841560de1325e4d21dc2ece95f1978f30dadd72e`; artifact: `/private/tmp/mac-foundry-privatescribe-derived/Build/Products/Debug/PrivateScribe.app/Contents/MacOS/PrivateScribe`.
+- The test host created an empty owner-only Application Support `PrivateScribe/Recordings` directory in its app container; it left no recording file there. No user audio, transcript, microphone permission or customer data was accessed.
+- Real window closure, force-quit recovery, audio-file playability, microphone permission, Speech accuracy, long sessions, VoiceOver, clinical/domain review and independent privacy review remain unverified. Transcript and notes do not recover after process restart. All G01–G15 gates remain unknown.
+
+Commands, run from `Apps/PrivateScribe` unless noted:
+
+- `xcodegen generate --spec project.yml`
+- `env TMPDIR=/private/tmp/mac-foundry-privatescribe-derived/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-privatescribe-derived/ModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-privatescribe-derived/ModuleCache xcodebuild -quiet -project PrivateScribe.xcodeproj -scheme PrivateScribe -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-privatescribe-derived -packageCachePath /private/tmp/mac-foundry-privatescribe-derived/PackageCache -clonedSourcePackagesDirPath /private/tmp/mac-foundry-privatescribe-derived/SourcePackages -resultBundlePath /private/tmp/mac-foundry-privatescribe-results/PrivateScribe-final2.xcresult CODE_SIGN_IDENTITY=- test`
+- `env TMPDIR=/private/tmp/mac-foundry-privatescribe-derived/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-privatescribe-derived/ModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-privatescribe-derived/ModuleCache xcodebuild -quiet -project PrivateScribe.xcodeproj -scheme PrivateScribe -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-privatescribe-derived -packageCachePath /private/tmp/mac-foundry-privatescribe-derived/PackageCache -clonedSourcePackagesDirPath /private/tmp/mac-foundry-privatescribe-derived/SourcePackages CODE_SIGN_IDENTITY=- build`
+- `env TMPDIR=/private/tmp/mac-foundry-privatescribe-derived/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-privatescribe-derived/ModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-privatescribe-derived/ModuleCache swift test --disable-sandbox --manifest-cache=local --scratch-path /private/tmp/mac-foundry-privatescribe-results/shared-swift-scratch` (repository root)
+- `xcrun xcresulttool get test-results summary --path /private/tmp/mac-foundry-privatescribe-results/PrivateScribe-final2.xcresult`
+- `codesign --verify --deep --strict --verbose=2 /private/tmp/mac-foundry-privatescribe-derived/Build/Products/Debug/PrivateScribe.app`
