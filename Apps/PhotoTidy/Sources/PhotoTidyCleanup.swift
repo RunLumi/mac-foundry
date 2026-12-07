@@ -1,7 +1,7 @@
 import CryptoKit
 import Foundation
 import FoundryCore
-import UniformTypeIdentifiers
+import ImageIO
 
 enum PhotoTidyCleanupError: LocalizedError, Equatable {
     case notAnExactDuplicateGroup
@@ -103,8 +103,7 @@ enum PhotoTidyCleanup {
         guard file.url.isFileURL,
               accessRoot.isFileURL,
               file.bytes >= 0,
-              file.bytes <= 256 * 1024 * 1024,
-              isImage(file.url) else {
+              file.bytes <= 256 * 1024 * 1024 else {
             throw PhotoTidyCleanupError.unsupportedFile
         }
         guard let sibling = groupFiles.first(where: {
@@ -171,8 +170,7 @@ enum PhotoTidyCleanup {
     ) throws -> String {
         let before = try metadata(for: url)
         guard before.isRegularFile == true,
-              before.isSymbolicLink != true,
-              isImage(url) else {
+              before.isSymbolicLink != true else {
             throw PhotoTidyCleanupError.unsupportedFile
         }
         guard let byteCount = before.fileSize, Int64(byteCount) == scanned.bytes else {
@@ -180,11 +178,12 @@ enum PhotoTidyCleanup {
         }
 
         let digest = try sha256(of: url, expectedBytes: scanned.bytes)
+        guard digest == expectedSHA256 else { throw PhotoTidyCleanupError.changedSinceScan }
+        guard isImage(url) else { throw PhotoTidyCleanupError.unsupportedFile }
         let after = try metadata(for: url)
         guard after.isRegularFile == true,
               after.isSymbolicLink != true,
-              after.fileSize == byteCount,
-              digest == expectedSHA256 else {
+              after.fileSize == byteCount else {
             throw PhotoTidyCleanupError.changedSinceScan
         }
         return digest
@@ -205,7 +204,11 @@ enum PhotoTidyCleanup {
     }
 
     private static func isImage(_ url: URL) -> Bool {
-        UTType(filenameExtension: url.pathExtension)?.conforms(to: .image) == true
+        guard let source = CGImageSourceCreateWithURL(
+            url as CFURL,
+            [kCGImageSourceShouldCache: false] as CFDictionary
+        ) else { return false }
+        return CGImageSourceGetCount(source) > 0
     }
 
     private static func isSHA256(_ value: String) -> Bool {
