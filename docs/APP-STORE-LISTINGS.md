@@ -44,7 +44,7 @@ Apple's current references set limits of 30 characters for app name and subtitle
 ## Release state
 
 - Authenticated API readback on 2026-12-08 found 15 MAC_OS 0.1.0 versions in PREPARE_FOR_SUBMISSION, with no attached builds. The 14 commercial en-US names, subtitles, descriptions, support URLs and privacy URLs match their drafts. All 15 bundle IDs have at least one ACTIVE MAC_APP_STORE profile and a primary category. Reference is still an internal smoke-test app with no public listing copy.
-- Keywords and promotional text remain blank. Pricing, localization, privacy labels, age-rating answers, screenshots, review notes and exact-candidate QA remain incomplete. A local PhotoTidy archive is waiting at codesign for one-time Keychain access; no signed app or package is verified.
+- Keywords and promotional text remain blank. Age declarations for all 15 records now have `NONE`/`false` content answers; ASC readback calculates `FOUR_PLUS` for each. This is draft metadata from current product scopes, not independent age-policy sign-off. Pricing, localization, privacy labels, screenshots, review notes and exact-candidate QA remain incomplete. A local PhotoTidy archive is waiting at codesign for one-time Keychain access; no signed app or package is verified.
 - No app has been uploaded or submitted. WorkspaceFlow MAS eligibility remains unresolved. All applicable G01–G15 release gates remain unknown.
 - A signed archive and exact-candidate QA evidence are required before binary upload or review submission. Keep the guarded upload path in force.
 

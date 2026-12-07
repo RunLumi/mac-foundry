@@ -543,3 +543,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Scanned app sources for common network/analytics APIs and network-client entitlements; no matches. Parsed all 17 app and QuietWeb extension privacy manifests: tracking false, zero collected data types, zero tracking domains and zero required-reason API declarations.
 - This does not prove runtime data flows or establish App Store privacy labels. No privacy response was written to ASC. The official definition treats only on-device processing as not collected; runtime and human policy review remain open.
 - Status: G10 remains unknown for all apps. No app was signed, uploaded or submitted. PhotoTidy signing still waits on the one-time Keychain approval.
+
+### 2026-12-08 03:22 +07:00 — Fill App Store age-rating declarations
+- ASC readback showed all 15 age-rating declarations were blank. Reviewed the product scopes and Apple’s current rating definitions: the apps do not provide mature/violent/sexual content, ads, chat/social features, gambling, broad UGC distribution or an in-app browser. QuietWeb is a Safari content blocker; PrivateScribe drafts user-provided notes and gives no medical advice.
+- Patched 13 content enums to `NONE` and 13 capability booleans to `false` for each of the 15 app records. Readback verified all 26 fields per record; App Store Connect calculated `FOUR_PLUS` for all 15.
+- This records draft age metadata only. It is not an independent age-policy review or an app submission. Privacy labels, pricing, screenshots, review notes, candidate-specific QA and all G01–G15 gates remain open.
+- PhotoTidy’s local `codesign` process remains at the action-time Keychain prompt; no app archive is signed or uploaded.
+- Next: continue candidate QA after the pending Keychain approval; hold all submissions until the applicable gates pass.

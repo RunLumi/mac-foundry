@@ -242,3 +242,9 @@ Four read-only JWT probes using available local key files returned HTTP 401. No 
 
 - Static scan of app sources found no URLSession/URLRequest/NWConnection or third-party analytics SDK references and no network-client entitlements. All 17 app/extension privacy manifests declare tracking false, zero collected-data types, zero tracking domains and zero required-reason API types.
 - This is not runtime network evidence and does not complete App Store Connect privacy responses. No privacy declaration was changed; G10 remains unknown for every candidate.
+
+### Age-rating declarations synced (2026-12-08 03:22 +07:00)
+
+- All 15 ASC age-rating declarations were blank. Based on the documented app scopes, set the 13 content fields to `NONE` and 13 capability fields to `false`; API readback verified all 26 answers for every app and ASC calculated `FOUR_PLUS` for all 15.
+- This is an editable draft declaration, not review approval. The source-based assessment found no mature content, ads, messaging/social features, gambling, broad UGC distribution or in-app browser; QuietWeb only configures Safari content blockers, and PrivateScribe drafts user-provided notes without medical advice. Keep the age-content review tied to exact candidates.
+- No versions were submitted. Pricing, privacy labels, screenshots, review notes, exact-candidate QA and all G01–G15 gates remain open.
