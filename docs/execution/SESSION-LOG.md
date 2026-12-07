@@ -518,3 +518,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - The `4e56314` hosted smoke, evidence-validator and ledger jobs failed before any step; logs returned 404. Native UI and Maestro were skipped. Local exact-source shared tests and all 15 unsigned app builds passed.
 - A local PhotoTidy App Store archive reached `codesign` with the matching app identity and installed profile, then stalled while SecurityAgent ran. The native CUA surface cannot inspect the prompt. The required action-time approval to let `codesign` use the private key is pending; no app signature, upload or submission is claimed.
 - Next: wait for the user's one-time Keychain approval or stop the archive. Do not continue signing until the user responds.
+
+### 2026-12-08 02:27 +07:00 — Verify QA validator and catalog
+- `python3 -m unittest discover -s qa/tests -v` passed 10/10 validator tests. `python3 scripts/qa.py catalog` listed 14 commercial apps and smoke-only Reference.
+- This validates the evidence tooling and catalog only; no exact-candidate QA record, native app runtime or release gate passed.
+- The PhotoTidy `codesign` process remains live while SecurityAgent runs. The required one-time Keychain access approval is still pending; no app signature, upload or submission is claimed.
+- Next: continue after the user answers the pending approval request; preserve the current release blockers and keep PR #5 draft.
