@@ -67,5 +67,6 @@ struct FigureRow: View {
                 .textSelection(.enabled)
         }
         .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isStaticText)
     }
 }

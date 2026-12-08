@@ -87,9 +87,13 @@ struct StatusLabel: View {
     let kind: Kind
 
     var body: some View {
-        Label(text, systemImage: symbol)
-            .foregroundStyle(color)
-            .font(.callout)
+        // Colour marks the symbol only: green, orange and red text are too faint to read on the light panes.
+        Label {
+            Text(text).foregroundStyle(kind == .neutral ? Color.secondary : Color.primary)
+        } icon: {
+            Image(systemName: symbol).foregroundStyle(color)
+        }
+        .font(.callout)
     }
 
     private var symbol: String {

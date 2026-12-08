@@ -49,6 +49,7 @@ struct NoteRow: View {
         .padding(.vertical, 3)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(spoken)
+        .accessibilityAddTraits(.isStaticText)
     }
 
     @ViewBuilder private var excerpts: some View {

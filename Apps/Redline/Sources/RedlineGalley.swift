@@ -27,6 +27,8 @@ struct RedlineGalley: View {
                             .accessibilityLabel(GalleyText.spoken(paragraph))
                     }
                 }
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("Compared text, \(result.paragraphs.count) paragraphs")
                 .padding(.horizontal, 48).padding(.vertical, 36)
                 .frame(maxWidth: .infinity)
                 .background(Desk.paper, in: .rect(cornerRadius: 4))
