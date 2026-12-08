@@ -1,5 +1,7 @@
 # Validation kit (Stage C)
 
+The [next $29.99 Mac app](next-mac-app/README.md) has its own schedule and dated research record.
+
 Use this kit to turn a shortlisted niche into behavioural evidence: real payment, real workflow files, or a real decision to replace a tool. It covers strategy §5.2 Stage C, §10 and §13 (days 1–30). Record every result in [evidence.json](../evidence.json), then run `python3 scripts/strategy.py ledger --write`.
 
 What counts as evidence, strongest first:
