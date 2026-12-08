@@ -1,6 +1,6 @@
 # Product hypotheses
 
-Target: 100–500 paying buyers per app, $30–49/month where recurring value supports it. At $39/month, gross annual recurring revenue at 100–500 subscribers is $46,800–234,000 before fees, taxes, refunds, churn and costs. These are scenarios, not forecasts. Test $39 monthly, $299 annual and a project pass only if the frequency of work supports recurring value.
+Target: 100–500 paying buyers per app, $30–49/month where recurring value supports it. At $39/month, gross annual recurring revenue at 100–500 subscribers is $46,800–234,000 before fees, taxes, refunds, churn and costs. These are scenarios, not forecasts. Test $39 monthly, $299 annual and a project pass only if the frequency of work supports recurring value. Packaging: one app per product with a free tier and in-app Pro unlock; see [PRICING-MODEL.md](PRICING-MODEL.md).
 
 | Candidate | Buyer | Narrow wedge | Main technical risk |
 |---|---|---|---|

@@ -23,7 +23,7 @@ Do not expand four interfaces simultaneously for feature count. First deliver on
 
 ## Pricing experiment
 
-A $39 subscription is a hypothesis, not a design requirement. Compare project pass, perpetual with paid updates, and annual recurring plan against actual usage frequency and continuing value. Explain ownership after expiry and what updates include. Do not gate access to user-owned existing artifacts. Do not deploy payment or collect money without authorized launch setup.
+A $39 subscription is a hypothesis, not a design requirement. Compare project pass, perpetual with paid updates, and annual recurring plan against actual usage frequency and continuing value. Explain ownership after expiry and what updates include. Do not gate access to user-owned existing artifacts. Do not deploy payment or collect money without authorized launch setup. Packaging (free tier plus in-app Pro unlock, one binary per product) is fixed in [PRICING-MODEL.md](PRICING-MODEL.md).
 
 ## Evidence record
 

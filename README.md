@@ -32,7 +32,7 @@ No shared backend, account, telemetry, network entitlement or customer document 
 
 Read the [Mac Foundry design standard](DESIGN.md) before designing or changing any app. Each product has its own design contract, signature workflow and release evidence.
 
-See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [distribution](docs/RELEASE.md), and [opportunities](docs/PRODUCTS.md).
+See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [distribution](docs/RELEASE.md), [opportunities](docs/PRODUCTS.md), and [pricing and packaging model](docs/PRICING-MODEL.md).
 
 ## Building Mac apps people love
 

@@ -1,6 +1,6 @@
 # Lifetime utility portfolio — implementation and release plan
 
-Decision record: [market research](research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md). Separate from professional product hypotheses in [PRODUCTS.md](PRODUCTS.md).
+Decision record: [market research](research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md). Separate from professional product hypotheses in [PRODUCTS.md](PRODUCTS.md). Packaging: free download with in-app Pro unlock, see [PRICING-MODEL.md](PRICING-MODEL.md).
 
 | Priority | App | Implemented source slice | Next meaningful gate |
 |---:|---|---|---|
