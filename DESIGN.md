@@ -1,6 +1,6 @@
 # Mac Foundry — Desktop Design Standard
 
-**Version:** 1.2 · **Research reviewed:** 2026-12-06 · **Audit rules added:** 2026-12-08 · **Scope:** Every Mac Foundry application and every user-facing change.
+**Version:** 1.3 · **Research reviewed:** 2026-12-06 · **Audit rules added:** 2026-12-08 · **Scope:** Every Mac Foundry application and every user-facing change.
 
 > Familiar hands. Original instruments. Verifiable outcomes. Recoverable mistakes.
 >
@@ -9,6 +9,35 @@
 This is a production design contract, not a moodboard. It governs native desktop behavior, information architecture, visual identity, speed, accessibility, evidence, privacy, and release quality. Each app inherits this standard and owns its own `Apps/<Name>/DESIGN.md`. The latter must define a distinct product-specific design, not duplicate this document.
 
 The design target is a Mac application that a specialist would willingly pay for, use for hours, and trust with consequential work. A beautiful screenshot is insufficient. The work itself must become easier, faster, safer and more intelligible.
+
+## 0. Premium feel is mandatory
+
+Premium is how the app feels during a real job. The work is easy to see, the next action is clear, controls respond promptly, and the result earns trust. Apply this standard to every app and every user-facing state. A visible craft defect blocks acceptance of the affected UI.
+
+### Reference bar
+
+- **Apple.** Use macOS conventions for windows, menus, focus, selection and materials. Keep the work visible as the window changes size. Use system materials where they clarify the relationship between controls and content. [Designing for macOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos/) · [Focus and selection](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection/) · [Materials](https://developer.apple.com/design/human-interface-guidelines/materials)
+- **Things.** Give the first useful action a clear place and make frequent actions reachable from the keyboard. Keep keyboard commands discoverable in the menus. [Things for Mac keyboard shortcuts](https://culturedcode.com/things/support/articles/2785159/)
+- **Panic Transmit.** Give adjacent panes distinct jobs and organize them around the object and operation. Use alignment and selection to show how the panes relate. [Transmit](https://panic.com/transmit/)
+
+Borrow principles and native conventions. Give each product its own composition, accent, icon and signature interaction.
+
+### Build the feeling into the system
+
+| Dimension | Required behavior |
+|---|---|
+| Hierarchy | Give the primary work object the largest useful space. Keep primary actions close to it and put the next action where the user is already looking. Use dividers and spacing to group related content. |
+| Fit and finish | Define semantic tokens for type, spacing, surfaces, separators, focus and status in the app contract. Align labels, values and controls on repeatable guides. Use tabular digits where values need comparison. Reserve one restrained brand accent and pair status color with words or symbols. |
+| Native handling | Keep selection, focus and scroll position predictable through resizing, filtering and changes to results. Use native menus, panels and command behavior. Give repeated work a visible keyboard path. |
+| Response | Acknowledge input promptly. Use short transitions for changes in selection or context and respect Reduce Motion. Keep layouts stable while loading. |
+| Completion and recovery | Give empty, busy, partial, failed and completed states the same care as the populated view. State what happened, where the output is and which action is available now. |
+| Accessibility | Keep content legible across appearances and window sizes. Review focus, keyboard order, VoiceOver and contrast on the actual build. Resolve any conflict in favor of accessibility and task clarity. |
+
+### Acceptance in review
+
+Before implementation, define the app's visual hierarchy, signature interaction and one reference lesson for the workflow being changed. Before merging a UI change, inspect the actual build and screenshots at the default and smallest supported window sizes with synthetic data. Check the affected states in light and dark, and exercise the keyboard path. Record the build or source commit, fixture, evidence and remaining gaps in the PR. Fix visible issues with alignment, truncation, focus, legibility, feedback and native behavior before merging.
+
+Use the existing design scorecard and app release rubric. A screenshot or score alone cannot satisfy correctness, accessibility, safety or release checks.
 
 ## 1. Design thesis: the quiet professional instrument
 
