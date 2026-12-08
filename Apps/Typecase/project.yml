@@ -39,6 +39,7 @@ targets:
     platform: macOS
     sources:
       - path: ../../qa/UITests
+      - path: UITests
     dependencies:
       - target: Typecase
     settings:

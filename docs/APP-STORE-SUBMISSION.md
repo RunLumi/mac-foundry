@@ -24,7 +24,7 @@ Covers Legal Binder, Redline, Form Merge, Billable and Typecase ([decision 0003]
 4. **Create five app records** in App Store Connect (My Apps > + > New App, platform macOS) with bundle IDs `com.runlumi.legalbinder`, `.redline`, `.formmerge`, `.billable`, `.typecase`. The archive step already registered the IDs under team 7MBXZKYSY4.
 5. **Fill in each listing** from `Apps/<App>/APP-STORE.md`. Supply a support URL, a privacy policy URL and the copyright line. Set the price (the hypotheses are in each file). App Privacy: "Data Not Collected".
 6. **Screenshots** (see below): at least one per app.
-7. **Check the remaining release gates** in each `Apps/<App>/RELEASE.md`. Hand walkthroughs, keyboard and VoiceOver use, and checking output in Acrobat are not done yet. Typecase session activation passed in a signed sandboxed build on 2026-12-08 (see below); reopening a folder from its saved bookmark after relaunch still needs one run by hand before pressing Release.
+7. **Check the remaining release gates** in each `Apps/<App>/RELEASE.md`. Hand walkthroughs, keyboard and VoiceOver use, and checking output in Acrobat are not done yet. Typecase session activation passed in a signed sandboxed build on 2026-12-08, and so did reopening a folder from its saved bookmark after relaunch (see below).
 8. **Archive and upload:** `python3 scripts/foundry.py archive <App> --team <TEAM>`, then open the archive in Xcode's Organizer and choose Distribute App > App Store Connect. Or run `python3 scripts/foundry.py export <App> --team <TEAM>` and upload the `.pkg` with Transporter.
 9. **Submit for Review** in App Store Connect, one app at a time. Answer review questions honestly. The listings make no court-rule, redaction, tax or licensing claims.
 
@@ -68,3 +68,18 @@ What the gate checks, and what it does not:
 Result on 2026-12-08, after the fixes in this change: all five pass. Fixed: Legal Binder's footer note used tertiary grey (1.8:1); Form Merge drew status text in green, orange or red (2.2:1, now the symbol carries the colour); Redline's margin notes and Billable's invoice totals had no role; Redline's compared text had an unnamed container. Left as is: standard secondary-grey captions measure about 2.5–3.1:1 at 1× on sidebars and grey rows, the system style other Mac apps use.
 
 These fixes are not in the 1.0 builds now in review.
+
+## Typecase folder reopen check
+
+`Apps/Typecase/UITests/FolderReopenTests.swift` chooses a font folder in the real Open panel and quits. It then relaunches the app and rescans the library through the saved bookmark. Run it from `Apps/Typecase`, with the store in a new folder inside the app's container:
+
+```bash
+TEST_RUNNER_FOUNDRY_REOPEN_FOLDER=$(cd ../../build/demo-inputs/typecase && pwd -P) TEST_RUNNER_FOUNDRY_STORE_DIR=$HOME/Library/Containers/com.runlumi.typecase/Data/tmp/reopen-$(date +%s) xcodebuild test -project Typecase.xcodeproj -scheme Typecase -destination platform=macOS -only-testing:TypecaseUITests/FolderReopenTests -allowProvisioningUpdates DEVELOPMENT_TEAM=7MBXZKYSY4
+```
+
+Xcode's test build adds a read-only exception for the whole disk, so a passing UI test does not prove the bookmark works on its own. To prove it, copy the built app and re-sign the copy with `App.entitlements` and the Apple Development identity. Then launch it with the same `FOUNDRY_STORE_DIR` and `FOUNDRY_DEMO_ACTIVATE=1`.
+
+Result on 2026-12-08:
+- The UI test found 10 faces, and 10 again after relaunch and rescan.
+- The re-signed copy, with no test exceptions, restored the folder with no warnings and activated, then deactivated, 4 of 4 files (exit 0).
+- Control: the same copy given the folder only by path, without a bookmark, was refused ("couldn't be opened", no faces, exit 1).
