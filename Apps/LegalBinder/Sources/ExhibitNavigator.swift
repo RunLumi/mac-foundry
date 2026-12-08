@@ -36,8 +36,7 @@ struct ExhibitNavigator: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .safeAreaInset(edge: .bottom) { footer }
         .dropDestination(for: URL.self) { urls, _ in
-            guard !model.busy else { return false }
-            model.add(urls); return true
+            model.drop(urls)
         } isTargeted: { dropTargeted = $0 }
         .overlay { if dropTargeted { RoundedRectangle(cornerRadius: 8).strokeBorder(.tint, lineWidth: 2).padding(4) } }
     }
@@ -73,16 +72,9 @@ private struct ExhibitRow: View {
                 .accessibilityLabel(label.map { "Exhibit \($0)" } ?? "Position \(index + 1)")
             VStack(alignment: .leading, spacing: 2) {
                 Text(exhibit.name).lineLimit(1).truncationMode(.middle)
-                Text(detail).font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                Text(exhibit.detail(range: range, prefix: prefix)).font(.caption).foregroundStyle(.secondary).monospacedDigit()
             }
         }
         .padding(.vertical, 2)
-    }
-
-    private var detail: String {
-        guard let scan = exhibit.scan else { return "Not scanned" }
-        let pages = scan.pages == 1 ? "1 page" : "\(scan.pages) pages"
-        guard let range else { return pages }
-        return "\(pages) · \(range.batesRange(prefix: prefix))"
     }
 }

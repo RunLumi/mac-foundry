@@ -51,23 +51,27 @@ Covers each app's own target only, not the shared package code it uses.
 
 All other app tests pass.
 
-## Apps without a unit test target: 0% of their own code
+## Apps that gained a unit test target (2026-12-08, second pass)
 
-| App | Non-blank source lines | Note |
-|---|---:|---|
-| Typecase | 1,257 | App Store app. Font logic lives in FoundryFonts (91.9%) |
-| Billable | 1,226 | App Store app. Invoice logic lives in FoundryInvoice (91.9%) |
-| FormMerge | 809 | App Store app. Merge logic lives in FoundryMerge (90.5%) |
-| LegalBinder | 660 | App Store app. Binder logic lives in FoundryDocuments (87.1%) |
-| Redline | 543 | App Store app. Compare logic lives in FoundryCompare (96.6%) |
-| Reference | 85 | Internal smoke-test station |
-| ArchiveFlow | 82 | Archive logic lives in FoundryCore |
+Measured with `scripts/measure_coverage.sh` on branch `test/store-app-units`. All tests pass.
 
-The five App Store apps keep their engines in shared modules, but their models (for example `BillableModel`, `BinderModel`) hold real state and validation logic with no unit tests.
+| App | Tests | Covered / executable lines | Coverage | Gap to 100% |
+|---|---:|---:|---:|---:|
+| FormMerge | 50 | 1,178 / 1,229 | 95.9% | 51 lines |
+| Billable | 88 | 1,941 / 2,039 | 95.2% | 98 lines |
+| LegalBinder | 72 | 1,093 / 1,162 | 94.1% | 69 lines |
+| Redline | 41 | 737 / 798 | 92.4% | 61 lines |
+| ArchiveFlow | 30 | 168 / 189 | 88.9% | 21 lines |
+| Reference | 17 | 118 / 156 | 75.6% | 38 lines |
+| Typecase | 57 | 782 / 1,933 | **40.5%** | 1,151 lines |
+
+What remains uncovered is mostly SwiftUI event glue (file pickers, save panels, drop targets, menu and toolbar actions) that only runs on real UI events and belongs to XCUITest, plus debug-only demo loaders. Typecase is the exception: its view code (sidebar, inspector, drawers, licence editor) still holds logic that should move into testable types.
+
+Every app now has a unit test target.
 
 ## Biggest gaps, in priority order
 
-1. **Unit test targets for the five App Store apps.** They ship, and their models are untested. Start with the model types: import state, issue/export rules, persistence errors.
+1. **Typecase (40.5%).** Move view logic into testable types.
 2. **FoundryUI (3.4%).** `UtilityJob` (cancellation, stale-result suppression, status text), `PasteboardTextCopy` and the workspace components are testable without UI.
 3. **FoundryAI and FoundryCommerce:** add test targets.
 4. **Apps under 50%:** Reclaim, VoiceLocal, WorkspaceFlow, PhotoTidy. Move logic out of SwiftUI view bodies into testable types, per AGENTS.md.
