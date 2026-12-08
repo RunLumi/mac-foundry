@@ -30,7 +30,7 @@ struct QuietDesk: View {
                         Button("Reload rules") { reload() }.disabled(busy)
                         if busy { ProgressView().controlSize(.small) }
                     }
-                    Text(status).font(.callout).foregroundStyle(.foundrySecondary)
+                    Text(status).font(.callout)
                         .fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
                 }.frame(maxWidth: .infinity, alignment: .leading).padding(8)
             }
