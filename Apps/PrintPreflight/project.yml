@@ -47,6 +47,20 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PrintPreflight.app/Contents/MacOS/PrintPreflight"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  PrintPreflightUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: PrintPreflight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.printpreflight.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: PrintPreflight
 schemes:
   PrintPreflight:
     build:
@@ -55,3 +69,4 @@ schemes:
     test:
       targets:
         - PrintPreflightTests
+        - PrintPreflightUITests

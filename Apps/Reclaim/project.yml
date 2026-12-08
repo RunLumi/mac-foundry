@@ -45,6 +45,20 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.reclaim.tests
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
+  ReclaimUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: Reclaim
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.reclaim.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: Reclaim
 schemes:
   Reclaim:
     build:
@@ -53,3 +67,4 @@ schemes:
     test:
       targets:
         - ReclaimTests
+        - ReclaimUITests

@@ -45,6 +45,20 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/StageCue.app/Contents/MacOS/StageCue"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  StageCueUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: StageCue
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.stagecue.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: StageCue
 schemes:
   StageCue:
     build:
@@ -53,3 +67,4 @@ schemes:
     test:
       targets:
         - StageCueTests
+        - StageCueUITests

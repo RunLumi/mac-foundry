@@ -45,6 +45,20 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.voicelocal.tests
         GENERATE_INFOPLIST_FILE: YES
+  VoiceLocalUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: VoiceLocal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.voicelocal.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: VoiceLocal
 schemes:
   VoiceLocal:
     build:
@@ -53,3 +67,4 @@ schemes:
     test:
       targets:
         - VoiceLocalTests
+        - VoiceLocalUITests

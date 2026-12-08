@@ -45,6 +45,20 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ClipFlow.app/Contents/MacOS/ClipFlow"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  ClipFlowUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: ClipFlow
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.clipflow.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: ClipFlow
 schemes:
   ClipFlow:
     build:
@@ -53,3 +67,4 @@ schemes:
     test:
       targets:
         - ClipFlowTests
+        - ClipFlowUITests

@@ -263,7 +263,7 @@ struct ClipDesk: View {
             ProductNotice("Capture starts only when you turn it on. The menu-bar icon shows when it is active. Capture pauses after 15 minutes. History stays in memory until you clear it or quit ClipFlow. Known private clipboard markers are skipped; other secrets may still be captured.")
             HSplitView {
                 VStack(alignment: .leading, spacing: 8) {
-                    TextField("Search history", text: $history.query)
+                    TextField("Search history", text: $history.query).accessibilityLabel("Search history")
                         .focused($searchFocused)
                     Toggle("Pinned only", isOn: $history.pinnedOnly)
                     List(history.visibleClips, selection: selection) { clip in
@@ -340,7 +340,7 @@ struct ClipMenuBarView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            TextField("Search history", text: $history.query)
+            TextField("Search history", text: $history.query).accessibilityLabel("Search history")
                 .textFieldStyle(.roundedBorder)
                 .accessibilityLabel("Search clipboard history")
             Toggle("Pinned only", isOn: $history.pinnedOnly)

@@ -32,8 +32,25 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  ReferenceUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: Reference
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.macfoundry.reference.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: Reference
 schemes:
   Reference:
     build:
       targets:
         Reference: all
+    test:
+      targets:
+        - ReferenceUITests

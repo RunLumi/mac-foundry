@@ -43,6 +43,20 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.phototidy.tests
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
+  PhotoTidyUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: PhotoTidy
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.phototidy.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: PhotoTidy
 schemes:
   PhotoTidy:
     build:
@@ -51,3 +65,4 @@ schemes:
     test:
       targets:
         - PhotoTidyTests
+        - PhotoTidyUITests

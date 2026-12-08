@@ -89,6 +89,20 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/QuietWeb.app/Contents/MacOS/QuietWeb"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  QuietWebUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: QuietWeb
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.quietweb.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: QuietWeb
 schemes:
   QuietWeb:
     build:
@@ -97,3 +111,4 @@ schemes:
     test:
       targets:
         - QuietWebTests
+        - QuietWebUITests
