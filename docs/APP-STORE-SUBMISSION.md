@@ -63,7 +63,9 @@ What the gate checks, and what it does not:
 
 - It fails on missing descriptions, roles, hit regions, clipped text, Dynamic Type and actions in the apps' own views. It skips findings on elements SwiftUI, AppKit or PDFKit create (layout groups, tables, outlines, menu pickers, slider thumbs, PDF form widgets).
 - Contrast is reported, not gated: on macOS the audit failed plain black text on white paper. Measure the flagged texts in the attached screenshot with `swift scripts/measure_contrast.swift <screenshot.png> <test log>`.
-- It audits one screen per app, with the demo data loaded. It is not a VoiceOver walkthrough.
+- It audits three screens per app: the demo workspace in light and in dark (via the Debug `FOUNDRY_APPEARANCE` hook), and the empty first-launch state. It is not a VoiceOver walkthrough.
+- `DEVELOPMENT_TEAM=7MBXZKYSY4 scripts/run_accessibility_audits.sh <out dir> [App ...]` runs all three for each app, saves the logs and one screenshot per variant, and deletes its build folders afterwards. Keep the Mac idle while it runs: a window in front of the app spoils the screenshot and the contrast reading.
+- Result on 2026-12-08: all five pass in light, dark and empty states. In dark mode no app text measured below the system baseline.
 
 Result on 2026-12-08, after the fixes in this change: all five pass. Fixed: Legal Binder's footer note used tertiary grey (1.8:1); Form Merge drew status text in green, orange or red (2.2:1, now the symbol carries the colour); Redline's margin notes and Billable's invoice totals had no role; Redline's compared text had an unnamed container. Left as is: standard secondary-grey captions measure about 2.5–3.1:1 at 1× on sidebars and grey rows, the system style other Mac apps use.
 

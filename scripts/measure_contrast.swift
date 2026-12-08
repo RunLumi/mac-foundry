@@ -1,5 +1,6 @@
 // Measures the WCAG contrast of each text the accessibility audit flagged, from the screenshot the audit
-// test attaches. usage: swift scripts/measure_contrast.swift <audited-window.png> <xcodebuild test log>
+// test attaches. usage: swift scripts/measure_contrast.swift <audited-window.png> <xcodebuild test log> [variant]
+// where variant is light-demo, dark-demo or light-empty, matching the screenshot's name.
 import AppKit
 let a = CommandLine.arguments
 let rep = NSBitmapImageRep(data: try! Data(contentsOf: URL(fileURLWithPath: a[1])))!
@@ -11,7 +12,8 @@ func lum(_ x: Int, _ y: Int) -> CGFloat? {
 }
 var seen = Set<String>()
 let re = try! NSRegularExpression(pattern: #"^AUDIT ISSUE .*(Contrast failed|Contrast nearly passed) \| (.*?) \| 48 .*frame=\(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+)\)"#)
-for line in log.split(separator: "\n").map(String.init) {
+let variant = a.count > 3 ? "{" + a[3] + "}" : nil
+for line in log.split(separator: "\n").map(String.init) where variant.map(line.contains) ?? true {
     let ns = line as NSString
     guard let m = re.firstMatch(in: line, range: NSRange(location: 0, length: ns.length)) else { continue }
     let g = (1...6).map { ns.substring(with: m.range(at: $0)) }

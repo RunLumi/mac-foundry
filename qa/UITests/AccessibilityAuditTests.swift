@@ -6,10 +6,24 @@ import XCTest
 /// Demo inputs are passed from xcodebuild as `TEST_RUNNER_FOUNDRY_*` variables; every `FOUNDRY_*`
 /// variable the runner sees is forwarded to the app. See docs/APP-STORE-SUBMISSION.md.
 final class AccessibilityAuditTests: XCTestCase {
-    @MainActor func testAccessibilityAudit() throws {
+    /// The demo workspace in light appearance.
+    @MainActor func testAccessibilityAudit() throws { try audit(dark: false, demo: true) }
+    /// The demo workspace in dark appearance.
+    @MainActor func testAccessibilityAuditDark() throws { try audit(dark: true, demo: true) }
+    /// The first-launch empty state, which a reviewer and every new user sees first.
+    @MainActor func testAccessibilityAuditEmptyState() throws { try audit(dark: false, demo: false) }
+
+    @MainActor private func audit(dark: Bool, demo: Bool) throws {
         let app = XCUIApplication()
         let env = ProcessInfo.processInfo.environment
-        for (key, value) in env where key.hasPrefix("FOUNDRY_") { app.launchEnvironment[key] = value }
+        for (key, value) in env where key.hasPrefix("FOUNDRY_") {
+            // The store folder is kept even for the empty state, so the user's real data is never touched.
+            if demo || key == "FOUNDRY_STORE_DIR" { app.launchEnvironment[key] = value }
+        }
+        if !demo, let store = env["FOUNDRY_STORE_DIR"] {
+            app.launchEnvironment["FOUNDRY_STORE_DIR"] = store + "-empty-" + UUID().uuidString
+        }
+        if dark { app.launchEnvironment["FOUNDRY_APPEARANCE"] = "dark" }  // Debug hook in FoundryUI.DebugSnapshot
         app.launch()
         XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 20), "No window appeared")
         // Let the demo import/scan/compare settle before auditing.
@@ -19,7 +33,7 @@ final class AccessibilityAuditTests: XCTestCase {
         sleep(1)
 
         let shot = XCTAttachment(screenshot: app.screenshot())
-        shot.name = "audited-window"
+        shot.name = "audited-window-\(dark ? "dark" : "light")-\(demo ? "demo" : "empty")"
         shot.lifetime = .keepAlways
         add(shot)
         var issues: [String] = [], contrast: [String] = []
@@ -29,7 +43,7 @@ final class AccessibilityAuditTests: XCTestCase {
             let line = "[\(issue.auditType)] \(issue.compactDescription) | \(issue.detailedDescription) | \(element)"
             // On macOS the contrast audit fails plain black-on-white text, so contrast is reported, not
             // gated: measure the flagged texts with scripts/measure_contrast.swift and the attached screenshot.
-            if issue.auditType == .contrast { contrast.append(line) } else { issues.append(line) }
+            if issue.auditType == .contrast { contrast.append("{\(dark ? "dark" : "light")-\(demo ? "demo" : "empty")} " + line) } else { issues.append(line) }
             return true // collect everything, fail once below
         }
         print(contrast.map { "AUDIT ISSUE " + $0 }.joined(separator: "\n"))
