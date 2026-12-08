@@ -16,6 +16,8 @@ targets:
       - package: MacFoundry
         product: FoundryInvoice
       - package: MacFoundry
+        product: FoundryCore
+      - package: MacFoundry
         product: FoundryUI
     settings:
       base:

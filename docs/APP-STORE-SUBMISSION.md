@@ -30,10 +30,19 @@ Covers Legal Binder, Redline, Form Merge, Billable and Typecase ([decision 0003]
 
 ## Screenshots
 
-The app's built-in debug snapshot can't draw sidebars or PDF pages, so it is not good enough for the store. Capture the real window instead:
+Each app has `Apps/<App>/screenshots/1.png` (1440×900, synthetic data). To remake one:
 
-1. Build Debug and open the app with synthetic data, e.g. `FOUNDRY_DEMO_INPUT=<folder of synthetic PDFs> DerivedData/LegalBinder/Build/Products/Debug/LegalBinder.app/Contents/MacOS/LegalBinder`. Each app's `#if DEBUG` loader lists its variables (`FOUNDRY_DEMO_*`, `FOUNDRY_STORE_DIR`).
-2. Size the window to about 1440×900, then press ⌘⇧4, Space and click the window.
-3. Frame the capture: `swift scripts/compose_screenshot.swift capture.png Apps/<App>/screenshots/1.png` (2880×1800).
+1. Build Debug (`python3 scripts/foundry.py build <App>`) and run the binary with the demo variables plus `FOUNDRY_SNAPSHOT_DIR=<dir> FOUNDRY_WINDOW_SIZE=1180x700`. The Debug-only snapshot hook activates the window, captures it as the window server draws it (an app may capture its own windows without Screen Recording permission), writes `<window title>.png` and quits. Each app's `#if DEBUG` loader lists its `FOUNDRY_DEMO_*` variables; Billable also needs `FOUNDRY_STORE_DIR` pointing at a store with rates, or the invoice shows $0.00.
+2. Frame it: `swift scripts/compose_screenshot.swift <capture.png> Apps/<App>/screenshots/1.png 1440x900 "<caption>"`. The output is opaque RGB, as App Store Connect requires.
 
-Use synthetic data only. Never capture a real client's document. Set Billable's rates first, so the invoice doesn't show $0.00.
+Use synthetic data only. Never capture a real client's document.
+
+## Typecase activation check (before pressing Release)
+
+Typecase activation has not been run from a sandboxed build by a person yet; it needs a folder chosen in the Open panel, which can't be scripted here. Build a signed, sandboxed Debug copy:
+
+```bash
+cd Apps/Typecase && xcodebuild -project Typecase.xcodeproj -scheme Typecase -configuration Debug -destination generic/platform=macOS -derivedDataPath ../../DerivedData/Typecase-SignedDebug -allowProvisioningUpdates DEVELOPMENT_TEAM=7MBXZKYSY4 build
+```
+
+Open it, add a folder of fonts you own with the Add Fonts button (folder icon in the toolbar), quit, then run it again with `FOUNDRY_DEMO_ACTIVATE=1`. It activates every face from the bookmarked folder in a temporary project, prints each file's outcome, deactivates, and exits 0 only if every file activated.

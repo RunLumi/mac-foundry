@@ -6,12 +6,12 @@
 | Subtitle (≤30) | Project fonts, licence records |
 | Bundle ID | com.runlumi.typecase |
 | Primary / secondary category | Graphics & Design / Productivity |
-| Price | **Founder.** Hypothesis $49.99 one-time (PRODUCT.md); no validation brief yet |
+| Price | $49.99 one-time (founder approved 2026-12-08; was the hypothesis in PRODUCT.md / the validation brief) |
 | Age rating | 4+ |
 | App Privacy | Data Not Collected |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` |
-| Support URL / Privacy policy URL | **Founder** |
-| Copyright | **Founder** |
+| Support URL / Privacy policy URL | https://cjs.vn/mac-app-support / https://cjs.vn/mac-app-privacy |
+| Copyright | 2026 Cloudjet Solutions Pte. Ltd. |
 
 ## Promotional text (≤170)
 Turn on the right fonts for each project and keep a record of which licences cover which client. Export a coverage report for a client handoff.
@@ -37,4 +37,4 @@ font,fonts,manager,typography,licence,license,designer,agency,activate,typeface,
 No sign-in. Add Fonts or Folders… and choose any folder of fonts (for example /System/Library/Fonts/Supplemental), create a New Project, drag fonts onto it and activate it for the login session.
 
 ## Screenshots
-Not made yet. Capture the real window (see [docs/APP-STORE-SUBMISSION.md](../../docs/APP-STORE-SUBMISSION.md#screenshots)); synthetic data only.
+`screenshots/1.png` (1440×900): the real window with synthetic data, made with the Debug snapshot hook and `scripts/compose_screenshot.swift`.

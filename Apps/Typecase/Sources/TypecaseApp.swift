@@ -20,6 +20,7 @@ import FoundryUI
                        ProcessInfo.processInfo.environment["FOUNDRY_STORE_DIR"] != nil {
                         model.addSources([URL(fileURLWithPath: dir)])
                     }
+                    await DebugActivationCheck.runIfRequested(model)
                 }
                 #endif
                 .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in

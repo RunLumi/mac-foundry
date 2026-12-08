@@ -1,3 +1,4 @@
+import FoundryCore
 import Foundation
 
 /// Order of the first two numbers in a numeric date such as 03/04/2026.
@@ -104,10 +105,10 @@ public struct DateOrderReport: Equatable, Sendable {
 
     public var summary: String {
         if isMixed {
-            return "The file mixes month-first (\(monthFirstRows.count) rows) and day-first (\(dayFirstRows.count) rows) dates."
+            return "The file mixes month-first (\(counted(monthFirstRows.count, "row"))) and day-first (\(counted(dayFirstRows.count, "row"))) dates."
         }
         guard needsChoice else { return "Dates are unambiguous." }
-        var text = "\(ambiguousRows.count) rows have dates that read differently as Month/Day and Day/Month."
+        var text = "\(ambiguousRows.count == 1 ? "1 row has" : "\(ambiguousRows.count) rows have") dates that read differently as Month/Day and Day/Month."
         if let suggestedOrder { text += " Other rows suggest \(suggestedOrder.label); confirm before importing." }
         return text
     }

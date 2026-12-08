@@ -1,7 +1,8 @@
+import FoundryCore
 import SwiftUI
 import FoundryInvoice
 
-/// Left column: clients with their unbilled hours and an estimate at card rates (before rounding).
+/// Left column: clients with their unbilled hours and amount at the current invoice settings, before discount and tax.
 struct ClientColumn: View {
     @Bindable var model: BillableModel
 
@@ -15,7 +16,7 @@ struct ClientColumn: View {
                 } header: {
                     Text("Unbilled").font(Ledger.columnLabel)
                 } footer: {
-                    Text("\(model.sourceName) · \(imported.entries.count) entries. Amounts are estimates at card rates before rounding.")
+                    Text("\(model.sourceName) · \(counted(imported.entries.count, "entry", "entries")). Amounts use the current invoice settings, before discount and tax.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }

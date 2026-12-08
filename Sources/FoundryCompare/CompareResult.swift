@@ -111,9 +111,9 @@ public struct CompareSummary: Sendable, Equatable {
 
     /// e.g. "12 changes: 4 insertions, 3 deletions, 5 replacements, 0 moves".
     public var countsLabel: String {
-        let noun = totalChanges == 1 ? "change" : "changes"
-        return "\(totalChanges) \(noun): \(insertions) insertions, \(deletions) deletions, "
-            + "\(replacements) replacements, \(moves) moves"
+        func count(_ n: Int, _ noun: String) -> String { "\(n) \(noun)\(n == 1 ? "" : "s")" }
+        return "\(count(totalChanges, "change")): \(count(insertions, "insertion")), "
+            + "\(count(deletions, "deletion")), \(count(replacements, "replacement")), \(count(moves, "move"))"
     }
 }
 

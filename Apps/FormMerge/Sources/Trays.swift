@@ -160,14 +160,14 @@ struct CheckTray: View {
     @ViewBuilder private func overview(_ report: ValidationReport) -> some View {
         let bad = report.rowsWithErrors.count
         if report.canMerge {
-            StatusLabel(text: "All \(report.includedRows.count) included rows pass the checks", kind: .ready)
+            StatusLabel(text: report.includedRows.count == 1 ? "The included row passes the checks" : "All \(report.includedRows.count) included rows pass the checks", kind: .ready)
         } else {
-            StatusLabel(text: "\(bad) row(s) with problems · \(report.planErrors.count) setting problem(s)", kind: .problem)
+            StatusLabel(text: "\(counted(bad, "row")) with problems · \(counted(report.planErrors.count, "setting problem"))", kind: .problem)
         }
         Text("Checked: column mapping, checkbox words, choice and radio options, text length. Not checked: calculated fields, scripts, how text fits the box.")
             .font(.caption).foregroundStyle(.secondary)
         if bad > 0 {
-            Button("Exclude \(bad) Row(s) With Problems") { model.excludeRowsWithProblems() }.disabled(model.isRunning)
+            Button(bad == 1 ? "Exclude 1 Row With Problems" : "Exclude \(bad) Rows With Problems") { model.excludeRowsWithProblems() }.disabled(model.isRunning)
         }
     }
 

@@ -1,3 +1,4 @@
+import FoundryCore
 import Foundation
 
 public enum CoverageStatus: String, Codable, Sendable, CaseIterable, Identifiable {
@@ -39,7 +40,7 @@ public struct CoverageResult: Sendable, Hashable {
     public var summary: String {
         let parts = CoverageStatus.allCases.map { "\(count($0)) \($0.label.lowercased())" }
         let missing = missingFaceIDs.isEmpty ? "" : " · \(missingFaceIDs.count) missing from library"
-        return "\(lines.count) fonts: " + parts.joined(separator: " · ") + missing
+        return "\(counted(lines.count, "font")): " + parts.joined(separator: " · ") + missing
     }
 }
 
@@ -65,7 +66,7 @@ public enum CoverageCheck {
         guard let first = matches.first else {
             let who = client.map { "client \($0)" } ?? "in-house work"
             return CoverageVerdict(status: .notCovered, licences: usable,
-                                   reason: "\(usable.count) licence record(s) for this family; none covers \(who).")
+                                   reason: "\(counted(usable.count, "licence record")) for this family; none covers \(who).")
         }
         return CoverageVerdict(status: .covered, licences: matches.map(\.0), reason: first.1)
     }

@@ -67,7 +67,7 @@ public struct CoverageReport: Sendable {
             text.append(style.run(detail + "\n\n", style.indented))
         }
         if !result.missingFaceIDs.isEmpty {
-            text.append(style.run("\(result.missingFaceIDs.count) project font(s) are missing from the library and are not listed.\n\n", style.body))
+            text.append(style.run("\(result.missingFaceIDs.count == 1 ? "1 project font is" : "\(result.missingFaceIDs.count) project fonts are") missing from the library and are not listed.\n\n", style.body))
         }
         appendLicences(to: text, style: style)
         return text
