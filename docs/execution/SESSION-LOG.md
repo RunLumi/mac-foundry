@@ -788,3 +788,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - PR status is `unstable`: smoke, ledger and evidence-validator check runs failed before starting with the annotation “The job was not started because an Actions budget is preventing further use.” Native UI and Maestro were skipped; no hosted app assertions ran. The code checks in this session passed locally, but hosted CI did not validate this head.
 - The local branch matched the remote and was clean at that readback. No app was signed, archived, uploaded, submitted or released. This push authorized only the existing PR branch.
 - Next: push the documentation-only checkpoint that records this readback, then continue the active ten-app task without merging the PR or publishing an app.
+
+### 2026-12-08 09:59 +07:00 — Confirm PR branch and CI readback
+- The documentation follow-up was pushed without force as commit `90bc35c95364e816a6f9b57e32b053e8c62f21a6`. Git fetch confirms local and remote PR refs match; main remains `03861c3`.
+- GitHub readback: PR #5 is open/draft/clean at `90bc35c`, based on `03861c3`; the docs commit uses `[skip ci]` and currently has no check runs/statuses. Its preceding code head `ecb5549` had three jobs blocked before start by Actions budget and two skipped.
+- No PR merge, app signing, ASC mutation, upload, submission or release occurred.
+- Next: continue an independently actionable safety task from the ten-app ledger; keep native UI and hosted CI limitations explicit.
