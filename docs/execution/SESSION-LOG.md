@@ -253,6 +253,19 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Next executable action: resolve usable signing-identity access and run exact signed sandbox/runtime checks on an approved disposable QA account; do not upload while any applicable hard gate is unknown.
 - Handoff: ignored profile/build artifacts remain under `key-backup/` and `DerivedData/`; preserve the pre-existing dirty release/project edits.
 
+### 2026-12-08 12:55 +07:00 — MAS-SIGNING-01 / PhotoTidy build 2 accepted
+- Agent / owner: Codex lead.
+- Starting ref: branch `codex/portfolio-execution-checkpoint`, HEAD `41e246de54aec8ba353985f902b3d307260918a9`; pre-existing dirty project/display-name/release/test work and untracked icon assets were preserved.
+- Objective: verify the recovered Mac App Store signing identities and refresh the exact PhotoTidy App Store Connect build state.
+- Completed: found the App Store Connect key in the sibling Foundry project material and kept the owner-only copy in ignored `key-backup/`. The existing 15 Mac App Store profiles remain CMS-verified and match the current team certificate; QuietWeb's Safari extension profile is included. `git check-ignore` confirms the key/profile paths are excluded. `security find-identity` with Keychain access reports five valid code-signing identities, including the team Mac App Distribution identity, and six basic identities, including Mac Installer Distribution. The earlier zero-identity result came from the restricted shell view.
+- Exact candidate: PhotoTidy 0.1.0 (2), Team ID `7MBXZKYSY4`, embedded profile UUID `9914e1ba-cc76-431a-9197-dde082f17988`. `codesign --verify --deep --strict` and `pkgutil --check-signature` pass. Package size 453,813 bytes; SHA-256 `3a6be17edbe63d058597f3519af9424b9c14c321fcd6af08945f9ea8df44d128`; MD5 `9af4bc80e23e46aaa19e1fb7b0892601`.
+- App Store Connect readback: build upload `665dc4ad-e15e-4f52-b507-ff54b3c0f835` is `COMPLETE`; build number 2 is `VALID` and attached to app `6843599211`'s `0.1.0` Mac version `d2f01a7a-c092-45b1-a072-faa25989b051`, which remains `PREPARE_FOR_SUBMISSION`. Apple reports the same uploaded-file MD5 as the current local package. An old cached JSON still says `PROCESSING`; the live API readback supersedes it.
+- Browser status: opened the built-in App Store Connect browser panel (queued for the Codex window). The TinyFish App Store Connect profile has no saved site sign-in, and its wallet is `-$2.632`; browser automation is unavailable until the profile is saved and the wallet is funded. A profile setup handoff was created and shared in chat. No password was requested or entered by Codex.
+- Limits / status: no App Review submission or public release. Fourteen app records have no build. G01–G15 remain unknown for PhotoTidy and all other apps; no clean-Mac runtime, accessibility, privacy, performance, visual or full listing acceptance was established. Portfolio readiness remains 0/10.
+- Next executable action: begin exact-build signed runtime and app-specific hard-gate QA with ArchiveFlow, preserving the rule against App Review submission while any applicable hard gate is unknown. Continue API-only metadata reads/writes only where evidence and approved decisions support them.
+- Alternate action: after the user saves the App Store Connect browser profile and restores TinyFish balance, complete any UI-only privacy declaration checks; keep pricing and keyword decisions explicit.
+- Handoff: signed archive/package are under `/private/tmp/mac-foundry-signed-candidates/`; signing assets remain ignored and owner-only. No new app source or store metadata was changed, and no Mac Foundry push occurred.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome

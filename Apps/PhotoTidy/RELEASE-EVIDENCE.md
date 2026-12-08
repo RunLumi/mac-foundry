@@ -1,6 +1,6 @@
 # PhotoTidy release evidence
 
-Unsigned Debug build evidence is recorded below. No signed build, macOS runtime or UI review has been verified.
+Unsigned Debug and signed App Store Connect build evidence are recorded below. The signed build passed Apple's processing, but macOS runtime and UI review remain unverified.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -39,3 +39,12 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Product: `com.runlumi.phototidy` version `0.1.0 (1)`; executable SHA-256 `619c4f4a7dc53f0c0c22f08987fd0d8b084aaa853964f2804dd4252470eb906d`; app-tree SHA-256 `4a7e7d664394792c44427516c95d3e66147ee0f7e4b10ece7866e46909d2e4c3`.
 - Shared suite: 17/17 tests passed on this worktree, including valid PNG duplicates and corrupt `.png` rejection; exact cache and scratch-path command is recorded in `docs/execution/SESSION-LOG.md`.
 - Limits: unsigned compile and shared tests only. No launch/runtime, signed sandbox/network, accessibility, performance, domain review, screenshots, clean-Mac check, or App Store upload. G01–G15 remain unknown; release remains blocked.
+
+### Signed Mac App Store build — 2026-12-08
+- Source ref: `41e246de54aec8ba353985f902b3d307260918a9` plus the then-current shared worktree. `Apps/PhotoTidy/project.yml` SHA-256: `d4cf7d8fe85b6f38ab0df132dce540e8fe138f63c52c9be2aa0011d2bfdf803e`; `Sources/FoundryCore/UtilityFiles.swift` SHA-256: `4d1ecf861f22f0b83b470b7926749dc1e5740e90414c6f66361316846018fcba`.
+- Product: `com.runlumi.phototidy`, version `0.1.0 (2)`, universal `x86_64 arm64`. Archived executable SHA-256: `68eb1d6129fde6c2f562db50bbea5958b819c10ca26ddde7a91f8e1fe3f3eb23`.
+- App signing: Team ID `7MBXZKYSY4`, Mac App Distribution identity; embedded App Store profile `Mac Foundry com.runlumi.phototidy App Store 6XHCFMB9N9`, UUID `9914e1ba-cc76-431a-9197-dde082f17988`, expiration `2027-12-07`.
+- Installer signing: `3rd Party Mac Developer Installer: CLOUDJET SOLUTIONS PTE. LTD. (7MBXZKYSY4)`. `codesign --verify --deep --strict` and `pkgutil --check-signature` both passed for this candidate on macOS 27.2.1 arm64 / Xcode 27.2 (27B52).
+- Package: `/private/tmp/mac-foundry-signed-candidates/PhotoTidy-export2/PhotoTidy.pkg`, 453,813 bytes; SHA-256 `3a6be17edbe63d058597f3519af9424b9c14c321fcd6af08945f9ea8df44d128`; MD5 `9af4bc80e23e46aaa19e1fb7b0892601`. App Store Connect's uploaded-file record reports the same MD5 and size.
+- App Store Connect: app record `6843599211`; version `d2f01a7a-c092-45b1-a072-faa25989b051`; build upload `665dc4ad-e15e-4f52-b507-ff54b3c0f835`; uploaded file `c810b5e0-37af-49f7-94ac-d46f10a24bcd`. Fresh API readback: upload `COMPLETE`, build `VALID`, build number `2`, attached to the `0.1.0` `MAC_OS` version in `PREPARE_FOR_SUBMISSION`.
+- Limits: no App Review submission or public release. The exact candidate has not been launched or tested on a clean Mac; runtime, accessibility, privacy, performance, screenshots and all applicable G01–G15 product gates remain unknown. Release remains blocked.
