@@ -20,8 +20,9 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.screentext
-        INFOPLIST_KEY_CFBundleDisplayName: "ScreenText"
+        INFOPLIST_KEY_CFBundleDisplayName: "ScreenText for Mac"
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
         MARKETING_VERSION: "0.1.0"
@@ -30,8 +31,23 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  ScreenTextTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: ScreenText
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.screentext.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   ScreenText:
     build:
       targets:
         ScreenText: all
+    test:
+      targets:
+        - ScreenTextTests

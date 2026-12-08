@@ -1,6 +1,6 @@
 import Foundation
 import CryptoKit
-import UniformTypeIdentifiers
+import ImageIO
 
 public enum UtilityError: LocalizedError {
     case invalid(String)
@@ -41,6 +41,7 @@ public enum UtilityFiles {
             }
             var result: [ScannedFile] = []
             var visited = 0
+            var logicalTotal: Int64 = 0
             for case let url as URL in iterator {
                 try Task.checkCancellation()
                 visited += 1
@@ -50,6 +51,10 @@ public enum UtilityFiles {
                 let info = try url.resourceValues(forKeys: keys)
                 if info.isSymbolicLink == true { iterator.skipDescendants(); continue }
                 if info.isRegularFile == true, let size = info.fileSize {
+                    guard size >= 0 else { throw UtilityError.invalid("A file reported an invalid logical size.") }
+                    let (nextTotal, overflow) = logicalTotal.addingReportingOverflow(Int64(size))
+                    guard !overflow else { throw UtilityError.invalid("Logical byte total exceeds the supported range. Choose a smaller folder.") }
+                    logicalTotal = nextTotal
                     result.append(ScannedFile(url: url, bytes: Int64(size)))
                 }
             }
@@ -57,11 +62,69 @@ public enum UtilityFiles {
             return result
         }
     }
+
+    /// Stable category label shared by the Reclaim filters and its summary.
+    public static func typeCategory(for file: ScannedFile) -> String {
+        let ext = file.url.pathExtension.lowercased()
+        return ext.isEmpty ? "(no extension)" : ext
+    }
+
+    /// Applies the visible Reclaim filters while preserving the scan's ranked order.
+    public static func filtered(
+        _ files: [ScannedFile],
+        nameQuery: String = "",
+        typeCategory: String? = nil,
+        minimumLogicalBytes: Int64 = 0
+    ) -> [ScannedFile] {
+        let minimum = max(0, minimumLogicalBytes)
+        let category = typeCategory?.lowercased()
+        return files.filter { file in
+            (nameQuery.isEmpty || file.url.lastPathComponent.localizedCaseInsensitiveContains(nameQuery))
+                && (category == nil || Self.typeCategory(for: file) == category)
+                && file.bytes >= minimum
+        }
+    }
+
+    /// Sums logical file sizes, failing instead of wrapping on malformed or extreme inputs.
+    public static func logicalByteTotal(_ files: [ScannedFile]) throws -> Int64 {
+        var total: Int64 = 0
+        for file in files {
+            guard file.bytes >= 0 else { throw UtilityError.invalid("A file reported an invalid logical size.") }
+            let (next, overflow) = total.addingReportingOverflow(file.bytes)
+            guard !overflow else { throw UtilityError.invalid("Logical byte total exceeds the supported range.") }
+            total = next
+        }
+        return total
+    }
+
+    /// RFC 4180 CSV with unchanged absolute POSIX paths. The leading slash remains present,
+    /// so a formula-like basename is still a path value; no apostrophe is prepended to the path.
+    public static func logicalSizeCSV(_ files: [ScannedFile]) throws -> Data {
+        let rows = try files.map { file -> String in
+            let path = file.url.path
+            guard file.url.isFileURL, path.hasPrefix("/"), file.bytes >= 0 else {
+                throw UtilityError.invalid("CSV export requires absolute file paths and valid logical sizes.")
+            }
+            return "\(csvField(path)),\(file.bytes)"
+        }
+        let content = ( ["path,logical_bytes"] + rows ).joined(separator: "\r\n") + "\r\n"
+        return Data(content.utf8)
+    }
+
+    private static func csvField(_ value: String) -> String {
+        "\"" + value.replacingOccurrences(of: "\"", with: "\"\"") + "\""
+    }
+
+    private static func isImageData(at url: URL) -> Bool {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary) else {
+            return false
+        }
+        return CGImageSourceGetCount(source) > 0
+    }
+
     public static func exactImageDuplicates(in root: URL) throws -> [DuplicateGroup] {
         try LocalFiles.withAccess(to: root) { root in
-            let images = try scan(root).filter {
-                UTType(filenameExtension: $0.url.pathExtension)?.conforms(to: .image) == true
-            }
+            let images = try scan(root).filter { isImageData(at: $0.url) }
             let buckets = Dictionary(grouping: images, by: \.bytes).values.filter { $0.count > 1 }
             var matches: [String: [ScannedFile]] = [:]
             var bytesRead: Int64 = 0

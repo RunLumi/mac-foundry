@@ -27,6 +27,7 @@ let package = Package(
         .target(name: "FoundryFonts", dependencies: ["FoundryCore"]),
         .testTarget(name: "FoundryCoreTests", dependencies: ["FoundryCore"]),
         .testTarget(name: "FoundryDocumentsTests", dependencies: ["FoundryDocuments"]),
+        .testTarget(name: "FoundryUITests", dependencies: ["FoundryUI"]),
         .testTarget(name: "FoundryCompareTests", dependencies: ["FoundryCompare"]),
         .testTarget(name: "FoundryMergeTests", dependencies: ["FoundryMerge"]),
         .testTarget(name: "FoundryInvoiceTests", dependencies: ["FoundryInvoice"]),

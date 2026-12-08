@@ -64,8 +64,68 @@ private enum ImageBudget {
     }
 }
 @main struct ShareReadyApp: App {
-    var body: some Scene { WindowGroup { CompressionDesk().frame(minWidth: 680, minHeight: 480) }.defaultSize(width: 880, height: 620) }
+    var body: some Scene {
+        WindowGroup { ShareReadyWorkspace() }
+            .defaultSize(width: 880, height: 620)
+    }
 }
+
+private struct ShareReadyWorkspace: View {
+    @AppStorage("com.runlumi.shareready.interrupted-preview-count")
+    private var interruptedPreviewCount = 0
+    @State private var recoveryStarted = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if let message = ShareReadyRecoveryNotice.message(for: interruptedPreviewCount) {
+                HStack(alignment: .top, spacing: 12) {
+                    Image(systemName: "info.circle")
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                    Text(message)
+                        .font(.callout)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 8)
+                    Button("Dismiss") { interruptedPreviewCount = 0 }
+                        .buttonStyle(.borderless)
+                        .accessibilityHint("Dismiss the interrupted-preview notice.")
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+                .background(.quaternary)
+                .accessibilityElement(children: .contain)
+            }
+            TabView {
+                CompressionDesk().tabItem { Label("Image", systemImage: "photo") }
+                PDFDesk().tabItem { Label("PDF", systemImage: "doc") }
+                VideoBudgetDesk().tabItem { Label("Video", systemImage: "film") }
+            }
+            .frame(minWidth: 680, minHeight: 480)
+        }
+        .frame(minWidth: 680, minHeight: 480)
+        .task {
+            guard !recoveryStarted else { return }
+            recoveryStarted = true
+            let removed = await Task.detached(priority: .utility) {
+                ShareReadyTempRecovery.removeStale()
+            }.value
+            if removed > 0 {
+                interruptedPreviewCount += removed
+            }
+        }
+    }
+}
+
+enum ShareReadyRecoveryNotice {
+    static func message(for removedCount: Int) -> String? {
+        guard removedCount > 0 else { return nil }
+        if removedCount == 1 {
+            return "A temporary video preview from a previous session was removed. Your original video is unchanged; compress again to create a new preview."
+        }
+        return "\(removedCount) temporary video previews from previous sessions were removed. Your originals are unchanged; compress again to create new previews."
+    }
+}
+
 struct CompressionDesk: View {
     @State private var job = UtilityJob<CompressedImage>()
     @State private var input: URL?

@@ -18,22 +18,36 @@ import FoundryUI
     private var accumulated = 0.0
     var current: ShowCue? { cues.indices.contains(index) ? cues[index] : nil }
     var running: Bool { started != nil }
-    var elapsed: Double {
+    var elapsed: Double { elapsed(at: .now) }
+    func elapsed(at instant: ContinuousClock.Instant) -> Double {
         guard let started else { return accumulated }
-        let duration = started.duration(to: ContinuousClock.now).components
+        let duration = started.duration(to: instant).components
         return accumulated + Double(duration.seconds) + Double(duration.attoseconds) / 1e18
     }
-    var remaining: Int { (current?.seconds ?? 0) + adjustment - Int(elapsed) }
+    var remaining: Int { remaining(at: .now) }
+    func remaining(at instant: ContinuousClock.Instant) -> Int {
+        (current?.seconds ?? 0) + adjustment - Int(elapsed(at: instant))
+    }
+    var canMoveCurrentUp: Bool { !running && cues.indices.contains(index) && index > 0 }
+    var canMoveCurrentDown: Bool { !running && cues.indices.contains(index) && index < cues.count - 1 }
     var next: ShowCue? { cues.indices.contains(index + 1) ? cues[index + 1] : nil }
-    func addTime(_ seconds: Int) { adjustment = max(-86400, min(86400, adjustment + seconds)) }
+    func addTime(_ seconds: Int) {
+        let (sum, overflow) = adjustment.addingReportingOverflow(seconds)
+        adjustment = overflow ? (seconds < 0 ? -86400 : 86400) : max(-86400, min(86400, sum))
+    }
+    func moveCurrentCue(to destination: Int) {
+        guard !running, cues.indices.contains(index), cues.indices.contains(destination) else { return }
+        cues.swapAt(index, destination)
+        index = destination
+    }
     private func releaseWakeActivity() {
         if let wakeActivity { ProcessInfo.processInfo.endActivity(wakeActivity); self.wakeActivity = nil }
     }
-    func toggle() {
+    func toggle(at instant: ContinuousClock.Instant = .now) {
         guard current != nil else { return }
-        if running { accumulated = elapsed; started = nil; releaseWakeActivity() }
+        if running { accumulated = elapsed(at: instant); started = nil; releaseWakeActivity() }
         else {
-            started = .now
+            started = instant
             wakeActivity = ProcessInfo.processInfo.beginActivity(options: [.idleDisplaySleepDisabled, .idleSystemSleepDisabled], reason: "Active live-event confidence timer")
         }
     }
@@ -80,6 +94,14 @@ struct OperatorView: View {
                     Button("Remove", systemImage: "minus") {
                         var cues = show.cues; cues.remove(at: show.index); show.replace(cues)
                     }.disabled(show.running || show.current == nil)
+                }
+                HStack {
+                    Button("Move up", systemImage: "arrow.up") {
+                        show.moveCurrentCue(to: show.index - 1)
+                    }.disabled(!show.canMoveCurrentUp)
+                    Button("Move down", systemImage: "arrow.down") {
+                        show.moveCurrentCue(to: show.index + 1)
+                    }.disabled(!show.canMoveCurrentDown)
                 }
                 Text("title,speaker,seconds").font(.caption.monospaced()).foregroundStyle(.secondary)
                 List {

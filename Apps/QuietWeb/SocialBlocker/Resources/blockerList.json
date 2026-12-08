@@ -1,0 +1,43 @@
+[
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "if-domain": [
+        "instagram.com",
+        "www.instagram.com"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": "nav a[href^=\"/reels/\"], nav a[href^=\"/explore/\"], a[href=\"/reels/\"], a[href=\"/explore/\"]"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "if-domain": [
+        "x.com",
+        "www.x.com",
+        "twitter.com",
+        "www.twitter.com"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": "[data-testid=\"sidebarColumn\"] [aria-label=\"Timeline: Trending now\"], a[data-testid=\"AppTabBar_Explore_Link\"]"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "if-domain": [
+        "reddit.com",
+        "www.reddit.com"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": "a[href=\"/r/popular/\"], a[href=\"/r/all/\"], a[href=\"/r/popular\"], a[href=\"/r/all\"]"
+    }
+  }
+]

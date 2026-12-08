@@ -1,6 +1,7 @@
 import Foundation
 import PDFKit
 import CoreGraphics
+import CryptoKit
 import FoundryCore
 
 public struct ExhibitScan: Sendable, Identifiable {
@@ -9,6 +10,7 @@ public struct ExhibitScan: Sendable, Identifiable {
     public let pages: Int
     public let possibleSensitivePages: [Int]
     public let noTextPages: [Int]
+    public let sourceSHA256: String
 }
 
 public enum BatesNumber {
@@ -78,7 +80,7 @@ public struct ExhibitRange: Sendable, Equatable {
 
 public actor ExhibitEngine {
     static let margin: CGFloat = 34
-    static let indexRowsPerPage = 36
+    static let indexRowsPerPage = 18
 
     public init() {}
 
@@ -86,6 +88,7 @@ public actor ExhibitEngine {
         try urls.map { url in
             try Task.checkCancellation()
             return try LocalFiles.withAccess(to: url) { file in
+                let before = try Self.sha256(file)
                 guard let doc = PDFDocument(url: file), !doc.isLocked, doc.pageCount > 0 else { throw ReportError.invalidInput }
                 var flagged: [Int] = [], missing: [Int] = []
                 for i in 0..<doc.pageCount {
@@ -97,28 +100,34 @@ public actor ExhibitEngine {
                         flagged.append(i + 1)
                     }
                 }
-                return ExhibitScan(name: url.lastPathComponent, pages: doc.pageCount, possibleSensitivePages: flagged, noTextPages: missing)
+                guard try Self.sha256(file) == before else { throw ReportError.sourceChanged }
+                return ExhibitScan(name: url.lastPathComponent, pages: doc.pageCount,
+                                   possibleSensitivePages: flagged, noTextPages: missing, sourceSHA256: before)
             }
         }
     }
 
     /// Reconstructs page graphics and adds a new bottom margin; NOT a redaction engine.
     /// Existing interactive annotations, forms, links and signatures are not preserved.
-    public func build(_ urls: [URL], prefix: String, start: Int, options: BinderOptions = BinderOptions()) throws -> Data {
+    public func build(_ urls: [URL], prefix: String, start: Int, options: BinderOptions = BinderOptions(),
+                      reviewedScans: [ExhibitScan]? = nil) throws -> Data {
         guard !urls.isEmpty, (1...999_499).contains(start),
               prefix.range(of: #"^[A-Za-z0-9_-]{1,24}$"#, options: .regularExpression) != nil else { throw ReportError.invalidInput }
-        let scans = try scan(urls)
+        let scans = try reviewedScans ?? scan(urls)
+        guard scans.count == urls.count else { throw ReportError.invalidInput }
         let total = scans.reduce(0) { $0 + $1.pages }
         guard total <= 500 else { throw ReportError.tooManyPages }
         let ranges = ExhibitRange.plan(names: urls.map { $0.deletingPathExtension().lastPathComponent },
                                        pageCounts: scans.map(\.pages), start: start, style: options.labelStyle)
+        let snapshot = try Self.snapshotInputs(urls, expectedSHA256: scans.map(\.sourceSHA256))
+        defer { try? FileManager.default.removeItem(at: snapshot.directory) }
         let buffer = NSMutableData()
         let consumer = try PDFDrawing.consumer(buffer)
         var defaultBox = CGRect(x: 0, y: 0, width: 612, height: 792)
         guard let context = CGContext(consumer: consumer, mediaBox: &defaultBox, nil) else { throw ReportError.cannotCreate }
         let indexPages = options.includeIndex ? Self.drawIndex(ranges, prefix: prefix, labelled: options.labelExhibits, in: context) : 0
         var drawn = 0
-        for (url, range) in zip(urls, ranges) {
+        for (url, range) in zip(snapshot.files, ranges) {
             try Task.checkCancellation()
             drawn += try Self.drawExhibit(url, range: range, prefix: prefix, stamp: options.labelExhibits, in: context)
         }
@@ -136,8 +145,33 @@ public actor ExhibitEngine {
         try Self.addOutline(to: doc, ranges: ranges, indexPages: indexPages, labelled: options.labelExhibits)
         guard let data = doc.dataRepresentation(), let saved = PDFDocument(data: data),
               saved.pageCount == total + indexPages,
-              saved.outlineRoot?.numberOfChildren == ranges.count + (indexPages > 0 ? 1 : 0) else {
+              let savedOutline = saved.outlineRoot,
+              savedOutline.numberOfChildren == ranges.count + (indexPages > 0 ? 1 : 0) else {
             throw ReportError.cannotCreate
+        }
+        if indexPages > 0 {
+            guard let indexItem = savedOutline.child(at: 0), indexItem.label == "Exhibit Index",
+                  let destination = indexItem.destination?.page, saved.index(for: destination) == 0 else {
+                throw ReportError.cannotCreate
+            }
+        }
+        var outlineIndex = indexPages > 0 ? 1 : 0
+        var pageOffset = indexPages
+        for range in ranges {
+            let expectedLabel = options.labelExhibits ? "Exhibit \(range.label) — \(range.name)" : range.name
+            guard let item = savedOutline.child(at: outlineIndex), item.label == expectedLabel,
+                  let destination = item.destination?.page, saved.index(for: destination) == pageOffset else {
+                throw ReportError.cannotCreate
+            }
+            for pageInExhibit in 0..<range.pages {
+                let expectedBates = BatesNumber.format(prefix: prefix, number: range.firstNumber + pageInExhibit)
+                let outputPage = pageOffset + pageInExhibit
+                guard let page = saved.page(at: outputPage), page.string?.contains(expectedBates) == true else {
+                    throw ReportError.cannotCreate
+                }
+            }
+            outlineIndex += 1
+            pageOffset += range.pages
         }
         return data
     }
@@ -189,26 +223,80 @@ public actor ExhibitEngine {
 
     /// Draws unnumbered index pages listing each exhibit's Bates range; returns pages drawn.
     static func drawIndex(_ ranges: [ExhibitRange], prefix: String, labelled: Bool, in context: CGContext) -> Int {
-        let rows = ranges.map { range in
-            let name = range.name.count > 46 ? String(range.name.prefix(45)) + "…" : range.name
-            let pages = range.pages == 1 ? "1 page" : "\(range.pages) pages"
-            return (labelled ? "Exhibit \(range.label)" : "", name, "\(range.batesRange(prefix: prefix))  (\(pages))")
-        }
-        let pageCount = max(1, (rows.count + indexRowsPerPage - 1) / indexRowsPerPage)
+        let pageCount = max(1, (ranges.count + indexRowsPerPage - 1) / indexRowsPerPage)
         for page in 0..<pageCount {
             context.beginPDFPage(nil)
             PDFDrawing.text("Exhibit Index", at: CGPoint(x: 54, y: 730), size: 20, in: context)
-            let nameX: CGFloat = labelled ? 136 : 54
-            for (offset, row) in rows.dropFirst(page * indexRowsPerPage).prefix(indexRowsPerPage).enumerated() {
-                let y = 690 - CGFloat(offset) * 18
-                if labelled { PDFDrawing.text(row.0, at: CGPoint(x: 54, y: y), size: 10.5, in: context) }
-                PDFDrawing.text(row.1, at: CGPoint(x: nameX, y: y), size: 10.5, in: context)
-                PDFDrawing.text(row.2, at: CGPoint(x: 360, y: y), size: 10.5, in: context)
+            for (offset, range) in ranges.dropFirst(page * indexRowsPerPage).prefix(indexRowsPerPage).enumerated() {
+                let y = 690 - CGFloat(offset) * 36
+                let heading = labelled ? "Exhibit \(range.label) — \(range.name)" : range.name
+                PDFDrawing.text(fitted(heading, maxWidth: 504, size: 10.5),
+                                at: CGPoint(x: 54, y: y), size: 10.5, in: context)
+
+                let first = BatesNumber.format(prefix: prefix, number: range.firstNumber)
+                let last = BatesNumber.format(prefix: prefix, number: range.lastNumber)
+                let pages = range.pages == 1 ? "1 page" : "\(range.pages) pages"
+                let detail = "\(first) – \(last) · \(pages)"
+                let detailX: CGFloat = 68
+                let available = 558 - detailX
+                if PDFDrawing.width(detail, size: 8.5) <= available {
+                    PDFDrawing.text(detail, at: CGPoint(x: detailX, y: y - 14), size: 8.5, in: context)
+                } else {
+                    PDFDrawing.text("\(first) –", at: CGPoint(x: detailX, y: y - 14), size: 8.5, in: context)
+                    PDFDrawing.text("\(last) · \(pages)", at: CGPoint(x: detailX, y: y - 24), size: 8.5, in: context)
+                }
             }
             PDFDrawing.text("Index \(page + 1) / \(pageCount) · not Bates-numbered", at: CGPoint(x: 54, y: 40), size: 9, in: context)
             context.endPDFPage()
         }
         return pageCount
+    }
+
+    private static func fitted(_ value: String, maxWidth: CGFloat, size: CGFloat) -> String {
+        guard PDFDrawing.width(value, size: size) > maxWidth else { return value }
+        var characters = Array(value)
+        while !characters.isEmpty {
+            let candidate = String(characters) + "…"
+            if PDFDrawing.width(candidate, size: size) <= maxWidth { return candidate }
+            characters.removeLast()
+        }
+        return "…"
+    }
+
+    private static func snapshotInputs(_ urls: [URL], expectedSHA256: [String]) throws -> (directory: URL, files: [URL]) {
+        guard urls.count == expectedSHA256.count else { throw ReportError.invalidInput }
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("legal-binder-inputs-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false,
+                                                attributes: [.posixPermissions: 0o700])
+        do {
+            let files = try urls.enumerated().map { index, sourceURL in
+                try Task.checkCancellation()
+                return try LocalFiles.withAccess(to: sourceURL) { source in
+                    let copy = directory.appendingPathComponent("\(index).pdf")
+                    try FileManager.default.copyItem(at: source, to: copy)
+                    guard try Self.sha256(copy) == expectedSHA256[index] else { throw ReportError.sourceChanged }
+                    return copy
+                }
+            }
+            return (directory, files)
+        } catch {
+            try? FileManager.default.removeItem(at: directory)
+            throw error
+        }
+    }
+
+    private static func sha256(_ url: URL) throws -> String {
+        let info = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
+        guard info.isRegularFile == true, info.isSymbolicLink != true else { throw ReportError.invalidInput }
+        let file = try FileHandle(forReadingFrom: url)
+        defer { try? file.close() }
+        var hash = SHA256()
+        while let chunk = try file.read(upToCount: 1024 * 1024), !chunk.isEmpty {
+            try Task.checkCancellation()
+            hash.update(data: chunk)
+        }
+        return hash.finalize().map { String(format: "%02x", $0) }.joined()
     }
 
     static func addOutline(to doc: PDFDocument, ranges: [ExhibitRange], indexPages: Int, labelled: Bool) throws {

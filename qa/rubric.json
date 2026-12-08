@@ -246,7 +246,7 @@
       "commercial": true,
       "threshold": 95,
       "smoke": {
-        "control": "Capture text",
+        "control": "clip.captureToggle",
         "disabled": [
           "Clear history"
         ],
@@ -488,6 +488,52 @@
           "na_allowed": false
         }
       }
+    },
+    "Redline": {
+      "commercial": false,
+      "threshold": 90,
+      "smoke": {
+        "control": "Choose Original file",
+        "disabled": [
+          "Compare"
+        ],
+        "picker": true
+      },
+      "cases": {}
+    },
+    "FormMerge": {
+      "commercial": false,
+      "threshold": 90,
+      "smoke": {
+        "control": "Choose Template PDF…",
+        "disabled": [
+          "Merge"
+        ],
+        "picker": true
+      },
+      "cases": {}
+    },
+    "Billable": {
+      "commercial": false,
+      "threshold": 90,
+      "smoke": {
+        "control": "Choose Time Export…",
+        "disabled": [
+          "Issue Invoice"
+        ],
+        "picker": true
+      },
+      "cases": {}
+    },
+    "Typecase": {
+      "commercial": false,
+      "threshold": 90,
+      "smoke": {
+        "control": "Add Fonts",
+        "disabled": [],
+        "picker": true
+      },
+      "cases": {}
     },
     "Reference": {
       "commercial": false,

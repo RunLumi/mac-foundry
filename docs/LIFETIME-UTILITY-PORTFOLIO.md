@@ -39,3 +39,26 @@ The existing CI workflow builds all committed apps on pull requests; source-leve
 ## Prioritize market evidence over feature count
 
 First make ArchiveFlow or ShareReady independently useful enough for a complete 30–60 second demo. A STORE-only ZIP builder is not competitive with Keka yet; a JPEG byte-budget tool is the narrower complete task. Choose the first paid launch using qualified user response, search intent, reliable output and support cost. Avoid launching all ten before validating the first. Capture organic impressions, product-page conversion, paid units, refunds and support requests. Continue only when user feedback justifies the next investment.
+
+## Feature-completion revision (December 6, 2026)
+
+All ten source workflows extended; the earlier preview table is historical. This revision requires its own CI and native runtime evidence. No production claims.
+
+| App | New implemented workflow | Outstanding |
+|---|---|---|
+| ArchiveFlow | DEFLATE/STORE and bounded CRC-checked flat extraction; adversarial ZIP fixtures for CRC, symlink/FIFO, collisions, offsets, overlaps and expansion limit | Live extraction/cancellation review, nested/other formats, broader malformed/archive-bomb corpus |
+| PhotoTidy | Visual candidate pairs and thumbnails | labeled corpus, false matches, safe cleanup |
+| Reclaim | Explicit scan exclusions/bounds, type/size filters, logical-byte totals and RFC 4180 CSV; synthetic accounting tests | allocated-space accuracy, reversible cleanup, real-volume validation |
+| ShareReady | JPEG, image-only PDF, short MP4 byte-budget output; native AVKit preview and synthetic H.264/WAV output checks | broader codec matrix, perceptual fidelity, live playback/audio review, force-quit recovery, signed sandbox |
+| ClipFlow | RAM-only opt-in process session, menu-bar recall, search/pinning/copy-back, 15-minute auto-pause; synthetic lifecycle tests | global shortcut, real pasteboard privacy review and menu-bar accessibility/runtime review |
+| QuietWeb | Independent YouTube and social Safari rule packs | signed extension enforcement, selector review |
+| ScreenText | Local OCR with a bounded in-memory source preview beside editable text; preview tests | measured OCR, global hotkey not implemented, native visual review |
+| WorkspaceFlow | Versioned JSON import/export, unique matching and visible-display frame preflight; four pure frame tests | direct distribution, actual AX/display restore tests |
+| VoiceLocal | Locale selection, source playback lifecycle and provisional timed SRT; three state tests | device-specific offline language support, audio-device behavior, timestamps, long recordings |
+| CutFast | Player, in/out playhead marks, MOV/MP4 passthrough | codec/keyframe and cancellation fixtures |
+
+On local app-code commit `6df2b60a11957bb5915a38b78a1864803e09782b`, the shared suite passed 32 tests, seven app-specific targets passed 26 tests total, and all 15 apps built unsigned. ShareReady source `a1d5100fbd6a9f071dcabe1c7d9ad4d167ba58fc` now adds video preview plus a synthetic H.264/WAV output check; its seven app tests and unsigned build pass. The local shared suite still has 13 failures in unchanged scan tests. Hosted run `47651104168` passed on remote head `771ecb7`, before source `a1d5100`. Fresh CI is pending. These are engineering checks, not product acceptance; all release gates remain unknown. PR #5 is open/draft. The user authorized the goal of publishing all 15 apps; submission remains blocked by missing builds, signing, listing assets and exact-build hard gates.
+
+## Latest local PR #5 checkpoint — 2026-12-06
+
+ShareReady source `43dafd8` includes the synthetic H.264/WAV fixture and corrected audio-review copy; local tests passed 7/7 and unsigned build passed. ScreenText icon source `aec586c`, tested on app tree `c452c87`, passed XcodeGen, unsigned build and preview tests 2/2; ten AppIcon renditions compiled and packaged 256/32 px samples were visually inspected. Synthetic OCR accuracy tests `f7327bf`/`a671ff9` exist in the local integration branch; the CER normalization regression passed, but Vision E5 model compilation failed locally with `ENOSPC`, so no OCR accuracy result is established. PR #5 remains open/draft at remote head `d7d9c54`; Mac Foundry CI `47669135409` passed shared tests, all 15 app builds and app-specific tests; Release QA `47669135410` passed validator/catalog checks. Native UI and Maestro were skipped. Local WorkspaceFlow, Reclaim, PhotoTidy and VoiceLocal workstreams are not yet integrated. All release gates remain unknown.

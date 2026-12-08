@@ -63,4 +63,3 @@ Observed:
 Defect found and fixed: the "From" date label wrapped onto two lines.
 
 Not exercised: issuing, saving the PDF, the double-billing warning in the UI, Settings, keyboard-only use, VoiceOver, dark appearance.
-

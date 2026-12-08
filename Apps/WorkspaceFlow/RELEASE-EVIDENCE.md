@@ -1,6 +1,6 @@
 # WorkspaceFlow release evidence
 
-Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS runtime, signed build or UI review evidence yet.
+Integrated local source commit `55fdbcfd8838341870c7f19ae2f56ac554f27670`; Apple Silicon Mac mini, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), unsigned Debug. Shared `swift test` passed 32 tests; all 15 app targets built locally. Main executable SHA-256 `7491efb4ac8c04442c16de2bd8f1f5ca7d915f89062d23fa1dbddaddf71ee8eb` at `/private/tmp/mac-foundry-pr5-derived/WorkspaceFlow/Build/Products/Debug/WorkspaceFlow.app/Contents/MacOS/WorkspaceFlow`. Four frame-validation tests passed; actual Accessibility-driven multi-display restore remains untested.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -20,6 +20,64 @@ Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS run
 | G14 | unknown | Pending exact-build validation |
 | G15 | unknown | Pending exact-build validation |
 
-Primary acceptance: On a signed development Mac, explicitly allow Accessibility; capture two regular app windows, move them, restore and independently measure frames. Deny/revoke permission, change display geometry, close/reopen windows, use duplicate titles, and test unsupported apps. Report partial outcomes without claiming all restored.
+Primary acceptance: Pure tests reject fully off-screen/invalid frames and allow ordinary/partially visible edge frames before Accessibility calls. On a signed development Mac, explicitly allow Accessibility; capture two regular app windows, move them, restore and independently measure frames. Deny/revoke permission, change display geometry, close/reopen windows, use duplicate titles, and test unsupported apps. Report partial outcomes without claiming all restored. G06/G07/G10/G15 remain unknown.
 
 Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.
+
+## Hosted CI — 2026-12-06
+
+Hosted run [47646624649](https://github.com/RunLumi/mac-foundry/actions/runs/47646624649) passed on PR test merge ref `9cdb05707abbb6b9be96e039c70ed47edb52085c` for head `6fea3c46558d041c6c543939d6a698d8bdab6135` (macOS 15 / Xcode 16.4), including shared tests, scaffold, all app builds and app-specific XCTest. This is engineering validation only; release gates remain unknown.
+
+## Current local PR-head verification — 2026-12-06
+
+Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-share-ready`; remote PR head `6fea3c46558d041c6c543939d6a698d8bdab6135` includes this name-alignment/evidence update. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). Build configuration: Debug, code signing disabled. The generated Info.plist display name is `WorkspaceFlow`, matching the App Store record.
+
+- Shared `python3 scripts/foundry.py test`: 32 passed, 0 failed.
+- DisplayFrameValidationTests passed 4/4. Real Accessibility restore is untested; App Store eligibility remains unestablished with App Sandbox disabled.
+- Unsigned app build: passed. Executable SHA-256: `bc357b4a4854740b21ecd649872be11813a9973e690e214956b1a1811edd9ad9`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-6df2b60/WorkspaceFlow/Build/Products/Debug/WorkspaceFlow.app/Contents/MacOS/WorkspaceFlow`.
+
+This is compile and synthetic unit-test evidence only. No hard release gate is passed by this checkpoint. Signed sandbox behavior, actual UI, manual accessibility, performance, and customer/domain acceptance remain unverified where applicable.
+
+## Mac App Store eligibility review — 2026-12-06
+
+Current source uses AXUIElement to inspect and set positions and sizes of other apps' windows (see Sources/App.swift). The app's product/design contract describes the current build as a direct-distribution preview without App Sandbox.
+
+Apple's current [Mac App Review Guidelines, 2.4.5(i)](https://developer.apple.com/app-store/review/guidelines/) require Mac App Store apps to be appropriately sandboxed. Apple's [App Sandbox documentation](https://developer.apple.com/documentation/security/protecting-user-data-with-app-sandbox) lists Accessibility API use among sandbox-incompatible functions for assistive apps. In an Apple Developer Technical Support [answer about a macOS window manager](https://developer.apple.com/forums/thread/805556), DTS states that Accessibility APIs cannot be used from a sandboxed app and recommends Developer ID direct distribution. The current WorkspaceFlow implementation depends on those APIs for its core restore workflow.
+
+Interim decision: BLOCKED for Mac App Store submission unless the core workflow is redesigned to use a supported sandbox-compatible API or Apple confirms an applicable exception. This is an engineering eligibility assessment, not a final App Review ruling. No upload or submission has been attempted.
+
+## AppIcon source and catalog validation — source `d826e394c801f27f26293b914d62b3f5fd4defe3` (2026-12-06)
+
+Three WorkspaceFlow concepts were rendered and compared. The selected “Arranged windows” mark shows one large foreground window with two smaller windows in a measured layout. A separate warm tab signals a saved snapshot; there is no checkmark or restore arrow. The icon does not claim that another application will accept restoration.
+
+- Renderer: `python3 Apps/WorkspaceFlow/brand/render_icon.py`; design-time Pillow 12.3.0, no runtime dependency.
+- XcodeGen: `xcodegen generate --spec Apps/WorkspaceFlow/project.yml` passed.
+- Catalog validation: 10 image entries, all filenames present and all 16, 32, 64, 128, 256 and 512 point 1x/2x dimensions matched the manifest.
+- SHA-256: master `ac2001da063872cab8c81db2681d58c5dc58f7617da2de271ad94205c8328386`; concepts `b2d766c0871906da7eb1d7071092bd3b0d072c48def7eb3c1f22be673fb3134b`; size review `7eb48b8f7b1893ef20c5b515c9b5e753d0fcde6624409783a8feffc90b80e504`; `Contents.json` `ef8edf7385f1dd501e92ffc01ac7c06699a09d38dd4912e9a5239bab7923e7a5`.
+- Visual inspection covered the three concepts, 16–1024 px review sheet and 1024 px master. At 32 px the arrangement reads clearly; at 16 px the smaller windows compress. Finder, Dock, application switcher, system appearance and independent review remain pending.
+- The unsigned app build and WorkspaceFlowTests were not run in this worktree. No `AppIcon.icns` or `Assets.car` review is claimed.
+
+All release gates remain unknown. This icon work does not verify Accessibility-driven restoration, app behavior or customer demand.
+
+## Latest hosted build/test validation — 2026-12-07
+
+Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404) on PR head `b6dcd3af002d67b593b15f4c56f0f7393cf98caf` passed shared package tests, the smoke build, all 15 app builds and the workflow's app-specific unit-test step. This app's target is included. This is compile and synthetic unit-test evidence only; it does not pass any product-specific hard release gate. Signed runtime, accessibility, privacy, recovery, domain assurance, localization, listing readiness and independent review remain open as applicable.
+
+
+## Hosted CI — exact source b6dcd3a (2026-12-06)
+
+- Source SHA: b6dcd3af002d67b593b15f4c56f0f7393cf98caf; PR test merge ref: c8e38b59204e7f101b4ce1bf1a90d54fb8110d31. Current PR head before this evidence-only update was c74344ebde3e1540a5cfbef7a63be4586af43583. The comparison contains documentation/listing/icon-source-note/upload-tool changes only; app source and project settings are unchanged from the tested source.
+- [Mac Foundry CI run 47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404): macOS 15.8.2 arm64, Xcode 16.4, Swift 6.1.2. The shared Swift package tests, smoke build, all committed app builds, and app-specific unit-test steps passed. The full workflow run is the evidence for this app’s build/test target; it is not signed App Store distribution evidence.
+- [Release QA run 47682942412](https://github.com/RunLumi/mac-foundry/actions/runs/47682942412) passed QA validator tests and catalog checks; Native UI and Maestro were skipped. No candidate-specific QA JSON, signed package, manual accessibility review, or clean-Mac distribution check is established here.
+- This is engineering CI evidence only. **No G01–G15 hard gate is passed by this CI result; all statuses above remain unchanged.**
+
+## App Store provisioning profile — 2026-12-07
+
+- App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.workspaceflow`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. profile created; distribution route still on hold Profile backup is local at `key-backup/profiles/com.runlumi.workspaceflow.provisionprofile` with owner-only permissions; the folder is Git-ignored.
+- The matching private signing identity is not installed in this Mac's Keychain. **No G01–G15 hard gate is passed by profile creation; the app remains unsigned and unsubmitted.**
+
+## Native UI test overlay build-for-testing - source `256a5a88171beec67b43056fb00e4d2c2c049761`
+
+`python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. The WorkspaceFlow overlay log and result bundle are under `/private/tmp/mac-foundry-native-ui-local-20261208-0429/WorkspaceFlow/` (`xcodebuild.log`, `Tests.xcresult`). Xcode used ad-hoc test signing (`CODE_SIGN_IDENTITY=-`); no production identity was used.
+
+This action compiles the app and XCTest overlay only. **No test case ran.** It does not validate the running UI, accessibility, permissions, recovery or any G01-G15 gate.

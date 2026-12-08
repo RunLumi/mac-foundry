@@ -12,7 +12,7 @@ import FoundryCore
     public var error: String?
     private var task: Task<Void, Never>?
     public init() {}
-    public func run(_ phase: String, operation: @escaping @Sendable () async throws -> Value) {
+    public func run(_ phase: String, publishesExternalChanges: Bool = false, operation: @escaping @Sendable () async throws -> Value) {
         guard !busy else { return }
         result = nil; error = nil; status = phase; busy = true
         task = Task {
@@ -22,11 +22,17 @@ import FoundryCore
                 let value = try await withTaskCancellationHandler {
                     try await worker.value
                 } onCancel: { worker.cancel() }
-                try Task.checkCancellation()
+                if !publishesExternalChanges { try Task.checkCancellation() }
                 result = value
-                status = "Finished. Review the result."
+                status = Task.isCancelled && publishesExternalChanges
+                    ? "Cancellation requested; some or all changes completed. Review the result."
+                    : "Finished. Review the result."
             } catch {
-                if Task.isCancelled || error is CancellationError { status = "Cancelled. No result published." }
+                if Task.isCancelled || error is CancellationError {
+                    status = publishesExternalChanges
+                        ? "Cancelled. Check the destination or affected windows for completed changes."
+                        : "Cancelled. No result published."
+                }
                 else { self.error = error.localizedDescription; status = "Could not complete this job." }
             }
         }
@@ -53,6 +59,40 @@ public struct UtilityJobStatus<Value: Sendable>: View {
         }
     }
 }
+/// A minimal pasteboard seam for safe, testable plain-text replacement.
+@MainActor public protocol PasteboardTextWriting: AnyObject {
+    var changeCount: Int { get }
+    var plainText: String? { get }
+    func prepareForStringWrite() -> Int
+    @discardableResult func setPlainText(_ text: String) -> Bool
+}
+
+@MainActor public enum PasteboardTextCopy {
+    /// Replaces plain text. On a failed write, restore prior plain text only when
+    /// this operation still owns the pasteboard; never overwrite a concurrent owner.
+    @discardableResult
+    public static func replaceText(_ text: String, on pasteboard: any PasteboardTextWriting) -> Bool {
+        let previousText = pasteboard.plainText
+        let preparedChangeCount = pasteboard.prepareForStringWrite()
+        guard pasteboard.setPlainText(text) else {
+            if pasteboard.changeCount == preparedChangeCount, let previousText {
+                _ = pasteboard.setPlainText(previousText)
+            }
+            return false
+        }
+        return pasteboard.plainText == text
+    }
+}
+
+@MainActor private final class SystemPasteboardTextWriter: PasteboardTextWriting {
+    private let board: NSPasteboard
+    init(board: NSPasteboard) { self.board = board }
+    var changeCount: Int { board.changeCount }
+    var plainText: String? { board.string(forType: .string) }
+    func prepareForStringWrite() -> Int { board.declareTypes([.string], owner: nil) }
+    func setPlainText(_ text: String) -> Bool { board.setString(text, forType: .string) }
+}
+
 @MainActor public enum UtilityPicker {
     public static func files(_ types: [UTType] = [], multiple: Bool = false) -> [URL] {
         let panel = NSOpenPanel()
@@ -71,8 +111,11 @@ public struct UtilityJobStatus<Value: Sendable>: View {
         return panel.runModal() == .OK ? panel.url : nil
     }
     public static func reveal(_ url: URL) { NSWorkspace.shared.activateFileViewerSelecting([url]) }
-    public static func copy(_ text: String) {
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(text, forType: .string)
+    @discardableResult public static func copy(_ text: String) -> Bool {
+        copy(text, to: SystemPasteboardTextWriter(board: .general))
+    }
+
+    @discardableResult public static func copy(_ text: String, to pasteboard: any PasteboardTextWriting) -> Bool {
+        PasteboardTextCopy.replaceText(text, on: pasteboard)
     }
 }

@@ -8,7 +8,8 @@ import FoundationModels
 #endif
 
 @main struct PrivateScribeApp: App {
-    var body: some Scene { WindowGroup { ScribeWorkspace().frame(minWidth: 850, minHeight: 540) } }
+    @State private var session = ScribeSession()
+    var body: some Scene { WindowGroup { ScribeWorkspace(model: session).frame(minWidth: 850, minHeight: 540) } }
 }
 
 @MainActor @Observable final class ScribeSession {
@@ -23,7 +24,8 @@ import FoundationModels
     var reviewed = false
     var transcriptChecked = false
     var status = "Ready — nothing is sent to a cloud service."
-    var deleteAfterExport = true
+    var deleteAfterExport = false
+    private let recordingsDirectory: URL?
     private var timeoutTask: Task<Void, Never>?
     private var recorder: AVAudioRecorder?
     private var recordingURL: URL?
@@ -32,14 +34,87 @@ import FoundationModels
     private var scopedURL: URL?
     private var generation = UUID()
     var hasRecording: Bool { recordingURL != nil }
+    var canRecord: Bool {
+        guard let recordingsDirectory else { return false }
+        return !FileManager.default.fileExists(atPath: Self.pendingRecordingURL(in: recordingsDirectory).path)
+    }
     var busy: Bool { recording || transcribing || drafting }
+
+    init(recordingsDirectory injectedDirectory: URL? = nil) {
+        var directory: URL?
+        var recoveredRecording: URL?
+        var startupStatus: String?
+        var startupError: String?
+        do {
+            let selectedDirectory: URL
+            if let injectedDirectory {
+                selectedDirectory = injectedDirectory
+            } else {
+                let support = try FileManager.default.url(
+                    for: .applicationSupportDirectory,
+                    in: .userDomainMask,
+                    appropriateFor: nil,
+                    create: true
+                )
+                selectedDirectory = support
+                    .appendingPathComponent("PrivateScribe", isDirectory: true)
+                    .appendingPathComponent("Recordings", isDirectory: true)
+            }
+            try FileManager.default.createDirectory(
+                at: selectedDirectory,
+                withIntermediateDirectories: true,
+                attributes: [.posixPermissions: 0o700]
+            )
+            directory = selectedDirectory
+            let pending = Self.pendingRecordingURL(in: selectedDirectory)
+            if FileManager.default.fileExists(atPath: pending.path) {
+                if Self.isRegularFile(pending) {
+                    recoveredRecording = pending
+                    startupStatus = "Recovered app-created audio. Re-consent before transcription; the recording may be incomplete. Notes and transcript were not saved."
+                } else {
+                    startupError = "A pending recording file could not be verified. It was not opened or replaced."
+                    startupStatus = "Local recording storage needs attention."
+                }
+            }
+        } catch {
+            startupError = "Private Scribe could not prepare local recording storage: \(error.localizedDescription)"
+            startupStatus = "Recording is unavailable because local storage could not be prepared."
+        }
+        recordingsDirectory = directory
+        recordingURL = recoveredRecording
+        if let startupStatus { status = startupStatus }
+        if let startupError { error = startupError }
+    }
+
+    private static func pendingRecordingURL(in directory: URL) -> URL {
+        directory.appendingPathComponent("pending.m4a", isDirectory: false)
+    }
+
+    private static func isRegularFile(_ url: URL) -> Bool {
+        guard let values = try? url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey]) else { return false }
+        return values.isRegularFile == true && values.isSymbolicLink != true
+    }
 
     func beginRecording() async {
         guard consent, !busy, recordingURL == nil else { return }
+        guard let recordingsDirectory else {
+            error = "Private Scribe local recording storage is unavailable."
+            return
+        }
+        let file = Self.pendingRecordingURL(in: recordingsDirectory)
+        guard !FileManager.default.fileExists(atPath: file.path) else {
+            error = "A pending recording file already exists; it was not replaced."
+            status = "Review or delete the existing local recording before starting another."
+            return
+        }
         guard await AVCaptureDevice.requestAccess(for: .audio) else { error = "Microphone permission denied."; return }
         guard consent, !busy, recordingURL == nil else { return }
+        guard !FileManager.default.fileExists(atPath: file.path) else {
+            error = "A pending recording file appeared before recording could begin; it was not replaced."
+            status = "Review or delete the existing local recording before starting another."
+            return
+        }
         transcript = ""; note = ""; reviewed = false; transcriptChecked = false
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("PrivateScribe-\(UUID()).m4a")
         do {
             let device = try AVAudioRecorder(url: file, settings: [
                 AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 44_100,
@@ -121,6 +196,10 @@ import FoundationModels
         generation = UUID(); recognition?.cancel(); finish(nil)
         status = "Cancelled — partial transcript may remain."
     }
+    func windowDidDisappear() {
+        stopRecording()
+        cancelTranscription()
+    }
     func removeRecording() {
         guard !recording, !transcribing, let file = recordingURL else { return }
         do { try FileManager.default.removeItem(at: file); recordingURL = nil; status = "App-created recording deleted." }
@@ -157,22 +236,23 @@ import FoundationModels
 }
 
 struct ScribeWorkspace: View {
-    @State private var session = ScribeSession()
+    @Bindable var model: ScribeSession
     @State private var importing = false
     @State private var exporting = false
     @State private var document: ExportDocument?
     @State private var clearConfirmation = false
     @State private var shouldDeleteRecording = false
     var body: some View {
-        @Bindable var model = session
         VStack(alignment: .leading, spacing: 12) {
             Text("Private Scribe").font(.largeTitle.bold())
             ProductNotice("Engineering preview. English local recognition only. Obtain informed consent. Drafts are not medical advice or final records.")
             Toggle("I have permission from all participants to record or process this audio.", isOn: $model.consent)
                 .disabled(model.busy)
+            Text("App-created audio stays in local app storage until deleted. Closing the window keeps this session. After quitting, a pending recording can be recovered; transcript and draft text are not saved. Imported audio is never deleted.")
+                .font(.callout).foregroundStyle(.secondary)
             HStack {
                 if model.recording { Button("Stop recording", systemImage: "stop.circle.fill") { model.stopRecording() } }
-                else { Button("Record microphone", systemImage: "mic") { Task { await model.beginRecording() } }.disabled(!model.consent || model.busy || model.hasRecording) }
+                else { Button("Record microphone", systemImage: "mic") { Task { await model.beginRecording() } }.disabled(!model.consent || model.busy || model.hasRecording || !model.canRecord) }
                 Button("Import audio", systemImage: "folder") { importing = true }.disabled(!model.consent || model.busy)
                 Button("Transcribe recording") { model.transcribeRecording() }.disabled(!model.consent || !model.hasRecording || model.busy)
                 if model.transcribing { Button("Cancel") { model.cancelTranscription() } }
@@ -208,7 +288,7 @@ struct ScribeWorkspace: View {
                 Button("Clear session") { clearConfirmation = true }.disabled(model.busy)
                 Spacer()
                 Toggle("Delete app recording after export", isOn: $model.deleteAfterExport)
-                    .disabled(!model.hasRecording || model.busy)
+                    .disabled(!model.hasRecording || model.busy || exporting)
                 Button("Export reviewed note", systemImage: "square.and.arrow.up") {
                     shouldDeleteRecording = model.deleteAfterExport
                     document = ExportDocument(data: Data(model.note.utf8)); exporting = true
@@ -233,6 +313,6 @@ struct ScribeWorkspace: View {
             Button("Clear session", role: .destructive) { model.reset() }
             Button("Cancel", role: .cancel) {}
         } message: { Text("This cannot be undone. Imported source audio is never deleted.") }
-        .onDisappear { model.stopRecording(); model.cancelTranscription(); model.removeRecording() }
+        .onDisappear { model.windowDidDisappear() }
     }
 }

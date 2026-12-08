@@ -1,25 +1,53 @@
 import SwiftUI
 import AppKit
 import ApplicationServices
+import UniformTypeIdentifiers
 import FoundryCore
 import FoundryUI
 
-private struct TargetApp: Sendable {
+private struct TargetApp: Sendable, Codable {
     let pid: pid_t
     let bundle: String
     let name: String
 }
-private struct WindowFrame: Identifiable, Sendable {
-    let id = UUID()
+private struct WindowFrame: Identifiable, Sendable, Codable {
+    var id: String { String(app.pid) + ":" + app.bundle + ":" + title }
     let app: TargetApp
     let title: String
     let position: CGPoint
     let size: CGSize
 }
-private struct LayoutSnapshot: Sendable {
+enum WorkspaceFrameVisibility {
+    static func intersectsAnyVisibleDisplay(_ frame: CGRect, displayFrames: [CGRect]) -> Bool {
+        guard isUsable(frame) else { return false }
+        return displayFrames.contains { isUsable($0) && frame.intersects($0) }
+    }
+
+    private static func isUsable(_ rect: CGRect) -> Bool {
+        rect.origin.x.isFinite && rect.origin.y.isFinite &&
+        rect.width.isFinite && rect.height.isFinite && rect.width > 0 && rect.height > 0 &&
+        rect.minX.isFinite && rect.minY.isFinite && rect.maxX.isFinite && rect.maxY.isFinite
+    }
+}
+private struct LayoutSnapshot: Sendable, Codable {
+    var schema = 1
     let windows: [WindowFrame]
     let scope: String
     let displays: [String]
+    func validate() throws {
+        guard schema == 1, windows.count <= 60, displays.count <= 16, scope.count <= 512,
+              displays.allSatisfy({ $0.count <= 512 }),
+              Set(windows.map(\.id)).count == windows.count,
+              windows.allSatisfy({ window in
+                  !window.title.isEmpty && window.title.count <= 2048 && !window.app.bundle.isEmpty &&
+                  window.app.bundle.count <= 256 && window.app.name.count <= 256 &&
+                  window.position.x.isFinite && window.position.y.isFinite &&
+                  abs(window.position.x) < 100_000 && abs(window.position.y) < 100_000 &&
+                  window.size.width.isFinite && window.size.height.isFinite &&
+                  window.size.width > 0 && window.size.height > 0 &&
+                  window.size.width < 100_000 && window.size.height < 100_000
+              }) else { throw UtilityError.invalid("Unsupported or malformed layout snapshot.") }
+    }
 }
 private struct RestoreReport: Identifiable, Sendable {
     let id = UUID()
@@ -75,16 +103,28 @@ private enum WindowAccess {
         }
         return LayoutSnapshot(windows: frames, scope: "Eligible windows only · up to 20 of \(apps.count) apps, 60 windows. Unavailable or ambiguous windows are omitted.", displays: displays)
     }
-    static func restore(_ snapshot: LayoutSnapshot, running: [TargetApp]) throws -> [RestoreReport] {
+    static func restore(_ snapshot: LayoutSnapshot, running: [TargetApp], allowRestart: Bool,
+                        visibleDisplayFrames: [CGRect]) throws -> [RestoreReport] {
+        try snapshot.validate()
+        // Preflight every imported rectangle before asking Accessibility to inspect or move windows.
+        let visibleFrames = snapshot.windows.map { saved in
+            WorkspaceFrameVisibility.intersectsAnyVisibleDisplay(
+                CGRect(origin: saved.position, size: saved.size), displayFrames: visibleDisplayFrames)
+        }
         guard AXIsProcessTrusted() else { throw UtilityError.invalid("Accessibility permission was revoked.") }
         var reports: [RestoreReport] = []
-        for saved in snapshot.windows {
-            try Task.checkCancellation()
+        for (saved, intersectsDisplay) in zip(snapshot.windows, visibleFrames) {
             let label = "\(saved.app.name) — \(saved.title)"
-            guard running.contains(where: { $0.pid == saved.app.pid && $0.bundle == saved.app.bundle }) else {
-                reports.append(RestoreReport(label: label, outcome: "Skipped: original process is no longer running")); continue
+            guard intersectsDisplay else {
+                reports.append(RestoreReport(label: label, outcome: "Skipped: saved frame is outside every visible display"))
+                continue
             }
-            let matches = list(saved.app).filter { title($0) == saved.title }
+            if Task.isCancelled { reports.append(RestoreReport(label: label, outcome: "Skipped: cancellation requested")); continue }
+            let candidates = running.filter { $0.bundle == saved.app.bundle && (allowRestart || $0.pid == saved.app.pid) }
+            guard candidates.count == 1, let target = candidates.first else {
+                reports.append(RestoreReport(label: label, outcome: "Skipped: app not running or multiple matching processes")); continue
+            }
+            let matches = list(target).filter { title($0) == saved.title }
             guard matches.count == 1, let window = matches.first, eligible(window) else {
                 reports.append(RestoreReport(label: label, outcome: "Skipped: window unavailable or ambiguous")); continue
             }
@@ -117,6 +157,8 @@ struct LayoutDesk: View {
     @State private var restore = UtilityJob<[RestoreReport]>()
     @State private var permission = AXIsProcessTrusted()
     @State private var confirmation = false
+    @State private var imported: LayoutSnapshot?
+    private var current: LayoutSnapshot? { imported ?? capture.result }
     private var running: [TargetApp] {
         NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular && $0.processIdentifier != ProcessInfo.processInfo.processIdentifier }
             .compactMap { app in
@@ -141,14 +183,35 @@ struct LayoutDesk: View {
                 }
                 Button("Capture windows", systemImage: "rectangle.on.rectangle") {
                     let apps = running, screens = displays
-                    restore.reset()
+                    restore.reset(); imported = nil
                     capture.run("Reading accessible window frames…") { try WindowAccess.capture(apps: apps, displays: screens) }
                 }.disabled(!permission || capture.busy || restore.busy)
                 Button("Restore snapshot") { confirmation = true }.buttonStyle(.borderedProminent)
-                    .disabled(capture.result?.windows.isEmpty != false || capture.busy || restore.busy || !permission)
+                    .disabled(current?.windows.isEmpty != false || capture.busy || restore.busy || !permission)
             }
-            ProductNotice("Direct-distribution engineering preview. Accessibility permission is needed to control other apps. Titles and geometry stay in this window's memory. Restoring moves/resizes matching windows; cancelling may leave already moved windows changed.")
-            if let snapshot = capture.result {
+            ProductNotice("Direct-distribution preview. Accessibility required. Window titles can be sensitive: exported JSON includes titles, app identifiers and geometry. Import never moves windows until explicitly restored.")
+            HStack {
+                Button("Open layout…", systemImage: "folder") {
+                    guard let url = UtilityPicker.files([.json]).first else { return }
+                    do {
+                        let bytes = try BatchFiles.readBounded(url, maximum: 512 * 1024)
+                        let snapshot = try JSONDecoder().decode(LayoutSnapshot.self, from: bytes)
+                        try snapshot.validate(); imported = snapshot; capture.reset(); restore.reset()
+                    } catch { capture.error = error.localizedDescription }
+                }.disabled(capture.busy || restore.busy)
+                Button("Save layout…", systemImage: "square.and.arrow.up") {
+                    guard let snapshot = current, let url = UtilityPicker.destination("WorkspaceFlow.json", type: .json) else { return }
+                    do {
+                        try snapshot.validate()
+                        let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+                        try LocalFiles.exportNew(try encoder.encode(snapshot), to: url)
+                    } catch { capture.error = error.localizedDescription }
+                }.disabled(current == nil || capture.busy || restore.busy)
+                Button("Clear") { imported = nil; capture.reset(); restore.reset() }.disabled(capture.busy || restore.busy)
+                Spacer()
+                if imported != nil { Text("Imported layout").foregroundStyle(.secondary) }
+            }
+            if let snapshot = current {
                 Text(snapshot.scope).foregroundStyle(.secondary)
                 Table(snapshot.windows) {
                     TableColumn("Application") { w in Text(w.app.name) }
@@ -167,13 +230,20 @@ struct LayoutDesk: View {
             UtilityJobStatus(restore)
         }.padding(20).confirmationDialog("Move and resize eligible windows?", isPresented: $confirmation) {
             Button("Restore matching windows") {
-                guard let snapshot = capture.result, snapshot.displays == displays else {
+                guard let snapshot = current else { return }
+                let screens = NSScreen.screens
+                let currentDisplays = screens.map { NSStringFromRect($0.frame) + "|" + NSStringFromRect($0.visibleFrame) }.sorted()
+                guard snapshot.displays == currentDisplays else {
                     restore.error = "Display arrangement changed. Capture a new snapshot."; return
                 }
-                let apps = running
-                restore.run("Restoring eligible windows…") { try WindowAccess.restore(snapshot, running: apps) }
+                let apps = running, restart = imported != nil
+                let visibleFrames = screens.map(\.visibleFrame)
+                restore.run("Restoring eligible windows…", publishesExternalChanges: true) {
+                    try WindowAccess.restore(snapshot, running: apps, allowRestart: restart,
+                                             visibleDisplayFrames: visibleFrames)
+                }
             }
-        } message: { Text("Only the same running processes and uniquely titled windows are eligible. Other windows remain unchanged where possible.") }
+        } message: { Text("Only uniquely matching windows on the same display arrangement are moved. An imported layout can match a restarted app by bundle ID and title. Cancellation can leave some windows moved.") }
         .onDisappear { capture.cancel(); restore.cancel() }
     }
 }

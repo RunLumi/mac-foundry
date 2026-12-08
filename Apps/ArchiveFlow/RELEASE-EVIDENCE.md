@@ -1,6 +1,6 @@
 # ArchiveFlow release evidence
 
-Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS runtime, signed build or UI review evidence yet.
+Integrated local source commit `55fdbcfd8838341870c7f19ae2f56ac554f27670`; Apple Silicon Mac mini, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), unsigned Debug. Shared `swift test` passed 32 tests; all 15 app targets built locally. Main executable SHA-256 `e2e655e98553bcc907878c8319f57f057779501d8f812c263a05e48a0520bd8e` at `/private/tmp/mac-foundry-pr5-derived/ArchiveFlow/Build/Products/Debug/ArchiveFlow.app/Contents/MacOS/ArchiveFlow`. Nine ZIPPayloadTests passed, covering external ZIP interoperability and malformed/special/oversized entries.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -20,6 +20,80 @@ Build, OS, hardware, reviewer: unknown. Source implementation only; no macOS run
 | G14 | unknown | Pending exact-build validation |
 | G15 | unknown | Pending exact-build validation |
 
-Primary acceptance: Create a ZIP from two synthetic files; independently run unzip -t and compare extracted bytes. Reject duplicate names, malformed directory and oversized input; confirm originals and existing destinations unchanged.
+Primary acceptance: Tests include a system-produced deflated ZIP and independently run `unzip -t` on writer output. Synthetic adversarial cases cover CRC mismatch, symlink/FIFO metadata, case/Unicode collisions, local/central mismatch, invalid offsets, overlapping records and declared expanded-size limit; rejected archives leave the output directory empty. This corpus does not prove safety for every ZIP feature or archive bomb, and no extraction UI workflow, cancellation/runtime, signed build or visual review was tested. Keep G08/G11 unknown.
 
 Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.
+
+## Current revision
+Local package and app-build evidence is recorded above. Release gates remain unknown; no exact-build gate is upgraded by these synthetic tests.
+
+## Hosted CI — 2026-12-06
+
+Hosted run [47646624649](https://github.com/RunLumi/mac-foundry/actions/runs/47646624649) passed on PR test merge ref `9cdb05707abbb6b9be96e039c70ed47edb52085c` for head `6fea3c46558d041c6c543939d6a698d8bdab6135` (macOS 15 / Xcode 16.4), including shared tests, scaffold, all app builds and app-specific XCTest. This is engineering validation only; release gates remain unknown.
+
+## Current local PR-head verification — 2026-12-06
+
+Source commit: `6df2b60a11957bb5915a38b78a1864803e09782b` on local `codex/pr5-share-ready`; remote PR head `6fea3c46558d041c6c543939d6a698d8bdab6135` includes this name-alignment/evidence update. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52). Build configuration: Debug, code signing disabled. The generated Info.plist display name is `ArchiveFlow for Mac`, matching the App Store record.
+
+- Shared `python3 scripts/foundry.py test`: 32 passed, 0 failed.
+- No separate app XCTest target; shared ZIPPayloadTests passed 9/9 and UtilityFilesTests 4/4.
+- Unsigned app build: passed. Executable SHA-256: `2222dc1d9d8be5b3d717a69a8996f0fded921270a40b15aad0dadf41447628a4`. Artifact: `/Volumes/SANDISK-Data/mac-foundry/DerivedData/pr5-6df2b60/ArchiveFlow/Build/Products/Debug/ArchiveFlow.app/Contents/MacOS/ArchiveFlow`.
+
+This is compile and synthetic unit-test evidence only. No hard release gate is passed by this checkpoint. Signed sandbox behavior, actual UI, manual accessibility, performance, and customer/domain acceptance remain unverified where applicable.
+
+## Current local icon build — 2026-12-06
+
+Source commit: `347d445b7ea9bde528dc1d0aff7743f01376752b` on local `codex/pr5-share-ready`; remote PR head `8bd605a624567725fe0809237aeede43addb31f4` does not yet include it. Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug.
+
+- Command: `xcodebuild -project ArchiveFlow.xcodeproj -scheme ArchiveFlow -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-pr5/DerivedData/ArchiveFlow -packageCachePath /private/tmp/mac-foundry-pr5/PackageCache -clonedSourcePackagesDirPath /private/tmp/mac-foundry-pr5/SourcePackages CODE_SIGNING_ALLOWED=NO build` (with worktree-local TMPDIR and Swift/Clang module caches).
+- Result: build passed. `CFBundleIconName` is `AppIcon`; Xcode emitted `Contents/Resources/AppIcon.icns` and `Assets.car`. `assetutil` found 10 AppIcon renditions at 16, 32, 64, 128, 256, 512 and 1024 pixels. The asset set contains exactly 10 referenced PNGs and no orphan image files.
+- Main executable SHA-256: `19bfd0f7021787e171845922261ba664b736c93d6f045902c1fffaf69255e845`; artifact: `/private/tmp/mac-foundry-pr5/DerivedData/ArchiveFlow/Build/Products/Debug/ArchiveFlow.app/Contents/MacOS/ArchiveFlow`.
+- The selected 1024 px master, 16–1024 px review board and extracted 256 px `AppIcon.icns` were visually inspected. This is an unsigned build plus raster review; Finder/Dock/system appearance review, independent design review and every applicable release gate remain open. No tests were rerun because application logic did not change.
+
+## Shared icon exporter build — source `349761e603e110749a8ab71679b49b7d17428643`
+
+Source commit: `349761e603e110749a8ab71679b49b7d17428643` on `codex/pr5-share-ready`; remote PR head `3660667b84fd2cebb8abd4c1bd46c791d67119be` does not include it yet. Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), unsigned Debug.
+
+- Command: `env TMPDIR=/private/tmp/mac-foundry-pr5/tmp CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-pr5/ClangModuleCache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-pr5/ClangModuleCache xcodebuild -project ArchiveFlow.xcodeproj -scheme ArchiveFlow -configuration Debug -destination 'platform=macOS' -derivedDataPath /private/tmp/mac-foundry-pr5/DerivedData/ArchiveFlow -packageCachePath /private/tmp/mac-foundry-pr5/PackageCache -clonedSourcePackagesDirPath /private/tmp/mac-foundry-pr5/SourcePackages CODE_SIGNING_ALLOWED=NO build` — passed.
+- `CFBundleIconName=AppIcon`; `assetutil` reports ten AppIcon renditions from 16 × 16 through 1024 × 1024. The shared exporter changed PNG encoding only; image pixels match the previously reviewed master.
+- Main executable SHA-256 remains `19bfd0f7021787e171845922261ba664b736c93d6f045902c1fffaf69255e845`; artifact: `/private/tmp/mac-foundry-pr5/DerivedData/ArchiveFlow/Build/Products/Debug/ArchiveFlow.app/Contents/MacOS/ArchiveFlow`.
+
+This is compile and asset-catalog evidence only. No tests were rerun because application logic did not change. Finder/Dock/system appearance and all release gates remain open.
+
+## Latest hosted build/test validation — 2026-12-07
+
+Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404) on PR head `b6dcd3af002d67b593b15f4c56f0f7393cf98caf` passed shared package tests, the smoke build, all 15 app builds and the workflow's app-specific unit-test step. This app's target is included. This is compile and synthetic unit-test evidence only; it does not pass any product-specific hard release gate. Signed runtime, accessibility, privacy, recovery, domain assurance, localization, listing readiness and independent review remain open as applicable.
+
+## ZIP writer/extractor filename parity — source `dd4fe89a045c6fb20dab02a745d2ba2f7472768e` (2026-12-07)
+
+A shared filename validator now governs both ZIP creation and flat extraction: single-component UTF-8 names only, no leading-dot names, colon, control characters, path separators, names over 255 UTF-8 bytes, or case/Unicode-normalized collisions. ZIP creation preserves the accepted source spelling, while collision keys use the same NFC/case-folded comparison as extraction. A 255-byte filename round-trips; writer tests reject hidden names and the validator tests cover colon/control/path/length cases and NFC/NFD collisions.
+
+The full Swift package suite passed 34 tests with no failures (`FoundryCoreTests` 19, FoundryDocuments 8, FoundryUI 7). Command: `CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-utility-fixes-module-cache SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-utility-fixes-module-cache swift test --disable-sandbox --manifest-cache=local --scratch-path /private/tmp/mac-foundry-utility-fixes-swift-scratch-2`. Log: `/private/tmp/mac-foundry-utility-fixes-swift-test-2.log`.
+
+On arm64 macOS 27.2.1 (26B131), Xcode 27.2 (27B52), the Debug ArchiveFlow app built with local ad-hoc signing. `codesign --verify --deep --strict` passed. Main executable SHA-256: `116ae43d7ae3000784c35c815be5f2cf7f29a9ccf84e537348560655aa86c4b7`. Artifact: `/private/tmp/mac-foundry-archiveflow-derived/Build/Products/Debug/ArchiveFlow.app/Contents/MacOS/ArchiveFlow`. Build log: `/private/tmp/mac-foundry-archiveflow-xcodebuild.log`.
+
+XcodeGen used a temporary spec based on `Apps/ArchiveFlow/project.yml` with absolute local package and entitlement paths; no project configuration changed. Existing `unzip -t`, external ZIP, CRC, traversal and metadata tests remain in the passing suite. This does not establish safety for every ZIP feature or archive bomb, nor does it pass any release gate. UI, accessibility, cancellation/runtime, signed distribution and visual review remain open.
+
+## Hosted CI — exact source b6dcd3a (2026-12-06)
+
+- Source SHA: b6dcd3af002d67b593b15f4c56f0f7393cf98caf; PR test merge ref: c8e38b59204e7f101b4ce1bf1a90d54fb8110d31. Current PR head before this evidence-only update was c74344ebde3e1540a5cfbef7a63be4586af43583. The comparison contains documentation/listing/icon-source-note/upload-tool changes only; app source and project settings are unchanged from the tested source.
+- [Mac Foundry CI run 47682942404](https://github.com/RunLumi/mac-foundry/actions/runs/47682942404): macOS 15.8.2 arm64, Xcode 16.4, Swift 6.1.2. The shared Swift package tests, smoke build, all committed app builds, and app-specific unit-test steps passed. The full workflow run is the evidence for this app’s build/test target; it is not signed App Store distribution evidence.
+- [Release QA run 47682942412](https://github.com/RunLumi/mac-foundry/actions/runs/47682942412) passed QA validator tests and catalog checks; Native UI and Maestro were skipped. No candidate-specific QA JSON, signed package, manual accessibility review, or clean-Mac distribution check is established here.
+- This is engineering CI evidence only. **No G01–G15 hard gate is passed by this CI result; all statuses above remain unchanged.**
+
+## Local Native UI attempt — 2026-12-07
+
+- PR checkout/source: `9ac0193dff269d7219c75b8c2e7cac09c7f0d15b`; ArchiveFlow app code is unchanged from tested source `b6dcd3a`. Environment: Apple Silicon, macOS 27.2.1, Xcode 27.2. `scripts/qa.py native ArchiveFlow --action test` built the Debug app and XCTest runner with ad-hoc signing. Main executable SHA-256: `2c647764fcdd120ccb52297aa31a8cd4da1c62dec769b411d8fc8a0473ce9d0a`.
+- XCTest started, then failed before any test case because it timed out enabling automation mode. No ArchiveFlow UI assertion ran; this is a host automation failure, not an app pass or an observed app defect. Keep all G01–G15 statuses unknown. Raw log and `.xcresult` remain in the local temporary QA directory; no artifact was committed.
+
+
+## App Store provisioning profile — 2026-12-07
+
+- App Store Connect API readback confirms an ACTIVE `MAC_APP_STORE` profile for bundle ID `com.runlumi.archiveflow`, expiring 2027-09-21 and linked to the existing team `MAC_APP_DISTRIBUTION` certificate. existing profile verified Profile backup is local at `key-backup/profiles/com.runlumi.archiveflow.provisionprofile` with owner-only permissions; the folder is Git-ignored.
+- The matching private signing identity is not installed in this Mac's Keychain. **No G01–G15 hard gate is passed by profile creation; the app remains unsigned and unsubmitted.**
+
+## Native UI test overlay build-for-testing - source `256a5a88171beec67b43056fb00e4d2c2c049761`
+
+`python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. The ArchiveFlow overlay log and result bundle are under `/private/tmp/mac-foundry-native-ui-local-20261208-0429/ArchiveFlow/` (`xcodebuild.log`, `Tests.xcresult`). Xcode used ad-hoc test signing (`CODE_SIGN_IDENTITY=-`); no production identity was used.
+
+This action compiles the app and XCTest overlay only. **No test case ran.** It does not validate the running UI, accessibility, permissions, recovery or any G01-G15 gate.

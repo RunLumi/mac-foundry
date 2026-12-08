@@ -23,7 +23,9 @@ struct ExhibitNavigator: View {
                                    range: model.ranges.indices.contains(index) ? model.ranges[index] : nil,
                                    prefix: model.prefix)
                             .tag(exhibit.id)
-                            .contextMenu { Button("Remove from Binder") { model.remove([exhibit.id]) } }
+                            .contextMenu {
+                                Button("Remove from Binder") { model.remove([exhibit.id]) }.disabled(model.busy)
+                            }
                     }
                     .onMove { model.move(from: $0, to: $1) }
                     .moveDisabled(model.busy)

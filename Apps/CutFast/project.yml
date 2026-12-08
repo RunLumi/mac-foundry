@@ -21,6 +21,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.cutfast
         INFOPLIST_KEY_CFBundleDisplayName: "CutFast"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.video
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
@@ -30,8 +31,22 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  CutFastTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: CutFast
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.cutfast.tests
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   CutFast:
     build:
       targets:
         CutFast: all
+    test:
+      targets:
+        - CutFastTests

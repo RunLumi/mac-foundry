@@ -20,8 +20,9 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.shareready
-        INFOPLIST_KEY_CFBundleDisplayName: "ShareReady"
+        INFOPLIST_KEY_CFBundleDisplayName: "ShareReady for Mac"
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
         MARKETING_VERSION: "0.1.0"
@@ -30,8 +31,25 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  ShareReadyTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: ShareReady
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.shareready.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ShareReady.app/Contents/MacOS/ShareReady"
+        BUNDLE_LOADER: "$(TEST_HOST)"
 schemes:
   ShareReady:
     build:
       targets:
         ShareReady: all
+    test:
+      targets:
+        - ShareReadyTests
