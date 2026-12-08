@@ -65,7 +65,7 @@ struct TranscriptDesk: View {
                     }.disabled(!model.consent)
                 }
             }
-            Text(model.status).font(.callout).foregroundStyle(.secondary)
+            Text(model.status).font(.callout).foregroundStyle(.foundrySecondary)
             TextEditor(text: $session.transcript).font(.system(size: 16)).disabled(model.busy || model.canResume)
                 .accessibilityLabel("Transcript editor").onChange(of: model.transcript) { _, _ in
                     model.reviewed = false
@@ -93,10 +93,10 @@ struct TranscriptDesk: View {
                 Spacer()
             }.disabled(!model.reviewed || !model.final || model.busy || !model.consent || model.transcript.isEmpty)
             if !clipboardMessage.isEmpty {
-                Text(clipboardMessage).font(.caption).foregroundStyle(.secondary)
+                Text(clipboardMessage).font(.caption).foregroundStyle(.foundrySecondary)
             }
             if model.final && model.transcript != model.rawTranscript {
-                Text("Timed SRT is unavailable after editing because recognized timestamps no longer align.").font(.caption).foregroundStyle(.secondary)
+                Text("Timed SRT is unavailable after editing because recognized timestamps no longer align.").font(.caption).foregroundStyle(.foundrySecondary)
             }
             if let error = model.error { Label(error, systemImage: "exclamationmark.triangle").textSelection(.enabled) }
         }.foundryWorkspace().onDisappear { model.cancel(); model.clear() }

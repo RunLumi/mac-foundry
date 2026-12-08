@@ -103,13 +103,13 @@ struct OperatorView: View {
                         show.moveCurrentCue(to: show.index + 1)
                     }.disabled(!show.canMoveCurrentDown)
                 }
-                Text("title,speaker,seconds").font(.caption.monospaced()).foregroundStyle(.secondary)
+                Text("title,speaker,seconds").font(.caption.monospaced()).foregroundStyle(.foundrySecondary)
                 List {
                     ForEach(Array(show.cues.enumerated()), id: \.element.id) { i, cue in
                         Button { show.select(i) } label: {
                             HStack {
                                 Image(systemName: i == show.index ? "play.circle.fill" : "circle")
-                                VStack(alignment: .leading) { Text(cue.title).bold(); Text(cue.speaker).foregroundStyle(.secondary) }
+                                VStack(alignment: .leading) { Text(cue.title).bold(); Text(cue.speaker).foregroundStyle(.foundrySecondary) }
                                 Spacer()
                                 Text("\(cue.seconds)s").monospacedDigit()
                             }
@@ -136,14 +136,14 @@ struct OperatorView: View {
                     Stepper("Warning: \(show.warningSeconds)s", value: $show.warningSeconds, in: 5...180, step: 5)
                 }
                 if let next = show.next {
-                    Text("Next: \(next.title) — \(next.speaker)").font(.callout).foregroundStyle(.secondary)
+                    Text("Next: \(next.title) — \(next.speaker)").font(.callout).foregroundStyle(.foundrySecondary)
                 }
                 Toggle("Show next cue on monitor", isOn: $show.showNextCue)
                 Toggle("Show speaker lower-third", isOn: $show.lowerThird)
                 Toggle("Blackout monitor", isOn: $show.blackout)
                 Button("Open confidence monitor", systemImage: "display") { openWindow(id: "monitor") }
                 Text("Move the monitor window to an external display and enter full screen. Local display output only; no NDI integration.")
-                    .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    .font(.callout).foregroundStyle(.foundrySecondary).multilineTextAlignment(.center)
                 Spacer()
             }.padding(24).frame(minWidth: 390)
         }

@@ -102,7 +102,7 @@ struct ArchiveDesk: View {
                         model.extract(result.inputArchive, into: parent)
                     }.disabled(model.extraction.busy)
                     if let folder = model.extraction.result { Button("Reveal extracted folder") { UtilityPicker.reveal(folder) } }
-                    Text("Flat files only · new folder").foregroundStyle(.secondary)
+                    Text("Flat files only · new folder").foregroundStyle(.foundrySecondary)
                 }
                 if let data = result.data {
                     HStack {

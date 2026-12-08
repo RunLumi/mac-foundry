@@ -224,7 +224,7 @@ struct OCRDesk: View {
     private var textWorkspace: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Recognized text").font(.headline)
-            if text.isEmpty { Text("No text recognized, or the editor is empty.").foregroundStyle(.secondary) }
+            if text.isEmpty { Text("No text recognized, or the editor is empty.").foregroundStyle(.foundrySecondary) }
             TextEditor(text: $text).font(.system(size: 15)).border(.quaternary).accessibilityLabel("Editable recognized text")
                 .onChange(of: text) { clipboardMessage = "" }
             HStack {
@@ -238,10 +238,10 @@ struct OCRDesk: View {
                     do { try LocalFiles.exportNew(Data(text.utf8), to: url) } catch { job.error = error.localizedDescription }
                 }
                 Spacer()
-                Text("\(text.count) characters").foregroundStyle(.secondary)
+                Text("\(text.count) characters").foregroundStyle(.foundrySecondary)
             }.disabled(text.isEmpty)
             if !clipboardMessage.isEmpty {
-                Text(clipboardMessage).font(.caption).foregroundStyle(.secondary)
+                Text(clipboardMessage).font(.caption).foregroundStyle(.foundrySecondary)
             }
         }
         .padding(12)

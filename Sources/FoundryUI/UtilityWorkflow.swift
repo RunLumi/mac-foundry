@@ -52,10 +52,10 @@ public struct UtilityJobStatus<Value: Sendable>: View {
                     if job.busy {
                         ProgressView().controlSize(.small)
                     } else if job.error == nil {
-                        Image(systemName: "checkmark.circle").foregroundStyle(.secondary)
+                        Image(systemName: "checkmark.circle").foregroundStyle(.foundrySecondary)
                             .accessibilityHidden(true)
                     }
-                    Text(job.status).font(.callout).foregroundStyle(.secondary)
+                    Text(job.status).font(.callout).foregroundStyle(.foundrySecondary)
                     Spacer(minLength: FoundrySpace.related)
                     if job.busy { Button("Cancel") { job.cancel() }.keyboardShortcut(".", modifiers: .command) }
                 }

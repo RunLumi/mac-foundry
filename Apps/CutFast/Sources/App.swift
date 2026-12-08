@@ -396,7 +396,7 @@ struct TrimDesk: View {
             ProductNotice("Passthrough MOV or compatible MP4. No re-encoding fallback. Keyframes and container behavior may change the exact interval; check the exported clip before relying on it.")
             if let info = inspection.result, let source {
                 Text(source.lastPathComponent).font(.headline).textSelection(.enabled)
-                Text("\(info.duration, format: .number.precision(.fractionLength(2))) seconds").foregroundStyle(.secondary)
+                Text("\(info.duration, format: .number.precision(.fractionLength(2))) seconds").foregroundStyle(.foundrySecondary)
                 if let player {
                     VideoPlayer(player: player).frame(minHeight: 140, idealHeight: 230, maxHeight: 290)
                         .accessibilityLabel("Source video preview")

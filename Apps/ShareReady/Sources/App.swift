@@ -80,7 +80,7 @@ private struct ShareReadyWorkspace: View {
             if let message = ShareReadyRecoveryNotice.message(for: interruptedPreviewCount) {
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: "info.circle")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.foundrySecondary)
                         .accessibilityHidden(true)
                     Text(message)
                         .font(.callout)
@@ -156,7 +156,7 @@ struct CompressionDesk: View {
                 if let result = job.result, let image = NSImage(data: result.data) {
                     Image(nsImage: image).resizable().scaledToFit().accessibilityLabel("Compressed image preview")
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    Text("\(result.width) × \(result.height) pixels").foregroundStyle(.secondary)
+                    Text("\(result.width) × \(result.height) pixels").foregroundStyle(.foundrySecondary)
                     HStack {
                         Text(Int64(result.sourceBytes), format: .byteCount(style: .file))
                         Image(systemName: "arrow.right")

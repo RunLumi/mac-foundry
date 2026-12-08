@@ -30,7 +30,7 @@ struct StorageDesk: View {
             ProductNotice("Scans up to 20,000 enumerated items. Hidden items, package interiors, and symbolic links are skipped. Any unreadable item or an oversized scope stops the scan without a partial total. Shows logical size and file-system-reported allocated blocks when available. APFS clones may share blocks, so totals can overlap; they are not a space-freed estimate. Nothing is deleted.")
             if let files = job.result {
                 Text(files.reduce(Int64(0)) { $0 + $1.logicalBytes }, format: .byteCount(style: .file)).font(.system(size: 36, weight: .semibold)).monospacedDigit()
-                Text("Logical bytes · \(files.count) files in scan scope").foregroundStyle(.secondary)
+                Text("Logical bytes · \(files.count) files in scan scope").foregroundStyle(.foundrySecondary)
                 let knownAllocated = files.filter { $0.allocatedBytes != nil }.count
                 let reportedAllocatedTotal = ReclaimMeasurement.reportedAllocatedTotal(files)
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -38,21 +38,21 @@ struct StorageDesk: View {
                     if let reportedAllocatedTotal {
                         Text(reportedAllocatedTotal, format: .byteCount(style: .file)).monospacedDigit()
                     } else if knownAllocated < files.count {
-                        Text("Unknown for some files").foregroundStyle(.secondary)
+                        Text("Unknown for some files").foregroundStyle(.foundrySecondary)
                     } else {
-                        Text("Total exceeds supported range").foregroundStyle(.secondary)
+                        Text("Total exceeds supported range").foregroundStyle(.foundrySecondary)
                     }
-                    Text("· \(knownAllocated)/\(files.count) files").foregroundStyle(.secondary)
+                    Text("· \(knownAllocated)/\(files.count) files").foregroundStyle(.foundrySecondary)
                 }
                 if files.contains(where: { $0.mayShareFileContent == true }) {
                     Text("Some files may share APFS blocks; summing per-file allocation can overstate unique storage.")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(.foundrySecondary)
                 }
                 let types = Dictionary(grouping: files) { UtilityFiles.typeCategory(for: $0.scanned) }
                 let ranked = types.map { (name: $0.key, bytes: $0.value.reduce(Int64(0)) { $0 + $1.logicalBytes }) }
                     .sorted { $0.bytes > $1.bytes }
                 if showSummary {
-                    Text("Largest types · logical bytes").font(.caption).foregroundStyle(.secondary)
+                    Text("Largest types · logical bytes").font(.caption).foregroundStyle(.foundrySecondary)
                     HStack(alignment: .top, spacing: 16) {
                         ForEach(Array(ranked.prefix(4)), id: \.name) { item in
                             VStack(alignment: .leading, spacing: 4) {
@@ -81,7 +81,7 @@ struct StorageDesk: View {
                     typeCategory: category == "All types" ? nil : category,
                     minimumLogicalBytes: Int64(minimumMB) * 1_000_000
                 )
-                Text("\(visible.count) matches · \(visible.reduce(Int64(0)) { $0 + $1.logicalBytes }.formatted(.byteCount(style: .file))) logical bytes").foregroundStyle(.secondary)
+                Text("\(visible.count) matches · \(visible.reduce(Int64(0)) { $0 + $1.logicalBytes }.formatted(.byteCount(style: .file))) logical bytes").foregroundStyle(.foundrySecondary)
                 Table(visible, selection: $selected) {
                     TableColumn("File") { file in Text(file.url.lastPathComponent) }
                     TableColumn("Logical size") { file in
@@ -95,10 +95,10 @@ struct StorageDesk: View {
                             if let bytes = file.allocatedBytes {
                                 Text(bytes, format: .byteCount(style: .file)).monospacedDigit()
                             } else {
-                                Text("Unknown").foregroundStyle(.secondary)
+                                Text("Unknown").foregroundStyle(.foundrySecondary)
                             }
-                            if file.isSparse == true { Text("Sparse file").font(.caption).foregroundStyle(.secondary) }
-                            if file.mayShareFileContent == true { Text("May share blocks").font(.caption).foregroundStyle(.secondary) }
+                            if file.isSparse == true { Text("Sparse file").font(.caption).foregroundStyle(.foundrySecondary) }
+                            if file.mayShareFileContent == true { Text("May share blocks").font(.caption).foregroundStyle(.foundrySecondary) }
                         }
                     }
                     TableColumn("Location") { file in Text(file.url.deletingLastPathComponent().path).lineLimit(1) }

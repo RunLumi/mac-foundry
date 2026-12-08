@@ -161,8 +161,8 @@ struct VideoBudgetDesk: View {
                         Text(result.sourceHadAudio
                             ? "Play the preview to check picture and sound before sharing."
                             : "Play the preview to check the picture before sharing.")
-                            .font(.callout).foregroundStyle(.secondary)
-                        if result.sourceHadAudio { Text("Source audio track retained · listen before sharing.").font(.callout).foregroundStyle(.secondary) }
+                            .font(.callout).foregroundStyle(.foundrySecondary)
+                        if result.sourceHadAudio { Text("Source audio track retained · listen before sharing.").font(.callout).foregroundStyle(.foundrySecondary) }
                         Text(Int64(result.data.count), format: .byteCount(style: .file)).font(.largeTitle)
                         Text("\(result.duration, format: .number.precision(.fractionLength(2))) seconds · \(result.preset) preset")
                         Text("Original: \(result.originalBytes.formatted(.byteCount(style: .file)))")
