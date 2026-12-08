@@ -1,5 +1,6 @@
 import FoundryCore
 import SwiftUI
+import FoundryUI
 import FoundryFonts
 
 /// Sidebar laid out like a type cabinet: the case itself, project drawers, and the licence ledger.
@@ -43,13 +44,13 @@ struct CaseSidebar: View {
                     }
             }
             ForEach(model.sourceWarnings, id: \.self) { warning in
-                Label(warning, systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(.secondary)
+                Label(warning, systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(.foundrySecondary)
             }
         }
     }
 
     private func count(_ value: Int) -> some View {
-        Text(value, format: .number).monospacedDigit().foregroundStyle(.secondary)
+        Text(value, format: .number).monospacedDigit().foregroundStyle(.foundrySecondary)
     }
 }
 
@@ -67,7 +68,7 @@ struct DrawerRow: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(project.name).lineLimit(1)
                 Text(project.clientName.flatMap { $0.isEmpty ? nil : $0 } ?? "In-house")
-                    .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    .font(.caption).foregroundStyle(.foundrySecondary).lineLimit(1)
             }
             Spacer()
             if busy { ProgressView().controlSize(.mini) }

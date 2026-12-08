@@ -19,7 +19,7 @@ struct ReviewLedger: View {
 
     @ViewBuilder private var findings: some View {
         Text("Review ledger").font(.headline).padding([.horizontal, .top], 14)
-        Text(status).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        Text(status).font(.caption).foregroundStyle(.foundrySecondary).fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 14).padding(.bottom, 6)
         if model.scanned && !model.findings.isEmpty {
             List(model.findings) { finding in
@@ -60,7 +60,7 @@ private struct FindingRow: View {
                     Label(finding.kind.rawValue,
                           systemImage: finding.kind == .noText ? "doc.questionmark" : "exclamationmark.magnifyingglass")
                     Text("\(exhibit?.name ?? "Exhibit") · page \(finding.page)")
-                        .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        .font(.caption).foregroundStyle(.foundrySecondary).lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
@@ -80,17 +80,17 @@ private struct ExportPlan: View {
             Text("Export plan").font(.headline)
             Grid(alignment: .leading, verticalSpacing: 6) {
                 GridRow {
-                    Text("Bates prefix").foregroundStyle(.secondary)
+                    Text("Bates prefix").foregroundStyle(.foundrySecondary)
                     TextField("Prefix", text: $model.prefix).frame(maxWidth: 120)
                         .onChange(of: model.prefix) { model.invalidateOutput() }
                 }
                 GridRow {
-                    Text("Start at").foregroundStyle(.secondary)
+                    Text("Start at").foregroundStyle(.foundrySecondary)
                     TextField("Start", value: $model.start, format: .number.grouping(.never)).frame(maxWidth: 120)
                         .onChange(of: model.start) { model.invalidateOutput() }
                 }
                 GridRow {
-                    Text("Labels").foregroundStyle(.secondary)
+                    Text("Labels").foregroundStyle(.foundrySecondary)
                     Picker("Labels", selection: $model.options.labelStyle) {
                         Text("A, B, C").tag(ExhibitLabelStyle.letters)
                         Text("1, 2, 3").tag(ExhibitLabelStyle.numbers)

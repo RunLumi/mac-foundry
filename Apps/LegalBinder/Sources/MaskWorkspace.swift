@@ -74,7 +74,7 @@ struct MaskWorkspace: View {
             if busy { ProgressView("Working locally…"); Button("Cancel") { task?.cancel() } }
             HStack {
                 Text("\(counted(masks[index]?.count ?? 0, "mask")) on page • \(visited.count)/\(pageCount) pages viewed")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.foundrySecondary)
                 Spacer()
                 Button("Undo last mask") {
                     if var current = masks[index], !current.isEmpty { current.removeLast(); masks[index] = current; reviewed = false }

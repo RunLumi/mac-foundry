@@ -1,4 +1,5 @@
 import SwiftUI
+import FoundryUI
 import AppKit
 import FoundryCore
 import FoundryMerge
@@ -17,7 +18,7 @@ struct ResultsTray: View {
                 }
                 Button("Cancel") { model.cancel() }
                 Text("Cancelling stops before the next row. Files already written stay; a combined PDF is not saved.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(.foundrySecondary)
             }
             if let summary = model.summary {
                 summaryView(summary)
@@ -33,7 +34,7 @@ struct ResultsTray: View {
     @ViewBuilder private func summaryView(_ summary: MergeSummary) -> some View {
         StatusLabel(text: summary.headline, kind: headlineKind(summary))
         Text(summary.flattened ? "Flattened output: fields are no longer editable." : "Editable output: values checked by reopening each file with PDFKit.")
-            .font(.caption).foregroundStyle(.secondary)
+            .font(.caption).foregroundStyle(.foundrySecondary)
         HStack {
             Button("Reveal in Finder", systemImage: "folder") { reveal(summary) }
                 .disabled(summary.writtenFiles.isEmpty)

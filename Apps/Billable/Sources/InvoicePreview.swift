@@ -27,7 +27,7 @@ struct InvoicePreview: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Invoice preview").font(Ledger.heading).foregroundStyle(Ledger.ink)
             Text(model.selectedClient == nil ? "Import a time export and choose a client." : failure.localizedDescription)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.foundrySecondary)
         }
     }
 

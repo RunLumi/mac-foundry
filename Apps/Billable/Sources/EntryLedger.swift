@@ -1,5 +1,6 @@
 import FoundryCore
 import SwiftUI
+import FoundryUI
 import FoundryInvoice
 
 /// One row of the centre table.
@@ -59,7 +60,7 @@ struct EntryLedger: View {
             let billedIncluded = included.filter { $0.billedOn != nil }.count
             HStack {
                 Text("\(included.count) of \(counted(rows.count, "entry", "entries")) · \(Ledger.hours(included.reduce(0) { $0 + $1.entry.seconds })) h tracked")
-                    .font(Ledger.smallFigure).foregroundStyle(.secondary)
+                    .font(Ledger.smallFigure).foregroundStyle(.foundrySecondary)
                 if billedIncluded > 0 {
                     Label("\(billedIncluded) included \(billedIncluded == 1 ? "entry was" : "entries were") already billed",
                           systemImage: "exclamationmark.triangle.fill")
@@ -78,7 +79,7 @@ struct EntryLedger: View {
                 .foregroundStyle(.orange).font(.caption)
                 .accessibilityLabel("Already billed on invoice \(number)")
         } else {
-            Text("Unbilled").font(.caption).foregroundStyle(.secondary)
+            Text("Unbilled").font(.caption).foregroundStyle(.foundrySecondary)
         }
     }
 
