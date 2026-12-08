@@ -45,5 +45,5 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Product: `com.runlumi.cutfast` version `0.1.0 (1)`.
 - Signing profile: `Mac Foundry com.runlumi.cutfast App Store 6XHCFMB9N9`, UUID `2fc9a10f-362a-4463-bb65-0756a8892420`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
 - Package: `/private/tmp/mac-foundry-signed-candidates/CutFast-export/CutFast.pkg`, 472223 bytes; SHA-256 `a0c43d50f74187004e4cc48b5df93ebd9d9e9c75f1cb11dac475927967711028`; MD5 `a609dd367e93137a8057b158d326628f`.
-- Transporter reservation/build ID: `fa89f1ea-34c8-4171-b04e-d8df985e5b21`. Transporter accepted the transfer for Apple processing; App Store Connect processing state and version attachment have not yet been read back.
+- App Store Connect API readback: version `0.1.0` (`e8557f41-77f8-4f33-8491-c3acee53f132`) is `PREPARE_FOR_SUBMISSION` with build `1` `fa89f1ea-34c8-4171-b04e-d8df985e5b21`; build state `VALID`, audience `APP_STORE_ELIGIBLE`, and version/build relationship verified. No App Review submission or public release.
 - Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

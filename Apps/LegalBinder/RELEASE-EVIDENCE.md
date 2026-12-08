@@ -53,9 +53,10 @@ BLOCKED pending applicable evidence. Do not store customer data here.
 - Limits: unsigned compile and shared tests only. No launch/runtime, signed sandbox/network, accessibility, performance, domain review, screenshots, clean-Mac check, or App Store upload. G01–G15 remain unknown; release remains blocked.
 
 ### Signed Mac App Store candidate and upload — 2026-12-08
-- App Store Connect version readback: `1.0`, `MAC_OS`, `PREPARE_FOR_SUBMISSION` (version ID `d7ef6af7-8d01-4ef7-b4b4-4465464ec283`). The first `0.1.0 (1)` package was rejected because it did not match the existing store version.
+- App Store Connect version readback: `1.0`, `MAC_OS`, version ID `d7ef6af7-8d01-4ef7-b4b4-4465464ec283`. The first `0.1.0 (1)` package was rejected because it did not match the existing store version.
 - Corrected product: `com.runlumi.legalbinder` version `1.0 (1)`, archived with command-line overrides `MARKETING_VERSION=1.0 CURRENT_PROJECT_VERSION=1`; the dirty project file was not changed by this override. Project SHA-256: `7a25346b0f22141ae25fea98eec9df1a0bb8889b3c6287c2df1e69afeb05f2c7`.
 - Signing profile: `Mac Foundry com.runlumi.legalbinder App Store 6XHCFMB9N9`, UUID `56739f0a-dc0b-40e6-9ab8-b3fb2b55b3e8`, Team ID `7MBXZKYSY4`. App and package signature checks passed.
 - Corrected package: `/private/tmp/mac-foundry-signed-candidates/LegalBinder-1.0-export/LegalBinder.pkg`, 741,740 bytes; SHA-256 `ac956fb71e01a6e679e5e195a9fd63aedaa92c4b7d51972f9b35132e70a02240`; MD5 `f8f3d7a22bac29adc0895b611dab12f4`.
-- Transporter accepted the corrected `1.0 (1)` transfer; reservation/build ID `f654e36b-37e9-4c4c-ae58-75b83ad15c96`. App Store Connect processing state and version attachment have not yet been read back.
-- Limits: no App Review submission or public release. Runtime and G01–G15 evidence remain open; release remains blocked.
+- Transporter accepted the corrected `1.0 (1)` transfer; build `f654e36b-37e9-4c4c-ae58-75b83ad15c96` is `VALID` but is not attached to the current version. API readback shows build `2` (`d01a125b-3072-4c18-81eb-0cd69d4c944b`) is `VALID` and attached.
+- App Review: version `1.0` is `WAITING_FOR_REVIEW`; submission `0378aa92-b665-4ee9-86e7-59e4ecb5c474` was submitted `2026-12-08T08:40:44.82Z`. App Store Connect identifies the submitter as a `USER` actor. Codex did not call a review-submission endpoint and did not alter or cancel the submission. No public release is confirmed.
+- Limits: runtime and G01–G15 evidence remain open; release remains blocked.

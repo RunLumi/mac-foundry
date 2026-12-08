@@ -57,5 +57,5 @@ BLOCKED pending applicable evidence. Do not store customer data here.
 - Product: `com.runlumi.stagecue` version `0.1.0 (1)`.
 - Signing profile: `Mac Foundry com.runlumi.stagecue App Store 6XHCFMB9N9`, UUID `312aefd2-64e8-46fc-859f-61fc17625a93`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
 - Package: `/private/tmp/mac-foundry-signed-candidates/StageCue-export/StageCue.pkg`, 593822 bytes; SHA-256 `5c4ab53678c8f5c44ac687679d5fb8285522b6d5941d82a1430120f0fa4195a2`; MD5 `00284e2c2c2871086a028e5428432b6e`.
-- Transporter reservation/build ID: `31cb8053-8428-4ff1-bbe6-fd9d6b52ef92`. Transporter accepted the transfer for Apple processing; App Store Connect processing state and version attachment have not yet been read back.
+- App Store Connect API readback: version `0.1.0` (`0f64f6fd-844c-427e-98a5-224730d5bb5c`) is `PREPARE_FOR_SUBMISSION` with build `1` `31cb8053-8428-4ff1-bbe6-fd9d6b52ef92`; build state `VALID`, audience `APP_STORE_ELIGIBLE`, and version/build relationship verified. No App Review submission or public release.
 - Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

@@ -45,5 +45,5 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Product: `com.runlumi.shareready` version `0.1.0 (1)`.
 - Signing profile: `Mac Foundry com.runlumi.shareready App Store 6XHCFMB9N9`, UUID `8f56a320-f8e4-477f-a2c2-34fc4f868e84`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
 - Package: `/private/tmp/mac-foundry-signed-candidates/ShareReady-export/ShareReady.pkg`, 445918 bytes; SHA-256 `de92b907698ca7d3197b801244d02772457c211265d3cbd28bca420091ebb782`; MD5 `5c3ac4a945c3b77419eb8b3bfc02bad2`.
-- Transporter reservation/build ID: `1da0f0aa-6e4e-46c2-a9b2-cd7b7c919c12`. Transporter accepted the transfer for Apple processing; App Store Connect processing state and version attachment have not yet been read back.
+- App Store Connect API readback: version `0.1.0` (`f7027a71-b956-40eb-a013-2b32f1a0e5d7`) is `PREPARE_FOR_SUBMISSION` with build `1` `1da0f0aa-6e4e-46c2-a9b2-cd7b7c919c12`; build state `VALID`, audience `APP_STORE_ELIGIBLE`, and version/build relationship verified. No App Review submission or public release.
 - Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

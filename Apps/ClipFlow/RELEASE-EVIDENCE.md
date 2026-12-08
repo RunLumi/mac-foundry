@@ -45,5 +45,5 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Product: `com.runlumi.clipflow` version `0.1.0 (1)`.
 - Signing profile: `Mac Foundry com.runlumi.clipflow App Store 6XHCFMB9N9`, UUID `b8845ccc-14d6-464b-96cd-698c2f9a23a3`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
 - Package: `/private/tmp/mac-foundry-signed-candidates/ClipFlow-export/ClipFlow.pkg`, 477205 bytes; SHA-256 `ea4dcf7f485ce4446ebed91fa4ab015faeeff33d282300f27865f572a09d8cea`; MD5 `611f7615fe4d8b85baa48d1f3eea50c4`.
-- Transporter reservation/build ID: `a26a4581-ea1e-4c43-becb-e32895cb6665`. Transporter accepted the transfer for Apple processing; App Store Connect processing state and version attachment have not yet been read back.
+- App Store Connect API readback: version `0.1.0` (`986694c8-625b-4e9e-a769-c96e44d4a5a0`) is `PREPARE_FOR_SUBMISSION` with build `1` `a26a4581-ea1e-4c43-becb-e32895cb6665`; build state `VALID`, audience `APP_STORE_ELIGIBLE`, and version/build relationship verified. No App Review submission or public release.
 - Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

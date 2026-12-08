@@ -45,5 +45,5 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Product: `com.runlumi.screentext` version `0.1.0 (1)`.
 - Signing profile: `Mac Foundry com.runlumi.screentext App Store 6XHCFMB9N9`, UUID `0d8eec03-ba48-46cd-b50f-4b412a45e431`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
 - Package: `/private/tmp/mac-foundry-signed-candidates/ScreenText-export/ScreenText.pkg`, 424764 bytes; SHA-256 `0175410678e89555a51ee7c0f75919cbf0bc3d5b77f40762a106d4b9efb9dfd1`; MD5 `1b8b7cb9680fef5ed2138af336a7ca27`.
-- Transporter reservation/build ID: `090aa996-5a84-4baf-9e87-4a171c4b821e`. Transporter accepted the transfer for Apple processing; App Store Connect processing state and version attachment have not yet been read back.
+- App Store Connect API readback: version `0.1.0` (`5457957a-3612-4af0-8338-8c47a93aaf51`) is `PREPARE_FOR_SUBMISSION` with build `1` `090aa996-5a84-4baf-9e87-4a171c4b821e`; build state `VALID`, audience `APP_STORE_ELIGIBLE`, and version/build relationship verified. No App Review submission or public release.
 - Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

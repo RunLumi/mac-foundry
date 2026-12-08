@@ -57,5 +57,5 @@ BLOCKED pending applicable evidence. Do not store customer data here.
 - Product: `com.runlumi.printpreflight` version `0.1.0 (1)`.
 - Signing profile: `Mac Foundry com.runlumi.printpreflight App Store 6XHCFMB9N9`, UUID `2d5f3cce-2e11-449f-af92-69a5d3ff716a`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
 - Package: `/private/tmp/mac-foundry-signed-candidates/PrintPreflight-export/PrintPreflight.pkg`, 591072 bytes; SHA-256 `e98d1f905331f70e8ca67b0f08958a948d6d465a8aafe574a13f927e54055dba`; MD5 `7e691348d930499a1a317efd4cc794d3`.
-- Transporter reservation/build ID: `3fd27b22-fc14-40a7-945a-74ee5a6a9e9f`. Transporter accepted the transfer for Apple processing; App Store Connect processing state and version attachment have not yet been read back.
+- App Store Connect API readback: version `0.1.0` (`f13c36eb-3537-4669-9151-1fb608324799`) is `PREPARE_FOR_SUBMISSION` with build `1` `3fd27b22-fc14-40a7-945a-74ee5a6a9e9f`; build state `VALID`, audience `APP_STORE_ELIGIBLE`, and version/build relationship verified. No App Review submission or public release.
 - Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

@@ -45,5 +45,5 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Product: `com.runlumi.archiveflow` version `0.1.0 (1)`.
 - Signing profile: `Mac Foundry com.runlumi.archiveflow App Store 6XHCFMB9N9`, UUID `3a28ac42-b763-4cda-b7e3-a6d79a6b1685`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
 - Package: `/private/tmp/mac-foundry-signed-candidates/ArchiveFlow-export/ArchiveFlow.pkg`, 432,492 bytes; SHA-256 `9d759cc571a2f439f75978307fe489060481c40b188e3196a1baab91ee0803c4`; MD5 `e3369a72a0ca9c53ed13d0b63f3c6a22`.
-- Transporter accepted the transfer for Apple processing; reservation/build ID `9825d585-ece6-46f7-ae3f-ee0eaadd365b`. App Store Connect processing state and version attachment have not yet been read back.
+- App Store Connect API readback: version `0.1.0` (`10f520d3-df9a-44dd-a61e-6dcd2d5db0fc`) is `PREPARE_FOR_SUBMISSION` with build `1` `9825d585-ece6-46f7-ae3f-ee0eaadd365b`; build state `VALID`, audience `APP_STORE_ELIGIBLE`, and version/build relationship verified. No App Review submission or public release.
 - Limits: no App Review submission or public release. Runtime and applicable G01–G15 evidence remain open; release remains blocked.

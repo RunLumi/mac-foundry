@@ -45,5 +45,5 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Product: `com.runlumi.voicelocal` version `0.1.0 (1)`.
 - Signing profile: `Mac Foundry com.runlumi.voicelocal App Store 6XHCFMB9N9`, UUID `805ceb19-c892-4676-9e0e-11360e2d37fc`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
 - Package: `/private/tmp/mac-foundry-signed-candidates/VoiceLocal-export/VoiceLocal.pkg`, 452864 bytes; SHA-256 `95665e43c6f9280fcb27febf62151ae702c273cdf1a0e86975469e1fed5c3627`; MD5 `d6d0f120b5a8eabf1a732c15445aab5a`.
-- Transporter reservation/build ID: `211ff5d0-c634-4d4c-ae6b-c9997e7450d4`. Transporter accepted the transfer for Apple processing; App Store Connect processing state and version attachment have not yet been read back.
+- App Store Connect API readback: version `0.1.0` (`5b74511f-0657-45d6-9efe-e55c9b062c15`) is `PREPARE_FOR_SUBMISSION` with build `1` `211ff5d0-c634-4d4c-ae6b-c9997e7450d4`; build state `VALID`, audience `APP_STORE_ELIGIBLE`, and version/build relationship verified. No App Review submission or public release.
 - Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

@@ -45,5 +45,5 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Product: `com.runlumi.reclaim` version `0.1.0 (1)`.
 - Signing profile: `Mac Foundry com.runlumi.reclaim App Store 6XHCFMB9N9`, UUID `a0272ba7-5367-4f52-ba33-46479628ba89`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
 - Package: `/private/tmp/mac-foundry-signed-candidates/Reclaim-export/Reclaim.pkg`, 468227 bytes; SHA-256 `0e3b2de99200f559e95458896b6438723268ecfa397bf17c58284cefe8c0c206`; MD5 `0071d3e7c2a93a3d598990875862f658`.
-- Transporter reservation/build ID: `48311af7-7474-447d-998c-63b347ef2e13`. Transporter accepted the transfer for Apple processing; App Store Connect processing state and version attachment have not yet been read back.
+- App Store Connect API readback: version `0.1.0` (`585ae77a-e770-401e-810b-69a2b48746f0`) is `PREPARE_FOR_SUBMISSION` with build `1` `48311af7-7474-447d-998c-63b347ef2e13`; build state `VALID`, audience `APP_STORE_ELIGIBLE`, and version/build relationship verified. No App Review submission or public release.
 - Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

@@ -57,5 +57,5 @@ BLOCKED pending applicable evidence. Do not store customer data here.
 - Product: `com.runlumi.privatescribe` version `0.1.0 (1)`.
 - Signing profile: `Mac Foundry com.runlumi.privatescribe App Store 6XHCFMB9N9`, UUID `a97dbefc-be5f-43fd-9c0a-39b5a950511f`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
 - Package: `/private/tmp/mac-foundry-signed-candidates/PrivateScribe-export/PrivateScribe.pkg`, 565357 bytes; SHA-256 `49183fe09a23703d8955fd182bc2dbd45fef5c42053f2524f380e7778b29f79e`; MD5 `57fd45ff0b7e6eb29cc21e0ecc615331`.
-- Transporter reservation/build ID: `5156da76-2dcc-4058-94ed-a00fe7c2c270`. Transporter accepted the transfer for Apple processing; App Store Connect processing state and version attachment have not yet been read back.
+- App Store Connect API readback: version `0.1.0` (`3d6a1778-7621-4421-a541-a59496dbecb3`) is `PREPARE_FOR_SUBMISSION` with build `1` `5156da76-2dcc-4058-94ed-a00fe7c2c270`; build state `VALID`, audience `APP_STORE_ELIGIBLE`, and version/build relationship verified. No App Review submission or public release.
 - Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

@@ -1,6 +1,6 @@
 # QuietWeb release evidence
 
-QuietWeb has an earlier signed candidate that Apple rejected for a missing extension description. The Info.plist is corrected locally; a fresh signed package is still pending.
+QuietWeb’s corrected signed package is `VALID` and attached. Safari runtime behavior remains unverified.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -44,5 +44,6 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Initial signed candidate: `com.runlumi.quietweb` version `0.1.0 (1)`, host profile UUID `2d8db055-b88c-4c66-9e3f-1f6b2ffa56b0`, extension profile UUID `b4ce1e5f-2b19-4bcc-8008-63768b4855b7`, both Team ID `7MBXZKYSY4`. Local nested app signature and installer signature checks passed.
 - Initial package: `/private/tmp/mac-foundry-signed-candidates/QuietWeb-export/QuietWeb.pkg`, 418,924 bytes; SHA-256 `b7ab23f0e1686870a671f1abf7c01feb31db574712c64f0d86dc011236556fb0`; MD5 `1a9be157cc9dc115e81fd3b1ebbc86eb`.
 - Apple Transporter rejected reservation `6d10d493-654c-45cb-aa3d-2969e12069b8`: Safari extension is missing `NSHumanReadableDescription` in its Info.plist.
-- Source correction: added a description limited to QuietWeb's existing selected YouTube homepage, Shorts and related-video rules. `plutil -lint Apps/QuietWeb/Blocker/Info.plist` passed. A non-escalated Xcode build could not resolve the local package because SwiftPM attempted to write `/Volumes/SSD/symlinks/swiftpm-cache/manifests/ManifestLoading/mac-foundry.dia` and received `Operation not permitted`; no post-fix signed candidate exists yet.
-- Limits: the earlier package is stale and must not be reused. The corrected build has not been signed or re-uploaded; runtime and G01–G15 evidence remain open.
+- Source correction: added a description limited to QuietWeb's existing selected YouTube homepage, Shorts and related-video rules. `plutil -lint Apps/QuietWeb/Blocker/Info.plist` passed. The corrected candidate `/private/tmp/mac-foundry-signed-candidates/QuietWeb-corrected-export/QuietWeb.pkg` is 419,078 bytes, SHA-256 `562255e5ce7d3e5ac3b76f4c5375c1b395b2a3e117eae5e2a1cd092bd73c9022`, MD5 `b924db108579469a95983bb715aea856`; host profile `2d8db055-b88c-4c66-9e3f-1f6b2ffa56b0`, extension profile `b4ce1e5f-2b19-4bcc-8008-63768b4855b7`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
+- App Store Connect API readback: upload `6d10d493-654c-45cb-aa3d-2969e12069b8` is `COMPLETE`; build `1` is `VALID`, audience `APP_STORE_ELIGIBLE`, attached to version ID `31f78d73-73c7-4b83-926b-e0329cd9cfb6` (`0.1.0`, `PREPARE_FOR_SUBMISSION`). The earlier missing-description rejection was corrected before this upload.
+- Limits: no review submission or public release. Safari enable/disable, rule loading, and the primary browsing workflow remain unverified; applicable G01–G15 gates remain open.
