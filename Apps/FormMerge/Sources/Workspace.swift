@@ -30,16 +30,11 @@ struct Workspace: View {
             }
         }
         .fileImporter(isPresented: importPresented, allowedContentTypes: model.pendingImport?.types ?? [.pdf]) { result in
-            guard let target = model.pendingImport else { return }
-            model.pendingImport = nil
-            switch result {
-            case .success(let url): model.importChosen(url, as: target)
-            case .failure(let error): model.alert = error.localizedDescription
-            }
+            model.finishImport(result)
         }
         .fileExporter(isPresented: $exportingLog, document: model.logDocumentData().map(ExportDocument.init),
                       contentType: .commaSeparatedText, defaultFilename: "Form Merge log") { result in
-            if case .failure(let error) = result { model.alert = error.localizedDescription }
+            model.reportExportResult(result)
         }
         .alert("Form Merge", isPresented: Binding(get: { model.alert != nil }, set: { if !$0 { model.alert = nil } })) {
             Button("OK") { model.alert = nil }

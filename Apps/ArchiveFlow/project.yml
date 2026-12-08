@@ -31,6 +31,20 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  ArchiveFlowTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: ArchiveFlow
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.archiveflow.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ArchiveFlow.app/Contents/MacOS/ArchiveFlow"
+        BUNDLE_LOADER: "$(TEST_HOST)"
   ArchiveFlowUITests:
     type: bundle.ui-testing
     platform: macOS
@@ -52,4 +66,5 @@ schemes:
         ArchiveFlow: all
     test:
       targets:
+        - ArchiveFlowTests
         - ArchiveFlowUITests

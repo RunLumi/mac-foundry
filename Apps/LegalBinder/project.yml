@@ -35,6 +35,20 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  LegalBinderTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: LegalBinder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.legalbinder.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/LegalBinder.app/Contents/MacOS/LegalBinder"
+        BUNDLE_LOADER: "$(TEST_HOST)"
   LegalBinderUITests:
     type: bundle.ui-testing
     platform: macOS
@@ -56,4 +70,5 @@ schemes:
         LegalBinder: all
     test:
       targets:
+        - LegalBinderTests
         - LegalBinderUITests

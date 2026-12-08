@@ -34,6 +34,20 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  RedlineTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Redline
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.redline.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Redline.app/Contents/MacOS/Redline"
+        BUNDLE_LOADER: "$(TEST_HOST)"
   RedlineUITests:
     type: bundle.ui-testing
     platform: macOS
@@ -55,4 +69,5 @@ schemes:
         Redline: all
     test:
       targets:
+        - RedlineTests
         - RedlineUITests
