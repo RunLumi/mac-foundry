@@ -1,0 +1,157 @@
+// Draws the App Store icons for the top-five apps into each app's Assets.xcassets/AppIcon.appiconset.
+// Run from the repo root: swift scripts/make_app_icons.swift
+// The art is deliberately simple and reproducible; replace it with designed icons when available.
+import AppKit
+
+struct Palette { let top: NSColor; let bottom: NSColor; let ink: NSColor }
+
+func rgb(_ hex: UInt32, _ a: CGFloat = 1) -> NSColor {
+    NSColor(srgbRed: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
+            blue: CGFloat(hex & 0xFF) / 255, alpha: a)
+}
+
+/// macOS icon grid: an 824-pt rounded square centred in a 1024 canvas, with a soft drop shadow.
+func drawBase(_ ctx: CGContext, _ p: Palette) -> CGRect {
+    let tile = CGRect(x: 100, y: 100, width: 824, height: 824)
+    let path = CGPath(roundedRect: tile, cornerWidth: 185, cornerHeight: 185, transform: nil)
+    ctx.saveGState()
+    ctx.setShadow(offset: CGSize(width: 0, height: -12), blur: 28, color: rgb(0x000000, 0.35).cgColor)
+    ctx.addPath(path); ctx.setFillColor(p.bottom.cgColor); ctx.fillPath()
+    ctx.restoreGState()
+    ctx.saveGState()
+    ctx.addPath(path); ctx.clip()
+    let gradient = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB),
+                              colors: [p.top.cgColor, p.bottom.cgColor] as CFArray, locations: [0, 1])!
+    ctx.drawLinearGradient(gradient, start: CGPoint(x: 512, y: 924), end: CGPoint(x: 512, y: 100), options: [])
+    ctx.restoreGState()
+    return tile
+}
+
+func page(_ ctx: CGContext, _ rect: CGRect, fill: NSColor = rgb(0xFBF8F1), shadow: Bool = true) {
+    ctx.saveGState()
+    if shadow { ctx.setShadow(offset: CGSize(width: 0, height: -8), blur: 18, color: rgb(0x000000, 0.28).cgColor) }
+    ctx.addPath(CGPath(roundedRect: rect, cornerWidth: 18, cornerHeight: 18, transform: nil))
+    ctx.setFillColor(fill.cgColor); ctx.fillPath()
+    ctx.restoreGState()
+}
+
+func bar(_ ctx: CGContext, _ rect: CGRect, _ color: NSColor) {
+    ctx.addPath(CGPath(roundedRect: rect, cornerWidth: rect.height / 2, cornerHeight: rect.height / 2, transform: nil))
+    ctx.setFillColor(color.cgColor); ctx.fillPath()
+}
+
+func text(_ s: String, font: NSFont, color: NSColor, at point: CGPoint, centered: Bool = true) {
+    let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: color]
+    let size = (s as NSString).size(withAttributes: attrs)
+    let origin = centered ? CGPoint(x: point.x - size.width / 2, y: point.y - size.height / 2) : point
+    (s as NSString).draw(at: origin, withAttributes: attrs)
+}
+
+let gray = rgb(0x9A9488)
+
+let icons: [String: (CGContext) -> Void] = [
+    "LegalBinder": { ctx in
+        _ = drawBase(ctx, Palette(top: rgb(0x23395D), bottom: rgb(0x111D33), ink: .white))
+        page(ctx, CGRect(x: 300, y: 230, width: 400, height: 520), fill: rgb(0xE9E3D6))
+        page(ctx, CGRect(x: 270, y: 210, width: 400, height: 520))
+        for i in 0..<6 { bar(ctx, CGRect(x: 320, y: 610 - CGFloat(i) * 56, width: i % 3 == 2 ? 200 : 300, height: 18), gray) }
+        // Exhibit tab sticking out on the right.
+        ctx.addPath(CGPath(roundedRect: CGRect(x: 610, y: 560, width: 150, height: 120), cornerWidth: 16, cornerHeight: 16, transform: nil))
+        ctx.setFillColor(rgb(0xD9A441).cgColor); ctx.fillPath()
+        text("A", font: .systemFont(ofSize: 92, weight: .heavy), color: rgb(0x111D33), at: CGPoint(x: 700, y: 620))
+        text("SMITH 000001", font: .monospacedSystemFont(ofSize: 30, weight: .bold), color: rgb(0x23395D), at: CGPoint(x: 470, y: 250))
+    },
+    "Redline": { ctx in
+        _ = drawBase(ctx, Palette(top: rgb(0xF4F1EA), bottom: rgb(0xDCD6C8), ink: .black))
+        page(ctx, CGRect(x: 262, y: 190, width: 500, height: 640), fill: .white)
+        let red = rgb(0xC62828), green = rgb(0x2E7D32)
+        let rows: [(CGFloat, NSColor?, Bool)] = [(700, nil, false), (640, red, true), (580, green, false),
+                                                  (520, nil, false), (460, red, true), (400, nil, false), (340, green, false), (280, nil, false)]
+        for (y, color, strike) in rows {
+            let width: CGFloat = y == 400 || y == 280 ? 280 : 400
+            bar(ctx, CGRect(x: 312, y: y, width: width, height: 22), color?.withAlphaComponent(strike ? 0.35 : 0.9) ?? rgb(0xBDB7AA))
+            if strike { bar(ctx, CGRect(x: 300, y: y + 8, width: width + 24, height: 8), red) }
+        }
+        bar(ctx, CGRect(x: 280, y: 330, width: 10, height: 290), red)
+    },
+    "FormMerge": { ctx in
+        _ = drawBase(ctx, Palette(top: rgb(0x1F8A84), bottom: rgb(0x0E4F4C), ink: .white))
+        for (i, offset) in [CGFloat(60), 30, 0].enumerated() {
+            let r = CGRect(x: 250 + offset, y: 200 + offset, width: 440, height: 560)
+            page(ctx, r, fill: i == 2 ? rgb(0xFBF8F1) : rgb(0xE5EFEE))
+        }
+        let base = CGPoint(x: 250, y: 200)
+        for i in 0..<4 {
+            let y = base.y + 450 - CGFloat(i) * 105
+            bar(ctx, CGRect(x: base.x + 40, y: y + 38, width: 120, height: 14), gray)
+            ctx.addPath(CGPath(roundedRect: CGRect(x: base.x + 40, y: y - 20, width: 360, height: 48), cornerWidth: 8, cornerHeight: 8, transform: nil))
+            ctx.setStrokeColor(rgb(0x1F8A84).cgColor); ctx.setLineWidth(5); ctx.strokePath()
+            bar(ctx, CGRect(x: base.x + 58, y: y - 4, width: CGFloat([220, 160, 260, 120][i]), height: 16), rgb(0x0E4F4C))
+        }
+    },
+    "Billable": { ctx in
+        _ = drawBase(ctx, Palette(top: rgb(0x2F6B3F), bottom: rgb(0x173A22), ink: .white))
+        page(ctx, CGRect(x: 280, y: 180, width: 420, height: 600))
+        text("INVOICE", font: .systemFont(ofSize: 44, weight: .black), color: rgb(0x173A22), at: CGPoint(x: 330, y: 680), centered: false)
+        for i in 0..<4 {
+            let y = 600 - CGFloat(i) * 70
+            bar(ctx, CGRect(x: 330, y: y, width: 190, height: 18), gray)
+            bar(ctx, CGRect(x: 570, y: y, width: 80, height: 18), rgb(0x173A22))
+        }
+        bar(ctx, CGRect(x: 330, y: 300, width: 320, height: 6), rgb(0x173A22))
+        // Clock badge.
+        let c = CGPoint(x: 680, y: 270), r: CGFloat = 120
+        ctx.saveGState()
+        ctx.setShadow(offset: CGSize(width: 0, height: -6), blur: 16, color: rgb(0x000000, 0.3).cgColor)
+        ctx.addEllipse(in: CGRect(x: c.x - r, y: c.y - r, width: r * 2, height: r * 2))
+        ctx.setFillColor(rgb(0xE7B84B).cgColor); ctx.fillPath()
+        ctx.restoreGState()
+        ctx.setStrokeColor(rgb(0x173A22).cgColor); ctx.setLineWidth(16); ctx.setLineCap(.round)
+        ctx.move(to: c); ctx.addLine(to: CGPoint(x: c.x, y: c.y + 72))
+        ctx.move(to: c); ctx.addLine(to: CGPoint(x: c.x + 54, y: c.y - 30)); ctx.strokePath()
+    },
+    "Typecase": { ctx in
+        _ = drawBase(ctx, Palette(top: rgb(0xC9853A), bottom: rgb(0x7A4A1C), ink: .white))
+        let cells = [CGRect(x: 190, y: 560, width: 300, height: 260), CGRect(x: 534, y: 560, width: 300, height: 260),
+                     CGRect(x: 190, y: 204, width: 644, height: 320)]
+        for cell in cells {
+            ctx.addPath(CGPath(roundedRect: cell, cornerWidth: 24, cornerHeight: 24, transform: nil))
+            ctx.setFillColor(rgb(0x5A3412, 0.55).cgColor); ctx.fillPath()
+        }
+        text("A", font: NSFont(name: "Didot-Bold", size: 210) ?? .systemFont(ofSize: 210, weight: .bold), color: rgb(0xFBF1E1), at: CGPoint(x: 340, y: 690))
+        text("g", font: NSFont(name: "Futura-Medium", size: 230) ?? .systemFont(ofSize: 230), color: rgb(0xFBF1E1), at: CGPoint(x: 684, y: 710))
+        text("Aa", font: NSFont(name: "Georgia-Bold", size: 250) ?? .systemFont(ofSize: 250, weight: .bold), color: rgb(0xFFFFFF), at: CGPoint(x: 512, y: 364))
+    },
+]
+
+let sizes: [(points: Int, scale: Int)] = [(16, 1), (16, 2), (32, 1), (32, 2), (128, 1), (128, 2), (256, 1), (256, 2), (512, 1), (512, 2)]
+
+func render(_ draw: (CGContext) -> Void, pixels: Int) -> Data {
+    let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: pixels, pixelsHigh: pixels, bitsPerSample: 8,
+                               samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
+                               bytesPerRow: 0, bitsPerPixel: 0)!
+    NSGraphicsContext.saveGraphicsState()
+    let gc = NSGraphicsContext(bitmapImageRep: rep)!
+    NSGraphicsContext.current = gc
+    let ctx = gc.cgContext
+    ctx.scaleBy(x: CGFloat(pixels) / 1024, y: CGFloat(pixels) / 1024)
+    draw(ctx)
+    NSGraphicsContext.restoreGraphicsState()
+    return rep.representation(using: .png, properties: [:])!
+}
+
+for (app, draw) in icons.sorted(by: { $0.key < $1.key }) {
+    let catalog = URL(fileURLWithPath: "Apps/\(app)/Resources/Assets.xcassets")
+    let set = catalog.appendingPathComponent("AppIcon.appiconset")
+    try FileManager.default.createDirectory(at: set, withIntermediateDirectories: true)
+    try Data(#"{"info":{"author":"xcode","version":1}}"#.utf8).write(to: catalog.appendingPathComponent("Contents.json"))
+    var images: [String] = []
+    for (points, scale) in sizes {
+        let name = "icon_\(points)x\(points)\(scale == 2 ? "@2x" : "").png"
+        try render(draw, pixels: points * scale).write(to: set.appendingPathComponent(name))
+        images.append(#"{"filename":"\#(name)","idiom":"mac","scale":"\#(scale)x","size":"\#(points)x\#(points)"}"#)
+    }
+    let json = #"{"images":[\#(images.joined(separator: ","))],"info":{"author":"xcode","version":1}}"#
+    try Data(json.utf8).write(to: set.appendingPathComponent("Contents.json"))
+    print("wrote \(set.path)")
+}
