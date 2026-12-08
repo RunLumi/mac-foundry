@@ -51,3 +51,11 @@ BLOCKED pending applicable evidence. Do not store customer data here.
 - Product: `com.runlumi.legalbinder` version `0.1.0 (1)`; executable SHA-256 `cb82f8c53cff930da1961731f922453e116ae3172805d2a52b77b8b5edc8bcf8`; app-tree SHA-256 `4098f12efa596b8ff0884488ca2184e7fbb6de93b69b3c6d3743b8ce7a384297`.
 - Shared suite: 17/17 tests passed on this worktree, including valid PNG duplicates and corrupt `.png` rejection; exact cache and scratch-path command is recorded in `docs/execution/SESSION-LOG.md`.
 - Limits: unsigned compile and shared tests only. No launch/runtime, signed sandbox/network, accessibility, performance, domain review, screenshots, clean-Mac check, or App Store upload. G01–G15 remain unknown; release remains blocked.
+
+### Signed Mac App Store candidate and upload — 2026-12-08
+- App Store Connect version readback: `1.0`, `MAC_OS`, `PREPARE_FOR_SUBMISSION` (version ID `d7ef6af7-8d01-4ef7-b4b4-4465464ec283`). The first `0.1.0 (1)` package was rejected because it did not match the existing store version.
+- Corrected product: `com.runlumi.legalbinder` version `1.0 (1)`, archived with command-line overrides `MARKETING_VERSION=1.0 CURRENT_PROJECT_VERSION=1`; the dirty project file was not changed by this override. Project SHA-256: `7a25346b0f22141ae25fea98eec9df1a0bb8889b3c6287c2df1e69afeb05f2c7`.
+- Signing profile: `Mac Foundry com.runlumi.legalbinder App Store 6XHCFMB9N9`, UUID `56739f0a-dc0b-40e6-9ab8-b3fb2b55b3e8`, Team ID `7MBXZKYSY4`. App and package signature checks passed.
+- Corrected package: `/private/tmp/mac-foundry-signed-candidates/LegalBinder-1.0-export/LegalBinder.pkg`, 741,740 bytes; SHA-256 `ac956fb71e01a6e679e5e195a9fd63aedaa92c4b7d51972f9b35132e70a02240`; MD5 `f8f3d7a22bac29adc0895b611dab12f4`.
+- Transporter accepted the corrected `1.0 (1)` transfer; reservation/build ID `f654e36b-37e9-4c4c-ae58-75b83ad15c96`. App Store Connect processing state and version attachment have not yet been read back.
+- Limits: no App Review submission or public release. Runtime and G01–G15 evidence remain open; release remains blocked.

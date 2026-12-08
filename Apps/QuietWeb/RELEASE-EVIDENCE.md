@@ -1,6 +1,6 @@
 # QuietWeb release evidence
 
-Unsigned Debug build evidence is recorded below. No signed build, macOS runtime or UI review has been verified.
+QuietWeb has an earlier signed candidate that Apple rejected for a missing extension description. The Info.plist is corrected locally; a fresh signed package is still pending.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -39,3 +39,10 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Product: `com.runlumi.quietweb` version `0.1.0 (1)`; executable SHA-256 `e73e325858bb4c59ce3460841e27f9829b0233e977707a343a688f98e3bf52c3`; app-tree SHA-256 `77ba73ea8c0693620cb5b71d2adc3b0c10012ac412176bc478ae86c52be8e19c`.
 - Shared suite: 17/17 tests passed on this worktree, including valid PNG duplicates and corrupt `.png` rejection; exact cache and scratch-path command is recorded in `docs/execution/SESSION-LOG.md`.
 - Limits: unsigned compile and shared tests only. No launch/runtime, signed sandbox/network, accessibility, performance, domain review, screenshots, clean-Mac check, or App Store upload. G01–G15 remain unknown; release remains blocked.
+
+### Signed Mac App Store candidate and upload — 2026-12-08
+- Initial signed candidate: `com.runlumi.quietweb` version `0.1.0 (1)`, host profile UUID `2d8db055-b88c-4c66-9e3f-1f6b2ffa56b0`, extension profile UUID `b4ce1e5f-2b19-4bcc-8008-63768b4855b7`, both Team ID `7MBXZKYSY4`. Local nested app signature and installer signature checks passed.
+- Initial package: `/private/tmp/mac-foundry-signed-candidates/QuietWeb-export/QuietWeb.pkg`, 418,924 bytes; SHA-256 `b7ab23f0e1686870a671f1abf7c01feb31db574712c64f0d86dc011236556fb0`; MD5 `1a9be157cc9dc115e81fd3b1ebbc86eb`.
+- Apple Transporter rejected reservation `6d10d493-654c-45cb-aa3d-2969e12069b8`: Safari extension is missing `NSHumanReadableDescription` in its Info.plist.
+- Source correction: added a description limited to QuietWeb's existing selected YouTube homepage, Shorts and related-video rules. `plutil -lint Apps/QuietWeb/Blocker/Info.plist` passed. A non-escalated Xcode build could not resolve the local package because SwiftPM attempted to write `/Volumes/SSD/symlinks/swiftpm-cache/manifests/ManifestLoading/mac-foundry.dia` and received `Operation not permitted`; no post-fix signed candidate exists yet.
+- Limits: the earlier package is stale and must not be reused. The corrected build has not been signed or re-uploaded; runtime and G01–G15 evidence remain open.

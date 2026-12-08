@@ -51,3 +51,11 @@ BLOCKED pending applicable evidence. Do not store customer data here.
 - Product: `com.runlumi.printpreflight` version `0.1.0 (1)`; executable SHA-256 `383293795c5d29b526eafad69623faf1ff177954cc2f7aee8afbc5f92044ff41`; app-tree SHA-256 `c88b8cddec6e82399763d146d510fe4b40abf11198e78eec359a37a23cc32389`.
 - Shared suite: 17/17 tests passed on this worktree, including valid PNG duplicates and corrupt `.png` rejection; exact cache and scratch-path command is recorded in `docs/execution/SESSION-LOG.md`.
 - Limits: unsigned compile and shared tests only. No launch/runtime, signed sandbox/network, accessibility, performance, domain review, screenshots, clean-Mac check, or App Store upload. G01–G15 remain unknown; release remains blocked.
+
+### Signed Mac App Store candidate and upload — 2026-12-08
+- Source ref: `9c4b565b30ab1fcbc05ea9573e00ed8710b5989b` plus the then-current shared worktree; `Apps/PrintPreflight/project.yml` SHA-256 `3b02b3515146aa2d909bda0c8c14c31f91e9ab93397b0f5dd6e00ac2adbd1274`. App icon assets were untracked local inputs; package SHA-256 identifies the exact candidate.
+- Product: `com.runlumi.printpreflight` version `0.1.0 (1)`.
+- Signing profile: `Mac Foundry com.runlumi.printpreflight App Store 6XHCFMB9N9`, UUID `2d5f3cce-2e11-449f-af92-69a5d3ff716a`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
+- Package: `/private/tmp/mac-foundry-signed-candidates/PrintPreflight-export/PrintPreflight.pkg`, 591072 bytes; SHA-256 `e98d1f905331f70e8ca67b0f08958a948d6d465a8aafe574a13f927e54055dba`; MD5 `7e691348d930499a1a317efd4cc794d3`.
+- Transporter reservation/build ID: `3fd27b22-fc14-40a7-945a-74ee5a6a9e9f`. Transporter accepted the transfer for Apple processing; App Store Connect processing state and version attachment have not yet been read back.
+- Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

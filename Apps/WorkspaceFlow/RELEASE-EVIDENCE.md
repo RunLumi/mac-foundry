@@ -1,6 +1,6 @@
 # WorkspaceFlow release evidence
 
-Unsigned Debug build evidence is recorded below. No signed build, macOS runtime or UI review has been verified.
+Unsigned Debug evidence and a signed candidate rejection are recorded below. Apple rejected the package because the app sandbox entitlement is missing; runtime and UI review remain unverified.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -39,3 +39,10 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Product: `com.runlumi.workspaceflow` version `0.1.0 (1)`; executable SHA-256 `56ed6451f34d20faa5b7b30f1a6870674d1d4add393e0dd3f4518e84edf8f72e`; app-tree SHA-256 `f9ea61929891f25159183c7f798ea9491ef386b2feada9729e3c87a4c740a33b`.
 - Shared suite: 17/17 tests passed on this worktree, including valid PNG duplicates and corrupt `.png` rejection; exact cache and scratch-path command is recorded in `docs/execution/SESSION-LOG.md`.
 - Limits: unsigned compile and shared tests only. No launch/runtime, signed sandbox/network, accessibility, performance, domain review, screenshots, clean-Mac check, or App Store upload. G01–G15 remain unknown; release remains blocked.
+
+### Signed Mac App Store candidate and upload — 2026-12-08
+- Product: `com.runlumi.workspaceflow` version `0.1.0 (1)`; Team ID `7MBXZKYSY4`; profile UUID `2e3006bb-45f1-4bea-96dc-1387b2a56160`.
+- Signed candidate: `/private/tmp/mac-foundry-signed-candidates/WorkspaceFlow-export/WorkspaceFlow.pkg`, 467,539 bytes; SHA-256 `c1659fce7a1d8f89805dd04381cc9b497d816475bb4392f1a6776172f0fe3e3b`; MD5 `1d5aed75600e84f1c093a5d51bb10230`. Local app and installer signature checks passed.
+- Apple Transporter rejected upload reservation `e0ec4cbe-3342-411a-a4fb-7729e5678bcc`: the app executable is missing `com.apple.security.app-sandbox=true`.
+- Eligibility evidence: `Apps/WorkspaceFlow/Sources/App.swift` uses `AXUIElementCopyAttributeValue`, `AXUIElementSetAttributeValue`, and `AXIsProcessTrusted` to inspect and move/resize other apps' windows; `project.yml` sets `ENABLE_APP_SANDBOX: NO`. Apple requires App Sandbox for Mac App Store apps and lists Accessibility API use in assistive apps among sandbox-incompatible activities ([App Sandbox](https://developer.apple.com/documentation/security/protecting-user-data-with-app-sandbox)). Apple Developer Technical Support states that Accessibility APIs are not supported in sandboxed apps, including for a window-management use case ([DTS response](https://developer.apple.com/forums/thread/810677)). No supported exception preserving arbitrary cross-app window restoration is established.
+- Limits: this package cannot be made eligible by setting one Boolean while retaining the verified current behavior. Do not add sandboxing or change Accessibility behavior without a supported architecture. G01–G15 remain unknown; Mac App Store release is blocked for this design.

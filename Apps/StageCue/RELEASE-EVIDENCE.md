@@ -51,3 +51,11 @@ BLOCKED pending applicable evidence. Do not store customer data here.
 - Product: `com.runlumi.stagecue` version `0.1.0 (1)`; executable SHA-256 `99ecd8ca2a53c9532908ecfdab16c5b74a572becf03b8dadcc262438683a46ab`; app-tree SHA-256 `9c4c1236bfb1b8276b77c4564921e1aeda3593479c4f5f33a40138620047c7d9`.
 - Shared suite: 17/17 tests passed on this worktree, including valid PNG duplicates and corrupt `.png` rejection; exact cache and scratch-path command is recorded in `docs/execution/SESSION-LOG.md`.
 - Limits: unsigned compile and shared tests only. No launch/runtime, signed sandbox/network, accessibility, performance, domain review, screenshots, clean-Mac check, or App Store upload. G01–G15 remain unknown; release remains blocked.
+
+### Signed Mac App Store candidate and upload — 2026-12-08
+- Source ref: `9c4b565b30ab1fcbc05ea9573e00ed8710b5989b` plus the then-current shared worktree; `Apps/StageCue/project.yml` SHA-256 `61f4147291dd55d2318c9da00e8dda0cf4ef5908e8ec7c8269591682ae602b6d`. App icon assets were untracked local inputs; package SHA-256 identifies the exact candidate.
+- Product: `com.runlumi.stagecue` version `0.1.0 (1)`.
+- Signing profile: `Mac Foundry com.runlumi.stagecue App Store 6XHCFMB9N9`, UUID `312aefd2-64e8-46fc-859f-61fc17625a93`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
+- Package: `/private/tmp/mac-foundry-signed-candidates/StageCue-export/StageCue.pkg`, 593822 bytes; SHA-256 `5c4ab53678c8f5c44ac687679d5fb8285522b6d5941d82a1430120f0fa4195a2`; MD5 `00284e2c2c2871086a028e5428432b6e`.
+- Transporter reservation/build ID: `31cb8053-8428-4ff1-bbe6-fd9d6b52ef92`. Transporter accepted the transfer for Apple processing; App Store Connect processing state and version attachment have not yet been read back.
+- Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

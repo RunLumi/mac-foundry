@@ -15,6 +15,12 @@ Outcome: independently profitable, trustworthy native professional tools. First 
 - Run swift test and the app build. Report actual results and missing checks; do not call scaffolding production-ready.
 - Prefer small PRs with real tests, benchmark evidence and clear rollback. No placeholder features marketed as working.
 
+## Browser use
+
+- For interactive website work, use Codex's built-in browser. Do not use TinyFish.
+- Open the target site in the built-in browser and let the user sign in there when needed. Never ask for passwords, session cookies or authentication tokens in chat.
+- If built-in browser controls are unavailable, use the site's API when it supports the task and the user authorized the change. Otherwise stop the browser-dependent step and report the exact blocker and required user action; do not switch to another browser automation service.
+
 ## Long-horizon lifetime utility completion
 
 For work on the ten lifetime utilities, read [docs/execution/MASTER-PROMPT.md](docs/execution/MASTER-PROMPT.md), [docs/execution/PROGRESS.md](docs/execution/PROGRESS.md), and the latest [docs/execution/SESSION-LOG.md](docs/execution/SESSION-LOG.md) entry before beginning. Reconcile against actual Git/PR/CI state. Follow the checkpoint and ownership protocol: claim scoped work, update ledger and exact-build evidence at meaningful checkpoints and before handoff/context loss, append observed results and failures, and leave a specific next executable action. No false completion, repeated planning in place of implementation, or unverified release claims. The lead integrates at most five concurrent workers and preserves unrelated work. Existing DESIGN.md, SECURITY.md and hard release gates remain authoritative.

@@ -1,6 +1,6 @@
 # Reclaim release evidence
 
-Unsigned Debug build evidence is recorded below. No signed build, macOS runtime or UI review has been verified.
+Unsigned Debug and signed App Store candidate evidence are recorded below. Runtime, UI and release-gate acceptance remain unverified.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -39,3 +39,11 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Product: `com.runlumi.reclaim` version `0.1.0 (1)`; executable SHA-256 `d4fa1a7e942d5d4b86b610fc034922556d3cfdab3930c225fa356a90d543f78e`; app-tree SHA-256 `7d1032724cb675e00772c4f06a1e8b75a1cc4b8500e3b7c60aac5fea54438680`.
 - Shared suite: 17/17 tests passed on this worktree, including valid PNG duplicates and corrupt `.png` rejection; exact cache and scratch-path command is recorded in `docs/execution/SESSION-LOG.md`.
 - Limits: unsigned compile and shared tests only. No launch/runtime, signed sandbox/network, accessibility, performance, domain review, screenshots, clean-Mac check, or App Store upload. G01–G15 remain unknown; release remains blocked.
+
+### Signed Mac App Store candidate and upload — 2026-12-08
+- Source ref: `9c4b565b30ab1fcbc05ea9573e00ed8710b5989b` plus the then-current shared worktree; `Apps/Reclaim/project.yml` SHA-256 `0fda7444e8dba5226807f929ca1fe33bde3e43d65a690071f7d55646565da018`. App icon assets were untracked local inputs; package SHA-256 identifies the exact candidate.
+- Product: `com.runlumi.reclaim` version `0.1.0 (1)`.
+- Signing profile: `Mac Foundry com.runlumi.reclaim App Store 6XHCFMB9N9`, UUID `a0272ba7-5367-4f52-ba33-46479628ba89`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
+- Package: `/private/tmp/mac-foundry-signed-candidates/Reclaim-export/Reclaim.pkg`, 468227 bytes; SHA-256 `0e3b2de99200f559e95458896b6438723268ecfa397bf17c58284cefe8c0c206`; MD5 `0071d3e7c2a93a3d598990875862f658`.
+- Transporter reservation/build ID: `48311af7-7474-447d-998c-63b347ef2e13`. Transporter accepted the transfer for Apple processing; App Store Connect processing state and version attachment have not yet been read back.
+- Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

@@ -1,6 +1,6 @@
 # ScreenText release evidence
 
-Unsigned Debug build evidence is recorded below. No signed build, macOS runtime or UI review has been verified.
+Unsigned Debug and signed App Store candidate evidence are recorded below. Runtime, UI and release-gate acceptance remain unverified.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -39,3 +39,11 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Product: `com.runlumi.screentext` version `0.1.0 (1)`; executable SHA-256 `19894376611d47d7b5ca065cdff93d5fdf0c4228a94b38d2f02630ddd483a47d`; app-tree SHA-256 `09011948cf45998f537b183aa103b7c3e5027b9b9d5e9bc32afb00baef08a517`.
 - Shared suite: 17/17 tests passed on this worktree, including valid PNG duplicates and corrupt `.png` rejection; exact cache and scratch-path command is recorded in `docs/execution/SESSION-LOG.md`.
 - Limits: unsigned compile and shared tests only. No launch/runtime, signed sandbox/network, accessibility, performance, domain review, screenshots, clean-Mac check, or App Store upload. G01–G15 remain unknown; release remains blocked.
+
+### Signed Mac App Store candidate and upload — 2026-12-08
+- Source ref: `9c4b565b30ab1fcbc05ea9573e00ed8710b5989b` plus the then-current shared worktree; `Apps/ScreenText/project.yml` SHA-256 `b19522e3387d0ef454d8e162e2605f1c1eb6eede642baf6c318ac32042660e10`. App icon assets were untracked local inputs; package SHA-256 identifies the exact candidate.
+- Product: `com.runlumi.screentext` version `0.1.0 (1)`.
+- Signing profile: `Mac Foundry com.runlumi.screentext App Store 6XHCFMB9N9`, UUID `0d8eec03-ba48-46cd-b50f-4b412a45e431`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
+- Package: `/private/tmp/mac-foundry-signed-candidates/ScreenText-export/ScreenText.pkg`, 424764 bytes; SHA-256 `0175410678e89555a51ee7c0f75919cbf0bc3d5b77f40762a106d4b9efb9dfd1`; MD5 `1b8b7cb9680fef5ed2138af336a7ca27`.
+- Transporter reservation/build ID: `090aa996-5a84-4baf-9e87-4a171c4b821e`. Transporter accepted the transfer for Apple processing; App Store Connect processing state and version attachment have not yet been read back.
+- Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

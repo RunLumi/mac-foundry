@@ -52,3 +52,11 @@ BLOCKED pending applicable evidence. Do not store customer data here.
 - Product: `com.runlumi.macfoundry.reference` version `0.1.0 (1)`; executable SHA-256 `ab69f83487d55ba7d044b5698d729fa40c5445ce491237bcecfdf8524f634f64`; app-tree SHA-256 `ec264926e37bf7a4ca6fc9e067efd40fe0e59d218176de0f9469cd0f17cfc347`.
 - Shared suite: 17/17 tests passed on this worktree, including valid PNG duplicates and corrupt `.png` rejection; exact cache and scratch-path command is recorded in `docs/execution/SESSION-LOG.md`.
 - Limits: unsigned compile and shared tests only. No launch/runtime, signed sandbox/network, accessibility, performance, domain review, screenshots, clean-Mac check, or App Store upload. G01–G15 remain unknown; release remains blocked.
+
+### Signed Mac App Store candidate and upload — 2026-12-08
+- Source ref: `9c4b565b30ab1fcbc05ea9573e00ed8710b5989b` plus the then-current shared worktree; `Apps/Reference/project.yml` SHA-256 `ed64ce11edd0c2bc7bcf9beb48519197e6f7c2290dd04cb7307bd0a1ece02704`. App icon assets were untracked local inputs; package SHA-256 identifies the exact candidate.
+- Product: `com.runlumi.macfoundry.reference` version `0.1.0 (1)`.
+- Signing profile: `Mac Foundry Reference App Store`, UUID `514aff86-a76c-4186-87cc-41c630d7b461`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
+- Package: `/private/tmp/mac-foundry-signed-candidates/Reference-export/Reference.pkg`, 554544 bytes; SHA-256 `1e11b707c8ba83a21efbe02a1535b8402abdec76fed190a4661723711490f032`; MD5 `69b77673684f365de200013dba1f9f74`.
+- Transporter reservation/build ID: `570e963d-8fbe-409d-a687-27d68bee71aa`. Transporter accepted the internal smoke-test package for Apple processing only; no public review submission is intended. Processing state has not yet been read back.
+- Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

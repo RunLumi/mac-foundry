@@ -51,3 +51,11 @@ BLOCKED pending applicable evidence. Do not store customer data here.
 - Product: `com.runlumi.privatescribe` version `0.1.0 (1)`; executable SHA-256 `b7383687b8a69a77a1066676e32e0440b93b4fbf792e19e8962e2c4775b9ad1a`; app-tree SHA-256 `cc04daec55d4fbd43b708b26483788d4f5a9dc2cff941007e2a73711898b2de9`.
 - Shared suite: 17/17 tests passed on this worktree, including valid PNG duplicates and corrupt `.png` rejection; exact cache and scratch-path command is recorded in `docs/execution/SESSION-LOG.md`.
 - Limits: unsigned compile and shared tests only. No launch/runtime, signed sandbox/network, accessibility, performance, domain review, screenshots, clean-Mac check, or App Store upload. G01–G15 remain unknown; release remains blocked.
+
+### Signed Mac App Store candidate and upload — 2026-12-08
+- Source ref: `9c4b565b30ab1fcbc05ea9573e00ed8710b5989b` plus the then-current shared worktree; `Apps/PrivateScribe/project.yml` SHA-256 `445ec09e48d67bad96de2a03c7bdef3df549be9c3e9c871ca6820e976ad255ab`. App icon assets were untracked local inputs; package SHA-256 identifies the exact candidate.
+- Product: `com.runlumi.privatescribe` version `0.1.0 (1)`.
+- Signing profile: `Mac Foundry com.runlumi.privatescribe App Store 6XHCFMB9N9`, UUID `a97dbefc-be5f-43fd-9c0a-39b5a950511f`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
+- Package: `/private/tmp/mac-foundry-signed-candidates/PrivateScribe-export/PrivateScribe.pkg`, 565357 bytes; SHA-256 `49183fe09a23703d8955fd182bc2dbd45fef5c42053f2524f380e7778b29f79e`; MD5 `57fd45ff0b7e6eb29cc21e0ecc615331`.
+- Transporter reservation/build ID: `5156da76-2dcc-4058-94ed-a00fe7c2c270`. Transporter accepted the transfer for Apple processing; App Store Connect processing state and version attachment have not yet been read back.
+- Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

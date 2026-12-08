@@ -1,6 +1,6 @@
 # ClipFlow release evidence
 
-Unsigned Debug build evidence is recorded below. No signed build, macOS runtime or UI review has been verified.
+Unsigned Debug and signed App Store candidate evidence are recorded below. Runtime, UI and release-gate acceptance remain unverified.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -39,3 +39,11 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Product: `com.runlumi.clipflow` version `0.1.0 (1)`; executable SHA-256 `734b58068d8a327bb2f064df2cc90e02348a28243b435c03b05770d9c8555d98`; app-tree SHA-256 `3010677be3ebb3863d099f9cbf8e2d041dd68a42bf119dcbb54347e9e5d332b9`.
 - Shared suite: 17/17 tests passed on this worktree, including valid PNG duplicates and corrupt `.png` rejection; exact cache and scratch-path command is recorded in `docs/execution/SESSION-LOG.md`.
 - Limits: unsigned compile and shared tests only. No launch/runtime, signed sandbox/network, accessibility, performance, domain review, screenshots, clean-Mac check, or App Store upload. G01–G15 remain unknown; release remains blocked.
+
+### Signed Mac App Store candidate and upload — 2026-12-08
+- Source ref: `9c4b565b30ab1fcbc05ea9573e00ed8710b5989b` plus the then-current shared worktree; `Apps/ClipFlow/project.yml` SHA-256 `1720761cd009ae3260169680a2f84e067882e7e421c8dd0b64026de3e50589a0`. App icon assets were untracked local inputs; package SHA-256 identifies the exact candidate.
+- Product: `com.runlumi.clipflow` version `0.1.0 (1)`.
+- Signing profile: `Mac Foundry com.runlumi.clipflow App Store 6XHCFMB9N9`, UUID `b8845ccc-14d6-464b-96cd-698c2f9a23a3`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
+- Package: `/private/tmp/mac-foundry-signed-candidates/ClipFlow-export/ClipFlow.pkg`, 477205 bytes; SHA-256 `ea4dcf7f485ce4446ebed91fa4ab015faeeff33d282300f27865f572a09d8cea`; MD5 `611f7615fe4d8b85baa48d1f3eea50c4`.
+- Transporter reservation/build ID: `a26a4581-ea1e-4c43-becb-e32895cb6665`. Transporter accepted the transfer for Apple processing; App Store Connect processing state and version attachment have not yet been read back.
+- Limits: no App Review submission or public release. Runtime, accessibility, privacy, performance, visual and applicable G01–G15 evidence remain open; release remains blocked.

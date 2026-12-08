@@ -1,6 +1,6 @@
 # ArchiveFlow release evidence
 
-Unsigned Debug build evidence is recorded below. No signed build, macOS runtime or UI review has been verified.
+Unsigned Debug and signed App Store candidate evidence are recorded below. Runtime, UI and release-gate acceptance remain unverified.
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -39,3 +39,11 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Product: `com.runlumi.archiveflow` version `0.1.0 (1)`; executable SHA-256 `5f16bdfcfd9a4dce1f7a4231a79ca27a68f130aa64e0e90584a3eb3c15de0639`; app-tree SHA-256 `900e6a16c9ad6345deb13e7ac88f62a5603dc1e00acba1e2ee84bb1fc4de6c15`.
 - Shared suite: 17/17 tests passed on this worktree, including valid PNG duplicates and corrupt `.png` rejection; exact cache and scratch-path command is recorded in `docs/execution/SESSION-LOG.md`.
 - Limits: unsigned compile and shared tests only. No launch/runtime, signed sandbox/network, accessibility, performance, domain review, screenshots, clean-Mac check, or App Store upload. G01–G15 remain unknown; release remains blocked.
+
+### Signed Mac App Store candidate and upload — 2026-12-08
+- Source ref: `9c4b565b30ab1fcbc05ea9573e00ed8710b5989b` plus the then-current shared worktree; `Apps/ArchiveFlow/project.yml` SHA-256 `4c5d8754ba94499289a7a54ec8781febd9ec702453c3921ade5067d44f31ac8d`.
+- Product: `com.runlumi.archiveflow` version `0.1.0 (1)`.
+- Signing profile: `Mac Foundry com.runlumi.archiveflow App Store 6XHCFMB9N9`, UUID `3a28ac42-b763-4cda-b7e3-a6d79a6b1685`, Team ID `7MBXZKYSY4`. `codesign --verify --deep --strict` and `pkgutil --check-signature` passed.
+- Package: `/private/tmp/mac-foundry-signed-candidates/ArchiveFlow-export/ArchiveFlow.pkg`, 432,492 bytes; SHA-256 `9d759cc571a2f439f75978307fe489060481c40b188e3196a1baab91ee0803c4`; MD5 `e3369a72a0ca9c53ed13d0b63f3c6a22`.
+- Transporter accepted the transfer for Apple processing; reservation/build ID `9825d585-ece6-46f7-ae3f-ee0eaadd365b`. App Store Connect processing state and version attachment have not yet been read back.
+- Limits: no App Review submission or public release. Runtime and applicable G01–G15 evidence remain open; release remains blocked.
