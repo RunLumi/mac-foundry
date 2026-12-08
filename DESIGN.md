@@ -1,6 +1,6 @@
 # Mac Foundry — Desktop Design Standard
 
-**Version:** 1.1 · **Research reviewed:** 2026-12-06 · **Scope:** Every Mac Foundry application and every user-facing change.
+**Version:** 1.2 · **Research reviewed:** 2026-12-06 · **Audit rules added:** 2026-12-08 · **Scope:** Every Mac Foundry application and every user-facing change.
 
 > Familiar hands. Original instruments. Verifiable outcomes. Recoverable mistakes.
 >
@@ -123,9 +123,9 @@ The interface should feel purpose-built, warm enough to use daily, and precise e
 | Sidebar / inspector | Native system treatment; visually subordinate to the object. |
 | Selection | System selection/focus semantics including inactive windows. |
 | Divider | Native separator or quiet spacing; avoid stacking borders and shadows. |
-| Text primary / secondary | System semantic foreground styles. |
+| Text primary / secondary | System semantic foreground styles. Do not use tertiary or quaternary styles for text a person needs to read; keep them for decoration and disabled states. |
 | Brand accent | App-specific, limited to identity and appropriate emphasis. Never use for semantic warnings. |
-| Status | Semantic warning/error/success/neutral plus text or symbol. |
+| Status | Semantic warning/error/success/neutral plus text or symbol. Tint the symbol, not the words: status text stays primary, or secondary when neutral. |
 
 Use semantic colors and asset catalog variants for custom colors. Respect user-selected system accent and accessibility settings where applicable. Do not hard-code a light palette across all views. For proofing work do not tint the actual artwork with a brand color; show page guides as explicit overlays that can be toggled.
 
@@ -300,6 +300,9 @@ Native controls provide a strong baseline, not a complete accessibility guarante
 - Complete primary workflows with keyboard alone and Full Keyboard Access. Focus order follows the task; focus is visible; no traps in sheets, popovers or custom canvases.
 - Verify VoiceOver names, roles, values, actions and grouping; use Voice Control where relevant. Expose meaningful selection and error state, not just pixels.
 - All color-coded states have text, symbols or patterns. Audit custom active text at 4.5:1 contrast as a conservative internal target, and meaningful non-text components at 3:1 where applicable; use WCAG concepts as a benchmark, not a certification of native macOS compliance. Measure actual rendered backgrounds, including materials.
+- System green, orange and yellow used as text colour on a light background fall short of 4.5:1. Put the colour on the symbol and keep the words in a primary or secondary style. The 2026-12-08 audit found this in Form Merge, and found tertiary text below target in Legal Binder.
+- Custom views that only show information (rows of figures, margin notes) declare the static-text trait or combine into one element, so VoiceOver reads them as text and not as unlabeled groups. Long custom lists get a container label that says what they hold.
+- Run the automated audit in all three states it covers (light with demo data, dark with demo data, light and empty) before each release; see [Automated accessibility audit](docs/APP-STORE-SUBMISSION.md#automated-accessibility-audit). Contrast findings from that audit are reported, not gated, because it misreads plain black text on white; measure them with `scripts/measure_contrast.swift`.
 - Test light/dark, Increase Contrast, Reduce Transparency, Reduce Motion, alternative accent colors, scaled displays, keyboard navigation and visible focus.
 - For a drag-based canvas, supply accessible alternative commands/fields or a clearly documented and tested equivalent workflow. A mouse-only security-critical masking workflow fails release review.
 - Avoid inaccessible tiny controls, icon-only buttons without labels and hover-only actions. Prefer standard control hit regions; enlarge critical custom targets in busy or touch-enabled contexts without mechanically imposing phone-sized controls on desktop.
