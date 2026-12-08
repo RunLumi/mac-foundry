@@ -50,7 +50,7 @@ struct ExhibitNavigator: View {
         HStack {
             Text(model.scanned ? counted(model.totalPages, "page") : "Not scanned").monospacedDigit()
             Spacer()
-            Text("Remove does not delete files").foregroundStyle(.tertiary)
+            Text("Remove does not delete files").foregroundStyle(.secondary)
         }
         .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 6)
         .background(.bar)
