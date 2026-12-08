@@ -45,6 +45,20 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.workspaceflow.tests
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
+  WorkspaceFlowUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: WorkspaceFlow
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.workspaceflow.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: WorkspaceFlow
 schemes:
   WorkspaceFlow:
     build:
@@ -53,3 +67,4 @@ schemes:
     test:
       targets:
         - WorkspaceFlowTests
+        - WorkspaceFlowUITests

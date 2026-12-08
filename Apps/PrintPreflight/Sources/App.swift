@@ -34,6 +34,7 @@ struct PreflightWorkspace: View {
                 Spacer()
                 Text("Minimum bleed")
                 TextField("mm", value: $bleed, format: .number).frame(width: 65).disabled(busy)
+                    .accessibilityLabel("Minimum bleed in millimetres")
                 Text("mm")
                 Button("Inspect", systemImage: "doc.text.magnifyingglass") { inspect() }
                     .buttonStyle(.borderedProminent).disabled(busy || files.isEmpty)
@@ -41,14 +42,14 @@ struct PreflightWorkspace: View {
             }
             HStack {
                 Text("Target trim (optional)")
-                TextField("Width", value: $targetWidth, format: .number).frame(width: 72)
+                TextField("Width", value: $targetWidth, format: .number).frame(width: 72).accessibilityLabel("Target trim width in millimetres")
                 Text("×")
-                TextField("Height", value: $targetHeight, format: .number).frame(width: 72)
+                TextField("Height", value: $targetHeight, format: .number).frame(width: 72).accessibilityLabel("Target trim height in millimetres")
                 Text("mm • 0 × 0 = any").foregroundStyle(.secondary)
                 Spacer()
                 Toggle("Hide informational results", isOn: $warningsOnly)
             }.disabled(busy)
-            TextField("Client / job reference (optional)", text: $client)
+            TextField("Client / job reference (optional)", text: $client).accessibilityLabel("Client or job reference, optional")
             if busy { ProgressView("Inspecting locally…") }
             if findings.isEmpty {
                 ContentUnavailableView("No findings yet", systemImage: "doc.text.magnifyingglass", description: Text("Choose PDFs or a job folder and check effective page boxes against the job specification."))

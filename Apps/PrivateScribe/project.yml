@@ -45,6 +45,20 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PrivateScribe.app/Contents/MacOS/PrivateScribe"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  PrivateScribeUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: PrivateScribe
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.privatescribe.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: PrivateScribe
 schemes:
   PrivateScribe:
     build:
@@ -53,3 +67,4 @@ schemes:
     test:
       targets:
         - PrivateScribeTests
+        - PrivateScribeUITests

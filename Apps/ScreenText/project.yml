@@ -43,6 +43,20 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.screentext.tests
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
+  ScreenTextUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: ScreenText
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.screentext.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: ScreenText
 schemes:
   ScreenText:
     build:
@@ -51,3 +65,4 @@ schemes:
     test:
       targets:
         - ScreenTextTests
+        - ScreenTextUITests
