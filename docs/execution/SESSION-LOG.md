@@ -238,6 +238,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Alternate unblocked action: finish the already verified App Store URL/API metadata record and obtain the founder's pricing decision plus Apple Ads read-only access; leave keyword fields empty until measured.
 - Handoff / rollback: current profile backups and generated builds are ignored or under `DerivedData`; no credentials were staged. Existing dirty `project.yml`, `RELEASE.md`, `docs/RELEASE.md`, and unrelated test work remain untouched. No App Store submissions occurred.
 
+### 2026-12-08 10:56 +07 — CHECKPOINT-01 / scoped local commit
+- Commit: `affc75cd269aa2fcd29a5b9fce1f681c4a86a766` (`fix: verify PhotoTidy image duplicates and record store prep`). It contains only `UtilityFiles.swift`, its focused synthetic tests, the 15 app release-evidence updates, and the execution ledger/session log.
+- Preservation: the existing 27 dirty app display-name, release-checklist, and test edits remain unstaged. No push or App Store submission was made.
+- Next executable action: resolve current private-key availability, then run per-app signed runtime and hard-gate QA before any binary upload.
+
 ### 2026-12-08 10:53 +07 — MAS-PORTFOLIO-02 / final exact-source rerun
 - Agent / owner: Codex lead.
 - Objective: verify the final PhotoTidy image classifier and the exact current worktree after adding a corrupt-image regression fixture.
