@@ -1,3 +1,4 @@
+import FoundryCore
 import SwiftUI
 import UniformTypeIdentifiers
 import FoundryUI
@@ -90,19 +91,19 @@ struct StatusStrip: View {
                 if progress.total > 0 {
                     ProgressView(value: progress.fraction).frame(width: 140)
                         .accessibilityLabel("Scan progress")
-                        .accessibilityValue("\(progress.completed) of \(progress.total) files")
-                    Text("\(progress.completed) of \(progress.total) files scanned").monospacedDigit()
+                        .accessibilityValue("\(progress.completed) of \(counted(progress.total, "file"))")
+                    Text("\(progress.completed) of \(counted(progress.total, "file")) scanned").monospacedDigit()
                 } else {
                     ProgressView().controlSize(.small)
                     Text("Listing font files…")
                 }
                 Button("Stop") { model.cancelScan() }
             } else {
-                Text(model.status.isEmpty ? "\(model.faces.count) faces in the case · processed on this Mac" : model.status)
+                Text(model.status.isEmpty ? "\(counted(model.faces.count, "face")) in the case · processed on this Mac" : model.status)
                     .lineLimit(1).truncationMode(.middle)
             }
             Spacer()
-            Text("\(model.activeProjects.count) project(s) active this session").foregroundStyle(.secondary)
+            Text("\(counted(model.activeProjects.count, "project")) active this session").foregroundStyle(.secondary)
         }
         .font(.callout)
         .padding(.horizontal, 12).padding(.vertical, 6)

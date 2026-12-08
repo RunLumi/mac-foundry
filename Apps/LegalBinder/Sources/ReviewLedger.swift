@@ -1,3 +1,4 @@
+import FoundryCore
 import SwiftUI
 import FoundryUI
 import FoundryDocuments
@@ -36,7 +37,7 @@ struct ReviewLedger: View {
         if model.exhibits.isEmpty { return "Add exhibits to begin." }
         if !model.scanned { return "Not scanned. Scan text (⌘R) to list possible identifiers and text-less pages." }
         if model.findings.isEmpty { return "No flags found. That is not assurance: review every page yourself." }
-        return "\(model.openFindings) of \(model.findings.count) items still to review · ⌘] next"
+        return "\(model.openFindings) of \(counted(model.findings.count, "item")) still to review · ⌘] next"
     }
 }
 
@@ -118,7 +119,7 @@ private struct ExportPlan: View {
         guard model.scanned, let first = model.ranges.first, let last = model.ranges.last else {
             return "Scan to plan Bates numbers."
         }
-        return "\(model.exhibits.count) exhibits · \(model.totalPages) pages\n"
+        return "\(counted(model.exhibits.count, "exhibit")) · \(counted(model.totalPages, "page"))\n"
             + BatesNumber.format(prefix: model.prefix, number: first.firstNumber) + " – "
             + BatesNumber.format(prefix: model.prefix, number: last.lastNumber)
     }

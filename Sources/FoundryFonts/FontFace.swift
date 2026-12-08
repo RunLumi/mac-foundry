@@ -1,3 +1,4 @@
+import FoundryCore
 import Foundation
 
 /// One face of a font file. A `.ttc`/`.otc` collection yields one face per entry, indexed in the
@@ -69,7 +70,7 @@ public struct ScanReport: Sendable, Equatable {
     public var filesNotScanned: Int { filesFound - filesScanned }
 
     public var summary: String {
-        var parts = ["\(filesScanned) of \(filesFound) font files scanned", "\(faces.count) faces"]
+        var parts = ["\(filesScanned) of \(counted(filesFound, "font file")) scanned", counted(faces.count, "face")]
         if !issues.isEmpty { parts.append("\(issues.count) unreadable") }
         if cancelled { parts.append("cancelled, \(filesNotScanned) not scanned") }
         return parts.joined(separator: " · ")

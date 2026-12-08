@@ -1,3 +1,4 @@
+import FoundryCore
 import SwiftUI
 import FoundryCompare
 
@@ -13,7 +14,7 @@ struct MarginNotes: View {
                 Text("Margin notes").font(.headline)
                 Spacer()
                 Text("\(result.changes.count)").font(.headline).monospacedDigit().foregroundStyle(.secondary)
-                    .accessibilityLabel("\(result.changes.count) changes")
+                    .accessibilityLabel(counted(result.changes.count, "change"))
             }
             .padding(.horizontal, 14).padding(.vertical, 10)
             Divider()

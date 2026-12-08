@@ -1,3 +1,4 @@
+import FoundryCore
 import SwiftUI
 import UniformTypeIdentifiers
 import FoundryDocuments
@@ -47,7 +48,7 @@ struct ExhibitNavigator: View {
 
     private var footer: some View {
         HStack {
-            Text(model.scanned ? "\(model.totalPages) pages" : "Not scanned").monospacedDigit()
+            Text(model.scanned ? counted(model.totalPages, "page") : "Not scanned").monospacedDigit()
             Spacer()
             Text("Remove does not delete files").foregroundStyle(.tertiary)
         }

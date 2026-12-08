@@ -30,6 +30,14 @@ public enum InvoiceBuilder {
         return InvoiceDraft(request: request, lines: lines, totals: totals, entries: included, notices: notices)
     }
 
+    /// The subtotal an invoice for exactly these entries would have, using the same line grouping,
+    /// rounding and per-line arithmetic as `build`, so a summary never disagrees with the invoice.
+    /// Ignores the request's client, period and exclusions; the caller chooses the entries.
+    public static func estimatedSubtotal(_ entries: [TimeEntry], request: InvoiceRequest, rates: RateCard) -> Decimal {
+        makeLines(entries.sorted { ($0.date, $0.row) < ($1.date, $1.row) }, request: request, rates: rates)
+            .reduce(Decimal(0)) { $0 + $1.amount }
+    }
+
     // MARK: Lines
 
     struct GroupKey: Hashable {

@@ -1,3 +1,4 @@
+import FoundryCore
 import SwiftUI
 import FoundryInvoice
 
@@ -57,7 +58,7 @@ struct EntryLedger: View {
             let included = rows.filter { !model.excluded.contains($0.id) }
             let billedIncluded = included.filter { $0.billedOn != nil }.count
             HStack {
-                Text("\(included.count) of \(rows.count) entries · \(Ledger.hours(included.reduce(0) { $0 + $1.entry.seconds })) h tracked")
+                Text("\(included.count) of \(counted(rows.count, "entry", "entries")) · \(Ledger.hours(included.reduce(0) { $0 + $1.entry.seconds })) h tracked")
                     .font(Ledger.smallFigure).foregroundStyle(.secondary)
                 if billedIncluded > 0 {
                     Label("\(billedIncluded) included \(billedIncluded == 1 ? "entry was" : "entries were") already billed",

@@ -65,7 +65,7 @@ private func text(_ result: CompareResult, _ kind: SegmentKind) -> [String] {
     let move = result.changes[3]
     #expect(move.movedText.hasPrefix("6. Termination") || move.movedText.hasPrefix("7. Governing"))
     #expect(move.wordsAdded == 0 && move.wordsRemoved == 0)
-    #expect(summary.countsLabel == "4 changes: 1 insertions, 1 deletions, 1 replacements, 1 moves")
+    #expect(summary.countsLabel == "4 changes: 1 insertion, 1 deletion, 1 replacement, 1 move")
 }
 
 @Test func movedParagraphIsOneChangeNotDeletionPlusInsertion() throws {

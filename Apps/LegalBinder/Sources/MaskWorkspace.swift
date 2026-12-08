@@ -1,3 +1,4 @@
+import FoundryCore
 import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
@@ -72,7 +73,7 @@ struct MaskWorkspace: View {
             }
             if busy { ProgressView("Working locally…"); Button("Cancel") { task?.cancel() } }
             HStack {
-                Text("\(masks[index]?.count ?? 0) masks on page • \(visited.count)/\(pageCount) pages viewed")
+                Text("\(counted(masks[index]?.count ?? 0, "mask")) on page • \(visited.count)/\(pageCount) pages viewed")
                     .foregroundStyle(.secondary)
                 Spacer()
                 Button("Undo last mask") {

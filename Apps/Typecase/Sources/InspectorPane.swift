@@ -1,3 +1,4 @@
+import FoundryCore
 import SwiftUI
 import AppKit
 import FoundryUI
@@ -27,7 +28,7 @@ struct InspectorPane: View {
         } else if faceIDs.count == 1, let id = faceIDs.first, let face = model.face(id) {
             FaceInspector(face: face)
         } else if faceIDs.count > 1 {
-            Text("\(faceIDs.count) faces selected").font(.headline)
+            Text("\(counted(faceIDs.count, "face")) selected").font(.headline)
             Text("Drag them onto a project drawer, or use Add to Project from the context menu.").foregroundStyle(.secondary)
         } else {
             Text("Select a face to inspect it.").foregroundStyle(.secondary)

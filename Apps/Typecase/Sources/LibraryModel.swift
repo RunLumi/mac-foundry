@@ -160,7 +160,7 @@ import FoundryFonts
         let known = Set(library.faces.map(\.id))
         let added = project.adding(faceIDs.filter(known.contains))
         update(added)
-        status = "\(added.faceIDs.count - project.faceIDs.count) font(s) added to \(project.name)."
+        status = "\(counted(added.faceIDs.count - project.faceIDs.count, "font")) added to \(project.name)."
     }
 
     func deleteProject(_ id: UUID) {

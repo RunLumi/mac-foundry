@@ -1,3 +1,4 @@
+import FoundryCore
 import SwiftUI
 import FoundryFonts
 
@@ -88,7 +89,7 @@ struct DrawerRow: View {
             return !ids.isEmpty
         } isTargeted: { targeted = $0 }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Project \(project.name), \(project.faceIDs.count) fonts")
+        .accessibilityLabel("Project \(project.name), \(counted(project.faceIDs.count, "font"))")
         .contextMenu {
             Button("Delete Project", role: .destructive) { model.deleteProject(project.id) }
         }

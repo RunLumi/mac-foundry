@@ -18,22 +18,33 @@ Covers Legal Binder, Redline, Form Merge, Billable and Typecase ([decision 0003]
 
 ## Founder steps, in order
 
-1. **Choose the seller.** The only Mac App Store team on this Mac is `7MBXZKYSY4`. Its legal name is shown on every listing. Confirm it, or use another team.
+1. ~~**Choose the seller.**~~ Done 2026-12-08: the founder confirmed team `7MBXZKYSY4` (CLOUDJET SOLUTIONS PTE. LTD.) as the seller. Its name is shown on every listing.
 2. **Sign Xcode in** to that team: Xcode > Settings > Accounts. Without this, export fails with `No Accounts` (seen 2026-12-08).
 3. **Create certificates** if they don't exist yet: "Apple Distribution" (or "3rd Party Mac Developer Application") and **"Mac Installer Distribution"**. The installer certificate is missing on this Mac, and the upload package needs it. Xcode > Settings > Accounts > Manage Certificates can create both.
 4. **Create five app records** in App Store Connect (My Apps > + > New App, platform macOS) with bundle IDs `com.runlumi.legalbinder`, `.redline`, `.formmerge`, `.billable`, `.typecase`. The archive step already registered the IDs under team 7MBXZKYSY4.
 5. **Fill in each listing** from `Apps/<App>/APP-STORE.md`. Supply a support URL, a privacy policy URL and the copyright line. Set the price (the hypotheses are in each file). App Privacy: "Data Not Collected".
 6. **Screenshots** (see below): at least one per app.
-7. **Check the remaining release gates** in each `Apps/<App>/RELEASE.md`. Hand walkthroughs, keyboard and VoiceOver use, and checking output in Acrobat are not done yet. Typecase activation has never been run from a signed sandboxed build, so test it before you submit.
+7. **Check the remaining release gates** in each `Apps/<App>/RELEASE.md`. Hand walkthroughs, keyboard and VoiceOver use, and checking output in Acrobat are not done yet. Typecase session activation passed in a signed sandboxed build on 2026-12-08 (see below); reopening a folder from its saved bookmark after relaunch still needs one run by hand before pressing Release.
 8. **Archive and upload:** `python3 scripts/foundry.py archive <App> --team <TEAM>`, then open the archive in Xcode's Organizer and choose Distribute App > App Store Connect. Or run `python3 scripts/foundry.py export <App> --team <TEAM>` and upload the `.pkg` with Transporter.
 9. **Submit for Review** in App Store Connect, one app at a time. Answer review questions honestly. The listings make no court-rule, redaction, tax or licensing claims.
 
 ## Screenshots
 
-The app's built-in debug snapshot can't draw sidebars or PDF pages, so it is not good enough for the store. Capture the real window instead:
+Each app has `Apps/<App>/screenshots/1.png` (1440×900, synthetic data). To remake one:
 
-1. Build Debug and open the app with synthetic data, e.g. `FOUNDRY_DEMO_INPUT=<folder of synthetic PDFs> DerivedData/LegalBinder/Build/Products/Debug/LegalBinder.app/Contents/MacOS/LegalBinder`. Each app's `#if DEBUG` loader lists its variables (`FOUNDRY_DEMO_*`, `FOUNDRY_STORE_DIR`).
-2. Size the window to about 1440×900, then press ⌘⇧4, Space and click the window.
-3. Frame the capture: `swift scripts/compose_screenshot.swift capture.png Apps/<App>/screenshots/1.png` (2880×1800).
+1. Build Debug (`python3 scripts/foundry.py build <App>`) and run the binary with the demo variables plus `FOUNDRY_SNAPSHOT_DIR=<dir> FOUNDRY_WINDOW_SIZE=1180x700`. The Debug-only snapshot hook activates the window, captures it as the window server draws it (an app may capture its own windows without Screen Recording permission), writes `<window title>.png` and quits. Each app's `#if DEBUG` loader lists its `FOUNDRY_DEMO_*` variables; Billable also needs `FOUNDRY_STORE_DIR` pointing at a store with rates, or the invoice shows $0.00.
+2. Frame it: `swift scripts/compose_screenshot.swift <capture.png> Apps/<App>/screenshots/1.png 1440x900 "<caption>"`. The output is opaque RGB, as App Store Connect requires.
 
-Use synthetic data only. Never capture a real client's document. Set Billable's rates first, so the invoice doesn't show $0.00.
+Use synthetic data only. Never capture a real client's document.
+
+## Typecase activation check (before pressing Release)
+
+**Result, 2026-12-08:** passed. A signed, sandboxed Debug build (team 7MBXZKYSY4, `com.apple.security.app-sandbox` on) activated 4 of 4 font files for the login session and deactivated 4 of 4, exit 0. The fonts (copies of Arial, Didot, Futura and Georgia from `build/demo-inputs/typecase`) were placed inside the Debug app bundle and the app re-signed, because macOS blocks writing into the app's container. This covers session activation under the sandbox; it does not cover a folder chosen in the Open panel and reopened from its security-scoped bookmark after relaunch. Do that once by hand:
+
+Build a signed, sandboxed Debug copy:
+
+```bash
+cd Apps/Typecase && xcodebuild -project Typecase.xcodeproj -scheme Typecase -configuration Debug -destination generic/platform=macOS -derivedDataPath ../../DerivedData/Typecase-SignedDebug -allowProvisioningUpdates DEVELOPMENT_TEAM=7MBXZKYSY4 build
+```
+
+Open it, add a folder of fonts you own with the Add Fonts button (folder icon in the toolbar), quit, then run it again with `FOUNDRY_DEMO_ACTIVATE=1`. It activates every face from the bookmarked folder in a temporary project, prints each file's outcome, deactivates, and exits 0 only if every file activated.

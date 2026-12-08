@@ -131,3 +131,16 @@ func totalsDraft(_ discount: Discount?) throws -> InvoiceDraft {
         try InvoiceBuilder.build(entries: [a, other], request: request, rates: try Fixture.rates())
     }
 }
+
+// MARK: Unbilled estimate
+
+@Test func unbilledEstimateMatchesTheInvoiceSubtotal() throws {
+    // 10 entries of 101 minutes at $165: exact hours give $2,777.50, two-decimal line hours give $2,776.95.
+    let entries = try (0..<10).map { try Fixture.entry(project: "Audit", minutes: 101, row: $0 + 2) }
+    let request = InvoiceRequest(client: Fixture.northwind)
+    let rates = RateCard(defaultRate: 165)
+    let draft = try InvoiceBuilder.build(entries: entries, request: request, rates: rates)
+    #expect(InvoiceBuilder.estimatedSubtotal(entries, request: request, rates: rates) == draft.totals.subtotal)
+    #expect(draft.totals.subtotal == (try Fixture.decimal("2776.95")))
+    #expect(InvoiceBuilder.estimatedSubtotal([], request: request, rates: rates) == 0)
+}

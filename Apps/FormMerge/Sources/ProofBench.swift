@@ -1,3 +1,4 @@
+import FoundryCore
 import SwiftUI
 import PDFKit
 import FoundryMerge
@@ -64,7 +65,7 @@ struct ProofBench: View {
             if model.excludedRows.contains(model.previewRow) {
                 StatusLabel(text: "Excluded", kind: .neutral)
             } else if !model.previewIssues.isEmpty {
-                StatusLabel(text: "\(model.previewIssues.count) problem(s), shown blank", kind: .problem)
+                StatusLabel(text: "\(counted(model.previewIssues.count, "problem")), shown blank", kind: .problem)
                     .help(model.previewIssues.map(\.message).joined(separator: "\n"))
             } else {
                 StatusLabel(text: "Row ready", kind: .ready)

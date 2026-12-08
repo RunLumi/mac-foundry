@@ -16,4 +16,4 @@ Date: 2026-12-08 · Decider: founder · Status: accepted
 
 - Store listings can go up before buyers validate the offer. Reviews and refunds from a weak product are public and slow to recover from; the founder accepts that risk.
 - App Store review may reject apps that read as demos or betas (guideline 2.2) or are thin (4.2). Each listing describes only what the build does.
-- The seller name shown on the store is the developer team's legal entity. The only Mac App Store team on this Mac is 7MBXZKYSY4; the founder confirms it is the right seller before creating records.
+- The seller name shown on the store is the developer team's legal entity. The only Mac App Store team on this Mac is 7MBXZKYSY4 (CLOUDJET SOLUTIONS PTE. LTD.). The founder confirmed on 2026-12-08 that it is the seller for all five apps.
