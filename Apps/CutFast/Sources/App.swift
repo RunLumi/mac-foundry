@@ -371,7 +371,7 @@ enum VideoTrim {
         }
     }
 
-    var body: some Scene { WindowGroup { TrimDesk().frame(minWidth: 720, minHeight: 620) }.defaultSize(width: 900, height: 780) }
+    var body: some Scene { WindowGroup { TrimDesk().frame(minWidth: 720, minHeight: 620).foundryDebugHooks() }.defaultSize(width: 900, height: 780) }
 }
 struct TrimDesk: View {
     @State private var inspection = UtilityJob<MediaInfo>()

@@ -8,7 +8,7 @@ struct ReferenceApp: App {
     var body: some Scene {
         WindowGroup {
             Workspace()
-                .frame(minWidth: 640, minHeight: 420)
+                .frame(minWidth: 640, minHeight: 420).foundryDebugHooks()
         }
     }
 }

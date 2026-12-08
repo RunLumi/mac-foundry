@@ -3,7 +3,7 @@ import SafariServices
 import FoundryUI
 
 @main struct QuietWebApp: App {
-    var body: some Scene { WindowGroup { QuietDesk().frame(minWidth: 500, minHeight: 420) }.defaultSize(width: 580, height: 470) }
+    var body: some Scene { WindowGroup { QuietDesk().frame(minWidth: 500, minHeight: 420).foundryDebugHooks() }.defaultSize(width: 580, height: 470) }
 }
 struct QuietDesk: View {
     @State private var enabled: Bool?

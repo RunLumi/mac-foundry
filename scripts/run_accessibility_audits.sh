@@ -20,14 +20,14 @@ for app in "${APPS[@]}"; do
     *) demo=() ;;
   esac
   derived="$ROOT/DerivedData/$app-Audit"
-  (cd "$ROOT/Apps/$app" && env "${demo[@]}" TEST_RUNNER_FOUNDRY_STORE_DIR="$STORE/$app" \
+  (cd "$ROOT/Apps/$app" && env ${demo[@]+"${demo[@]}"} TEST_RUNNER_FOUNDRY_STORE_DIR="$STORE/$app" \
     xcodebuild test -project "$app.xcodeproj" -scheme "$app" -destination platform=macOS \
       -only-testing:"${app}UITests/AccessibilityAuditTests" -derivedDataPath "$derived" \
       -resultBundlePath "$OUT/$app.xcresult" -allowProvisioningUpdates \
       ${DEVELOPMENT_TEAM:+DEVELOPMENT_TEAM=$DEVELOPMENT_TEAM} ENABLE_APP_SANDBOX=NO CODE_SIGN_ENTITLEMENTS= \
       > "$OUT/$app.log" 2>&1) || status=1
   xcrun xcresulttool export attachments --path "$OUT/$app.xcresult" --output-path "$OUT/$app-att" >/dev/null 2>&1
-  python3 - "$OUT/$app-att" "$OUT" "$app" <<'PY'
+  [ -f "$OUT/$app-att/manifest.json" ] && python3 - "$OUT/$app-att" "$OUT" "$app" <<'PY'
 import json, os, shutil, sys
 att, out, app = sys.argv[1:]
 for t in json.load(open(os.path.join(att, "manifest.json"))):

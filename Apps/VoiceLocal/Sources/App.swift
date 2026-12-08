@@ -7,7 +7,7 @@ import FoundryCore
 import FoundryUI
 
 @main struct VoiceLocalApp: App {
-    var body: some Scene { WindowGroup { TranscriptDesk().frame(minWidth: 700, minHeight: 480) }.defaultSize(width: 900, height: 620) }
+    var body: some Scene { WindowGroup { TranscriptDesk().frame(minWidth: 700, minHeight: 480).foundryDebugHooks() }.defaultSize(width: 900, height: 620) }
 }
 struct TranscriptDesk: View {
     @State private var model = TranscriptSession()

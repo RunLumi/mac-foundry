@@ -65,7 +65,7 @@ private enum ImageBudget {
 }
 @main struct ShareReadyApp: App {
     var body: some Scene {
-        WindowGroup { ShareReadyWorkspace() }
+        WindowGroup { ShareReadyWorkspace().foundryDebugHooks() }
             .defaultSize(width: 880, height: 620)
     }
 }

@@ -150,7 +150,7 @@ private enum WindowAccess {
     }
 }
 @main struct WorkspaceFlowApp: App {
-    var body: some Scene { WindowGroup { LayoutDesk().frame(minWidth: 720, minHeight: 500) }.defaultSize(width: 940, height: 630) }
+    var body: some Scene { WindowGroup { LayoutDesk().frame(minWidth: 720, minHeight: 500).foundryDebugHooks() }.defaultSize(width: 940, height: 630) }
 }
 struct LayoutDesk: View {
     @State private var capture = UtilityJob<LayoutSnapshot>()

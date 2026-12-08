@@ -4,7 +4,7 @@ import FoundryUI
 import FoundryDocuments
 
 @main struct PrintPreflightApp: App {
-    var body: some Scene { WindowGroup { PreflightWorkspace().frame(minWidth: 760, minHeight: 500) } }
+    var body: some Scene { WindowGroup { PreflightWorkspace().frame(minWidth: 760, minHeight: 500).foundryDebugHooks() } }
 }
 
 struct PreflightWorkspace: View {
