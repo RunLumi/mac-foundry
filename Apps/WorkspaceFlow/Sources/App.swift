@@ -209,10 +209,10 @@ struct LayoutDesk: View {
                 }.disabled(current == nil || capture.busy || restore.busy)
                 Button("Clear") { imported = nil; capture.reset(); restore.reset() }.disabled(capture.busy || restore.busy)
                 Spacer()
-                if imported != nil { Text("Imported layout").foregroundStyle(.secondary) }
+                if imported != nil { Text("Imported layout").foregroundStyle(.foundrySecondary) }
             }
             if let snapshot = current {
-                Text(snapshot.scope).foregroundStyle(.secondary)
+                Text(snapshot.scope).foregroundStyle(.foundrySecondary)
                 Table(snapshot.windows) {
                     TableColumn("Application") { w in Text(w.app.name) }
                     TableColumn("Window") { w in Text(w.title).lineLimit(1) }
@@ -223,7 +223,7 @@ struct LayoutDesk: View {
             if let reports = restore.result {
                 Text("Restore outcomes").font(.headline)
                 List(reports) { report in
-                    VStack(alignment: .leading) { Text(report.label); Text(report.outcome).font(.caption).foregroundStyle(.secondary) }
+                    VStack(alignment: .leading) { Text(report.label); Text(report.outcome).font(.caption).foregroundStyle(.foundrySecondary) }
                 }.frame(minHeight: 100, maxHeight: 170)
             }
             UtilityJobStatus(capture)

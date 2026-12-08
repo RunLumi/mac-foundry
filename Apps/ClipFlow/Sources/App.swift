@@ -272,7 +272,7 @@ struct ClipDesk: View {
                                 if clip.pinned { Image(systemName: "pin.fill").accessibilityLabel("Pinned") }
                                 Text(clip.text).lineLimit(2)
                             }
-                            Text(clip.date, style: .time).font(.caption).foregroundStyle(.secondary)
+                            Text(clip.date, style: .time).font(.caption).foregroundStyle(.foundrySecondary)
                         }
                         .padding(.vertical, 4)
                         .tag(clip.id)
@@ -304,7 +304,7 @@ struct ClipDesk: View {
             }
             HStack {
                 Text("\(history.clips.count) of 100 items · \(history.status)")
-                    .font(.callout).foregroundStyle(.secondary)
+                    .font(.callout).foregroundStyle(.foundrySecondary)
                 Spacer()
                 Button("Find") { searchFocused = true }
                     .keyboardShortcut("f", modifiers: .command)
@@ -330,14 +330,14 @@ struct ClipMenuBarView: View {
             HStack {
                 Text("Clipboard index").font(.headline)
                 Spacer()
-                Text("\(history.clips.count) of 100").font(.caption).monospacedDigit().foregroundStyle(.secondary)
+                Text("\(history.clips.count) of 100").font(.caption).monospacedDigit().foregroundStyle(.foundrySecondary)
             }
 
             Toggle("Capture for 15 min", isOn: captureBinding)
                 .toggleStyle(.switch)
             Text(history.status)
                 .font(.callout)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.foundrySecondary)
                 .fixedSize(horizontal: false, vertical: true)
 
             TextField("Search history", text: $history.query).accessibilityLabel("Search history")
@@ -353,7 +353,7 @@ struct ClipMenuBarView: View {
                     HStack(spacing: 8) {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(clip.text).lineLimit(2)
-                            Text(clip.date, style: .time).font(.caption2).foregroundStyle(.secondary)
+                            Text(clip.date, style: .time).font(.caption2).foregroundStyle(.foundrySecondary)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
 

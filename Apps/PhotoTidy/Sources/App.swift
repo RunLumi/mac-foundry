@@ -38,7 +38,7 @@ struct DuplicateDesk: View {
                         List(groups, selection: $selection) { group in
                             VStack(alignment: .leading) {
                                 Text("\(group.files.count) matching files").font(.headline)
-                                Text(group.duplicateBytes, format: .byteCount(style: .file)).foregroundStyle(.secondary)
+                                Text(group.duplicateBytes, format: .byteCount(style: .file)).foregroundStyle(.foundrySecondary)
                             }.tag(group.id)
                         }.frame(minWidth: 230)
                         if let group = groups.first(where: { $0.id == selection }) {
@@ -47,7 +47,7 @@ struct DuplicateDesk: View {
                                 List(group.files) { file in
                                     VStack(alignment: .leading, spacing: 5) {
                                         Text(file.url.lastPathComponent).fontWeight(.medium)
-                                        Text(file.url.path).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                                        Text(file.url.path).font(.caption).foregroundStyle(.foundrySecondary).textSelection(.enabled)
                                         HStack {
                                             Button("Reveal in Finder") { UtilityPicker.reveal(file.url) }
                                             Spacer(minLength: 8)
@@ -71,12 +71,12 @@ struct DuplicateDesk: View {
                         } else { WorkspaceEmptyState("Select a match group", systemImage: "photo.on.rectangle.angled") }
                     }
                     Text("Estimated redundant logical bytes: \(groups.reduce(Int64(0)) { $0 + $1.duplicateBytes }.formatted(.byteCount(style: .file)))")
-                        .font(.callout).foregroundStyle(.secondary)
+                        .font(.callout).foregroundStyle(.foundrySecondary)
                 }
             } else { WorkspaceEmptyState("Your images stay yours", systemImage: "photo.on.rectangle.angled", detail: "Select a folder. Review matches before making any changes in Finder.") }
             if let result = cleanupJob.result {
                 Text("\(result.fileName) moved to Finder Trash. Restore it there before emptying the Trash.")
-                    .font(.callout).foregroundStyle(.secondary)
+                    .font(.callout).foregroundStyle(.foundrySecondary)
             }
             UtilityJobStatus(job)
             if cleanupJob.busy || !cleanupJob.status.isEmpty || cleanupJob.error != nil {
@@ -148,12 +148,12 @@ struct SimilarDesk: View {
             ProductNotice("Visual similarity is a heuristic, not proof of duplicates. Different images can match. Review both photos; nothing is deleted.")
             if let scan = job.result {
                 Text("\(scan.examined) examined · \(scan.skipped) skipped · \(scan.pairs.count) candidate pairs\(scan.truncated ? " · more matches omitted" : "")")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.foundrySecondary)
                 HSplitView {
                     List(scan.pairs, selection: $selected) { pair in
                         VStack(alignment: .leading) {
                             Text(pair.first.file.url.lastPathComponent).lineLimit(1)
-                            Text(pair.second.file.url.lastPathComponent).lineLimit(1).foregroundStyle(.secondary)
+                            Text(pair.second.file.url.lastPathComponent).lineLimit(1).foregroundStyle(.foundrySecondary)
                             Text("Fingerprint distance: \(pair.distance)").font(.caption)
                         }.tag(pair.id)
                     }.frame(minWidth: 230)
@@ -174,7 +174,7 @@ struct SimilarDesk: View {
                     .accessibilityLabel(photo.file.url.lastPathComponent)
             }
             Text(photo.file.url.lastPathComponent).lineLimit(2).textSelection(.enabled)
-            Text(photo.file.bytes, format: .byteCount(style: .file)).foregroundStyle(.secondary)
+            Text(photo.file.bytes, format: .byteCount(style: .file)).foregroundStyle(.foundrySecondary)
             Button("Reveal in Finder") { UtilityPicker.reveal(photo.file.url) }
         }.frame(maxWidth: .infinity, alignment: .leading)
     }

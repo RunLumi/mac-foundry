@@ -249,7 +249,7 @@ struct ScribeWorkspace: View {
             Toggle("I have permission from all participants to record or process this audio.", isOn: $model.consent)
                 .disabled(model.busy)
             Text("App-created audio stays in local app storage until deleted. Closing the window keeps this session. After quitting, a pending recording can be recovered; transcript and draft text are not saved. Imported audio is never deleted.")
-                .font(.callout).foregroundStyle(.secondary)
+                .font(.callout).foregroundStyle(.foundrySecondary)
             HStack {
                 if model.recording { Button("Stop recording", systemImage: "stop.circle.fill") { model.stopRecording() } }
                 else { Button("Record microphone", systemImage: "mic") { Task { await model.beginRecording() } }.disabled(!model.consent || model.busy || model.hasRecording || !model.canRecord) }
@@ -260,7 +260,7 @@ struct ScribeWorkspace: View {
                 if model.busy { ProgressView().controlSize(.small) }
                 Button("Delete local recording") { model.removeRecording() }.disabled(model.busy || !model.hasRecording)
             }
-            Text(model.status).font(.callout).foregroundStyle(.secondary)
+            Text(model.status).font(.callout).foregroundStyle(.foundrySecondary)
             HSplitView {
                 VStack(alignment: .leading) {
                     Text("Transcript").font(.headline)

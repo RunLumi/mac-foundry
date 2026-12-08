@@ -30,7 +30,7 @@ struct PreflightWorkspace: View {
             ProductNotice("Local PDF geometry preview. This does not certify print readiness.")
             HStack {
                 Button("Choose PDFs or folders", systemImage: "folder") { importing = true }.disabled(busy)
-                Text("\(files.count) selected").foregroundStyle(.secondary)
+                Text("\(files.count) selected").foregroundStyle(.foundrySecondary)
                 Spacer()
                 Text("Minimum bleed")
                 TextField("mm", value: $bleed, format: .number).frame(width: 65).disabled(busy)
@@ -45,7 +45,7 @@ struct PreflightWorkspace: View {
                 TextField("Width", value: $targetWidth, format: .number).frame(width: 72).accessibilityLabel("Target trim width in millimetres")
                 Text("×")
                 TextField("Height", value: $targetHeight, format: .number).frame(width: 72).accessibilityLabel("Target trim height in millimetres")
-                Text("mm • 0 × 0 = any").foregroundStyle(.secondary)
+                Text("mm • 0 × 0 = any").foregroundStyle(.foundrySecondary)
                 Spacer()
                 Toggle("Hide informational results", isOn: $warningsOnly)
             }.disabled(busy)
@@ -62,13 +62,13 @@ struct PreflightWorkspace: View {
                             .frame(width: 80, alignment: .leading)
                         VStack(alignment: .leading) {
                             Text(finding.file + (finding.page.map { " • Page \($0)" } ?? "")).font(.headline)
-                            Text(finding.message).foregroundStyle(.secondary)
+                            Text(finding.message).foregroundStyle(.foundrySecondary)
                         }
                     }
                 }
             }
             HStack {
-                Text("\(findings.filter { $0.level == .warning }.count) warnings • untested checks require review").foregroundStyle(.secondary)
+                Text("\(findings.filter { $0.level == .warning }.count) warnings • untested checks require review").foregroundStyle(.foundrySecondary)
                 Spacer()
                 Button("Export review PDF", systemImage: "square.and.arrow.up") { makeReport() }
                     .disabled(findings.isEmpty || busy)
