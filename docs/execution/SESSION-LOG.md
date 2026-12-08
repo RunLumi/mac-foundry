@@ -224,6 +224,30 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Apple Ads state: no access token/account ID was found in the shell environment, checked project files or login Keychain. The local fetch script requires APPLE_ADS_ACCESS_TOKEN and APPLE_ADS_ACCOUNT_ID. No search popularity data was requested and no keywords were guessed.
 - Next action: founder may authorize a dedicated read-only Apple Ads API setup or provide the token through a local secret environment; do not paste credentials into chat. Leave keyword metadata blank until measured data is available.
 
+### 2026-12-08 10:43 +07:00 — MAS-PORTFOLIO-02 / live listing URLs, shared fix, unsigned builds
+- Agent / owner: Codex lead. Existing dirty app/project/release edits were preserved.
+- Starting ref: `codex/portfolio-execution-checkpoint` at `d2e9e9e6da71d43f2cc0e38e5e94d39b38055ea4`; App Store Connect key in ignored `key-backup/` was used for read-only account checks.
+- Completed: verified cjs.vn `main` and `origin/main` both at `b2fffb04ad4f4b56c083c3d3ba953cb1375553fc`; `/mac-app-privacy` and `/mac-app-support` return HTTP 200. App Store Connect readback confirms all 15 Mac Foundry records point to those live pages. Downloaded current profiles for all 15 bundle IDs into ignored `key-backup/profiles-current/`; every CMS signature, bundle ID, team ID, expiration, and embedded Mac App Distribution certificate matched. All 15 installed Xcode profiles were byte-identical.
+- Source fix: `UtilityFiles.exactImageDuplicates` relied on filename UTI conformance, which returned false for `public.png` on this host. It now uses ImageIO source content; the test now creates valid synthetic PNGs and checks duplicate-byte accounting against the PNG size.
+- Actual validation: shared `swift test --disable-sandbox --manifest-cache=local --scratch-path /private/tmp/mac-foundry-swift-test-phototidy-20261208` passed 17 tests. All 15 `python3 scripts/foundry.py build <App>` unsigned Debug builds passed on macOS 27.2.1 arm64 / Xcode 27.2 (27B52) / Swift 6.4.2. Each `Apps/<App>/RELEASE-EVIDENCE.md` records project, executable, and app-tree SHA-256 values.
+- App Store Connect readback: all 15 versions remain `0.1.0` / `PREPARE_FOR_SUBMISSION` with no build attached. Primary categories are present, ratings are `FOUR_PLUS` on all 15, and keywords/promotional text are empty on all 15. Privacy/support URLs match the live routes. No store write, upload, or submission was made.
+- Signing state: prior synthetic installer package verification remains in the earlier 00:55 entry. Current `security find-identity -v -p codesigning` returned 0 valid identities; do not treat the old package result as current app-signing readiness. No app was signed.
+- Status changes: `PT-CORE-02` records the ImageIO source check and focused fix; MAS signing is partial pending a currently discoverable signing identity. G01–G15 remain unknown for all apps; portfolio release readiness remains 0/10.
+- Open blockers: signed runtime and app-specific QA; visual/accessibility/domain gates; pricing decision; App Privacy declarations; authentic store screenshots and review notes; measured keywords require Apple Ads access. Reference remains documented as an internal smoke-test app.
+- Next executable action: restore/confirm the existing Mac App Distribution and Mac Installer Distribution private-key identities in Keychain, verify identity enumeration, and only then prepare an exact signed candidate after that app's hard gates pass. Use a disposable QA account/Mac for native UI and privacy checks.
+- Alternate unblocked action: finish the already verified App Store URL/API metadata record and obtain the founder's pricing decision plus Apple Ads read-only access; leave keyword fields empty until measured.
+- Handoff / rollback: current profile backups and generated builds are ignored or under `DerivedData`; no credentials were staged. Existing dirty `project.yml`, `RELEASE.md`, `docs/RELEASE.md`, and unrelated test work remain untouched. No App Store submissions occurred.
+
+### 2026-12-08 10:53 +07 — MAS-PORTFOLIO-02 / final exact-source rerun
+- Agent / owner: Codex lead.
+- Objective: verify the final PhotoTidy image classifier and the exact current worktree after adding a corrupt-image regression fixture.
+- Completed: the fixture now contains two identical valid PNGs, one distinct valid PNG, a corrupt `.png`, and a symlink. ImageIO content validation groups only the identical files; duplicate-byte accounting uses their actual data length.
+- Actual validation: with `CLANG_MODULE_CACHE_PATH=/private/tmp/mac-foundry-test-clang-cache-20261208` and `SWIFTPM_MODULECACHE_OVERRIDE=/private/tmp/mac-foundry-test-swiftpm-cache-20261208`, `swift test --disable-sandbox --manifest-cache=local --scratch-path /private/tmp/mac-foundry-swift-test-final-20261208` passed 17 tests. All 15 unsigned Debug targets were rebuilt from the final worktree and passed; hashes were refreshed in the 15 app `RELEASE-EVIDENCE.md` files.
+- Failures and recovery: plain `python3 scripts/foundry.py test` and sandboxed Xcode builds could not write the configured user cache symlinks. The first duplicate-image fixture also used invalid 3-byte PNG data and failed UTI conformance on this host. Tests used isolated writable caches; the implementation and fixture now validate through ImageIO. Final app builds ran with access to the existing local package/compiler caches and remained unsigned.
+- Limits / status: no app was signed, launched, uploaded, or submitted. G01–G15 remain unknown. The login-keychain search still reports 0 valid signing identities.
+- Next executable action: resolve usable signing-identity access and run exact signed sandbox/runtime checks on an approved disposable QA account; do not upload while any applicable hard gate is unknown.
+- Handoff: ignored profile/build artifacts remain under `key-backup/` and `DerivedData/`; preserve the pre-existing dirty release/project edits.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome

@@ -31,3 +31,11 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - Product: com.runlumi.shareready version 0.1.0 (1); executable SHA-256 ca0d004b13c00a6b6f436573d0869028942dbe9789a7b6adaa678a99d6b63e03; app bundle tree SHA-256 f42b048ba2c5ba2e9815e1b3205f47bb54e64c4c25b5e68a06967e7dac204a8f.
 - Shared tests: python3 scripts/foundry.py test passed 17 tests on this worktree. No app-specific XCTest or UI test was run in this checkpoint.
 - Limits: unsigned compile evidence only. No signed app launch, installer package verification, runtime/UI/accessibility/privacy/performance/domain review or App Store upload. G01-G15 remain unknown; release remains blocked.
+
+### Local unsigned Debug build evidence — 2026-12-08 (current shared worktree)
+- Build inputs: starting HEAD `d2e9e9e6da71d43f2cc0e38e5e94d39b38055ea4`; `project.yml` SHA-256 `d6db973b3962ea81439d110636bccb6a33ff01d9897ba4fd1dc9626aefde3f88`; shared `Sources/FoundryCore/UtilityFiles.swift` SHA-256 `4d1ecf861f22f0b83b470b7926749dc1e5740e90414c6f66361316846018fcba`. Shared test source SHA-256 `f8fff6651fa6494cdf621152b674d5a8bf434883bfab579ee3608d0e014fe74b`.
+- Environment: macOS 27.2.1, arm64, Xcode 27.2 (27B52), Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1).
+- Command: `python3 scripts/foundry.py build ShareReady` (XcodeGen, Debug, `CODE_SIGNING_ALLOWED=NO`). Result: **PASS**.
+- Product: `com.runlumi.shareready` version `0.1.0 (1)`; executable SHA-256 `ca0d004b13c00a6b6f436573d0869028942dbe9789a7b6adaa678a99d6b63e03`; app-tree SHA-256 `73fd1488dd8a72edfe1e1f3f31416f64754ba0e7c2567a34dd5270b124ad9ef1`.
+- Shared suite: 17/17 tests passed on this worktree, including valid PNG duplicates and corrupt `.png` rejection; exact cache and scratch-path command is recorded in `docs/execution/SESSION-LOG.md`.
+- Limits: unsigned compile and shared tests only. No launch/runtime, signed sandbox/network, accessibility, performance, domain review, screenshots, clean-Mac check, or App Store upload. G01–G15 remain unknown; release remains blocked.

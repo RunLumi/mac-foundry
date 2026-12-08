@@ -44,3 +44,11 @@ BLOCKED pending applicable evidence. Do not store customer data here.
 - Shared tests: python3 scripts/foundry.py test passed 17 tests on this worktree. No app-specific XCTest or UI test was run in this checkpoint.
 - Limits: unsigned compile evidence only. No signed app launch, installer package verification, runtime/UI/accessibility/privacy/performance/domain review or App Store upload. G01-G15 remain unknown; release remains blocked.
 - Distribution: internal smoke target only; not a public App Store listing candidate.
+
+### Local unsigned Debug build evidence — 2026-12-08 (current shared worktree)
+- Build inputs: starting HEAD `d2e9e9e6da71d43f2cc0e38e5e94d39b38055ea4`; `project.yml` SHA-256 `a2d50b0596ce254ecec2489cf12c731680c24b513ba48f6df4c6f880da20b34a`; shared `Sources/FoundryCore/UtilityFiles.swift` SHA-256 `4d1ecf861f22f0b83b470b7926749dc1e5740e90414c6f66361316846018fcba`. Shared test source SHA-256 `f8fff6651fa6494cdf621152b674d5a8bf434883bfab579ee3608d0e014fe74b`.
+- Environment: macOS 27.2.1, arm64, Xcode 27.2 (27B52), Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1).
+- Command: `python3 scripts/foundry.py build Reference` (XcodeGen, Debug, `CODE_SIGNING_ALLOWED=NO`). Result: **PASS**.
+- Product: `com.runlumi.macfoundry.reference` version `0.1.0 (1)`; executable SHA-256 `ab69f83487d55ba7d044b5698d729fa40c5445ce491237bcecfdf8524f634f64`; app-tree SHA-256 `ec264926e37bf7a4ca6fc9e067efd40fe0e59d218176de0f9469cd0f17cfc347`.
+- Shared suite: 17/17 tests passed on this worktree, including valid PNG duplicates and corrupt `.png` rejection; exact cache and scratch-path command is recorded in `docs/execution/SESSION-LOG.md`.
+- Limits: unsigned compile and shared tests only. No launch/runtime, signed sandbox/network, accessibility, performance, domain review, screenshots, clean-Mac check, or App Store upload. G01–G15 remain unknown; release remains blocked.
