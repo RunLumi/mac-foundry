@@ -11,6 +11,16 @@ Read [strategy/STRATEGY.md](strategy/STRATEGY.md) and [strategy/README.md](strat
 - Agents prepare research, demos and drafts. Only the founder sends offers, quotes a price to a named person, spends ad budget or takes payment.
 - After editing the ledgers, run `python3 scripts/strategy.py ledger --write` and `python3 -m unittest discover -s strategy/tests`.
 
+## Quality bar: insanely great, no compromise
+
+Every Mac Foundry app is held to the bar Steve Jobs set: insanely great. Good enough is a defect. If a detail is wrong, it is not done, however small: a misaligned baseline, a truncated label, an unclear error, a sluggish click, a missing keyboard path, a state nobody designed, an untested branch.
+
+- **100% unit test coverage is the target for every app and shared module.** Every engine, model, parser, formatter, state transition and error path has a unit test, using synthetic fixtures. Measure with `swift test --enable-code-coverage` and Xcode coverage for app targets, and report the actual numbers. A PR never lowers coverage. Code that genuinely cannot be unit tested (SwiftUI view bodies, AppKit glue) moves its logic into a testable type and keeps the remainder thin, covered by XCUITest. Name any uncovered line and the reason; never hide it with exclusions.
+- **Tests prove behaviour, not lines.** Assert outcomes, edge cases, cancellation, bounded memory and failure recovery. A test that only executes code is not coverage.
+- **Every detail is designed.** Empty, busy, partial, error, success, dark, light, Increase Contrast, small-window and keyboard-only states each get the same care as the happy path ([DESIGN.md](DESIGN.md)). Measure contrast; do not eyeball it.
+- **Ship nothing you would not show on stage.** Before calling work done, review the real build, not the code: capture screenshots, use it with the keyboard and VoiceOver, and fix what is off. If it is not right, say so and keep going.
+- **Bar, not a claim.** Do not report 100% coverage, "perfect" or release-ready without measured evidence. Name what is below the bar and what remains unverified. Honest gaps beat polished fiction.
+
 ## Engineering contract
 
 Outcome: independently profitable, trustworthy native professional tools. First prove a buyer's painful job, then ship the narrowest reliable solution.
@@ -25,7 +35,7 @@ Outcome: independently profitable, trustworthy native professional tools. First 
 - Each app has independent bundle ID, SKU, versions, permissions and distribution. Do not release, sign with production credentials or submit to stores without authorization.
 - Read docs/research/MAC-APP-EXCELLENCE-2026-12-06.md for evidence and docs/EXCELLENCE-ROADMAP.md for priorities. Keep the skill gradient, recoverability, explicit data lifecycle, and independent artifact checks central. Share engines, not generic product experiences.
 - Apply docs/RELEASE-GATES.md and record exact-build evidence in each app's RELEASE-EVIDENCE.md. Unknown applicable hard gates block release; a successful CI build alone does not pass them. Do not mark any gate passed without evidence.
-- Run swift test and the app build. Report actual results and missing checks; do not call scaffolding production-ready.
+- Run swift test (with coverage) and the app build. Report actual results, coverage and missing checks; do not call scaffolding production-ready.
 - Prefer small PRs with real tests, benchmark evidence and clear rollback. No placeholder features marketed as working.
 
 ## Long-horizon lifetime utility completion
