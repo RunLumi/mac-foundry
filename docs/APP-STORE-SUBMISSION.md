@@ -44,7 +44,7 @@ Use synthetic data only. Never capture a real client's document.
 Build a signed, sandboxed Debug copy:
 
 ```bash
-cd Apps/Typecase && xcodebuild -project Typecase.xcodeproj -scheme Typecase -configuration Debug -destination generic/platform=macOS -derivedDataPath ../../DerivedData/Typecase-SignedDebug -allowProvisioningUpdates DEVELOPMENT_TEAM=7MBXZKYSY4 build
+cd Apps/Typecase && xcodebuild -project Typecase.xcodeproj -scheme Typecase -configuration Debug -destination generic/platform=macOS -derivedDataPath /Volumes/SSD/mac-foundry-build/Typecase-SignedDebug -allowProvisioningUpdates DEVELOPMENT_TEAM=7MBXZKYSY4 build
 ```
 
 Open it, add a folder of fonts you own with the Add Fonts button (folder icon in the toolbar), quit, then run it again with `FOUNDRY_DEMO_ACTIVATE=1`. It activates every face from the bookmarked folder in a temporary project, prints each file's outcome, deactivates, and exits 0 only if every file activated.

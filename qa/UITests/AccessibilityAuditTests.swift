@@ -24,7 +24,9 @@ final class AccessibilityAuditTests: XCTestCase {
         if !demo, let store = env["FOUNDRY_STORE_DIR"] {
             app.launchEnvironment["FOUNDRY_STORE_DIR"] = store + "-empty-" + UUID().uuidString
         }
-        if dark { app.launchEnvironment["FOUNDRY_APPEARANCE"] = "dark" }  // Debug hook in FoundryUI.DebugSnapshot
+        // Force the appearance either way (Debug hook in FoundryUI.DebugSnapshot): otherwise the "light" runs
+        // follow the Mac's system appearance and may silently render dark.
+        app.launchEnvironment["FOUNDRY_APPEARANCE"] = dark ? "dark" : "light"
         // Ignore saved window state: an app last quit with no window open would otherwise relaunch with none,
         // and the audit would depend on whatever an earlier run left behind.
         app.launchArguments += ["-ApplePersistenceIgnoreState", "YES"]
