@@ -4,6 +4,10 @@
 # Usage: DEVELOPMENT_TEAM=<team> scripts/measure_coverage.sh <out dir> [App ...]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# Build products go on the external SSD, not the internal disk (AGENTS.md). Override with FOUNDRY_BUILD_ROOT.
+BUILD_ROOT=${FOUNDRY_BUILD_ROOT:-/Volumes/SSD/mac-foundry-build}
+[ -d "$(dirname "$BUILD_ROOT")" ] || { echo "Build volume $(dirname "$BUILD_ROOT") is not mounted; set FOUNDRY_BUILD_ROOT." >&2; exit 2; }
+mkdir -p "$BUILD_ROOT"
 OUT="${1:?usage: measure_coverage.sh <out dir> [App ...]}"; shift || true
 mkdir -p "$OUT"
 TSV="$OUT/coverage.tsv"
@@ -37,7 +41,7 @@ if [ ${#apps[@]} -eq 0 ]; then
     for f in "$ROOT"/Apps/*/project.yml; do grep -q "bundle.unit-test" "$f" && apps+=("$(basename "$(dirname "$f")")"); done
 fi
 for app in "${apps[@]}"; do
-    dir="$ROOT/Apps/$app"; dd="$ROOT/DerivedData/$app-Coverage"; xcr="$OUT/$app.xcresult"
+    dir="$ROOT/Apps/$app"; dd="$BUILD_ROOT/$app-Coverage"; xcr="$OUT/$app.xcresult"
     rm -rf "$xcr"
     ( cd "$dir" && xcodebuild test -project "$app.xcodeproj" -scheme "$app" -destination platform=macOS \
         -only-testing:"${app}Tests" -enableCodeCoverage YES -derivedDataPath "$dd" -resultBundlePath "$xcr" \

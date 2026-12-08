@@ -4,6 +4,10 @@
 # usage: scripts/run_accessibility_audits.sh <output dir> [App ...]   (default: the five store apps)
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd -P)
+# Build products go on the external SSD, not the internal disk (AGENTS.md). Override with FOUNDRY_BUILD_ROOT.
+BUILD_ROOT=${FOUNDRY_BUILD_ROOT:-/Volumes/SSD/mac-foundry-build}
+[ -d "$(dirname "$BUILD_ROOT")" ] || { echo "Build volume $(dirname "$BUILD_ROOT") is not mounted; set FOUNDRY_BUILD_ROOT." >&2; exit 2; }
+mkdir -p "$BUILD_ROOT"
 OUT=${1:?output directory}; shift
 APPS=("$@"); [ ${#APPS[@]} -eq 0 ] && APPS=(LegalBinder Redline FormMerge Billable Typecase)
 D="$ROOT/build/demo-inputs"
@@ -19,7 +23,7 @@ for app in "${APPS[@]}"; do
     Typecase) demo=(TEST_RUNNER_FOUNDRY_DEMO_INPUT="$D/typecase") ;;
     *) demo=() ;;
   esac
-  derived="$ROOT/DerivedData/$app-Audit"
+  derived="$BUILD_ROOT/$app-Audit"
   (cd "$ROOT/Apps/$app" && env ${demo[@]+"${demo[@]}"} TEST_RUNNER_FOUNDRY_STORE_DIR="$STORE/$app" \
     xcodebuild test -project "$app.xcodeproj" -scheme "$app" -destination platform=macOS \
       -only-testing:"${app}UITests/AccessibilityAuditTests" -derivedDataPath "$derived" \
