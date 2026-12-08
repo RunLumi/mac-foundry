@@ -801,3 +801,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - PR #13's hosted check annotations say its smoke, ledger and evidence-validator jobs were not started because Actions budget was exhausted; Native UI and Maestro were skipped. Local results do not substitute for hosted CI, but the latest exact branch has local package, app-build and overlay compilation evidence.
 - No production signing, App Store Connect mutation, upload, submission or app release occurred. The shared checkout remains untouched.
 - Next: push the latest-main merge to the existing PR, inspect new CI/mergeability, mark it ready for review, merge with the exact head, then fetch and check out main in this isolated clone.
+
+### 2026-12-08 17:15 +07:00 — Merge PR #5 and check out main
+- Marked the existing draft PR #5 ready and merged exact head `2325b169804707a3516f67e04b81b7c0cfa26e80` using GitHub's merge API. The returned merge commit is `f0ae5483eb5c2357847db4250dd796b06cd2a183`. The PR is closed/merged.
+- Before merge, GitHub reported smoke, ledger and evidence-validator failed before starting because the Actions budget blocked them; Native UI and Maestro were skipped. Local package/app builds passed; hosted code assertions did not run.
+- Fetched latest main, created local tracking branch `main`, and ran `git pull --ff-only origin main` (already up to date). Local `main` is clean and equals `origin/main` at `f0ae548`. The shared dirty checkout on `codex/portfolio-execution-checkpoint` was not changed.
+- This task performed no production signing, ASC mutation, upload or App Review submission. Main's merged PR #13 reports prior uploads; no live ASC readback was made here, so current store status remains unknown.
+- Next: continue the ten-app acceptance work on main; native UI, accessibility, demand and release gates remain open.
