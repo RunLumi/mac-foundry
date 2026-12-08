@@ -302,6 +302,14 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Next executable action: complete truthful App Privacy responses for all records via the built-in browser UI when interaction is available; obtain a deliberate WorkspaceFlow App Store architecture decision or Apple confirmation; continue per-app QA and do not submit additional versions while hard gates remain unknown.
 - Handoff: branch `codex/portfolio-execution-checkpoint` now tracks origin at `f9e4505e95e2861071acc0643412ff3565c4fccd`. Preserve the remaining unstaged user WIP. Signing credentials remain ignored and owner-only.
 
+### 2026-12-08 21:37 +07:00 — STORE-PRIVACY-01 / prepare candidate App Privacy responses
+- Agent / owner: Codex lead.
+- Objective: prepare an evidence-bound draft for the required App Store Connect privacy questionnaire without publishing declarations.
+- Evidence: parsed all 16 `PrivacyInfo.xcprivacy` manifests for 15 apps and QuietWeb's extension. All set tracking false and list zero collected data types, tracking domains, and required-reason API categories. The root `Package.swift` contains no external package dependencies. Static Swift-source scans found no common `URLSession`, `URLRequest`, `NWConnection`, analytics, or crash-reporting client symbols and no app network client/server entitlements.
+- Draft: added [APP-PRIVACY-DRAFT.md](APP-PRIVACY-DRAFT.md), which proposes “No, we do not collect data from this app” for each record only as an owner-review candidate, with runtime and partner-review limitations. Apple's documented questionnaire flow is in App Store Connect; no documented privacy-questionnaire API endpoint was found in the current API reference.
+- Limits: static manifests/source scans do not prove signed-runtime egress behavior or all SDK/vendor practices. No App Store Connect privacy response was changed or published. The in-app browser can be opened but this session exposes no click/fill control; the current AGENTS contract prohibits TinyFish.
+- Next executable action: owner confirms every app and partner's data flow, then complete the App Privacy UI responses through the built-in browser and read them back; keep G10 and Store gates unknown until exact-build network/privacy checks pass.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome
