@@ -34,6 +34,20 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  FormMergeTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: FormMerge
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.formmerge.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/FormMerge.app/Contents/MacOS/FormMerge"
+        BUNDLE_LOADER: "$(TEST_HOST)"
   FormMergeUITests:
     type: bundle.ui-testing
     platform: macOS
@@ -55,4 +69,5 @@ schemes:
         FormMerge: all
     test:
       targets:
+        - FormMergeTests
         - FormMergeUITests

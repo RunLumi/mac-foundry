@@ -68,14 +68,13 @@ struct CaseDesk: View {
         .toolbar { toolbar }
         .focusedSceneValue(\.addExhibits) { importing = true }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.pdf], allowsMultipleSelection: true) { result in
-            do { model.add(try result.get()) } catch { model.error = error.localizedDescription }
+            model.importFinished(result)
         }
         .fileExporter(isPresented: $model.exporting, document: model.output, contentType: .pdf,
                       defaultFilename: "\(model.prefix) Exhibit Binder - UNREDACTED") { result in
-            if case .failure(let failure) = result { model.error = failure.localizedDescription }
-            model.invalidateOutput()
+            model.exportFinished(result)
         }
-        .alert("Legal Binder", isPresented: Binding(get: { model.error != nil }, set: { if !$0 { model.error = nil } })) {
+        .alert("Legal Binder", isPresented: $model.errorShown) {
             Button("OK") { model.error = nil }
         } message: { Text(model.error ?? "") }
         #if DEBUG
@@ -87,12 +86,8 @@ struct CaseDesk: View {
     /// `FOUNDRY_DEMO_INPUT=<folder of PDFs>` loads and scans the synthetic demo set (Debug builds only).
     private func loadDemoIfRequested() {
         DebugSnapshot.scheduleIfRequested(after: .seconds(4))
-        guard let dir = ProcessInfo.processInfo.environment["FOUNDRY_DEMO_INPUT"],
-              let names = try? FileManager.default.contentsOfDirectory(atPath: dir) else { return }
-        model.add(names.filter { $0.hasSuffix(".pdf") && !$0.contains("Binder") }.sorted()
-            .map { URL(fileURLWithPath: dir).appendingPathComponent($0) })
-        model.prefix = "SMITH"
-        model.scan()
+        guard let dir = ProcessInfo.processInfo.environment["FOUNDRY_DEMO_INPUT"] else { return }
+        model.loadDemo(from: dir)
     }
     #endif
 

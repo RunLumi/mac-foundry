@@ -22,7 +22,7 @@ import FoundryFonts
 
     @ObservationIgnored private var scanTask: Task<Void, Never>?
     @ObservationIgnored private var accessed: [URL] = []
-    @ObservationIgnored let activator = FontActivator(scope: .session)
+    @ObservationIgnored var activator = FontActivator(scope: .session)
     @ObservationIgnored private let bookmarks: any BookmarkCoding = SecurityScopedBookmarks()
     @ObservationIgnored private let storeURL: URL?
     /// Set when the saved library could not be read; saving is then refused so it is never overwritten.

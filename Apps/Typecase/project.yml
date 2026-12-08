@@ -34,6 +34,20 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  TypecaseTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Typecase
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.typecase.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Typecase.app/Contents/MacOS/Typecase"
+        BUNDLE_LOADER: "$(TEST_HOST)"
   TypecaseUITests:
     type: bundle.ui-testing
     platform: macOS
@@ -56,4 +70,5 @@ schemes:
         Typecase: all
     test:
       targets:
+        - TypecaseTests
         - TypecaseUITests
