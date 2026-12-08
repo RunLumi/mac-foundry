@@ -9,7 +9,7 @@ import FoundationModels
 
 @main struct PrivateScribeApp: App {
     @State private var session = ScribeSession()
-    var body: some Scene { WindowGroup { ScribeWorkspace(model: session).frame(minWidth: 850, minHeight: 540) } }
+    var body: some Scene { WindowGroup { ScribeWorkspace(model: session).frame(minWidth: 850, minHeight: 540).foundryDebugHooks() } }
 }
 
 @MainActor @Observable final class ScribeSession {

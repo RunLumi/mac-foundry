@@ -4,7 +4,7 @@ import FoundryCore
 import FoundryUI
 
 @main struct ReclaimApp: App {
-    var body: some Scene { WindowGroup { StorageDesk().frame(minWidth: 700, minHeight: 460) }.defaultSize(width: 940, height: 620) }
+    var body: some Scene { WindowGroup { StorageDesk().frame(minWidth: 700, minHeight: 460).foundryDebugHooks() }.defaultSize(width: 940, height: 620) }
 }
 struct StorageDesk: View {
     @State private var job = UtilityJob<[ReclaimFileMeasurement]>()

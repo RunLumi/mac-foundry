@@ -60,7 +60,7 @@ import FoundryUI
 @main struct StageCueApp: App {
     @State private var show = ShowState()
     var body: some Scene {
-        WindowGroup { OperatorView(show: show).frame(minWidth: 720, minHeight: 480) }
+        WindowGroup { OperatorView(show: show).frame(minWidth: 720, minHeight: 480).foundryDebugHooks() }
         Window("Confidence Monitor", id: "monitor") {
             ConfidenceView(show: show).frame(minWidth: 480, minHeight: 270)
         }

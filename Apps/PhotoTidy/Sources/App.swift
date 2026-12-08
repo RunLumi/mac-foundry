@@ -7,7 +7,7 @@ import FoundryUI
     var body: some Scene { WindowGroup { TabView {
             DuplicateDesk().tabItem { Label("Exact duplicates", systemImage: "doc.on.doc") }
             SimilarDesk().tabItem { Label("Similar photos", systemImage: "photo.on.rectangle") }
-        }.frame(minWidth: 720, minHeight: 480) }.defaultSize(width: 960, height: 640) }
+        }.frame(minWidth: 720, minHeight: 480).foundryDebugHooks() }.defaultSize(width: 960, height: 640) }
 }
 struct DuplicateDesk: View {
     @State private var job = UtilityJob<[DuplicateGroup]>()

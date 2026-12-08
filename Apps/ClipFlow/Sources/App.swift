@@ -215,7 +215,7 @@ struct Clip: Identifiable, Equatable {
     var body: some Scene {
         WindowGroup("ClipFlow", id: "history") {
             ClipDesk(history: history)
-                .frame(minWidth: 640, minHeight: 420)
+                .frame(minWidth: 640, minHeight: 420).foundryDebugHooks()
         }
         .defaultSize(width: 820, height: 550)
 

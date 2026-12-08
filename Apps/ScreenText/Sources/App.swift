@@ -126,7 +126,7 @@ enum ScreenshotOCR {
     }
 }
 @main struct ScreenTextApp: App {
-    var body: some Scene { WindowGroup { OCRDesk().frame(minWidth: 680, minHeight: 480) }.defaultSize(width: 860, height: 600) }
+    var body: some Scene { WindowGroup { OCRDesk().frame(minWidth: 680, minHeight: 480).foundryDebugHooks() }.defaultSize(width: 860, height: 600) }
 }
 struct OCRDesk: View {
     @State private var job = UtilityJob<OCRPayload>()

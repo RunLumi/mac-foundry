@@ -10,7 +10,7 @@ private struct ArchiveResult: Sendable {
     let inputArchive: Data
 }
 @main struct ArchiveFlowApp: App {
-    var body: some Scene { WindowGroup { ArchiveDesk().frame(minWidth: 680, minHeight: 460) }.defaultSize(width: 900, height: 600) }
+    var body: some Scene { WindowGroup { ArchiveDesk().frame(minWidth: 680, minHeight: 460).foundryDebugHooks() }.defaultSize(width: 900, height: 600) }
 }
 struct ArchiveDesk: View {
     @State private var job = UtilityJob<ArchiveResult>()

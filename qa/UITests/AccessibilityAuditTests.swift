@@ -1,4 +1,5 @@
 import XCTest
+import AppKit
 
 /// Launches the app with the Debug demo hooks and runs Xcode's automated accessibility audit
 /// (contrast, element description, hit region, clipped text, Dynamic Type, traits).
@@ -32,7 +33,14 @@ final class AccessibilityAuditTests: XCTestCase {
         app.activate()
         sleep(1)
 
-        let shot = XCTAttachment(screenshot: app.screenshot())
+        let window = app.windows.firstMatch
+        // Capture the main screen, not the window: XCUIElement.screenshot() fails with "Image creation
+        // failed" for some SwiftUI windows. The printed frame is the captured area in screen points.
+        let variant = "\(dark ? "dark" : "light")-\(demo ? "demo" : "empty")"
+        let screenFrame = NSScreen.screens.first?.frame ?? .zero
+        print("AUDIT APP WINDOW {\(variant)} frame=\(window.frame)")
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        print("AUDIT WINDOW {\(variant)} frame=\(screenFrame)")
         shot.name = "audited-window-\(dark ? "dark" : "light")-\(demo ? "demo" : "empty")"
         shot.lifetime = .keepAlways
         add(shot)
