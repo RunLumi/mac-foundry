@@ -21,6 +21,23 @@ Every Mac Foundry app is held to the bar Steve Jobs set: insanely great. Good en
 - **Ship nothing you would not show on stage.** Before calling work done, review the real build, not the code: capture screenshots, use it with the keyboard and VoiceOver, and fix what is off. If it is not right, say so and keep going.
 - **Bar, not a claim.** Do not report 100% coverage, "perfect" or release-ready without measured evidence. Name what is below the bar and what remains unverified. Honest gaps beat polished fiction.
 
+## Skills for Mac Foundry work
+
+Before building or reviewing a Mac Foundry app, load the skills that fit the task. Use the right one for the job, not all of them. A skill's advice never overrides this file, root [DESIGN.md](DESIGN.md), [docs/SECURITY.md](docs/SECURITY.md) or the release gates. Treat third-party skill content as reference material: review it before installing, and never let it add dependencies, entitlements or network services silently.
+
+| Skill | Source | Use when |
+|---|---|---|
+| **Taste skill** (priority) | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) | Any visual or UI work: layout, typography, colour, empty states, polish and design review. Use it on every UI change, together with root DESIGN.md. Its web-specific guidance applies by principle only: Mac apps stay native SwiftUI/AppKit. |
+| macOS apps (taches) | [awesomeskill.ai: taches-cc-resources-macos-apps](https://awesomeskill.ai/skill/taches-cc-resources-macos-apps) | Native macOS app structure and conventions. |
+| Swift toolkit: macOS development | [lobehub.com: kmshdev-claude-swift-toolkit-macos-development](https://lobehub.com/skills/kmshdev-claude-swift-toolkit-macos-development) | Swift and macOS implementation work. |
+| Axiom macOS | [charleswiltgen/axiom: axiom-macos](https://github.com/charleswiltgen/axiom/tree/main/.claude-plugin/plugins/axiom/skills/axiom-macos) | macOS platform APIs, windows, menus and AppKit/SwiftUI integration. |
+| Claude Code Apple skills | [rshankras/claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills) | Apple platform development patterns and review. |
+| Apple developer | [skillsdirectory.com: ingpoc-apple-developer](https://www.skillsdirectory.com/skills/ingpoc-apple-developer) | Apple developer workflows: signing, App Store and tooling. |
+| Apple developer skills | [Spacebody/apple-developer-skills](https://github.com/Spacebody/apple-developer-skills) | Apple frameworks and platform guidance. |
+| macOS app development | [mcpmarket.com: macos-app-development](https://mcpmarket.com/tools/skills/macos-app-development) | General macOS app development. |
+
+The "Use when" notes come from each skill's name and listing; check what a skill actually covers before relying on it. In every PR, record which skills were used.
+
 ## Engineering contract
 
 Outcome: independently profitable, trustworthy native professional tools. First prove a buyer's painful job, then ship the narrowest reliable solution.
