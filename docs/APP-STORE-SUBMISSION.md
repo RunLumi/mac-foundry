@@ -18,7 +18,7 @@ Covers Legal Binder, Redline, Form Merge, Billable and Typecase ([decision 0003]
 
 ## Founder steps, in order
 
-1. **Choose the seller.** The only Mac App Store team on this Mac is `7MBXZKYSY4`. Its legal name is shown on every listing. Confirm it, or use another team.
+1. ~~**Choose the seller.**~~ Done 2026-12-08: the founder confirmed team `7MBXZKYSY4` (CLOUDJET SOLUTIONS PTE. LTD.) as the seller. Its name is shown on every listing.
 2. **Sign Xcode in** to that team: Xcode > Settings > Accounts. Without this, export fails with `No Accounts` (seen 2026-12-08).
 3. **Create certificates** if they don't exist yet: "Apple Distribution" (or "3rd Party Mac Developer Application") and **"Mac Installer Distribution"**. The installer certificate is missing on this Mac, and the upload package needs it. Xcode > Settings > Accounts > Manage Certificates can create both.
 4. **Create five app records** in App Store Connect (My Apps > + > New App, platform macOS) with bundle IDs `com.runlumi.legalbinder`, `.redline`, `.formmerge`, `.billable`, `.typecase`. The archive step already registered the IDs under team 7MBXZKYSY4.
