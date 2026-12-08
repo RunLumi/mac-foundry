@@ -794,3 +794,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - GitHub readback: PR #5 is open/draft/clean at `90bc35c`, based on `03861c3`; the docs commit uses `[skip ci]` and currently has no check runs/statuses. Its preceding code head `ecb5549` had three jobs blocked before start by Actions budget and two skipped.
 - No PR merge, app signing, ASC mutation, upload, submission or release occurred.
 - Next: continue an independently actionable safety task from the ten-app ledger; keep native UI and hosted CI limitations explicit.
+
+### 2026-12-08 17:04 +07:00 — Merge latest main and validate before PR merge
+- `origin/main` advanced to `f1988cc` after PR #13 (store polish) and PR #14 (Typecase activation note). Local merge `e9a3e31` integrates it without conflicts. PR #5 remains remote head `9e50695`, open/draft/clean with no checks; local branch is eight commits ahead.
+- On `e9a3e31`, `swift test` passed 193 tests; QA schema tests passed 10/10; strategy validation reported 30 niches and zero commitments; strategy tests passed 31/31. Unsigned Debug builds passed for LegalBinder, Redline, FormMerge, Billable and Typecase. The 19-target native `build-for-testing` overlay passed, but no UI assertions ran.
+- PR #13's hosted check annotations say its smoke, ledger and evidence-validator jobs were not started because Actions budget was exhausted; Native UI and Maestro were skipped. Local results do not substitute for hosted CI, but the latest exact branch has local package, app-build and overlay compilation evidence.
+- No production signing, App Store Connect mutation, upload, submission or app release occurred. The shared checkout remains untouched.
+- Next: push the latest-main merge to the existing PR, inspect new CI/mergeability, mark it ready for review, merge with the exact head, then fetch and check out main in this isolated clone.
