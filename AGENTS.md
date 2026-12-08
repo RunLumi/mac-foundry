@@ -11,6 +11,15 @@ Read [strategy/STRATEGY.md](strategy/STRATEGY.md) and [strategy/README.md](strat
 - Agents prepare research, demos and drafts. Only the founder sends offers, quotes a price to a named person, spends ad budget or takes payment.
 - After editing the ledgers, run `python3 scripts/strategy.py ledger --write` and `python3 -m unittest discover -s strategy/tests`.
 
+## Required for every change
+
+These are required, not recommended. A change that skips one is not done and must not be merged; say which one is missing and why.
+
+1. **Skills: load the right ones first.** Before writing or reviewing code, load the skills that fit the task from [Skills for Mac Foundry work](#skills-for-mac-foundry-work). The taste skill is required for every UI change. Name the skills used in the PR description.
+2. **Unit tests: write and run them.** Every new or changed behaviour gets unit tests in the same PR: `swift test --enable-code-coverage` for shared modules, and the app's `<App>Tests` target for app code. Every app has a unit test target. All tests pass. Report coverage measured with `scripts/measure_coverage.sh`. Coverage never drops, and the target is 100% ([docs/COVERAGE.md](docs/COVERAGE.md)).
+3. **UX tests: run them on the real build.** Every UI change runs the app's XCUITest suite, including the accessibility audit, in light, dark and empty states (`scripts/run_accessibility_audits.sh`). Flagged contrast is measured with `scripts/measure_contrast.swift`. A new workflow or interaction gets an XCUITest that drives it end to end, keyboard path included. Capture before and after screenshots of what changed.
+4. **Report results honestly.** Put the actual commands, pass and fail counts, coverage numbers and screenshots in the PR. Anything not run (VoiceOver, Increase Contrast, light mode on a dark-mode machine, missing hardware) is listed as unverified, never implied as passed.
+
 ## Quality bar: insanely great, no compromise
 
 Every Mac Foundry app is held to the bar Steve Jobs set: insanely great. Good enough is a defect. If a detail is wrong, it is not done, however small: a misaligned baseline, a truncated label, an unclear error, a sluggish click, a missing keyboard path, a state nobody designed, an untested branch.
