@@ -16,6 +16,8 @@ targets:
       - package: MacFoundry
         product: FoundryCompare
       - package: MacFoundry
+        product: FoundryCore
+      - package: MacFoundry
         product: FoundryUI
     settings:
       base:

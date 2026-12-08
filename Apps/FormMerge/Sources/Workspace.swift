@@ -1,3 +1,4 @@
+import FoundryCore
 import SwiftUI
 import AppKit
 import FoundryUI
@@ -99,7 +100,7 @@ struct JobTicket: View {
         if let reason = blockedReason {
             StatusLabel(text: reason, kind: model.report?.canMerge == false ? .problem : .neutral)
         } else if let report = model.report {
-            StatusLabel(text: "\(report.includedRows.count) rows ready to merge", kind: .ready)
+            StatusLabel(text: "\(counted(report.includedRows.count, "row")) ready to merge", kind: .ready)
         }
         HStack {
             Button("Merge", systemImage: "square.stack.3d.down.right") { model.merge() }
@@ -118,7 +119,7 @@ struct JobTicket: View {
         guard let report = model.report else { return "Checking rows…" }
         if !report.canMerge {
             let rows = report.rowsWithErrors.count
-            return "Resolve \(report.planErrors.count) setting problem(s) and \(rows) row(s) with problems in Check."
+            return "Resolve \(counted(report.planErrors.count, "setting problem")) and \(counted(rows, "row")) with problems in Check."
         }
         if model.folder == nil { return "Choose an output folder." }
         return nil

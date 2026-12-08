@@ -1,3 +1,4 @@
+import FoundryCore
 import Foundation
 import FoundryFonts
 
@@ -33,7 +34,7 @@ extension LibraryModel {
             // cannot be deleted while its fonts are still registered.
             if results.allSatisfy(\.outcome.succeeded) { activeProjects.remove(projectID) }
             status = summary(results, verb: "deactivated", project: project)
-                + (kept.isEmpty ? "" : " \(kept.count) file(s) stay active for other projects.")
+                + (kept.isEmpty ? "" : " \(kept.count == 1 ? "1 file stays" : "\(kept.count) files stay") active for other projects.")
         }
         verify(project)
     }
@@ -47,7 +48,7 @@ extension LibraryModel {
     private func summary(_ results: [FileActivationResult], verb: String, project: FontProject) -> String {
         let ok = results.filter(\.outcome.succeeded).count
         let failed = results.count - ok
-        return "\(project.name): \(ok) of \(results.count) file(s) \(verb)" + (failed > 0 ? ", \(failed) failed." : ".")
+        return "\(project.name): \(ok) of \(counted(results.count, "file")) \(verb)" + (failed > 0 ? ", \(failed) failed." : ".")
     }
 
     /// Asks CoreText which file answers to each face's PostScript name right now.

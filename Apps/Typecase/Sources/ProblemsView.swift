@@ -65,7 +65,7 @@ struct ProblemsView: View {
     }
 
     @ViewBuilder private func groupRows(_ group: DuplicateGroup, symbol: String) -> some View {
-        Label("\(group.postScriptName) · \(group.faces.count) copies · \(group.distinctFiles) distinct file(s)", systemImage: symbol)
+        Label("\(group.postScriptName) · \(group.faces.count) copies · \(group.distinctFiles == 1 ? "1 distinct file" : "\(group.distinctFiles) distinct files")", systemImage: symbol)
             .fontWeight(.medium)
         ForEach(group.faces) { face in
             Text(face.filePath).font(.callout).foregroundStyle(.secondary).padding(.leading, 24).tag(face.id)

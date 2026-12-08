@@ -162,11 +162,12 @@ enum DiscountKind: String, CaseIterable, Identifiable {
         let grouped = Dictionary(grouping: entries, by: \.client)
         return grouped.keys.sorted { $0.localizedStandardCompare($1) == .orderedAscending }.map { name in
             let open = (grouped[name] ?? []).filter { billed[$0.id] == nil }
-            let amount = open.reduce(Decimal(0)) { sum, entry in
-                sum + DecimalMath.exactHours(seconds: entry.seconds) * store.rates.resolve(entry, useCSVRates: useCSVRates).rate
-            }
+            // Same arithmetic as the invoice (rounded line hours), so the sidebar matches the total due.
+            let request = InvoiceRequest(client: name, grouping: grouping, rounding: rounding,
+                                         useCSVRates: useCSVRates, currency: currency)
+            let amount = InvoiceBuilder.estimatedSubtotal(open, request: request, rates: store.rates)
             return ClientSummary(name: name, unbilledSeconds: open.reduce(0) { $0 + $1.seconds },
-                                 unbilledAmount: currency.round(amount), billedEntries: (grouped[name]?.count ?? 0) - open.count)
+                                 unbilledAmount: amount, billedEntries: (grouped[name]?.count ?? 0) - open.count)
         }
     }
 

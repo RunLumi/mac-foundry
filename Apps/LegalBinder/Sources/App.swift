@@ -1,3 +1,4 @@
+import FoundryCore
 import SwiftUI
 import UniformTypeIdentifiers
 import FoundryUI
@@ -63,7 +64,7 @@ struct CaseDesk: View {
                 if showLedger { ReviewLedger(model: model).frame(minWidth: 280, idealWidth: 310, maxWidth: 380) }
             }
         }
-        .navigationTitle(model.exhibits.isEmpty ? "Legal Binder" : "Legal Binder — \(model.exhibits.count) exhibits")
+        .navigationTitle(model.exhibits.isEmpty ? "Legal Binder" : "Legal Binder — \(counted(model.exhibits.count, "exhibit"))")
         .toolbar { toolbar }
         .focusedSceneValue(\.addExhibits) { importing = true }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.pdf], allowsMultipleSelection: true) { result in

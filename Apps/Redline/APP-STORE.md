@@ -6,12 +6,12 @@
 | Subtitle (≤30) | PDF and Word redlines, offline |
 | Bundle ID | com.runlumi.redline |
 | Primary / secondary category | Productivity / Business |
-| Price | **Founder.** Hypothesis $49.99 one-time ([validation brief](../../strategy/validation/document-compare.md)) |
+| Price | $49.99 one-time (founder approved 2026-12-08; was the hypothesis in PRODUCT.md / the validation brief) |
 | Age rating | 4+ |
 | App Privacy | Data Not Collected |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` |
-| Support URL / Privacy policy URL | **Founder** |
-| Copyright | **Founder** |
+| Support URL / Privacy policy URL | https://cjs.vn/mac-app-support / https://cjs.vn/mac-app-privacy |
+| Copyright | 2026 Cloudjet Solutions Pte. Ltd. |
 
 ## Promotional text (≤170)
 See exactly what changed between two drafts, PDF to PDF or PDF to Word, and export a numbered redline PDF. Confidential drafts stay on your Mac.
@@ -36,4 +36,4 @@ compare,diff,redline,contract,pdf,word,docx,changes,lawyer,legal,blackline,versi
 No sign-in. Drop any two text documents (or two PDFs) on the Original and Revised slots; the changes appear at once. Then choose Export Redline PDF…
 
 ## Screenshots
-Not made yet. Capture the real window (see [docs/APP-STORE-SUBMISSION.md](../../docs/APP-STORE-SUBMISSION.md#screenshots)); synthetic data only.
+`screenshots/1.png` (1440×900): the real window with synthetic data, made with the Debug snapshot hook and `scripts/compose_screenshot.swift`.

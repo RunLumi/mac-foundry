@@ -8,12 +8,12 @@ Everything below is a draft for the founder to review in App Store Connect. Fiel
 | Subtitle (≤30) | Bates exhibit binders |
 | Bundle ID | com.runlumi.legalbinder |
 | Primary / secondary category | Business / Productivity |
-| Price | **Founder.** Hypothesis $49.99–79.99 one-time ([validation brief](../../strategy/validation/bates-exhibit-binder.md)) |
+| Price | $59.99 one-time (founder approved 2026-12-08; was the hypothesis in PRODUCT.md / the validation brief) |
 | Age rating | 4+ (no objectionable content, no web access, no user-generated content) |
 | App Privacy | Data Not Collected (no network, no analytics, no account) |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` is set in Info.plist |
-| Support URL / Privacy policy URL | **Founder** |
-| Copyright | **Founder** (legal entity of the selling team) |
+| Support URL / Privacy policy URL | https://cjs.vn/mac-app-support / https://cjs.vn/mac-app-privacy |
+| Copyright | 2026 Cloudjet Solutions Pte. Ltd. |
 
 ## Promotional text (≤170)
 Turn a folder of PDFs into one Bates-numbered exhibit binder with labels, an index page and bookmarks. Everything runs on your Mac.
@@ -38,4 +38,4 @@ bates,exhibit,binder,litigation,lawyer,legal,pdf,paralegal,discovery,numbering,i
 No sign-in. To try it: Add Exhibits… (⌘O), choose two or more PDFs, press ⌘R to scan, tick each flag as reviewed, tick the acknowledgement and press Build Exhibit PDF.
 
 ## Screenshots
-Not made yet. Capture the real window (see [docs/APP-STORE-SUBMISSION.md](../../docs/APP-STORE-SUBMISSION.md#screenshots)); synthetic data only.
+`screenshots/1.png` (1440×900): the real window with synthetic data, made with the Debug snapshot hook and `scripts/compose_screenshot.swift`.

@@ -6,12 +6,12 @@
 | Subtitle (≤30) | Fill PDF forms from a CSV |
 | Bundle ID | com.runlumi.formmerge |
 | Primary / secondary category | Productivity / Business |
-| Price | **Founder.** Hypothesis $29.99 one-time ([validation brief](../../strategy/validation/pdf-mail-merge.md)) |
+| Price | $29.99 one-time (founder approved 2026-12-08; was the hypothesis in PRODUCT.md / the validation brief) |
 | Age rating | 4+ |
 | App Privacy | Data Not Collected |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` |
-| Support URL / Privacy policy URL | **Founder** |
-| Copyright | **Founder** |
+| Support URL / Privacy policy URL | https://cjs.vn/mac-app-support / https://cjs.vn/mac-app-privacy |
+| Copyright | 2026 Cloudjet Solutions Pte. Ltd. |
 
 ## Promotional text (≤170)
 Fill a fillable PDF from a spreadsheet: one finished PDF per row, checked before a single file is written. Runs entirely on your Mac.
@@ -37,4 +37,4 @@ mail merge,pdf form,fill,csv,spreadsheet,batch,certificate,acroform,fillable,bul
 No sign-in. Choose a fillable PDF as the template and a CSV whose headers match its field names, choose an output folder (Choose Output Folder…), then press Merge.
 
 ## Screenshots
-Not made yet. Capture the real window (see [docs/APP-STORE-SUBMISSION.md](../../docs/APP-STORE-SUBMISSION.md#screenshots)); synthetic data only.
+`screenshots/1.png` (1440×900): the real window with synthetic data, made with the Debug snapshot hook and `scripts/compose_screenshot.swift`.

@@ -66,7 +66,7 @@ public struct MergeSummary: Sendable, Equatable {
 
     /// e.g. "12 of 50 rows written · 1 failed · 37 not run (cancelled)".
     public var headline: String {
-        var parts = ["\(succeededCount) of \(results.count) rows \(combinedFile == nil ? "written" : "in the combined PDF")"]
+        var parts = ["\(succeededCount) of \(counted(results.count, "row")) \(combinedFile == nil ? "written" : "in the combined PDF")"]
         if failedCount > 0 { parts.append("\(failedCount) failed") }
         if notRunCount > 0 { parts.append("\(notRunCount) not run" + (wasCancelled ? " (cancelled)" : "")) }
         return parts.joined(separator: " · ")

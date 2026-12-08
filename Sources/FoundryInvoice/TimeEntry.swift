@@ -1,3 +1,4 @@
+import FoundryCore
 import Foundation
 import CryptoKit
 
@@ -93,7 +94,7 @@ public struct ImportResult: Sendable, Equatable {
     public var warnings: [ImportIssue] { issues.filter { $0.severity == .warning } }
 
     public var summary: String {
-        "\(entries.count) of \(totalRows) rows imported · \(nonBillableSkipped) non-billable skipped · "
-            + "\(skippedRows.count) could not be read · \(warnings.count) warnings"
+        "\(entries.count) of \(counted(totalRows, "row")) imported · \(nonBillableSkipped) non-billable skipped · "
+            + "\(skippedRows.count) could not be read · \(counted(warnings.count, "warning"))"
     }
 }
