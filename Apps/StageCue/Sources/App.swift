@@ -60,7 +60,7 @@ import FoundryUI
 @main struct StageCueApp: App {
     @State private var show = ShowState()
     var body: some Scene {
-        WindowGroup { OperatorView(show: show).frame(minWidth: 720, minHeight: 480).foundryDebugHooks() }
+        WindowGroup { OperatorView(show: show).frame(minWidth: 720, minHeight: 480).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "timer", red: 0.492, green: 0.353, blue: 0.84)) }
         Window("Confidence Monitor", id: "monitor") {
             ConfidenceView(show: show).frame(minWidth: 480, minHeight: 270)
         }
@@ -81,7 +81,7 @@ struct OperatorView: View {
     var body: some View {
         HSplitView {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Run of show").font(.title2.bold())
+                WorkspaceTitle("Run of show")
                 HStack {
                     Button("Import", systemImage: "folder") { importing = true }.disabled(show.running)
                     Button("Save CSV", systemImage: "square.and.arrow.up") {

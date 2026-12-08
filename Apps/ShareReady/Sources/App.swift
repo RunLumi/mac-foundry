@@ -65,7 +65,7 @@ private enum ImageBudget {
 }
 @main struct ShareReadyApp: App {
     var body: some Scene {
-        WindowGroup { ShareReadyWorkspace().foundryDebugHooks() }
+        WindowGroup { ShareReadyWorkspace().foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "arrow.down.right.and.arrow.up.left", red: 0.76, green: 0.283, blue: 0.183)) }
             .defaultSize(width: 880, height: 620)
     }
 }
@@ -134,7 +134,7 @@ struct CompressionDesk: View {
     var body: some View {
         HSplitView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Make it fit").font(.title2.weight(.semibold))
+                WorkspaceTitle("Make it fit", subtitle: "Image to a byte limit")
                 ProductNotice("Creates a lossy JPEG. Transparency becomes white. Original is unchanged.")
                 Button("Choose image", systemImage: "photo") {
                     if let file = UtilityPicker.files([.image]).first { input = file; job.reset(); output = nil }
@@ -169,7 +169,7 @@ struct CompressionDesk: View {
                         catch { job.error = error.localizedDescription }
                     }.buttonStyle(.borderedProminent)
                     if let output { Button("Reveal saved image") { UtilityPicker.reveal(output) } }
-                } else { ContentUnavailableView("Output preview", systemImage: "arrow.down.right.and.arrow.up.left", description: Text("Choose an image and a target size.")) }
+                } else { WorkspaceEmptyState("Output preview", systemImage: "arrow.down.right.and.arrow.up.left", detail: "Choose an image and a target size.") }
             }.padding(20).frame(minWidth: 320)
         }.onDisappear { job.cancel() }
     }

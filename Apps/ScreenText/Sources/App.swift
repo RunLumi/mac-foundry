@@ -126,7 +126,7 @@ enum ScreenshotOCR {
     }
 }
 @main struct ScreenTextApp: App {
-    var body: some Scene { WindowGroup { OCRDesk().frame(minWidth: 680, minHeight: 480).foundryDebugHooks() }.defaultSize(width: 860, height: 600) }
+    var body: some Scene { WindowGroup { OCRDesk().frame(minWidth: 680, minHeight: 480).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "text.viewfinder", red: 0.199, green: 0.458, blue: 0.68)) }.defaultSize(width: 860, height: 600) }
 }
 struct OCRDesk: View {
     @State private var job = UtilityJob<OCRPayload>()
@@ -140,10 +140,7 @@ struct OCRDesk: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                VStack(alignment: .leading) {
-                    Text("Image → text").font(.title2.weight(.semibold))
-                    Text(filename.isEmpty ? "Open a screenshot or image." : filename).foregroundStyle(.secondary)
-                }
+                WorkspaceTitle("Image → text", subtitle: filename.isEmpty ? "Open a screenshot or image." : filename)
                 Spacer()
                 Button("Open image", systemImage: "photo") {
                     guard let file = UtilityPicker.files([.image]).first else { return }
@@ -171,12 +168,12 @@ struct OCRDesk: View {
             }.frame(maxWidth: 280).disabled(job.busy)
             ProductNotice("Control–Shift–Command–4 copies a macOS screen region. Then choose Paste screenshot. No background capture. Language applies to the next recognition. Review OCR before using it.")
             if job.busy {
-                ContentUnavailableView("Reading image", systemImage: "text.viewfinder", description: Text("Cancellation takes effect after the current Vision operation."))
+                WorkspaceEmptyState("Reading image", systemImage: "text.viewfinder", detail: "Cancellation takes effect after the current Vision operation.")
             } else if job.result != nil {
                 resultWorkspace
-            } else { ContentUnavailableView("Copy the words in any image", systemImage: "text.viewfinder", description: Text("Choose a screenshot to begin.")) }
+            } else { WorkspaceEmptyState("Copy the words in any image", systemImage: "text.viewfinder", detail: "Choose a screenshot to begin.") }
             UtilityJobStatus(job)
-        }.padding(20).onChange(of: job.result) { _, value in
+        }.foundryWorkspace().onChange(of: job.result) { _, value in
             if let value {
                 text = value.text
                 sourcePreview = NSImage(data: value.previewJPEG)
@@ -215,7 +212,7 @@ struct OCRDesk: View {
                         .accessibilityLabel("Source image used for OCR")
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
-                    ContentUnavailableView("Preview unavailable", systemImage: "photo", description: Text("The OCR text is still available for review."))
+                    WorkspaceEmptyState("Preview unavailable", systemImage: "photo", detail: "The OCR text is still available for review.")
                 }
             }
             .padding(12)

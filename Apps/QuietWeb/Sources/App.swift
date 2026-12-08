@@ -3,7 +3,7 @@ import SafariServices
 import FoundryUI
 
 @main struct QuietWebApp: App {
-    var body: some Scene { WindowGroup { QuietDesk().frame(minWidth: 500, minHeight: 420).foundryDebugHooks() }.defaultSize(width: 580, height: 470) }
+    var body: some Scene { WindowGroup { QuietDesk().frame(minWidth: 500, minHeight: 420).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "eye.slash", red: 0.255, green: 0.458, blue: 0.66)) }.defaultSize(width: 580, height: 470) }
 }
 struct QuietDesk: View {
     @State private var enabled: Bool?
@@ -13,7 +13,7 @@ struct QuietDesk: View {
     private var youtube: Bool { identifier == "com.runlumi.quietweb.blocker" }
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            Label("Make room for attention", systemImage: "safari").font(.title2.weight(.semibold))
+            WorkspaceTitle("Make room for attention", subtitle: "Safari rule packs")
             Text("Enable either or both independent rule packs in Safari → Settings → Extensions.").foregroundStyle(.secondary)
             Picker("Rule pack", selection: $identifier) {
                 Text("YouTube").tag("com.runlumi.quietweb.blocker")
@@ -47,7 +47,7 @@ struct QuietDesk: View {
             }
             ProductNotice("Experimental selectors may stop matching after a site update. Search and video playback are not intentionally blocked. No browsing history is collected. Safari controls actual enforcement.")
             Spacer()
-        }.padding(24).onAppear { check() }
+        }.foundryWorkspace().onAppear { check() }
     }
     private func check() {
         guard !busy else { return }; busy = true

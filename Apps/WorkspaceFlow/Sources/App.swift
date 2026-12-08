@@ -150,7 +150,7 @@ private enum WindowAccess {
     }
 }
 @main struct WorkspaceFlowApp: App {
-    var body: some Scene { WindowGroup { LayoutDesk().frame(minWidth: 720, minHeight: 500).foundryDebugHooks() }.defaultSize(width: 940, height: 630) }
+    var body: some Scene { WindowGroup { LayoutDesk().frame(minWidth: 720, minHeight: 500).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "macwindow.on.rectangle", red: 0.299, green: 0.457, blue: 0.63)) }.defaultSize(width: 940, height: 630) }
 }
 struct LayoutDesk: View {
     @State private var capture = UtilityJob<LayoutSnapshot>()
@@ -172,7 +172,7 @@ struct LayoutDesk: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Workspace snapshot").font(.title2.weight(.semibold))
+                WorkspaceTitle("Workspace snapshot")
                 Spacer()
                 Button("Check permission") { permission = AXIsProcessTrusted() }
                 if !permission {
@@ -219,7 +219,7 @@ struct LayoutDesk: View {
                     TableColumn("Position") { w in Text("\(Int(w.position.x)), \(Int(w.position.y))").monospacedDigit() }
                     TableColumn("Size") { w in Text("\(Int(w.size.width)) × \(Int(w.size.height))").monospacedDigit() }
                 }
-            } else { ContentUnavailableView("Capture a layout", systemImage: "rectangle.3.group", description: Text("After granting Accessibility permission, capture eligible windows on your current displays.")) }
+            } else { WorkspaceEmptyState("Capture a layout", systemImage: "rectangle.3.group", detail: "After granting Accessibility permission, capture eligible windows on your current displays.") }
             if let reports = restore.result {
                 Text("Restore outcomes").font(.headline)
                 List(reports) { report in
@@ -228,7 +228,7 @@ struct LayoutDesk: View {
             }
             UtilityJobStatus(capture)
             UtilityJobStatus(restore)
-        }.padding(20).confirmationDialog("Move and resize eligible windows?", isPresented: $confirmation) {
+        }.foundryWorkspace().confirmationDialog("Move and resize eligible windows?", isPresented: $confirmation) {
             Button("Restore matching windows") {
                 guard let snapshot = current else { return }
                 let screens = NSScreen.screens

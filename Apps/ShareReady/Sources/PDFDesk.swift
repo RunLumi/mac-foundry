@@ -92,12 +92,12 @@ struct PDFDesk: View {
             outputReadback
             Spacer()
             UtilityJobStatus(job)
-        }.padding(20).onDisappear { job.cancel() }
+        }.foundryWorkspace().onDisappear { job.cancel() }
     }
 
     private var heading: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Fit a PDF to a byte limit").font(.title2.weight(.semibold))
+            WorkspaceTitle("Fit a PDF to a byte limit")
             ProductNotice("Creates a lossy image-only PDF. Text, links, forms, signatures, annotations, metadata and accessibility structure are not preserved. Not redaction or a fidelity copy. Inspect every page before saving.")
         }
     }

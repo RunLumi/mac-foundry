@@ -7,7 +7,7 @@ import FoundryCore
 import FoundryUI
 
 @main struct VoiceLocalApp: App {
-    var body: some Scene { WindowGroup { TranscriptDesk().frame(minWidth: 700, minHeight: 480).foundryDebugHooks() }.defaultSize(width: 900, height: 620) }
+    var body: some Scene { WindowGroup { TranscriptDesk().frame(minWidth: 700, minHeight: 480).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "waveform", red: 0.359, green: 0.48, blue: 0.159)) }.defaultSize(width: 900, height: 620) }
 }
 struct TranscriptDesk: View {
     @State private var model = TranscriptSession()
@@ -17,7 +17,7 @@ struct TranscriptDesk: View {
         @Bindable var session = model
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Local transcript").font(.title2.weight(.semibold))
+                WorkspaceTitle("Local transcript", subtitle: filename)
                 Spacer()
                 Button("Choose audio", systemImage: "waveform") {
                     guard let url = UtilityPicker.files([.audio]).first else { return }
@@ -99,6 +99,6 @@ struct TranscriptDesk: View {
                 Text("Timed SRT is unavailable after editing because recognized timestamps no longer align.").font(.caption).foregroundStyle(.secondary)
             }
             if let error = model.error { Label(error, systemImage: "exclamationmark.triangle").textSelection(.enabled) }
-        }.padding(20).onDisappear { model.cancel(); model.clear() }
+        }.foundryWorkspace().onDisappear { model.cancel(); model.clear() }
     }
 }

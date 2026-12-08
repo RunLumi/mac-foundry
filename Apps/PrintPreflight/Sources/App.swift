@@ -4,7 +4,7 @@ import FoundryUI
 import FoundryDocuments
 
 @main struct PrintPreflightApp: App {
-    var body: some Scene { WindowGroup { PreflightWorkspace().frame(minWidth: 760, minHeight: 500).foundryDebugHooks() } }
+    var body: some Scene { WindowGroup { PreflightWorkspace().frame(minWidth: 760, minHeight: 500).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "viewfinder", red: 0.189, green: 0.482, blue: 0.55)) } }
 }
 
 struct PreflightWorkspace: View {
@@ -26,7 +26,7 @@ struct PreflightWorkspace: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Print Preflight").font(.largeTitle.bold())
+            WorkspaceTitle("Print Preflight", subtitle: "Proofing bench for PDF page geometry")
             ProductNotice("Local PDF geometry preview. This does not certify print readiness.")
             HStack {
                 Button("Choose PDFs or folders", systemImage: "folder") { importing = true }.disabled(busy)
@@ -52,7 +52,7 @@ struct PreflightWorkspace: View {
             TextField("Client / job reference (optional)", text: $client).accessibilityLabel("Client or job reference, optional")
             if busy { ProgressView("Inspecting locally…") }
             if findings.isEmpty {
-                ContentUnavailableView("No findings yet", systemImage: "doc.text.magnifyingglass", description: Text("Choose PDFs or a job folder and check effective page boxes against the job specification."))
+                WorkspaceEmptyState("No findings yet", systemImage: "doc.text.magnifyingglass", detail: "Choose PDFs or a job folder and check effective page boxes against the job specification.")
                     .frame(maxHeight: .infinity)
             } else {
                 List(findings.filter { !warningsOnly || $0.level != .info }) { finding in
@@ -73,7 +73,7 @@ struct PreflightWorkspace: View {
                 Button("Export review PDF", systemImage: "square.and.arrow.up") { makeReport() }
                     .disabled(findings.isEmpty || busy)
             }
-        }.padding(22)
+        }.foundryWorkspace()
         .onChange(of: bleed) { _, _ in if !busy { findings = [] } }
         .onChange(of: targetWidth) { _, _ in if !busy { findings = [] } }
         .onChange(of: targetHeight) { _, _ in if !busy { findings = [] } }

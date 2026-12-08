@@ -4,7 +4,7 @@ import FoundryCore
 import FoundryUI
 
 @main struct ReclaimApp: App {
-    var body: some Scene { WindowGroup { StorageDesk().frame(minWidth: 700, minHeight: 460).foundryDebugHooks() }.defaultSize(width: 940, height: 620) }
+    var body: some Scene { WindowGroup { StorageDesk().frame(minWidth: 700, minHeight: 460).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "chart.pie", red: 0.62, green: 0.391, blue: 0.059)) }.defaultSize(width: 940, height: 620) }
 }
 struct StorageDesk: View {
     @State private var job = UtilityJob<[ReclaimFileMeasurement]>()
@@ -17,10 +17,7 @@ struct StorageDesk: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                VStack(alignment: .leading) {
-                    Text("Where is the space going?").font(.title2.weight(.semibold))
-                    Text(folderName.isEmpty ? "Choose a folder" : folderName).foregroundStyle(.secondary)
-                }
+                WorkspaceTitle("Where is the space going?", subtitle: folderName.isEmpty ? "Choose a folder" : folderName)
                 Spacer()
                 Button("Scan folder", systemImage: "folder") {
                     guard let root = UtilityPicker.folder() else { return }
@@ -116,8 +113,8 @@ struct StorageDesk: View {
                         .help("CSV includes full absolute paths and reported allocation values. APFS clones can share blocks; this is not recoverable-space data.")
                     if let selected { Text(selected.path).font(.caption).lineLimit(1).truncationMode(.middle).textSelection(.enabled) }
                 }
-            } else { ContentUnavailableView("Inspect storage safely", systemImage: "internaldrive", description: Text("Select a folder to rank its files by size.")) }
+            } else { WorkspaceEmptyState("Inspect storage safely", systemImage: "internaldrive", detail: "Select a folder to rank its files by size.") }
             UtilityJobStatus(job)
-        }.padding(20).onDisappear { job.cancel() }
+        }.foundryWorkspace().onDisappear { job.cancel() }
     }
 }

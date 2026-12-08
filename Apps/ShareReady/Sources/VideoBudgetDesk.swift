@@ -129,7 +129,7 @@ struct VideoBudgetDesk: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Fit a video attachment").font(.title2.weight(.semibold))
+            WorkspaceTitle("Fit a video attachment")
             ProductNotice("Lossy MP4 export; up to five minutes and 512 MiB input. Attempts supported presets and refuses outputs outside the byte budget or with materially shorter duration. Readback checks the byte limit, duration, a video track and retention of any source audio track. Use playback controls to review picture and sound before saving; no automated check certifies fidelity.")
             HStack {
                 Button("Choose video", systemImage: "film") {
@@ -178,7 +178,7 @@ struct VideoBudgetDesk: View {
             Spacer()
             UtilityJobStatus(job)
         }
-        .padding(20)
+        .foundryWorkspace()
         .onChange(of: job.result?.preview.fileURL) { _, url in
             guard let url, let preview = job.result?.preview else { return }
             previewLease = preview
