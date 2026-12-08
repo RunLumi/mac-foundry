@@ -7,7 +7,7 @@ import FoundryUI
     var body: some Scene { WindowGroup { TabView {
             DuplicateDesk().tabItem { Label("Exact duplicates", systemImage: "doc.on.doc") }
             SimilarDesk().tabItem { Label("Similar photos", systemImage: "photo.on.rectangle") }
-        }.frame(minWidth: 720, minHeight: 480).foundryDebugHooks() }.defaultSize(width: 960, height: 640) }
+        }.frame(minWidth: 720, minHeight: 480).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "photo.on.rectangle.angled", red: 0.415, green: 0.402, blue: 0.75)) }.defaultSize(width: 960, height: 640) }
 }
 struct DuplicateDesk: View {
     @State private var job = UtilityJob<[DuplicateGroup]>()
@@ -19,10 +19,7 @@ struct DuplicateDesk: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Duplicate photo review").font(.title2.weight(.semibold))
-                    Text(folderName.isEmpty ? "Choose a folder of images" : folderName).foregroundStyle(.secondary)
-                }
+                WorkspaceTitle("Duplicate photo review", subtitle: folderName.isEmpty ? "Choose a folder of images" : folderName)
                 Spacer()
                 Button("Scan folder", systemImage: "folder") {
                     guard let root = UtilityPicker.folder() else { return }
@@ -35,7 +32,7 @@ struct DuplicateDesk: View {
             ProductNotice("Exact duplicates are candidates, not deletion advice. Choose one file and confirm before moving it to Finder Trash. PhotoTidy checks that its bytes still match the scan.")
             if let groups = job.result {
                 if groups.isEmpty {
-                    ContentUnavailableView("No exact duplicates found", systemImage: "checkmark.seal", description: Text("Within the scanned scope only."))
+                    WorkspaceEmptyState("No exact duplicates found", systemImage: "checkmark.seal", detail: "Within the scanned scope only.")
                 } else {
                     HSplitView {
                         List(groups, selection: $selection) { group in
@@ -71,12 +68,12 @@ struct DuplicateDesk: View {
                                     }.padding(.vertical, 4)
                                 }
                             }.padding(12).frame(minWidth: 300)
-                        } else { ContentUnavailableView("Select a match group", systemImage: "photo.on.rectangle.angled") }
+                        } else { WorkspaceEmptyState("Select a match group", systemImage: "photo.on.rectangle.angled") }
                     }
                     Text("Estimated redundant logical bytes: \(groups.reduce(Int64(0)) { $0 + $1.duplicateBytes }.formatted(.byteCount(style: .file)))")
                         .font(.callout).foregroundStyle(.secondary)
                 }
-            } else { ContentUnavailableView("Your images stay yours", systemImage: "photo.on.rectangle.angled", description: Text("Select a folder. Review matches before making any changes in Finder.")) }
+            } else { WorkspaceEmptyState("Your images stay yours", systemImage: "photo.on.rectangle.angled", detail: "Select a folder. Review matches before making any changes in Finder.") }
             if let result = cleanupJob.result {
                 Text("\(result.fileName) moved to Finder Trash. Restore it there before emptying the Trash.")
                     .font(.callout).foregroundStyle(.secondary)
@@ -85,7 +82,7 @@ struct DuplicateDesk: View {
             if cleanupJob.busy || !cleanupJob.status.isEmpty || cleanupJob.error != nil {
                 UtilityJobStatus(cleanupJob)
             }
-        }.padding(20)
+        }.foundryWorkspace()
             .confirmationDialog(
                 "Move \(pendingCleanup?.file.url.lastPathComponent ?? "this file") to Finder Trash?",
                 isPresented: Binding(
@@ -137,7 +134,7 @@ struct SimilarDesk: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Compare similar photos").font(.title2.weight(.semibold))
+                WorkspaceTitle("Compare similar photos")
                 Spacer()
                 Picker("Sensitivity", selection: $threshold) {
                     Text("Strict").tag(3); Text("Normal").tag(6); Text("Broad").tag(10)
@@ -164,11 +161,11 @@ struct SimilarDesk: View {
                         HStack(alignment: .top, spacing: 16) {
                             photo(pair.first); photo(pair.second)
                         }.padding().frame(maxWidth: .infinity, maxHeight: .infinity)
-                    } else { ContentUnavailableView("Select a pair", systemImage: "photo.on.rectangle") }
+                    } else { WorkspaceEmptyState("Select a pair", systemImage: "photo.on.rectangle") }
                 }
-            } else { ContentUnavailableView("Find visual lookalikes", systemImage: "photo.on.rectangle.angled", description: Text("Select a folder with up to 1,000 still images.")) }
+            } else { WorkspaceEmptyState("Find visual lookalikes", systemImage: "photo.on.rectangle.angled", detail: "Select a folder with up to 1,000 still images.") }
             UtilityJobStatus(job)
-        }.padding(20).onDisappear { job.cancel() }
+        }.foundryWorkspace().onDisappear { job.cancel() }
     }
     private func photo(_ photo: VisualPhoto) -> some View {
         VStack(alignment: .leading, spacing: 10) {

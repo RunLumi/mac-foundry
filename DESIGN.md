@@ -379,6 +379,35 @@ Implement reusable components only where they share semantics across at least tw
 | Command wiring | Focused commands and shared validation across menus/toolbars/shortcuts. |
 | Inspector sections | Predictable grouping and progressive disclosure, not a prescribed visual layout. |
 
+### Implemented (2026-12-08)
+
+| Component | Use |
+|---|---|
+| `FoundrySpace` | The 4-point rhythm: `tight` 4, `related` 8, `group` 12, `section` 16, `workspace` 24, `major` 32. |
+| `FoundryIdentity` + `.foundryIdentity(_:)` | Declared once at the window root: the signature symbol and brand accent, read by the components below. Controls keep the user's system accent. |
+| `WorkspaceTitle` | Identity mark, 22 pt semibold title with the header trait, optional secondary context line (folder, file). |
+| `.foundryWorkspace()` | Standard margins, laid out from the top-leading corner so content never floats in a large window. |
+| `WorkspaceEmptyState`, `WorkspacePlaceholder` | Centred empty and no-selection states with the symbol in the accent. |
+| `UtilityJobStatus` | Phase, cancel (Cmd+.) and error; takes no space while idle. Error colour on the symbol only. |
+
+Stub app accents are taken from each app icon's highlight hue and tuned to one luminance (about 0.165), so white text on the accent measures at least 4.8:1 and the accent itself at least 3.4:1 on the dark window background. One value serves both appearances. Use it for the identity mark and decorative symbols only. Not for text: it is 3.4:1 on dark, below the 4.5:1 text target. Not for control tint: that colours bordered-button labels. Never for status.
+
+| App | Symbol | Accent |
+|---|---|---|
+| ArchiveFlow | `archivebox` | #9C6520 warm metal |
+| ClipFlow | `paperclip` | #327B80 teal |
+| CutFast | `scissors` | #BD4F1D range orange |
+| PhotoTidy | `photo.on.rectangle.angled` | #6A66BF violet |
+| Print Preflight | `viewfinder` | #307B8C proof teal |
+| Private Scribe | `note.text` | #3E7D68 sage |
+| QuietWeb | `eye.slash` | #4175A8 calm blue |
+| Reclaim | `chart.pie` | #9E640F amber |
+| ScreenText | `text.viewfinder` | #3375AD blue |
+| ShareReady | `arrow.down.right.and.arrow.up.left` | #C2482F coral |
+| Stage Cue | `timer` | #7D5AD6 violet |
+| VoiceLocal | `waveform` | #5C7A28 olive |
+| WorkspaceFlow | `macwindow.on.rectangle` | #4C75A1 slate blue |
+
 Use `NavigationSplitView`, `Table`, `List`, `HSplitView`, `inspector`, `ToolbarItem`, `Commands`, `FocusedValues`, `Settings`, native file import/export and document scenes when they fit. Use AppKit for advanced text editing, PDFKit views, fine pointer interaction, window placement or native control behavior when necessary; wrap it carefully with stable state and accessibility. Check APIs and availability against the actual SDK.
 
 Maintain one state source for each meaningful workflow. UI state and processing engines should communicate through typed models. Avoid an app-wide mutable singleton that makes two document windows interfere. Persist layout settings separately from client content. No network dependency, UI component vendor or cross-platform wrapper merely to achieve a prettier screen. Local-first is a product behavior, not a visual aesthetic.

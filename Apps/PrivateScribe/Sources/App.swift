@@ -9,7 +9,7 @@ import FoundationModels
 
 @main struct PrivateScribeApp: App {
     @State private var session = ScribeSession()
-    var body: some Scene { WindowGroup { ScribeWorkspace(model: session).frame(minWidth: 850, minHeight: 540).foundryDebugHooks() } }
+    var body: some Scene { WindowGroup { ScribeWorkspace(model: session).frame(minWidth: 850, minHeight: 540).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "note.text", red: 0.243, green: 0.49, blue: 0.408)) } }
 }
 
 @MainActor @Observable final class ScribeSession {
@@ -244,7 +244,7 @@ struct ScribeWorkspace: View {
     @State private var shouldDeleteRecording = false
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Private Scribe").font(.largeTitle.bold())
+            WorkspaceTitle("Private Scribe", subtitle: "Listening desk · local recognition")
             ProductNotice("Engineering preview. English local recognition only. Obtain informed consent. Drafts are not medical advice or final records.")
             Toggle("I have permission from all participants to record or process this audio.", isOn: $model.consent)
                 .disabled(model.busy)
@@ -294,7 +294,7 @@ struct ScribeWorkspace: View {
                     document = ExportDocument(data: Data(model.note.utf8)); exporting = true
                 }.buttonStyle(.borderedProminent).disabled(model.busy || !model.consent || !model.transcriptChecked || !model.reviewed || model.note.isEmpty)
             }
-        }.padding(22)
+        }.foundryWorkspace()
         .fileImporter(isPresented: $importing, allowedContentTypes: [.audio]) { result in
             do { model.transcribe(try result.get()) } catch { model.error = error.localizedDescription }
         }

@@ -25,6 +25,9 @@ final class AccessibilityAuditTests: XCTestCase {
             app.launchEnvironment["FOUNDRY_STORE_DIR"] = store + "-empty-" + UUID().uuidString
         }
         if dark { app.launchEnvironment["FOUNDRY_APPEARANCE"] = "dark" }  // Debug hook in FoundryUI.DebugSnapshot
+        // Ignore saved window state: an app last quit with no window open would otherwise relaunch with none,
+        // and the audit would depend on whatever an earlier run left behind.
+        app.launchArguments += ["-ApplePersistenceIgnoreState", "YES"]
         app.launch()
         XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 20), "No window appeared")
         // Let the demo import/scan/compare settle before auditing.

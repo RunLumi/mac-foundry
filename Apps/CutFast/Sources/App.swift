@@ -371,7 +371,7 @@ enum VideoTrim {
         }
     }
 
-    var body: some Scene { WindowGroup { TrimDesk().frame(minWidth: 720, minHeight: 620).foundryDebugHooks() }.defaultSize(width: 900, height: 780) }
+    var body: some Scene { WindowGroup { TrimDesk().frame(minWidth: 720, minHeight: 620).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "scissors", red: 0.74, green: 0.31, blue: 0.113)) }.defaultSize(width: 900, height: 780) }
 }
 struct TrimDesk: View {
     @State private var inspection = UtilityJob<MediaInfo>()
@@ -385,7 +385,7 @@ struct TrimDesk: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
-                Text("Trim a video").font(.title2.weight(.semibold))
+                WorkspaceTitle("Trim a video", subtitle: source?.lastPathComponent)
                 Spacer()
                 Button("Open video", systemImage: "film") {
                     guard let url = UtilityPicker.files([.movie]).first else { return }
@@ -458,10 +458,10 @@ struct TrimDesk: View {
                     Button("Reveal exported video") { UtilityPicker.reveal(result.destination) }
                 }
                 Spacer()
-            } else { ContentUnavailableView("Choose a local video", systemImage: "film", description: Text("Set start and end times; save a separate clip.")) }
+            } else { WorkspaceEmptyState("Choose a local video", systemImage: "film", detail: "Set start and end times; save a separate clip.") }
             UtilityJobStatus(inspection)
             UtilityJobStatus(export)
-        }.padding(20).onChange(of: inspection.result?.duration) { _, duration in
+        }.foundryWorkspace().onChange(of: inspection.result?.duration) { _, duration in
             if let duration, let source { start = 0; end = duration; openPreview(source) }
         }
             .onChange(of: start) { _, _ in if !export.busy { export.reset() } }

@@ -215,7 +215,7 @@ struct Clip: Identifiable, Equatable {
     var body: some Scene {
         WindowGroup("ClipFlow", id: "history") {
             ClipDesk(history: history)
-                .frame(minWidth: 640, minHeight: 420).foundryDebugHooks()
+                .frame(minWidth: 640, minHeight: 420).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "paperclip", red: 0.197, green: 0.483, blue: 0.5))
         }
         .defaultSize(width: 820, height: 550)
 
@@ -252,7 +252,7 @@ struct ClipDesk: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Recent copies").font(.title2.weight(.semibold))
+                WorkspaceTitle("Recent copies")
                 Spacer()
                 Toggle("Capture for 15 min", isOn: captureBinding)
                     .toggleStyle(.switch)
@@ -299,7 +299,7 @@ struct ClipDesk: View {
                     .padding(12)
                     .frame(minWidth: 280)
                 } else {
-                    ContentUnavailableView("Select a recent copy", systemImage: "clipboard", description: Text("Enable capture, then copy text in any app."))
+                    WorkspaceEmptyState("Select a recent copy", systemImage: "clipboard", detail: "Enable capture, then copy text in any app.")
                 }
             }
             HStack {
@@ -312,7 +312,7 @@ struct ClipDesk: View {
                     .keyboardShortcut("0", modifiers: [.command, .shift])
             }
         }
-        .padding(20)
+        .foundryWorkspace()
         .onDisappear { history.mainWindowDidClose() }
     }
 }
@@ -346,7 +346,7 @@ struct ClipMenuBarView: View {
             Toggle("Pinned only", isOn: $history.pinnedOnly)
 
             if history.visibleClips.isEmpty {
-                ContentUnavailableView("No matching copies", systemImage: "clipboard", description: Text(history.isCapturing ? "Copy plain text in any app to add it." : "Turn capture on to collect new copies."))
+                WorkspaceEmptyState("No matching copies", systemImage: "clipboard", detail: history.isCapturing ? "Copy plain text in any app to add it." : "Turn capture on to collect new copies.")
                     .frame(maxHeight: .infinity)
             } else {
                 List(history.visibleClips) { clip in

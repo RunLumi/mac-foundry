@@ -10,7 +10,7 @@ private struct ArchiveResult: Sendable {
     let inputArchive: Data
 }
 @main struct ArchiveFlowApp: App {
-    var body: some Scene { WindowGroup { ArchiveDesk().frame(minWidth: 680, minHeight: 460).foundryDebugHooks() }.defaultSize(width: 900, height: 600) }
+    var body: some Scene { WindowGroup { ArchiveDesk().frame(minWidth: 680, minHeight: 460).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "archivebox", red: 0.61, green: 0.396, blue: 0.127)) }.defaultSize(width: 900, height: 600) }
 }
 struct ArchiveDesk: View {
     @State private var job = UtilityJob<ArchiveResult>()
@@ -19,7 +19,7 @@ struct ArchiveDesk: View {
     @State private var extraction = UtilityJob<URL>()
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Archive workbench").font(.title2.weight(.semibold))
+            WorkspaceTitle("Archive workbench")
             ProductNotice("ZIP32 · compressed archives, directory inspection and bounded flat extraction. Originals stay unchanged.")
             HStack {
                 Button("Add files", systemImage: "plus") {
@@ -72,12 +72,12 @@ struct ArchiveDesk: View {
                     }
                 }
             } else if selected.isEmpty {
-                ContentUnavailableView("Choose files or a ZIP", systemImage: "archivebox", description: Text("No files are uploaded or extracted."))
+                WorkspaceEmptyState("Choose files or a ZIP", systemImage: "archivebox", detail: "No files are uploaded or extracted.")
             } else {
                 List(selected, id: \.self) { Text($0.lastPathComponent) }
             }
             UtilityJobStatus(job)
             UtilityJobStatus(extraction)
-        }.padding(20).onDisappear { job.cancel(); extraction.cancel() }
+        }.foundryWorkspace().onDisappear { job.cancel(); extraction.cancel() }
     }
 }

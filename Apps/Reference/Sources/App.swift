@@ -8,7 +8,7 @@ struct ReferenceApp: App {
     var body: some Scene {
         WindowGroup {
             Workspace()
-                .frame(minWidth: 640, minHeight: 420).foundryDebugHooks()
+                .frame(minWidth: 640, minHeight: 420).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "doc.text.magnifyingglass", red: 0.33, green: 0.4, blue: 0.47))
         }
     }
 }
@@ -31,15 +31,14 @@ struct Workspace: View {
                 }
             } else if let pageCount {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("PDF inspection").font(.title)
-                    Text("\(pageCount) pages")
+                    WorkspaceTitle("PDF inspection", subtitle: "\(pageCount) pages")
                     Text("First-page OCR").font(.headline)
                     ScrollView {
                         Text(lines.isEmpty ? "No text recognized." : lines.joined(separator: "\n"))
                             .textSelection(.enabled)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                }.padding()
+                }.foundryWorkspace()
             } else {
                 WorkspacePlaceholder(title: "Open a PDF",
                     detail: "Inspect and recognize text on this Mac. No uploads.",

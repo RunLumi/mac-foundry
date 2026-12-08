@@ -44,18 +44,32 @@ import FoundryCore
 public struct UtilityJobStatus<Value: Sendable>: View {
     public let job: UtilityJob<Value>
     public init(_ job: UtilityJob<Value>) { self.job = job }
+    /// Takes no space while the job is idle, so an unused status line never leaves a gap in the layout.
     public var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                if job.busy { ProgressView().controlSize(.small) }
-                Text(job.status).font(.callout).foregroundStyle(.secondary)
-                Spacer()
-                if job.busy { Button("Cancel") { job.cancel() } }
+        if job.busy || !job.status.isEmpty || job.error != nil {
+            VStack(alignment: .leading, spacing: FoundrySpace.related) {
+                HStack(spacing: FoundrySpace.related) {
+                    if job.busy {
+                        ProgressView().controlSize(.small)
+                    } else if job.error == nil {
+                        Image(systemName: "checkmark.circle").foregroundStyle(.secondary)
+                            .accessibilityHidden(true)
+                    }
+                    Text(job.status).font(.callout).foregroundStyle(.secondary)
+                    Spacer(minLength: FoundrySpace.related)
+                    if job.busy { Button("Cancel") { job.cancel() }.keyboardShortcut(".", modifiers: .command) }
+                }
+                if let message = job.error {
+                    // Status colour on the symbol only; the words stay primary (DESIGN.md §5).
+                    Label {
+                        Text(message).foregroundStyle(.primary).textSelection(.enabled)
+                    } icon: {
+                        Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                    }
+                }
             }
-            if let message = job.error {
-                Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.primary)
-                    .textSelection(.enabled)
-            }
+            .padding(.top, FoundrySpace.tight)
+            .accessibilityElement(children: .contain)
         }
     }
 }
