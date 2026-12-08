@@ -24,7 +24,7 @@ Covers Legal Binder, Redline, Form Merge, Billable and Typecase ([decision 0003]
 4. **Create five app records** in App Store Connect (My Apps > + > New App, platform macOS) with bundle IDs `com.runlumi.legalbinder`, `.redline`, `.formmerge`, `.billable`, `.typecase`. The archive step already registered the IDs under team 7MBXZKYSY4.
 5. **Fill in each listing** from `Apps/<App>/APP-STORE.md`. Supply a support URL, a privacy policy URL and the copyright line. Set the price (the hypotheses are in each file). App Privacy: "Data Not Collected".
 6. **Screenshots** (see below): at least one per app.
-7. **Check the remaining release gates** in each `Apps/<App>/RELEASE.md`. Hand walkthroughs, keyboard and VoiceOver use, and checking output in Acrobat are not done yet. Typecase activation has never been run from a signed sandboxed build, so test it before you submit.
+7. **Check the remaining release gates** in each `Apps/<App>/RELEASE.md`. Hand walkthroughs, keyboard and VoiceOver use, and checking output in Acrobat are not done yet. Typecase session activation passed in a signed sandboxed build on 2026-12-08 (see below); reopening a folder from its saved bookmark after relaunch still needs one run by hand before pressing Release.
 8. **Archive and upload:** `python3 scripts/foundry.py archive <App> --team <TEAM>`, then open the archive in Xcode's Organizer and choose Distribute App > App Store Connect. Or run `python3 scripts/foundry.py export <App> --team <TEAM>` and upload the `.pkg` with Transporter.
 9. **Submit for Review** in App Store Connect, one app at a time. Answer review questions honestly. The listings make no court-rule, redaction, tax or licensing claims.
 
@@ -39,7 +39,9 @@ Use synthetic data only. Never capture a real client's document.
 
 ## Typecase activation check (before pressing Release)
 
-Typecase activation has not been run from a sandboxed build by a person yet; it needs a folder chosen in the Open panel, which can't be scripted here. Build a signed, sandboxed Debug copy:
+**Result, 2026-12-08:** passed. A signed, sandboxed Debug build (team 7MBXZKYSY4, `com.apple.security.app-sandbox` on) activated 4 of 4 font files for the login session and deactivated 4 of 4, exit 0. The fonts (copies of Arial, Didot, Futura and Georgia from `build/demo-inputs/typecase`) were placed inside the Debug app bundle and the app re-signed, because macOS blocks writing into the app's container. This covers session activation under the sandbox; it does not cover a folder chosen in the Open panel and reopened from its security-scoped bookmark after relaunch. Do that once by hand:
+
+Build a signed, sandboxed Debug copy:
 
 ```bash
 cd Apps/Typecase && xcodebuild -project Typecase.xcodeproj -scheme Typecase -configuration Debug -destination generic/platform=macOS -derivedDataPath ../../DerivedData/Typecase-SignedDebug -allowProvisioningUpdates DEVELOPMENT_TEAM=7MBXZKYSY4 build
