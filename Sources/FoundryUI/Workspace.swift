@@ -114,10 +114,12 @@ public struct WorkspaceTitle: View {
     }
 }
 
-/// Secondary text that meets the studio's 4.5:1 target (DESIGN.md §5, §11). On macOS 27 the system
-/// secondary style renders #929292 in light mode: 3.1:1 on white. This keeps the system style where it
-/// already passes (dark mode 6.1:1, selected rows, which macOS draws in white) and otherwise uses #6B6B70
-/// (5.3:1 on white, 4.5:1 on the grey window background), darker still with Increase Contrast.
+/// Secondary text that meets the studio's 4.5:1 target (DESIGN.md §5, §11) as it is actually drawn. On macOS 27
+/// the system secondary style renders #929292 in light mode: 3.1:1 on white. This keeps the system style where
+/// it already passes (dark mode 6.1:1, selected rows, which macOS draws in white) and otherwise uses #545459
+/// (7.5:1 on white, 6.4:1 on the window grey). The colour sits well above 4.5:1 because caption-size text on a
+/// 1x display anti-aliases lighter: #6B6B70 measured 3.6:1 there, #545459 is chosen so it clears 4.5:1.
+/// Increase Contrast uses #3D3D42.
 public struct FoundrySecondaryStyle: ShapeStyle {
     public init() {}
     public func resolve(in environment: EnvironmentValues) -> some ShapeStyle {
@@ -133,7 +135,7 @@ public struct FoundrySecondaryStyle: ShapeStyle {
     static func grey(colorScheme: ColorScheme, contrast: ColorSchemeContrast,
                      prominence: BackgroundProminence) -> Double? {
         if colorScheme == .dark || prominence == .increased { return nil }
-        return contrast == .increased ? 0.30 : 0.42
+        return contrast == .increased ? 0.24 : 0.33
     }
 }
 

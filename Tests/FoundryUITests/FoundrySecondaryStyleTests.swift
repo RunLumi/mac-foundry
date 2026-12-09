@@ -16,9 +16,11 @@ final class FoundrySecondaryStyleTests: XCTestCase {
     func testLightModeUsesDarkerGreyThatPassesOnWhiteAndWindowGrey() throws {
         let grey = try XCTUnwrap(FoundrySecondaryStyle.grey(colorScheme: .light, contrast: .standard,
                                                             prominence: .standard))
-        XCTAssertEqual(grey, 0.42, accuracy: 0.0001)
+        XCTAssertEqual(grey, 0.33, accuracy: 0.0001)
         XCTAssertGreaterThanOrEqual(contrast(grey: grey, on: 1.0), 4.5, "on white")
-        XCTAssertGreaterThanOrEqual(contrast(grey: grey, on: 236.0 / 255.0), 4.5, "on #ECECEC window background")
+        // Headroom for anti-aliasing: caption text at 1x draws lighter than its colour, so the colour needs
+        // about 6:1 for the rendered strokes to clear 4.5:1.
+        XCTAssertGreaterThanOrEqual(contrast(grey: grey, on: 236.0 / 255.0), 6.0, "on #ECECEC window background")
     }
 
     func testIncreaseContrastIsDarkerStill() throws {
