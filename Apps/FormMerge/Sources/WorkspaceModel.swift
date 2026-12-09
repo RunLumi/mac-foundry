@@ -70,6 +70,21 @@ struct RowItem: Identifiable, Sendable {
         }
     }
 
+    /// Handles the file importer's answer for whichever import was pending.
+    func finishImport(_ result: Result<URL, Error>) {
+        guard let target = pendingImport else { return }
+        pendingImport = nil
+        switch result {
+        case .success(let url): importChosen(url, as: target)
+        case .failure(let error): alert = error.localizedDescription
+        }
+    }
+
+    /// Handles the file exporter's answer: only a failure needs the person's attention.
+    func reportExportResult(_ result: Result<URL, Error>) {
+        if case .failure(let error) = result { alert = error.localizedDescription }
+    }
+
     private func loadTemplate(_ url: URL) {
         isLoading = true
         Task {

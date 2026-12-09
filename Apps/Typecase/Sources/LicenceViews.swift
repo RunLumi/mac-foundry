@@ -123,6 +123,10 @@ struct LicenceEditor: View {
     }
 
     private var isValid: Bool {
+        Self.isValid(record, families: families, clientLicensee: clientLicensee, seats: seats)
+    }
+
+    static func isValid(_ record: LicenceRecord, families: String, clientLicensee: String, seats: String) -> Bool {
         !record.vendor.trimmingCharacters(in: .whitespaces).isEmpty && !Names.list(families).isEmpty
             && (record.licensee == .studio || !clientLicensee.trimmingCharacters(in: .whitespaces).isEmpty)
             && (seats.isEmpty || Int(seats).map { $0 > 0 } == true)
@@ -138,15 +142,21 @@ struct LicenceEditor: View {
     }
 
     private func save() {
+        onSave(Self.saved(record, families: families, clients: clients, clientLicensee: clientLicensee,
+                          seats: seats, date: hasDate ? date : nil))
+        dismiss()
+    }
+
+    static func saved(_ record: LicenceRecord, families: String, clients: String, clientLicensee: String,
+                      seats: String, date: Date?) -> LicenceRecord {
         var saved = record
         saved.vendor = record.vendor.trimmingCharacters(in: .whitespaces)
         saved.families = Names.list(families)
         saved.coveredClients = Names.list(clients)
         saved.seats = Int(seats)
-        saved.purchaseDate = hasDate ? date : nil
+        saved.purchaseDate = date
         if record.licensee != .studio { saved.licensee = .client(clientLicensee.trimmingCharacters(in: .whitespaces)); saved.allowsClientWork = false }
-        onSave(saved)
-        dismiss()
+        return saved
     }
 
     private func attachDocument(_ result: Result<URL, Error>) {

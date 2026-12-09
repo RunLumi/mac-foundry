@@ -1,4 +1,5 @@
 import Foundation
+import FoundryCore
 import Observation
 import FoundryDocuments
 import FoundryUI
@@ -10,6 +11,14 @@ struct Exhibit: Identifiable, Equatable {
     let granted: Bool
     var scan: ExhibitScan?
     var name: String { url.deletingPathExtension().lastPathComponent }
+
+    /// Navigator subtitle: scan state, page count and Bates span once a range is planned.
+    func detail(range: ExhibitRange?, prefix: String) -> String {
+        guard let scan else { return "Not scanned" }
+        let pages = scan.pages == 1 ? "1 page" : "\(scan.pages) pages"
+        guard let range else { return pages }
+        return "\(pages) · \(range.batesRange(prefix: prefix))"
+    }
     static func == (a: Exhibit, b: Exhibit) -> Bool { a.id == b.id && a.scan?.id == b.scan?.id }
 }
 
@@ -59,6 +68,47 @@ struct Finding: Identifiable, Equatable {
     var openFindings: Int { findings.filter { !reviewed.contains($0.id) }.count }
     var prefixValid: Bool { prefix.range(of: #"^[A-Za-z0-9_-]{1,24}$"#, options: .regularExpression) != nil }
     var canBuild: Bool { scanned && openFindings == 0 && acknowledged && prefixValid && (1...999_499).contains(start) && !busy }
+
+    /// Review ledger header. A missing flag is never presented as assurance.
+    var ledgerStatus: String {
+        if exhibits.isEmpty { return "Add exhibits to begin." }
+        if !scanned { return "Not scanned. Scan text (⌘R) to list possible identifiers and text-less pages." }
+        if findings.isEmpty { return "No flags found. That is not assurance: review every page yourself." }
+        return "\(openFindings) of \(counted(findings.count, "item")) still to review · ⌘] next"
+    }
+
+    /// Export plan summary: exhibit/page totals and the Bates span, or a prompt to scan first.
+    var planSummary: String {
+        guard scanned, let first = ranges.first, let last = ranges.last else {
+            return "Scan to plan Bates numbers."
+        }
+        return "\(counted(exhibits.count, "exhibit")) · \(counted(totalPages, "page"))\n"
+            + BatesNumber.format(prefix: prefix, number: first.firstNumber) + " – "
+            + BatesNumber.format(prefix: prefix, number: last.lastNumber)
+    }
+
+    /// Whether the error alert is showing; dismissing it clears the message.
+    var errorShown: Bool {
+        get { error != nil }
+        set { if !newValue { error = nil } }
+    }
+
+    /// File picker outcome: add the chosen PDFs or surface the failure.
+    func importFinished(_ result: Result<[URL], Error>) {
+        do { add(try result.get()) } catch { self.error = error.localizedDescription }
+    }
+
+    /// Save panel outcome. The built output is discarded either way; a failed save is reported.
+    func exportFinished(_ result: Result<URL, Error>) {
+        if case .failure(let failure) = result { error = failure.localizedDescription }
+        invalidateOutput()
+    }
+
+    /// Drag-and-drop of PDFs onto the navigator; refused while a job runs.
+    func drop(_ urls: [URL]) -> Bool {
+        guard !busy else { return false }
+        add(urls); return true
+    }
 
     func add(_ urls: [URL]) {
         guard !busy else { return }
@@ -159,6 +209,17 @@ struct Finding: Identifiable, Equatable {
     }
 
     func invalidateOutput() { output = nil }
+
+    #if DEBUG
+    /// Loads and scans the synthetic demo set from a folder of PDFs (Debug builds only).
+    func loadDemo(from dir: String) {
+        guard let names = try? FileManager.default.contentsOfDirectory(atPath: dir) else { return }
+        add(names.filter { $0.hasSuffix(".pdf") && !$0.contains("Binder") }.sorted()
+            .map { URL(fileURLWithPath: dir).appendingPathComponent($0) })
+        prefix = "SMITH"
+        scan()
+    }
+    #endif
 
     private func invalidate() {
         inputGeneration &+= 1

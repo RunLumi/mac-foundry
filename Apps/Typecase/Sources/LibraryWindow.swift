@@ -9,6 +9,17 @@ enum SidebarItem: Hashable {
     case project(UUID)
 }
 
+extension SidebarItem {
+    @MainActor func title(in model: LibraryModel) -> String {
+        switch self {
+        case .allFonts: "All Fonts"
+        case .problems: "Problems"
+        case .licences: "Licences"
+        case .project(let id): model.project(id)?.name ?? "Project"
+        }
+    }
+}
+
 struct LibraryWindow: View {
     @Environment(LibraryModel.self) private var model
     @State private var sidebar: SidebarItem? = .allFonts
@@ -62,14 +73,7 @@ struct LibraryWindow: View {
         }
     }
 
-    private var title: String {
-        switch sidebar {
-        case .allFonts, nil: "All Fonts"
-        case .problems: "Problems"
-        case .licences: "Licences"
-        case .project(let id): model.project(id)?.name ?? "Project"
-        }
-    }
+    private var title: String { (sidebar ?? .allFonts).title(in: model) }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItemGroup(placement: .primaryAction) {

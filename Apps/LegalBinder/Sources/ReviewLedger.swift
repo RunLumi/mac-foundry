@@ -19,7 +19,7 @@ struct ReviewLedger: View {
 
     @ViewBuilder private var findings: some View {
         Text("Review ledger").font(.headline).padding([.horizontal, .top], 14)
-        Text(status).font(.caption).foregroundStyle(.foundrySecondary).fixedSize(horizontal: false, vertical: true)
+        Text(model.ledgerStatus).font(.caption).foregroundStyle(.foundrySecondary).fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 14).padding(.bottom, 6)
         if model.scanned && !model.findings.isEmpty {
             List(model.findings) { finding in
@@ -31,13 +31,6 @@ struct ReviewLedger: View {
         } else {
             Spacer()
         }
-    }
-
-    private var status: String {
-        if model.exhibits.isEmpty { return "Add exhibits to begin." }
-        if !model.scanned { return "Not scanned. Scan text (⌘R) to list possible identifiers and text-less pages." }
-        if model.findings.isEmpty { return "No flags found. That is not assurance: review every page yourself." }
-        return "\(model.openFindings) of \(counted(model.findings.count, "item")) still to review · ⌘] next"
     }
 }
 
@@ -99,7 +92,7 @@ private struct ExportPlan: View {
             }
             Toggle("Stamp exhibit label on first pages", isOn: $model.options.labelExhibits)
             Toggle("Index page (not Bates-numbered)", isOn: $model.options.includeIndex)
-            Text(summary).font(.callout).monospacedDigit().fixedSize(horizontal: false, vertical: true)
+            Text(model.planSummary).font(.callout).monospacedDigit().fixedSize(horizontal: false, vertical: true)
             if !model.prefixValid { Text("Prefix: 1–24 letters, digits, - or _.").font(.caption).foregroundStyle(.red) }
             Toggle("I reviewed the pages. Text flags are incomplete, scanned pages need OCR, and the output is NOT redacted.",
                    isOn: $model.acknowledged)
@@ -113,14 +106,5 @@ private struct ExportPlan: View {
             .buttonStyle(.borderedProminent).controlSize(.large).disabled(!model.canBuild)
         }
         .disabled(model.busy)
-    }
-
-    private var summary: String {
-        guard model.scanned, let first = model.ranges.first, let last = model.ranges.last else {
-            return "Scan to plan Bates numbers."
-        }
-        return "\(counted(model.exhibits.count, "exhibit")) · \(counted(model.totalPages, "page"))\n"
-            + BatesNumber.format(prefix: model.prefix, number: first.firstNumber) + " – "
-            + BatesNumber.format(prefix: model.prefix, number: last.lastNumber)
     }
 }

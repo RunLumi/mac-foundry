@@ -52,8 +52,13 @@ struct ResultsTray: View {
     }
 
     private func reveal(_ summary: MergeSummary) {
+        NSWorkspace.shared.activateFileViewerSelecting(Self.revealTargets(for: summary))
+    }
+
+    /// Selecting hundreds of files in Finder is unusable, so a large run reveals its folder instead.
+    static func revealTargets(for summary: MergeSummary) -> [URL] {
         let files = summary.writtenFiles
-        NSWorkspace.shared.activateFileViewerSelecting(files.count <= 200 ? files : [summary.folder])
+        return files.count <= 200 ? files : [summary.folder]
     }
 
     private func headlineKind(_ summary: MergeSummary) -> StatusLabel.Kind {
