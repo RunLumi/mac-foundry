@@ -22,7 +22,7 @@ Integrated local source commit `55fdbcfd8838341870c7f19ae2f56ac554f27670`; Apple
 
 Primary acceptance: Pure tests reject fully off-screen/invalid frames and allow ordinary/partially visible edge frames before Accessibility calls. On a signed development Mac, explicitly allow Accessibility; capture two regular app windows, move them, restore and independently measure frames. Deny/revoke permission, change display geometry, close/reopen windows, use duplicate titles, and test unsupported apps. Report partial outcomes without claiming all restored. G06/G07/G10/G15 remain unknown.
 
-Release decision: BLOCKED until applicable hard gates pass. No customer data or invented results.
+Release decision: Mac App Store withdrawn (see distribution decision below). Developer ID release BLOCKED until applicable hard gates pass. No customer data or invented results.
 
 ## Hosted CI — 2026-12-06
 
@@ -44,7 +44,7 @@ Current source uses AXUIElement to inspect and set positions and sizes of other 
 
 Apple's current [Mac App Review Guidelines, 2.4.5(i)](https://developer.apple.com/app-store/review/guidelines/) require Mac App Store apps to be appropriately sandboxed. Apple's [App Sandbox documentation](https://developer.apple.com/documentation/security/protecting-user-data-with-app-sandbox) lists Accessibility API use among sandbox-incompatible functions for assistive apps. In an Apple Developer Technical Support [answer about a macOS window manager](https://developer.apple.com/forums/thread/805556), DTS states that Accessibility APIs cannot be used from a sandboxed app and recommends Developer ID direct distribution. The current WorkspaceFlow implementation depends on those APIs for its core restore workflow.
 
-Interim decision: BLOCKED for Mac App Store submission unless the core workflow is redesigned to use a supported sandbox-compatible API or Apple confirms an applicable exception. This is an engineering eligibility assessment, not a final App Review ruling. No upload or submission has been attempted.
+Interim decision (superseded by the 2026-12-08 distribution decision below): BLOCKED for Mac App Store submission unless the core workflow is redesigned to use a supported sandbox-compatible API or Apple confirms an applicable exception. This is an engineering eligibility assessment, not a final App Review ruling. No upload or submission has been attempted.
 
 ## AppIcon source and catalog validation — source `d826e394c801f27f26293b914d62b3f5fd4defe3` (2026-12-06)
 
@@ -81,3 +81,20 @@ Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/
 `python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. The WorkspaceFlow overlay log and result bundle are under `/private/tmp/mac-foundry-native-ui-local-20261208-0429/WorkspaceFlow/` (`xcodebuild.log`, `Tests.xcresult`). Xcode used ad-hoc test signing (`CODE_SIGN_IDENTITY=-`); no production identity was used.
 
 This action compiles the app and XCTest overlay only. **No test case ran.** It does not validate the running UI, accessibility, permissions, recovery or any G01-G15 gate.
+
+### Distribution decision — 2026-12-08
+- Trigger: a signed Mac App Store package (`com.runlumi.workspaceflow` 0.1.0 (1)) was rejected by Apple Transporter at upload because the executable lacks `com.apple.security.app-sandbox=true`.
+- Decision: ship WorkspaceFlow only by Developer ID direct distribution (hardened runtime, notarized, stapled). Do not resubmit to the Mac App Store while cross-app move/resize is the core feature. Keep `ENABLE_APP_SANDBOX: NO`; do not add sandboxing.
+- Evidence rechecked 2026-12-08 on Apple's live pages:
+  - [Protecting user data with App Sandbox](https://developer.apple.com/documentation/security/protecting-user-data-with-app-sandbox), section "Review functionality that is incompatible with App Sandbox", lists "Use of accessibility APIs in assistive apps" among activities the OS forbids in a sandbox.
+  - [App Review Guideline 2.4.5(i)](https://developer.apple.com/app-store/review/guidelines/): Mac App Store apps must be appropriately sandboxed.
+  - DTS (Quinn, accepted answer on [thread 805556](https://developer.apple.com/forums/thread/805556), Oct 2025): Accessibility APIs cannot be used from a sandboxed app; `com.apple.security.accessibility` is not a real entitlement; the only path for that window manager is Developer ID. In Jan 2026, [thread 810677](https://developer.apple.com/forums/thread/810677) reports sandboxed AX trust never being granted, and DTS points back to 805556.
+  - No temporary-exception or managed entitlement covers Accessibility control of other apps. Apple Events temporary exceptions do not move arbitrary windows. Older window managers still on the Mac App Store are not precedent: DTS notes that apps first published before the sandbox requirement (macOS 10.7.3 era) may be unsandboxed.
+- Rejected alternatives: (a) a sandboxed build limited to WorkspaceFlow's own windows, which removes the product's job; (b) AppleScript/Apple Events per-app scripting, which needs per-target temporary exceptions, misses most apps and would still face review; (c) a non-sandboxed helper bundled in the store app, which App Review does not allow.
+- App Store Connect record `6843599424` stays as an unsubmitted draft. Removing it is the account owner's call.
+- Evidence that would verify the Developer ID path (none collected yet):
+  1. A Developer ID Application-signed build of the exact source commit: `codesign --verify --deep --strict` passes, and `codesign -d --entitlements -` shows no sandbox and no `com.apple.security.accessibility` key.
+  2. `xcrun notarytool submit --wait` returns Accepted with a recorded submission ID; `xcrun stapler validate` passes; `spctl -a -vv -t exec` reports "source=Notarized Developer ID".
+  3. On a clean Mac (or a fresh user account): first launch passes Gatekeeper; the Accessibility prompt appears; after grant, `AXIsProcessTrusted()` is true; the primary acceptance run above passes, with independently measured frames before and after restore; revoking permission produces the designed error.
+  4. Gates G01–G15 recorded against that signed build's hashes.
+- Would reverse this decision: an Apple documentation change, or written App Review/DTS confirmation, that a sandboxed app may control other apps' windows through a supported API or entitlement.
