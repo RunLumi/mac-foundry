@@ -14,6 +14,8 @@ targets:
       - path: Resources
     dependencies:
       - package: MacFoundry
+        product: FoundryCore
+      - package: MacFoundry
         product: FoundryUI
       - package: MacFoundry
         product: FoundryDocuments
@@ -21,18 +23,52 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.legalbinder
         INFOPLIST_KEY_CFBundleDisplayName: "Legal Binder"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.business
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
         MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        CURRENT_PROJECT_VERSION: "2"
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  LegalBinderTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: LegalBinder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.legalbinder.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/LegalBinder.app/Contents/MacOS/LegalBinder"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  LegalBinderUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: LegalBinder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.legalbinder.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: LegalBinder
 schemes:
   LegalBinder:
     build:
       targets:
         LegalBinder: all
+    test:
+      targets:
+        - LegalBinderTests
+        - LegalBinderUITests

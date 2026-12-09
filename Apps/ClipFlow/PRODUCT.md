@@ -8,9 +8,9 @@ Packaging: one app, free tier plus in-app Pro unlock, not separate Free and Pro 
 Recover recently copied text from an explicit, temporary clipboard history. Target ordinary Mac users with a high-intent need. Validate willingness to pay against built-in/free substitutes before broadening scope.
 
 ## Current source scope
-Opt-in window-session text capture, at most 100 entries of 32,768 characters each. In-memory only; no launch agent, cloud, images, files, persistence, global shortcut or reliable password detection. Known concealed/transient markers are skipped; other secrets may still be captured. Pause or clear at any time.
+Opt-in process-session text capture, at most 100 entries of 32,768 characters each, with up to 20 pins. The menu-bar icon shows capture state; capture can continue after the main window closes and auto-pauses after 15 minutes. History stays in memory until cleared or ClipFlow quits. No launch agent, cloud, images, files, persistence, global shortcut or reliable password detection. Known concealed/transient markers are skipped; other secrets may still be captured. Pause or clear from the menu bar at any time.
 
 ## Acceptance
-With synthetic clipboard strings, test opt-in, deduplication, secret-marker exclusion, search, copy-back, pause and clear. Confirm no history files or network traffic and no capture after window closes.
+With synthetic clipboard strings, test opt-in, deduplication, secret-marker exclusion, menu-bar search/copy-back, pause and clear. A uniquely named system pasteboard test exercises the AppKit adapter with synthetic text without touching the general clipboard. Confirm an explicit session persists after main-window close, auto-pauses after 15 minutes, stops on pause/quit, and creates no history files or network traffic.
 
 First launch gate: 100 organic paid purchases in 30 days is a provisional target, not an estimate. Test qualified demo traffic and paid intent before shipping; record refunds, conversion and support. No payment collection until approved.

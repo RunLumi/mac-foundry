@@ -1,0 +1,73 @@
+name: Redline
+options:
+  deploymentTarget:
+    macOS: "15.0"
+packages:
+  MacFoundry:
+    path: ../..
+targets:
+  Redline:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources
+    dependencies:
+      - package: MacFoundry
+        product: FoundryCompare
+      - package: MacFoundry
+        product: FoundryCore
+      - package: MacFoundry
+        product: FoundryUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.redline
+        INFOPLIST_KEY_CFBundleDisplayName: "Redline"
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: App.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: YES
+  RedlineTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Redline
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.redline.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Redline.app/Contents/MacOS/Redline"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  RedlineUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: Redline
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.redline.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: Redline
+schemes:
+  Redline:
+    build:
+      targets:
+        Redline: all
+    test:
+      targets:
+        - RedlineTests
+        - RedlineUITests

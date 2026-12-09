@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "description": "Mac Foundry exact-candidate QA; source of checklist IDs, weights and native smoke baseline",
+  "hard_gates": {
+    "G01": {
+      "title": "Source safety",
+      "acceptance": "Hash originals before/after; reject overwrite, links and unintended scope; verify undo or separate derivative.",
+      "layer": "unit/integration + manual",
+      "na_allowed": false
+    },
+    "G02": {
+      "title": "Truthful states",
+      "acceptance": "Inspect empty, loading, success, partial, stale, cancelled, denied, failure; distinguish unchecked/verified; invalidate stale approvals.",
+      "layer": "native UI + review",
+      "na_allowed": false
+    },
+    "G03": {
+      "title": "Crash recovery",
+      "acceptance": "Force quit during import/processing/export; reopen; verify no corrupted source, false completion or unsafe temp recovery.",
+      "layer": "native runtime",
+      "na_allowed": false
+    },
+    "G04": {
+      "title": "Cancellation",
+      "acceptance": "Cancel at every meaningful phase and late publication boundary; verify bounded acknowledgement, no invalid output, explicit partial external changes.",
+      "layer": "integration + UI",
+      "na_allowed": false
+    },
+    "G05": {
+      "title": "Keyboard",
+      "acceptance": "Finish the primary task with keyboard only, visible focus, standard menus/shortcuts, no traps; test repeat expert path.",
+      "layer": "native UI + manual",
+      "na_allowed": false
+    },
+    "G06": {
+      "title": "Accessibility",
+      "acceptance": "Accessibility Inspector and VoiceOver/Full Keyboard Access; names, roles, values, logical focus, contrast, non-color cues, reduced motion/transparency.",
+      "layer": "native + manual",
+      "na_allowed": false
+    },
+    "G07": {
+      "title": "Window resilience",
+      "acceptance": "Minimum/default/max useful window sizes; light/dark; 13-inch and external/scaled displays; multi-window independence where applicable.",
+      "layer": "native screenshots + manual",
+      "na_allowed": false
+    },
+    "G08": {
+      "title": "File resilience",
+      "acceptance": "Missing, unreadable, malformed, locked, changed, large, Unicode files, symlinks, permission loss, disk full, unplugged volume; fail safely.",
+      "layer": "fixtures + signed runtime",
+      "na_allowed": false
+    },
+    "G09": {
+      "title": "Performance",
+      "acceptance": "Measure actual p50/p95 latency, peak memory, energy and cancellation on slowest supported Mac; record fixture, hardware and version.",
+      "layer": "benchmark + trace",
+      "na_allowed": false
+    },
+    "G10": {
+      "title": "Privacy truth",
+      "acceptance": "Inspect signed entitlements and privacy manifests; verify offline/network and filesystem scope, permission timing, retention/deletion, no hidden model fallback or secret logs.",
+      "layer": "signed runtime + audit",
+      "na_allowed": false
+    },
+    "G11": {
+      "title": "Export verification",
+      "acceptance": "Independently reopen outputs, verify expected content/format, hashes or render/track properties and destination behavior; no false export success.",
+      "layer": "independent parser/app",
+      "na_allowed": false
+    },
+    "G12": {
+      "title": "Upgrade safety",
+      "acceptance": "Migrate real prior-version synthetic data/settings; preserve user artifacts and reversibility; first release N/A only with evidence.",
+      "layer": "migration fixtures",
+      "na_allowed": true
+    },
+    "G13": {
+      "title": "Supportability",
+      "acceptance": "Actionable error copy, recovery instructions, privacy-safe diagnostics, documentation and support paths; verify against current behavior.",
+      "layer": "manual + fixtures",
+      "na_allowed": false
+    },
+    "G14": {
+      "title": "Domain assurance",
+      "acceptance": "Review actual product-specific risk, adversarial corpus, unsupported features and claims; qualified domain review when high-consequence.",
+      "layer": "domain review",
+      "na_allowed": false
+    },
+    "G15": {
+      "title": "Distribution",
+      "acceptance": "Verify release configuration, signed/notarized or MAS candidate on clean Mac, permissions, licenses, SBOM and legal/privacy requirements.",
+      "layer": "signed runtime + audit",
+      "na_allowed": false
+    }
+  },
+  "quality_gates": {
+    "Q01": {
+      "title": "Primary job",
+      "acceptance": "Fresh user completes the intended job end-to-end from a realistic synthetic input to useful result without developer help; record time, outcome and defects. Compare at least one relevant alternative.",
+      "na_allowed": false
+    },
+    "Q02": {
+      "title": "Premium design",
+      "acceptance": "Review actual screenshots for hierarchy, spacing, typography, content density, native chrome, distinct identity, useful motion and every meaningful state; no fabricated screenshots.",
+      "na_allowed": false
+    },
+    "Q03": {
+      "title": "Icon and assets",
+      "acceptance": "Original editable master/provenance, three concepts reviewed, actual target asset catalog and system-rendered icon at representative 16–1024 px sizes; light/dark/tinted where applicable.",
+      "na_allowed": false
+    },
+    "Q04": {
+      "title": "Localization",
+      "acceptance": "Declared locale matrix, String Catalog and metadata completeness, no missing keys or inappropriate fallback; validate plurals, long labels, RTL/CJK, Unicode and representative native screenshots. Distinguish translated/reviewed/runtime-validated.",
+      "na_allowed": false
+    },
+    "Q05": {
+      "title": "Commerce and first run",
+      "acceptance": "Verify $9.99 utility purchase model or product-approved pricing, regional display, entitlements/restore/refunds/offline where relevant; no paywall on user files, no account wall, clear first-run/demo.",
+      "na_allowed": false
+    },
+    "Q06": {
+      "title": "Store and trust",
+      "acceptance": "Accurate name/ASO/subtitle/description and supported format claims; current metadata limits, original screenshots/demo from exact feature build, support/privacy/release notes; no prohibited claims.",
+      "na_allowed": false
+    },
+    "Q07": {
+      "title": "Native UI regression",
+      "acceptance": "Run native XCUITest smoke and app-specific primary workflow regression tests against the candidate or a documented equivalent build; record source and candidate differences. Compile-only is not a pass.",
+      "na_allowed": false
+    },
+    "Q08": {
+      "title": "Release review",
+      "acceptance": "Independent reviewer examines exact candidate, defect ledger, failed/retried tests and limitations; zero open critical/high release defects. Release approval remains a separate explicit human action.",
+      "na_allowed": false
+    }
+  },
+  "weights": {
+    "correctness_recovery": 30,
+    "task_effectiveness": 20,
+    "expert_efficiency": 15,
+    "performance": 10,
+    "accessibility": 10,
+    "hierarchy_identity": 10,
+    "delight": 5
+  },
+  "score_floor": 3,
+  "apps": {
+    "ArchiveFlow": {
+      "commercial": true,
+      "threshold": 95,
+      "smoke": {
+        "control": "Add files",
+        "disabled": [
+          "Create ZIP"
+        ],
+        "picker": true
+      },
+      "cases": {
+        "AF01": {
+          "acceptance": "Create stored/compressed ZIP from real fixture files; verify with independent unzip/CRC and byte hashes.",
+          "na_allowed": false
+        },
+        "AF02": {
+          "acceptance": "Inspect malformed, encrypted, nested, traversal, Unicode-collision, symlink and bomb archives; reject unsupported entries and expanded sizes.",
+          "na_allowed": false
+        },
+        "AF03": {
+          "acceptance": "Extract allowed files to new directory; verify paths, source hashes, existing destination, cancellation/partial outputs and space exhaustion.",
+          "na_allowed": false
+        }
+      }
+    },
+    "PhotoTidy": {
+      "commercial": true,
+      "threshold": 95,
+      "smoke": {
+        "control": "Scan folder",
+        "disabled": [],
+        "picker": true
+      },
+      "cases": {
+        "PT01": {
+          "acceptance": "Exact duplicate corpus including near duplicates, same sizes with different bytes, hidden files and links; independent hashes and byte totals.",
+          "na_allowed": false
+        },
+        "PT02": {
+          "acceptance": "Labeled visual similarity corpus with rotations, edits and false matches; measure precision/recall and inspect side-by-side thumbnails.",
+          "na_allowed": false
+        },
+        "PT03": {
+          "acceptance": "Review keep/remove decisions; verify reversible cleanup if offered, stale-source recheck and no unintended deletion.",
+          "na_allowed": false
+        }
+      }
+    },
+    "Reclaim": {
+      "commercial": true,
+      "threshold": 95,
+      "smoke": {
+        "control": "Scan folder",
+        "disabled": [],
+        "picker": true
+      },
+      "cases": {
+        "RC01": {
+          "acceptance": "Verify totals and ranking against independent file measurements including APFS clones, sparse files, links, packages and inaccessible locations; distinguish logical/allocated/reclaimable.",
+          "na_allowed": false
+        },
+        "RC02": {
+          "acceptance": "Explore filters and CSV; validate formula-safe CSV, counts, Unicode and scope disclosures.",
+          "na_allowed": false
+        },
+        "RC03": {
+          "acceptance": "Review cleanup actions and recoverability if offered; verify actual disk changes without touching out-of-scope originals.",
+          "na_allowed": false
+        }
+      }
+    },
+    "ShareReady": {
+      "commercial": true,
+      "threshold": 95,
+      "smoke": {
+        "control": "Choose image",
+        "disabled": [
+          "Fit to budget"
+        ],
+        "picker": true
+      },
+      "cases": {
+        "SR01": {
+          "acceptance": "JPEG/PNG/HEIC images across sizes, alpha, orientation and corrupt data; exact byte cap and decode/fidelity; source unchanged.",
+          "na_allowed": false
+        },
+        "SR02": {
+          "acceptance": "PDF page geometry/count, legibility, signatures/forms/text loss warnings, exact budget and independent render review.",
+          "na_allowed": false
+        },
+        "SR03": {
+          "acceptance": "Video compatibility, complete duration/audio/video tracks, byte cap, independently play output; fail clearly if budget impossible.",
+          "na_allowed": false
+        }
+      }
+    },
+    "ClipFlow": {
+      "commercial": true,
+      "threshold": 95,
+      "smoke": {
+        "control": "clip.captureToggle",
+        "disabled": [
+          "Clear history"
+        ],
+        "picker": false
+      },
+      "cases": {
+        "CF01": {
+          "acceptance": "Capture starts only with opt-in; known concealed/transient markers skipped; pause, automatic timeout, quit and clear stop collection.",
+          "na_allowed": false
+        },
+        "CF02": {
+          "acceptance": "Search, pin, deduplication, copy-back, limit/eviction and menu bar/window lifecycle; keyboard-only primary workflow.",
+          "na_allowed": false
+        },
+        "CF03": {
+          "acceptance": "Inspect persistence/retention settings, filesystem/logs and multi-window isolation; no secret exposure beyond documented limits.",
+          "na_allowed": false
+        }
+      }
+    },
+    "QuietWeb": {
+      "commercial": true,
+      "threshold": 95,
+      "smoke": {
+        "control": "Check status",
+        "disabled": [],
+        "picker": false
+      },
+      "cases": {
+        "QW01": {
+          "acceptance": "Install signed host and extension; enable/disable/reload independently and verify status corresponds to Safari.",
+          "na_allowed": false
+        },
+        "QW02": {
+          "acceptance": "Controlled synthetic web fixtures plus supported live-site selector checks; hide intended distractions, preserve search/playback and normal navigation.",
+          "na_allowed": false
+        },
+        "QW03": {
+          "acceptance": "Permission denial, missing extension, rules changes and disable/recovery; no traffic interception or browsing history collection.",
+          "na_allowed": false
+        }
+      }
+    },
+    "ScreenText": {
+      "commercial": true,
+      "threshold": 95,
+      "smoke": {
+        "control": "Open image",
+        "disabled": [],
+        "picker": true
+      },
+      "cases": {
+        "ST01": {
+          "acceptance": "Known screenshot corpus across supported languages, rotations, small fonts and mixed text; measure character/word error rates.",
+          "na_allowed": false
+        },
+        "ST02": {
+          "acceptance": "Explicit clipboard/region capture, selector and keyboard workflow; no background capture or stale result; copy/export verified.",
+          "na_allowed": false
+        },
+        "ST03": {
+          "acceptance": "Large/malformed images, denied permissions, unsupported recognition language, cancellation and offline behavior.",
+          "na_allowed": false
+        }
+      }
+    },
+    "WorkspaceFlow": {
+      "commercial": true,
+      "threshold": 95,
+      "smoke": {
+        "control": "Check permission",
+        "disabled": [
+          "Restore snapshot"
+        ],
+        "picker": false
+      },
+      "cases": {
+        "WF01": {
+          "acceptance": "Permission denial/revocation and direct-distribution checks; no cross-app actions before explicit confirmation.",
+          "na_allowed": false
+        },
+        "WF02": {
+          "acceptance": "Capture and restore real window fixtures on multiple displays; compare actual frames; duplicate titles, minimized/fullscreen, restart and display changes.",
+          "na_allowed": false
+        },
+        "WF03": {
+          "acceptance": "Validate imported layouts, scope and sensitivity of stored titles; partial moves and cancellation clearly reported; no incorrect target matching.",
+          "na_allowed": false
+        }
+      }
+    },
+    "VoiceLocal": {
+      "commercial": true,
+      "threshold": 95,
+      "smoke": {
+        "control": "Choose audio",
+        "disabled": [
+          "Choose audio",
+          "Copy reviewed text"
+        ],
+        "picker": false
+      },
+      "cases": {
+        "VL01": {
+          "acceptance": "On-device supported locale and offline recognition corpus; measure word error rate, durations and real model availability.",
+          "na_allowed": false
+        },
+        "VL02": {
+          "acceptance": "Consent and permission denial, unsupported locale, timeout/cancellation/partial transcript; no cloud fallback or export before required review.",
+          "na_allowed": false
+        },
+        "VL03": {
+          "acceptance": "Review source audio; verify transcript/SRT timing and edit invalidation; long recording segmentation only if actually supported.",
+          "na_allowed": false
+        }
+      }
+    },
+    "CutFast": {
+      "commercial": true,
+      "threshold": 95,
+      "smoke": {
+        "control": "Open video",
+        "disabled": [],
+        "picker": true
+      },
+      "cases": {
+        "CT01": {
+          "acceptance": "Independent video/audio tracks, codec and actual duration readback on MOV/MP4 synthetic files; verify compatible passthrough and source hashes.",
+          "na_allowed": false
+        },
+        "CT02": {
+          "acceptance": "Playhead marks, range controls, keyboard navigation, keyframe limits and actual output playback; no unsupported frame-accuracy claims.",
+          "na_allowed": false
+        },
+        "CT03": {
+          "acceptance": "Incompatible input, invalid range, corrupt source, disk full, late cancel and abrupt temp recovery; no overwrite.",
+          "na_allowed": false
+        }
+      }
+    },
+    "PrintPreflight": {
+      "commercial": true,
+      "threshold": 90,
+      "smoke": {
+        "control": "Choose PDFs or folders",
+        "disabled": [
+          "Inspect"
+        ],
+        "picker": true
+      },
+      "cases": {
+        "PP01": {
+          "acceptance": "Independent PDF page box and trim/bleed measurements against known press fixtures; disclose checks not performed.",
+          "na_allowed": false
+        },
+        "PP02": {
+          "acceptance": "Malformed, encrypted, rotated and scanned PDFs; batch partial/cancel handling, source preservation and report correctness.",
+          "na_allowed": false
+        },
+        "PP03": {
+          "acceptance": "Domain review against specific printer profiles; do not certify print readiness from geometry alone.",
+          "na_allowed": false
+        }
+      }
+    },
+    "LegalBinder": {
+      "commercial": true,
+      "threshold": 90,
+      "smoke": {
+        "control": "Add PDFs",
+        "disabled": [
+          "Scan text",
+          "Build exhibit PDF"
+        ],
+        "picker": true
+      },
+      "cases": {
+        "LB01": {
+          "acceptance": "Exhibit order/page count/Bates prefix verified independently; preserve originals, disclose annotations/forms/signature loss.",
+          "na_allowed": false
+        },
+        "LB02": {
+          "acceptance": "Flag missing text/scanned and sensitive pages; approvals invalidated on source/order changes; exported binder explicitly not redacted.",
+          "na_allowed": false
+        },
+        "LB03": {
+          "acceptance": "Masking/redaction lab isolation; if true redaction is claimed, adversarial hidden text, metadata, forms, attachments and history checks plus independent legal/domain review.",
+          "na_allowed": false
+        }
+      }
+    },
+    "PrivateScribe": {
+      "commercial": true,
+      "threshold": 90,
+      "smoke": {
+        "control": "Import audio",
+        "disabled": [
+          "Import audio",
+          "Record microphone",
+          "Draft locally",
+          "Export reviewed note"
+        ],
+        "picker": false
+      },
+      "cases": {
+        "PS01": {
+          "acceptance": "Consent and microphone/speech denial; visible recording state; on-device-only recognition and no unauthorized recording.",
+          "na_allowed": false
+        },
+        "PS02": {
+          "acceptance": "Synthetic clinical speech accuracy; draft claims linked to evidence where supported, no invented diagnosis/facts; required human review before export.",
+          "na_allowed": false
+        },
+        "PS03": {
+          "acceptance": "Retention/deletion, interruption, offline and permission behavior; qualified clinical/privacy review; no unsupported compliance claims.",
+          "na_allowed": false
+        }
+      }
+    },
+    "StageCue": {
+      "commercial": true,
+      "threshold": 90,
+      "smoke": {
+        "control": "Add cue",
+        "disabled": [],
+        "picker": false
+      },
+      "cases": {
+        "SC01": {
+          "acceptance": "CSV import/export and independent cue order/duration; monotonic clock against reference under pause/reset and load.",
+          "na_allowed": false
+        },
+        "SC02": {
+          "acceptance": "Operator versus confidence monitor, preview/live/blackout, safe controls, display disconnect and reconnect; no accidental audience disclosure.",
+          "na_allowed": false
+        },
+        "SC03": {
+          "acceptance": "Repeated show run, overtime, next/previous, time adjustment, crash/power and recovery; measure timing/readability on actual output hardware.",
+          "na_allowed": false
+        }
+      }
+    },
+    "Redline": {
+      "commercial": false,
+      "threshold": 90,
+      "smoke": {
+        "control": "Choose Original file",
+        "disabled": [
+          "Compare"
+        ],
+        "picker": true
+      },
+      "cases": {}
+    },
+    "FormMerge": {
+      "commercial": false,
+      "threshold": 90,
+      "smoke": {
+        "control": "Choose Template PDF…",
+        "disabled": [
+          "Merge"
+        ],
+        "picker": true
+      },
+      "cases": {}
+    },
+    "Billable": {
+      "commercial": false,
+      "threshold": 90,
+      "smoke": {
+        "control": "Choose Time Export…",
+        "disabled": [
+          "Issue Invoice"
+        ],
+        "picker": true
+      },
+      "cases": {}
+    },
+    "Typecase": {
+      "commercial": false,
+      "threshold": 90,
+      "smoke": {
+        "control": "Add Fonts",
+        "disabled": [],
+        "picker": true
+      },
+      "cases": {}
+    },
+    "Reference": {
+      "commercial": false,
+      "threshold": 90,
+      "smoke": {
+        "control": "Open PDF",
+        "disabled": [],
+        "picker": true
+      },
+      "cases": {}
+    }
+  }
+}

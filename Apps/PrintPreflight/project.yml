@@ -21,6 +21,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.printpreflight
         INFOPLIST_KEY_CFBundleDisplayName: "Print Preflight"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -31,8 +32,42 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  PrintPreflightTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: PrintPreflight
+      - package: MacFoundry
+        product: FoundryDocuments
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.printpreflight.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PrintPreflight.app/Contents/MacOS/PrintPreflight"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  PrintPreflightUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: PrintPreflight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.printpreflight.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: PrintPreflight
 schemes:
   PrintPreflight:
     build:
       targets:
         PrintPreflight: all
+    test:
+      targets:
+        - PrintPreflightTests
+        - PrintPreflightUITests

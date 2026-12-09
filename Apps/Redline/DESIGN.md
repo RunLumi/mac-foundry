@@ -1,0 +1,60 @@
+# Redline — Product design contract
+
+Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and [security contract](../../docs/SECURITY.md). This records the target and what the current build implements; it does not certify visual or accessibility review (none has been done).
+
+## Identity
+
+- **User, context and pressure:** a solo lawyer or contract manager with a counterparty's new draft and a deadline. Often one version is a PDF, the other Word. They must not miss a changed word in a payment, liability or termination clause.
+- **Primary job, working object and output:** two versions of one contract → a marked-up galley and a redline PDF they can file or send.
+- **Emotional promise:** exact, calm, accountable.
+- **Working metaphor / archetype:** the proofreader's desk, a comparison bench (root §4). Two proof slips on the desk, the marked galley in front, numbered proof marks in the margin.
+- **Signature interaction:** numbered margin notes tied to "[n]" proof marks in the galley. Selecting a note, or pressing ⌘] / ⌘[, scrolls the galley to that change and highlights it. The same numbers appear in the PDF body and its change list, so a reviewer can say "change 7" and everyone finds it.
+- **Visual fingerprint:** paper-white galley on the under-page desk surface; serif reading text; proof marks and slip labels in galley ochre (#8A5A00 light / #E3B862 dark, not contrast-measured); red strikethrough and blue underline reserved for the marks. Icon concept (not drawn): two offset sheets with one red strike and one blue double underline crossing them.
+- **Anti-reference:** a diff tool for code (gutters, line numbers, green/red line bands), a dashboard of change statistics, a chatbot "summarise the changes" panel.
+- **Competitors and references:** Word Compare (three-pane, Word only), Draftable (side-by-side, no Mac app), DocCompare (Mac, small). Transferable: Transmit's two adjacent contexts; Final Cut's domain-specific model.
+
+## Workspace
+
+- Default 1180 × 760; minimum 820 × 540. Top: two slips with a swap button. Centre: galley (min 460 pt). Right: margin notes (260–380 pt, resizable with HSplitView). Bottom: status line with counts, the quote option and the notice.
+
+```
+[ ORIGINAL  MSA v1.pdf  PDF ]  ⇄  [ REVISED  MSA v2.docx  Word ]
+┌───────────────────────────────────────┬───────────────────┐
+│ galley: … within [1] ~~thirty (30~~   │ Margin notes    4 │
+│ _forty-five (45)_ days …              │ ① Replacement ¶4  │
+│ [4] Moved from original ¶7 …          │ ② Deletion ¶6 …   │
+└───────────────────────────────────────┴───────────────────┘
+4 changes: 1 insertions, … · +14 / −9 words · [x] quotes equal
+ⓘ Text comparison only. …
+```
+
+- Commands: File › Choose Original… (⌘O), Choose Revised… (⇧⌘O); Compare › Compare (⌘R), Previous/Next Change (⌘[ / ⌘]), Swap Original and Revised, Export Redline PDF… (⌘E). Toolbar mirrors Compare, previous/next and export, with help tags.
+- Drag and drop has file-picker and menu equivalents. Cancel is available while busy (Escape).
+
+## States and trust
+
+- First launch / empty: explains the job and accepted formats; Compare disabled until both slips are filled.
+- Busy: phase text and Cancel; a cancelled job publishes nothing.
+- Error: alert with the engine's plain-language message (locked, scanned/needs OCR, unsupported, empty, too large). Unsupported drops are refused with a message in the status line.
+- Stale: changing a file, swapping or toggling quote folding discards the result and selection.
+- Result: identical text says "No differences were found in the compared text" and never implies formatting was checked. The notice is always visible.
+- Ownership: files are read, hashed and released; nothing is written beside them. Export goes only where the user chooses. No network, no telemetry. Sandbox: user-selected read-write only.
+
+## Accessibility and performance
+
+- Colour is never the only signal: strikethrough vs underline, "−" / "+" prefixes in notes, kind labels with symbols, and a PDF legend. Galley paragraphs speak "deleted: … inserted: …"; notes speak number, kind, location and text. Icon-only buttons have labels.
+- Not yet done: VoiceOver walkthrough, Full Keyboard Access, contrast measurement, Increase Contrast, dark-mode capture.
+- Engine sanity: 20k words with 50 edits diffs in well under a second in a debug test run; not a measured benchmark on target hardware.
+
+## Acceptance and validation
+
+- [x] Signature workflow implemented with synthetic inputs (engine tests; app not exercised by hand).
+- [ ] Primary and failure states tested in light/dark and at minimum window size.
+- [ ] Keyboard, VoiceOver and accessibility inspection completed.
+- [x] Export content checked by re-opening in PDFKit (same-stack check, not independent).
+- [ ] Real screenshots, icon sources and design scorecard recorded.
+
+## Decision log
+
+- 2026-12-08: Redline in-app uses single underline (SwiftUI Text has no double underline); the PDF uses double underline. Both differ from strikethrough, so meaning holds without colour.
+- 2026-12-08: Paragraph breaks are not reported as changes, to keep PDF ↔ Word comparisons quiet. Trade-off: a clause split into two paragraphs with identical words shows no change. Revisit if buyers object.

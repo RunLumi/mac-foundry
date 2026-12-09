@@ -22,6 +22,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.workspaceflow
         INFOPLIST_KEY_CFBundleDisplayName: "WorkspaceFlow"
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -30,8 +31,41 @@ targets:
         CODE_SIGN_STYLE: Automatic
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: NO
+      configs:
+        Debug:
+          ENABLE_TESTABILITY: YES
+  WorkspaceFlowTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: WorkspaceFlow
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.workspaceflow.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+  WorkspaceFlowUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: WorkspaceFlow
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.workspaceflow.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: WorkspaceFlow
 schemes:
   WorkspaceFlow:
     build:
       targets:
         WorkspaceFlow: all
+    test:
+      targets:
+        - WorkspaceFlowTests
+        - WorkspaceFlowUITests

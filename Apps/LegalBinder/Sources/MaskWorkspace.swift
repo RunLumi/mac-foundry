@@ -1,3 +1,4 @@
+import FoundryCore
 import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
@@ -5,40 +6,32 @@ import FoundryDocuments
 import FoundryUI
 
 struct MaskWorkspace: View {
-    @State private var engine = RasterMaskEngine()
-    @State private var pageCount = 0
-    @State private var index = 0
-    @State private var image: NSImage?
-    @State private var masks: [Int: [MaskRegion]] = [:]
+    @State private var model: MaskLabModel
     @State private var importing = false
-    @State private var exporting = false
-    @State private var output: ExportDocument?
-    @State private var busy = false
-    @State private var reviewed = false
-    @State private var error: String?
-    @State private var task: Task<Void, Never>?
-    @State private var visited: Set<Int> = []
     @State private var drag: CGRect?
 
+    init(model: MaskLabModel = MaskLabModel()) { _model = State(initialValue: model) }
+
     var body: some View {
+        @Bindable var model = model
         VStack(alignment: .leading, spacing: 12) {
             Text("Visual masking lab").font(.largeTitle.bold())
             ProductNotice("Experimental image-only PDF. Manually mark all sensitive pixels; no guarantee all sensitive content was found. Text, forms, links and signatures are lost. Inspect the exported file independently before disclosure.")
             HStack {
-                Button("Open source PDF", systemImage: "folder") { importing = true }.disabled(busy)
+                Button("Open source PDF", systemImage: "folder") { importing = true }.disabled(model.busy)
                 Spacer()
-                Button("Previous", systemImage: "chevron.left") { show(index - 1) }.disabled(busy || index <= 0)
-                Text(pageCount == 0 ? "No document" : "Page \(index + 1) of \(pageCount)").monospacedDigit()
-                Button("Next", systemImage: "chevron.right") { show(index + 1) }.disabled(busy || index + 1 >= pageCount)
+                Button("Previous", systemImage: "chevron.left") { model.show(model.index - 1) }.disabled(!model.canGoBack)
+                Text(model.pageLabel).monospacedDigit()
+                Button("Next", systemImage: "chevron.right") { model.show(model.index + 1) }.disabled(!model.canGoForward)
             }
-            if let image {
+            if let image = model.image {
                 GeometryReader { geo in
                     let aspect = image.size.width / max(image.size.height, 1)
                     let width = min(geo.size.width, geo.size.height * aspect)
                     let height = width / max(aspect, 0.001)
                     ZStack {
                         Image(nsImage: image).resizable().frame(width: width, height: height)
-                        ForEach(masks[index] ?? []) { mask in
+                        ForEach(model.currentMasks) { mask in
                             Rectangle().fill(.black)
                                 .frame(width: mask.width * width, height: mask.height * height)
                                 .position(x: (mask.x + mask.width / 2) * width, y: (mask.y + mask.height / 2) * height)
@@ -53,16 +46,10 @@ struct MaskWorkspace: View {
                     .contentShape(Rectangle())
                     .gesture(DragGesture(minimumDistance: 3, coordinateSpace: .local)
                         .onChanged { value in
-                            guard !busy else { return }
-                            drag = clipped(value.startLocation, value.location, width, height)
+                            drag = model.dragPreview(from: value.startLocation, to: value.location, width: width, height: height) ?? drag
                         }.onEnded { value in
                             defer { drag = nil }
-                            guard !busy, width > 0, height > 0 else { return }
-                            let rect = clipped(value.startLocation, value.location, width, height)
-                            guard rect.width >= 3, rect.height >= 3 else { return }
-                            let region = MaskRegion(x: rect.minX / width, y: rect.minY / height, width: rect.width / width, height: rect.height / height)
-                            guard region.valid else { return }
-                            masks[index, default: []].append(region); reviewed = false
+                            model.addMask(from: value.startLocation, to: value.location, width: width, height: height)
                         })
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }.background(.black.opacity(0.12))
@@ -70,80 +57,32 @@ struct MaskWorkspace: View {
                 ContentUnavailableView("Select a PDF", systemImage: "eye.slash", description: Text("Up to 100 pages and 80 MB. Drag across a sensitive area to mark it for destructive pixel masking."))
                     .frame(maxHeight: .infinity)
             }
-            if busy { ProgressView("Working locally…"); Button("Cancel") { task?.cancel() } }
+            if model.busy { ProgressView("Working locally…"); Button("Cancel") { model.cancel() } }
             HStack {
-                Text("\(masks[index]?.count ?? 0) masks on page • \(visited.count)/\(pageCount) pages viewed")
+                Text(model.maskSummary)
                     .foregroundStyle(.secondary)
                 Spacer()
-                Button("Undo last mask") {
-                    if var current = masks[index], !current.isEmpty { current.removeLast(); masks[index] = current; reviewed = false }
-                }.disabled(busy || (masks[index]?.isEmpty ?? true))
-                Button("Clear page masks") { masks[index] = []; reviewed = false }.disabled(busy || (masks[index]?.isEmpty ?? true))
+                Button("Undo last mask") { model.undoLastMask() }.disabled(!model.canEditMasks)
+                Button("Clear page masks") { model.clearPageMasks() }.disabled(!model.canEditMasks)
             }
-            Toggle("I have inspected all pages, checked every mask and understand the export must be reviewed again.", isOn: $reviewed)
-                .disabled(busy || pageCount == 0 || visited.count != pageCount)
+            Toggle("I have inspected all pages, checked every mask and understand the export must be reviewed again.", isOn: $model.reviewed)
+                .disabled(!model.canConfirmReview)
             HStack {
                 Spacer()
-                Button("Export image-only PDF", systemImage: "square.and.arrow.up") { export() }
+                Button("Export image-only PDF", systemImage: "square.and.arrow.up") { model.export() }
                     .buttonStyle(.borderedProminent)
-                    .disabled(busy || !reviewed || visited.count != pageCount || masks.values.allSatisfy(\.isEmpty))
+                    .disabled(!model.canExport)
             }
         }.padding(20)
         .fileImporter(isPresented: $importing, allowedContentTypes: [.pdf]) { result in
-            do { load(try result.get()) } catch { self.error = error.localizedDescription }
+            model.importFinished(result)
         }
-        .fileExporter(isPresented: $exporting, document: output, contentType: .pdf, defaultFilename: "Masked-REVIEW-REQUIRED") { result in
-            if case .failure(let failure) = result { error = failure.localizedDescription }
-            output = nil
+        .fileExporter(isPresented: $model.exporting, document: model.output, contentType: .pdf, defaultFilename: "Masked-REVIEW-REQUIRED") { result in
+            model.exportFinished(result)
         }
-        .alert("Visual masking", isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {
-            Button("OK") { error = nil }
-        } message: { Text(error ?? "") }
-        .onDisappear { task?.cancel() }
-    }
-
-    private func clipped(_ a: CGPoint, _ b: CGPoint, _ w: CGFloat, _ h: CGFloat) -> CGRect {
-        let x0 = max(0, min(w, min(a.x, b.x))), x1 = max(0, min(w, max(a.x, b.x)))
-        let y0 = max(0, min(h, min(a.y, b.y))), y1 = max(0, min(h, max(a.y, b.y)))
-        return CGRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0)
-    }
-    private func load(_ url: URL) {
-        guard !busy else { return }
-        image = nil; pageCount = 0; masks = [:]; visited = []; index = 0; reviewed = false; busy = true
-        task = Task {
-            defer { busy = false }
-            do {
-                let count = try await engine.open(url)
-                let data = try await engine.preview(page: 0)
-                try Task.checkCancellation()
-                guard let preview = NSImage(data: data) else { throw ReportError.cannotCreate }
-                image = preview; pageCount = count; visited.insert(0)
-            } catch is CancellationError {} catch { self.error = error.localizedDescription }
-        }
-    }
-    private func show(_ next: Int) {
-        guard !busy, (0..<pageCount).contains(next) else { return }
-        busy = true
-        task = Task {
-            defer { busy = false }
-            do {
-                let data = try await engine.preview(page: next)
-                try Task.checkCancellation()
-                guard let preview = NSImage(data: data) else { throw ReportError.cannotCreate }
-                index = next; image = preview; visited.insert(next)
-            } catch is CancellationError {} catch { self.error = error.localizedDescription }
-        }
-    }
-    private func export() {
-        busy = true
-        let selected = masks
-        task = Task {
-            defer { busy = false }
-            do {
-                let data = try await engine.export(masks: selected)
-                try Task.checkCancellation()
-                output = ExportDocument(data: data); exporting = true
-            } catch is CancellationError {} catch { self.error = error.localizedDescription }
-        }
+        .alert("Visual masking", isPresented: $model.errorShown) {
+            Button("OK") { model.error = nil }
+        } message: { Text(model.error ?? "") }
+        .onDisappear { model.cancel() }
     }
 }

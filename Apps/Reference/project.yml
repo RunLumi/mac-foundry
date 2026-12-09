@@ -22,6 +22,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.macfoundry.reference
+        INFOPLIST_KEY_CFBundleDisplayName: "Mac Foundry Reference"
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -32,8 +33,40 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  ReferenceTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Reference
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.macfoundry.reference.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Reference.app/Contents/MacOS/Reference"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  ReferenceUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: Reference
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.macfoundry.reference.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: Reference
 schemes:
   Reference:
     build:
       targets:
         Reference: all
+    test:
+      targets:
+        - ReferenceTests
+        - ReferenceUITests

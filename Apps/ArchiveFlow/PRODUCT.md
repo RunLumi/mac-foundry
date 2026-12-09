@@ -8,9 +8,9 @@ Packaging: one app, free tier plus in-app Pro unlock, not separate Free and Pro 
 Create a portable ZIP or inspect its directory without opening its contents. Target ordinary Mac users with a high-intent, occasional need. Validate willingness to pay against built-in/free substitutes before broadening scope.
 
 ## Current source scope
-ZIP32 only; STORE (no compression) creation for 1–500 regular files, 64 MiB input. UTF-8 names; no folder archive, extraction, encryption, RAR/7z, ZIP64, or payload validation. Central-directory preview is not proof that archived bytes are safe.
+Bounded ZIP32 STORE/DEFLATE creation, central directory preview and CRC-checked extraction of flat regular files into a new folder. Rejects path traversal, nested paths, special files, duplicate names, encrypted/unsupported entries, oversized expanded data. No RAR/7z, ZIP64, directory archives, encryption or claims of untrusted archive safety beyond these checks.
 
 ## Acceptance
-Create a ZIP from two synthetic files; independently run unzip -t and compare extracted bytes. Reject duplicate names, malformed directory and oversized input; confirm originals and existing destinations unchanged.
+Test with independent unzip, corrupt CRCs, traversal, symlinks, ambiguous Unicode names and expanded-size caps; verify no overwrite and cancellation.
 
 First launch gate: 100 organic paid purchases in 30 days is a provisional target, not an estimate. Test qualified demo traffic and paid intent before shipping; record refunds, conversion and support. No payment collection until approved.

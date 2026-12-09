@@ -23,3 +23,7 @@ All are initially **unknown** unless evidence is recorded for the exact build an
 Score only after hard gates: 30 correctness/recovery, 20 task effectiveness, 15 expert efficiency, 10 performance, 10 accessibility, 10 hierarchy/domain identity, 5 delight. Existing root 90/100 ambition remains; no dimension below 3/4. Unknown evidence is not a numerical pass.
 
 Research-derived thresholds are internal hypotheses, not Apple standards. See [root design](../DESIGN.md) and [research](research/MAC-APP-EXCELLENCE-2026-12-06.md).
+
+## Operational QA
+
+[QA-RUBRIC.md](QA-RUBRIC.md) extends these mandatory gates with Q01–Q08, three required app-specific cases, a machine-readable exact-candidate checklist, severity rules and explicit review. The seven weights and dimension floor are unchanged. The lifetime utility track targets 95/100; other products retain the 90/100 ambition. An unknown applicable gate, unresolved critical/high defect or missing independent review blocks release regardless of score. Run the structured validator and preserve the original evidence; a schema pass cannot authenticate the claims.

@@ -20,8 +20,9 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.phototidy
-        INFOPLIST_KEY_CFBundleDisplayName: "PhotoTidy"
+        INFOPLIST_KEY_CFBundleDisplayName: "PhotoTidy for Mac"
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.photography
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -31,8 +32,38 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+  PhotoTidyTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: PhotoTidy
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.phototidy.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+  PhotoTidyUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: PhotoTidy
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.phototidy.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: PhotoTidy
 schemes:
   PhotoTidy:
     build:
       targets:
         PhotoTidy: all
+    test:
+      targets:
+        - PhotoTidyTests
+        - PhotoTidyUITests

@@ -64,8 +64,68 @@ private enum ImageBudget {
     }
 }
 @main struct ShareReadyApp: App {
-    var body: some Scene { WindowGroup { CompressionDesk().frame(minWidth: 680, minHeight: 480) }.defaultSize(width: 880, height: 620) }
+    var body: some Scene {
+        WindowGroup { ShareReadyWorkspace().foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "arrow.down.right.and.arrow.up.left", red: 0.76, green: 0.283, blue: 0.183)) }
+            .defaultSize(width: 880, height: 620)
+    }
 }
+
+private struct ShareReadyWorkspace: View {
+    @AppStorage("com.runlumi.shareready.interrupted-preview-count")
+    private var interruptedPreviewCount = 0
+    @State private var recoveryStarted = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if let message = ShareReadyRecoveryNotice.message(for: interruptedPreviewCount) {
+                HStack(alignment: .top, spacing: 12) {
+                    Image(systemName: "info.circle")
+                        .foregroundStyle(.foundrySecondary)
+                        .accessibilityHidden(true)
+                    Text(message)
+                        .font(.callout)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 8)
+                    Button("Dismiss") { interruptedPreviewCount = 0 }
+                        .buttonStyle(.borderless)
+                        .accessibilityHint("Dismiss the interrupted-preview notice.")
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+                .background(.quaternary)
+                .accessibilityElement(children: .contain)
+            }
+            TabView {
+                CompressionDesk().tabItem { Label("Image", systemImage: "photo") }
+                PDFDesk().tabItem { Label("PDF", systemImage: "doc") }
+                VideoBudgetDesk().tabItem { Label("Video", systemImage: "film") }
+            }
+            .frame(minWidth: 680, minHeight: 480)
+        }
+        .frame(minWidth: 680, minHeight: 480)
+        .task {
+            guard !recoveryStarted else { return }
+            recoveryStarted = true
+            let removed = await Task.detached(priority: .utility) {
+                ShareReadyTempRecovery.removeStale()
+            }.value
+            if removed > 0 {
+                interruptedPreviewCount += removed
+            }
+        }
+    }
+}
+
+enum ShareReadyRecoveryNotice {
+    static func message(for removedCount: Int) -> String? {
+        guard removedCount > 0 else { return nil }
+        if removedCount == 1 {
+            return "A temporary video preview from a previous session was removed. Your original video is unchanged; compress again to create a new preview."
+        }
+        return "\(removedCount) temporary video previews from previous sessions were removed. Your originals are unchanged; compress again to create new previews."
+    }
+}
+
 struct CompressionDesk: View {
     @State private var job = UtilityJob<CompressedImage>()
     @State private var input: URL?
@@ -74,7 +134,7 @@ struct CompressionDesk: View {
     var body: some View {
         HSplitView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Make it fit").font(.title2.weight(.semibold))
+                WorkspaceTitle("Make it fit", subtitle: "Image to a byte limit")
                 ProductNotice("Creates a lossy JPEG. Transparency becomes white. Original is unchanged.")
                 Button("Choose image", systemImage: "photo") {
                     if let file = UtilityPicker.files([.image]).first { input = file; job.reset(); output = nil }
@@ -96,7 +156,7 @@ struct CompressionDesk: View {
                 if let result = job.result, let image = NSImage(data: result.data) {
                     Image(nsImage: image).resizable().scaledToFit().accessibilityLabel("Compressed image preview")
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    Text("\(result.width) × \(result.height) pixels").foregroundStyle(.secondary)
+                    Text("\(result.width) × \(result.height) pixels").foregroundStyle(.foundrySecondary)
                     HStack {
                         Text(Int64(result.sourceBytes), format: .byteCount(style: .file))
                         Image(systemName: "arrow.right")
@@ -109,7 +169,7 @@ struct CompressionDesk: View {
                         catch { job.error = error.localizedDescription }
                     }.buttonStyle(.borderedProminent)
                     if let output { Button("Reveal saved image") { UtilityPicker.reveal(output) } }
-                } else { ContentUnavailableView("Output preview", systemImage: "arrow.down.right.and.arrow.up.left", description: Text("Choose an image and a target size.")) }
+                } else { WorkspaceEmptyState("Output preview", systemImage: "arrow.down.right.and.arrow.up.left", detail: "Choose an image and a target size.") }
             }.padding(20).frame(minWidth: 320)
         }.onDisappear { job.cancel() }
     }

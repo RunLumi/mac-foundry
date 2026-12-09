@@ -2,13 +2,14 @@ import Foundation
 import CoreGraphics
 import CoreText
 
-public enum ReportError: Error, LocalizedError {
-    case cannotCreate, invalidInput, tooManyPages
+public enum ReportError: Error, LocalizedError, Equatable {
+    case cannotCreate, invalidInput, tooManyPages, sourceChanged
     public var errorDescription: String? {
         switch self {
         case .cannotCreate: "Could not create PDF."
         case .invalidInput: "Invalid or unsupported input."
         case .tooManyPages: "This preview supports at most 500 pages."
+        case .sourceChanged: "A source PDF changed after review. Scan it again before building."
         }
     }
 }
@@ -24,6 +25,12 @@ enum PDFDrawing {
         context.textMatrix = .identity
         context.textPosition = point
         CTLineDraw(line, context)
+    }
+    static func width(_ text: String, size: CGFloat) -> CGFloat {
+        let font = CTFontCreateWithName("Helvetica" as CFString, size, nil)
+        let attributes = [kCTFontAttributeName: font] as CFDictionary
+        let line = CTLineCreateWithAttributedString(CFAttributedStringCreate(nil, text as CFString, attributes))
+        return CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil))
     }
     static func consumer(_ data: NSMutableData) throws -> CGDataConsumer {
         guard let consumer = CGDataConsumer(data: data as CFMutableData) else { throw ReportError.cannotCreate }

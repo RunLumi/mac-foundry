@@ -1,6 +1,6 @@
 # Mac Foundry — Desktop Design Standard
 
-**Version:** 1.1 · **Research reviewed:** 2026-12-06 · **Scope:** Every Mac Foundry application and every user-facing change.
+**Version:** 1.3 · **Research reviewed:** 2026-12-06 · **Audit rules added:** 2026-12-08 · **Scope:** Every Mac Foundry application and every user-facing change.
 
 > Familiar hands. Original instruments. Verifiable outcomes. Recoverable mistakes.
 >
@@ -9,6 +9,35 @@
 This is a production design contract, not a moodboard. It governs native desktop behavior, information architecture, visual identity, speed, accessibility, evidence, privacy, and release quality. Each app inherits this standard and owns its own `Apps/<Name>/DESIGN.md`. The latter must define a distinct product-specific design, not duplicate this document.
 
 The design target is a Mac application that a specialist would willingly pay for, use for hours, and trust with consequential work. A beautiful screenshot is insufficient. The work itself must become easier, faster, safer and more intelligible.
+
+## 0. Premium feel is mandatory
+
+Premium is how the app feels during a real job. The work is easy to see, the next action is clear, controls respond promptly, and the result earns trust. Apply this standard to every app and every user-facing state. A visible craft defect blocks acceptance of the affected UI.
+
+### Reference bar
+
+- **Apple.** Use macOS conventions for windows, menus, focus, selection and materials. Keep the work visible as the window changes size. Use system materials where they clarify the relationship between controls and content. [Designing for macOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos/) · [Focus and selection](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection/) · [Materials](https://developer.apple.com/design/human-interface-guidelines/materials)
+- **Things.** Give the first useful action a clear place and make frequent actions reachable from the keyboard. Keep keyboard commands discoverable in the menus. [Things for Mac keyboard shortcuts](https://culturedcode.com/things/support/articles/2785159/)
+- **Panic Transmit.** Give adjacent panes distinct jobs and organize them around the object and operation. Use alignment and selection to show how the panes relate. [Transmit](https://panic.com/transmit/)
+
+Borrow principles and native conventions. Give each product its own composition, accent, icon and signature interaction.
+
+### Build the feeling into the system
+
+| Dimension | Required behavior |
+|---|---|
+| Hierarchy | Give the primary work object the largest useful space. Keep primary actions close to it and put the next action where the user is already looking. Use dividers and spacing to group related content. |
+| Fit and finish | Define semantic tokens for type, spacing, surfaces, separators, focus and status in the app contract. Align labels, values and controls on repeatable guides. Use tabular digits where values need comparison. Reserve one restrained brand accent and pair status color with words or symbols. |
+| Native handling | Keep selection, focus and scroll position predictable through resizing, filtering and changes to results. Use native menus, panels and command behavior. Give repeated work a visible keyboard path. |
+| Response | Acknowledge input promptly. Use short transitions for changes in selection or context and respect Reduce Motion. Keep layouts stable while loading. |
+| Completion and recovery | Give empty, busy, partial, failed and completed states the same care as the populated view. State what happened, where the output is and which action is available now. |
+| Accessibility | Keep content legible across appearances and window sizes. Review focus, keyboard order, VoiceOver and contrast on the actual build. Resolve any conflict in favor of accessibility and task clarity. |
+
+### Acceptance in review
+
+Before implementation, define the app's visual hierarchy, signature interaction and one reference lesson for the workflow being changed. Before merging a UI change, inspect the actual build and screenshots at the default and smallest supported window sizes with synthetic data. Check the affected states in light and dark, and exercise the keyboard path. Record the build or source commit, fixture, evidence and remaining gaps in the PR. Fix visible issues with alignment, truncation, focus, legibility, feedback and native behavior before merging.
+
+Use the existing design scorecard and app release rubric. A screenshot or score alone cannot satisfy correctness, accessibility, safety or release checks.
 
 ## 1. Design thesis: the quiet professional instrument
 
@@ -123,9 +152,9 @@ The interface should feel purpose-built, warm enough to use daily, and precise e
 | Sidebar / inspector | Native system treatment; visually subordinate to the object. |
 | Selection | System selection/focus semantics including inactive windows. |
 | Divider | Native separator or quiet spacing; avoid stacking borders and shadows. |
-| Text primary / secondary | System semantic foreground styles. |
+| Text primary / secondary | System semantic foreground styles. Do not use tertiary or quaternary styles for text a person needs to read; keep them for decoration and disabled states. |
 | Brand accent | App-specific, limited to identity and appropriate emphasis. Never use for semantic warnings. |
-| Status | Semantic warning/error/success/neutral plus text or symbol. |
+| Status | Semantic warning/error/success/neutral plus text or symbol. Tint the symbol, not the words: status text stays primary, or secondary when neutral. |
 
 Use semantic colors and asset catalog variants for custom colors. Respect user-selected system accent and accessibility settings where applicable. Do not hard-code a light palette across all views. For proofing work do not tint the actual artwork with a brand color; show page guides as explicit overlays that can be toggled.
 
@@ -300,6 +329,9 @@ Native controls provide a strong baseline, not a complete accessibility guarante
 - Complete primary workflows with keyboard alone and Full Keyboard Access. Focus order follows the task; focus is visible; no traps in sheets, popovers or custom canvases.
 - Verify VoiceOver names, roles, values, actions and grouping; use Voice Control where relevant. Expose meaningful selection and error state, not just pixels.
 - All color-coded states have text, symbols or patterns. Audit custom active text at 4.5:1 contrast as a conservative internal target, and meaningful non-text components at 3:1 where applicable; use WCAG concepts as a benchmark, not a certification of native macOS compliance. Measure actual rendered backgrounds, including materials.
+- System green, orange and yellow used as text colour on a light background fall short of 4.5:1. Put the colour on the symbol and keep the words in a primary or secondary style. The 2026-12-08 audit found this in Form Merge, and found tertiary text below target in Legal Binder.
+- Custom views that only show information (rows of figures, margin notes) declare the static-text trait or combine into one element, so VoiceOver reads them as text and not as unlabeled groups. Long custom lists get a container label that says what they hold.
+- Run the automated audit in all three states it covers (light with demo data, dark with demo data, light and empty) before each release; see [Automated accessibility audit](docs/APP-STORE-SUBMISSION.md#automated-accessibility-audit). Contrast findings from that audit are reported, not gated, because it misreads plain black text on white; measure them with `scripts/measure_contrast.swift`.
 - Test light/dark, Increase Contrast, Reduce Transparency, Reduce Motion, alternative accent colors, scaled displays, keyboard navigation and visible focus.
 - For a drag-based canvas, supply accessible alternative commands/fields or a clearly documented and tested equivalent workflow. A mouse-only security-critical masking workflow fails release review.
 - Avoid inaccessible tiny controls, icon-only buttons without labels and hover-only actions. Prefer standard control hit regions; enlarge critical custom targets in busy or touch-enabled contexts without mechanically imposing phone-sized controls on desktop.
@@ -375,6 +407,35 @@ Implement reusable components only where they share semantics across at least tw
 | File import/export | Native pickers, error handling, output confirmation and safe alternatives to drag/drop. |
 | Command wiring | Focused commands and shared validation across menus/toolbars/shortcuts. |
 | Inspector sections | Predictable grouping and progressive disclosure, not a prescribed visual layout. |
+
+### Implemented (2026-12-08)
+
+| Component | Use |
+|---|---|
+| `FoundrySpace` | The 4-point rhythm: `tight` 4, `related` 8, `group` 12, `section` 16, `workspace` 24, `major` 32. |
+| `FoundryIdentity` + `.foundryIdentity(_:)` | Declared once at the window root: the signature symbol and brand accent, read by the components below. Controls keep the user's system accent. |
+| `WorkspaceTitle` | Identity mark, 22 pt semibold title with the header trait, optional secondary context line (folder, file). |
+| `.foundryWorkspace()` | Standard margins, laid out from the top-leading corner so content never floats in a large window. |
+| `WorkspaceEmptyState`, `WorkspacePlaceholder` | Centred empty and no-selection states with the symbol in the accent. |
+| `UtilityJobStatus` | Phase, cancel (Cmd+.) and error; takes no space while idle. Error colour on the symbol only. |
+
+Stub app accents are taken from each app icon's highlight hue and tuned to one luminance (about 0.165), so white text on the accent measures at least 4.8:1 and the accent itself at least 3.4:1 on the dark window background. One value serves both appearances. Use it for the identity mark and decorative symbols only. Not for text: it is 3.4:1 on dark, below the 4.5:1 text target. Not for control tint: that colours bordered-button labels. Never for status.
+
+| App | Symbol | Accent |
+|---|---|---|
+| ArchiveFlow | `archivebox` | #9C6520 warm metal |
+| ClipFlow | `paperclip` | #327B80 teal |
+| CutFast | `scissors` | #BD4F1D range orange |
+| PhotoTidy | `photo.on.rectangle.angled` | #6A66BF violet |
+| Print Preflight | `viewfinder` | #307B8C proof teal |
+| Private Scribe | `note.text` | #3E7D68 sage |
+| QuietWeb | `eye.slash` | #4175A8 calm blue |
+| Reclaim | `chart.pie` | #9E640F amber |
+| ScreenText | `text.viewfinder` | #3375AD blue |
+| ShareReady | `arrow.down.right.and.arrow.up.left` | #C2482F coral |
+| Stage Cue | `timer` | #7D5AD6 violet |
+| VoiceLocal | `waveform` | #5C7A28 olive |
+| WorkspaceFlow | `macwindow.on.rectangle` | #4C75A1 slate blue |
 
 Use `NavigationSplitView`, `Table`, `List`, `HSplitView`, `inspector`, `ToolbarItem`, `Commands`, `FocusedValues`, `Settings`, native file import/export and document scenes when they fit. Use AppKit for advanced text editing, PDFKit views, fine pointer interaction, window placement or native control behavior when necessary; wrap it carefully with stable state and accessibility. Check APIs and availability against the actual SDK.
 
