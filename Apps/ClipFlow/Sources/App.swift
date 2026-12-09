@@ -126,26 +126,6 @@ struct Clip: Identifiable, Equatable {
         selectedID = id
     }
 
-    var captureBinding: Binding<Bool> {
-        Binding(get: { self.isCapturing }, set: { $0 ? self.startCapture() : self.pauseCapture() })
-    }
-
-    var selectionBinding: Binding<UUID?> {
-        Binding(get: { self.selectedID }, set: { self.select($0) })
-    }
-
-    var summaryLine: String {
-        "\(clips.count) of 100 items · \(status)"
-    }
-
-    var menuBarCaptureValue: String {
-        isCapturing ? "Capture on" : "Capture off"
-    }
-
-    var emptyMenuDetail: String {
-        isCapturing ? "Copy plain text in any app to add it." : "Turn capture on to collect new copies."
-    }
-
     func togglePinned(_ id: UUID) {
         guard let index = clips.firstIndex(where: { $0.id == id }) else { return }
         if !clips[index].pinned && clips.filter(\.pinned).count >= 20 {
@@ -250,7 +230,7 @@ struct Clip: Identifiable, Equatable {
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("ClipFlow clipboard history")
-            .accessibilityValue(history.menuBarCaptureValue)
+            .accessibilityValue(history.isCapturing ? "Capture on" : "Capture off")
         }
         .menuBarExtraStyle(.window)
     }
@@ -261,12 +241,20 @@ struct ClipDesk: View {
     @Environment(\.openWindow) private var openWindow
     @FocusState private var searchFocused: Bool
 
+    private var selection: Binding<UUID?> {
+        Binding(get: { history.selectedID }, set: { history.select($0) })
+    }
+
+    private var captureBinding: Binding<Bool> {
+        Binding(get: { history.isCapturing }, set: { $0 ? history.startCapture() : history.pauseCapture() })
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 WorkspaceTitle("Recent copies")
                 Spacer()
-                Toggle("Capture for 15 min", isOn: history.captureBinding)
+                Toggle("Capture for 15 min", isOn: captureBinding)
                     .toggleStyle(.switch)
                     .accessibilityIdentifier("clip.captureToggle")
                 Button("Clear history", role: .destructive) { history.clearHistory() }
@@ -278,13 +266,13 @@ struct ClipDesk: View {
                     TextField("Search history", text: $history.query).accessibilityLabel("Search history")
                         .focused($searchFocused)
                     Toggle("Pinned only", isOn: $history.pinnedOnly)
-                    List(history.visibleClips, selection: history.selectionBinding) { clip in
+                    List(history.visibleClips, selection: selection) { clip in
                         VStack(alignment: .leading, spacing: 4) {
                             HStack {
                                 if clip.pinned { Image(systemName: "pin.fill").accessibilityLabel("Pinned") }
                                 Text(clip.text).lineLimit(2)
                             }
-                            Text(clip.date, style: .time).font(.caption).foregroundStyle(.secondary)
+                            Text(clip.date, style: .time).font(.caption).foregroundStyle(.foundrySecondary)
                         }
                         .padding(.vertical, 4)
                         .tag(clip.id)
@@ -315,8 +303,8 @@ struct ClipDesk: View {
                 }
             }
             HStack {
-                Text(history.summaryLine)
-                    .font(.callout).foregroundStyle(.secondary)
+                Text("\(history.clips.count) of 100 items · \(history.status)")
+                    .font(.callout).foregroundStyle(.foundrySecondary)
                 Spacer()
                 Button("Find") { searchFocused = true }
                     .keyboardShortcut("f", modifiers: .command)
@@ -333,19 +321,23 @@ struct ClipMenuBarView: View {
     @ObservedObject var history: ClipHistory
     @Environment(\.openWindow) private var openWindow
 
+    private var captureBinding: Binding<Bool> {
+        Binding(get: { history.isCapturing }, set: { $0 ? history.startCapture() : history.pauseCapture() })
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text("Clipboard index").font(.headline)
                 Spacer()
-                Text("\(history.clips.count) of 100").font(.caption).monospacedDigit().foregroundStyle(.secondary)
+                Text("\(history.clips.count) of 100").font(.caption).monospacedDigit().foregroundStyle(.foundrySecondary)
             }
 
-            Toggle("Capture for 15 min", isOn: history.captureBinding)
+            Toggle("Capture for 15 min", isOn: captureBinding)
                 .toggleStyle(.switch)
             Text(history.status)
                 .font(.callout)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.foundrySecondary)
                 .fixedSize(horizontal: false, vertical: true)
 
             TextField("Search history", text: $history.query).accessibilityLabel("Search history")
@@ -354,14 +346,14 @@ struct ClipMenuBarView: View {
             Toggle("Pinned only", isOn: $history.pinnedOnly)
 
             if history.visibleClips.isEmpty {
-                WorkspaceEmptyState("No matching copies", systemImage: "clipboard", detail: history.emptyMenuDetail)
+                WorkspaceEmptyState("No matching copies", systemImage: "clipboard", detail: history.isCapturing ? "Copy plain text in any app to add it." : "Turn capture on to collect new copies.")
                     .frame(maxHeight: .infinity)
             } else {
                 List(history.visibleClips) { clip in
                     HStack(spacing: 8) {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(clip.text).lineLimit(2)
-                            Text(clip.date, style: .time).font(.caption2).foregroundStyle(.secondary)
+                            Text(clip.date, style: .time).font(.caption2).foregroundStyle(.foundrySecondary)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
 

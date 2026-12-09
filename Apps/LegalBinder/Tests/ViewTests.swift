@@ -1,4 +1,5 @@
 import AppKit
+import ApplicationServices
 import SwiftUI
 import XCTest
 import FoundryDocuments
@@ -10,7 +11,20 @@ import FoundryDocuments
 final class ViewTests: XCTestCase {
     private var folder = URL(fileURLWithPath: "/")
 
-    override func setUp() async throws { folder = try makeFolder() }
+    override func setUp() async throws {
+        folder = try makeFolder()
+        Self.enableSwiftUIAccessibility()
+    }
+
+    /// SwiftUI builds its accessibility tree only once an accessibility client has asked the app for it.
+    /// Without one (no VoiceOver, no UI test runner attached), every hosted view reports no children and
+    /// `texts` is empty, so these tests passed or failed depending on the Mac. Asking our own process
+    /// through the AX API counts as a client and needs no Accessibility permission.
+    private static func enableSwiftUIAccessibility() {
+        var windows: CFTypeRef?
+        _ = AXUIElementCopyAttributeValue(AXUIElementCreateApplication(getpid()), kAXWindowsAttribute as CFString,
+                                          &windows)
+    }
 
     @MainActor private struct Host<Content: View> {
         let window: NSWindow

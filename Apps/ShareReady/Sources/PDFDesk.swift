@@ -217,7 +217,7 @@ private struct PDFReadback: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Read-only page preview").font(.headline)
             Text("Scroll through all pages. Visual review does not verify text, accessibility, or original fidelity.")
-                .font(.callout).foregroundStyle(.secondary)
+                .font(.callout).foregroundStyle(.foundrySecondary)
             PDFOutputPreview(data: result.data)
                 .frame(minWidth: 280, minHeight: 180, maxHeight: .infinity)
         }

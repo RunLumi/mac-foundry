@@ -3,15 +3,10 @@ import XCTest
 @testable import ClipFlow
 
 @MainActor
-final class MockClipPasteboard: ClipPasteboard {
+private final class MockClipPasteboard: ClipPasteboard {
     private(set) var changeCount = 0
     private(set) var typeNames: Set<String> = []
-    var onPlainTextRead: (() -> Void)?
-    private var storedText: String?
-    var plainText: String? {
-        get { onPlainTextRead?(); return storedText }
-        set { storedText = newValue }
-    }
+    private(set) var plainText: String?
     private(set) var copiedText: String?
     private enum PendingWriteFailure {
         case noOwnerChange

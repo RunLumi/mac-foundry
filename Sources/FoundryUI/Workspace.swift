@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 
 /// The 4-point spacing rhythm from DESIGN.md §5. Use these instead of ad-hoc padding values.
 public enum FoundrySpace {
@@ -49,8 +50,12 @@ public extension View {
     /// Declares the app's identity for the FoundryUI components below. Controls keep the user's system
     /// accent (DESIGN.md §5): a brand tint would also colour bordered-button labels, which then fall below
     /// 4.5:1 on the dark window background.
+    ///
+    /// It also sets the hierarchical secondary style to `.foundrySecondary`, so system views that draw
+    /// secondary text (empty-state descriptions) meet the 4.5:1 text target in light mode (DESIGN.md §11).
     func foundryIdentity(_ identity: FoundryIdentity) -> some View {
         environment(\.foundryIdentity, identity)
+            .foregroundStyle(.primary, .foundrySecondary)
     }
 
     /// Lays a workspace out from the top-leading corner with the standard margins, so content never floats
@@ -100,11 +105,39 @@ public struct WorkspaceTitle: View {
                 if let subtitle, !subtitle.isEmpty {
                     Text(subtitle)
                         .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.foundrySecondary)
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }
             }
         }
     }
+}
+
+/// Secondary text that meets the studio's 4.5:1 target (DESIGN.md §5, §11). On macOS 27 the system
+/// secondary style renders #929292 in light mode: 3.1:1 on white. This keeps the system style where it
+/// already passes (dark mode 6.1:1, selected rows, which macOS draws in white) and otherwise uses #6B6B70
+/// (5.3:1 on white, 4.5:1 on the grey window background), darker still with Increase Contrast.
+public struct FoundrySecondaryStyle: ShapeStyle {
+    public init() {}
+    public func resolve(in environment: EnvironmentValues) -> some ShapeStyle {
+        guard let grey = Self.grey(colorScheme: environment.colorScheme,
+                                   contrast: environment.colorSchemeContrast,
+                                   prominence: environment.backgroundProminence) else {
+            return AnyShapeStyle(HierarchicalShapeStyle.secondary)
+        }
+        return AnyShapeStyle(Color(.sRGB, red: grey, green: grey, blue: grey + 0.02))
+    }
+
+    /// The sRGB grey level to draw with, or nil where the system secondary style already passes.
+    static func grey(colorScheme: ColorScheme, contrast: ColorSchemeContrast,
+                     prominence: BackgroundProminence) -> Double? {
+        if colorScheme == .dark || prominence == .increased { return nil }
+        return contrast == .increased ? 0.30 : 0.42
+    }
+}
+
+public extension ShapeStyle where Self == FoundrySecondaryStyle {
+    /// Use instead of `.secondary` for text a person needs to read.
+    static var foundrySecondary: FoundrySecondaryStyle { FoundrySecondaryStyle() }
 }

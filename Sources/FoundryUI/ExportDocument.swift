@@ -19,7 +19,8 @@ public struct ProductNotice: View {
     public init(_ text: String) { self.text = text }
     public var body: some View {
         Label(text, systemImage: "info.circle")
-            .font(.callout).foregroundStyle(.secondary)
+            .font(.callout).foregroundStyle(.foundrySecondary)
+            .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

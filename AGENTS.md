@@ -20,6 +20,14 @@ These are required, not recommended. A change that skips one is not done and mus
 3. **UX tests: run them on the real build.** Every UI change runs the app's XCUITest suite, including the accessibility audit, in light, dark and empty states (`scripts/run_accessibility_audits.sh`). Flagged contrast is measured with `scripts/measure_contrast.swift`. A new workflow or interaction gets an XCUITest that drives it end to end, keyboard path included. Capture before and after screenshots of what changed.
 4. **Report results honestly.** Put the actual commands, pass and fail counts, coverage numbers and screenshots in the PR. Anything not run (VoiceOver, Increase Contrast, light mode on a dark-mode machine, missing hardware) is listed as unverified, never implied as passed.
 
+## Premium feel is required
+
+Follow the [premium design standard](DESIGN.md#0-premium-feel-is-mandatory) before designing, building or reviewing UI. Load the taste skill and apply its principles through native macOS conventions. Use Apple’s Human Interface Guidelines and a relevant best-in-class reference for the workflow. Record the principle adopted and how the app expresses it in its own design.
+
+- **Before changing UI**, update or confirm the app’s DESIGN.md with its primary work object, signature interaction, visual tokens, native keyboard path and affected states.
+- **Before merging UI**, review the real build with synthetic data. Check hierarchy, alignment, legibility, focus, responsiveness and recovery in the affected states, at default and minimum window sizes. Attach evidence by commit or build and resolve observed craft defects. Follow the existing UX tests and accessibility requirements above.
+- **For documentation changes**, verify the contract and links. UI acceptance comes from reviewing the implementation.
+
 ## Quality bar: insanely great, no compromise
 
 Every Mac Foundry app is held to the bar Steve Jobs set: insanely great. Good enough is a defect. If a detail is wrong, it is not done, however small: a misaligned baseline, a truncated label, an unclear error, a sluggish click, a missing keyboard path, a state nobody designed, an untested branch.
