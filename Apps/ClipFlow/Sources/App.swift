@@ -126,6 +126,26 @@ struct Clip: Identifiable, Equatable {
         selectedID = id
     }
 
+    var captureBinding: Binding<Bool> {
+        Binding(get: { self.isCapturing }, set: { $0 ? self.startCapture() : self.pauseCapture() })
+    }
+
+    var selectionBinding: Binding<UUID?> {
+        Binding(get: { self.selectedID }, set: { self.select($0) })
+    }
+
+    var summaryLine: String {
+        "\(clips.count) of 100 items · \(status)"
+    }
+
+    var menuBarCaptureValue: String {
+        isCapturing ? "Capture on" : "Capture off"
+    }
+
+    var emptyMenuDetail: String {
+        isCapturing ? "Copy plain text in any app to add it." : "Turn capture on to collect new copies."
+    }
+
     func togglePinned(_ id: UUID) {
         guard let index = clips.firstIndex(where: { $0.id == id }) else { return }
         if !clips[index].pinned && clips.filter(\.pinned).count >= 20 {
@@ -230,7 +250,7 @@ struct Clip: Identifiable, Equatable {
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("ClipFlow clipboard history")
-            .accessibilityValue(history.isCapturing ? "Capture on" : "Capture off")
+            .accessibilityValue(history.menuBarCaptureValue)
         }
         .menuBarExtraStyle(.window)
     }
@@ -241,20 +261,12 @@ struct ClipDesk: View {
     @Environment(\.openWindow) private var openWindow
     @FocusState private var searchFocused: Bool
 
-    private var selection: Binding<UUID?> {
-        Binding(get: { history.selectedID }, set: { history.select($0) })
-    }
-
-    private var captureBinding: Binding<Bool> {
-        Binding(get: { history.isCapturing }, set: { $0 ? history.startCapture() : history.pauseCapture() })
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 WorkspaceTitle("Recent copies")
                 Spacer()
-                Toggle("Capture for 15 min", isOn: captureBinding)
+                Toggle("Capture for 15 min", isOn: history.captureBinding)
                     .toggleStyle(.switch)
                     .accessibilityIdentifier("clip.captureToggle")
                 Button("Clear history", role: .destructive) { history.clearHistory() }
@@ -266,7 +278,7 @@ struct ClipDesk: View {
                     TextField("Search history", text: $history.query).accessibilityLabel("Search history")
                         .focused($searchFocused)
                     Toggle("Pinned only", isOn: $history.pinnedOnly)
-                    List(history.visibleClips, selection: selection) { clip in
+                    List(history.visibleClips, selection: history.selectionBinding) { clip in
                         VStack(alignment: .leading, spacing: 4) {
                             HStack {
                                 if clip.pinned { Image(systemName: "pin.fill").accessibilityLabel("Pinned") }
@@ -303,7 +315,7 @@ struct ClipDesk: View {
                 }
             }
             HStack {
-                Text("\(history.clips.count) of 100 items · \(history.status)")
+                Text(history.summaryLine)
                     .font(.callout).foregroundStyle(.secondary)
                 Spacer()
                 Button("Find") { searchFocused = true }
@@ -321,10 +333,6 @@ struct ClipMenuBarView: View {
     @ObservedObject var history: ClipHistory
     @Environment(\.openWindow) private var openWindow
 
-    private var captureBinding: Binding<Bool> {
-        Binding(get: { history.isCapturing }, set: { $0 ? history.startCapture() : history.pauseCapture() })
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
@@ -333,7 +341,7 @@ struct ClipMenuBarView: View {
                 Text("\(history.clips.count) of 100").font(.caption).monospacedDigit().foregroundStyle(.secondary)
             }
 
-            Toggle("Capture for 15 min", isOn: captureBinding)
+            Toggle("Capture for 15 min", isOn: history.captureBinding)
                 .toggleStyle(.switch)
             Text(history.status)
                 .font(.callout)
@@ -346,7 +354,7 @@ struct ClipMenuBarView: View {
             Toggle("Pinned only", isOn: $history.pinnedOnly)
 
             if history.visibleClips.isEmpty {
-                WorkspaceEmptyState("No matching copies", systemImage: "clipboard", detail: history.isCapturing ? "Copy plain text in any app to add it." : "Turn capture on to collect new copies.")
+                WorkspaceEmptyState("No matching copies", systemImage: "clipboard", detail: history.emptyMenuDetail)
                     .frame(maxHeight: .infinity)
             } else {
                 List(history.visibleClips) { clip in

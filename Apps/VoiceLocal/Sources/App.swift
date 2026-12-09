@@ -22,22 +22,19 @@ struct TranscriptDesk: View {
                 Button("Choose audio", systemImage: "waveform") {
                     guard let url = UtilityPicker.files([.audio]).first else { return }
                     filename = url.lastPathComponent; clipboardMessage = ""; model.start(url)
-                }.keyboardShortcut("o", modifiers: .command).buttonStyle(.borderedProminent).disabled(!model.consent || !model.canChooseAudio)
+                }.keyboardShortcut("o", modifiers: .command).buttonStyle(.borderedProminent).disabled(!model.canPickAudio)
                 Button("Clear") { model.clear(); filename = ""; clipboardMessage = "" }.disabled(!model.canClear)
             }
             ProductNotice("On-device recognition only; no cloud fallback. Files up to 512 MiB and two hours are prepared as temporary 55-second M4A segments. Pause or resume at segment boundaries while this window stays open; partial text is kept in memory only and is lost if the app closes. Segment boundaries and temporary M4A encoding may affect words. Review the transcript and SRT timings against the original audio.")
             HStack {
-                Toggle("I have permission to process this recording.", isOn: $session.consent).disabled(!model.canClear)
+                Toggle("I have permission to process this recording.", isOn: $session.consent).disabled(!model.canEditConsent)
                     .onChange(of: model.consent) { _, allowed in
-                        if !allowed { model.clear(); filename = ""; clipboardMessage = "" }
+                        if model.consentChanged(to: allowed) { filename = ""; clipboardMessage = "" }
                     }
                 Spacer()
                 Picker("Language", selection: $session.language) {
-                    Text("English (US)").tag("en-US"); Text("English (UK)").tag("en-GB"); Text("Vietnamese").tag("vi-VN")
-                    Text("Japanese").tag("ja-JP"); Text("Mandarin").tag("zh-CN"); Text("Korean").tag("ko-KR")
-                    Text("French").tag("fr-FR"); Text("German").tag("de-DE"); Text("Spanish").tag("es-ES")
-                    Text("Italian").tag("it-IT"); Text("Portuguese (BR)").tag("pt-BR")
-                }.frame(maxWidth: 240).disabled(model.busy || model.hasSession)
+                    ForEach(TranscriptLanguage.supported) { Text($0.name).tag($0.code) }
+                }.frame(maxWidth: 240).disabled(!model.canChangeLanguage)
             }
             HStack {
                 Text(filename.isEmpty ? "No audio selected" : filename).textSelection(.enabled)
@@ -46,7 +43,7 @@ struct TranscriptDesk: View {
                     if model.totalSegmentCount > 0 {
                         ProgressView(value: model.progressFraction).frame(width: 140)
                         Text("\(model.completedSegmentCount) / \(model.totalSegmentCount) segments").font(.caption).monospacedDigit()
-                        Button(model.pauseRequested ? "Pause queued" : "Pause after segment") { model.pauseAfterCurrentSegment() }
+                        Button(model.pauseButtonTitle) { model.pauseAfterCurrentSegment() }
                             .disabled(!model.canRequestPause)
                     } else {
                         ProgressView().controlSize(.small)
@@ -56,23 +53,19 @@ struct TranscriptDesk: View {
                 } else if model.canResume {
                     Button("Resume") { Task { await model.resume() } }
                     Button("Discard partial") { model.clear(); filename = "" }
-                    Button(model.playing ? "Stop audio" : "Play source audio") {
-                        if model.playing { model.stopPlayback() } else { model.playAudio() }
-                    }.disabled(!model.consent)
+                    Button(model.playbackButtonTitle) { model.togglePlayback() }.disabled(!model.consent)
                 } else if !filename.isEmpty {
-                    Button(model.playing ? "Stop audio" : "Play source audio") {
-                        if model.playing { model.stopPlayback() } else { model.playAudio() }
-                    }.disabled(!model.consent)
+                    Button(model.playbackButtonTitle) { model.togglePlayback() }.disabled(!model.consent)
                 }
             }
             Text(model.status).font(.callout).foregroundStyle(.secondary)
-            TextEditor(text: $session.transcript).font(.system(size: 16)).disabled(model.busy || model.canResume)
+            TextEditor(text: $session.transcript).font(.system(size: 16)).disabled(!model.isTranscriptEditable)
                 .accessibilityLabel("Transcript editor").onChange(of: model.transcript) { _, _ in
-                    model.reviewed = false
+                    model.transcriptEdited()
                     clipboardMessage = ""
                 }
             Toggle("I reviewed the completed transcript against the audio.", isOn: $session.reviewed)
-                .disabled(!model.final || model.busy || model.transcript.isEmpty)
+                .disabled(!model.canMarkReviewed)
             HStack {
                 Button("Copy reviewed text") {
                     clipboardMessage = UtilityPicker.copy(model.transcript)
@@ -81,21 +74,19 @@ struct TranscriptDesk: View {
                 }
                 Button("Save transcript…") {
                     guard let url = UtilityPicker.destination("VoiceLocal.txt", type: .plainText) else { return }
-                    do { try LocalFiles.exportNew(Data(model.transcript.utf8), to: url) }
-                    catch { model.error = error.localizedDescription }
+                    model.saveTranscript(to: url)
                 }.buttonStyle(.borderedProminent)
                 Button("Save timed SRT…") {
-                    guard let subtitle = model.subtitle, model.transcript == model.rawTranscript,
+                    guard model.canSaveTimedSRT,
                           let url = UtilityPicker.destination("VoiceLocal.srt", type: UTType(filenameExtension: "srt") ?? .data) else { return }
-                    do { try LocalFiles.exportNew(Data(subtitle.utf8), to: url) }
-                    catch { model.error = error.localizedDescription }
-                }.disabled(model.subtitle == nil || model.transcript != model.rawTranscript)
+                    model.saveSubtitle(to: url)
+                }.disabled(!model.canSaveTimedSRT)
                 Spacer()
-            }.disabled(!model.reviewed || !model.final || model.busy || !model.consent || model.transcript.isEmpty)
+            }.disabled(!model.exportControlsEnabled)
             if !clipboardMessage.isEmpty {
                 Text(clipboardMessage).font(.caption).foregroundStyle(.secondary)
             }
-            if model.final && model.transcript != model.rawTranscript {
+            if model.showsEditedSRTNotice {
                 Text("Timed SRT is unavailable after editing because recognized timestamps no longer align.").font(.caption).foregroundStyle(.secondary)
             }
             if let error = model.error { Label(error, systemImage: "exclamationmark.triangle").textSelection(.enabled) }

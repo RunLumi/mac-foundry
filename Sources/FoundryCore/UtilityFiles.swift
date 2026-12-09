@@ -122,7 +122,7 @@ public enum UtilityFiles {
         return CGImageSourceGetCount(source) > 0
     }
 
-    public static func exactImageDuplicates(in root: URL) throws -> [DuplicateGroup] {
+    public static func exactImageDuplicates(in root: URL, hashingBudget: Int64 = 4 * 1024 * 1024 * 1024) throws -> [DuplicateGroup] {
         try LocalFiles.withAccess(to: root) { root in
             let images = try scan(root).filter { isImageData(at: $0.url) }
             let buckets = Dictionary(grouping: images, by: \.bytes).values.filter { $0.count > 1 }
@@ -135,7 +135,7 @@ public enum UtilityFiles {
                         throw UtilityError.invalid("A candidate image exceeds 256 MiB. Narrow the selected folder.")
                     }
                     bytesRead += file.bytes
-                    guard bytesRead <= 4 * 1024 * 1024 * 1024 else {
+                    guard bytesRead <= hashingBudget else {
                         throw UtilityError.invalid("Hashing budget exceeded 4 GiB. Choose a smaller folder.")
                     }
                     let handle = try FileHandle(forReadingFrom: file.url)

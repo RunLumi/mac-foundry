@@ -69,6 +69,32 @@ What remains uncovered is mostly SwiftUI event glue (file pickers, save panels, 
 
 Every app now has a unit test target.
 
+## Wave 2 (2026-12-09)
+
+Measured with `scripts/measure_coverage.sh` on branch `test/coverage-wave-2`. The run stopped partway because of agent usage limits. ShareReady and Typecase changes were incomplete, so they were left out.
+
+| Target | Before | After |
+|---|---:|---:|
+| FoundryAI | 0% (no tests) | 100% |
+| FoundryCore | 94.3% | 99.7% |
+| FoundryCompare | 96.6% | 99.6% |
+| FoundryDocuments | 87.1% | 98.7% |
+| FoundryUI | 3.4% | 85.5% |
+| FoundryCommerce | 0% (no tests) | 61.1% |
+| QuietWeb | 81.4% | 98.4% |
+| ClipFlow | 58.6% | 97.4% |
+| VoiceLocal | 43.6% | 92.3% |
+| StageCue | 68.5% | 91.7% |
+| PrintPreflight | 66.8% | 89.3% |
+| PrivateScribe | 57.9% | 88.7% |
+| PhotoTidy | 47.8% | 60.7% |
+| Reclaim | 43.3% | 58.3% |
+| ScreenText | 54.8% | 56.1% (OCR tests now pass) |
+
+Unchanged: FoundryFonts, FoundryInvoice, FoundryMerge, CutFast, ShareReady, WorkspaceFlow, Typecase, and the wave-1 apps.
+
+Known issue: LegalBinder's off-screen view tests (`ViewTests`) passed on 2026-12-08 but now find no rendered text. Its code is unchanged, so treat these tests as unreliable until fixed.
+
 ## Biggest gaps, in priority order
 
 1. **Typecase (40.5%).** Move view logic into testable types.

@@ -23,19 +23,23 @@ import FoundryCore
     private var audioURL: URL?
     private var playbackScope: URL?
     private var playbackSleepObserver: NSObjectProtocol?
-    private var player: AVAudioPlayer?
-    private var playbackDelegate: AudioPlaybackDelegate?
-    private var recognition: SFSpeechRecognitionTask?
-    private var recognizer: SFSpeechRecognizer?
+    private(set) var player: AVAudioPlayer?
+    private(set) var playbackDelegate: AudioPlaybackDelegate?
+    private var recognition: (any SpeechRecognitionTaskHandle)?
+    private var recognizer: (any SpeechRecognitionEngine)?
     private var sourceScope: URL?
     private var sourceFingerprint: AudioSourceFingerprint?
     private var progress: RecognitionProgress?
-    private var workspace: VoiceLocalChunkWorkspace?
+    private(set) var workspace: VoiceLocalChunkWorkspace?
     private var exporter: AVAssetExportSession?
     private var fingerprintTask: Task<AudioSourceFingerprint, Error>?
     private var processingTask: Task<Void, Never>?
     private var chunkTimeout: Task<Void, Never>?
     private var generation = UUID()
+    private let services: SpeechServices
+    /// Time limits for one segment export and one segment recognition; tests shorten them.
+    @ObservationIgnored var exportTimeout: Duration = .seconds(600)
+    @ObservationIgnored var recognitionTimeout: Duration = .seconds(180)
     private var currentChunk: AudioRecognitionChunk?
     private var currentChunkURL: URL?
     private var currentPartial = ""
@@ -44,6 +48,8 @@ import FoundryCore
     private var resumeAllowed = true
     private var cleanupAfterExport = false
     private var cleanupFailure = false
+
+    init(services: SpeechServices = .system) { self.services = services }
 
     var canChooseAudio: Bool { !busy && !cleanupAfterExport && !cleanupFailure }
     var canClear: Bool { !busy && !cleanupAfterExport }
@@ -71,10 +77,10 @@ import FoundryCore
         generation = token
         busy = true
         status = "Checking speech permission…"
-        SFSpeechRecognizer.requestAuthorization { [weak self] authorization in
+        services.requestAuthorization { [weak self] authorized in
             Task { @MainActor in
                 guard let self, self.isCurrent(token), self.busy else { return }
-                guard authorization == .authorized, self.consent else {
+                guard authorized, self.consent else {
                     self.failBeforePlan(token: token, message: "Speech permission denied or consent withdrawn.")
                     return
                 }
@@ -96,7 +102,7 @@ import FoundryCore
                 throw UtilityError.invalid("The selected file has no readable audio track.")
             }
             let chunks = try AudioRecognitionPlan.make(duration: duration)
-            guard let engine = SFSpeechRecognizer(locale: Locale(identifier: language)),
+            guard let engine = services.makeEngine(Locale(identifier: language)),
                   engine.isAvailable, engine.supportsOnDeviceRecognition else {
                 throw UtilityError.invalid("On-device recognition for the selected language is unavailable. No cloud fallback.")
             }
@@ -153,8 +159,8 @@ import FoundryCore
                 releaseSourceScope()
                 return
             }
-            guard SFSpeechRecognizer.authorizationStatus() == .authorized,
-                  let engine = SFSpeechRecognizer(locale: Locale(identifier: sessionLanguage)),
+            guard services.isAuthorized(),
+                  let engine = services.makeEngine(Locale(identifier: sessionLanguage)),
                   engine.isAvailable, engine.supportsOnDeviceRecognition else {
                 throw UtilityError.invalid("On-device recognition for this language is unavailable. No cloud fallback.")
             }
@@ -206,7 +212,7 @@ import FoundryCore
             outputURL = export.outputURL
             currentChunkURL = export.outputURL
             status = "Exporting local segment \(chunk.index + 1) of \(progress?.chunks.count ?? 0)…"
-            setChunkTimeout(seconds: 600, token: token, chunk: chunk, message: "Audio segment export timed out.")
+            setChunkTimeout(after: exportTimeout, token: token, chunk: chunk, message: "Audio segment export timed out.")
             let rendered = try await AudioChunkExporter.finish(
                 session: export.session,
                 source: source,
@@ -243,31 +249,22 @@ import FoundryCore
 
     private func recognize(_ url: URL, chunk: AudioRecognitionChunk, token: UUID) {
         guard isCurrent(token), busy, let engine = recognizer else { return }
-        let request = SFSpeechURLRecognitionRequest(url: url)
-        request.requiresOnDeviceRecognition = true
-        request.shouldReportPartialResults = true
         status = "Recognizing segment \(chunk.index + 1) of \(totalSegmentCount) locally."
-        setChunkTimeout(seconds: 180, token: token, chunk: chunk, message: "This audio segment timed out; completed segments are kept in this window.")
-        recognition = engine.recognitionTask(with: request) { [weak self] result, failure in
-            let text = result?.bestTranscription.formattedString
-            let isFinal = result?.isFinal ?? false
-            let words: [TimedWord] = result?.bestTranscription.segments.map {
-                TimedWord(text: $0.substring, start: $0.timestamp, duration: $0.duration)
-            } ?? []
-            let message = failure?.localizedDescription
+        setChunkTimeout(after: recognitionTimeout, token: token, chunk: chunk, message: "This audio segment timed out; completed segments are kept in this window.")
+        recognition = engine.startRecognition(of: url) { [weak self] update in
             Task { @MainActor in
                 guard let self, self.isCurrent(token), self.busy,
                       self.currentChunk?.index == chunk.index else { return }
-                if let message {
+                if let message = update.failureMessage {
                     self.failCurrentChunk(token: token, message: message)
                     return
                 }
-                if let text {
+                if let text = update.text {
                     self.currentPartial = text
                     self.refreshTranscript()
                 }
-                if isFinal {
-                    self.finishChunk(chunk, text: text ?? "", words: words, token: token)
+                if update.isFinal {
+                    self.finishChunk(chunk, text: update.text ?? "", words: update.words, token: token)
                 }
             }
         }
@@ -389,10 +386,10 @@ import FoundryCore
             : "Incomplete transcript at segment \(progress?.nextChunk.map { $0.index + 1 } ?? 1) of \(totalSegmentCount). Completed segments remain in this window; Resume retries the unfinished segment."
     }
 
-    private func setChunkTimeout(seconds: Int64, token: UUID, chunk: AudioRecognitionChunk, message: String) {
+    private func setChunkTimeout(after limit: Duration, token: UUID, chunk: AudioRecognitionChunk, message: String) {
         chunkTimeout?.cancel()
         chunkTimeout = Task { @MainActor [weak self] in
-            do { try await Task.sleep(for: .seconds(seconds)) }
+            do { try await Task.sleep(for: limit) }
             catch { return }
             guard let self, self.isCurrent(token), self.busy,
                   self.currentChunk?.index == chunk.index else { return }

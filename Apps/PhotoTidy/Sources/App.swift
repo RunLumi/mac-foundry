@@ -10,38 +10,31 @@ import FoundryUI
         }.frame(minWidth: 720, minHeight: 480).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "photo.on.rectangle.angled", red: 0.415, green: 0.402, blue: 0.75)) }.defaultSize(width: 960, height: 640) }
 }
 struct DuplicateDesk: View {
-    @State private var job = UtilityJob<[DuplicateGroup]>()
-    @State private var selection: String?
-    @State private var folderName = ""
-    @State private var scannedFolder: URL?
-    @State private var cleanupJob = UtilityJob<PhotoTidyTrashResult>()
-    @State private var pendingCleanup: PhotoTidyCleanupCandidate?
+    @State private var model = DuplicateReviewModel()
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                WorkspaceTitle("Duplicate photo review", subtitle: folderName.isEmpty ? "Choose a folder of images" : folderName)
+                WorkspaceTitle("Duplicate photo review", subtitle: model.subtitle)
                 Spacer()
                 Button("Scan folder", systemImage: "folder") {
                     guard let root = UtilityPicker.folder() else { return }
-                    folderName = root.lastPathComponent; scannedFolder = root; selection = nil; pendingCleanup = nil
-                    cleanupJob.reset()
-                    job.run("Comparing image sizes and SHA-256 hashes…") { try UtilityFiles.exactImageDuplicates(in: root) }
+                    model.startScan(root)
                 }.buttonStyle(.borderedProminent).keyboardShortcut("o", modifiers: .command)
-                    .disabled(job.busy || cleanupJob.busy || pendingCleanup != nil)
+                    .disabled(model.scanDisabled)
             }
             ProductNotice("Exact duplicates are candidates, not deletion advice. Choose one file and confirm before moving it to Finder Trash. PhotoTidy checks that its bytes still match the scan.")
-            if let groups = job.result {
+            if let groups = model.job.result {
                 if groups.isEmpty {
                     WorkspaceEmptyState("No exact duplicates found", systemImage: "checkmark.seal", detail: "Within the scanned scope only.")
                 } else {
                     HSplitView {
-                        List(groups, selection: $selection) { group in
+                        List(groups, selection: $model.selection) { group in
                             VStack(alignment: .leading) {
                                 Text("\(group.files.count) matching files").font(.headline)
                                 Text(group.duplicateBytes, format: .byteCount(style: .file)).foregroundStyle(.secondary)
                             }.tag(group.id)
                         }.frame(minWidth: 230)
-                        if let group = groups.first(where: { $0.id == selection }) {
+                        if let group = model.selectedGroup(in: groups) {
                             VStack(alignment: .leading) {
                                 Text("Identical file bytes at scan time").font(.headline)
                                 List(group.files) { file in
@@ -52,16 +45,10 @@ struct DuplicateDesk: View {
                                             Button("Reveal in Finder") { UtilityPicker.reveal(file.url) }
                                             Spacer(minLength: 8)
                                             Button("Move to Trash…", systemImage: "trash") {
-                                                guard let scannedFolder else { return }
-                                                pendingCleanup = PhotoTidyCleanupCandidate(
-                                                    file: file,
-                                                    groupID: group.id,
-                                                    groupFiles: group.files,
-                                                    accessRoot: scannedFolder
-                                                )
+                                                model.requestTrash(of: file, in: group)
                                             }
                                             .buttonStyle(.borderless)
-                                            .disabled(job.busy || cleanupJob.busy)
+                                            .disabled(model.trashDisabled)
                                             .accessibilityLabel("Move \(file.url.lastPathComponent) to Finder Trash")
                                             .accessibilityHint("Requires confirmation and a fresh check that another exact copy remains.")
                                         }
@@ -70,102 +57,75 @@ struct DuplicateDesk: View {
                             }.padding(12).frame(minWidth: 300)
                         } else { WorkspaceEmptyState("Select a match group", systemImage: "photo.on.rectangle.angled") }
                     }
-                    Text("Estimated redundant logical bytes: \(groups.reduce(Int64(0)) { $0 + $1.duplicateBytes }.formatted(.byteCount(style: .file)))")
+                    Text(PhotoTidyText.redundantBytesSummary(groups))
                         .font(.callout).foregroundStyle(.secondary)
                 }
             } else { WorkspaceEmptyState("Your images stay yours", systemImage: "photo.on.rectangle.angled", detail: "Select a folder. Review matches before making any changes in Finder.") }
-            if let result = cleanupJob.result {
-                Text("\(result.fileName) moved to Finder Trash. Restore it there before emptying the Trash.")
+            if let result = model.cleanupJob.result {
+                Text(PhotoTidyText.trashedMessage(for: result))
                     .font(.callout).foregroundStyle(.secondary)
             }
-            UtilityJobStatus(job)
-            if cleanupJob.busy || !cleanupJob.status.isEmpty || cleanupJob.error != nil {
-                UtilityJobStatus(cleanupJob)
+            UtilityJobStatus(model.job)
+            if model.showsCleanupStatus {
+                UtilityJobStatus(model.cleanupJob)
             }
         }.foundryWorkspace()
             .confirmationDialog(
-                "Move \(pendingCleanup?.file.url.lastPathComponent ?? "this file") to Finder Trash?",
+                PhotoTidyText.trashDialogTitle(fileName: model.pendingCleanup?.file.url.lastPathComponent),
                 isPresented: Binding(
-                    get: { pendingCleanup != nil },
-                    set: { if !$0 { pendingCleanup = nil } }
+                    get: { model.pendingCleanup != nil },
+                    set: { if !$0 { model.cancelTrash() } }
                 ),
                 titleVisibility: .visible
             ) {
-                Button("Move to Trash", role: .destructive) { startTrash() }
-                Button("Cancel", role: .cancel) { pendingCleanup = nil }
+                Button("Move to Trash", role: .destructive) { model.confirmTrash() }
+                Button("Cancel", role: .cancel) { model.cancelTrash() }
             } message: {
                 Text("Only this chosen file will move, and only while another unchanged exact copy remains in the selected folder. It goes to Finder Trash, not permanent deletion.")
             }
-            .onChange(of: cleanupJob.result?.fileName) { _, result in
-                guard result != nil else { return }
-                selection = nil
-                job.reset()
+            .onChange(of: model.cleanupJob.result?.fileName) { _, result in
+                model.cleanupResultChanged(result)
             }
-            .onDisappear {
-                pendingCleanup = nil
-                job.cancel()
-                cleanupJob.cancel()
-            }
-    }
-
-    private func startTrash() {
-        guard let candidate = pendingCleanup else { return }
-        pendingCleanup = nil
-        cleanupJob.run("Rechecking the chosen image before moving it to Trash…", publishesExternalChanges: true) {
-            guard let result = try PhotoTidyCleanup.moveToTrash(
-                candidate.file,
-                groupID: candidate.groupID,
-                groupFiles: candidate.groupFiles,
-                accessRoot: candidate.accessRoot,
-                confirmed: true,
-                mover: SystemPhotoTidyTrashMover()
-            ) else {
-                throw PhotoTidyCleanupError.couldNotVerify
-            }
-            return result
-        }
+            .onDisappear { model.disappear() }
     }
 }
 
 struct SimilarDesk: View {
-    @State private var job = UtilityJob<VisualScan>()
-    @State private var selected: String?
-    @State private var threshold = 6
+    @State private var model = SimilarReviewModel()
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 WorkspaceTitle("Compare similar photos")
                 Spacer()
-                Picker("Sensitivity", selection: $threshold) {
+                Picker("Sensitivity", selection: $model.threshold) {
                     Text("Strict").tag(3); Text("Normal").tag(6); Text("Broad").tag(10)
-                }.fixedSize().disabled(job.busy).onChange(of: threshold) { _, _ in job.reset(); selected = nil }
+                }.fixedSize().disabled(model.job.busy).onChange(of: model.threshold) { _, _ in model.thresholdChanged() }
                 Button("Scan images", systemImage: "folder") {
                     guard let folder = UtilityPicker.folder() else { return }
-                    let limit = threshold; selected = nil
-                    job.run("Comparing bounded visual fingerprints…") { try PhotoSimilarity.scan(folder, threshold: limit) }
-                }.buttonStyle(.borderedProminent).disabled(job.busy)
+                    model.startScan(folder)
+                }.buttonStyle(.borderedProminent).disabled(model.scanDisabled)
             }
             ProductNotice("Visual similarity is a heuristic, not proof of duplicates. Different images can match. Review both photos; nothing is deleted.")
-            if let scan = job.result {
-                Text("\(scan.examined) examined · \(scan.skipped) skipped · \(scan.pairs.count) candidate pairs\(scan.truncated ? " · more matches omitted" : "")")
+            if let scan = model.job.result {
+                Text(PhotoTidyText.similarSummary(scan))
                     .foregroundStyle(.secondary)
                 HSplitView {
-                    List(scan.pairs, selection: $selected) { pair in
+                    List(scan.pairs, selection: $model.selected) { pair in
                         VStack(alignment: .leading) {
                             Text(pair.first.file.url.lastPathComponent).lineLimit(1)
                             Text(pair.second.file.url.lastPathComponent).lineLimit(1).foregroundStyle(.secondary)
                             Text("Fingerprint distance: \(pair.distance)").font(.caption)
                         }.tag(pair.id)
                     }.frame(minWidth: 230)
-                    if let pair = scan.pairs.first(where: { $0.id == selected }) {
+                    if let pair = model.selectedPair(in: scan) {
                         HStack(alignment: .top, spacing: 16) {
                             photo(pair.first); photo(pair.second)
                         }.padding().frame(maxWidth: .infinity, maxHeight: .infinity)
                     } else { WorkspaceEmptyState("Select a pair", systemImage: "photo.on.rectangle") }
                 }
             } else { WorkspaceEmptyState("Find visual lookalikes", systemImage: "photo.on.rectangle.angled", detail: "Select a folder with up to 1,000 still images.") }
-            UtilityJobStatus(job)
-        }.foundryWorkspace().onDisappear { job.cancel() }
+            UtilityJobStatus(model.job)
+        }.foundryWorkspace().onDisappear { model.disappear() }
     }
     private func photo(_ photo: VisualPhoto) -> some View {
         VStack(alignment: .leading, spacing: 10) {
