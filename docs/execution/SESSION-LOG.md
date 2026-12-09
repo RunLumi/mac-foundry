@@ -310,6 +310,18 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Limits: static manifests/source scans do not prove signed-runtime egress behavior or all SDK/vendor practices. No App Store Connect privacy response was changed or published. The in-app browser can be opened but this session exposes no click/fill control; the current AGENTS contract prohibits TinyFish.
 - Next executable action: owner confirms every app and partner's data flow, then complete the App Privacy UI responses through the built-in browser and read them back; keep G10 and Store gates unknown until exact-build network/privacy checks pass.
 
+### 2026-12-09 18:07 +07:00 — MAS-REJECTION-01 / live App Review status and blocker
+- Agent / owner: Codex lead.
+- Starting ref: `codex/portfolio-execution-checkpoint` at `9979da4`; unrelated dirty app display-name, release, test and `docs/RELEASE.md` edits remain untouched.
+- Objective and acceptance: identify the current rejected Mac Foundry submission and obtain its rejection reason before making a targeted fix.
+- Actual API validation: using the owner-authorized App Store Connect key, read-only GET requests matched 15 app records to bundle IDs in `Apps/*/project.yml`. Legal Binder 1.0 (`d7ef6af7-8d01-4ef7-b4b4-4465464ec283`) is `REJECTED`; review submission `0378aa92-b665-4ee9-86e7-59e4ecb5c474` is `UNRESOLVED_ISSUES`; its item is `REJECTED`. The other 14 repository app versions are `PREPARE_FOR_SUBMISSION`.
+- Account scope: four additional `MAC_OS` records outside this checkout (Form Merge, Redline, Billable, Typecase) are also rejected. Their bundle IDs are not defined in this repository and their source was not changed.
+- Distinction: WorkspaceFlow's missing `com.apple.security.app-sandbox=true` is an upload/Transporter rejection, not an App Review rejection. Its cross-app Accessibility behavior prevents a safe entitlement-only fix.
+- Rejection reason: the documented App Store Connect API read returned states but no message body. Apple's help directs the owner to Apps → App Review → submission → Messages. The app record is open in Codex's built-in browser; this session exposes no browser click/fill controls. TinyFish was not used.
+- Changes and validation: updated this log, `PROGRESS.md`, and LegalBinder's release evidence. No source, listing, privacy response, or submission was changed; no tests were run.
+- Open blocker / next action: user provides the exact Legal Binder App Review message and guideline citation; then Codex fixes the cited issue, verifies the exact build, and updates release evidence before any resubmission.
+- Handoff: no submission was resubmitted. Preserve other dirty work. Keep portfolio release readiness blocked.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome

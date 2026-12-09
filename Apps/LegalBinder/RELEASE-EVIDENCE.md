@@ -60,3 +60,8 @@ BLOCKED pending applicable evidence. Do not store customer data here.
 - Transporter accepted the corrected `1.0 (1)` transfer; build `f654e36b-37e9-4c4c-ae58-75b83ad15c96` is `VALID` but is not attached to the current version. API readback shows build `2` (`d01a125b-3072-4c18-81eb-0cd69d4c944b`) is `VALID` and attached.
 - App Review: version `1.0` is `WAITING_FOR_REVIEW`; submission `0378aa92-b665-4ee9-86e7-59e4ecb5c474` was submitted `2026-12-08T08:40:44.82Z`. App Store Connect identifies the submitter as a `USER` actor. Codex did not call a review-submission endpoint and did not alter or cancel the submission. No public release is confirmed.
 - Limits: runtime and G01–G15 evidence remain open; release remains blocked.
+
+### App Review rejection readback — 2026-12-09
+- Read-only App Store Connect API readback: version `1.0` (`d7ef6af7-8d01-4ef7-b4b4-4465464ec283`) is `REJECTED`; submission `0378aa92-b665-4ee9-86e7-59e4ecb5c474` is `UNRESOLVED_ISSUES`; its item is `REJECTED`.
+- The API response did not include the App Review message or guideline citation. The rejection text must be read in App Store Connect under Apps → App Review → submission → Messages. No code or metadata change is made until that evidence is available.
+- Release remains blocked. Do not resubmit until the cited issue is fixed and applicable release gates pass.
