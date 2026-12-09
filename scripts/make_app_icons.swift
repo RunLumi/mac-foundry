@@ -50,6 +50,30 @@ func text(_ s: String, font: NSFont, color: NSColor, at point: CGPoint, centered
 let gray = rgb(0x9A9488)
 
 let icons: [String: (CGContext) -> Void] = [
+    "IssueSheet": { ctx in
+        _ = drawBase(ctx, Palette(top: rgb(0x2B6496), bottom: rgb(0x123555), ink: .white))
+        // The office issue sheet: a ruled grid of revision columns, the next issue inked in.
+        page(ctx, CGRect(x: 210, y: 220, width: 604, height: 584), fill: rgb(0xF6F3EA))
+        let line = rgb(0xB9B3A5)
+        ctx.setStrokeColor(line.cgColor); ctx.setLineWidth(4)
+        for r in 0...6 { let y = 250 + CGFloat(r) * 88; ctx.move(to: CGPoint(x: 240, y: y)); ctx.addLine(to: CGPoint(x: 784, y: y)) }
+        for c in 0...5 { let x = 240 + CGFloat(c) * 108.8; ctx.move(to: CGPoint(x: x, y: 250)); ctx.addLine(to: CGPoint(x: x, y: 778)) }
+        ctx.strokePath()
+        let faded = rgb(0x8A8476)
+        for (c, letters) in [["A", "A", "A", "A", "", ""], ["B", "A", "B", "A", "A", ""], ["B", "B", "C", "A", "B", "A"]].enumerated() {
+            for (r, letter) in letters.enumerated() where !letter.isEmpty {
+                text(letter, font: .monospacedSystemFont(ofSize: 54, weight: .semibold), color: faded,
+                     at: CGPoint(x: 294 + CGFloat(c) * 108.8, y: 734 - CGFloat(r) * 88))
+            }
+        }
+        let next = CGRect(x: 240 + 3 * 108.8, y: 250, width: 217.6, height: 528)
+        ctx.addPath(CGPath(roundedRect: next.insetBy(dx: 6, dy: 6), cornerWidth: 14, cornerHeight: 14, transform: nil))
+        ctx.setFillColor(rgb(0x1F4E79).cgColor); ctx.fillPath()
+        for (r, letter) in ["C", "B", "D", "B", "C", "A"].enumerated() {
+            text(letter, font: .monospacedSystemFont(ofSize: 60, weight: .bold), color: .white,
+                 at: CGPoint(x: next.midX, y: 734 - CGFloat(r) * 88))
+        }
+    },
     "LegalBinder": { ctx in
         _ = drawBase(ctx, Palette(top: rgb(0x23395D), bottom: rgb(0x111D33), ink: .white))
         page(ctx, CGRect(x: 300, y: 230, width: 400, height: 520), fill: rgb(0xE9E3D6))
