@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 import XCTest
 @testable import FoundryUI
@@ -50,5 +51,18 @@ final class FoundrySecondaryStyleTests: XCTestCase {
         }
         let style: FoundrySecondaryStyle = .foundrySecondary
         _ = style.resolve(in: environment)
+    }
+
+    func testAppKitColourFollowsTheSameRules() throws {
+        let light = NSAppearance(named: .aqua)!, dark = NSAppearance(named: .darkAqua)!
+        XCTAssertEqual(try XCTUnwrap(FoundrySecondaryStyle.grey(for: light, increaseContrast: false)), 0.33, accuracy: 0.0001)
+        XCTAssertEqual(try XCTUnwrap(FoundrySecondaryStyle.grey(for: light, increaseContrast: true)), 0.24, accuracy: 0.0001)
+        XCTAssertNil(FoundrySecondaryStyle.grey(for: dark, increaseContrast: false))
+        XCTAssertNil(FoundrySecondaryStyle.grey(for: dark, increaseContrast: true))
+
+        var resolved: NSColor?
+        light.performAsCurrentDrawingAppearance { resolved = FoundrySecondaryStyle.nsColor.usingColorSpace(.sRGB) }
+        let expected = NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast ? 0.24 : 0.33
+        XCTAssertEqual(try XCTUnwrap(resolved).redComponent, expected, accuracy: 0.002)
     }
 }

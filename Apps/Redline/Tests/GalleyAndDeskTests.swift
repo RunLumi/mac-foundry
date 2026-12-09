@@ -97,7 +97,8 @@ final class GalleyAndDeskTests: RedlineTestCase {
         let paragraph = try XCTUnwrap(result.paragraphs.first { $0.segments.contains(note) })
         let text = GalleyText.attributed(paragraph, selected: nil)
         let noteRun = try XCTUnwrap(runs(of: text, containing: note.text).first)
-        XCTAssertEqual(noteRun.foregroundColor, .secondary)
+        // Notes use the legible secondary grey, not system .secondary (3.1:1 on white in light mode).
+        XCTAssertEqual(noteRun.foregroundColor, Color(nsColor: FoundrySecondaryStyle.nsColor))
         XCTAssertNotNil(noteRun.font)
         let movedParagraph = try XCTUnwrap(result.paragraphs.first { $0.segments.contains(moved) })
         XCTAssertTrue(GalleyText.spoken(movedParagraph).contains(moved.text))

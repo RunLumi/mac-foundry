@@ -139,6 +139,25 @@ public struct FoundrySecondaryStyle: ShapeStyle {
     }
 }
 
+public extension FoundrySecondaryStyle {
+    /// The same colour for AppKit and `AttributedString` text, where a `ShapeStyle` cannot be used. It
+    /// follows the appearance it is drawn in; selected-row prominence is not available here, so use it
+    /// only for text that is never drawn on a selection.
+    static let nsColor = NSColor(name: "FoundrySecondary") { appearance in
+        let increase = NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast
+        guard let grey = grey(for: appearance, increaseContrast: increase) else { return .secondaryLabelColor }
+        return NSColor(srgbRed: grey, green: grey, blue: grey + 0.02, alpha: 1)
+    }
+
+    /// The grey for an AppKit appearance, or nil where the system secondary colour already passes.
+    /// Increase Contrast is a system setting, not an appearance name, so the caller passes it in.
+    static func grey(for appearance: NSAppearance, increaseContrast: Bool) -> Double? {
+        let dark = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+        return grey(colorScheme: dark ? .dark : .light, contrast: increaseContrast ? .increased : .standard,
+                    prominence: .standard)
+    }
+}
+
 public extension ShapeStyle where Self == FoundrySecondaryStyle {
     /// Use instead of `.secondary` for text a person needs to read.
     static var foundrySecondary: FoundrySecondaryStyle { FoundrySecondaryStyle() }
