@@ -68,3 +68,40 @@ import XCTest
         concurrentOwnerText = text
     }
 }
+
+@MainActor final class PasteboardTextCopyEdgeTests: XCTestCase {
+    func testFailedWriteWithNoPreviousTextRestoresNothing() {
+        let board = ScriptedBoard(writeResults: [false])
+        XCTAssertFalse(PasteboardTextCopy.replaceText("new", on: board))
+        XCTAssertEqual(board.writes, ["new"], "there is nothing to restore")
+    }
+
+    func testRestoreOnlyHappensOnceAndReturnsFalse() {
+        let board = ScriptedBoard(writeResults: [false, true], previous: "old")
+        XCTAssertFalse(PasteboardTextCopy.replaceText("new", on: board))
+        XCTAssertEqual(board.writes, ["new", "old"])
+    }
+
+    func testReadBackMismatchReportsFailure() {
+        let board = ScriptedBoard(writeResults: [true], readBackOverride: "something else")
+        XCTAssertFalse(PasteboardTextCopy.replaceText("new", on: board))
+    }
+}
+
+@MainActor private final class ScriptedBoard: PasteboardTextWriting {
+    private(set) var changeCount = 0
+    private(set) var plainText: String?
+    private(set) var writes: [String] = []
+    private var results: [Bool]
+    private let readBackOverride: String?
+    init(writeResults: [Bool], previous: String? = nil, readBackOverride: String? = nil) {
+        results = writeResults; plainText = previous; self.readBackOverride = readBackOverride
+    }
+    func prepareForStringWrite() -> Int { changeCount += 1; return changeCount }
+    func setPlainText(_ text: String) -> Bool {
+        writes.append(text)
+        let ok = results.isEmpty ? true : results.removeFirst()
+        if ok { plainText = readBackOverride ?? text }
+        return ok
+    }
+}

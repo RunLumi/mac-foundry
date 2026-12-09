@@ -30,7 +30,7 @@ public enum DebugSnapshot {
         }
     }
 
-    @MainActor private static func resize(_ spec: String?) {
+    @MainActor static func resize(_ spec: String?) {
         let parts = spec?.split(separator: "x").compactMap { Double($0) } ?? []
         guard parts.count == 2 else { return }
         for window in NSApp.windows where window.isVisible {
@@ -38,7 +38,7 @@ public enum DebugSnapshot {
         }
     }
 
-    @MainActor private static func write(_ window: NSWindow, to folder: URL) {
+    @MainActor static func write(_ window: NSWindow, to folder: URL) {
         let name = window.title.isEmpty ? "window-\(window.windowNumber)" : window.title
         let safe = name.replacingOccurrences(of: "/", with: "-").replacingOccurrences(of: ":", with: "-")
         let rep: NSBitmapImageRep

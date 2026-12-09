@@ -98,7 +98,7 @@ public struct UtilityJobStatus<Value: Sendable>: View {
     }
 }
 
-@MainActor private final class SystemPasteboardTextWriter: PasteboardTextWriting {
+@MainActor final class SystemPasteboardTextWriter: PasteboardTextWriting {
     private let board: NSPasteboard
     init(board: NSPasteboard) { self.board = board }
     var changeCount: Int { board.changeCount }
