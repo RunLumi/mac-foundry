@@ -322,6 +322,18 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Open blocker / next action: user provides the exact Legal Binder App Review message and guideline citation; then Codex fixes the cited issue, verifies the exact build, and updates release evidence before any resubmission.
 - Handoff: no submission was resubmitted. Preserve other dirty work. Keep portfolio release readiness blocked.
 
+### 2026-12-09 18:50 +07:00 — MAS-REJECTION-02 / inspect all rejected Mac review messages
+- Agent / owner: Codex lead.
+- Objective: use the built-in Browser to read every rejected Mac App Review message and prepare truthful corrections.
+- Browser evidence: the App Store Connect tab showed Legal Binder, Form Merge, Redline, Billable, and Typecase submissions all rejected with the same **Guideline 2.1 — Information Needed — New App Submission** message. Apple requests a screen recording from a physical device running the latest OS and seven app-specific details: purpose/audience, setup, external services, regional differences, regulated/third-party material, and IAP information.
+- State distinction: these are App Review information requests, not source-code rejection findings. WorkspaceFlow's missing App Sandbox is a separate Transporter upload rejection. The five current versions remain `REJECTED`/`UNRESOLVED_ISSUES`; none was resubmitted.
+- Source context: the four extra app folders are present in clean worktree `/Volumes/SSD/mac-foundry-build/wt-store-grey` on `quality/store-apps-legible-secondary` at `ff200e0`. Their `PRODUCT.md` and `RELEASE-EVIDENCE.md` files describe Stage C demos and leave release gates unknown. No code was changed.
+- Drafts and synthetic inputs: prepared `/private/tmp/mac-foundry-review-replies-draft.md` and copied test data to `/private/tmp/mac-foundry-review-demo-2026-12-09`. The drafts state only app-specific, source-backed facts and leave the recording attachment pending.
+- Capture result: host reports Mac mini M4, macOS 27.2.1; Apple lists 27.2.1 as the latest macOS version. The Screen Recording permission check passed, but app-window capture failed (`could not create image from window`), full-screen capture was black, and the `screencapture -v` probe produced no file. No recording is available to attach.
+- External actions: no App Review reply was typed or sent; no Notes field was changed; no video was uploaded. The Browser plugin's confirmations policy requires action-time approval before sending third-party messages. This is a required confirmation step for the five replies and Notes changes.
+- Validation: `git diff --check` passed for this evidence update; no tests run; no app source or submissions changed.
+- Next action: obtain authentic physical-Mac recordings for the five apps or a working authorized capture path; review the drafts with the owner; then request action-time confirmation before transmitting the five replies and saving Notes. Do not resubmit while release gates remain unknown.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome

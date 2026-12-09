@@ -63,5 +63,7 @@ BLOCKED pending applicable evidence. Do not store customer data here.
 
 ### App Review rejection readback — 2026-12-09
 - Read-only App Store Connect API readback: version `1.0` (`d7ef6af7-8d01-4ef7-b4b4-4465464ec283`) is `REJECTED`; submission `0378aa92-b665-4ee9-86e7-59e4ecb5c474` is `UNRESOLVED_ISSUES`; its item is `REJECTED`.
-- The API response did not include the App Review message or guideline citation. The rejection text must be read in App Store Connect under Apps → App Review → submission → Messages. No code or metadata change is made until that evidence is available.
+- The API response did not include the App Review message. Codex's built-in Browser opened the submission and read **Guideline 2.1 — Information Needed — New App Submission**. Apple requests a physical-Mac launch-to-workflow recording and details about purpose/audience, setup, external services, regional differences, regulated or third-party material, and IAP. The submission does not cite a code defect.
+- App Review's existing Notes field already gives a short no-sign-in workflow. It does not contain all requested information. No reply or Notes edit has been sent or saved.
+- Screen recording remains blocked in this session: permission is granted, but app-window capture failed and a full-screen capture showed black. No substitute or mock recording was created.
 - Release remains blocked. Do not resubmit until the cited issue is fixed and applicable release gates pass.
