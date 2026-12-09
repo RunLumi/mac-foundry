@@ -152,7 +152,7 @@ The interface should feel purpose-built, warm enough to use daily, and precise e
 | Sidebar / inspector | Native system treatment; visually subordinate to the object. |
 | Selection | System selection/focus semantics including inactive windows. |
 | Divider | Native separator or quiet spacing; avoid stacking borders and shadows. |
-| Text primary / secondary | System semantic foreground styles. Do not use tertiary or quaternary styles for text a person needs to read; keep them for decoration and disabled states. |
+| Text primary / secondary | Primary: the system style. Secondary: `.foundrySecondary` from FoundryUI, never `.secondary`, which renders #929292 (3.1:1 on white) in light mode on macOS 27. `.foundrySecondary` is #6B6B70 in light mode (5.3:1 on white, 4.5:1 on the window grey), darker with Increase Contrast, and the system style in dark mode and on selected rows. Text inside a grouped box that a person must act on stays primary. Do not use tertiary or quaternary styles for text a person needs to read; keep them for decoration and disabled states. |
 | Brand accent | App-specific, limited to identity and appropriate emphasis. Never use for semantic warnings. |
 | Status | Semantic warning/error/success/neutral plus text or symbol. Tint the symbol, not the words: status text stays primary, or secondary when neutral. |
 
@@ -329,7 +329,7 @@ Native controls provide a strong baseline, not a complete accessibility guarante
 - Complete primary workflows with keyboard alone and Full Keyboard Access. Focus order follows the task; focus is visible; no traps in sheets, popovers or custom canvases.
 - Verify VoiceOver names, roles, values, actions and grouping; use Voice Control where relevant. Expose meaningful selection and error state, not just pixels.
 - All color-coded states have text, symbols or patterns. Audit custom active text at 4.5:1 contrast as a conservative internal target, and meaningful non-text components at 3:1 where applicable; use WCAG concepts as a benchmark, not a certification of native macOS compliance. Measure actual rendered backgrounds, including materials.
-- System green, orange and yellow used as text colour on a light background fall short of 4.5:1. Put the colour on the symbol and keep the words in a primary or secondary style. The 2026-12-08 audit found this in Form Merge, and found tertiary text below target in Legal Binder.
+- System green, orange and yellow used as text colour on a light background fall short of 4.5:1. Put the colour on the symbol and keep the words in a primary or secondary style. The 2026-12-08 audit found this in Form Merge, and found tertiary text below target in Legal Binder. It also measured system `.secondary` at 3.1:1 in light mode, which is why readable secondary text uses `.foundrySecondary`.
 - Custom views that only show information (rows of figures, margin notes) declare the static-text trait or combine into one element, so VoiceOver reads them as text and not as unlabeled groups. Long custom lists get a container label that says what they hold.
 - Run the automated audit in all three states it covers (light with demo data, dark with demo data, light and empty) before each release; see [Automated accessibility audit](docs/APP-STORE-SUBMISSION.md#automated-accessibility-audit). Contrast findings from that audit are reported, not gated, because it misreads plain black text on white; measure them with `scripts/measure_contrast.swift`.
 - Test light/dark, Increase Contrast, Reduce Transparency, Reduce Motion, alternative accent colors, scaled displays, keyboard navigation and visible focus.
@@ -417,6 +417,7 @@ Implement reusable components only where they share semantics across at least tw
 | `WorkspaceTitle` | Identity mark, 22 pt semibold title with the header trait, optional secondary context line (folder, file). |
 | `.foundryWorkspace()` | Standard margins, laid out from the top-leading corner so content never floats in a large window. |
 | `WorkspaceEmptyState`, `WorkspacePlaceholder` | Centred empty and no-selection states with the symbol in the accent. |
+| `.foundrySecondary` | Secondary text that meets 4.5:1 in both appearances. Use it for every secondary line a person needs to read. |
 | `UtilityJobStatus` | Phase, cancel (Cmd+.) and error; takes no space while idle. Error colour on the symbol only. |
 
 Stub app accents are taken from each app icon's highlight hue and tuned to one luminance (about 0.165), so white text on the accent measures at least 4.8:1 and the accent itself at least 3.4:1 on the dark window background. One value serves both appearances. Use it for the identity mark and decorative symbols only. Not for text: it is 3.4:1 on dark, below the 4.5:1 text target. Not for control tint: that colours bordered-button labels. Never for status.
