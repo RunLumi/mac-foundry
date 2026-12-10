@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "note": "Inventory, not launch approvals; parked products remain parked. All seed terms are unmeasured hypotheses.",
+  "apps": [
+    {
+      "app": "ArchiveFlow",
+      "track": "parked-lifetime",
+      "query": "create zip archive offline mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "Billable",
+      "track": "professional-demo",
+      "query": "time tracking csv to invoice mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "ClipFlow",
+      "track": "parked-lifetime",
+      "query": "local clipboard history mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "CutFast",
+      "track": "parked-lifetime",
+      "query": "trim video without reencoding mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "FormMerge",
+      "track": "professional-demo",
+      "query": "fill pdf from csv mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "LegalBinder",
+      "track": "professional-demo",
+      "query": "bates numbering exhibit binder mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "PhotoTidy",
+      "track": "parked-lifetime",
+      "query": "find exact duplicate photos mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "PrintPreflight",
+      "track": "professional-preview",
+      "query": "print pdf preflight mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "PrivateScribe",
+      "track": "professional-preview",
+      "query": "private meeting transcription and notes mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "QuietWeb",
+      "track": "parked-lifetime",
+      "query": "safari content blocker mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "Reclaim",
+      "track": "parked-lifetime",
+      "query": "find large files mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "Redline",
+      "track": "professional-demo",
+      "query": "compare two contracts offline mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "Reference",
+      "track": "internal",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "ScreenText",
+      "track": "parked-lifetime",
+      "query": "extract text from screenshot mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "ShareReady",
+      "track": "parked-lifetime",
+      "query": "compress image to file size mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "StageCue",
+      "track": "professional-preview",
+      "query": "live event cue software mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "Typecase",
+      "track": "professional-demo",
+      "query": "font activation and licence management mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "VoiceLocal",
+      "track": "parked-lifetime",
+      "query": "offline audio file transcription mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "WorkspaceFlow",
+      "track": "parked-lifetime",
+      "query": "restore window layout mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    }
+  ]
+}
