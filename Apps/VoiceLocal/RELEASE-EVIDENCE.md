@@ -1,3 +1,9 @@
+# Current change: offline model engineering preview — 2026-12-10
+
+Source-only implementation; no actual Xcode build, signing, native tests, coverage, benchmark, offline device run, screenshots or model asset packaging executed. Verify Swift 6 concurrency and binary linkage, generated resources, download cancellation, model integrity, audio decode and timestamp accuracy, existing chunk lifecycle, accessibility and license attribution. The prior evidence below applies to older source only and cannot certify this candidate. Production strategy gate unvalidated; keep draft.
+
+---
+
 # VoiceLocal release evidence
 
 Integrated local source commit `55fdbcfd8838341870c7f19ae2f56ac554f27670`; Apple Silicon Mac mini, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), unsigned Debug. Shared `swift test` passed 32 tests; all 15 app targets built locally. Main executable SHA-256 `dd0ff9ce920375802b44d49d708b53a1988fd7ec8e086cc62715de27dd4c1e8b` at `/private/tmp/mac-foundry-pr5-derived/VoiceLocal/Build/Products/Debug/VoiceLocal.app/Contents/MacOS/VoiceLocal`. Three playback-state tests passed; actual AVAudioPlayer output and scope release remain untested on a device.

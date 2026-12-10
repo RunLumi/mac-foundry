@@ -1,3 +1,10 @@
+# Offline Voice Transcriber — revised listing draft (not synced)
+
+Existing VoiceLocal App Store Connect draft remains unchanged. Proposed name: Offline Voice Transcriber (25 chars); subtitle: Private speech to text. US$29.99 paid download, no subscription. Do not change App Store Connect until approved and exact-candidate QA passes.
+
+Proposed copy after verification: Transcribe audio privately on your Mac, without a connection. Start with a built-in multilingual model or choose a higher-quality download. Review the editable transcript against the source, then export text or timed subtitles. Model downloads are optional; audio is never uploaded. Supported file limits, approximate timestamps and session-only text must be disclosed. Research ASO terms offline transcription, audio to text, private transcription, SRT. Verify name/trademark, metadata, localized copy, screenshots and privacy declarations.
+
+## Previous draft (historical, not current claims)
 # VoiceLocal — Mac App Store listing draft
 
 **Status:** English (US) copy and primary category synced to App Store Connect on 2026-12-08; no build attached; not submitted.
