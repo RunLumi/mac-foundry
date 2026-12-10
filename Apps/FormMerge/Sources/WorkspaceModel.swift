@@ -47,7 +47,10 @@ struct RowItem: Identifiable, Sendable {
     private(set) var isLoading = false
     var settings = MergeSettings() { didSet { if settings != oldValue { inputsChanged() } } }
     var inspectorTab: InspectorTab = .mapping
-    var pendingImport: ImportTarget?
+    /// Presents the file importer while non-nil. SwiftUI clears it through the `isPresented`
+    /// binding *before* delivering the chosen file, so the request is also kept in `requestedImport`.
+    var pendingImport: ImportTarget? { didSet { if let pendingImport { requestedImport = pendingImport } } }
+    private var requestedImport: ImportTarget?
     var alert: String?
     private var runTask: Task<Void, Never>?
     private var validationGeneration = 0
@@ -72,7 +75,8 @@ struct RowItem: Identifiable, Sendable {
 
     /// Handles the file importer's answer for whichever import was pending.
     func finishImport(_ result: Result<URL, Error>) {
-        guard let target = pendingImport else { return }
+        guard let target = requestedImport else { return }
+        requestedImport = nil
         pendingImport = nil
         switch result {
         case .success(let url): importChosen(url, as: target)

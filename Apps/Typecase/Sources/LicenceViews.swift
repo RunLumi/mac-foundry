@@ -9,9 +9,9 @@ struct LicenceLedger: View {
     @State private var editing: LicenceRecord?
 
     var body: some View {
-        VStack(spacing: 0) {
-            ProductNotice("Licence tracking is record-keeping, not legal advice. Typecase checks your records, not the EULA itself. It stores a link to each licence document, never a copy.")
-                .padding(12)
+        // The notice sits in a safe-area inset: a fixed-size notice stacked above the Table in a
+        // VStack stopped the whole window rendering on macOS 27 (blank sidebar, table and inspector).
+        Group {
             if model.library.licences.isEmpty {
                 ContentUnavailableView {
                     Label("No licence records", systemImage: "doc.text.magnifyingglass")
@@ -24,6 +24,14 @@ struct LicenceLedger: View {
             } else {
                 table
             }
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            Label("Licence tracking is record-keeping, not legal advice. Typecase checks your records, not the EULA itself. It stores a link to each licence document, never a copy.",
+                  systemImage: "info.circle")
+                .font(.callout).foregroundStyle(.foundrySecondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(12)
+                .background(.bar)
         }
         .toolbar {
             ToolbarItem { Button("New Licence", systemImage: "plus") { editing = LicenceRecord(vendor: "", families: []) } }

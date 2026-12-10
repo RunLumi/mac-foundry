@@ -16,7 +16,10 @@ final class CompareModel {
     private(set) var original: URL?
     private(set) var revised: URL?
     var foldQuotes = true { didSet { invalidate() } }
-    var importing: Slot?
+    /// Presents the file importer while non-nil. SwiftUI clears it through the `isPresented`
+    /// binding *before* delivering the chosen file, so the request is also kept in `requestedSlot`.
+    var importing: Slot? { didSet { if let importing { requestedSlot = importing } } }
+    private var requestedSlot: Slot?
     var selected: Int?
     var slotMessage: String?
     var exportDocument: ExportDocument?
@@ -32,6 +35,17 @@ final class CompareModel {
     var errorMessage: String? { job.error ?? exportJob.error }
 
     func url(for slot: Slot) -> URL? { slot == .original ? original : revised }
+
+    /// Handles the file importer's answer for the slot that requested it; a result is used once.
+    func finishImport(_ outcome: Result<URL, Error>) {
+        guard let slot = requestedSlot else { return }
+        requestedSlot = nil
+        importing = nil
+        switch outcome {
+        case .success(let url): place(url, in: slot)
+        case .failure(let failure): slotMessage = failure.localizedDescription
+        }
+    }
 
     /// Accepts a file for a slot if its type is supported; the file itself is only read on Compare.
     @discardableResult
@@ -96,7 +110,7 @@ final class CompareModel {
 
     var exportName: String {
         let names = [original, revised].compactMap { $0?.deletingPathExtension().lastPathComponent }
-        return "Redline – " + names.joined(separator: " vs ")
+        return "Redline – " + names.joined(separator: " vs ") + ".pdf"
     }
 
     private func invalidate() {
