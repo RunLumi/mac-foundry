@@ -72,10 +72,7 @@ struct OperatorView: View {
     @State private var importing = false
     @State private var error: String?
     @State private var editing = false
-    @State private var editTitle = ""
-    @State private var editSpeaker = ""
-    @State private var editSeconds = 120
-    @State private var replacingIndex: Int?
+    @State private var editor = CueEditor()
     @State private var exporting = false
     @State private var document: ExportDocument?
     var body: some View {
@@ -85,14 +82,14 @@ struct OperatorView: View {
                 HStack {
                     Button("Import", systemImage: "folder") { importing = true }.disabled(show.running)
                     Button("Save CSV", systemImage: "square.and.arrow.up") {
-                        document = ExportDocument(data: Data(ShowCSV.encode(show.cues).utf8)); exporting = true
+                        document = ExportDocument(data: show.csvData); exporting = true
                     }.disabled(show.running || show.cues.isEmpty)
                 }
                 HStack {
                     Button("Add cue", systemImage: "plus") { prepareEdit(nil) }.disabled(show.running)
                     Button("Edit", systemImage: "pencil") { prepareEdit(show.index) }.disabled(show.running || show.current == nil)
                     Button("Remove", systemImage: "minus") {
-                        var cues = show.cues; cues.remove(at: show.index); show.replace(cues)
+                        show.removeCurrent()
                     }.disabled(show.running || show.current == nil)
                 }
                 HStack {
@@ -121,14 +118,14 @@ struct OperatorView: View {
                 Text(show.current?.title ?? "No cue").font(.title.bold())
                 TimelineView(.periodic(from: .now, by: 0.2)) { _ in
                     Text(show.clockText()).font(.system(size: 66, weight: .bold, design: .monospaced))
-                        .foregroundStyle(show.remaining < 0 ? Color.red : show.remaining <= show.warningSeconds ? Color.orange : Color.primary)
+                        .foregroundStyle(show.clockTone.color(normal: .primary))
                 }
                 HStack {
-                    Button("Previous") { show.select(show.index - 1) }.disabled(show.index == 0 || show.running)
+                    Button("Previous") { show.select(show.index - 1) }.disabled(!show.canSelectPrevious)
                     Button(show.running ? "Pause" : "Start") { show.toggle() }
                         .buttonStyle(.borderedProminent).keyboardShortcut(.space, modifiers: []).disabled(show.current == nil)
                     Button("Reset") { show.reset() }
-                    Button("Next") { show.select(show.index + 1) }.disabled(show.index + 1 >= show.cues.count || show.running)
+                    Button("Next") { show.select(show.index + 1) }.disabled(!show.canSelectNext)
                 }
                 HStack {
                     Button("−30 s") { show.addTime(-30) }.disabled(show.current == nil)
@@ -149,12 +146,7 @@ struct OperatorView: View {
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.commaSeparatedText, .plainText]) { result in
             do {
-                let url = try result.get()
-                let data = try BatchFiles.readBounded(url, maximum: 1_000_000)
-                guard let input = String(data: data, encoding: .utf8) else { throw CocoaError(.fileReadCorruptFile) }
-                let cues = try ShowCSV.parse(input)
-                guard !cues.isEmpty else { throw ShowCSVError.invalidRow(2) }
-                show.replace(cues)
+                try show.importCues(from: result.get())
             } catch { self.error = error.localizedDescription }
         }
         .fileExporter(isPresented: $exporting, document: document, contentType: .commaSeparatedText, defaultFilename: "Run-of-show") { result in
@@ -162,18 +154,7 @@ struct OperatorView: View {
             document = nil
         }
         .sheet(isPresented: $editing) {
-            VStack(alignment: .leading, spacing: 14) {
-                Text(replacingIndex == nil ? "New cue" : "Edit cue").font(.title2.bold())
-                TextField("Session title", text: $editTitle)
-                TextField("Speaker", text: $editSpeaker)
-                TextField("Duration in seconds", value: $editSeconds, format: .number)
-                HStack {
-                    Spacer()
-                    Button("Cancel") { editing = false }.keyboardShortcut(.cancelAction)
-                    Button("Save") { saveEdit() }.keyboardShortcut(.defaultAction)
-                        .disabled(editTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !(1...86400).contains(editSeconds))
-                }
-            }.padding(24).frame(width: 420)
+            CueEditorSheet(editor: $editor, cancel: { editing = false }, save: { saveEdit() })
         }
         .alert("Stage Cue", isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {
             Button("OK") { error = nil }
@@ -181,19 +162,30 @@ struct OperatorView: View {
     }
 
     private func prepareEdit(_ index: Int?) {
-        replacingIndex = index
-        if let index, show.cues.indices.contains(index) {
-            let cue = show.cues[index]
-            editTitle = cue.title; editSpeaker = cue.speaker; editSeconds = cue.seconds
-        } else { editTitle = ""; editSpeaker = ""; editSeconds = 120 }
+        editor.prepare(index, in: show.cues)
         editing = true
     }
     private func saveEdit() {
-        let cue = ShowCue(title: editTitle, speaker: editSpeaker, seconds: editSeconds)
-        var cues = show.cues
-        if let index = replacingIndex, cues.indices.contains(index) { cues[index] = cue }
-        else { cues.append(cue) }
-        show.replace(cues); editing = false
+        show.replace(editor.saving(into: show.cues)); editing = false
+    }
+}
+struct CueEditorSheet: View {
+    @Binding var editor: CueEditor
+    let cancel: () -> Void
+    let save: () -> Void
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(editor.title).font(.title2.bold())
+            TextField("Session title", text: $editor.cueTitle)
+            TextField("Speaker", text: $editor.speaker)
+            TextField("Duration in seconds", value: $editor.seconds, format: .number)
+            HStack {
+                Spacer()
+                Button("Cancel") { cancel() }.keyboardShortcut(.cancelAction)
+                Button("Save") { save() }.keyboardShortcut(.defaultAction)
+                    .disabled(!editor.canSave)
+            }
+        }.padding(24).frame(width: 420)
     }
 }
 struct ConfidenceView: View {
@@ -204,16 +196,16 @@ struct ConfidenceView: View {
                 Color.black
                 if !show.blackout {
                     VStack(spacing: 12) {
-                        Text(show.current?.title ?? "Stand by").font(.system(size: max(18, geo.size.height * 0.075), weight: .semibold)).lineLimit(2)
+                        Text(show.current?.title ?? "Stand by").font(.system(size: ConfidenceLayout.titleSize(height: geo.size.height), weight: .semibold)).lineLimit(2)
                         TimelineView(.periodic(from: .now, by: 0.2)) { _ in
                             Text(show.clockText())
-                                .font(.system(size: max(32, geo.size.height * 0.32), weight: .bold, design: .monospaced))
+                                .font(.system(size: ConfidenceLayout.clockSize(height: geo.size.height), weight: .bold, design: .monospaced))
                                 .minimumScaleFactor(0.3).lineLimit(1)
-                                .foregroundStyle(show.remaining < 0 ? Color.red : show.remaining <= show.warningSeconds ? Color.orange : Color.white)
+                                .foregroundStyle(show.clockTone.color(normal: .white))
                         }
-                        if show.lowerThird { Text(show.current?.speaker ?? "").font(.system(size: max(14, geo.size.height * 0.06))).lineLimit(1) }
+                        if show.lowerThird { Text(show.current?.speaker ?? "").font(.system(size: ConfidenceLayout.speakerSize(height: geo.size.height))).lineLimit(1) }
                         if show.showNextCue, let next = show.next {
-                            Text("NEXT  •  \(next.title)").font(.system(size: max(12, geo.size.height * 0.045))).foregroundStyle(.gray).lineLimit(1)
+                            Text("NEXT  •  \(next.title)").font(.system(size: ConfidenceLayout.nextSize(height: geo.size.height))).foregroundStyle(.gray).lineLimit(1)
                         }
                     }.foregroundStyle(.white).padding(22)
                 }
