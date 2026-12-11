@@ -110,6 +110,27 @@ let icons: [String: (CGContext) -> Void] = [
         ctx.move(to: c); ctx.addLine(to: CGPoint(x: c.x, y: c.y + 72))
         ctx.move(to: c); ctx.addLine(to: CGPoint(x: c.x + 54, y: c.y - 30)); ctx.strokePath()
     },
+    "Traverse": { ctx in
+        _ = drawBase(ctx, Palette(top: rgb(0x2A7270), bottom: rgb(0x123B3B), ink: .white))
+        // Drafting film with a five-sided parcel in ink; a short red gap at the point of beginning.
+        page(ctx, CGRect(x: 214, y: 214, width: 596, height: 596), fill: rgb(0xF3F1E8))
+        ctx.setStrokeColor(rgb(0xDAD6C8).cgColor); ctx.setLineWidth(3)
+        for i in 1...5 {
+            let v = 214 + CGFloat(i) * 99.3
+            ctx.move(to: CGPoint(x: v, y: 232)); ctx.addLine(to: CGPoint(x: v, y: 792))
+            ctx.move(to: CGPoint(x: 232, y: v)); ctx.addLine(to: CGPoint(x: 792, y: v))
+        }
+        ctx.strokePath()
+        let corners = [CGPoint(x: 330, y: 330), CGPoint(x: 352, y: 668), CGPoint(x: 590, y: 718),
+                       CGPoint(x: 712, y: 470), CGPoint(x: 568, y: 296), CGPoint(x: 470, y: 304)]
+        ctx.setStrokeColor(rgb(0x163F3F).cgColor); ctx.setLineWidth(30); ctx.setLineJoin(.round); ctx.setLineCap(.round)
+        ctx.addLines(between: corners); ctx.strokePath()
+        ctx.setStrokeColor(rgb(0xD23B2F).cgColor); ctx.setLineWidth(20); ctx.setLineDash(phase: 0, lengths: [22, 20])
+        ctx.move(to: CGPoint(x: 470, y: 304)); ctx.addLine(to: CGPoint(x: 352, y: 322)); ctx.strokePath()
+        ctx.setLineDash(phase: 0, lengths: [])
+        ctx.setFillColor(rgb(0x163F3F).cgColor)
+        ctx.fillEllipse(in: CGRect(x: 302, y: 302, width: 56, height: 56))
+    },
     "Typecase": { ctx in
         _ = drawBase(ctx, Palette(top: rgb(0xC9853A), bottom: rgb(0x7A4A1C), ink: .white))
         let cells = [CGRect(x: 190, y: 560, width: 300, height: 260), CGRect(x: 534, y: 560, width: 300, height: 260),
