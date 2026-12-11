@@ -1,6 +1,6 @@
 # Foundry QA
 
-Canonical checklist: [rubric.json](rubric.json) and [master rubric](../docs/QA-RUBRIC.md). All 14 commercial apps have individual required cases; Reference and the four Stage C demos (Redline, Form Merge, Billable and Typecase) are smoke-only, as is the Issue Sheet engineering preview. The demos are not release-ready or commercial candidates. This directory does not ship in app bundles.
+Canonical checklist: [rubric.json](rubric.json) and [master rubric](../docs/QA-RUBRIC.md). All 14 commercial apps have individual required cases; Reference and the four Stage C demos (Redline, Form Merge, Billable and Typecase) are smoke-only, as are the Issue Sheet and Traverse engineering previews. The demos are not release-ready or commercial candidates. This directory does not ship in app bundles.
 
 ## Framework selection (verified December 6, 2026)
 
