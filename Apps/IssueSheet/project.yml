@@ -1,0 +1,56 @@
+name: IssueSheet
+options:
+  deploymentTarget:
+    macOS: "15.0"
+packages:
+  MacFoundry:
+    path: ../..
+targets:
+  IssueSheet:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources
+    dependencies:
+      - package: MacFoundry
+        product: FoundryUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.issuesheet
+        INFOPLIST_KEY_CFBundleDisplayName: "Issue Sheet"
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: DocumentTypes.plist
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Cloudjet Solutions Pte. Ltd."
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: App.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: YES
+  IssueSheetTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: IssueSheet
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.issuesheet.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/IssueSheet.app/Contents/MacOS/IssueSheet"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  IssueSheet:
+    build:
+      targets:
+        IssueSheet: all
+    test:
+      targets:
+        - IssueSheetTests

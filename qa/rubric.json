@@ -535,6 +535,16 @@
       },
       "cases": {}
     },
+    "IssueSheet": {
+      "commercial": false,
+      "threshold": 90,
+      "smoke": {
+        "control": "Add Drawings",
+        "disabled": [],
+        "picker": true
+      },
+      "cases": {}
+    },
     "Traverse": {
       "commercial": false,
       "threshold": 90,
