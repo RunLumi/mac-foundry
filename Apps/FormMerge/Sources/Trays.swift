@@ -1,4 +1,5 @@
 import SwiftUI
+import FoundryUI
 import FoundryCore
 import FoundryMerge
 
@@ -40,7 +41,7 @@ struct MappingTray: View {
                 TableColumn("Field") { field in
                     VStack(alignment: .leading) {
                         Text(field.name).lineLimit(1)
-                        Text(detail(field)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        Text(detail(field)).font(.caption).foregroundStyle(.foundrySecondary).lineLimit(1)
                     }
                     .accessibilityElement(children: .combine)
                 }
@@ -54,7 +55,7 @@ struct MappingTray: View {
 
     @ViewBuilder private func columnPicker(_ field: FormField) -> some View {
         if !field.isFillable {
-            Text(field.isReadOnly ? "Read-only" : "Not filled").foregroundStyle(.secondary)
+            Text(field.isReadOnly ? "Read-only" : "Not filled").foregroundStyle(.foundrySecondary)
         } else if let headers = model.table?.headers {
             HStack(spacing: 4) {
                 Picker("Column for \(field.name)", selection: Binding(
@@ -66,13 +67,13 @@ struct MappingTray: View {
                 .labelsHidden()
                 .disabled(model.isRunning)
                 if model.mapping.isAutomatic(field.name) {
-                    Image(systemName: "wand.and.stars").foregroundStyle(.secondary)
+                    Image(systemName: "wand.and.stars").foregroundStyle(.foundrySecondary)
                         .help("Matched automatically by name")
                         .accessibilityLabel("Matched automatically")
                 }
             }
         } else {
-            Text("Choose a CSV").foregroundStyle(.secondary)
+            Text("Choose a CSV").foregroundStyle(.foundrySecondary)
         }
     }
 
@@ -98,7 +99,7 @@ struct RowsTray: View {
                     Button { model.showRow(item.id) } label: {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Row \(item.id)").font(.callout.monospacedDigit().weight(.semibold))
-                            Text(summary(item, headers: table.headers)).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                            Text(summary(item, headers: table.headers)).font(.caption).foregroundStyle(.foundrySecondary).lineLimit(2)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .contentShape(Rectangle())
@@ -148,7 +149,7 @@ struct CheckTray: View {
                         if !report.unmappedFields.isEmpty { Text("Left blank: " + report.unmappedFields.joined(separator: ", ")) }
                         if !report.unusedColumns.isEmpty { Text("Columns not used: " + report.unusedColumns.joined(separator: ", ")) }
                     }
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.foundrySecondary)
                 }
             }
         } else {
@@ -165,7 +166,7 @@ struct CheckTray: View {
             StatusLabel(text: "\(counted(bad, "row")) with problems · \(counted(report.planErrors.count, "setting problem"))", kind: .problem)
         }
         Text("Checked: column mapping, checkbox words, choice and radio options, text length. Not checked: calculated fields, scripts, how text fits the box.")
-            .font(.caption).foregroundStyle(.secondary)
+            .font(.caption).foregroundStyle(.foundrySecondary)
         if bad > 0 {
             Button(bad == 1 ? "Exclude 1 Row With Problems" : "Exclude \(bad) Rows With Problems") { model.excludeRowsWithProblems() }.disabled(model.isRunning)
         }

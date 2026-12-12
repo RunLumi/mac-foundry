@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 import XCTest
 @testable import FoundryUI
@@ -16,9 +17,11 @@ final class FoundrySecondaryStyleTests: XCTestCase {
     func testLightModeUsesDarkerGreyThatPassesOnWhiteAndWindowGrey() throws {
         let grey = try XCTUnwrap(FoundrySecondaryStyle.grey(colorScheme: .light, contrast: .standard,
                                                             prominence: .standard))
-        XCTAssertEqual(grey, 0.42, accuracy: 0.0001)
+        XCTAssertEqual(grey, 0.33, accuracy: 0.0001)
         XCTAssertGreaterThanOrEqual(contrast(grey: grey, on: 1.0), 4.5, "on white")
-        XCTAssertGreaterThanOrEqual(contrast(grey: grey, on: 236.0 / 255.0), 4.5, "on #ECECEC window background")
+        // Headroom for anti-aliasing: caption text at 1x draws lighter than its colour, so the colour needs
+        // about 6:1 for the rendered strokes to clear 4.5:1.
+        XCTAssertGreaterThanOrEqual(contrast(grey: grey, on: 236.0 / 255.0), 6.0, "on #ECECEC window background")
     }
 
     func testIncreaseContrastIsDarkerStill() throws {
@@ -48,5 +51,18 @@ final class FoundrySecondaryStyleTests: XCTestCase {
         }
         let style: FoundrySecondaryStyle = .foundrySecondary
         _ = style.resolve(in: environment)
+    }
+
+    func testAppKitColourFollowsTheSameRules() throws {
+        let light = NSAppearance(named: .aqua)!, dark = NSAppearance(named: .darkAqua)!
+        XCTAssertEqual(try XCTUnwrap(FoundrySecondaryStyle.grey(for: light, increaseContrast: false)), 0.33, accuracy: 0.0001)
+        XCTAssertEqual(try XCTUnwrap(FoundrySecondaryStyle.grey(for: light, increaseContrast: true)), 0.24, accuracy: 0.0001)
+        XCTAssertNil(FoundrySecondaryStyle.grey(for: dark, increaseContrast: false))
+        XCTAssertNil(FoundrySecondaryStyle.grey(for: dark, increaseContrast: true))
+
+        var resolved: NSColor?
+        light.performAsCurrentDrawingAppearance { resolved = FoundrySecondaryStyle.nsColor.usingColorSpace(.sRGB) }
+        let expected = NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast ? 0.24 : 0.33
+        XCTAssertEqual(try XCTUnwrap(resolved).redComponent, expected, accuracy: 0.002)
     }
 }

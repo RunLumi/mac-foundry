@@ -58,17 +58,17 @@ struct ProjectHeader: View {
     var body: some View {
         Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 8) {
             GridRow {
-                Text("Project").foregroundStyle(.secondary)
+                Text("Project").foregroundStyle(.foundrySecondary)
                 TextField("Project name", text: binding(\.name)).font(.title2.weight(.semibold)).textFieldStyle(.plain)
             }
             GridRow {
-                Text("Client").foregroundStyle(.secondary)
+                Text("Client").foregroundStyle(.foundrySecondary)
                 TextField("Client (leave empty for in-house work)", text: Binding(
                     get: { project.clientName ?? "" },
                     set: { var copy = project; copy.clientName = $0.isEmpty ? nil : $0; model.update(copy) }))
             }
             GridRow {
-                Text("Intended use").foregroundStyle(.secondary)
+                Text("Intended use").foregroundStyle(.foundrySecondary)
                 Picker("Intended use", selection: binding(\.requiredUse)) {
                     Text("Any licence type").tag(LicenceType?.none)
                     ForEach(LicenceType.allCases) { Text($0.label).tag(LicenceType?.some($0)) }
@@ -102,15 +102,15 @@ struct CoverageLedger: View {
                     HStack(spacing: 4) { StatusBadge(status: status); Text("\(coverage.count(status))").monospacedDigit() }
                 }
                 if !coverage.missingFaceIDs.isEmpty {
-                    Text("\(coverage.missingFaceIDs.count) missing from library").foregroundStyle(.secondary)
+                    Text("\(coverage.missingFaceIDs.count) missing from library").foregroundStyle(.foundrySecondary)
                 }
             }
             if coverage.lines.isEmpty {
                 Text("Drag fonts from All Fonts onto this drawer in the sidebar, or use Add to Project in a font's context menu.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.foundrySecondary)
             }
             ForEach(coverage.lines) { line in CoverageRow(line: line, projectID: coverage.project.id) }
-            Text(CoverageReport.disclaimer).font(.caption).foregroundStyle(.secondary)
+            Text(CoverageReport.disclaimer).font(.caption).foregroundStyle(.foundrySecondary)
         }
     }
 }
@@ -125,9 +125,9 @@ struct CoverageRow: View {
             StatusBadge(status: line.status).frame(width: 120, alignment: .leading)
             VStack(alignment: .leading, spacing: 2) {
                 Text(line.face.fullName).fontWeight(.medium)
-                Text(line.verdict.reason).font(.callout).foregroundStyle(.secondary)
+                Text(line.verdict.reason).font(.callout).foregroundStyle(.foundrySecondary)
                 if !line.verdict.licences.isEmpty {
-                    Text(line.verdict.licences.map(\.reference).joined(separator: "; ")).font(.caption).foregroundStyle(.secondary)
+                    Text(line.verdict.licences.map(\.reference).joined(separator: "; ")).font(.caption).foregroundStyle(.foundrySecondary)
                 }
             }
             Spacer()
@@ -156,7 +156,7 @@ struct ActivationLedger: View {
                 Button("Check What Apps Get") { model.verify(project) }
             }
             if let record = model.activation[project.id] {
-                Text(record.requested ? "Last request: activate (session)" : "Last request: deactivate").foregroundStyle(.secondary)
+                Text(record.requested ? "Last request: activate (session)" : "Last request: deactivate").foregroundStyle(.foundrySecondary)
                 ForEach(record.results) { result in
                     Label("\(result.fileURL.lastPathComponent): \(result.outcome.text)", systemImage: result.outcome.symbol)
                 }
@@ -164,7 +164,7 @@ struct ActivationLedger: View {
                     Label("\(name): kept active for another active project", systemImage: "link")
                 }
             } else {
-                Text("Not activated by Typecase in this session.").foregroundStyle(.secondary)
+                Text("Not activated by Typecase in this session.").foregroundStyle(.foundrySecondary)
             }
             ForEach(project.faceIDs, id: \.self) { id in
                 if let face = model.face(id), let resolution = model.resolutions[id] {

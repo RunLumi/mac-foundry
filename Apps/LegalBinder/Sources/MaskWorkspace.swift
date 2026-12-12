@@ -60,7 +60,7 @@ struct MaskWorkspace: View {
             if model.busy { ProgressView("Working locally…"); Button("Cancel") { model.cancel() } }
             HStack {
                 Text(model.maskSummary)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.foundrySecondary)
                 Spacer()
                 Button("Undo last mask") { model.undoLastMask() }.disabled(!model.canEditMasks)
                 Button("Clear page masks") { model.clearPageMasks() }.disabled(!model.canEditMasks)

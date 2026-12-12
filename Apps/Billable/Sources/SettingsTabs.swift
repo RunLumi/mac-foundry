@@ -1,4 +1,5 @@
 import SwiftUI
+import FoundryUI
 import FoundryInvoice
 
 struct ProfileTab: View {
@@ -13,7 +14,7 @@ struct ProfileTab: View {
             TextField("Payment instructions", text: $edit.profile.paymentInstructions, axis: .vertical).lineLimit(2...6)
             TextField("Footer note", text: $edit.profile.footerNote, axis: .vertical).lineLimit(1...4)
             Text("Printed on every invoice. Billable does not check whether your invoices meet local legal requirements.")
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.caption).foregroundStyle(.foundrySecondary)
         }
         .formStyle(.grouped)
     }
@@ -67,7 +68,7 @@ struct DefaultsTab: View {
                 Stepper("Next sequence: \(edit.nextSequence)", value: $edit.nextSequence, in: 1...999_999)
                 Stepper("Payment terms: \(edit.termsDays) days", value: $edit.termsDays, in: 0...365)
                 Text("Tokens: {yyyy} {yy} {MM} {dd} {seq} {seq:3}. Numbers already in the ledger are refused.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(.foundrySecondary)
             }
             Section("Defaults") {
                 Picker("Rounding", selection: $edit.preferences.rounding.increment) {

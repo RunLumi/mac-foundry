@@ -393,7 +393,7 @@ Do not launch unrelated applications simply because they are inexpensive to buil
 
 The default commercial model is paymium: a permanent purchase with optional additional paid services. Apple documents this as a supported business model [5].
 
-Alternative implementations include a free download with a permanent paid unlock or a direct-distribution trial followed by a license purchase.
+Alternative implementations include a free download with a permanent paid unlock or a direct-distribution trial followed by a license purchase. The portfolio packaging decision (one app, free tier plus in-app permanent unlock) is in [docs/PRICING-MODEL.md](../docs/PRICING-MODEL.md).
 
 | Offer | Proposed US price |
 |---|---:|
@@ -764,6 +764,10 @@ Scale by no more than 20–30% per review interval when:
 Stop scaling when these conditions fail.
 
 ---
+
+### 10a. Offline-first long-tail organic distribution (2026-12-10 amendment)
+
+Adopt [The Long Tail of Professional Workflows](OFFLINE-DISCOVERY.md) as the detailed ASO/SEO/GEO and local-first discovery standard. Search for exact high-value workflow, input/output, buyer and privacy/reliability constraints; localize by evidenced native demand, not translation count. Public product facts must map to actual native capability and support. Use the existing opportunity/evidence ledgers, paid commitments and one-product production gate. This amendment does not change the parked consumer/lifetime track, pricing, or authorization boundaries.
 
 ## 11. Operating model
 

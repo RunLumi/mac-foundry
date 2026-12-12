@@ -1,4 +1,5 @@
 import SwiftUI
+import FoundryUI
 import FoundryInvoice
 
 /// The live invoice as a ledger page: ruled lines, tabular figures, a single rule above the
@@ -13,7 +14,7 @@ struct LedgerSheet: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("Invoice").font(Ledger.heading).foregroundStyle(Ledger.ink)
                 Spacer()
-                Text("next: \(model.previewNumber(on: DayDate(Date())))").font(Ledger.smallFigure).foregroundStyle(.secondary)
+                Text("next: \(model.previewNumber(on: DayDate(Date())))").font(Ledger.smallFigure).foregroundStyle(.foundrySecondary)
             }
             Text(draft.request.client).font(Ledger.subheading)
             columnHeader
@@ -28,7 +29,7 @@ struct LedgerSheet: View {
                     .foregroundStyle(.orange).font(.callout)
             }
             ForEach(draft.notices, id: \.self) { notice in
-                Label(notice, systemImage: "exclamationmark.circle").font(.callout).foregroundStyle(.secondary)
+                Label(notice, systemImage: "exclamationmark.circle").font(.callout).foregroundStyle(.foundrySecondary)
             }
         }
     }
@@ -41,7 +42,7 @@ struct LedgerSheet: View {
             Text("Rate").frame(width: 72, alignment: .trailing)
             Text("Amount").frame(width: 88, alignment: .trailing)
         }
-        .font(Ledger.columnLabel).foregroundStyle(.secondary)
+        .font(Ledger.columnLabel).foregroundStyle(.foundrySecondary)
         .overlay(alignment: .bottom) { LedgerRule(color: Ledger.ink).offset(y: 4) }
         .padding(.bottom, 4)
         .accessibilityHidden(true)
@@ -72,7 +73,7 @@ struct LedgerSheet: View {
                  + "rounding \(Ledger.signedHours(t.roundingSeconds)) h = \(t.roundingAmount >= 0 ? "+" : "")\(currency.format(t.roundingAmount))")
                 .font(Ledger.smallFigure)
         }
-        .font(.callout).foregroundStyle(.secondary)
+        .font(.callout).foregroundStyle(.foundrySecondary)
         .accessibilityElement(children: .combine)
     }
 }
@@ -86,7 +87,7 @@ private struct LineRow: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(line.title).lineLimit(3)
                 Text("\(line.detail) · \(line.rateSource.label)\(line.roundingSeconds != 0 ? " · rounding " + Ledger.signedHours(line.roundingSeconds) : "")")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(.foundrySecondary)
             }
             Spacer(minLength: 6)
             Text(currency.formatHours(line.hours)).frame(width: 56, alignment: .trailing)

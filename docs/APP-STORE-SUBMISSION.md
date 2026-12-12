@@ -2,6 +2,10 @@
 
 Covers Legal Binder, Redline, Form Merge, Billable and Typecase ([decision 0003](../strategy/decisions/0003-prepare-mac-app-store-submission.md)). Engineering has done the parts that need no Apple account. Every step below needs the founder's Apple account or judgement.
 
+## Discovery gate (2026-12-10)
+
+Before submitting any app, run `python3 scripts/discovery.py --release <App>` and review the [offline discovery standard](../strategy/OFFLINE-DISCOVERY.md), including paid production gate, actual Mac-specific search intent, truthful local/offline claims, localized metadata and public product page. A prepared archive, draft listing or account record is not a launch approval.
+
 ## Done in the repo
 
 | Item | State |

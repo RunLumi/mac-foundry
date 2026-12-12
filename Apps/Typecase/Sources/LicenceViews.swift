@@ -74,7 +74,7 @@ struct LicenceEditor: View {
         VStack(alignment: .leading, spacing: 0) {
             Form { fields }.formStyle(.grouped)
             HStack {
-                Text("Record-keeping only, not legal advice.").font(.caption).foregroundStyle(.secondary)
+                Text("Record-keeping only, not legal advice.").font(.caption).foregroundStyle(.foundrySecondary)
                 Spacer()
                 Button("Cancel", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
                 Button("Save") { save() }.keyboardShortcut(.defaultAction).disabled(!isValid)
@@ -112,7 +112,7 @@ struct LicenceEditor: View {
         Section("Document and notes") {
             HStack {
                 Text(record.documentPath.map { ($0 as NSString).lastPathComponent } ?? "No document linked")
-                    .foregroundStyle(record.documentPath == nil ? .secondary : .primary)
+                    .foregroundStyle(record.documentPath == nil ? AnyShapeStyle(.foundrySecondary) : AnyShapeStyle(.primary))
                 Spacer()
                 if record.documentPath != nil { Button("Unlink") { record.documentPath = nil; record.documentBookmark = nil } }
                 Button("Link EULA or Receipt…") { pickingDocument = true }

@@ -1,4 +1,5 @@
 import SwiftUI
+import FoundryUI
 import PDFKit
 
 /// The selected exhibit's pages, read-only. Jumps to the page a ledger finding points at.
@@ -17,7 +18,7 @@ struct EvidenceCanvas: View {
                         Text("Page \(model.focusedPage + 1) of \(pages)").monospacedDigit()
                     }
                 }
-                .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 6)
+                .font(.caption).foregroundStyle(.foundrySecondary).padding(.horizontal, 12).padding(.vertical, 6)
             }
         } else {
             ContentUnavailableView("Select an exhibit", systemImage: "doc.text.magnifyingglass",

@@ -89,7 +89,7 @@ struct StatusLabel: View {
     var body: some View {
         // Colour marks the symbol only: green, orange and red text are too faint to read on the light panes.
         Label {
-            Text(text).foregroundStyle(kind == .neutral ? Color.secondary : Color.primary)
+            Text(text).foregroundStyle(kind == .neutral ? AnyShapeStyle(.foundrySecondary) : AnyShapeStyle(.primary))
         } icon: {
             Image(systemName: symbol).foregroundStyle(color)
         }

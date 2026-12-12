@@ -21,6 +21,10 @@ Apple's current references set limits of 30 characters for app name and subtitle
 | Private Scribe for Mac | [STORE-LISTING.md](../Apps/PrivateScribe/STORE-LISTING.md) |
 | Stage Cue for Mac | [STORE-LISTING.md](../Apps/StageCue/STORE-LISTING.md) |
 
+## Long-tail metadata review
+
+Follow [the discovery contract](../strategy/OFFLINE-DISCOVERY.md). An app-owned DISCOVERY.json records the selected market, native query, dated evidence, reviewed copy snapshot and actual listing source. Validate Apple 100-byte keywords and field lengths; verify against the actual upload, and check current Mac-specific eligibility. Candidate keywords in these drafts remain unmeasured until verified. Do not change live listings or claim offline/compliance without signed-build evidence.
+
 ## ASC primary categories synced — 2026-12-08
 
 | App | ASC primary category | Source category |
