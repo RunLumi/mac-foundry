@@ -72,9 +72,15 @@ struct DescriptionEditor: NSViewRepresentable {
                                      .paragraphStyle: paragraph]
         textView.string = text
         textView.setAccessibilityLabel("Legal description")
+        textView.setAccessibilityIdentifier("description-editor")
         textView.setAccessibilityHelp("Type or paste a metes and bounds description. Calls are found as you type.")
         controller.textView = textView
         context.coordinator.applyHighlights(to: textView)
+        // Typing and pasting work as soon as a window opens, with no click first.
+        DispatchQueue.main.async { [weak textView] in
+            guard let textView, let window = textView.window, window.firstResponder === window else { return }
+            window.makeFirstResponder(textView)
+        }
         return scroll
     }
 

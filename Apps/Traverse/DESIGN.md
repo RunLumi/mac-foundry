@@ -29,7 +29,7 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and [security contract](../../
 ```
 
 - **Secondary windows:** none. Multiple descriptions = multiple document windows (system tabs supported).
-- **Commands:** File: Import Description… ⇧⌘I, Export Closure Report… ⌘E, Export Calls as CSV… ⌥⌘E. Call menu: Next Call ⌘], Previous Call ⌘[, Apply Best Suggestion ⌥⌘A. Precision threshold: toolbar picker, also saved in the document. Help: Open Sample Description.
+- **Commands:** File: Import Description… ⇧⌘I, Export Closure Report… ⌘E, Export Calls as CSV… ⌥⌘E. Call menu: Edit Description ⌥⌘D (returns focus to the text), Next Call ⌘], Previous Call ⌘[, Apply Best Suggestion ⌥⌘A. The description editor takes focus when a window opens. Precision threshold: toolbar picker, also saved in the document. Help: Open Sample Description.
 - **Drag/drop, undo, cancellation:** drop .txt/.rtf/.docx/.pdf on the window to import (replaces the text as one undoable edit). Text edits and Apply suggestion are undoable through the document's undo manager. Recomputation runs off the main thread and is cancelled and restarted on every edit; the typo search checks for cancellation.
 
 ## States and trust
@@ -45,7 +45,7 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and [security contract](../../
 
 ## Accessibility and performance
 - Text editor is a native NSTextView (VoiceOver, Dynamic Type through system text size, full keyboard). The plat has an accessibility representation: a list of call buttons ("Call 3, S 29°58'14" E, 307.77 feet") that select the call; the stamp is a single readable element with its verdict text.
-- Keyboard path: ⌘N, paste, ⌘] / ⌘[, ⌥⌘A, ⌘E, ⌘S; Tab moves between text, threshold, suggestions.
+- Keyboard path: ⌘N (editor already focused), paste, ⌘] / ⌘[, ⌥⌘A, ⌘E, ⌘S; ⌥⌘D returns to the text. With Full Keyboard Access, Tab also reaches the threshold and suggestion buttons. Not yet exercised keyboard-only on a running build.
 - Contrast: text on system backgrounds; the accent only for selection and the parcel line; status uses symbol + word.
 - Budget (hypothesis, to measure): recompute < 50 ms for a 100-call description on Apple silicon; input capped at 500,000 characters and 20 MB files; typo search linear in calls.
 
