@@ -6,6 +6,8 @@ import AppKit
 /// - `FOUNDRY_SNAPSHOT_DIR=<dir>`: after a delay, write `<window title>.png` for each visible window, then quit.
 /// - `FOUNDRY_APPEARANCE=dark|light`: force the appearance.
 /// - `FOUNDRY_WINDOW_SIZE=<width>x<height>`: resize windows before the snapshot.
+/// - `FOUNDRY_WINDOW_CENTER=1`: centre windows on the primary display (the one with the menu bar), so
+///   UI-test walkthroughs and screen recordings of the primary display always show the app.
 ///
 /// `cacheDisplay` draws the view hierarchy, so system materials and the title bar may differ from
 /// what is on screen. Treat the result as layout evidence, not a pixel-exact screenshot.
@@ -14,6 +16,13 @@ public enum DebugSnapshot {
         let env = ProcessInfo.processInfo.environment
         if let appearance = env["FOUNDRY_APPEARANCE"] {
             NSApp.appearance = NSAppearance(named: appearance == "dark" ? .darkAqua : .aqua)
+        }
+        if env["FOUNDRY_WINDOW_CENTER"] != nil {
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(300))
+                resize(env["FOUNDRY_WINDOW_SIZE"])
+                centerOnPrimaryDisplay()
+            }
         }
         guard let dir = env["FOUNDRY_SNAPSHOT_DIR"] else { return }
         Task { @MainActor in
@@ -35,6 +44,14 @@ public enum DebugSnapshot {
         guard parts.count == 2 else { return }
         for window in NSApp.windows where window.isVisible {
             window.setContentSize(NSSize(width: parts[0], height: parts[1]))
+        }
+    }
+
+    @MainActor static func centerOnPrimaryDisplay() {
+        guard let screen = NSScreen.screens.first?.visibleFrame else { return }
+        for window in NSApp.windows where window.isVisible && window.canBecomeKey {
+            let size = window.frame.size
+            window.setFrameOrigin(NSPoint(x: screen.midX - size.width / 2, y: screen.midY - size.height / 2))
         }
     }
 

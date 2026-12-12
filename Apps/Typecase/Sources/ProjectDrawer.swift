@@ -44,7 +44,8 @@ struct ProjectDrawer: View {
         let base = "\(coverage.project.name) font licences"
         do {
             let data = type == .pdf ? try report.pdf() : Data(report.csv().utf8)
-            export = PendingExport(document: ExportDocument(data: data), type: type, name: base)
+            export = PendingExport(document: ExportDocument(data: data), type: type,
+                                   name: base + "." + (type.preferredFilenameExtension ?? "pdf"))
         } catch {
             model.error = error.localizedDescription
         }

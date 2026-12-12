@@ -27,7 +27,7 @@ struct PreflightWorkspace: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             WorkspaceTitle("Print Preflight", subtitle: "Proofing bench for PDF page geometry")
-            ProductNotice("Local PDF geometry preview. This does not certify print readiness.")
+            ProductNotice("Checks PDF page geometry on this Mac. This does not certify print readiness.")
             HStack {
                 Button("Choose PDFs or folders", systemImage: "folder") { importing = true }.disabled(busy)
                 Text("\(files.count) selected").foregroundStyle(.foundrySecondary)

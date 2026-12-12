@@ -20,11 +20,7 @@ struct BenchView: View {
         .toolbar { toolbar }
         .focusedSceneValue(\.compareModel, model)
         .fileImporter(isPresented: importerShown, allowedContentTypes: Desk.acceptedTypes) { outcome in
-            guard let slot = model.importing else { return }
-            switch outcome {
-            case .success(let url): model.place(url, in: slot)
-            case .failure(let failure): model.slotMessage = failure.localizedDescription
-            }
+            model.finishImport(outcome)
         }
         .fileExporter(isPresented: $model.exporting, document: model.exportDocument, contentType: .pdf,
                       defaultFilename: model.exportName) { outcome in

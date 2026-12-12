@@ -27,7 +27,7 @@ targets:
         INFOPLIST_KEY_NSMicrophoneUsageDescription: "Record only after your explicit consent."
         INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Transcribe audio on this Mac when local recognition is available."
         MARKETING_VERSION: "0.1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        CURRENT_PROJECT_VERSION: "3"
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
@@ -51,6 +51,7 @@ targets:
     platform: macOS
     sources:
       - path: ../../qa/UITests
+      - path: UITests
     dependencies:
       - target: PrivateScribe
     settings:

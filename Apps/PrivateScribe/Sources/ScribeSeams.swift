@@ -115,7 +115,9 @@ struct ScribeDependencies {
                 ])
             },
             speechAuthorization: { completion in
-                SFSpeechRecognizer.requestAuthorization { completion($0 == .authorized) }
+                // Speech answers on a background queue. Without @Sendable this closure inherits the main actor
+                // and Swift 6 traps when the system calls it (seen granting permission on first use).
+                SFSpeechRecognizer.requestAuthorization { @Sendable status in completion(status == .authorized) }
             },
             makeSpeechEngine: { SystemScribeSpeechEngine() },
             localDraft: { try await ScribeDrafting.systemDraft($0) },
