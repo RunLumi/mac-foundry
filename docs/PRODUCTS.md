@@ -2,7 +2,7 @@
 
 > Superseded for prioritisation by [strategy/LEDGER.md](../strategy/LEDGER.md) and for pricing by [STRATEGY.md §7](../strategy/STRATEGY.md#7-pricing-architecture). The monthly prices below are historical. Professional products default to a one-time Core price, with subscriptions only for recurring service ([decision 0001](../strategy/decisions/0001-adopt-strategy-v1-1.md)). Legal Binder maps to `bates-exhibit-binder` (top of the ledger) and Print Preflight to `print-preflight`.
 
-Target: 100–500 paying buyers per app, $30–49/month where recurring value supports it. At $39/month, gross annual recurring revenue at 100–500 subscribers is $46,800–234,000 before fees, taxes, refunds, churn and costs. These are scenarios, not forecasts. Test $39 monthly, $299 annual and a project pass only if the frequency of work supports recurring value.
+Target: 100–500 paying buyers per app, $30–49/month where recurring value supports it. At $39/month, gross annual recurring revenue at 100–500 subscribers is $46,800–234,000 before fees, taxes, refunds, churn and costs. These are scenarios, not forecasts. Test $39 monthly, $299 annual and a project pass only if the frequency of work supports recurring value. Packaging: one app per product with a free tier and in-app Pro unlock; see [PRICING-MODEL.md](PRICING-MODEL.md).
 
 | Candidate | Buyer | Narrow wedge | Main technical risk |
 |---|---|---|---|

@@ -393,7 +393,7 @@ Do not launch unrelated applications simply because they are inexpensive to buil
 
 The default commercial model is paymium: a permanent purchase with optional additional paid services. Apple documents this as a supported business model [5].
 
-Alternative implementations include a free download with a permanent paid unlock or a direct-distribution trial followed by a license purchase.
+Alternative implementations include a free download with a permanent paid unlock or a direct-distribution trial followed by a license purchase. The portfolio packaging decision (one app, free tier plus in-app permanent unlock) is in [docs/PRICING-MODEL.md](../docs/PRICING-MODEL.md).
 
 | Offer | Proposed US price |
 |---|---:|

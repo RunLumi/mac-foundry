@@ -73,6 +73,12 @@ Outcome: independently profitable, trustworthy native professional tools. First 
 - Run swift test (with coverage) and the app build. Report actual results, coverage and missing checks; do not call scaffolding production-ready.
 - Prefer small PRs with real tests, benchmark evidence and clear rollback. No placeholder features marketed as working.
 
+## Browser use
+
+- For interactive website work, use Codex's built-in browser. Do not use TinyFish.
+- Open the target site in the built-in browser and let the user sign in there when needed. Never ask for passwords, session cookies or authentication tokens in chat.
+- If built-in browser controls are unavailable, use the site's API when it supports the task and the user authorized the change. Otherwise stop the browser-dependent step and report the exact blocker and required user action; do not switch to another browser automation service.
+
 ## Long-horizon lifetime utility completion
 
 Decision 0001 proposes parking this loop: finish or close open PRs on their merits, and do not start new utility scope. Do not delete or rewrite other workers' branches.

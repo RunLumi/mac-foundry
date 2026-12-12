@@ -2,6 +2,8 @@
 
 Track: $9.99 lifetime consumer utilities; engineering preview, no billing or release approval. Working name, ASO and trademark not verified. See [research](../../docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md).
 
+Packaging: one app, free tier plus in-app Pro unlock, not separate Free and Pro apps. See [pricing model](../../docs/PRICING-MODEL.md).
+
 ## Buyer and job
 
 Give Safari users a small, reversible way to hide selected discovery links and recommendation areas on a few distracting sites. The buyer is a Mac user who wants to keep search and intentional browsing available while reducing prominent shortcuts into feeds. Validate willingness to pay against Safari's built-in controls and free extensions before broadening scope.
