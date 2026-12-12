@@ -68,6 +68,7 @@ Engine level only, synthetic fixtures. Not a UI walkthrough, not a signed build,
 - **Editable button fields:**
   - On save, PDFKit writes `/V` and `/AS` as strings and collapses `/AP /N` to one stream.
   - On reopen, PDFKit shows radios, and checkboxes whose on-state is not "Yes", as unticked. Test `editableRoundTripMatchesPDFKitBehaviour` records this.
+  - Version-dependent (hosted CI, 2026-12-12): on the macOS 15 runner the "Ja" checkbox keeps its tick after reopening; on macOS 27 it does not. macOS 15 also draws a border around widgets. The restriction stays on every version. Other versions are not observed.
   - The engine blocks editable output for those fields. Acrobat's behaviour with these files is unknown.
 - **Radio order:** turning a sibling off after selecting one clears the group value, so the filler sets the others off first and then the selection.
 - **Max length:** text over MaxLen is silently truncated by PDFKit, so validation blocks it.

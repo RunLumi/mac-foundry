@@ -6,7 +6,8 @@ import FoundryMerge
 
 @MainActor
 final class WorkspaceModelTests: XCTestCase {
-    private var directory: URL!
+    // Set in setUp/tearDown, which are nonisolated in older XCTest SDKs; XCTest runs them serially with the test.
+    nonisolated(unsafe) private var directory: URL!
 
     override func setUpWithError() throws { directory = try Fixtures.directory() }
     override func tearDownWithError() throws { try? FileManager.default.removeItem(at: directory) }

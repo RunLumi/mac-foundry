@@ -535,6 +535,26 @@
       },
       "cases": {}
     },
+    "IssueSheet": {
+      "commercial": false,
+      "threshold": 90,
+      "smoke": {
+        "control": "Add Drawings",
+        "disabled": [],
+        "picker": true
+      },
+      "cases": {}
+    },
+    "Traverse": {
+      "commercial": false,
+      "threshold": 90,
+      "smoke": {
+        "control": "Import Description…",
+        "disabled": [],
+        "picker": true
+      },
+      "cases": {}
+    },
     "Reference": {
       "commercial": false,
       "threshold": 90,

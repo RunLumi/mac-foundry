@@ -50,6 +50,30 @@ func text(_ s: String, font: NSFont, color: NSColor, at point: CGPoint, centered
 let gray = rgb(0x9A9488)
 
 let icons: [String: (CGContext) -> Void] = [
+    "IssueSheet": { ctx in
+        _ = drawBase(ctx, Palette(top: rgb(0x2B6496), bottom: rgb(0x123555), ink: .white))
+        // The office issue sheet: a ruled grid of revision columns, the next issue inked in.
+        page(ctx, CGRect(x: 210, y: 220, width: 604, height: 584), fill: rgb(0xF6F3EA))
+        let line = rgb(0xB9B3A5)
+        ctx.setStrokeColor(line.cgColor); ctx.setLineWidth(4)
+        for r in 0...6 { let y = 250 + CGFloat(r) * 88; ctx.move(to: CGPoint(x: 240, y: y)); ctx.addLine(to: CGPoint(x: 784, y: y)) }
+        for c in 0...5 { let x = 240 + CGFloat(c) * 108.8; ctx.move(to: CGPoint(x: x, y: 250)); ctx.addLine(to: CGPoint(x: x, y: 778)) }
+        ctx.strokePath()
+        let faded = rgb(0x8A8476)
+        for (c, letters) in [["A", "A", "A", "A", "", ""], ["B", "A", "B", "A", "A", ""], ["B", "B", "C", "A", "B", "A"]].enumerated() {
+            for (r, letter) in letters.enumerated() where !letter.isEmpty {
+                text(letter, font: .monospacedSystemFont(ofSize: 54, weight: .semibold), color: faded,
+                     at: CGPoint(x: 294 + CGFloat(c) * 108.8, y: 734 - CGFloat(r) * 88))
+            }
+        }
+        let next = CGRect(x: 240 + 3 * 108.8, y: 250, width: 217.6, height: 528)
+        ctx.addPath(CGPath(roundedRect: next.insetBy(dx: 6, dy: 6), cornerWidth: 14, cornerHeight: 14, transform: nil))
+        ctx.setFillColor(rgb(0x1F4E79).cgColor); ctx.fillPath()
+        for (r, letter) in ["C", "B", "D", "B", "C", "A"].enumerated() {
+            text(letter, font: .monospacedSystemFont(ofSize: 60, weight: .bold), color: .white,
+                 at: CGPoint(x: next.midX, y: 734 - CGFloat(r) * 88))
+        }
+    },
     "LegalBinder": { ctx in
         _ = drawBase(ctx, Palette(top: rgb(0x23395D), bottom: rgb(0x111D33), ink: .white))
         page(ctx, CGRect(x: 300, y: 230, width: 400, height: 520), fill: rgb(0xE9E3D6))
@@ -109,6 +133,27 @@ let icons: [String: (CGContext) -> Void] = [
         ctx.setStrokeColor(rgb(0x173A22).cgColor); ctx.setLineWidth(16); ctx.setLineCap(.round)
         ctx.move(to: c); ctx.addLine(to: CGPoint(x: c.x, y: c.y + 72))
         ctx.move(to: c); ctx.addLine(to: CGPoint(x: c.x + 54, y: c.y - 30)); ctx.strokePath()
+    },
+    "Traverse": { ctx in
+        _ = drawBase(ctx, Palette(top: rgb(0x2A7270), bottom: rgb(0x123B3B), ink: .white))
+        // Drafting film with a five-sided parcel in ink; a short red gap at the point of beginning.
+        page(ctx, CGRect(x: 214, y: 214, width: 596, height: 596), fill: rgb(0xF3F1E8))
+        ctx.setStrokeColor(rgb(0xDAD6C8).cgColor); ctx.setLineWidth(3)
+        for i in 1...5 {
+            let v = 214 + CGFloat(i) * 99.3
+            ctx.move(to: CGPoint(x: v, y: 232)); ctx.addLine(to: CGPoint(x: v, y: 792))
+            ctx.move(to: CGPoint(x: 232, y: v)); ctx.addLine(to: CGPoint(x: 792, y: v))
+        }
+        ctx.strokePath()
+        let corners = [CGPoint(x: 330, y: 330), CGPoint(x: 352, y: 668), CGPoint(x: 590, y: 718),
+                       CGPoint(x: 712, y: 470), CGPoint(x: 568, y: 296), CGPoint(x: 470, y: 304)]
+        ctx.setStrokeColor(rgb(0x163F3F).cgColor); ctx.setLineWidth(30); ctx.setLineJoin(.round); ctx.setLineCap(.round)
+        ctx.addLines(between: corners); ctx.strokePath()
+        ctx.setStrokeColor(rgb(0xD23B2F).cgColor); ctx.setLineWidth(20); ctx.setLineDash(phase: 0, lengths: [22, 20])
+        ctx.move(to: CGPoint(x: 470, y: 304)); ctx.addLine(to: CGPoint(x: 352, y: 322)); ctx.strokePath()
+        ctx.setLineDash(phase: 0, lengths: [])
+        ctx.setFillColor(rgb(0x163F3F).cgColor)
+        ctx.fillEllipse(in: CGRect(x: 302, y: 302, width: 56, height: 56))
     },
     "Typecase": { ctx in
         _ = drawBase(ctx, Palette(top: rgb(0xC9853A), bottom: rgb(0x7A4A1C), ink: .white))

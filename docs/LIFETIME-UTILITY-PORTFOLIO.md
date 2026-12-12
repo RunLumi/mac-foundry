@@ -2,7 +2,7 @@
 
 > Status: parked by [decision 0001](../strategy/decisions/0001-adopt-strategy-v1-1.md) (proposed). No launch work; open PRs are finished or closed on their merits. See [strategy/README.md](../strategy/README.md).
 
-Decision record: [market research](research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md). Separate from professional product hypotheses in [PRODUCTS.md](PRODUCTS.md).
+Decision record: [market research](research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md). Separate from professional product hypotheses in [PRODUCTS.md](PRODUCTS.md). Packaging: free download with in-app Pro unlock, see [PRICING-MODEL.md](PRICING-MODEL.md).
 
 | Priority | App | Implemented source slice | Next meaningful gate |
 |---:|---|---|---|

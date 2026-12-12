@@ -12,7 +12,7 @@ concurrency:
 jobs:
   smoke:
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 90 # shared tests + 21 app builds + per-app tests take about 70 minutes on macos-15
     steps:
       - uses: actions/checkout@v4
       - name: Record toolchain

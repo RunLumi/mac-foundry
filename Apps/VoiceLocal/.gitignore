@@ -1,0 +1,3 @@
+BundledModels/*
+!BundledModels/README.md
+WhisperRuntime/.build/

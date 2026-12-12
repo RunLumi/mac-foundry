@@ -7,7 +7,8 @@ private struct Boom: LocalizedError { var errorDescription: String? { "boom" } }
 
 @MainActor
 final class InspectionModelTests: XCTestCase {
-    private var directory: URL!
+    // Set in setUp/tearDown, which are nonisolated in older XCTest SDKs; XCTest runs them serially with the test.
+    nonisolated(unsafe) private var directory: URL!
 
     override func setUpWithError() throws {
         directory = FileManager.default.temporaryDirectory.appendingPathComponent("reference-tests-\(UUID().uuidString)")
