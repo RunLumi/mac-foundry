@@ -1248,3 +1248,12 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Readback 19:55: all twelve utilities `WAITING_FOR_REVIEW` (PhotoTidy, Print Preflight and Private Scribe on build 3, the rest on build 2); Legal Binder, Form Merge, Billable and Typecase `WAITING_FOR_REVIEW`; Redline 1.0 `READY_FOR_SALE`; WorkspaceFlow `PREPARE_FOR_SUBMISSION` with no build.
 - The build worktree `wt-store-grey` was removed after #43 merged, losing the uncommitted `project.yml` bump; #44 restores CutFast `CURRENT_PROJECT_VERSION` 3 on main.
 - Known gap: build 2 in review still shows "Finished. Review the result." twice after export. Hard release gates remain unknown.
+
+## 2026-12-12 19:58 CutFast build 3 uploaded; not attached (version already in review)
+
+- Built from wt-store-grey with the single-status-line fix: CutFast 0.1.0 (3), archive `/Volumes/SSD/mac-foundry-build/upload-2026-12-12/r5/CutFast.xcarchive` (ARCHIVE SUCCEEDED), re-signed with the 3rd Party Mac Developer identities (`sign-r5.sh`), package `r5/CutFast.pkg` 448 KB, signature check passed.
+- Transporter: "1 package was uploaded successfully" (log `r5/CutFast-transporter.log`). App Store Connect build d193977a… processingState VALID; usesNonExemptEncryption set to false.
+- Attaching build 3 to version 0.1.0 was refused (409 INVALID_STATE): the version is WAITING_FOR_REVIEW with build 2. Review submission 16a7e198… was submitted 2026-12-12T10:46:36Z (17:46 ICT) by API key 2HR347AH8Q, not by this session. The other 11 utilities are also WAITING_FOR_REVIEW (PrintPreflight and PrivateScribe on build 3, PhotoTidy build 3, the rest build 2); Redline 1.0 is READY_FOR_SALE.
+- Not done: build 3 attach, export screenshot replacement (screenshots are locked while in review). Both need the CutFast submission cancelled and resubmitted, which needs owner approval. Build 2 in review still shows the duplicate "Finished" line after export.
+- Next action: owner decides to (a) leave build 2 in review and ship build 3 as the first update, or (b) cancel the CutFast submission, attach build 3, replace screenshot 2, and resubmit.
+- 2026-12-12 owner decision: leave CutFast 0.1.0 build 2 in review. Build 3 (d193977a…, VALID) is held for the first update; its export screenshot is to be recaptured then.
