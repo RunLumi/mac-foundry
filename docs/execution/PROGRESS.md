@@ -25,6 +25,14 @@ Canonical resumable state for the ten lifetime apps. Read the [master prompt](MA
 - Browser access check on 2026-12-08: `AGENTS.md` now requires Codex's built-in browser and prohibits TinyFish. `open_in_codex` can queue an App Store Connect page, but this session exposes no in-app browser click/fill controls. UI-only App Privacy responses remain pending; use API for supported operations and do not switch to another automation service.
 - Portfolio release readiness remains 0/10. No hard release gate was promoted; app-specific signed runtime, visual, accessibility, locale, icon, commercial, and distribution evidence is still incomplete or unknown.
 
+## Latest reconciliation (2026-12-12)
+
+- App Store Connect API readback at 19:55 +07:00: the twelve 0.1.0 utilities (ArchiveFlow, ClipFlow, CutFast, PhotoTidy, Print Preflight, Private Scribe, QuietWeb, Reclaim, ScreenText, ShareReady, Stage Cue, VoiceLocal) are `WAITING_FOR_REVIEW`, submitted with owner approval at 17:55. PhotoTidy, Print Preflight and Private Scribe are on build 3; the rest on build 2. Legal Binder, Form Merge, Billable and Typecase are `WAITING_FOR_REVIEW`; Redline 1.0 is `READY_FOR_SALE`. WorkspaceFlow stays `PREPARE_FOR_SUBMISSION` with no build (B-02).
+- CutFast 0.1.0 build 3 (single status line after export) is uploaded and `VALID` but not attached; the owner chose to keep build 2 in review and ship build 3 as the first update. Build 2 shows "Finished. Review the result." twice after export.
+- Main CI `smoke` fails on the QuietWeb walkthrough UI test (query timeout in `qa/UITests/WalkthroughSupport.swift`); #45 addresses it.
+- Being in review is not a release-gate pass. No hard gate was promoted; release readiness remains unproven.
+- Next action: when CutFast 0.1.0 is approved, create its next version, attach build 3, recapture the export screenshot with the Mac idle, and submit only with owner approval.
+
 ## Latest reconciliation (2026-12-09)
 
 - Merged `origin/main` into the App Store checkpoint branch for a PR to main. Kept main's ImageIO duplicate check, LegalBinder project settings and pricing (strategy §7); kept the branch's App Store icon sets (the ones in the uploaded builds); kept every dated evidence entry from both sides. No gate status changed.
