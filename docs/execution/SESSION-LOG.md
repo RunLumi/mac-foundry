@@ -1240,3 +1240,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Not changed: the uploaded CutFast build 2 and its live screenshot 2 still show the duplicate. Removing it from the store needs build 3 uploaded, attached, and screenshot 2 recaptured.
 - 17:45: App Privacy published as "Data Not Collected" for all twelve (Chrome). App Compliance shows China-mainland items as missing; China mainland is not offered. All twelve are ready to submit; not submitted.
 - 17:55: Owner approved; all twelve submitted for App Review (WAITING_FOR_REVIEW, release MANUAL).
+
+### 2026-12-12 19:58 +07:00 — CutFast build 3 uploaded, held for the first update
+- Source: the single-status-line fix (committed in `72d0884`, merged in #43). Archived CutFast 0.1.0 (3) from `wt-store-grey` (ARCHIVE SUCCEEDED, CFBundleVersion 3), re-signed with the 3rd Party Mac Developer identities, package 448 KB, installer signature check passed. Artifacts: `/Volumes/SSD/mac-foundry-build/upload-2026-12-12/r5/`.
+- Transporter: "1 package was uploaded successfully". App Store Connect build `d193977a-e5d8-4d3f-a689-7bcd02dec01b` is `VALID`; `usesNonExemptEncryption` set to false.
+- Attaching it to 0.1.0 was refused (409 `INVALID_STATE`): the version is `WAITING_FOR_REVIEW` with build 2 (review submission `16a7e198…`, submitted 10:46:36Z). Owner decided to leave build 2 in review and ship build 3 as the first update; its export screenshot is to be recaptured then.
+- Readback 19:55: all twelve utilities `WAITING_FOR_REVIEW` (PhotoTidy, Print Preflight and Private Scribe on build 3, the rest on build 2); Legal Binder, Form Merge, Billable and Typecase `WAITING_FOR_REVIEW`; Redline 1.0 `READY_FOR_SALE`; WorkspaceFlow `PREPARE_FOR_SUBMISSION` with no build.
+- The build worktree `wt-store-grey` was removed after #43 merged, losing the uncommitted `project.yml` bump; #44 restores CutFast `CURRENT_PROJECT_VERSION` 3 on main.
+- Known gap: build 2 in review still shows "Finished. Review the result." twice after export. Hard release gates remain unknown.
