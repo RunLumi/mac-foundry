@@ -43,6 +43,14 @@
       "status": "hypothesis"
     },
     {
+      "app": "IssueSheet",
+      "track": "professional-preview",
+      "query": "drawing register transmittal mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
       "app": "LegalBinder",
       "track": "professional-demo",
       "query": "bates numbering exhibit binder mac",
@@ -126,6 +134,14 @@
       "app": "StageCue",
       "track": "professional-preview",
       "query": "live event cue software mac",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "Traverse",
+      "track": "professional-preview",
+      "query": "metes and bounds deed closure mac",
       "country": "US",
       "locale": "en-US",
       "status": "hypothesis"

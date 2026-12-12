@@ -32,15 +32,13 @@ private func values(_ doc: PDFDocument) -> [String: String] {
     #expect(adaValues["First Name"] == "Ada" && adaValues["Last Name"] == "Lovelace" && adaValues["Amount"] == "120.50")
     #expect(adaValues["Member"] == "Yes" && adaValues["Plan"] == "Pro")
     #expect(Flattener.widgetCount(ada) == 8) // still editable: 7 fields, the radio has 2 widgets
-    #expect(SyntheticForms.darkness(ada, in: SyntheticForms.memberBox) > 0.05) // the tick survives reopening
+    #expect(SyntheticForms.darkness(ada, in: SyntheticForms.tickArea) > 0.05) // the tick survives reopening
     let alan = values(try #require(PDFDocument(url: folder.appendingPathComponent("Turing - Alan.pdf"))))
     #expect(alan["Member"] == "Off" && alan["Plan"] == "Basic" && alan["Amount"] == "99")
     let edsger = try #require(PDFDocument(url: folder.appendingPathComponent("Dijkstra - Edsger.pdf")))
-    let edsgerBox = SyntheticForms.darkness(edsger, in: SyntheticForms.memberBox)
-    let edsgerInner = SyntheticForms.darkness(edsger, in: SyntheticForms.memberBox.insetBy(dx: 4, dy: 4))
-    let edsgerState = FormFiller.widgets(in: edsger)["Member"]?.map { "\($0.widgetStringValue ?? "nil")/\($0.buttonWidgetState.rawValue)" } ?? []
     #expect(values(edsger)["Plan"] == "")
-    #expect(edsgerBox < 0.05, "unticked box darkness \(edsgerBox), inner \(edsgerInner), widgets \(edsgerState)")
+    // Measure inside the box: macOS 15 draws the widget border (about 0.21 of the box), macOS 27 does not.
+    #expect(SyntheticForms.darkness(edsger, in: SyntheticForms.tickArea) < 0.05, "an unticked box shows no tick")
 }
 
 @Test func flattenLeavesNoWidgetsAndKeepsTheText() async throws {
@@ -77,10 +75,15 @@ private func values(_ doc: PDFDocument) -> [String: String] {
     let inMemory = values(filled)
     #expect(inMemory["Member"] == "Ja" && inMemory["Pay"] == "Card") // selection applied, first widget last-safe
     let reopened = try #require(PDFDocument(data: try FormFiller.output(filled, flatten: false)))
-    let reopenedBox = SyntheticForms.darkness(reopened, in: CGRect(x: 50, y: 650, width: 20, height: 20))
-    let reopenedInner = SyntheticForms.darkness(reopened, in: CGRect(x: 54, y: 654, width: 12, height: 12))
-    let reopenedState = FormFiller.widgets(in: reopened)["Member"]?.map { "\($0.widgetStringValue ?? "nil")/\($0.buttonWidgetState.rawValue)" } ?? []
-    #expect(reopenedBox < 0.05, "reopened box darkness \(reopenedBox), inner \(reopenedInner), widgets \(reopenedState)")
+    // Observed: macOS 15 keeps the "Ja" tick after reopening; macOS 27 drops it. The engine blocks
+    // editable output for such fields on every version, which is safe either way. Revisit the
+    // restriction if every supported version keeps the state.
+    let tick = SyntheticForms.darkness(reopened, in: CGRect(x: 54, y: 654, width: 12, height: 12))
+    switch ProcessInfo.processInfo.operatingSystemVersion.majorVersion {
+    case 15: #expect(tick > 0.5, "macOS 15 keeps a non-Yes checkbox state on reopen")
+    case 27...: #expect(tick < 0.05, "macOS 27 drops a non-Yes checkbox state on reopen")
+    default: break // not yet observed on this version
+    }
     let flattened = try #require(PDFDocument(data: try FormFiller.output(filled, flatten: true)))
     #expect(SyntheticForms.darkness(flattened, in: CGRect(x: 50, y: 650, width: 20, height: 20)) > 0.05)
     #expect(SyntheticForms.darkness(flattened, in: CGRect(x: 50, y: 550, width: 20, height: 20)) > 0.05)
