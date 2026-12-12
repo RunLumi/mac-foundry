@@ -340,6 +340,11 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Validation: `swift test` exit 0 (111 passed); Redline unit tests 71/71; Release build succeeded. UI walkthrough, manual accessibility, device QA and independent review not run.
 - Next action: merge after CI; build 1.0.1 (3) for App Review with release type MANUAL.
 
+### 2026-12-13 00:50 +07:00 — mac-improve / Redline 1.0.1 (3) submitted
+- Build 3 archived from the bump commit, signed for the Mac App Store, uploaded (VALID) and attached to new version 1.0.1 (MANUAL). Listing description, What's New and review notes updated.
+- Submitted: review submission `7ec37f17-e5c7-4153-bf50-fa06204b9c5c`, WAITING_FOR_REVIEW. Release to sale stays with the founder.
+- Not run: physical-device QA and independent review (founder waiver 2026-12-12), UI walkthrough, manual VoiceOver.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome
