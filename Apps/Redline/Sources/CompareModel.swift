@@ -1,5 +1,6 @@
 import SwiftUI
 import Observation
+import PDFKit
 import FoundryCompare
 import FoundryUI
 
@@ -24,6 +25,8 @@ final class CompareModel {
     var slotMessage: String?
     var exportDocument: ExportDocument?
     var exporting = false
+    /// Presents the two-file importer while true; the view forwards its answer to `finishPairImport`.
+    var importingPair = false
     let job = UtilityJob<CompareResult>()
     let exportJob = UtilityJob<Data>()
 
@@ -60,6 +63,44 @@ final class CompareModel {
         return true
     }
 
+    /// Fills the original slot first, then the revised slot; when both are full, replaces the revised file.
+    @discardableResult
+    func placeInFirstEmptySlot(_ url: URL) -> Bool {
+        place(url, in: original == nil ? .original : .revised)
+    }
+
+    /// Handles the two-file importer's answer. Any failure is reported in the status line.
+    func finishPairImport(_ outcome: Result<[URL], Error>) {
+        switch outcome {
+        case .success(let urls): placePair(urls)
+        case .failure(let failure): slotMessage = failure.localizedDescription
+        }
+    }
+
+    /// Places exactly two supported files at once. The older one (by modification date) becomes the
+    /// original; a missing date counts as oldest, and ties keep the given order. Nothing is placed on failure.
+    @discardableResult
+    func placePair(_ urls: [URL]) -> Bool {
+        guard urls.count == 2 else {
+            slotMessage = "Drop one file on a slip, or two files to fill both."
+            return false
+        }
+        if let unsupported = urls.first(where: { SourceFormat.detect(pathExtension: $0.pathExtension) == nil }) {
+            slotMessage = "“\(unsupported.lastPathComponent)” is not a PDF, Word, RTF or text file."
+            return false
+        }
+        let (first, second) = (urls[0], urls[1])
+        let secondIsOlder = modificationDate(of: second) < modificationDate(of: first)
+        (original, revised) = secondIsOlder ? (second, first) : (first, second)
+        invalidate()
+        slotMessage = "Ordered by modification date. Swap if that’s wrong."
+        return true
+    }
+
+    private func modificationDate(of url: URL) -> Date {
+        (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast
+    }
+
     func clear(_ slot: Slot) {
         if slot == .original { original = nil } else { revised = nil }
         invalidate()
@@ -91,9 +132,21 @@ final class CompareModel {
         selected = min(max(current + delta, 1), count)
     }
 
+    /// Re-checks both sources against the compared bytes before rendering; a changed or missing file
+    /// refuses the export. The rendered PDF must open with at least one page before it is offered.
     func export() {
         guard canExport, let result else { return }
-        exportJob.run("Rendering redline PDF…") { try RedlinePDF.render(result) }
+        let originalURL = original, revisedURL = revised
+        let limit = CompareLimits().maxFileBytes
+        exportJob.run("Checking both drafts, then rendering redline PDF…") {
+            try SourceFingerprint.verify(originalURL, matches: result.original, limit: limit)
+            try SourceFingerprint.verify(revisedURL, matches: result.revised, limit: limit)
+            let data = try RedlinePDF.render(result)
+            guard let rendered = PDFDocument(data: data), rendered.pageCount > 0 else {
+                throw ExportGuardError.unreadableOutput
+            }
+            return data
+        }
     }
 
     /// Called when the export job publishes; hands the bytes to the save panel.

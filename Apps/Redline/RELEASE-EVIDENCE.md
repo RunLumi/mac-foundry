@@ -60,3 +60,13 @@ Use scripts/qa.py and docs/QA-RUBRIC.md; preserve exact candidate evidence. No a
 Method: the Debug app was launched with synthetic demo inputs passed in environment variables (`#if DEBUG` hooks only) and `FOUNDRY_SNAPSHOT_DIR` (FoundryUI `DebugSnapshot`), in light appearance at the default window size. The app drew its own view hierarchy; this is not a screen capture. System materials (sidebar, selection highlight) and some PDFView content are not drawn faithfully, so those areas are **not visually verified**. Nothing was clicked by hand. Keyboard-only use, VoiceOver, dark appearance and small-window layouts are **not tested**.
 
 Observed: original `MSA v1 (synthetic).pdf` vs revised `MSA v2 (synthetic).docx` compared to 4 changes (1 replacement, 1 deletion, 1 insertion, 1 moved paragraph, +14/−9 words). The galley shows strikethrough deletions, underlined insertions and bracketed change numbers; the margin notes list all four with locations; the first change is selected. To check on screen: contrast of the fixed red/blue change text on the system selection highlight.
+
+## mac-improve run 2026-12-12 23:39 (branch `feat/mac-improve-Redline-20261212-2339`)
+
+Changes: two-file drop / Choose Both Versions… (⌥⌘O); Copy Change List (⇧⌘C); "Change n of N" status, VoiceOver announcements on step and on finished compare, Reduce Motion for galley scroll; export re-hashes both sources and refuses if missing or changed, and checks the rendered PDF opens with pages. See [ideas](docs/improvements/ideas-20261212-2339.md) and [run log](../../docs/mac-improve-runs/20261212-2339-Redline.md).
+
+- `swift test` (repo root, own scratch path): exit 0, 111 test cases passed, 0 failed.
+- `xcodebuild test … -skip-testing:RedlineUITests CODE_SIGNING_ALLOWED=NO`: **Executed 71 tests, 0 failures, TEST SUCCEEDED** (28 new: 16 pair-drop/export-guard, 12 change-list/navigation).
+- Release build (`-configuration Release`, unsigned): BUILD SUCCEEDED, no warnings in Redline sources.
+- Gate movement (unit-level evidence only, none marked passed): G01/G08/G11 gain tests that an export is refused when a source is modified or deleted after Compare and that source bytes are unchanged by export; G05 gains a menu path for choosing both files; G06 gains Reduce Motion handling and announcements (no VoiceOver walkthrough).
+- Not run: UI walkthrough / screenshots, VoiceOver and Full Keyboard Access by hand, physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12).

@@ -28,21 +28,22 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and [security contract](../../
 ⓘ Text comparison only. …
 ```
 
-- Commands: File › Choose Original… (⌘O), Choose Revised… (⇧⌘O); Compare › Compare (⌘R), Previous/Next Change (⌘[ / ⌘]), Swap Original and Revised, Export Redline PDF… (⌘E). Toolbar mirrors Compare, previous/next and export, with help tags.
-- Drag and drop has file-picker and menu equivalents. Cancel is available while busy (Escape).
+- Commands: File › Choose Original… (⌘O), Choose Revised… (⇧⌘O), Choose Both Versions… (⌥⌘O); Compare › Compare (⌘R), Previous/Next Change (⌘[ / ⌘]), Swap Original and Revised, Export Redline PDF… (⌘E), Copy Change List (⇧⌘C). Toolbar mirrors Compare, previous/next and export, with help tags.
+- Drag and drop has file-picker and menu equivalents. Two files dropped on either slip or the empty desk fill both slips, older modification date as Original, and the status line says so. Cancel is available while busy (Escape).
 
 ## States and trust
 
 - First launch / empty: explains the job and accepted formats; Compare disabled until both slips are filled.
 - Busy: phase text and Cancel; a cancelled job publishes nothing.
 - Error: alert with the engine's plain-language message (locked, scanned/needs OCR, unsupported, empty, too large). Unsupported drops are refused with a message in the status line.
-- Stale: changing a file, swapping or toggling quote folding discards the result and selection.
+- Stale: changing a file, swapping or toggling quote folding discards the result and selection. Export re-hashes both sources and refuses if either is missing or changed since Compare, and checks the rendered PDF opens with pages before the save panel.
 - Result: identical text says "No differences were found in the compared text" and never implies formatting was checked. The notice is always visible.
 - Ownership: files are read, hashed and released; nothing is written beside them. Export goes only where the user chooses. No network, no telemetry. Sandbox: user-selected read-write only.
 
 ## Accessibility and performance
 
 - Colour is never the only signal: strikethrough vs underline, "−" / "+" prefixes in notes, kind labels with symbols, and a PDF legend. Galley paragraphs speak "deleted: … inserted: …"; notes speak number, kind, location and text. Icon-only buttons have labels.
+- Status line shows "Change n of N" while stepping; selecting a change and finishing a comparison post a VoiceOver announcement; with Reduce Motion the galley jumps without animation.
 - Not yet done: VoiceOver walkthrough, Full Keyboard Access, contrast measurement, Increase Contrast, dark-mode capture.
 - Engine sanity: 20k words with 50 edits diffs in well under a second in a debug test run; not a measured benchmark on target hardware.
 
@@ -55,6 +56,8 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and [security contract](../../
 - [ ] Real screenshots, icon sources and design scorecard recorded.
 
 ## Decision log
+
+- 2026-12-12: Two-file drop orders by modification date (oldest = Original) rather than by name; wrong guesses are one Swap away and are announced in the status line. Export guard re-hashes sources (cost bounded by the 200 MB limit, cancellable).
 
 - 2026-12-08: Redline in-app uses single underline (SwiftUI Text has no double underline); the PDF uses double underline. Both differ from strikethrough, so meaning holds without colour.
 - 2026-12-08: Paragraph breaks are not reported as changes, to keep PDF ↔ Word comparisons quiet. Trade-off: a clause split into two paragraphs with identical words shows no change. Revisit if buyers object.
