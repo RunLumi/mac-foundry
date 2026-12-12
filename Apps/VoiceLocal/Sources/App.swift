@@ -1,6 +1,5 @@
 import SwiftUI
 import Observation
-@preconcurrency import Speech
 @preconcurrency import AVFoundation
 import UniformTypeIdentifiers
 import FoundryCore
@@ -11,6 +10,9 @@ import FoundryUI
 }
 struct TranscriptDesk: View {
     @State private var model = TranscriptSession()
+    @State private var models = SpeechModelManager()
+    @State private var showModels = false
+    @State private var confirmModel: LocalSpeechModel?
     @State private var filename = ""
     @State private var clipboardMessage = ""
     var body: some View {
@@ -21,11 +23,47 @@ struct TranscriptDesk: View {
                 Spacer()
                 Button("Choose audio", systemImage: "waveform") {
                     guard let url = UtilityPicker.files([.audio]).first else { return }
-                    filename = url.lastPathComponent; clipboardMessage = ""; model.start(url)
-                }.keyboardShortcut("o", modifiers: .command).buttonStyle(.borderedProminent).disabled(!model.consent || !model.canChooseAudio)
+                    filename = url.lastPathComponent; clipboardMessage = ""; model.selectedModel = models.current; model.start(url)
+                }.keyboardShortcut("o", modifiers: .command).buttonStyle(.borderedProminent).disabled(!model.consent || !model.canChooseAudio || models.downloading || models.current == nil)
                 Button("Clear") { model.clear(); filename = ""; clipboardMessage = "" }.disabled(!model.canClear)
             }
-            ProductNotice("On-device recognition only; no cloud fallback. Files up to 512 MiB and two hours are prepared as temporary 55-second M4A segments. Pause or resume at segment boundaries while this window stays open; partial text is kept in memory only and is lost if the app closes. Segment boundaries and temporary M4A encoding may affect words. Review the transcript and SRT timings against the original audio.")
+            ProductNotice("Whisper runs entirely on this Mac. Optional model downloads contain weights only; no cloud inference. Files up to 512 MiB and two hours. Pause/resume within this window. Export to retain your text; review recognition against the source.")
+            HStack {
+                Button("Model: " + (models.current?.label ?? "Unavailable"), systemImage: "cpu") { showModels = true }
+                    .disabled(model.busy || model.hasSession)
+                    .popover(isPresented: $showModels, arrowEdge: .bottom) {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Local speech models").font(.headline)
+                            Text("Automatic selects a conservative tier for this Mac. Larger models may improve recognition.").font(.caption)
+                            Button("Automatic") { models.select("auto") }.disabled(models.downloading)
+                            ForEach(models.models) { item in
+                                HStack {
+                                    VStack(alignment: .leading) {
+                                        Text(item.label + (models.current?.id == item.id ? " ✓" : ""))
+                                        Text("\(item.mb) MB · " + (item.bundled ? "Built in" : SpeechModelFiles.available(item) ? "Installed" : "Download"))
+                                            .font(.caption).foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    if SpeechModelFiles.available(item) {
+                                        Button("Use") { models.select(item.id) }.disabled(models.downloading || !item.compatible(memory: models.memory))
+                                        if !item.bundled {
+                                            Button("Remove", role: .destructive) { models.remove(item) }.disabled(models.downloading)
+                                        }
+                                    } else {
+                                        Button("Download") { confirmModel = item }.disabled(models.downloading || !item.compatible(memory: models.memory))
+                                    }
+                                }
+                            }
+                            if models.downloading { HStack { ProgressView().controlSize(.small); Button("Cancel download") { models.cancel() } } }
+                            Text(models.message).font(.caption).textSelection(.enabled)
+                        }.padding(20).frame(width: 420)
+                        .confirmationDialog("Download model weights?", isPresented: Binding(get: { confirmModel != nil }, set: { if !$0 { confirmModel = nil } }), titleVisibility: .visible) {
+                            if let item = confirmModel { Button("Download \(item.mb) MB") { models.install(item); confirmModel = nil } }
+                            Button("Cancel", role: .cancel) { confirmModel = nil }
+                        } message: { Text("Audio is never uploaded. You can remove downloaded models later.") }
+                    }
+                Text(models.downloading ? "Downloading…" : "No cloud inference").foregroundStyle(.secondary).font(.caption)
+            }
             HStack {
                 Toggle("I have permission to process this recording.", isOn: $session.consent).disabled(!model.canClear)
                     .onChange(of: model.consent) { _, allowed in
@@ -33,7 +71,7 @@ struct TranscriptDesk: View {
                     }
                 Spacer()
                 Picker("Language", selection: $session.language) {
-                    Text("English (US)").tag("en-US"); Text("English (UK)").tag("en-GB"); Text("Vietnamese").tag("vi-VN")
+                    Text("Automatic").tag("auto"); Text("English (US)").tag("en-US"); Text("English (UK)").tag("en-GB"); Text("Vietnamese").tag("vi-VN")
                     Text("Japanese").tag("ja-JP"); Text("Mandarin").tag("zh-CN"); Text("Korean").tag("ko-KR")
                     Text("French").tag("fr-FR"); Text("German").tag("de-DE"); Text("Spanish").tag("es-ES")
                     Text("Italian").tag("it-IT"); Text("Portuguese (BR)").tag("pt-BR")
@@ -99,6 +137,6 @@ struct TranscriptDesk: View {
                 Text("Timed SRT is unavailable after editing because recognized timestamps no longer align.").font(.caption).foregroundStyle(.foundrySecondary)
             }
             if let error = model.error { Label(error, systemImage: "exclamationmark.triangle").textSelection(.enabled) }
-        }.foundryWorkspace().onDisappear { model.cancel(); model.clear() }
+        }.foundryWorkspace().onDisappear { model.cancel(); model.clear(); models.cancel() }
     }
 }
