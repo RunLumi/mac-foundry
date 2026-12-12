@@ -67,7 +67,8 @@ final class AccessibilityAuditTests: XCTestCase {
 
     /// Findings on elements SwiftUI, AppKit or PDFKit create, which the apps cannot label:
     /// layout groups, tables and outlines; SwiftUI menu pickers (they do open with VoiceOver's
-    /// VO-Space); slider thumbs; PDF form widgets drawn by PDFView; parent/child bookkeeping.
+    /// VO-Space); slider thumbs; PDF form widgets drawn by PDFView; the system Touch Bar strip that
+    /// some test hosts expose (CI, Xcode 16.4); parent/child bookkeeping.
     static func isFrameworkNoise(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
         // XCUIElement properties are main-actor isolated in some SDKs; the audit handler runs on the main thread.
         nonisolated(unsafe) let issue = issue
@@ -77,7 +78,7 @@ final class AccessibilityAuditTests: XCTestCase {
             let type = element.elementType
             switch issue.auditType {
             case .sufficientElementDescription:
-                if [.group, .outline, .table, .scrollView, .valueIndicator].contains(type) { return true }
+                if [.group, .outline, .table, .scrollView, .valueIndicator, .touchBar].contains(type) { return true }
                 // PDFKit form widgets inside a rendered page have fractional frames.
                 return element.frame.origin.x.rounded() != element.frame.origin.x
             case .action:
