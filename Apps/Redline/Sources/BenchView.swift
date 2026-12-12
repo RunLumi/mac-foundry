@@ -12,6 +12,10 @@ struct BenchView: View {
             SlotBar(model: model)
             Divider()
             workspace
+                .fileImporter(isPresented: $model.importingPair, allowedContentTypes: Desk.acceptedTypes,
+                              allowsMultipleSelection: true) { outcome in
+                    model.finishPairImport(outcome)
+                }
             Divider()
             StatusLine(model: model)
         }
@@ -30,6 +34,7 @@ struct BenchView: View {
         .onChange(of: model.exportJob.result) { _, data in model.exportReady(data) }
         .onChange(of: model.job.result) { _, result in
             if let first = result?.changes.first { model.selected = first.id }
+            if let result { ChangeNavigation.announce(ChangeNavigation.finished(result)) }
         }
         .alert("Redline could not finish", isPresented: errorShown) {
             Button("OK") { model.dismissError() }
@@ -63,7 +68,11 @@ struct BenchView: View {
                     .frame(minWidth: 260, idealWidth: 310, maxWidth: 380, maxHeight: .infinity)
             }
         } else {
-            EmptyDesk(ready: model.canCompare) { model.compare() }
+            EmptyDesk(ready: model.canCompare, compare: { model.compare() }, drop: { urls in
+                guard !model.isBusy else { return false }
+                if urls.count == 1, let url = urls.first { return model.placeInFirstEmptySlot(url) }
+                return model.placePair(urls)
+            })
         }
     }
 
@@ -116,12 +125,15 @@ struct BusyDesk: View {
 struct EmptyDesk: View {
     let ready: Bool
     let compare: () -> Void
+    /// Receives files dropped on the desk; returns whether anything was placed.
+    var drop: ([URL]) -> Bool = { _ in false }
 
     var body: some View {
         ContentUnavailableView {
             Label("Lay two versions on the desk", systemImage: "doc.on.doc")
         } description: {
             Text("Drop the original contract on the left slip and the revised one on the right, then Compare (⌘R). "
+                 + "You can also drop both drafts on this desk at once; the older one becomes the original. "
                  + "Redline reads PDF, Word (.docx, .doc), RTF and plain text, marks every inserted, deleted and "
                  + "moved passage, and exports a redline PDF. Files are read on this Mac and never changed.")
         } actions: {
@@ -130,6 +142,7 @@ struct EmptyDesk: View {
                 .disabled(!ready)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .dropDestination(for: URL.self) { urls, _ in drop(urls) }
     }
 }
 
@@ -153,6 +166,9 @@ struct StatusLine: View {
 
     @ViewBuilder private var counts: some View {
         if let summary = model.result?.summary {
+            if let position = ChangeNavigation.position(selected: model.selected, in: model.result) {
+                Text(position).monospacedDigit().foregroundStyle(.foundrySecondary)
+            }
             Text(summary.countsLabel).monospacedDigit()
             Text("+\(summary.wordsAdded) / −\(summary.wordsRemoved) words").monospacedDigit()
                 .foregroundStyle(.foundrySecondary)

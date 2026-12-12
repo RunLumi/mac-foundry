@@ -8,6 +8,7 @@ import FoundryCompare
 struct RedlineGalley: View {
     let result: CompareResult
     let selected: Int?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -36,7 +37,12 @@ struct RedlineGalley: View {
                 .shadow(color: .black.opacity(0.12), radius: 3, y: 1)
                 .padding(20)
             }
-            .onChange(of: selected) { _, id in scroll(to: id, proxy: proxy) }
+            .onChange(of: selected) { _, id in
+                scroll(to: id, proxy: proxy)
+                if let id, let text = ChangeNavigation.announcement(for: id, in: result) {
+                    ChangeNavigation.announce(text)
+                }
+            }
             .onAppear { scroll(to: selected, proxy: proxy) }
         }
         .accessibilityLabel("Redline")
@@ -44,8 +50,12 @@ struct RedlineGalley: View {
 
     private func scroll(to id: Int?, proxy: ScrollViewProxy) {
         guard let id, let change = result.change(id) else { return }
-        withAnimation(.easeInOut(duration: 0.2)) {
+        if reduceMotion {
             proxy.scrollTo(change.redlineParagraph, anchor: .center)
+        } else {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                proxy.scrollTo(change.redlineParagraph, anchor: .center)
+            }
         }
     }
 }

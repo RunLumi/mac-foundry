@@ -79,8 +79,9 @@ struct SlotSlip: View {
         }
         .shadow(color: .black.opacity(0.06), radius: 1.5, y: 1)
         .dropDestination(for: URL.self) { urls, _ in
-            guard !model.isBusy, let url = urls.first else { return false }
-            return model.place(url, in: slot)
+            guard !model.isBusy else { return false }
+            if urls.count == 1, let url = urls.first { return model.place(url, in: slot) }
+            return model.placePair(urls)
         } isTargeted: { targeted = $0 }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("\(slot.title) file slip")

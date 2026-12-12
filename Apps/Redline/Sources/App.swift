@@ -28,6 +28,9 @@ struct CompareCommands: Commands {
             Button("Choose Revised…") { model?.importing = .revised }
                 .keyboardShortcut("o", modifiers: [.command, .shift])
                 .disabled(model?.isBusy ?? true)
+            Button("Choose Both Versions…") { model?.importingPair = true }
+                .keyboardShortcut("o", modifiers: [.command, .option])
+                .disabled(model?.isBusy ?? true)
         }
         CommandMenu("Compare") {
             Button("Compare") { model?.compare() }
@@ -47,6 +50,9 @@ struct CompareCommands: Commands {
             Button("Export Redline PDF…") { model?.export() }
                 .keyboardShortcut("e", modifiers: .command)
                 .disabled(!(model?.canExport ?? false))
+            Button("Copy Change List") { if let result = model?.result { ChangeListText.copy(result) } }
+                .keyboardShortcut("c", modifiers: [.command, .shift])
+                .disabled(model?.result == nil || (model?.isBusy ?? true))
         }
     }
 }

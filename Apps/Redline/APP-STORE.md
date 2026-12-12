@@ -22,8 +22,10 @@ Redline compares two versions of a document and shows every change.
 • Compare PDF, Word (.docx, .doc), RTF, plain text or Markdown, in any combination
 • Insertions, deletions, replacements and moved paragraphs, each numbered
 • Reflowed lines, soft hyphens, ligatures and quote styles don't create false changes
-• Jump between changes with ⌘] and ⌘[
-• Export a redline PDF with a cover page (file names, SHA-256 fingerprints, date and counts), the marked-up text and a numbered list of changes
+• Drop both drafts at once: the older file becomes the original
+• Jump between changes with ⌘] and ⌘[, with "Change 3 of 12" in the status line
+• Copy a numbered change list as plain text (⇧⌘C) for email or chat
+• Export a redline PDF with a cover page (file names, SHA-256 fingerprints, date and counts), the marked-up text and a numbered list of changes. Before exporting, Redline checks that both files are still the ones it compared
 
 Everything runs on your Mac: no account, no upload, no network access.
 
@@ -32,8 +34,15 @@ Redline compares text. It does not compare formatting, images, tables as tables,
 ## Keywords (≤100)
 compare,diff,redline,contract,pdf,word,docx,changes,lawyer,legal,blackline,versions,review
 
+## What's New (1.0.1)
+• Drop both drafts at once, or choose them together with File › Choose Both Versions… (⌥⌘O).
+• Compare › Copy Change List (⇧⌘C) copies the numbered changes as plain text.
+• The status line shows which change you're on, and VoiceOver announces each change as you step through.
+• With Reduce Motion on, jumping to a change no longer animates.
+• Export checks that both files are unchanged since you compared them.
+
 ## Review notes
-No sign-in. Drop any two text documents (or two PDFs) on the Original and Revised slots; the changes appear at once. Then choose Export Redline PDF…
+No sign-in, no network. Create two short text files (for example "The fee is 10. Payment within thirty days." and "The fee is 12. Payment within forty-five days."), drag both onto the window at once (or File › Choose Both Versions…), then Compare (⌘R). Step with ⌘] / ⌘[, choose Compare › Copy Change List, then Export Redline PDF… (⌘E).
 
 ## Screenshots
 `screenshots/1.png` (1440×900): the real window with synthetic data, made with the Debug snapshot hook and `scripts/compose_screenshot.swift`.

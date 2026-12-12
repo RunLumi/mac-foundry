@@ -334,6 +334,12 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Validation: `git diff --check` passed for this evidence update; no tests run; no app source or submissions changed.
 - Next action: obtain authentic physical-Mac recordings for the five apps or a working authorized capture path; review the drafts with the owner; then request action-time confirmation before transmitting the five replies and saving Notes. Do not resubmit while release gates remain unknown.
 
+### 2026-12-12 23:39 +07:00 — mac-improve / Redline 1.0.1 improvements
+- Agent: Claude (scheduled mac-improve cycle). Branch `feat/mac-improve-Redline-20261212-2339`.
+- Shipped: two-file drop and Choose Both Versions…, Copy Change List, change position + VoiceOver announcements + Reduce Motion, export source re-hash guard, listing copy. Log: [docs/mac-improve-runs/20261212-2339-Redline.md](../mac-improve-runs/20261212-2339-Redline.md).
+- Validation: `swift test` exit 0 (111 passed); Redline unit tests 71/71; Release build succeeded. UI walkthrough, manual accessibility, device QA and independent review not run.
+- Next action: merge after CI; build 1.0.1 (3) for App Review with release type MANUAL.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome
