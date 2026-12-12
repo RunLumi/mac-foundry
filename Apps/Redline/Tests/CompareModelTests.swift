@@ -92,6 +92,31 @@ final class CompareModelTests: RedlineTestCase {
         XCTAssertTrue(model.canCompare)
     }
 
+    /// SwiftUI's fileImporter sets `isPresented` to false — clearing `importing` through the
+    /// binding — before it delivers the chosen file. The choice must still fill its slot.
+    func testFinishImportSurvivesThePanelClearingTheRequestFirst() {
+        let model = CompareModel()
+        let url = URL(fileURLWithPath: "/x/revised.docx")
+        model.importing = .revised
+        model.importing = nil
+        model.finishImport(.success(url))
+        XCTAssertEqual(model.revised, url)
+        XCTAssertNil(model.original)
+        model.finishImport(.success(URL(fileURLWithPath: "/x/other.txt")))
+        XCTAssertEqual(model.revised, url, "a delivered result is consumed once")
+    }
+
+    func testFinishImportFailureShowsTheMessageAndNothingRequestedIsIgnored() {
+        let model = CompareModel()
+        model.finishImport(.success(URL(fileURLWithPath: "/x/a.txt")))
+        XCTAssertNil(model.original)
+        model.importing = .original
+        model.importing = nil
+        model.finishImport(.failure(CocoaError(.fileReadNoPermission)))
+        XCTAssertFalse(model.slotMessage?.isEmpty ?? true)
+        XCTAssertNil(model.original)
+    }
+
     func testClearEmptiesOneSlot() {
         let model = CompareModel()
         model.place(URL(fileURLWithPath: "/x/a.txt"), in: .original)
@@ -318,10 +343,11 @@ final class CompareModelTests: RedlineTestCase {
 
     func testExportNameJoinsBaseNames() {
         let model = CompareModel()
-        XCTAssertEqual(model.exportName, "Redline – ")
+        XCTAssertEqual(model.exportName, "Redline – .pdf")
         model.place(URL(fileURLWithPath: "/x/Contract v1.docx"), in: .original)
-        XCTAssertEqual(model.exportName, "Redline – Contract v1")
+        XCTAssertEqual(model.exportName, "Redline – Contract v1.pdf")
         model.place(URL(fileURLWithPath: "/x/Contract v2.pdf"), in: .revised)
-        XCTAssertEqual(model.exportName, "Redline – Contract v1 vs Contract v2")
+        XCTAssertEqual(model.exportName, "Redline – Contract v1 vs Contract v2.pdf",
+                       "the save panel keeps a name without an extension as-is")
     }
 }

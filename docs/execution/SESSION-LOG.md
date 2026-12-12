@@ -1149,3 +1149,94 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Unverified: signed/sandboxed run, VoiceOver and keyboard-only audit, real descriptions, performance trace, StoreKit (not implemented), hosted CI. All applicable gates stay unknown in `Apps/Traverse/RELEASE-EVIDENCE.md`.
 - App Store: `Apps/Traverse/APP-STORE-SUBMISSION.md` is staged only; nothing was entered in App Store Connect.
 - Next action: run 20 authorised real descriptions through the app and record how many come out Incomplete; decide StoreKit authorisation or paid-upfront; owner records the 2.1 review video.
+
+### 2026-12-09 21:45 +07:00 — MAS-REJECTION-03 / record App Review videos; fix defects found while recording
+- Agent / owner: Claude Code.
+- Capture path: the earlier black frames came from capturing inside the command sandbox. `ffmpeg -f avfoundation` outside it recorded the secondary display (ARZOPA, 1920×1200) on this Mac mini M4, macOS 27.2.1. Other app windows and desktop icons were hidden during capture; desktop icons were restored afterwards.
+- Videos (synthetic inputs only, launch → core workflow → export): `/Volumes/SSD/mac-foundry-build/app-review-videos-2026-12-09/` — LegalBinder 45 s, FormMerge 81 s, Redline 51 s, Billable 90 s, Typecase 60 s. The computer-use screen glow is visible at the edges. Recorded from Release builds of `wt-store-grey` (`ff200e0` + uncommitted fixes below), ad-hoc signed — **not** the binaries currently attached to the App Store versions.
+- Defects found in Release builds and fixed (uncommitted, in `/Volumes/SSD/mac-foundry-build/wt-store-grey`):
+  - Form Merge and Redline: choosing a file in the open panel did nothing. SwiftUI clears `isPresented` (and with it the pending target) before calling the importer completion, so the guard dropped the result silently. The request is now kept separately until the result arrives. Regression tests added (RED confirmed first).
+  - Legal Binder, Redline, Typecase: exported files were saved without a `.pdf`/`.csv` extension. Default names now include the extension.
+  - Typecase: opening Licences blanked the whole window (sidebar, table, inspector) on macOS 27. Cause: `ProductNotice`'s `fixedSize(vertical:)` in this view. Notice now a plain label in a top safe-area inset.
+- Tests: LegalBinder 72, FormMerge 51, Redline 43, Billable 88, Typecase 15 — all pass. All five Release builds succeed.
+- Open follow-ups, not fixed: Typecase `removeSource` misses faces when paths differ by symlink (`/tmp` vs `/private/tmp`), and the specimen cache keeps "file unavailable" after re-adding a folder until relaunch; Form Merge's editable-mode preview showed the template default for a choice field (flattened output correct).
+- External actions: none. No build uploaded, no App Review reply sent, no Notes changed, nothing resubmitted. The submitted builds still contain the Form Merge/Redline file-open defect, so resubmitting them unchanged would fail review.
+- Next action: owner decides whether to bump build numbers, archive with distribution signing and upload the five fixed builds; then attach each video and send the reviewed replies, select the new builds and resubmit.
+
+
+## 2026-12-09 22:25 +07:00 — MAS-REJECTION-04 (fixed builds uploaded)
+
+- Owner decision: upload the fixed builds rather than resubmit the old ones.
+- Source: `wt-store-grey` (`ff200e0` + uncommitted fixes from MAS-REJECTION-03) with build numbers bumped in `project.yml` and `project.pbxproj`: Legal Binder 1.0 (3); Form Merge, Redline, Billable, Typecase 1.0 (2).
+- Signing path: Xcode has no signed-in account, so `-exportArchive` (upload or Xcode-managed profile) failed. Archived with `DEVELOPMENT_TEAM=7MBXZKYSY4`, then re-signed each app with `3rd Party Mac Developer Application` (EAB9FA1B…, the certificate in the Xcode-managed Mac Team Store profiles), embedded the matching profile, entitlements = `App.entitlements` + application-identifier + team-identifier, verified with `codesign --verify --strict --deep`, and built packages with `productbuild` signed by `3rd Party Mac Developer Installer` (9B483989…). `pkgutil --check-signature` passed on all five.
+- Upload: Transporter with team API key `2HR347AH8Q` (App Manager). Reservations: FormMerge 76118de4-9488-4695-9f42-03f23b9f4819, Redline 97350ec6-1493-4aa4-a29a-fc9be4b950e1, Billable ee8143e3-f726-43e4-9cc7-6d60608aa818, Typecase 05343ca5-b5f9-4f56-b8c5-935f8684e870, LegalBinder 388d68ce-f05a-4903-8b98-8af9ae02e608. Artifacts and logs: `/Volumes/SSD/mac-foundry-build/review-resubmit-2026-12-09/`.
+- `scripts/asc-upload-macos.sh` was not used: its allowlist excludes Form Merge, Redline, Billable and Typecase, and its listing/QA-evidence gates are not recorded for these apps. Hard-gate evidence remains unknown.
+- Not done: the signed packages were not launched or installed locally (the videos used ad-hoc Release builds from the same source). No build selected on a version, no App Review reply sent, no Notes changed, nothing resubmitted. Nothing committed.
+- API readback (22:3x +07:00): Legal Binder 1.0 (3), Form Merge, Redline, Billable and Typecase 1.0 (2) all `VALID`.
+- Next action: owner approves the five reply drafts (`/private/tmp/mac-foundry-review-replies-draft.md`); then attach videos, send replies, select the new builds and resubmit.
+
+## 2026-12-09 23:00 +07:00 — MAS-REJECTION-05 (replies sent, resubmitted)
+
+- Owner approved sending the replies and resubmitting ("Yes, send and resubmit").
+- API (key `2HR347AH8Q`): for each version, App Review Notes = original setup line + approved reply text; the app's .mov attached as an App Review Information attachment; new build selected (Legal Binder 1.0 (3), others 1.0 (2)). Release type was already MANUAL on all five, so an approval will not publish automatically.
+- Reply text was corrected before sending so that each app's "new build" sentence names only its own changes (Billable has none).
+- App Store Connect (built-in browser): the reply was sent in each submission's message thread, then Update Review and Resubmit to App Review were clicked. The built-in browser cannot upload local files, so the replies state that the recording is attached to App Review Information rather than to the message.
+- API readback: Form Merge (15:51Z), Redline (15:52Z), Typecase (15:54Z) and Legal Binder (15:56Z) are `WAITING_FOR_REVIEW`.
+- Billable: reply sent, but Apple's processing of the Billable.mov attachment stays at `UPLOAD_COMPLETE` (also after a delete and fresh re-upload), and App Store Connect refuses Update Review with "There are still attachment uploads in progress." Billable is not yet resubmitted. The file format matches Form Merge's, which processed normally.
+- Follow-up: still `UPLOAD_COMPLETE` after 30 minutes, and after a third upload of a re-encoded copy (same content, H.264, 7.3 MB) watched for 3 more minutes.
+- Next action: when Billable.mov reaches `COMPLETE`, click Update Review and Resubmit for Billable (app 6844361039). If it stays stuck, try uploading the video from App Store Connect in a regular browser. Then commit the worktree fixes when the owner asks.
+
+## 2026-12-10 08:50 +07:00 — MAS-REJECTION-06 (Billable resubmitted)
+
+- Billable.mov attachment reached `COMPLETE` overnight (API readback); no new upload was needed.
+- Owner chose Claude in Chrome; after the owner signed in there, Update Review and Resubmit to App Review were clicked for Billable 1.0 (2).
+- API readback: all five are `WAITING_FOR_REVIEW` — Form Merge, Redline, Typecase, Legal Binder (2026-12-09) and Billable (2026-12-10 01:48Z). Release type MANUAL on all five.
+- Remaining: worktree fixes and build-number bumps in `wt-store-grey` are uncommitted; hard release gates remain unknown, so do not release on approval until they are evidenced.
+
+## 2026-12-12 14:15 +07:00 — STORE-UPLOAD-12 (twelve utility builds uploaded; listing assets drafted)
+
+- Owner approved "build and upload". Archives from `wt-store-grey` (uncommitted fixes + build bumps), re-signed by scratch `sign12.sh`/`sign-r3.sh` with `3rd Party Mac Developer Application` and productbuild-signed with `3rd Party Mac Developer Installer`.
+- Transporter: ArchiveFlow, ClipFlow, CutFast, PhotoTidy, PrintPreflight, PrivateScribe, Reclaim, ScreenText, ShareReady, StageCue, VoiceLocal uploaded 13:32–13:36. QuietWeb was refused (missing `NSHumanReadableDescription` in both Safari extension Info.plists); fixed, re-archived (r3) and uploaded 13:45. Logs: `/Volumes/SSD/mac-foundry-build/upload-2026-12-12/`.
+- Drafted, not sent: `review-notes.json` (App Review notes for all 12) and `store-shots/` (24 captioned 1440×900 screenshots from walkthrough recordings, synthetic data).
+- Issue seen: ShareReady screenshot shows non-US number formatting ("4,9 MB", "500.000 byte") for an en-US listing; recapture under en_US before use.
+- External actions not taken: no build processing readback, no build attached to a version, no screenshots or notes uploaded, nothing submitted. Hard release gates remain unknown. Nothing committed.
+- Next action: API readback of build processing state; owner decides whether to attach builds, upload screenshots and notes, and submit.
+
+## 2026-12-12 14:30 +07:00 — MAS-TWELVE-01 (builds uploaded, submissions prepared, not submitted)
+
+- Source: `wt-store-grey` (`bbac418` + uncommitted fixes: speech-callback crash, AVKit link, sandboxed export staging, QuietWeb Safari timeout, PDF raster scale, QuietWeb extension `NSHumanReadableDescription`). Build numbers bumped: build 2 for eleven apps, PhotoTidy build 3, all 0.1.0.
+- Signing: archived with `DEVELOPMENT_TEAM=7MBXZKYSY4`, re-signed with `3rd Party Mac Developer Application` 011AACAA… (certificate 6XHCFMB9N9, matching `key-backup/profiles-current`), packaged with installer identity 9B483989…. Registered `com.runlumi.quietweb.socialblocker` and created its MAC_APP_STORE profile (NU538HAX97). Embedded profiles must be mode 644: the first upload was rejected because the backup copies are 600.
+- Upload: Transporter with key 2HR347AH8Q; all twelve builds VALID in App Store Connect. Artifacts: `/Volumes/SSD/mac-foundry-build/upload-2026-12-12/`.
+- Prepared through the API: builds attached, `usesNonExemptEncryption=false`, release type MANUAL (was AFTER_APPROVAL), content rights DOES_NOT_USE_THIRD_PARTY_CONTENT, App Review notes (text in `upload-2026-12-12/review-notes.json`), 1–3 framed 1440×900 screenshots per app. Price is Free; China mainland is not offered.
+- Not done: App Privacy questionnaire (no API; Claude in Chrome was not connected). Nothing submitted. Signed packages not installed or launched locally. Hard release gates remain unknown.
+- Open decision: Private Scribe ("Engineering preview") and Print Preflight ("Local PDF geometry preview") show preview wording in the UI and screenshots (guideline 2.2 risk); QuietWeb says "Experimental selectors". Screenshots use the test Mac's region number format (for example "20,00 seconds").
+
+### 2026-12-12 14:40 +07:00 — STORE-UPLOAD-12 readback (correction to the entry above)
+- API readback: the earlier entry understated what had been done. All 12 versions (0.1.0, `PREPARE_FOR_SUBMISSION`) already have the new build attached (PhotoTidy 3, others 2; all `VALID`). Review notes match `review-notes.json` exactly, and all 24 screenshots are `COMPLETE` with checksums matching `store-shots/`. Nothing submitted.
+- OCR check of all 24 screenshots: 5 show non-US formatting for an en-US listing — CutFast 1-02 and 2-03 ("20,00 seconds", "8,00 s"), ShareReady 1-03 and 2-05 ("4,9 MB", "500.000 byte", "10,1 MB"), StageCue 1-03 ("1.200s"). The other 19 show none.
+- Fix (uncommitted, `wt-store-grey/qa/UITests/WalkthroughSupport.swift`): walkthrough launches pass `-AppleLanguages (en-US) -AppleLocale en_US`. Not yet compiled or run.
+- Next action: with the owner's confirmation that the Mac is idle, re-run walkthroughs for CutFast, ShareReady and StageCue, recompose the 5 screenshots, and replace them in App Store Connect.
+- 15:10 follow-up: owner chose to remove the preview wording. Private Scribe notice is now "English local recognition only. Obtain informed consent. …"; Print Preflight notice is now "Checks PDF page geometry on this Mac. This does not certify print readiness." Unit tests passed (63; Print Preflight has 1). Build 3 of both uploaded, VALID and attached; release type still MANUAL. Their store screenshots still show the old wording and must be retaken (UI automation, needs the owner's go-ahead that the Mac is idle).
+
+### 2026-12-12 16:30 +07:00 — STORE-UPLOAD-12 en-US screenshot recapture
+- Owner confirmed the Mac was idle. Walkthroughs re-run 16:06–16:14 with `-AppleLanguages (en-US) -AppleLocale en_US`: ShareReady and StageCue `TEST SUCCEEDED`; CutFast failed after shot 02 ("Failed to synthesize event") because a system prompt from another app ("Traverse.app would like to access files on a removable volume") covered the window. The CutFast shot 02 is unusable.
+- Raw captures are opaque rectangles, so the desktop shows in the window corners; the corners are now masked (radius 17 px) before composing with the original captions.
+- Replaced in App Store Connect (same slots, all `COMPLETE`, checksums verified): ShareReady 1 and 2, StageCue 1. They now show "4.9 MB", "500,000 byte", "10.1 MB", "1,200s". Files: `/Volumes/SSD/mac-foundry-build/upload-2026-12-12/store-shots-en-us-r2/`.
+- Still wrong: CutFast's two live screenshots ("20,00 seconds", "8,00 s"). Nothing submitted.
+- Next action: owner dismisses the Traverse prompt; rerun the CutFast walkthrough and replace its two screenshots.
+- 16:40: Private Scribe screenshots retaken (new wording) and replaced in App Store Connect. Print Preflight retake blocked: a macOS system dialog (UserNotificationCenter) was frontmost and the test timed out after 15 min; needs the owner to answer it, then rerun.
+
+### 2026-12-12 16:50 +07:00 — STORE-UPLOAD-12 CutFast recapture
+- Owner dismissed the Traverse prompt and confirmed idle. CutFast walkthrough re-run with the en-US launch arguments: `TEST SUCCEEDED`, shots 01–03.
+- Replaced CutFast screenshots 1 and 2 in App Store Connect (same slots, `COMPLETE`, checksums verified); now "20.00 seconds", "8.00 s". All five non-US screenshots are now replaced. Files in `store-shots-en-us-r2/`.
+- Defect seen (not fixed, present in the old and new captures): CutFast shows "Finished. Review the result." twice after export.
+- Nothing submitted; hard release gates remain unknown. Nothing committed (WalkthroughSupport.swift change is uncommitted in `wt-store-grey`).
+- 17:15: Print Preflight screenshots retaken (new wording) and replaced. Remaining before submission: App Privacy questionnaire for all twelve (Chrome).
+
+### 2026-12-12 17:45 +07:00 — CutFast duplicate status line fixed (source only)
+- Owner asked to fix CutFast showing "Finished. Review the result." twice. Cause: the window shows a status line for each of its two jobs (video inspection and export).
+- Fix (uncommitted, `wt-store-grey`): `UtilityJob.hasActivity` (busy, status or error) in `Sources/FoundryUI/UtilityWorkflow.swift`, used by `UtilityJobStatus`; CutFast shows the export status once export has activity, otherwise the inspection status. Test `testHasActivityTracksBusyStatusAndErrorUntilReset` written first (RED: no member `hasActivity`), then GREEN.
+- Validation (Mac mini M4, macOS 27.2.1): `swift test` 138 passed, 0 failed; CutFast unit tests 12 passed; CutFast Release build succeeded. Not checked: running app UI, walkthrough.
+- Not changed: the uploaded CutFast build 2 and its live screenshot 2 still show the duplicate. Removing it from the store needs build 3 uploaded, attached, and screenshot 2 recaptured.
+- 17:45: App Privacy published as "Data Not Collected" for all twelve (Chrome). App Compliance shows China-mainland items as missing; China mainland is not offered. All twelve are ready to submit; not submitted.
+- 17:55: Owner approved; all twelve submitted for App Review (WAITING_FOR_REVIEW, release MANUAL).

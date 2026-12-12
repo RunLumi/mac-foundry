@@ -354,13 +354,10 @@ enum VideoTrim {
               sourceAudioTracks.isEmpty || !outputAudioTracks.isEmpty else {
             throw UtilityError.invalid("Export did not retain the required tracks or pass basic video readback. No destination published.")
         }
-        // Stage in the chosen destination directory, then publish without replacing another file.
-        // Signed sandbox access to the staging location must be verified before release.
-        let stage = destination.deletingLastPathComponent().appendingPathComponent(".cutfast-\(UUID().uuidString)." + format.ext)
-        defer { try? FileManager.default.removeItem(at: stage) }
-        try FileManager.default.copyItem(at: temp, to: stage)
         try Task.checkCancellation()
-        try FileManager.default.moveItem(at: stage, to: destination)
+        // The Save panel grants the chosen file only, not its folder: a sibling stage fails in the sandbox.
+        // LocalFiles stages in the system's replacement folder and never replaces an existing file.
+        try LocalFiles.exportNew(copying: temp, to: destination)
         return TrimResult(destination: destination, duration: actual, requested: end - start)
     }
 }
@@ -459,8 +456,8 @@ struct TrimDesk: View {
                 }
                 Spacer()
             } else { WorkspaceEmptyState("Choose a local video", systemImage: "film", detail: "Set start and end times; save a separate clip.") }
-            UtilityJobStatus(inspection)
-            UtilityJobStatus(export)
+            // One status line: the export's once it has started, otherwise the video inspection's.
+            if export.hasActivity { UtilityJobStatus(export) } else { UtilityJobStatus(inspection) }
         }.foundryWorkspace().onChange(of: inspection.result?.duration) { _, duration in
             if let duration, let source { start = 0; end = duration; openPreview(source) }
         }

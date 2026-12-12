@@ -266,7 +266,7 @@ struct ScribeWorkspace: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             WorkspaceTitle("Private Scribe", subtitle: "Listening desk · local recognition")
-            ProductNotice("Engineering preview. English local recognition only. Obtain informed consent. Drafts are not medical advice or final records.")
+            ProductNotice("English local recognition only. Obtain informed consent. Drafts are not medical advice or final records.")
             Toggle("I have permission from all participants to record or process this audio.", isOn: $model.consent)
                 .disabled(model.busy)
             Text("App-created audio stays in local app storage until deleted. Closing the window keeps this session. After quitting, a pending recording can be recovered; transcript and draft text are not saved. Imported audio is never deleted.")

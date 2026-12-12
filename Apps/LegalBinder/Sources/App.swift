@@ -71,7 +71,7 @@ struct CaseDesk: View {
             model.importFinished(result)
         }
         .fileExporter(isPresented: $model.exporting, document: model.output, contentType: .pdf,
-                      defaultFilename: "\(model.prefix) Exhibit Binder - UNREDACTED") { result in
+                      defaultFilename: "\(model.prefix) Exhibit Binder - UNREDACTED.pdf") { result in
             model.exportFinished(result)
         }
         .alert("Legal Binder", isPresented: $model.errorShown) {

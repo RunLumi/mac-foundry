@@ -1,0 +1,58 @@
+import XCTest
+
+/// Demo walkthrough for App Review and the store screenshots: the container app's own screens only. It checks
+/// Safari's reported state for the YouTube rule pack, switches to the Social shortcuts pack and asks Safari to
+/// reload its rules. It never drives Safari or System Settings, so the reported state depends on the Mac it
+/// runs on; enabling the extensions in Safari and showing a filtered page must be recorded by a person.
+/// No file fixtures are needed.
+final class WalkthroughTests: XCTestCase {
+    override func setUp() { Walkthrough.currentTest = self }
+    @MainActor func testWalkthrough() throws {
+        let app = Walkthrough.launch()
+        Walkthrough.expect(app, "Make room for attention")
+        Walkthrough.expect(app, "Home recommendations")
+        waitForStatus(app, Self.checkMessages)
+        Walkthrough.shot(self, app, "01-youtube-pack")
+
+        Walkthrough.click(app.buttons["Check status"].firstMatch)
+        waitForStatus(app, Self.checkMessages)
+        Walkthrough.expect(app, "Open Safari → Settings → Extensions")
+        Walkthrough.shot(self, app, "02-enable-instructions")
+
+        Walkthrough.click(app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == 'Social shortcuts'")).firstMatch)
+        Walkthrough.expect(app, "Reddit Popular and All links")
+        waitForStatus(app, Self.checkMessages)
+        Walkthrough.shot(self, app, "03-social-pack")
+
+        Walkthrough.click(app.buttons["Reload rules"].firstMatch)
+        waitForStatus(app, Self.reloadMessages)
+        Walkthrough.shot(self, app, "04-reload")
+    }
+
+    /// Status lines `QuietDesk.check()` can show, success or a plain-language Safari error.
+    private static let checkMessages = ["Safari reported the extension state"] + errorMessages
+    /// Status lines `QuietDesk.reload()` can show.
+    private static let reloadMessages = ["Safari accepted the reload request"] + errorMessages
+    private static let errorMessages = [
+        "Safari did not answer in time",
+        "Safari has not registered this rule pack yet",
+        "Safari could not read this rule pack's rules",
+        "Safari stopped loading the rules",
+        "Safari did not report the rule pack's state"
+    ]
+
+    /// Waits for any of the status lines, then for the Check status button to be enabled again (not busy).
+    @MainActor private func waitForStatus(_ app: XCUIApplication, _ messages: [String], timeout: TimeInterval = 30) {
+        let predicates = messages.map {
+            NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", $0, $0)
+        }
+        let match = app.descendants(matching: .any)
+            .matching(NSCompoundPredicate(orPredicateWithSubpredicates: predicates)).firstMatch
+        XCTAssertTrue(match.waitForExistence(timeout: timeout), "No Safari status message appeared")
+        let idle = NSPredicate(format: "isEnabled == true")
+        expectation(for: idle, evaluatedWith: app.buttons["Check status"].firstMatch)
+        waitForExpectations(timeout: timeout)
+        sleep(1)
+    }
+}

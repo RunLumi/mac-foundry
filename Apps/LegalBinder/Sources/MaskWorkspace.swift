@@ -77,7 +77,7 @@ struct MaskWorkspace: View {
         .fileImporter(isPresented: $importing, allowedContentTypes: [.pdf]) { result in
             model.importFinished(result)
         }
-        .fileExporter(isPresented: $model.exporting, document: model.output, contentType: .pdf, defaultFilename: "Masked-REVIEW-REQUIRED") { result in
+        .fileExporter(isPresented: $model.exporting, document: model.output, contentType: .pdf, defaultFilename: "Masked-REVIEW-REQUIRED.pdf") { result in
             model.exportFinished(result)
         }
         .alert("Visual masking", isPresented: $model.errorShown) {

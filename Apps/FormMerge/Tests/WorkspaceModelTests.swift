@@ -388,6 +388,23 @@ final class WorkspaceModelTests: XCTestCase {
         XCTAssertEqual(model.folder, directory)
     }
 
+    /// SwiftUI's fileImporter sets `isPresented` to false — clearing `pendingImport` through the
+    /// binding — before it delivers the chosen file. The choice must still reach its target.
+    func testFinishImportSurvivesThePanelClearingThePendingTargetFirst() async throws {
+        let model = WorkspaceModel()
+        model.pendingImport = .csv
+        model.pendingImport = nil
+        model.finishImport(.success(try Fixtures.csvFile(in: directory)))
+        await waitUntil("csv") { model.table != nil }
+        XCTAssertEqual(model.csvName, "people.csv")
+        model.pendingImport = .folder
+        model.pendingImport = nil
+        model.finishImport(.success(directory))
+        XCTAssertEqual(model.folder, directory)
+        model.finishImport(.success(directory.appendingPathComponent("again")))
+        XCTAssertEqual(model.folder, directory, "a delivered result is consumed once")
+    }
+
     func testFinishImportFailureShowsTheErrorAndClearsThePendingTarget() {
         let model = WorkspaceModel()
         model.pendingImport = .template
