@@ -46,6 +46,20 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Traverse.app/Contents/MacOS/Traverse"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  TraverseUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+    dependencies:
+      - target: Traverse
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.traverse.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: Traverse
 schemes:
   Traverse:
     build:
@@ -54,3 +68,4 @@ schemes:
     test:
       targets:
         - TraverseTests
+        - TraverseUITests

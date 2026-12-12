@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import FoundryUI
 import UniformTypeIdentifiers
 
 /// One description window: the deed on the left, the plat and its verdict on the right.
@@ -20,6 +21,7 @@ struct Workspace: View {
         }
         .frame(minWidth: 860, minHeight: 540)
         .toolbar { toolbar }
+        .foundryDebugHooks()
         .focusedSceneValue(\.traverseActions, actions)
         .onAppear {
             session.update(text: document.text, threshold: document.threshold)
@@ -92,7 +94,9 @@ struct Workspace: View {
                 .fixedSize(horizontal: false, vertical: true)
             HStack {
                 Button("Import Description…") { chooseImport() }
+                    .accessibilityIdentifier("import-description")
                 Button("Try the Sample") { editor.replaceAll(with: SampleDescription.text, actionName: "Insert Sample") }
+                    .accessibilityIdentifier("insert-sample")
             }
         }
         .padding(18)
@@ -110,9 +114,11 @@ struct Workspace: View {
             }
             Divider()
             PlatView(check: session.check, session: session)
+                .accessibilityIdentifier("plat")
             Divider()
             ClosureStamp(check: session.check, suggestions: session.suggestions, isCurrent: isCurrent,
                          failure: session.failure, apply: apply, select: selectBoundaryCall)
+                .accessibilityIdentifier("closure-stamp")
         }
     }
 
@@ -162,6 +168,7 @@ struct Workspace: View {
     private var actions: TraverseActions {
         var result = TraverseActions()
         result.importDescription = { chooseImport() }
+        result.focusDescription = { [editor] in editor.focus() }
         if session.check?.closure != nil, isCurrent {
             result.exportReport = { exportReport() }
             result.exportCSV = { exportCSV() }

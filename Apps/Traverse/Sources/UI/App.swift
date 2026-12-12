@@ -24,6 +24,7 @@ struct TraverseActions {
     var nextCall: (() -> Void)?
     var previousCall: (() -> Void)?
     var applyBestSuggestion: (() -> Void)?
+    var focusDescription: (() -> Void)?
 }
 
 extension FocusedValues {
@@ -48,6 +49,10 @@ struct TraverseCommands: Commands {
                 .disabled(actions?.exportCSV == nil)
         }
         CommandMenu("Call") {
+            Button("Edit Description") { actions?.focusDescription?() }
+                .keyboardShortcut("d", modifiers: [.command, .option])
+                .disabled(actions?.focusDescription == nil)
+            Divider()
             Button("Next Call") { actions?.nextCall?() }
                 .keyboardShortcut("]", modifiers: .command)
                 .disabled(actions?.nextCall == nil)
