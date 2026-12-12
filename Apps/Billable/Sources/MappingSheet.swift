@@ -15,7 +15,7 @@ struct MappingSheet: View {
                 Text("Map columns · \(pending.fileName)").font(Ledger.heading).foregroundStyle(Ledger.ink)
                 Text(pending.mapping.presetName.map { "Recognized as \($0). Header names are a best-effort guess; check each column." }
                      ?? "No known export format recognized. Check each column.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.foundrySecondary)
                 HStack(alignment: .top, spacing: 20) {
                     roleGrid(pending).frame(width: 330)
                     problems(preview).frame(maxWidth: .infinity)
@@ -61,8 +61,16 @@ struct MappingSheet: View {
                 ForEach(DateOrder.allCases, id: \.self) { Text($0.label).tag(DateOrder?.some($0)) }
             }
             .frame(width: 320)
-            Label(report.summary, systemImage: report.needsChoice || report.isMixed ? "calendar.badge.exclamationmark" : "calendar")
-                .foregroundStyle(report.needsChoice && pending.dateOrder == nil ? .orange : .secondary)
+            // Orange marks the symbol only: orange text is too faint to read on the light sheet.
+            Label {
+                Text(report.summary)
+                    .foregroundStyle(report.needsChoice && pending.dateOrder == nil
+                                     ? AnyShapeStyle(.primary) : AnyShapeStyle(.foundrySecondary))
+            } icon: {
+                Image(systemName: report.needsChoice || report.isMixed ? "calendar.badge.exclamationmark" : "calendar")
+                    .foregroundStyle(report.needsChoice && pending.dateOrder == nil
+                                     ? AnyShapeStyle(.orange) : AnyShapeStyle(.foundrySecondary))
+            }
         }
     }
 
@@ -76,10 +84,10 @@ struct MappingSheet: View {
                 ForEach(result.notices, id: \.self) { Label($0, systemImage: "info.circle").font(.callout) }
                 List(result.issues.prefix(500)) { issue in
                     Label(issue.message, systemImage: issue.severity == .skipped ? "xmark.circle" : "exclamationmark.circle")
-                        .foregroundStyle(issue.severity == .skipped ? .primary : .secondary)
+                        .foregroundStyle(issue.severity == .skipped ? AnyShapeStyle(.primary) : AnyShapeStyle(.foundrySecondary))
                         .font(.callout)
                 }
-                .overlay { if result.issues.isEmpty { Text("Every row was read.").foregroundStyle(.secondary) } }
+                .overlay { if result.issues.isEmpty { Text("Every row was read.").foregroundStyle(.foundrySecondary) } }
                 if result.issues.count > 500 { Text("Showing the first 500 of \(result.issues.count) problems.").font(.caption) }
             }
         }

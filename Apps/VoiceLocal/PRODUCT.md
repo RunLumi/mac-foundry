@@ -4,6 +4,11 @@ Founder-requested price: **US$29.99 one-time paid download**, all models include
 
 Target job: professionals, students and interviewers turn audio they have permission to process into editable text/SRT on a Mac, without an internet connection. This is a demo exception requested by founder; production gate and no-release authorization remain. Do not claim validated paid demand.
 
+Packaging: one app, free tier plus in-app Pro unlock, not separate Free and Pro apps. See [pricing model](../../docs/PRICING-MODEL.md). **Unresolved:** the founder-requested $29.99 paid download above conflicts with this packaging rule; decide one before any store change.
+
+## Buyer and job
+Turn an imported audio recording of up to two hours into an editable transcript using on-device speech recognition. Target ordinary Mac users with a high-intent need. Validate willingness to pay against built-in/free substitutes before broadening scope.
+
 ## Proposed implementation (unverified)
 Replace locale-dependent Apple Speech service with whisper.cpp 1.8.3 linked binary XCFramework. Bundle multilingual Tiny, Base, Small quantized weights; Auto chooses Base below 11 GiB RAM, Small above. Tiny remains available for speed, Turbo optional at 15 GiB+. Thresholds are conservative hypotheses, not benchmarks. Model weights pinned to immutable upstream revision and SHA-256, verified before activation. Explicit HTTPS download of model weights only; removal and cancellation, previous selection retained on failure. No audio upload. Existing import, consent, source fingerprint, chunk boundaries, bounded temporary audio, playback, pause/resume, review and export behavior retained. Whisper produces segment timestamps, not word-level alignment. Current input limits 512 MiB / 2 hours; playback 64 MiB; no microphone recording or persistent transcripts yet. Silence and hallucination need testing.
 

@@ -1,5 +1,6 @@
 import FoundryCore
 import SwiftUI
+import FoundryUI
 import FoundryInvoice
 
 /// Left column: clients with their unbilled hours and amount at the current invoice settings, before discount and tax.
@@ -17,7 +18,7 @@ struct ClientColumn: View {
                     Text("Unbilled").font(Ledger.columnLabel)
                 } footer: {
                     Text("\(model.sourceName) · \(counted(imported.entries.count, "entry", "entries")). Amounts use the current invoice settings, before discount and tax.")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(.foundrySecondary)
                 }
             }
             if !model.store.ledger.isEmpty {
@@ -33,7 +34,7 @@ struct ClientColumn: View {
         }
         .overlay {
             if model.imported == nil && model.store.ledger.isEmpty {
-                Text("No clients yet").foregroundStyle(.secondary)
+                Text("No clients yet").foregroundStyle(.foundrySecondary)
             }
         }
     }
@@ -51,10 +52,10 @@ private struct ClientRow: View {
                 Spacer()
                 Text(currency.format(client.unbilledAmount)).font(Ledger.smallFigure)
             }
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.foundrySecondary)
             if client.billedEntries > 0 {
                 Label("\(client.billedEntries) already billed", systemImage: "checkmark.seal")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(.foundrySecondary)
             }
         }
         .padding(.vertical, 2)
@@ -70,7 +71,7 @@ private struct IssuedRow: View {
         VStack(alignment: .leading, spacing: 1) {
             Text(issued.number).font(Ledger.smallFigure)
             Text("\(issued.client) · \(DecimalMath.plain(issued.total)) \(issued.currencyCode) · \(issued.issueDate.iso)")
-                .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                .font(.caption).foregroundStyle(.foundrySecondary).lineLimit(1)
         }
         .accessibilityElement(children: .combine)
     }

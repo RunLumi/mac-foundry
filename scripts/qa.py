@@ -399,6 +399,13 @@ def main():
             return 0
         record = read_json(args.evidence)
         result = evaluate(spec, record, args.commit, fingerprint)
+        # Existing QA engine remains separate; commercial CLI checks discovery as well.
+        if isinstance(record, dict) and record.get("synthetic_demo") is False and record.get("app") in spec["apps"] and spec["apps"][record["app"]]["commercial"]:
+            from discovery import check as check_discovery
+            discovery_errors, _ = check_discovery(ROOT, release=record["app"])
+            if discovery_errors:
+                result["errors"].extend("Discovery: " + e for e in discovery_errors)
+                result["ready"] = False
         if args.command == "report":
             fresh_output(args.out, render(record, result))
         print(json.dumps(result, indent=2, ensure_ascii=False))

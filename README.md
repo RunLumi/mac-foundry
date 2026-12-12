@@ -25,6 +25,10 @@ The five shortlisted niches each have a working, tested demo build. None is rele
 
 Each app's `RELEASE-EVIDENCE.md` records exactly what was tested and what was not.
 
+## Organic distribution
+
+[The Long Tail of Professional Workflows](strategy/OFFLINE-DISCOVERY.md) makes search intent, local-first reliability, SEO, GEO and Mac ASO product requirements. [Discovery registry](strategy/discovery/portfolio.json) is a research inventory, not new launch scope. Run `python3 scripts/discovery.py`; before a commercial release also run `python3 scripts/discovery.py --release <App>`. The strategy's paid production gate still applies.
+
 ## Quick start
 
 Requirements: Apple Silicon Mac (Intel support is per product), latest stable Xcode compatible with your Mac, Python 3, and XcodeGen (`brew install xcodegen`). The compatibility baseline is macOS 15 and Swift 6 language mode, not a claim about the latest SDK version.
@@ -55,7 +59,7 @@ No shared backend, account, telemetry, network entitlement or customer document 
 
 Read the [Mac Foundry design standard](DESIGN.md) before designing or changing any app. Each product has its own design contract, signature workflow and release evidence.
 
-See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [distribution](docs/RELEASE.md), and [opportunities](docs/PRODUCTS.md).
+See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [distribution](docs/RELEASE.md), [opportunities](docs/PRODUCTS.md), and [pricing and packaging model](docs/PRICING-MODEL.md).
 
 ## Building Mac apps people love
 

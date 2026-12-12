@@ -1,4 +1,5 @@
 import SwiftUI
+import FoundryUI
 import FoundryCompare
 
 /// The marked-up galley: revised text with deletions struck through in red and insertions
@@ -68,7 +69,7 @@ enum GalleyText {
                 piece.foregroundColor = Desk.ochre
             case .note:
                 piece.font = .system(size: 13, design: .serif).italic()
-                piece.foregroundColor = .secondary
+                piece.foregroundColor = Color(nsColor: FoundrySecondaryStyle.nsColor)
             }
             if let id = segment.changeID, id == selected { piece.backgroundColor = Desk.highlight }
             text += piece

@@ -87,7 +87,7 @@ struct JobTicket: View {
             LabeledContent("Columns", value: table.headers.count.formatted())
         } else {
             Text("Export from Numbers or Excel as CSV (UTF-8). The first row must hold column names.")
-                .font(.callout).foregroundStyle(.secondary)
+                .font(.callout).foregroundStyle(.foundrySecondary)
         }
     }
 
@@ -141,7 +141,7 @@ struct OutputSettings: View {
         } else {
             TextField("Combined file name", text: $model.settings.combinedFileName)
             Text("A combined PDF is always flattened: repeated field names would otherwise share one value on every page.")
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.caption).foregroundStyle(.foundrySecondary)
         }
         Button(model.folder == nil ? "Choose Output Folder…" : "Change Folder…", systemImage: "folder") {
             model.pendingImport = .folder
@@ -151,7 +151,7 @@ struct OutputSettings: View {
                 .help(folder.path)
         }
         Text("Existing files are never replaced; a clash gets “ (2)”. The template is never changed.")
-            .font(.caption).foregroundStyle(.secondary)
+            .font(.caption).foregroundStyle(.foundrySecondary)
     }
 
     @ViewBuilder private var namePreview: some View {

@@ -1,5 +1,6 @@
 import FoundryCore
 import SwiftUI
+import FoundryUI
 import PDFKit
 import FoundryMerge
 
@@ -48,11 +49,11 @@ struct ProofBench: View {
                     .disabled(model.previewRow >= model.rowCount)
                 if let name = model.previewFileName() {
                     Text(name).font(.callout.monospaced()).lineLimit(1).truncationMode(.middle)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.foundrySecondary)
                         .accessibilityLabel("Will be saved as \(name)")
                 }
             } else {
-                Text("Choose a CSV to fill this form row by row.").foregroundStyle(.secondary)
+                Text("Choose a CSV to fill this form row by row.").foregroundStyle(.foundrySecondary)
             }
             Spacer()
             rowState
@@ -75,7 +76,7 @@ struct ProofBench: View {
 
     private var footer: some View {
         HStack {
-            Text(footerText).font(.caption).foregroundStyle(.secondary)
+            Text(footerText).font(.caption).foregroundStyle(.foundrySecondary)
             Spacer()
             if model.rowCount > 0 {
                 Toggle("Include this row", isOn: Binding(

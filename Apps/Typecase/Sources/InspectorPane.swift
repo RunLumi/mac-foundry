@@ -23,15 +23,15 @@ struct InspectorPane: View {
             if let id = licenceID, let licence = model.library.licences.first(where: { $0.id == id }) {
                 LicenceInspector(licence: licence)
             } else {
-                Text("Select a licence record.").foregroundStyle(.secondary)
+                Text("Select a licence record.").foregroundStyle(.foundrySecondary)
             }
         } else if faceIDs.count == 1, let id = faceIDs.first, let face = model.face(id) {
             FaceInspector(face: face)
         } else if faceIDs.count > 1 {
             Text("\(counted(faceIDs.count, "face")) selected").font(.headline)
-            Text("Drag them onto a project drawer, or use Add to Project from the context menu.").foregroundStyle(.secondary)
+            Text("Drag them onto a project drawer, or use Add to Project from the context menu.").foregroundStyle(.foundrySecondary)
         } else {
-            Text("Select a face to inspect it.").foregroundStyle(.secondary)
+            Text("Select a face to inspect it.").foregroundStyle(.foundrySecondary)
         }
     }
 }
@@ -59,7 +59,7 @@ struct FaceInspector: View {
         Divider()
         Text("In projects").font(.headline)
         let projects = model.library.projects.filter { $0.faceIDs.contains(face.id) }
-        if projects.isEmpty { Text("None").foregroundStyle(.secondary) }
+        if projects.isEmpty { Text("None").foregroundStyle(.foundrySecondary) }
         ForEach(projects) { project in
             let verdict = CoverageCheck.verdict(family: face.familyName, client: project.clientName,
                                                 use: project.requiredUse, licences: model.library.licences)
@@ -83,7 +83,7 @@ struct FaceInspector: View {
         Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 4) {
             ForEach(rows, id: \.0) { row in
                 GridRow {
-                    Text(row.0).foregroundStyle(.secondary)
+                    Text(row.0).foregroundStyle(.foundrySecondary)
                     Text(row.1).textSelection(.enabled).lineLimit(2)
                 }
             }
@@ -111,11 +111,11 @@ struct LicenceInspector: View {
             Button("Reveal \((path as NSString).lastPathComponent)") { reveal() }
         }
         if !licence.notes.isEmpty { Text(licence.notes).font(.callout).textSelection(.enabled) }
-        Text("Record-keeping only, not legal advice.").font(.caption).foregroundStyle(.secondary)
+        Text("Record-keeping only, not legal advice.").font(.caption).foregroundStyle(.foundrySecondary)
     }
 
     private func row(_ label: String, _ value: String) -> some View {
-        GridRow { Text(label).foregroundStyle(.secondary); Text(value).textSelection(.enabled) }
+        GridRow { Text(label).foregroundStyle(.foundrySecondary); Text(value).textSelection(.enabled) }
     }
 
     private func reveal() {

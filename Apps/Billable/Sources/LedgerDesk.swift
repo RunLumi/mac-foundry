@@ -77,7 +77,7 @@ struct LedgerDesk: View {
             Text("Drop a CSV from Toggl Track, Clockify, Harvest or Timing here, or choose one. "
                  + "Billable maps the columns, shows every row it cannot read, and turns the hours into an invoice. "
                  + "It does not track time itself.")
-                .multilineTextAlignment(.center).foregroundStyle(.secondary).frame(maxWidth: 460)
+                .multilineTextAlignment(.center).foregroundStyle(.foundrySecondary).frame(maxWidth: 460)
             Button("Choose Time Export…") { model.requestImport = true }
                 .buttonStyle(.borderedProminent).tint(Ledger.ink)
             if model.reading { ProgressView("Reading locally…").controlSize(.small) }
@@ -92,9 +92,9 @@ struct LedgerDesk: View {
             if let problem = model.storeProblem {
                 Label("Ledger not saved: \(problem)", systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
             } else if let message = model.message {
-                Text(message).foregroundStyle(.secondary).lineLimit(1).textSelection(.enabled)
+                Text(message).foregroundStyle(.foundrySecondary).lineLimit(1).textSelection(.enabled)
             } else {
-                Text("Local only: files are read on this Mac; nothing is uploaded.").foregroundStyle(.secondary)
+                Text("Local only: files are read on this Mac; nothing is uploaded.").foregroundStyle(.foundrySecondary)
             }
             Spacer()
             if model.reading {

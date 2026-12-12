@@ -11,6 +11,10 @@ Mac Foundry builds professional Mac tools for the one-person economy. The doctri
 | [validation/](validation/README.md) | Stage C kit (interviews, demo, paid offer, landing brief) and briefs for the first three tests |
 | [decisions/](decisions/) | Decisions that change direction, scope or pricing |
 
+## Long-tail distribution
+
+[Offline discovery standard](OFFLINE-DISCOVERY.md), [app inventory](discovery/portfolio.json), [discovery template](discovery/template.json) and [landing brief](discovery/LANDING-BRIEF.md) add search-led acquisition research without changing ledger scores, paid events or product gates. Run `python3 scripts/discovery.py`; for commercial release use `python3 scripts/discovery.py --release <App>`. Query seeds are hypotheses.
+
 ## Commands
 
 ```sh

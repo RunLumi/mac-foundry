@@ -20,3 +20,4 @@ jobs:
           python-version: '3.12'
       - run: python3 -m unittest discover -s strategy/tests -v
       - run: python3 scripts/strategy.py check
+      - run: python3 scripts/discovery.py
