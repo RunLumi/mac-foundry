@@ -5,7 +5,8 @@ import FoundryCore
 
 @MainActor
 final class ShowLogicTests: XCTestCase {
-    private var temp: URL!
+    // Set in setUp/tearDown, which are nonisolated in older XCTest SDKs; XCTest runs them serially with the test.
+    nonisolated(unsafe) private var temp: URL!
 
     override func setUpWithError() throws {
         temp = FileManager.default.temporaryDirectory.appendingPathComponent("StageCueTests-\(UUID().uuidString)")

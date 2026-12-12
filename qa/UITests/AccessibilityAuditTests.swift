@@ -69,18 +69,22 @@ final class AccessibilityAuditTests: XCTestCase {
     /// layout groups, tables and outlines; SwiftUI menu pickers (they do open with VoiceOver's
     /// VO-Space); slider thumbs; PDF form widgets drawn by PDFView; parent/child bookkeeping.
     static func isFrameworkNoise(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
-        if issue.auditType == .parentChild { return true }
-        guard let element = issue.element else { return false }
-        let type = element.elementType
-        switch issue.auditType {
-        case .sufficientElementDescription:
-            if [.group, .outline, .table, .scrollView, .valueIndicator].contains(type) { return true }
-            // PDFKit form widgets inside a rendered page have fractional frames.
-            return element.frame.origin.x.rounded() != element.frame.origin.x
-        case .action:
-            return type == .popUpButton
-        default:
-            return false
+        // XCUIElement properties are main-actor isolated in some SDKs; the audit handler runs on the main thread.
+        nonisolated(unsafe) let issue = issue
+        return MainActor.assumeIsolated {
+            if issue.auditType == .parentChild { return true }
+            guard let element = issue.element else { return false }
+            let type = element.elementType
+            switch issue.auditType {
+            case .sufficientElementDescription:
+                if [.group, .outline, .table, .scrollView, .valueIndicator].contains(type) { return true }
+                // PDFKit form widgets inside a rendered page have fractional frames.
+                return element.frame.origin.x.rounded() != element.frame.origin.x
+            case .action:
+                return type == .popUpButton
+            default:
+                return false
+            }
         }
     }
 }
