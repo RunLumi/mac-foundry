@@ -81,3 +81,4 @@ Changes: two-file drop / Choose Both Versions… (⌥⌘O); Copy Change List (�
 - Listing: description, What's New and review notes updated to match this build; screenshot carried over from 1.0 (still shows the current window layout; the status line now also shows the change position).
 - Physical-device QA on other Macs and independent review: not run (founder waiver 2026-12-12). UI walkthrough, manual VoiceOver/keyboard: not run.
 - Publication approval: founder's standing authorization of 2026-12-12 for the mac-improve cycle. Release to sale stays with the founder (MANUAL).
+- App Review: submitted 2026-12-13 00:48 +07, submission `7ec37f17-e5c7-4153-bf50-fa06204b9c5c`, state WAITING_FOR_REVIEW.
