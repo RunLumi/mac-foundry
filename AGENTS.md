@@ -11,6 +11,10 @@ Read [strategy/STRATEGY.md](strategy/STRATEGY.md) and [strategy/README.md](strat
 - Agents prepare research, demos and drafts. Only the founder sends offers, quotes a price to a named person, spends ad budget or takes payment.
 - After editing the ledgers, run `python3 scripts/strategy.py ledger --write` and `python3 -m unittest discover -s strategy/tests`.
 
+## Offline-first long-tail SEO / GEO / ASO (2026-12-10)
+
+Read [The Long Tail of Professional Workflows](strategy/OFFLINE-DISCOVERY.md) before scope, naming, marketing or release. Register existing/new projects in strategy/discovery/portfolio.json and create app-owned DISCOVERY.json using the template before new scope. Exact query, market, language, evidence source, competitor gap, buyer outcome and falsifiable test precede code. Distinguish Mac demand from iOS or web proxies. Offline/local claims require actual signed-build tests and documented exceptions; do not imply compliance. Map reviewed local-language metadata, real screenshots and public product facts to the tested workflow. One primary intent owner per market/locale/channel; no duplicate apps or doorway sites. Run python3 scripts/discovery.py and strategy tests; commercial QA also checks the discovery record. Preserve score ≥70, three independent paid commitments, at most one active product, parked lifetime track, one-time Core and all founder approval/security gates. No new spend, outreach, payments, telemetry, store submission or public deployment.
+
 ## Required for every change
 
 These are required, not recommended. A change that skips one is not done and must not be merged; say which one is missing and why.

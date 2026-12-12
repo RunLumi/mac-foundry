@@ -765,6 +765,10 @@ Stop scaling when these conditions fail.
 
 ---
 
+### 10a. Offline-first long-tail organic distribution (2026-12-10 amendment)
+
+Adopt [The Long Tail of Professional Workflows](OFFLINE-DISCOVERY.md) as the detailed ASO/SEO/GEO and local-first discovery standard. Search for exact high-value workflow, input/output, buyer and privacy/reliability constraints; localize by evidenced native demand, not translation count. Public product facts must map to actual native capability and support. Use the existing opportunity/evidence ledgers, paid commitments and one-product production gate. This amendment does not change the parked consumer/lifetime track, pricing, or authorization boundaries.
+
 ## 11. Operating model
 
 ### One founder, not unlimited obligations
