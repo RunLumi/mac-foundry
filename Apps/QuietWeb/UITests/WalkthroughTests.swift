@@ -4,10 +4,11 @@ import XCTest
 /// Safari's reported state for the YouTube rule pack, switches to the Social shortcuts pack and asks Safari to
 /// reload its rules. It never drives Safari or System Settings, so the reported state depends on the Mac it
 /// runs on; enabling the extensions in Safari and showing a filtered page must be recorded by a person.
-/// No file fixtures are needed.
+/// No file fixtures are needed; like the other walkthroughs it runs only when `TEST_RUNNER_FOUNDRY_WALK_FIXTURES` is set.
 final class WalkthroughTests: XCTestCase {
     override func setUp() { Walkthrough.currentTest = self }
     @MainActor func testWalkthrough() throws {
+        guard ProcessInfo.processInfo.environment["FOUNDRY_WALK_FIXTURES"] != nil else { throw XCTSkip("Walkthrough not requested") }
         let app = Walkthrough.launch()
         Walkthrough.expect(app, "Make room for attention")
         Walkthrough.expect(app, "Home recommendations")
