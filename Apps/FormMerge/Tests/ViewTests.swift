@@ -9,7 +9,8 @@ import FoundryMerge
 /// Rendering is checked by drawing the view and confirming it is not blank.
 @MainActor
 final class ViewTests: XCTestCase {
-    private var directory: URL!
+    // Set in setUp/tearDown, which are nonisolated in older XCTest SDKs; XCTest runs them serially with the test.
+    nonisolated(unsafe) private var directory: URL!
 
     override func setUpWithError() throws { directory = try Fixtures.directory() }
     override func tearDownWithError() throws { try? FileManager.default.removeItem(at: directory) }

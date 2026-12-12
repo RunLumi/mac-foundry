@@ -5,7 +5,8 @@ import FoundryCompare
 /// Synthetic documents written to a per-test temp directory; nothing outside it is read.
 @MainActor
 class RedlineTestCase: XCTestCase {
-    var dir: URL!
+    // Set in setUp/tearDown, which are nonisolated in older XCTest SDKs; XCTest runs them serially with the test.
+    nonisolated(unsafe) var dir: URL!
 
     override func setUpWithError() throws {
         dir = FileManager.default.temporaryDirectory.appendingPathComponent("RedlineTests-\(UUID().uuidString)")

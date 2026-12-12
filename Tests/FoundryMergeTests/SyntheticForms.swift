@@ -13,6 +13,8 @@ enum SyntheticForms {
 
     /// Widget rectangles, shared by the fixture and the pixel checks.
     static let memberBox = CGRect(x: 160, y: 560, width: 18, height: 18)
+    /// The inside of the Member box, clear of any border the OS draws around the widget.
+    static let tickArea = memberBox.insetBy(dx: 4, dy: 4)
     static let contactEmail = CGRect(x: 160, y: 470, width: 18, height: 18)
     static let contactPhone = CGRect(x: 260, y: 470, width: 18, height: 18)
 

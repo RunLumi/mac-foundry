@@ -182,11 +182,20 @@ private enum Docs {
 @Test func preflightFlagsAPageBoxOutsideTheMediaBox() async throws {
     let folder = try Docs.folder()
     defer { try? FileManager.default.removeItem(at: folder) }
-    let document = try #require(PDFDocument(data: try Docs.pdf()))
-    let page = try #require(document.page(at: 0))
-    page.setBounds(CGRect(x: 0, y: 0, width: 612, height: 792), for: .mediaBox)
-    page.setBounds(CGRect(x: 5000, y: 5000, width: 10, height: 10), for: .trimBox)
-    let url = try Docs.write(try #require(document.dataRepresentation()), named: "off.pdf", in: folder)
+    // Written with Core Graphics so the out-of-page TrimBox reaches the file on every macOS version
+    // (PDFKit's setBounds/dataRepresentation clamps it on some versions).
+    let data = NSMutableData()
+    var media = CGRect(x: 0, y: 0, width: 612, height: 792)
+    var trim = CGRect(x: 5000, y: 5000, width: 10, height: 10)
+    let consumer = try #require(CGDataConsumer(data: data as CFMutableData))
+    let context = try #require(CGContext(consumer: consumer, mediaBox: &media, nil))
+    context.beginPDFPage([kCGPDFContextMediaBox: Data(bytes: &media, count: MemoryLayout<CGRect>.size),
+                          kCGPDFContextTrimBox: Data(bytes: &trim, count: MemoryLayout<CGRect>.size)] as CFDictionary)
+    context.endPDFPage()
+    context.closePDF()
+    let written = try #require(PDFDocument(data: data as Data)?.page(at: 0)?.pageRef)
+    #expect(PreflightEngine.writtenBox("TrimBox", in: written) == trim, "fixture must carry the out-of-page TrimBox")
+    let url = try Docs.write(data as Data, named: "off.pdf", in: folder)
     let findings = try await PreflightEngine().inspect([url], minimumBleedMM: 0)
     #expect(findings.contains { $0.message == "Invalid effective page-box geometry." && $0.page == 1 })
 }
