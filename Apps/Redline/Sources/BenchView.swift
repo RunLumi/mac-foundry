@@ -109,7 +109,7 @@ struct BusyDesk: View {
         VStack(spacing: 14) {
             ProgressView()
             Text(model.job.busy ? model.job.status : model.exportJob.status)
-                .font(.callout).foregroundStyle(.secondary)
+                .font(.callout).foregroundStyle(.foundrySecondary)
             Button("Cancel", role: .cancel) { model.cancel() }
                 .keyboardShortcut(.cancelAction)
         }
@@ -159,10 +159,10 @@ struct StatusLine: View {
         if let summary = model.result?.summary {
             Text(summary.countsLabel).monospacedDigit()
             Text("+\(summary.wordsAdded) / −\(summary.wordsRemoved) words").monospacedDigit()
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.foundrySecondary)
                 .accessibilityLabel("\(summary.wordsAdded) words added, \(summary.wordsRemoved) words removed")
         } else {
-            Text(model.slotMessage ?? "Not compared yet").foregroundStyle(.secondary)
+            Text(model.slotMessage ?? "Not compared yet").foregroundStyle(.foundrySecondary)
         }
     }
 }

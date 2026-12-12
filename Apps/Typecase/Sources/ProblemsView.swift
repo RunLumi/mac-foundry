@@ -1,4 +1,5 @@
 import SwiftUI
+import FoundryUI
 import FoundryFonts
 
 struct ProblemSnapshot: Sendable {
@@ -50,7 +51,7 @@ struct ProblemsView: View {
             }
             section("Unreadable files", model.library.issues.isEmpty) {
                 ForEach(model.library.issues) { issue in
-                    Label { Text(issue.fileName).fontWeight(.medium); Text(issue.reason).foregroundStyle(.secondary) }
+                    Label { Text(issue.fileName).fontWeight(.medium); Text(issue.reason).foregroundStyle(.foundrySecondary) }
                         icon: { Image(systemName: "xmark.octagon") }
                         .help(issue.filePath)
                 }
@@ -60,7 +61,7 @@ struct ProblemsView: View {
 
     @ViewBuilder private func section<Content: View>(_ title: String, _ empty: Bool, @ViewBuilder content: () -> Content) -> some View {
         Section(title) {
-            if empty { Text("None found.").foregroundStyle(.secondary) } else { content() }
+            if empty { Text("None found.").foregroundStyle(.foundrySecondary) } else { content() }
         }
     }
 
@@ -68,7 +69,7 @@ struct ProblemsView: View {
         Label("\(group.postScriptName) · \(group.faces.count) copies · \(group.distinctFiles == 1 ? "1 distinct file" : "\(group.distinctFiles) distinct files")", systemImage: symbol)
             .fontWeight(.medium)
         ForEach(group.faces) { face in
-            Text(face.filePath).font(.callout).foregroundStyle(.secondary).padding(.leading, 24).tag(face.id)
+            Text(face.filePath).font(.callout).foregroundStyle(.foundrySecondary).padding(.leading, 24).tag(face.id)
         }
     }
 }

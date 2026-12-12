@@ -1,4 +1,5 @@
 import SwiftUI
+import FoundryUI
 import FoundryInvoice
 
 /// Settings (⌘,): profile, rate card and invoice defaults. Edits apply with "Save Settings" after validation.
@@ -19,7 +20,7 @@ struct SettingsView: View {
                 if let problem {
                     Label(problem, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
                 } else if saved {
-                    Label("Saved", systemImage: "checkmark").foregroundStyle(.secondary)
+                    Label("Saved", systemImage: "checkmark").foregroundStyle(.foundrySecondary)
                 }
                 Spacer()
                 Button("Revert") { load() }

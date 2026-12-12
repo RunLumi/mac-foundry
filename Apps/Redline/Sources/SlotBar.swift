@@ -1,4 +1,5 @@
 import SwiftUI
+import FoundryUI
 import AppKit
 import UniformTypeIdentifiers
 import FoundryCompare
@@ -52,10 +53,10 @@ struct SlotSlip: View {
                     .foregroundStyle(Desk.ochre)
                 if let url = model.url(for: slot) {
                     Text(url.lastPathComponent).font(.headline).lineLimit(1).truncationMode(.middle)
-                    Text(format(url)).font(.caption).foregroundStyle(.secondary)
+                    Text(format(url)).font(.caption).foregroundStyle(.foundrySecondary)
                 } else {
-                    Text("Drop a file here").font(.headline).foregroundStyle(.secondary)
-                    Text("PDF, Word, RTF or text").font(.caption).foregroundStyle(.secondary)
+                    Text("Drop a file here").font(.headline).foregroundStyle(.foundrySecondary)
+                    Text("PDF, Word, RTF or text").font(.caption).foregroundStyle(.foundrySecondary)
                 }
             }
             Spacer(minLength: 8)

@@ -1,5 +1,6 @@
 import FoundryCore
 import SwiftUI
+import FoundryUI
 import UniformTypeIdentifiers
 import FoundryDocuments
 
@@ -49,9 +50,9 @@ struct ExhibitNavigator: View {
         HStack {
             Text(model.scanned ? counted(model.totalPages, "page") : "Not scanned").monospacedDigit()
             Spacer()
-            Text("Remove does not delete files").foregroundStyle(.secondary)
+            Text("Remove does not delete files").foregroundStyle(.foundrySecondary)
         }
-        .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 6)
+        .font(.caption).foregroundStyle(.foundrySecondary).padding(.horizontal, 12).padding(.vertical, 6)
         .background(.bar)
     }
 }
@@ -72,7 +73,7 @@ private struct ExhibitRow: View {
                 .accessibilityLabel(label.map { "Exhibit \($0)" } ?? "Position \(index + 1)")
             VStack(alignment: .leading, spacing: 2) {
                 Text(exhibit.name).lineLimit(1).truncationMode(.middle)
-                Text(exhibit.detail(range: range, prefix: prefix)).font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                Text(exhibit.detail(range: range, prefix: prefix)).font(.caption).foregroundStyle(.foundrySecondary).monospacedDigit()
             }
         }
         .padding(.vertical, 2)

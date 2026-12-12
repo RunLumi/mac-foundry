@@ -1,5 +1,6 @@
 import FoundryCore
 import SwiftUI
+import FoundryUI
 import FoundryCompare
 
 /// Numbered margin notes, one per change. Selecting a note scrolls the galley to it;
@@ -13,7 +14,7 @@ struct MarginNotes: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("Margin notes").font(.headline)
                 Spacer()
-                Text("\(result.changes.count)").font(.headline).monospacedDigit().foregroundStyle(.secondary)
+                Text("\(result.changes.count)").font(.headline).monospacedDigit().foregroundStyle(.foundrySecondary)
                     .accessibilityLabel(counted(result.changes.count, "change"))
             }
             .padding(.horizontal, 14).padding(.vertical, 10)
@@ -42,7 +43,7 @@ struct NoteRow: View {
                 .overlay(Circle().strokeBorder(Desk.ochre, lineWidth: 1.2))
             VStack(alignment: .leading, spacing: 3) {
                 Label(change.kind.label, systemImage: symbol).font(.callout.weight(.semibold))
-                Text(change.locationLabel).font(.caption).foregroundStyle(.secondary)
+                Text(change.locationLabel).font(.caption).foregroundStyle(.foundrySecondary)
                 excerpts
             }
         }
@@ -60,7 +61,7 @@ struct NoteRow: View {
             Text("+ " + clip(change.insertedText)).underline().foregroundStyle(Desk.insertion).font(.caption)
         }
         if !change.movedText.isEmpty {
-            Text("⇅ " + clip(change.movedText)).font(.caption).foregroundStyle(.secondary)
+            Text("⇅ " + clip(change.movedText)).font(.caption).foregroundStyle(.foundrySecondary)
         }
     }
 

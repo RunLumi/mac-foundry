@@ -107,7 +107,7 @@ struct StatusStrip: View {
                     .lineLimit(1).truncationMode(.middle)
             }
             Spacer()
-            Text("\(counted(model.activeProjects.count, "project")) active this session").foregroundStyle(.secondary)
+            Text("\(counted(model.activeProjects.count, "project")) active this session").foregroundStyle(.foundrySecondary)
         }
         .font(.callout)
         .padding(.horizontal, 12).padding(.vertical, 6)

@@ -1,4 +1,5 @@
 import SwiftUI
+import FoundryUI
 import CoreText
 import FoundryFonts
 
@@ -37,7 +38,7 @@ struct ComposingStick: View {
             Slider(value: $size, in: 10...48, step: 1) { Text("Size") }
                 .frame(width: 140)
                 .accessibilityValue("\(Int(size)) points")
-            Text("\(Int(size)) pt").monospacedDigit().foregroundStyle(.secondary).frame(width: 40, alignment: .trailing)
+            Text("\(Int(size)) pt").monospacedDigit().foregroundStyle(.foundrySecondary).frame(width: 40, alignment: .trailing)
         }
         .padding(.horizontal, 14).padding(.vertical, 9)
         .background(CaseStyle.wood)
@@ -130,7 +131,7 @@ struct FaceTable: View {
             TableColumn("Style") { Text($0.styleName) }.width(min: 70, ideal: 110)
             TableColumn("PostScript name") { Text($0.postScriptName).font(.callout.monospaced()) }.width(min: 120, ideal: 180)
             TableColumn("File") { face in
-                Text(face.faceIndex > 0 ? "\(face.fileName) [\(face.faceIndex)]" : face.fileName).foregroundStyle(.secondary)
+                Text(face.faceIndex > 0 ? "\(face.fileName) [\(face.faceIndex)]" : face.fileName).foregroundStyle(.foundrySecondary)
             }.width(min: 100, ideal: 160)
         } rows: {
             ForEach(faces) { face in
@@ -166,7 +167,7 @@ struct SpecimenCell: View {
                 .accessibilityLabel("Specimen in \(face.fullName)")
         } else {
             Label("Cannot render: file unavailable", systemImage: "exclamationmark.triangle")
-                .foregroundStyle(.secondary).font(.caption)
+                .foregroundStyle(.foundrySecondary).font(.caption)
         }
     }
 }
