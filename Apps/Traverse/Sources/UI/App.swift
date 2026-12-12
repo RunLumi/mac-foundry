@@ -74,6 +74,21 @@ struct TraverseCommands: Commands {
 /// Debug-only demo hooks for screenshots with synthetic data:
 /// `FOUNDRY_DEMO_DOCUMENT=<file.traverse>` opens a document, `FOUNDRY_DEMO_NEW=1` opens an empty one.
 final class DemoLauncher: NSObject, NSApplicationDelegate {
+    /// Demo and audit launches (any `FOUNDRY_` variable) open a document window directly instead of
+    /// the system Open panel, so UI tests audit Traverse's own window.
+    private var isDemoLaunch: Bool {
+        ProcessInfo.processInfo.environment.keys.contains { $0.hasPrefix("FOUNDRY_") }
+    }
+
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        guard isDemoLaunch else { return }
+        UserDefaults.standard.register(defaults: ["NSShowAppCentricOpenPanelInsteadOfUntitledFile": false])
+    }
+
+    func applicationShouldOpenUntitledFile(_ sender: NSApplication) -> Bool {
+        ProcessInfo.processInfo.environment["FOUNDRY_DEMO_DOCUMENT"] == nil
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         let env = ProcessInfo.processInfo.environment
         if let appearance = env["FOUNDRY_DEMO_APPEARANCE"] {
