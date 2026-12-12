@@ -30,7 +30,7 @@ targets:
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
         MARKETING_VERSION: "0.1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        CURRENT_PROJECT_VERSION: "2"
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
@@ -48,7 +48,7 @@ targets:
         INFOPLIST_FILE: Blocker/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         MARKETING_VERSION: "0.1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        CURRENT_PROJECT_VERSION: "2"
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ENTITLEMENTS: Blocker/Blocker.entitlements
         ENABLE_APP_SANDBOX: YES
@@ -68,7 +68,7 @@ targets:
         INFOPLIST_FILE: SocialBlocker/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         MARKETING_VERSION: "0.1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        CURRENT_PROJECT_VERSION: "2"
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ENTITLEMENTS: SocialBlocker/Blocker.entitlements
         ENABLE_APP_SANDBOX: YES
@@ -94,6 +94,7 @@ targets:
     platform: macOS
     sources:
       - path: ../../qa/UITests
+      - path: UITests
     dependencies:
       - target: QuietWeb
     settings:

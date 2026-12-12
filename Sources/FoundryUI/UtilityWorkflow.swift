@@ -39,6 +39,8 @@ import FoundryCore
     }
     public func cancel() { task?.cancel(); if busy { status = "Cancellation requested…" } }
     public func reset() { guard !busy else { return }; result = nil; error = nil; status = "" }
+    /// True while running, or while a finished, cancelled or failed status is still on screen.
+    public var hasActivity: Bool { busy || !status.isEmpty || error != nil }
 }
 
 public struct UtilityJobStatus<Value: Sendable>: View {
@@ -46,7 +48,7 @@ public struct UtilityJobStatus<Value: Sendable>: View {
     public init(_ job: UtilityJob<Value>) { self.job = job }
     /// Takes no space while the job is idle, so an unused status line never leaves a gap in the layout.
     public var body: some View {
-        if job.busy || !job.status.isEmpty || job.error != nil {
+        if job.hasActivity {
             VStack(alignment: .leading, spacing: FoundrySpace.related) {
                 HStack(spacing: FoundrySpace.related) {
                     if job.busy {

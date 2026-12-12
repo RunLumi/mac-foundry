@@ -38,6 +38,21 @@ private final class Gate: @unchecked Sendable {
         XCTAssertEqual(job.status, "")
     }
 
+    /// `hasActivity` decides whether a status line is shown; a window with two jobs shows only the active one.
+    func testHasActivityTracksBusyStatusAndErrorUntilReset() async {
+        let job = UtilityJob<Int>()
+        XCTAssertFalse(job.hasActivity)
+        job.run("Working…") { 1 }
+        XCTAssertTrue(job.hasActivity)
+        await waitUntilIdle(job)
+        XCTAssertTrue(job.hasActivity, "a finished status is still shown")
+        job.reset()
+        XCTAssertFalse(job.hasActivity)
+        job.run("Working…") { throw JobFailure() }
+        await waitUntilIdle(job)
+        XCTAssertTrue(job.hasActivity, "an error is shown")
+    }
+
     func testSuccessPublishesResultAndFinishedStatus() async {
         let job = UtilityJob<Int>()
         job.run("Working…") { 42 }

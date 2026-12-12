@@ -9,6 +9,8 @@ struct QuietDesk: View {
     @State private var enabled: Bool?
     @State private var status = "Check Safari extension status."
     @State private var busy = false
+    /// Counts Safari requests so a late answer or the timeout only applies to the request still showing.
+    @State private var request = 0
     @State private var identifier = "com.runlumi.quietweb.blocker"
     private var youtube: Bool { identifier == "com.runlumi.quietweb.blocker" }
     var body: some View {
@@ -51,31 +53,50 @@ struct QuietDesk: View {
         }.onAppear { check() }
     }
     private func check() {
-        guard !busy else { return }; busy = true
+        guard !busy else { return }
+        let token = begin()
         SFContentBlockerManager.getStateOfContentBlocker(withIdentifier: identifier) { state, error in
             let value = state?.isEnabled
             let message = error.map(SafariStatusMessage.text)
             Task { @MainActor in
+                guard request == token else { return }
                 enabled = value; busy = false
                 status = message ?? "Safari reported the extension state. This does not verify that page selectors match."
             }
         }
     }
     private func reload() {
-        guard !busy else { return }; busy = true
+        guard !busy else { return }
+        let token = begin()
         SFContentBlockerManager.reloadContentBlocker(withIdentifier: identifier) { error in
             let message = error.map(SafariStatusMessage.text)
             Task { @MainActor in
+                guard request == token else { return }
                 busy = false
                 status = message ?? "Safari accepted the reload request. Refresh the affected page to check the effect."
                 if message != nil { enabled = nil }
             }
         }
     }
+    /// Marks a Safari request as running and stops waiting if Safari never answers, so the controls never stay disabled.
+    private func begin() -> Int {
+        busy = true; request += 1
+        let token = request
+        Task { @MainActor in
+            try? await Task.sleep(for: SafariStatusMessage.answerTimeout)
+            guard busy, request == token else { return }
+            request += 1; busy = false; enabled = nil
+            status = SafariStatusMessage.noAnswer
+        }
+        return token
+    }
 }
 
 /// Plain-language Safari errors: what happened and what to do next, not "SFErrorDomain error 1".
 enum SafariStatusMessage {
+    /// How long to wait for Safari before giving the controls back.
+    static let answerTimeout: Duration = .seconds(15)
+    static let noAnswer = "Safari did not answer in time. Open Safari → Settings → Extensions, check that the rule pack is on, then choose Check status again."
     static func text(_ error: Error) -> String {
         // SFErrorDomain codes: 1 no extension found, 2 no attachment found, 3 loading interrupted.
         let ns = error as NSError

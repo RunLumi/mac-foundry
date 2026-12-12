@@ -17,6 +17,9 @@ targets:
         product: FoundryCore
       - package: MacFoundry
         product: FoundryUI
+      # SwiftUI's VideoPlayer subclasses AVKit's AVPlayerView. Without an explicit link the app traps
+      # ("failed to demangle superclass of VideoPlayerView") the moment the preview appears.
+      - sdk: AVKit.framework
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.shareready
@@ -26,7 +29,7 @@ targets:
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
         MARKETING_VERSION: "0.1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        CURRENT_PROJECT_VERSION: "2"
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_HARDENED_RUNTIME: YES
@@ -50,6 +53,7 @@ targets:
     platform: macOS
     sources:
       - path: ../../qa/UITests
+      - path: UITests
     dependencies:
       - target: ShareReady
     settings:

@@ -32,4 +32,10 @@ final class SafariStatusMessageTests: XCTestCase {
     func testUnknownSafariCodeFallsBack() {
         XCTAssertTrue(SafariStatusMessage.text(safariError(99)).hasPrefix("Safari did not report"))
     }
+
+    func testNoAnswerTellsThePersonWhatToDo() {
+        XCTAssertTrue(SafariStatusMessage.noAnswer.contains("Safari → Settings → Extensions"))
+        XCTAssertTrue(SafariStatusMessage.noAnswer.contains("Check status"))
+        XCTAssertLessThanOrEqual(SafariStatusMessage.answerTimeout, .seconds(30))
+    }
 }

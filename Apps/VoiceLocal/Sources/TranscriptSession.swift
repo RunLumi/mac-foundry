@@ -71,7 +71,9 @@ import FoundryCore
         generation = token
         busy = true
         status = "Checking speech permission…"
-        SFSpeechRecognizer.requestAuthorization { [weak self] authorization in
+        // Speech answers on a background queue: @Sendable keeps this closure off the main actor so Swift 6 does
+        // not trap on the isolation check; the Task below hops back to the main actor.
+        SFSpeechRecognizer.requestAuthorization { @Sendable [weak self] authorization in
             Task { @MainActor in
                 guard let self, self.isCurrent(token), self.busy else { return }
                 guard authorization == .authorized, self.consent else {

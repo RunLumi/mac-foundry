@@ -46,7 +46,12 @@ enum PDFBudget {
                     complete = false; break
                 }
                 canvas.setFillColor(CGColor(gray: 1, alpha: 1)); canvas.fill(rect)
-                canvas.concatenate(page.getDrawingTransform(.cropBox, rect: rect, rotate: 0, preserveAspectRatio: true))
+                // getDrawingTransform only ever scales down, so fit the page into its own size in points and
+                // scale the canvas up to the render resolution first; otherwise the page lands at 72 dpi size
+                // in the middle of a larger white page.
+                canvas.scaleBy(x: CGFloat(w) / width, y: CGFloat(h) / height)
+                canvas.concatenate(page.getDrawingTransform(.cropBox, rect: CGRect(x: 0, y: 0, width: width, height: height),
+                                                            rotate: 0, preserveAspectRatio: true))
                 canvas.drawPDFPage(page)
                 guard let rendered = canvas.makeImage() else { complete = false; break }
                 let jpeg = NSMutableData()
