@@ -70,3 +70,15 @@ Changes: two-file drop / Choose Both Versions… (⌥⌘O); Copy Change List (�
 - Release build (`-configuration Release`, unsigned): BUILD SUCCEEDED, no warnings in Redline sources.
 - Gate movement (unit-level evidence only, none marked passed): G01/G08/G11 gain tests that an export is refused when a source is modified or deleted after Compare and that source bytes are unchanged by export; G05 gains a menu path for choosing both files; G06 gains Reduce Motion handling and announcements (no VoiceOver walkthrough).
 - Not run: UI walkthrough / screenshots, VoiceOver and Full Keyboard Access by hand, physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12).
+
+## Candidate 1.0.1 (3) — 2026-12-13 (mac-improve release step)
+
+- Source: `origin/main` 50fec09 (PR #47) plus this bump (MARKETING_VERSION 1.0.1, CURRENT_PROJECT_VERSION 3).
+- Redline unit tests at the release commit: Executed 71 tests, 0 failures, TEST SUCCEEDED. Repo `swift test`: exit 0 (run on PR #47 content).
+- `xcodebuild archive -configuration Release DEVELOPMENT_TEAM=7MBXZKYSY4`: ARCHIVE SUCCEEDED; archive reports 1.0.1 (3).
+- Signed for the Mac App Store with `sign-mas.sh` steps (identity 011AACAA…, Xcode-managed profile "Mac Team Store Provisioning Profile: com.runlumi.redline", expires 2027-12-07); `codesign --verify --strict --deep` passed; entitlements: app-sandbox, files.user-selected.read-write only. `Redline.pkg` SHA-256 `927f206e61043194147c0080b0a3d2576facebaada84356bed30b8e006c05a11`, installer signature checked with pkgutil.
+- iTMSTransporter upload: "1 package was uploaded successfully"; build 3 processing state VALID; usesNonExemptEncryption false; attached to version 1.0.1 (release type MANUAL).
+- Listing: description, What's New and review notes updated to match this build; screenshot carried over from 1.0 (still shows the current window layout; the status line now also shows the change position).
+- Physical-device QA on other Macs and independent review: not run (founder waiver 2026-12-12). UI walkthrough, manual VoiceOver/keyboard: not run.
+- Publication approval: founder's standing authorization of 2026-12-12 for the mac-improve cycle. Release to sale stays with the founder (MANUAL).
+- App Review: submitted 2026-12-13 00:48 +07, submission `7ec37f17-e5c7-4153-bf50-fa06204b9c5c`, state WAITING_FOR_REVIEW.
