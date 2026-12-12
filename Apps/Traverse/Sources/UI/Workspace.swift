@@ -130,6 +130,8 @@ struct Workspace: View {
                 }
             }
             .help("Minimum precision ratio for a description to count as closing")
+            // In a toolbar the title is hidden; macOS 15 then leaves the pop-up unnamed for VoiceOver.
+            .accessibilityLabel("Precision")
         }
         ToolbarItem(placement: .automatic) {
             Button("Previous Call", systemImage: "chevron.backward") { session.selectPrevious() }

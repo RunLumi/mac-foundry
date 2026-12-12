@@ -76,6 +76,9 @@ final class AccessibilityAuditTests: XCTestCase {
             if issue.auditType == .parentChild { return true }
             guard let element = issue.element else { return false }
             let type = element.elementType
+            // Controls inside the system Touch Bar strip (for example "emoji & symbols") belong to macOS.
+            let touchBar = XCUIApplication().touchBars.firstMatch
+            if touchBar.exists, touchBar.frame.insetBy(dx: -4, dy: -4).contains(element.frame) { return true }
             switch issue.auditType {
             case .sufficientElementDescription:
                 if [.group, .outline, .table, .scrollView, .valueIndicator, .touchBar].contains(type) { return true }

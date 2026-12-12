@@ -134,7 +134,7 @@ struct LicenceEditor: View {
         Self.isValid(record, families: families, clientLicensee: clientLicensee, seats: seats)
     }
 
-    static func isValid(_ record: LicenceRecord, families: String, clientLicensee: String, seats: String) -> Bool {
+    nonisolated static func isValid(_ record: LicenceRecord, families: String, clientLicensee: String, seats: String) -> Bool {
         !record.vendor.trimmingCharacters(in: .whitespaces).isEmpty && !Names.list(families).isEmpty
             && (record.licensee == .studio || !clientLicensee.trimmingCharacters(in: .whitespaces).isEmpty)
             && (seats.isEmpty || Int(seats).map { $0 > 0 } == true)
@@ -155,8 +155,8 @@ struct LicenceEditor: View {
         dismiss()
     }
 
-    static func saved(_ record: LicenceRecord, families: String, clients: String, clientLicensee: String,
-                      seats: String, date: Date?) -> LicenceRecord {
+    nonisolated static func saved(_ record: LicenceRecord, families: String, clients: String, clientLicensee: String,
+                                  seats: String, date: Date?) -> LicenceRecord {
         var saved = record
         saved.vendor = record.vendor.trimmingCharacters(in: .whitespaces)
         saved.families = Names.list(families)

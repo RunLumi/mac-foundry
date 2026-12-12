@@ -52,10 +52,12 @@ struct QuietDesk: View {
         }.foundryWorkspace()
         }.onAppear { check() }
     }
+    // Safari calls these completions on a background queue. Without @Sendable, Swift 6 infers main-actor
+    // isolation from the view and traps at run time when built with SDKs that do not annotate them (Xcode 16).
     private func check() {
         guard !busy else { return }
         let token = begin()
-        SFContentBlockerManager.getStateOfContentBlocker(withIdentifier: identifier) { state, error in
+        SFContentBlockerManager.getStateOfContentBlocker(withIdentifier: identifier) { @Sendable state, error in
             let value = state?.isEnabled
             let message = error.map(SafariStatusMessage.text)
             Task { @MainActor in
@@ -68,7 +70,7 @@ struct QuietDesk: View {
     private func reload() {
         guard !busy else { return }
         let token = begin()
-        SFContentBlockerManager.reloadContentBlocker(withIdentifier: identifier) { error in
+        SFContentBlockerManager.reloadContentBlocker(withIdentifier: identifier) { @Sendable error in
             let message = error.map(SafariStatusMessage.text)
             Task { @MainActor in
                 guard request == token else { return }
