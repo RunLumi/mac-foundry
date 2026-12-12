@@ -36,7 +36,11 @@ private func values(_ doc: PDFDocument) -> [String: String] {
     let alan = values(try #require(PDFDocument(url: folder.appendingPathComponent("Turing - Alan.pdf"))))
     #expect(alan["Member"] == "Off" && alan["Plan"] == "Basic" && alan["Amount"] == "99")
     let edsger = try #require(PDFDocument(url: folder.appendingPathComponent("Dijkstra - Edsger.pdf")))
-    #expect(values(edsger)["Plan"] == "" && SyntheticForms.darkness(edsger, in: SyntheticForms.memberBox) < 0.05)
+    let edsgerBox = SyntheticForms.darkness(edsger, in: SyntheticForms.memberBox)
+    let edsgerInner = SyntheticForms.darkness(edsger, in: SyntheticForms.memberBox.insetBy(dx: 4, dy: 4))
+    let edsgerState = FormFiller.widgets(in: edsger)["Member"]?.map { "\($0.widgetStringValue ?? "nil")/\($0.buttonWidgetState.rawValue)" } ?? []
+    #expect(values(edsger)["Plan"] == "")
+    #expect(edsgerBox < 0.05, "unticked box darkness \(edsgerBox), inner \(edsgerInner), widgets \(edsgerState)")
 }
 
 @Test func flattenLeavesNoWidgetsAndKeepsTheText() async throws {
@@ -73,7 +77,10 @@ private func values(_ doc: PDFDocument) -> [String: String] {
     let inMemory = values(filled)
     #expect(inMemory["Member"] == "Ja" && inMemory["Pay"] == "Card") // selection applied, first widget last-safe
     let reopened = try #require(PDFDocument(data: try FormFiller.output(filled, flatten: false)))
-    #expect(SyntheticForms.darkness(reopened, in: CGRect(x: 50, y: 650, width: 20, height: 20)) < 0.05)
+    let reopenedBox = SyntheticForms.darkness(reopened, in: CGRect(x: 50, y: 650, width: 20, height: 20))
+    let reopenedInner = SyntheticForms.darkness(reopened, in: CGRect(x: 54, y: 654, width: 12, height: 12))
+    let reopenedState = FormFiller.widgets(in: reopened)["Member"]?.map { "\($0.widgetStringValue ?? "nil")/\($0.buttonWidgetState.rawValue)" } ?? []
+    #expect(reopenedBox < 0.05, "reopened box darkness \(reopenedBox), inner \(reopenedInner), widgets \(reopenedState)")
     let flattened = try #require(PDFDocument(data: try FormFiller.output(filled, flatten: true)))
     #expect(SyntheticForms.darkness(flattened, in: CGRect(x: 50, y: 650, width: 20, height: 20)) > 0.05)
     #expect(SyntheticForms.darkness(flattened, in: CGRect(x: 50, y: 550, width: 20, height: 20)) > 0.05)
