@@ -99,6 +99,7 @@ struct ProofWindow: View {
                 Button("Findings (CSV)…") { exportCSV() }
             }
             .help("Export the QA report")
+            .accessibilityLabel("Export")
             .disabled(session.result == nil)
         }
     }
@@ -114,6 +115,8 @@ struct ProofWindow: View {
         }
         .help(session.glossary.map { "\($0.entries.count) required terms from \($0.name) (⇧⌘G)" }
               ?? "Choose a CSV of required terms (⇧⌘G)")
+        // Toolbar menus draw icon-only; without an explicit label VoiceOver has nothing to read.
+        .accessibilityLabel(session.glossary.map { "Glossary: \($0.name)" } ?? "Glossary")
     }
 
     // MARK: Actions

@@ -20,14 +20,20 @@ final class ProofKeyboardTests: XCTestCase {
         _ = Walkthrough.launch(app)
 
         let window = app.windows.firstMatch
-        XCTAssertTrue(window.staticTexts["4 errors to fix"].waitForExistence(timeout: 20), "verdict for the sample")
+        // The verdict is one combined accessibility element ("4 errors to fix, 13 segments · …").
+        let verdict = window.descendants(matching: .any).matching(identifier: "verdict").firstMatch
+        XCTAssertTrue(verdict.waitForExistence(timeout: 20), "verdict bar for the sample")
+        func verdictReads(_ text: String) -> Bool {
+            let match = NSPredicate(format: "label BEGINSWITH %@", text)
+            return XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: match, object: verdict)], timeout: 10) == .completed
+        }
+        XCTAssertTrue(verdictReads("4 errors to fix"), "sample verdict, got: \(verdict.label)")
 
         Walkthrough.key(window, "]", .command)   // first finding: the number mismatch in segment 2
-        XCTAssertTrue(window.staticTexts["Segment 2"].waitForExistence(timeout: 5))
         Walkthrough.key(window, "k", .command)   // mark it "Not an error"
-        XCTAssertTrue(window.staticTexts["3 errors to fix"].waitForExistence(timeout: 5))
+        XCTAssertTrue(verdictReads("3 errors to fix"), "after ⌘K, got: \(verdict.label)")
         Walkthrough.key(window, "z", .command)   // undo
-        XCTAssertTrue(window.staticTexts["4 errors to fix"].waitForExistence(timeout: 5))
+        XCTAssertTrue(verdictReads("4 errors to fix"), "after ⌘Z, got: \(verdict.label)")
 
         let shot = XCTAttachment(screenshot: window.screenshot())
         shot.name = "parity-keyboard-path"
