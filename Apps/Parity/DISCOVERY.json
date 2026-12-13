@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "app": "Parity",
+  "stage": "draft",
+  "buyer": "Freelance translators and small translation agencies working on a Mac",
+  "job": "translation qa check xliff on mac before delivery",
+  "alternative": "ApSIC Xbench (Windows, about EUR 99/year), Okapi CheckMate (free, Java), CAT-tool built-in QA",
+  "difference": "Native, offline Mac app that reads XLIFF from most CAT tools read-only and shows only flagged segments with the problem marked in both languages",
+  "stop_test": "Stop if false alarms on 10 real client files make the proof sheet slower than reading the files, or fewer than 3 of 20 qualified Mac translators pay $29.99 after the free tier",
+  "intents": [
+    {
+      "channel": "web",
+      "country": "US",
+      "locale": "en-US",
+      "query": "xliff translation qa checker mac",
+      "evidence": {
+        "status": "unknown",
+        "source": "docs/research/daily-ideas/2026-12-13-parity.md",
+        "date": "2026-12-13",
+        "method": "desk research (forum threads, vendor listings)",
+        "observation": "Mac translators ask for an Xbench equivalent; paid Windows QA tools cost EUR 79-99/year",
+        "value": null,
+        "coverage": "forums 2012-2022; no search volume measured",
+        "competitors": "Xbench, Verifika, QA Distiller (Windows); Okapi CheckMate (Java)",
+        "gap": "No native current Mac XLIFF QA app found; App Store search not repeated by a human"
+      },
+      "listing": {
+        "source": "",
+        "reviewer": "",
+        "date": "",
+        "evidence": "",
+        "name": "",
+        "subtitle": "",
+        "keywords": "",
+        "description": "",
+        "promotional_text": ""
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim": "Checks numbers, tags, links, untranslated and inconsistent segments, terminology, punctuation and spaces in XLIFF 1.2 and 2.x",
+      "test": "Apps/Parity/Tests (CheckTests, ReaderTests, FixtureTests)"
+    },
+    {
+      "claim": "Files are read, never changed or uploaded",
+      "test": "FixtureTests.testOriginalsAreNeverModified; no network code (static); signed-build egress test not done"
+    }
+  ],
+  "offline": {
+    "core_task": "Reading XLIFF, checking and exporting reports run entirely on the Mac",
+    "exceptions": "none",
+    "test": "No network APIs in the source; signed-build network-egress check not yet run"
+  },
+  "web": {
+    "canonical_url": "",
+    "reviewer": "",
+    "date": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "metric": "",
+    "threshold": null,
+    "min_sample": null,
+    "window_days": null,
+    "source": "",
+    "attribution_limits": ""
+  }
+}

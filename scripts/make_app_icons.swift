@@ -134,6 +134,28 @@ let icons: [String: (CGContext) -> Void] = [
         ctx.move(to: c); ctx.addLine(to: CGPoint(x: c.x, y: c.y + 72))
         ctx.move(to: c); ctx.addLine(to: CGPoint(x: c.x + 54, y: c.y - 30)); ctx.strokePath()
     },
+    "Parity": { ctx in
+        _ = drawBase(ctx, Palette(top: rgb(0x3358C4), bottom: rgb(0x14246B), ink: .white))
+        // Two galley strips, source over target. Matching words are tied by proof lines; the one that
+        // does not match is circled in red.
+        let source = CGRect(x: 196, y: 560, width: 632, height: 190), target = CGRect(x: 196, y: 274, width: 632, height: 190)
+        page(ctx, source, fill: rgb(0xF7F5EE))
+        page(ctx, target, fill: rgb(0xF7F5EE))
+        let words: [(x: CGFloat, w: CGFloat)] = [(240, 120), (392, 150), (574, 96), (702, 82)]
+        let shifted: [(x: CGFloat, w: CGFloat)] = [(240, 150), (422, 110), (564, 112), (708, 76)]
+        for word in words { bar(ctx, CGRect(x: word.x, y: 638, width: word.w, height: 34), rgb(0x1F2F7A)) }
+        for (index, word) in shifted.enumerated() {
+            bar(ctx, CGRect(x: word.x, y: 352, width: word.w, height: 34), index == 2 ? rgb(0xD23B2F) : rgb(0x1F2F7A))
+        }
+        ctx.setStrokeColor(rgb(0x9DB2F5).cgColor); ctx.setLineWidth(10); ctx.setLineCap(.round)
+        for index in [0, 1, 3] {
+            ctx.move(to: CGPoint(x: words[index].x + words[index].w / 2, y: 560))
+            ctx.addLine(to: CGPoint(x: shifted[index].x + shifted[index].w / 2, y: 464))
+        }
+        ctx.strokePath()
+        ctx.setStrokeColor(rgb(0xD23B2F).cgColor); ctx.setLineWidth(16)
+        ctx.strokeEllipse(in: CGRect(x: 538, y: 316, width: 164, height: 106))
+    },
     "Traverse": { ctx in
         _ = drawBase(ctx, Palette(top: rgb(0x2A7270), bottom: rgb(0x123B3B), ink: .white))
         // Drafting film with a five-sided parcel in ink; a short red gap at the point of beginning.

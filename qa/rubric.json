@@ -545,6 +545,16 @@
       },
       "cases": {}
     },
+    "Parity": {
+      "commercial": false,
+      "threshold": 90,
+      "smoke": {
+        "control": "Add Files…",
+        "disabled": [],
+        "picker": true
+      },
+      "cases": {}
+    },
     "Traverse": {
       "commercial": false,
       "threshold": 90,
