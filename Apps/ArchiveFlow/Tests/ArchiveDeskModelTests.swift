@@ -42,12 +42,17 @@ final class ArchiveDeskModelTests: XCTestCase {
         XCTAssertFalse(model.controlsDisabled)
     }
 
-    func testAddFilesReplacesSelectionAndClearsPreviousOutcome() async throws {
+    func testAddFilesAppendsSkipsDuplicatesAndClearsPreviousOutcome() async throws {
         let model = try await createdModel()
+        let first = model.selected
         XCTAssertNotNil(model.job.result)
+        model.save(try XCTUnwrap(model.job.result?.data), to: directory.appendingPathComponent("Archive.zip"))
+        XCTAssertNotNil(model.saved)
         let other = try write("c.txt", "gamma")
         model.addFiles([other])
-        XCTAssertEqual(model.selected, [other])
+        XCTAssertEqual(model.selected, first + [other], "new files are appended in order")
+        model.addFiles([other, first[0]])
+        XCTAssertEqual(model.selected, first + [other], "a URL already listed is not added again")
         XCTAssertNil(model.job.result, "a new selection makes the old manifest stale")
         XCTAssertNil(model.saved)
         XCTAssertEqual(model.job.status, "")
@@ -181,6 +186,149 @@ final class ArchiveDeskModelTests: XCTestCase {
         model.createZIP()
         model.cancelAll()
         XCTAssertEqual(model.job.status, "Cancellation requested…")
+    }
+
+    /// A ZIP written to disk by a real Create, for inspection and drop tests.
+    private func zipOnDisk(named name: String = "existing.zip") async throws -> URL {
+        let source = try await createdModel()
+        let zip = directory.appendingPathComponent(name)
+        try XCTUnwrap(source.job.result?.data).write(to: zip)
+        return zip
+    }
+
+    func testPlanFollowsListAndHiddenNameBlocksCreateUntilRemoved() throws {
+        let model = ArchiveDeskModel()
+        let kept = try write("a.txt", "alpha")
+        let hidden = try write(".env", "SECRET=1")
+        model.addFiles([kept, hidden])
+        XCTAssertEqual(model.plan.rows.map(\.issue), [nil, .unsupportedName])
+        XCTAssertFalse(model.canCreate)
+        XCTAssertNotNil(model.plan.blockingReason)
+        model.rowSelection = [hidden]
+        XCTAssertTrue(model.canRemove)
+        model.removeSelectedRows()
+        XCTAssertEqual(model.selected, [kept])
+        XCTAssertTrue(model.rowSelection.isEmpty)
+        XCTAssertTrue(model.canCreate)
+    }
+
+    func testRemoveSelectedRowsAndClearListResetOutcomes() async throws {
+        let model = try await createdModel()
+        let (first, second) = (model.selected[0], model.selected[1])
+        model.rowSelection = [first]
+        model.removeSelectedRows()
+        XCTAssertEqual(model.selected, [second])
+        XCTAssertTrue(model.rowSelection.isEmpty)
+        XCTAssertNil(model.job.result, "removing a row makes the manifest stale")
+        model.clearList()
+        XCTAssertTrue(model.selected.isEmpty)
+        XCTAssertTrue(model.plan.rows.isEmpty)
+        XCTAssertFalse(model.canClear)
+    }
+
+    func testRemoveAndClearAreNoOpsWhileBusy() throws {
+        let model = ArchiveDeskModel()
+        let a = try write("a.txt", "alpha")
+        model.addFiles([a, try write("b.txt", "beta")])
+        model.createZIP()
+        model.rowSelection = [a]
+        model.removeSelectedRows()
+        model.clearList()
+        XCTAssertEqual(model.selected.count, 2)
+        model.cancelAll()
+    }
+
+    func testDropOfOneZIPInspectsItAndNamesAddFiles() async throws {
+        let zip = try await zipOnDisk(named: "drop.zip")
+        let model = ArchiveDeskModel()
+        model.handleDrop([zip])
+        XCTAssertTrue(model.selected.isEmpty)
+        await finish(model)
+        XCTAssertEqual(model.job.result?.entries.count, 2)
+        XCTAssertNil(model.job.result?.data)
+        XCTAssertEqual(model.notice, "Inspecting drop.zip. To put a ZIP inside a new archive, use Add files.")
+    }
+
+    func testDropOfFileAndFolderAddsFileAndNamesFolder() throws {
+        let model = ArchiveDeskModel()
+        let file = try write("a.txt", "alpha")
+        let folder = directory.appendingPathComponent("Photos", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        model.handleDrop([file, folder])
+        XCTAssertEqual(model.selected, [file])
+        XCTAssertEqual(model.notice, "Not added: Photos. Folders and links can't go in a ZIP.")
+    }
+
+    func testDropIsIgnoredWhileBusy() throws {
+        let model = ArchiveDeskModel()
+        model.addFiles([try write("a.txt", "alpha")])
+        model.createZIP()
+        model.handleDrop([try write("b.txt", "beta")])
+        XCTAssertEqual(model.selected.count, 1)
+        XCTAssertNil(model.notice)
+        model.cancelAll()
+    }
+
+    func testAvailabilityFollowsListAndOutcome() async throws {
+        let model = ArchiveDeskModel()
+        XCTAssertTrue(model.canAdd)
+        XCTAssertTrue(model.canInspect)
+        XCTAssertFalse(model.canCreate)
+        XCTAssertFalse(model.canClear)
+        XCTAssertFalse(model.canRemove)
+        XCTAssertFalse(model.canSave)
+        XCTAssertFalse(model.canExtract)
+
+        model.addFiles([try write("a.txt", "alpha")])
+        XCTAssertTrue(model.canCreate)
+        XCTAssertTrue(model.canClear)
+        model.rowSelection = Set(model.selected)
+        XCTAssertTrue(model.canRemove)
+
+        model.createZIP()
+        XCTAssertFalse(model.canCreate, "busy disables Create")
+        await finish(model)
+        XCTAssertTrue(model.canSave)
+        XCTAssertTrue(model.canExtract)
+
+        let zip = try await zipOnDisk()
+        model.inspectZIP(zip)
+        await finish(model)
+        XCTAssertFalse(model.canSave, "an inspected ZIP has no data to save")
+        XCTAssertTrue(model.canExtract)
+        XCTAssertFalse(model.canClear, "inspecting clears the list")
+    }
+
+    func testChooseFilesToAddUsesPickerSeam() throws {
+        let model = ArchiveDeskModel()
+        let picked = try write("a.txt", "alpha")
+        model.pickFiles = { [picked] }
+        model.chooseFilesToAdd()
+        XCTAssertEqual(model.selected, [picked])
+    }
+
+    func testCancelledDestinationPickerSavesNothing() async throws {
+        let model = try await createdModel()
+        model.pickDestination = { nil }
+        model.chooseDestinationAndSave()
+        XCTAssertNil(model.saved)
+        XCTAssertNil(model.job.error)
+    }
+
+    func testChosenDestinationSavesThroughSeam() async throws {
+        let model = try await createdModel()
+        let destination = directory.appendingPathComponent("Archive.zip")
+        model.pickDestination = { destination }
+        model.chooseDestinationAndSave()
+        XCTAssertEqual(model.saved, destination)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: destination.path))
+    }
+
+    func testDeskRendersProblemRowAndNotice() throws {
+        let model = ArchiveDeskModel()
+        model.addFiles([try write("a.txt", "alpha"), try write(".env", "x")])
+        model.handleDrop([try write("b.txt", "beta"), directory.appendingPathComponent("Missing", isDirectory: true)])
+        XCTAssertGreaterThan(render(model).fittingSize.width, 0)
     }
 
     private func render(_ model: ArchiveDeskModel) -> NSHostingView<some View> {

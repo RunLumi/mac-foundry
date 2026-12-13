@@ -51,6 +51,12 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - App Store Connect API readback: version `0.1.0` (`10f520d3-df9a-44dd-a61e-6dcd2d5db0fc`) is `PREPARE_FOR_SUBMISSION` with build `1` `9825d585-ece6-46f7-ae3f-ee0eaadd365b`; build state `VALID`, audience `APP_STORE_ELIGIBLE`, and version/build relationship verified. No App Review submission or public release.
 - Limits: no App Review submission or public release. Runtime and applicable G01–G15 evidence remain open; release remains blocked.
 
+## mac-improve 20261213-1038 — source evidence (no store build)
+- Base `origin/main` 66f4ea8 plus this run's branch; Mac mini M4, macOS 27.2.1, Xcode 27.2. Unsigned Debug/Release, `CODE_SIGNING_ALLOWED=NO`.
+- `swift test` (repo root): exit 0, 111 XCTest + 220 Swift Testing tests, 0 failures. App unit tests: 78 executed, 0 failures (`-skip-testing:ArchiveFlowUITests`). Release build: BUILD SUCCEEDED. Built app holds de, es, fr, it, ja, ko, pt-BR, vi, zh-Hans `.lproj`.
+- New unit evidence: preflight/writer parity (accepted plans build, refused names/duplicates/folders/links throw), 500-file and 64 MiB limits, drop routing, append/remove/clear invalidating the manifest, menu availability flags, compiled-table completeness in nine languages.
+- Not run: UI walkthrough, manual VoiceOver / Full Keyboard Access, contrast and layout capture in the new languages, physical-device QA and independent review (not run, founder waiver 2026-12-12). No gate status changes; G01–G15 stay unknown.
+
 ## Current revision
 Local package and app-build evidence is recorded above. Release gates remain unknown; no exact-build gate is upgraded by these synthetic tests.
 

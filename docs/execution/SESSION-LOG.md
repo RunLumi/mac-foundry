@@ -345,6 +345,13 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Submitted: review submission `7ec37f17-e5c7-4153-bf50-fa06204b9c5c`, WAITING_FOR_REVIEW. Release to sale stays with the founder.
 - Not run: physical-device QA and independent review (founder waiver 2026-12-12), UI walkthrough, manual VoiceOver.
 
+### 2026-12-13 10:38 +07:00 — mac-improve / ArchiveFlow drop, menus, preflight, manifest, nine languages
+- Store readback 10:37: no rejections; Redline 1.0.1 READY_FOR_SALE; the other 16 store apps WAITING_FOR_REVIEW. Picked ArchiveFlow (never improved, first alphabetically). Log: [docs/mac-improve-runs/20261213-1038-ArchiveFlow.md](../mac-improve-runs/20261213-1038-ArchiveFlow.md).
+- Shipped in source: drop to add/inspect, File/Edit menu commands, append/remove/clear with per-row preflight (writer's filename key; shared `StoredZIP.filenameKey` made public, behaviour unchanged), Method/Saving manifest with VoiceOver sentences and announcements, String Catalog in de/es/fr/it/ja/ko/pt-BR/zh-Hans/vi, corrected and localized listing drafts.
+- Validation: `swift test` exit 0 (111 XCTest + 220 Swift Testing, 0 failures); ArchiveFlow unit tests 78/78; Release build succeeded.
+- Not run: UI walkthrough, manual VoiceOver/keyboard, native-speaker review, physical-device QA and independent review (founder waiver 2026-12-12).
+- Next action: when ArchiveFlow 0.1.0 leaves review, create 0.1.1 (MANUAL), bump build, upload, push the localized listings from STORE-LISTING.md and submit.
+
 ## Entry template (copy for new sessions)
 
 ### YYYY-MM-DD HH:MM TZ — task ID / concise outcome

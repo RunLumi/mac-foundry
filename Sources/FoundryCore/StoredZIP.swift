@@ -21,8 +21,13 @@ public enum StoredZIP {
               let nameData = name.data(using: .utf8), nameData.count <= 255 else { return nil }
         return name.precomposedStringWithCanonicalMapping.lowercased()
     }
+    /// The collision key ZIP creation and extraction use for a filename, or nil when the name is refused.
+    /// Public so apps can check a list before writing; the rules are exactly `make(files:)`'s.
+    public static func filenameKey(for name: String) -> String? { canonicalFilenameKey(for: name) }
+    /// Most files `make(files:)` accepts in one archive.
+    public static let maximumFileCount = 500
     public static func make(files: [URL]) throws -> Data {
-        guard !files.isEmpty, files.count <= 500 else { throw UtilityError.invalid("Select 1–500 regular files.") }
+        guard !files.isEmpty, files.count <= maximumFileCount else { throw UtilityError.invalid("Select 1–500 regular files.") }
         var zip = Data(), directory = Data()
         var names = Set<String>()
         var total = 0
