@@ -22,10 +22,10 @@ struct ProofWindow: View {
             .frame(minWidth: 780, minHeight: 480)
             .navigationTitle(session.title)
             .toolbar { toolbar }
-            .onDrop(of: [.fileURL], isTargeted: $dropTargeted) { providers in
-                accept(providers)
-                return true
-            }
+            .dropDestination(for: URL.self) { urls, _ in
+                accept(urls)
+                return !urls.isEmpty
+            } isTargeted: { dropTargeted = $0 }
             .fileImporter(isPresented: $importingFiles, allowedContentTypes: Self.xliffTypes,
                           allowsMultipleSelection: true) { result in
                 switch result {
@@ -178,21 +178,12 @@ struct ProofWindow: View {
         session.sources.first.map { $0.deletingPathExtension().lastPathComponent } ?? "Parity"
     }
 
-    private func accept(_ providers: [NSItemProvider]) {
-        Task { @MainActor in
-            var urls: [URL] = []
-            for provider in providers {
-                if let url = try? await provider.loadItem(forTypeIdentifier: UTType.fileURL.identifier) as? Data,
-                   let fileURL = URL(dataRepresentation: url, relativeTo: nil) {
-                    urls.append(fileURL)
-                }
-            }
-            guard !urls.isEmpty else { return }
-            let glossaries = urls.filter { ["csv", "tsv", "txt"].contains($0.pathExtension.lowercased()) }
-            if let glossary = glossaries.first { session.setGlossary(glossary) }
-            let files = urls.filter { !glossaries.contains($0) }
-            if !files.isEmpty { session.add(files) }
-        }
+    /// Dropped glossaries (.csv/.tsv/.txt) set the glossary; everything else is added as files to check.
+    private func accept(_ urls: [URL]) {
+        let glossaries = urls.filter { Glossary.extensions.contains($0.pathExtension.lowercased()) }
+        if let glossary = glossaries.first { session.setGlossary(glossary) }
+        let files = urls.filter { !glossaries.contains($0) }
+        if !files.isEmpty { session.add(files) }
     }
 
     static let xliffTypes: [UTType] = ["xlf", "xliff", "sdlxliff", "mqxliff", "mxliff", "txlf"].compactMap {
