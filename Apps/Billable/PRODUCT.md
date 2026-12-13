@@ -30,6 +30,14 @@ $39.99 one-time Professional Core (a strategy §7 price test; $29.99 is the defa
 - Settings (⌘,): business profile, rate card, currency/locale, terms, number pattern and sequence, default rounding/grouping/tax, paper size.
 - Local store in Application Support (`Billable/store.json`): profile, rates, preferences, sequence and the issued-invoice ledger. Imported CSVs are not stored. A damaged or newer store file is never overwritten.
 
+## Added 2026-12-13 (mac-improve run, unit-tested only)
+
+- Select entries in the journal; Space, the context menu or the Entries menu include or exclude them.
+- Period presets (whole export, this month, last month) and Next/Previous Client commands.
+- The invoice PDF is re-opened and checked for page count, number, client and total before the save panel appears.
+- VoiceOver sentences and announcements; warning text readable on ledger paper.
+- Interface in nine more languages (invoice PDF still English).
+
 ## Excluded scope
 
 Automatic time tracking, timers, calendar import; sync, accounts, multi-user; sending email or payment links; payment tracking, reminders, partial payments, credit notes; multiple tax lines, compound or per-line tax, reverse-charge wording; expenses; multi-currency conversion; jurisdiction-specific invoice templates (e-invoicing, Peppol, ZUGFeRD); custom PDF branding or logos; editing an issued invoice.
