@@ -42,21 +42,13 @@ final class ClipRecoveryTests: XCTestCase {
     private var start: ContinuousClock.Instant!
     private var step = 0
 
-    // Async overrides run on the main actor; the synchronous ones are nonisolated and do not compile with Xcode 16.
-    override func setUp() async throws {
-        try await super.setUp()
+    /// Called first in every test. No setUp/tearDown override: their isolation differs between Xcode 16 and 27.
+    private func prepare() {
         board = RecoveryTestPasteboard()
         history = ClipHistory(pasteboard: board)
         start = ContinuousClock.now
         step = 0
         history.startCapture(at: start)
-    }
-
-    override func tearDown() async throws {
-        history.pauseCapture()
-        history = nil
-        board = nil
-        try await super.tearDown()
     }
 
     /// Captures one synthetic copy, advancing the synthetic clock by one second per call.
@@ -73,6 +65,7 @@ final class ClipRecoveryTests: XCTestCase {
     private var texts: [String] { history.clips.map(\.text) }
 
     func testUndoRestoresRemovedClipAtOriginalIndexWithPinAndCopyCount() {
+        prepare()
         capture("a")
         capture("b")
         capture("b")
@@ -96,6 +89,7 @@ final class ClipRecoveryTests: XCTestCase {
     }
 
     func testUndoDoesNotReselectWhenClipWasNotSelected() {
+        prepare()
         capture("a")
         capture("b")
         history.select(id(of: "a"))
@@ -106,6 +100,7 @@ final class ClipRecoveryTests: XCTestCase {
     }
 
     func testUndoAfterClearHistoryDoesNothingAndClipStaysGone() {
+        prepare()
         capture("secret one")
         capture("secret two")
         history.remove(id(of: "secret one")!)
@@ -120,6 +115,7 @@ final class ClipRecoveryTests: XCTestCase {
     }
 
     func testClearUnpinnedDropsUndoBuffer() {
+        prepare()
         capture("a")
         capture("b")
         history.remove(id(of: "a")!)
@@ -130,6 +126,7 @@ final class ClipRecoveryTests: XCTestCase {
     }
 
     func testPauseCaptureDropsUndoBuffer() {
+        prepare()
         capture("a")
         capture("b")
         history.remove(id(of: "a")!)
@@ -141,6 +138,7 @@ final class ClipRecoveryTests: XCTestCase {
     }
 
     func testAutoPauseDropsUndoBuffer() {
+        prepare()
         capture("a")
         capture("b")
         history.remove(id(of: "a")!)
@@ -152,6 +150,7 @@ final class ClipRecoveryTests: XCTestCase {
     }
 
     func testNextCaptureDropsUndoBuffer() {
+        prepare()
         capture("a")
         capture("b")
         history.remove(id(of: "a")!)
@@ -162,6 +161,7 @@ final class ClipRecoveryTests: XCTestCase {
     }
 
     func testSecondRemoveReplacesUndoBuffer() {
+        prepare()
         capture("a")
         capture("b")
         capture("c")
@@ -173,6 +173,7 @@ final class ClipRecoveryTests: XCTestCase {
     }
 
     func testClearUnpinnedKeepsPinnedClipsInOrderWithPluralStatus() {
+        prepare()
         capture("a")
         capture("b")
         capture("c")
@@ -190,6 +191,7 @@ final class ClipRecoveryTests: XCTestCase {
     }
 
     func testClearUnpinnedUsesSingularStatusAndClearsSelectionOfRemovedClip() {
+        prepare()
         capture("a")
         capture("b")
         capture("c")
@@ -207,6 +209,7 @@ final class ClipRecoveryTests: XCTestCase {
     }
 
     func testClearUnpinnedKeepsSelectionOfPinnedClip() {
+        prepare()
         capture("a")
         capture("b")
         history.togglePinned(id(of: "a")!)
@@ -216,6 +219,7 @@ final class ClipRecoveryTests: XCTestCase {
     }
 
     func testPinnedAndUnpinnedCounts() {
+        prepare()
         XCTAssertEqual(history.pinnedCount, 0)
         XCTAssertEqual(history.unpinnedCount, 0)
         capture("a")
