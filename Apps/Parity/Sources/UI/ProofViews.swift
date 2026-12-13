@@ -206,7 +206,8 @@ struct VerdictBar: View {
                     Text(verdict.headline).font(.headline)
                     Text(stats(report)).font(.callout).foregroundStyle(.secondary).monospacedDigit()
                 }
-                .accessibilityElement(children: .combine)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(verdict.headline), \(stats(report))")
                 .accessibilityIdentifier("verdict")
             } else {
                 Text("Reading files…").foregroundStyle(.secondary)

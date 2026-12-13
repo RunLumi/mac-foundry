@@ -90,33 +90,24 @@ struct ProofWindow: View {
         ToolbarItemGroup(placement: .primaryAction) {
             Button("Add Files…", systemImage: "plus") { importingFiles = true }
                 .help("Add bilingual XLIFF files (⌘O)")
-            glossaryMenu
+            glossaryButton
             Button("Check Again", systemImage: "arrow.clockwise") { session.recheck() }
                 .help("Read the files again after fixing them in your CAT tool (⌘R)")
                 .disabled(session.sources.isEmpty || session.isChecking)
-            Menu("Export", systemImage: "square.and.arrow.up") {
-                Button("QA Report (PDF)…") { exportPDF() }
-                Button("Findings (CSV)…") { exportCSV() }
-            }
-            .help("Export the QA report")
-            .accessibilityLabel("Export")
-            .disabled(session.result == nil)
+            Button("Export QA Report…", systemImage: "square.and.arrow.up") { exportPDF() }
+                .help("Export the PDF QA report (⌘E). Findings as CSV: File ▸ Export Findings as CSV… (⌥⌘E)")
+                .disabled(session.result == nil)
         }
     }
 
-    private var glossaryMenu: some View {
-        Menu {
-            Button("Choose Glossary…") { importingGlossary = true }
-            if session.glossary != nil {
-                Button("Remove Glossary") { session.clearGlossary() }
-            }
-        } label: {
-            Label(session.glossary.map { "Glossary: \($0.name)" } ?? "Glossary", systemImage: "character.book.closed")
+    /// A plain button: toolbar menus draw as unlabelled menu buttons for accessibility clients.
+    /// Remove Glossary lives in the File menu.
+    private var glossaryButton: some View {
+        Button(session.glossary.map { "Glossary: \($0.name)" } ?? "Choose Glossary…", systemImage: "character.book.closed") {
+            importingGlossary = true
         }
-        .help(session.glossary.map { "\($0.entries.count) required terms from \($0.name) (⇧⌘G)" }
+        .help(session.glossary.map { "\($0.entries.count) required terms from \($0.name). Choose another (⇧⌘G)" }
               ?? "Choose a CSV of required terms (⇧⌘G)")
-        // Toolbar menus draw icon-only; without an explicit label VoiceOver has nothing to read.
-        .accessibilityLabel(session.glossary.map { "Glossary: \($0.name)" } ?? "Glossary")
     }
 
     // MARK: Actions
@@ -127,6 +118,7 @@ struct ProofWindow: View {
         return ParityActions(
             addFiles: { importingFiles = true },
             chooseGlossary: { importingGlossary = true },
+            removeGlossary: session.glossary == nil ? nil : { session.clearGlossary() },
             recheck: session.sources.isEmpty ? nil : { session.recheck() },
             exportPDF: hasResult ? { exportPDF() } : nil,
             exportCSV: hasResult ? { exportCSV() } : nil,

@@ -31,7 +31,7 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and [security contract](../../
 ```
 
 - **Secondary windows:** none. New Proof Window (⌘N) opens another job; each window has its own files and marks.
-- **Commands:** File: New Proof Window ⌘N, Add Files… ⌘O, Choose Glossary… ⇧⌘G, Export QA Report… ⌘E, Export Findings as CSV… ⌥⌘E. Finding: Check Again ⌘R, Next Finding ⌘], Previous Finding ⌘[, Mark as Not an Error ⌘K, Copy Segment ID ⇧⌘C (to search for it in the CAT tool). Help: Open Sample Project.
+- **Commands:** File: New Proof Window ⌘N, Add Files… ⌘O, Choose Glossary… ⇧⌘G, Remove Glossary, Export QA Report… ⌘E, Export Findings as CSV… ⌥⌘E. Finding: Check Again ⌘R, Next Finding ⌘], Previous Finding ⌘[, Mark as Not an Error ⌘K, Copy Segment ID ⇧⌘C (to search for it in the CAT tool). Help: Open Sample Project.
 - **Drag/drop, undo, cancellation:** drop XLIFF files to add them (a file with the same name replaces the earlier one) and a .csv/.tsv/.txt to set the glossary. Marks are undoable. Checking runs off the main thread; each new check cancels the previous one, reading and checking poll for cancellation, and Cancel appears in the verdict bar while a check runs.
 
 ## States and trust
@@ -66,4 +66,5 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and [security contract](../../
 - 2026-12-13: Glossary source terms match whole words, target terms match as case- and accent-insensitive substrings, so German compounds (Akku → Akkulaufzeit) pass.
 - 2026-12-13: Marks live with the window and are not saved. Reason: no project file in v1; the exported report keeps the record.
 - 2026-12-13 (taste pass): accent moved from indigo/lavender to ultramarine blue. Reason: the taste skill rejects violet and lavender as an accent; blue also reads as the proofreader's pencil. Kept distinct from Issue Sheet's steel blue by saturation and the galley-strip icon.
+- 2026-12-13 (CI audit): toolbar items are plain buttons (Add Files, Glossary, Check Again, Export QA Report); toolbar menus were reported as undescribed menu buttons by the accessibility audit. CSV export and Remove Glossary are in the File menu. The screenshots in `DesignAssets/` predate this change (they show the Glossary and Export menus); a recapture at 11:45 came back blank (display asleep or locked), so they were kept.
 - 2026-12-13 (review): only the unit's own source and target are read (never `alt-trans` TM/MT matches); annotation `mrk` elements (comments, terms) are transparent text, not tags; `translate="no"` on a file or group locks its units; a target without segment marks is compared with the whole unit; files with entity declarations are refused; every finding id includes the segment's position.

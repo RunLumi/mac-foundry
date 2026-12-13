@@ -17,6 +17,7 @@ struct ParityApp: App {
 struct ParityActions {
     var addFiles: (() -> Void)?
     var chooseGlossary: (() -> Void)?
+    var removeGlossary: (() -> Void)?
     var recheck: (() -> Void)?
     var exportPDF: (() -> Void)?
     var exportCSV: (() -> Void)?
@@ -45,6 +46,8 @@ struct ParityCommands: Commands {
             Button("Choose Glossary…") { actions?.chooseGlossary?() }
                 .keyboardShortcut("g", modifiers: [.command, .shift])
                 .disabled(actions?.chooseGlossary == nil)
+            Button("Remove Glossary") { actions?.removeGlossary?() }
+                .disabled(actions?.removeGlossary == nil)
         }
         CommandGroup(after: .importExport) {
             Button("Export QA Report…") { actions?.exportPDF?() }
