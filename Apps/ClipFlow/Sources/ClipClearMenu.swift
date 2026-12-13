@@ -20,6 +20,9 @@ struct ClipClearMenu: View {
             .disabled(history.clips.isEmpty)
         }
         .fixedSize()
+        // The audit found the pop-up button without a description; name it explicitly.
+        .accessibilityLabel("Clear history")
+        .help("Clear unpinned items or all items")
         .confirmationDialog(
             ClipCount.clearAllConfirmation(pinned: history.pinnedCount),
             isPresented: $confirmClearAll,
