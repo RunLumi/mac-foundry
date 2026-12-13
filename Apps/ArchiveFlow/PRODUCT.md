@@ -10,6 +10,8 @@ Create a portable ZIP or inspect its directory without opening its contents. Tar
 ## Current source scope
 Bounded ZIP32 STORE/DEFLATE creation, central directory preview and CRC-checked extraction of flat regular files into a new folder. Rejects path traversal, nested paths, special files, duplicate names, encrypted/unsupported entries, oversized expanded data. No RAR/7z, ZIP64, directory archives, encryption or claims of untrusted archive safety beyond these checks.
 
+Since 2026-12-13 (source, not yet in a store build): files can be dropped onto the window (one ZIP is inspected instead), the list is appended to and edited, and each file is checked before Create with the writer's own rules. Interface in English plus de, es, fr, it, ja, ko, pt-BR, zh-Hans and vi (machine-drafted, not native-reviewed).
+
 ## Acceptance
 Test with independent unzip, corrupt CRCs, traversal, symlinks, ambiguous Unicode names and expanded-size caps; verify no overwrite and cancellation.
 
