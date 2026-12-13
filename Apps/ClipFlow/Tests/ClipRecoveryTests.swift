@@ -42,8 +42,9 @@ final class ClipRecoveryTests: XCTestCase {
     private var start: ContinuousClock.Instant!
     private var step = 0
 
-    override func setUp() {
-        super.setUp()
+    // Async overrides run on the main actor; the synchronous ones are nonisolated and do not compile with Xcode 16.
+    override func setUp() async throws {
+        try await super.setUp()
         board = RecoveryTestPasteboard()
         history = ClipHistory(pasteboard: board)
         start = ContinuousClock.now
@@ -51,11 +52,11 @@ final class ClipRecoveryTests: XCTestCase {
         history.startCapture(at: start)
     }
 
-    override func tearDown() {
+    override func tearDown() async throws {
         history.pauseCapture()
         history = nil
         board = nil
-        super.tearDown()
+        try await super.tearDown()
     }
 
     /// Captures one synthetic copy, advancing the synthetic clock by one second per call.
