@@ -2,6 +2,8 @@
 
 Find one Mac Foundry app for paid work and sell it as a **$29.99 one-time purchase** on the U.S. Mac App Store. The active first test is [photo delivery credit and caption checks](2026-12-08.md). The recorded paid commitment count is **0 of 3**.
 
+The [design contract](DESIGN.md) defines the proposed photo delivery app.
+
 ## Schedule
 
 The Codex automation runs on weekdays at 9:30 a.m. in Asia/Ho_Chi_Minh. Resume this record each run. Save a dated update beside it when evidence, the decision, or the release state changes. Keep a next action and the source commit in each update.
@@ -12,3 +14,5 @@ The Codex automation runs on weekdays at 9:30 a.m. in Asia/Ho_Chi_Minh. Resume t
 4. **Submit and release.** Resolve the app name, bundle ID, SKU, version, price, availability, privacy declaration, support and screenshots. Apply the [release gates](../../../docs/RELEASE-GATES.md) and [QA rubric](../../../docs/QA-RUBRIC.md), including review of the candidate and independent output checks. Confirm the seller and Paid Apps Agreement. Use the signed build and artifact hash approved for the release. In App Store Connect, verify the uploaded build ID, processing state, attachment to the correct version, and review status before any retry. Select manual release and use the founder's approval of the candidate for signing, submission, and release. Confirm the U.S. listing is live at $29.99 and record its public URL, version, build, and date. [Apple pricing and release options](https://developer.apple.com/help/app-store-connect/manage-app-pricing/set-a-price/) · [Manual release](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/select-an-app-store-version-release-option/)
 
 When waiting for founder evidence, review, store access, or Apple, record the specific blocker and continue only work that can advance the current stage. Use the built-in browser for interactive store work and the official API when supported by the user's authorized access. Clear App Review issues on the same product before repeating submission. Stop this automation once the live U.S. listing and price are verified, or when the founder cancels the search.
+
+**Latest market check (2026-12-13):** [current alternatives, source-labeled search signals, and next validation action](2026-12-13.md). Paid commitments remain **0 of 3**; the production gate is not met.
