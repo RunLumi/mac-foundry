@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture: CAT-tool features that must not produce findings (alt-trans matches, comments,
+     a locked group) and a unit whose target has no segment marks. -->
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file original="catalog.docx" source-language="en-US" target-language="it-IT" datatype="plaintext">
+    <body>
+      <trans-unit id="1">
+        <source>Delivery in 3 days.</source>
+        <target></target>
+        <alt-trans match-quality="75"><source>Delivery in 5 days.</source><target>Consegna in 5 giorni.</target></alt-trans>
+      </trans-unit>
+      <trans-unit id="2">
+        <source>Two <mrk mtype="x-sdl-comment" mid="c1">wheels</mrk> included.</source>
+        <target>Due ruote incluse.</target>
+      </trans-unit>
+      <group id="g1" translate="no">
+        <trans-unit id="3"><source>NW-77</source><target></target></trans-unit>
+      </group>
+      <trans-unit id="4">
+        <source>Pick a size. Then pick a colour.</source>
+        <seg-source><mrk mtype="seg" mid="1">Pick a size.</mrk> <mrk mtype="seg" mid="2">Then pick a colour.</mrk></seg-source>
+        <target>Scegli una taglia. Poi scegli un colore.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

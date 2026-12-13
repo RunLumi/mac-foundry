@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture for Parity tests. Fictional company and text; contains deliberate translation errors. -->
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file original="brochure.docx" source-language="en-US" target-language="de-DE" datatype="plaintext">
+    <body>
+      <trans-unit id="1"><source>Welcome to Northwind Cycles.</source><target>Willkommen bei Northwind Cycles.</target></trans-unit>
+      <trans-unit id="2"><source>Order 1,250 units by 30 June.</source><target>Bestellen Sie 1.205 Einheiten bis 30. Juni.</target></trans-unit>
+      <trans-unit id="3"><source>Click <g id="1">Save</g> to continue.</source><target>Klicken Sie auf Speichern, um fortzufahren.</target></trans-unit>
+      <trans-unit id="4"><source>Write to support@northwind.example for help.</source><target>Schreiben Sie an support@northwind.test, wenn Sie Hilfe brauchen.</target></trans-unit>
+      <trans-unit id="5"><source>Ride further on one charge.</source><target></target></trans-unit>
+      <trans-unit id="6"><source>Battery life</source><target>Akkulaufzeit</target></trans-unit>
+      <trans-unit id="7"><source>Northwind E-Bike</source><target>Northwind E-Bike</target></trans-unit>
+      <trans-unit id="8"><source>Do you need help?</source><target>Brauchen Sie Hilfe.</target></trans-unit>
+      <trans-unit id="9"><source>Battery life</source><target>Batterielaufzeit</target></trans-unit>
+      <trans-unit id="10"><source>Charge the battery before first use.</source><target>Laden Sie die Batterie vor dem ersten Gebrauch.</target></trans-unit>
+      <trans-unit id="11"><source>Free shipping on all orders.</source><target>Kostenloser  Versand für alle Bestellungen.</target></trans-unit>
+      <trans-unit id="12" translate="no"><source>SKU-4471</source><target>SKU-4471</target></trans-unit>
+      <trans-unit id="13"><source>Step <x id="3"/> of 4</source><target>Schritt <x id="3"/> von 4</target></trans-unit>
+      <trans-unit id="14"><source>Press <ph id="4">&lt;br/&gt;</ph> to start a new line.</source><target>Drücken Sie <ph id="4">&lt;br/&gt;</ph>, um eine neue Zeile zu beginnen.</target></trans-unit>
+    </body>
+  </file>
+</xliff>

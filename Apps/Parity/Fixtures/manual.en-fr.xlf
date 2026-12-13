@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture for Parity tests: an XLIFF 2.0 file with no errors. -->
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en-US" trgLang="fr-FR">
+  <file id="f1" original="manual.md">
+    <unit id="u1">
+      <segment id="s1"><source>Maximum load: 10,000 N.</source><target>Charge maximale : 10 000 N.</target></segment>
+      <segment id="s2"><source>Firmware version 2.5 is required.</source><target>La version 2,5 du micrologiciel est requise.</target></segment>
+    </unit>
+    <unit id="u2">
+      <segment id="s3"><source>Open <pc id="1">Settings</pc> and press <ph id="2"/>.</source><target>Ouvrez <pc id="1">Réglages</pc> et appuyez sur <ph id="2"/>.</target></segment>
+    </unit>
+    <unit id="u3" translate="no">
+      <segment id="s4"><source>NW-2026</source></segment>
+    </unit>
+  </file>
+</xliff>
