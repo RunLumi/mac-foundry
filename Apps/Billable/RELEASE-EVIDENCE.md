@@ -63,3 +63,13 @@ Observed:
 Defect found and fixed: the "From" date label wrapped onto two lines.
 
 Not exercised: issuing, saving the PDF, the double-billing warning in the UI, Settings, keyboard-only use, VoiceOver, dark appearance.
+
+## mac-improve run 2026-12-13 16:39 (branch feat/mac-improve-Billable-20261213-1639, unsigned, not a release build)
+
+Machine: Mac mini M4, macOS 27.2.1, Xcode 27.2. Details: [run log](../../docs/mac-improve-runs/20261213-1639-Billable.md).
+
+- `xcodebuild test … -skip-testing:BillableUITests CODE_SIGNING_ALLOWED=NO` (DerivedData on the internal disk): Executed 145 tests, 0 failures. New suites: JournalSelectionTests, BillingPeriodTests, AccessibilityLabelTests, InvoicePDFCheckTests, LocalizationTests.
+- Release build (`CODE_SIGNING_ALLOWED=NO`): BUILD SUCCEEDED; nine `.lproj` folders in the app.
+- Repo-root `swift test`: exit 0, 0 failures.
+- G02/G05/G06/G11: unit-level evidence only (states, menu commands, labels and contrast ratios, PDF read-back with the same PDFKit stack). Gate status unchanged: still **unknown** until manual and independent checks run.
+- Not run: UI walkthrough and screenshots, manual VoiceOver and Full Keyboard Access, minimum-width layout in German and French, physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12), native-speaker review of translations.

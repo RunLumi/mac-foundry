@@ -45,6 +45,12 @@ Default window 1280 × 780; minimum 980 × 560. Native `NavigationSplitView` wit
 | Import Time Export… | ⌘O (also drag a CSV onto the window) |
 | Issue Invoice… | ⌘↩ |
 | Export Lines as CSV… / Export JSON Snapshot… | Invoice menu (after an invoice is issued) |
+| Include / Exclude Selected | Entries menu, row context menu; Space toggles the selection in the table |
+| Toggle Selected | ⌥⌘T |
+| Include All | ⌥⌘A |
+| Exclude Already Billed | ⇧⌘B |
+| Next Client / Previous Client | ⌘] / ⌘[ (View menu; no wrap-around) |
+| Billing period | Period pop-up beside From/To: Whole Export, This Month, Last Month, Custom |
 | Settings | ⌘, |
 | Save Settings | ⌘S in Settings |
 
@@ -58,13 +64,18 @@ Default window 1280 × 780; minimum 980 × 560. Native `NavigationSplitView` wit
 | Ready | Live invoice with rounding difference, rate source per line and zero-rate notices. |
 | Review needed | Already-billed entries flagged in orange; issue requires a confirmation toggle. |
 | Issuing | Sheet with number preview, issue and due dates, client address and total. |
-| Success | Status line names the invoice, total and saved file; Lines CSV / JSON Snapshot exports appear. |
+| PDF check failed | The rendered PDF is re-opened (PDFKit) before the save panel; if the page count, number, client or total is missing, nothing is issued and the number is unused. Same stack as the renderer, so not an independent check. |
+| Success | Status line names the invoice, total and saved file and what the PDF check found; Lines CSV / JSON Snapshot exports appear. |
 | Cancelled save | "Not issued … number was not used"; ledger unchanged. |
 | Store unreadable | Orange status: "Ledger not saved"; saving is blocked so the damaged file is preserved. |
 
 ## Accessibility
 
-Native controls throughout. Include checkboxes are labelled with the entry description and date, and invoice lines read as one element ("Website: 2.25 hours at $120.00, $270.00"). Warnings use symbol + text, not color alone. **Not yet verified** with VoiceOver, Full Keyboard Access, Increase Contrast or contrast measurement.
+Native controls throughout. Include checkboxes are labelled with the entry description and date, and invoice lines read as one element ("Website: 2.25 hours at $120.00, $270.00"). Warnings use an orange symbol with primary-colour text (orange text on ledger paper is below 4.5:1). Issued-ledger and client rows read as one sentence; status-line messages are announced to VoiceOver. Ink-on-paper contrast is measured in unit tests (WCAG formula, light and dark). **Not yet verified** with VoiceOver, Full Keyboard Access or Increase Contrast by hand.
+
+## Languages
+
+Interface in English plus de, es, fr, it, ja, ko, pt-BR, zh-Hans and vi (String Catalog, machine-drafted, not native-reviewed). Labels and messages from the shared FoundryInvoice module and the invoice PDF itself stay English.
 
 ## Honest notices (always visible)
 

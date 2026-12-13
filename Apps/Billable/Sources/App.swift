@@ -30,6 +30,30 @@ struct BillableCommands: Commands {
             Button("Import Time Export…") { model.requestImport = true }
                 .keyboardShortcut("o", modifiers: .command)
         }
+        CommandGroup(after: .sidebar) {
+            Button("Next Client") { model.selectAdjacentClient(offset: 1) }
+                .keyboardShortcut("]", modifiers: .command)
+                .disabled(!model.canSelectNextClient)
+            Button("Previous Client") { model.selectAdjacentClient(offset: -1) }
+                .keyboardShortcut("[", modifiers: .command)
+                .disabled(!model.canSelectPreviousClient)
+        }
+        CommandMenu("Entries") {
+            Button("Include Selected") { model.includeSelected() }
+                .disabled(!model.hasVisibleSelection)
+            Button("Exclude Selected") { model.excludeSelected() }
+                .disabled(!model.hasVisibleSelection)
+            Button("Toggle Selected") { model.toggleSelected() }
+                .keyboardShortcut("t", modifiers: [.command, .option])
+                .disabled(!model.hasVisibleSelection)
+            Divider()
+            Button("Include All") { model.includeAllVisible() }
+                .keyboardShortcut("a", modifiers: [.command, .option])
+                .disabled(!model.hasVisibleEntries)
+            Button("Exclude Already Billed") { model.excludeBilledVisible() }
+                .keyboardShortcut("b", modifiers: [.command, .shift])
+                .disabled(!model.hasBilledVisible)
+        }
         CommandMenu("Invoice") {
             Button("Issue Invoice…") { model.issuing = true }
                 .keyboardShortcut(.return, modifiers: .command)

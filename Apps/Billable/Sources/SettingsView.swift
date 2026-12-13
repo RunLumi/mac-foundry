@@ -91,10 +91,10 @@ struct SettingsDraft: Equatable {
     func applied(to store: BillableStore) throws -> BillableStore {
         var next = store
         next.profile = profile
-        next.rates = RateCard(defaultRate: try Self.number(defaultRate, field: "Default rate"),
+        next.rates = RateCard(defaultRate: try Self.number(defaultRate, field: String(localized: "Default rate")),
                               overrides: try overrides.map { row in
             RateOverride(id: row.id, client: row.client, project: row.project.isEmpty ? nil : row.project,
-                         rate: try Self.number(row.rate, field: "Rate for \(row.client)"))
+                         rate: try Self.number(row.rate, field: String(localized: "Rate for \(row.client)")))
         })
         try next.rates.validate()
         try InvoiceNumberPattern.validate(pattern)
@@ -102,7 +102,7 @@ struct SettingsDraft: Equatable {
         prefs.currency = try CurrencyFormat(code: currencyCode, localeIdentifier: localeIdentifier)
         prefs.paymentTermsDays = max(0, min(365, termsDays))
         prefs.numberPattern = pattern
-        prefs.defaultTax = taxDefault ? TaxLine(label: taxLabel, percent: try Self.number(taxPercent, field: "Tax percent")) : nil
+        prefs.defaultTax = taxDefault ? TaxLine(label: taxLabel, percent: try Self.number(taxPercent, field: String(localized: "Tax percent"))) : nil
         next.preferences = prefs
         next.nextSequence = max(1, nextSequence)
         return next
@@ -111,7 +111,7 @@ struct SettingsDraft: Equatable {
     static func number(_ text: String, field: String) throws -> Decimal {
         switch DecimalParser.parse(text, allowCurrency: true) {
         case .success(let value): return value
-        case .failure(let failure): throw InvoiceError.invalidRate("\(field): \(failure.reason)")
+        case .failure(let failure): throw InvoiceError.invalidRate(String(localized: "\(field): \(failure.reason)"))
         }
     }
 }

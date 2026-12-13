@@ -24,7 +24,13 @@ struct ExportItem {
 enum DiscountKind: String, CaseIterable, Identifiable {
     case none, percent, fixed
     var id: String { rawValue }
-    var label: String { self == .none ? "None" : self == .percent ? "Percent" : "Amount" }
+    var label: String {
+        switch self {
+        case .none: String(localized: "None")
+        case .percent: String(localized: "Percent")
+        case .fixed: String(localized: "Amount")
+        }
+    }
 }
 
 /// Single source of state for the ledger desk. All figures come from FoundryInvoice.
@@ -44,6 +50,8 @@ enum DiscountKind: String, CaseIterable, Identifiable {
     var periodFrom = Date()
     var periodTo = Date()
     var excluded: Set<String> = []
+    /// Entry ids selected in the ledger table. Journal intents act only on the ones that are visible.
+    var journalSelection: Set<String> = []
     var grouping: LineGrouping
     var rounding: RoundingRule
     var useCSVRates: Bool
@@ -75,7 +83,7 @@ enum DiscountKind: String, CaseIterable, Identifiable {
         if let url {
             do { loaded = try BillableStore.load(from: url) } catch { storeProblem = error.localizedDescription }
         } else {
-            storeProblem = "Application Support is unavailable; settings and the ledger cannot be saved."
+            storeProblem = String(localized: "Application Support is unavailable; settings and the ledger cannot be saved.")
         }
         store = loaded
         grouping = loaded.preferences.grouping
@@ -91,7 +99,7 @@ enum DiscountKind: String, CaseIterable, Identifiable {
     /// Applies a new store (Settings or a recorded invoice) and writes it to disk.
     func commit(_ next: BillableStore) throws {
         guard storeProblem == nil, let storeURL else {
-            throw InvoiceError.storeUnreadable(storeProblem ?? "no location")
+            throw InvoiceError.storeUnreadable(storeProblem ?? String(localized: "no location"))
         }
         try next.save(to: storeURL)
         store = next
@@ -113,7 +121,7 @@ enum DiscountKind: String, CaseIterable, Identifiable {
                                         dateOrder: store.preferences.dateOrder)
             } catch is CancellationError {
             } catch {
-                self.error = "Could not read \(url.lastPathComponent): \(error.localizedDescription) The file was not changed."
+                self.error = String(localized: "Could not read \(url.lastPathComponent): \(error.localizedDescription) The file was not changed.")
             }
         }
     }
@@ -127,6 +135,7 @@ enum DiscountKind: String, CaseIterable, Identifiable {
         sourceName = pending.fileName
         self.pending = nil
         excluded = []
+        journalSelection = []
         lastIssued = nil
         applyDefaults()
         select(clients.first?.name)
@@ -173,6 +182,7 @@ enum DiscountKind: String, CaseIterable, Identifiable {
 
     func select(_ client: String?) {
         selectedClient = client
+        journalSelection = []
         let days = clientEntries(in: DayRange()).map(\.date)
         if let first = days.min(), let last = days.max() {
             periodFrom = Self.localDate(first)
@@ -180,7 +190,42 @@ enum DiscountKind: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Moves to the next or previous client in the sorted list. The ends do not wrap.
+    /// With no client selected, +1 selects the first client and -1 does nothing.
+    func selectAdjacentClient(offset: Int) {
+        guard let name = adjacentClientName(offset: offset) else { return }
+        select(name)
+    }
+
+    var canSelectNextClient: Bool { adjacentClientName(offset: 1) != nil }
+
+    var canSelectPreviousClient: Bool { adjacentClientName(offset: -1) != nil }
+
+    private func adjacentClientName(offset: Int) -> String? {
+        let names = clients.map(\.name)
+        guard let current = selectedClient, let index = names.firstIndex(of: current) else {
+            return offset > 0 ? names.first : nil
+        }
+        let target = index + offset
+        return names.indices.contains(target) ? names[target] : nil
+    }
+
     var period: DayRange { DayRange(from: DayDate(periodFrom), to: DayDate(periodTo)) }
+
+    /// Sets the period to a preset's range over the selected client's entries.
+    /// Custom, and presets with no entries to measure, change nothing.
+    func applyPeriod(_ preset: PeriodPreset, today: DayDate = DayDate(Date())) {
+        let days = clientEntries(in: DayRange()).map(\.date)
+        guard let range = PeriodPreset.range(for: preset, entryDays: days, today: today) else { return }
+        periodFrom = Self.localDate(range.from)
+        periodTo = Self.localDate(range.to)
+    }
+
+    /// The preset that matches the current date pickers, or `.custom` when none does.
+    var currentPreset: PeriodPreset {
+        PeriodPreset.matching(from: DayDate(periodFrom), to: DayDate(periodTo),
+                              entryDays: clientEntries(in: DayRange()).map(\.date), today: DayDate(Date()))
+    }
 
     func clientEntries(in range: DayRange) -> [TimeEntry] {
         guard let client = selectedClient, let entries = imported?.entries else { return [] }
@@ -188,6 +233,45 @@ enum DiscountKind: String, CaseIterable, Identifiable {
     }
 
     var billedOn: [String: String] { store.billedOn(clientEntries(in: period).map(\.id)) }
+
+    // MARK: Journal selection
+
+    /// Ids of the entries shown in the ledger table (selected client and period).
+    var visibleEntryIDs: [String] { clientEntries(in: period).map(\.id) }
+
+    /// The selected ids that are on screen. Selection never reaches entries outside the table.
+    private var visibleSelection: Set<String> { journalSelection.intersection(visibleEntryIDs) }
+
+    var hasVisibleSelection: Bool { !visibleSelection.isEmpty }
+
+    var hasVisibleEntries: Bool { !visibleEntryIDs.isEmpty }
+
+    var hasBilledVisible: Bool {
+        let billed = billedOn
+        return visibleEntryIDs.contains { billed[$0] != nil }
+    }
+
+    /// Includes the selected entries.
+    func includeSelected() { excluded = excluded.subtracting(visibleSelection) }
+
+    /// Excludes the selected entries.
+    func excludeSelected() { excluded = excluded.union(visibleSelection) }
+
+    /// Excludes the selection when every selected entry is included; otherwise includes them all.
+    func toggleSelected() {
+        let selected = visibleSelection
+        guard !selected.isEmpty else { return }
+        excluded = selected.isDisjoint(with: excluded) ? excluded.union(selected) : excluded.subtracting(selected)
+    }
+
+    /// Includes every entry in the ledger table.
+    func includeAllVisible() { excluded = excluded.subtracting(visibleEntryIDs) }
+
+    /// Excludes the visible entries that are already on an issued invoice.
+    func excludeBilledVisible() {
+        let billed = billedOn
+        excluded = excluded.union(visibleEntryIDs.filter { billed[$0] != nil })
+    }
 
     nonisolated static func localDate(_ day: DayDate) -> Date {
         Calendar.current.date(from: DateComponents(year: day.year, month: day.month, day: day.day)) ?? Date()

@@ -22,14 +22,21 @@ struct IssueSheet: View {
                 .overlay(RoundedRectangle(cornerRadius: 4).stroke(Ledger.rule))
                 .accessibilityLabel("Client billing address")
             if model.store.profile.isEmpty {
-                Label("Your business name is empty. Add your details in Settings (⌘,).", systemImage: "exclamationmark.circle")
-                    .foregroundStyle(.orange)
+                Label {
+                    Text("Your business name is empty. Add your details in Settings (⌘,).")
+                } icon: {
+                    Image(systemName: "exclamationmark.circle").foregroundStyle(.orange)
+                }
             }
             if let warning = check?.warning {
-                Label(warning, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                Label {
+                    Text(warning)
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                }
                 Toggle("I mean to bill these entries again", isOn: $acknowledged)
             }
-            ProductNotice("The number is recorded in the ledger only after the PDF is saved. Not tax or legal advice.")
+            ProductNotice(String(localized: "The number is recorded in the ledger only after the PDF is saved. Not tax or legal advice."))
             HStack {
                 Spacer()
                 Button("Cancel", role: .cancel) { model.issuing = false }.keyboardShortcut(.cancelAction)

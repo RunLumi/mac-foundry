@@ -5,20 +5,42 @@ import FoundryInvoice
 /// The accountant's-ledger identity: cream ledger paper, green column rules, serif headings and
 /// tabular figures. Colors have light and dark variants; status colors keep their system meaning.
 enum Ledger {
-    static func dynamic(light: (CGFloat, CGFloat, CGFloat), dark: (CGFloat, CGFloat, CGFloat)) -> Color {
+    /// An sRGB colour as plain components, so colours can be measured as well as drawn.
+    typealias RGB = (Double, Double, Double)
+
+    static func dynamic(light: RGB, dark: RGB) -> Color {
         Color(nsColor: NSColor(name: nil) { appearance in
             let isDark = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
             let c = isDark ? dark : light
-            return NSColor(srgbRed: c.0, green: c.1, blue: c.2, alpha: 1)
+            return NSColor(srgbRed: CGFloat(c.0), green: CGFloat(c.1), blue: CGFloat(c.2), alpha: 1)
         })
     }
 
+    static let paperRGB: (light: RGB, dark: RGB) = ((0.984, 0.976, 0.941), (0.125, 0.137, 0.129))
+    static let ruleRGB: (light: RGB, dark: RGB) = ((0.737, 0.827, 0.769), (0.212, 0.298, 0.251))
+    static let inkRGB: (light: RGB, dark: RGB) = ((0.184, 0.365, 0.290), (0.549, 0.780, 0.659))
+
     /// Ledger paper.
-    static let paper = dynamic(light: (0.984, 0.976, 0.941), dark: (0.125, 0.137, 0.129))
+    static let paper = dynamic(light: paperRGB.light, dark: paperRGB.dark)
     /// Green ruling between ledger rows.
-    static let rule = dynamic(light: (0.737, 0.827, 0.769), dark: (0.212, 0.298, 0.251))
+    static let rule = dynamic(light: ruleRGB.light, dark: ruleRGB.dark)
     /// Ledger-green ink for headings and the total (≈ 7:1 on paper in light mode).
-    static let ink = dynamic(light: (0.184, 0.365, 0.290), dark: (0.549, 0.780, 0.659))
+    static let ink = dynamic(light: inkRGB.light, dark: inkRGB.dark)
+
+    /// WCAG 2.x contrast ratio between two sRGB colours, from 1 (none) to 21 (black on white).
+    static func contrastRatio(_ a: RGB, _ b: RGB) -> Double {
+        let la = relativeLuminance(a)
+        let lb = relativeLuminance(b)
+        return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+    }
+
+    /// WCAG relative luminance of an sRGB colour (channels 0…1).
+    static func relativeLuminance(_ c: RGB) -> Double {
+        func linear(_ channel: Double) -> Double {
+            channel <= 0.03928 ? channel / 12.92 : pow((channel + 0.055) / 1.055, 2.4)
+        }
+        return 0.2126 * linear(c.0) + 0.7152 * linear(c.1) + 0.0722 * linear(c.2)
+    }
 
     static let heading = Font.system(.title2, design: .serif).weight(.semibold)
     static let subheading = Font.system(.headline, design: .serif)

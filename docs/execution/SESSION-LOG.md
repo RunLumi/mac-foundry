@@ -1286,3 +1286,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Not run locally: `ParityUITests` (shared accessibility audit + `ProofKeyboardTests`), because they inject keystrokes while the owner may be using this Mac; CI runs them. Unverified: VoiceOver, Full Keyboard Access, contrast measurement, signed/sandboxed run, real client files, StoreKit (not implemented).
 - Screenshots: `Apps/Parity/DesignAssets/` (Debug self-snapshots, synthetic fixtures, light/dark, default and minimum size). App Store: `Apps/Parity/APP-STORE-SUBMISSION.md` staged only; nothing entered in App Store Connect.
 - Next action: founder decides whether Parity (and daily builds) proceed under the strategy gate; if yes, run 10 real client XLIFF files from 3 CAT tools and record false alarms per check, then decide StoreKit vs paid upfront.
+
+### 2026-12-13 16:39 +07:00 — mac-improve: Billable
+- Scheduled `mac-foundry-app-improve` run (Opus reviewing, Haiku implementing). Worktree `/Volumes/SSD/mac-foundry-build/wt-improve-20261213-1639`, branch `feat/mac-improve-Billable-20261213-1639` from `origin/main` `0c1ccaf`. The shared checkout was not touched.
+- Store state 16:38: no rejections. Redline 1.0.1 READY_FOR_SALE, all other store apps WAITING_FOR_REVIEW. Billable is the first never-improved app alphabetically.
+- Shipped: keyboard journal (selection, Space, Entries menu), period presets and client stepping, VoiceOver and contrast fixes, PDF read-back check before saving, a nine-language String Catalog and ten-locale listing drafts. Billable unit tests 145/145; Release build OK; `swift test` OK.
+- Found: hosted XCTest runs hang in failure symbolication when DerivedData is on the external SSD. Use internal-disk DerivedData (lesson added to the automation README).
+- Release: Billable 1.0 (2) is in review, so no build or submission was made. Queued in `docs/release-queue.md`. Next: [run log](../mac-improve-runs/20261213-1639-Billable.md).

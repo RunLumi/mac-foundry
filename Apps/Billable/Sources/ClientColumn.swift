@@ -17,7 +17,7 @@ struct ClientColumn: View {
                 } header: {
                     Text("Unbilled").font(Ledger.columnLabel)
                 } footer: {
-                    Text("\(model.sourceName) · \(counted(imported.entries.count, "entry", "entries")). Amounts use the current invoice settings, before discount and tax.")
+                    Text("\(model.sourceName) · \(BillableCount.entries(imported.entries.count)). Amounts use the current invoice settings, before discount and tax.")
                         .font(.caption).foregroundStyle(.foundrySecondary)
                 }
             }
@@ -48,7 +48,7 @@ private struct ClientRow: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(client.name).lineLimit(2)
             HStack {
-                Text(Ledger.hours(client.unbilledSeconds) + " h").font(Ledger.smallFigure)
+                Text(String(localized: "\(Ledger.hours(client.unbilledSeconds)) h")).font(Ledger.smallFigure)
                 Spacer()
                 Text(currency.format(client.unbilledAmount)).font(Ledger.smallFigure)
             }
@@ -60,7 +60,9 @@ private struct ClientRow: View {
         }
         .padding(.vertical, 2)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(client.name), \(Ledger.hours(client.unbilledSeconds)) hours unbilled, about \(currency.format(client.unbilledAmount))")
+        .accessibilityLabel(LedgerAccessibility.clientRow(name: client.name, unbilledSeconds: client.unbilledSeconds,
+                                                          amount: currency.format(client.unbilledAmount),
+                                                          billedEntries: client.billedEntries))
     }
 }
 
@@ -74,5 +76,6 @@ private struct IssuedRow: View {
                 .font(.caption).foregroundStyle(.foundrySecondary).lineLimit(1)
         }
         .accessibilityElement(children: .combine)
+        .accessibilityLabel(LedgerAccessibility.issuedRow(issued))
     }
 }

@@ -25,8 +25,12 @@ struct LedgerSheet: View {
             totals
             rounding
             if let warning = model.doubleBilling?.warning {
-                Label(warning + " Issuing will ask you to confirm.", systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange).font(.callout)
+                Label {
+                    Text(String(localized: "\(warning) Issuing will ask you to confirm."))
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                }
+                .font(.callout)
             }
             ForEach(draft.notices, id: \.self) { notice in
                 Label(notice, systemImage: "exclamationmark.circle").font(.callout).foregroundStyle(.foundrySecondary)
@@ -51,14 +55,14 @@ struct LedgerSheet: View {
     private var totals: some View {
         let t = draft.totals
         return VStack(alignment: .trailing, spacing: 5) {
-            FigureRow(label: "Subtotal", value: currency.format(t.subtotal))
-            if t.discount > 0 { FigureRow(label: "Discount", value: "−" + currency.format(t.discount)) }
+            FigureRow(label: String(localized: "Subtotal"), value: currency.format(t.subtotal))
+            if t.discount > 0 { FigureRow(label: String(localized: "Discount"), value: "−" + currency.format(t.discount)) }
             if let tax = draft.request.tax {
-                if t.discount > 0 { FigureRow(label: "Taxable amount", value: currency.format(t.taxable)) }
+                if t.discount > 0 { FigureRow(label: String(localized: "Taxable amount"), value: currency.format(t.taxable)) }
                 FigureRow(label: tax.title, value: currency.format(t.tax))
             }
             LedgerRule(color: Ledger.ink)
-            FigureRow(label: "Total due", value: currency.format(t.total), emphasized: true)
+            FigureRow(label: String(localized: "Total due"), value: currency.format(t.total), emphasized: true)
             LedgerRule(double: true, color: Ledger.ink).frame(width: 140)
         }
         .padding(.leading, 60)
@@ -69,8 +73,7 @@ struct LedgerSheet: View {
         let t = draft.totals
         return VStack(alignment: .leading, spacing: 3) {
             Text(draft.request.rounding.summary)
-            Text("Tracked \(Ledger.hours(t.trackedSeconds)) h · billed \(Ledger.hours(t.billedSeconds)) h · "
-                 + "rounding \(Ledger.signedHours(t.roundingSeconds)) h = \(t.roundingAmount >= 0 ? "+" : "")\(currency.format(t.roundingAmount))")
+            Text("Tracked \(Ledger.hours(t.trackedSeconds)) h · billed \(Ledger.hours(t.billedSeconds)) h · rounding \(Ledger.signedHours(t.roundingSeconds)) h = \(t.roundingAmount >= 0 ? "+" : "")\(currency.format(t.roundingAmount))")
                 .font(Ledger.smallFigure)
         }
         .font(.callout).foregroundStyle(.foundrySecondary)
@@ -82,11 +85,16 @@ private struct LineRow: View {
     let line: InvoiceLine
     let currency: CurrencyFormat
 
+    /// " · rounding +0:15" for a line whose hours were rounded; empty otherwise.
+    private var roundingNote: String {
+        line.roundingSeconds != 0 ? String(localized: " · rounding \(Ledger.signedHours(line.roundingSeconds))") : ""
+    }
+
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 1) {
                 Text(line.title).lineLimit(3)
-                Text("\(line.detail) · \(line.rateSource.label)\(line.roundingSeconds != 0 ? " · rounding " + Ledger.signedHours(line.roundingSeconds) : "")")
+                Text("\(line.detail) · \(line.rateSource.label)\(roundingNote)")
                     .font(.caption).foregroundStyle(.foundrySecondary)
             }
             Spacer(minLength: 6)
