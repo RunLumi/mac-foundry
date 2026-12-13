@@ -1293,3 +1293,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Shipped: keyboard journal (selection, Space, Entries menu), period presets and client stepping, VoiceOver and contrast fixes, PDF read-back check before saving, a nine-language String Catalog and ten-locale listing drafts. Billable unit tests 145/145; Release build OK; `swift test` OK.
 - Found: hosted XCTest runs hang in failure symbolication when DerivedData is on the external SSD. Use internal-disk DerivedData (lesson added to the automation README).
 - Release: Billable 1.0 (2) is in review, so no build or submission was made. Queued in `docs/release-queue.md`. Next: [run log](../mac-improve-runs/20261213-1639-Billable.md).
+
+### 2026-12-13 22:38 +07:00 — mac-improve: ClipFlow
+- Scheduled `mac-foundry-app-improve` run (Opus reviewing, Haiku implementing). Worktree `/Volumes/SSD/mac-foundry-build/wt-improve-20261213-2238`, branch `feat/mac-improve-ClipFlow-20261213-2238` from `origin/main` `8fa3879`. The shared checkout was not touched.
+- Store state 22:38: no rejections. Redline 1.0.1 READY_FOR_SALE, all other store apps WAITING_FOR_REVIEW. ClipFlow is the first never-improved app alphabetically.
+- Shipped: History menu and keyboard recall, undo of one removal and Clear Unpinned, reading-pane facts, minutes left and VoiceOver row sentences/announcements, nine-language String Catalog and ten-locale listing drafts. ClipFlow unit tests 69/69; Release build OK; `swift test` OK.
+- Release: ClipFlow 0.1.0 (2) is in review, so no build or submission. Queued in `docs/release-queue.md`. Next: [run log](../mac-improve-runs/20261213-2238-ClipFlow.md).
