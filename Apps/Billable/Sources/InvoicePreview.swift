@@ -26,7 +26,7 @@ struct InvoicePreview: View {
     private func emptySheet(_ failure: Error) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Invoice preview").font(Ledger.heading).foregroundStyle(Ledger.ink)
-            Text(model.selectedClient == nil ? "Import a time export and choose a client." : failure.localizedDescription)
+            Text(model.selectedClient == nil ? String(localized: "Import a time export and choose a client.") : failure.localizedDescription)
                 .foregroundStyle(.foundrySecondary)
         }
     }
@@ -44,8 +44,8 @@ struct InvoicePreview: View {
 
     private var notices: some View {
         VStack(alignment: .leading, spacing: 4) {
-            ProductNotice("Not tax or legal advice. Check what an invoice must contain in your jurisdiction (tax IDs, VAT wording, numbering).")
-            ProductNotice("Billable does not track time. It bills the hours in the export you import.")
+            ProductNotice(String(localized: "Not tax or legal advice. Check what an invoice must contain in your jurisdiction (tax IDs, VAT wording, numbering)."))
+            ProductNotice(String(localized: "Billable does not track time. It bills the hours in the export you import."))
         }
     }
 }

@@ -13,8 +13,8 @@ struct MappingSheet: View {
             let preview = model.preview(pending)
             VStack(alignment: .leading, spacing: 12) {
                 Text("Map columns · \(pending.fileName)").font(Ledger.heading).foregroundStyle(Ledger.ink)
-                Text(pending.mapping.presetName.map { "Recognized as \($0). Header names are a best-effort guess; check each column." }
-                     ?? "No known export format recognized. Check each column.")
+                Text(pending.mapping.presetName.map { String(localized: "Recognized as \($0). Header names are a best-effort guess; check each column.") }
+                     ?? String(localized: "No known export format recognized. Check each column."))
                     .foregroundStyle(.foundrySecondary)
                 HStack(alignment: .top, spacing: 20) {
                     roleGrid(pending).frame(width: 330)
@@ -36,7 +36,7 @@ struct MappingSheet: View {
                     Picker(role.label, selection: column(role)) {
                         Text("Not mapped").tag(Int?.none)
                         ForEach(Array(pending.table.headers.enumerated()), id: \.offset) { index, header in
-                            Text(header.isEmpty ? "Column \(index + 1)" : header).tag(Int?.some(index))
+                            Text(header.isEmpty ? String(localized: "Column \(index + 1)") : header).tag(Int?.some(index))
                         }
                     }
                     .labelsHidden()
@@ -95,7 +95,7 @@ struct MappingSheet: View {
 
     private func footer(_ pending: PendingImport, _ preview: Result<ImportResult, Error>) -> some View {
         HStack {
-            ProductNotice("The file is read on this Mac and is not changed or uploaded.")
+            ProductNotice(String(localized: "The file is read on this Mac and is not changed or uploaded."))
             Button("Cancel", role: .cancel) { model.pending = nil }.keyboardShortcut(.cancelAction)
             if case .success(let result) = preview {
                 Button("Import \(result.entries.count) Entries") { model.accept(result, from: pending) }

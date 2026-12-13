@@ -26,7 +26,7 @@ struct LedgerDesk: View {
         .safeAreaInset(edge: .bottom) { statusLine }
         .dropDestination(for: URL.self) { urls, _ in
             guard let url = urls.first(where: { ["csv", "txt", "tsv"].contains($0.pathExtension.lowercased()) }) else {
-                model.error = "Drop a .csv time export (Toggl, Clockify, Harvest, Timing or similar)."
+                model.error = String(localized: "Drop a .csv time export (Toggl, Clockify, Harvest, Timing or similar).")
                 return false
             }
             model.read(url)
@@ -57,6 +57,11 @@ struct LedgerDesk: View {
                     .padding(6).allowsHitTesting(false)
             }
         }
+        .onChange(of: model.message) { old, new in
+            if LedgerAccessibility.shouldAnnounce(old: old, new: new), let new {
+                AccessibilityNotification.Announcement(LedgerAccessibility.announcement(for: new)).post()
+            }
+        }
     }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
@@ -74,9 +79,7 @@ struct LedgerDesk: View {
             Image(systemName: "tablecells").font(.system(size: 40)).foregroundStyle(Ledger.ink)
                 .accessibilityHidden(true)
             Text("Bring the time export you already have").font(Ledger.heading)
-            Text("Drop a CSV from Toggl Track, Clockify, Harvest or Timing here, or choose one. "
-                 + "Billable maps the columns, shows every row it cannot read, and turns the hours into an invoice. "
-                 + "It does not track time itself.")
+            Text("Drop a CSV from Toggl Track, Clockify, Harvest or Timing here, or choose one. Billable maps the columns, shows every row it cannot read, and turns the hours into an invoice. It does not track time itself.")
                 .multilineTextAlignment(.center).foregroundStyle(.foundrySecondary).frame(maxWidth: 460)
             Button("Choose Time Export…") { model.requestImport = true }
                 .buttonStyle(.borderedProminent).tint(Ledger.ink)
@@ -90,7 +93,11 @@ struct LedgerDesk: View {
     private var statusLine: some View {
         HStack(spacing: 8) {
             if let problem = model.storeProblem {
-                Label("Ledger not saved: \(problem)", systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
+                Label {
+                    Text("Ledger not saved: \(problem)")
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle").foregroundStyle(.orange)
+                }
             } else if let message = model.message {
                 Text(message).foregroundStyle(.foundrySecondary).lineLimit(1).textSelection(.enabled)
             } else {
