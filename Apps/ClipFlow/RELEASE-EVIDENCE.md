@@ -134,3 +134,12 @@ This action compiles the app and XCTest overlay only. **No test case ran.** It d
 - The adapter test injects `NSPasteboard.withUniqueName()` and releases it. It does not read general-board text/types or write to the general board. The XCTest host launched the app under the QA bundle ID; `ClipFlowApp` initializes a default `ClipHistory`, whose initializer samples only `NSPasteboard.general.changeCount`. The host log says existing state was not touched and new state would be written under the QA app container.
 - The app host logged an AppKit `layoutSubtreeIfNeeded` recursion warning before the XCTest suite began. A source/test search found no direct `layoutSubtreeIfNeeded`, `layoutIfNeeded`, or `setNeedsLayout` calls. The cause is unknown and needs native UI inspection. This was not a UI automation or visual test.
 - Test log and result bundle are under `/private/tmp/mac-foundry-clipflow-unit-run-20261208/`. Xcode used ad-hoc signing only. No production identity, upload or release action was used. All G01–G15 and clipboard privacy/race gates remain open.
+
+## mac-improve 2026-12-13 22:38 — source changes for the next version (no build uploaded)
+- Source: branch `feat/mac-improve-ClipFlow-20261213-2238` from `origin/main` `8fa3879`. Mac mini M4, macOS 27.2.1, Xcode 27.2.
+- `xcodebuild test -project ClipFlow.xcodeproj -scheme ClipFlow -destination platform=macOS -derivedDataPath $TMPDIR/clipflow-dd -skip-testing:ClipFlowUITests CODE_SIGNING_ALLOWED=NO`: Executed 69 tests, 0 failures, TEST SUCCEEDED (8 before this run).
+- Unsigned Release build (`CODE_SIGNING_ALLOWED=NO`): BUILD SUCCEEDED; the app bundle contains de, es, fr, it, ja, ko, pt-BR, vi and zh-Hans `.lproj`.
+- Repo-root `swift test`: exit 0, 0 failures.
+- No network API or URL in `Apps/ClipFlow/Sources` (grep). Entitlements unchanged (app sandbox only).
+- Gates: unit-level evidence only for G02 (kind and warnings with symbol and words), G05 (History menu and keys exist; keyboard-only walkthrough not run), G06 (row labels, named actions and announcements in code; no manual VoiceOver). No gate is marked passed.
+- Not run: UI walkthrough and screenshots (it writes the system clipboard; not needed because 0.1.0 is in review), manual VoiceOver and Full Keyboard Access, German/French layout at minimum sizes, Dark Mode capture, physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12), native-speaker review of translations.
