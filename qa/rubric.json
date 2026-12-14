@@ -545,6 +545,16 @@
       },
       "cases": {}
     },
+    "Draw": {
+      "commercial": false,
+      "threshold": 90,
+      "smoke": {
+        "control": "New Document",
+        "disabled": [],
+        "picker": true
+      },
+      "cases": {}
+    },
     "Parity": {
       "commercial": false,
       "threshold": 90,
