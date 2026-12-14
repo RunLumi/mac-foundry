@@ -129,7 +129,7 @@ final class SentApplicationTests: XCTestCase {
     /// Changing the retainage rate after an application was sent must not change that application, or the
     /// previous certificates the next one deducts.
     func testChangingRetainageLeavesSentApplicationsAlone() {
-        var job = Fixture.billed(Fixture.job(), app: 0, work: [Fixture.piping: 10_000_000 / 2])   // $50,000.00
+        var job = Fixture.billed(Fixture.job(), app: 0, work: [Fixture.piping: Cents(5_000_000)])   // $50,000.00
         let before = Calculator.sheet(job, applicationIndex: 0).summary
         job.addApplication()
         job.setRetainage(500)
