@@ -134,6 +134,29 @@ let icons: [String: (CGContext) -> Void] = [
         ctx.move(to: c); ctx.addLine(to: CGPoint(x: c.x, y: c.y + 72))
         ctx.move(to: c); ctx.addLine(to: CGPoint(x: c.x + 54, y: c.y - 30)); ctx.strokePath()
     },
+    "Draw": { ctx in
+        _ = drawBase(ctx, Palette(top: rgb(0x2E8A63), bottom: rgb(0x0F3D2B), ink: .white))
+        // A paper tape torn from a roll: three billing bars (before, this period, left to go) and the total ruled off.
+        let tape = CGRect(x: 262, y: 190, width: 500, height: 644)
+        page(ctx, tape, fill: rgb(0xFBF8F0))
+        ctx.setFillColor(rgb(0xD8D2C2).cgColor)
+        for i in 0..<9 { ctx.fillEllipse(in: CGRect(x: 290 + CGFloat(i) * 52.5, y: 204, width: 18, height: 18)) }
+        let rows: [(y: CGFloat, before: CGFloat, now: CGFloat)] = [(700, 270, 110), (596, 150, 190), (492, 60, 90)]
+        for row in rows {
+            bar(ctx, CGRect(x: 310, y: row.y, width: 404, height: 42), rgb(0xE4DFD1))
+            bar(ctx, CGRect(x: 310, y: row.y, width: row.before + row.now, height: 42), rgb(0x1B6B4B))
+            ctx.saveGState()
+            ctx.addPath(CGPath(roundedRect: CGRect(x: 310, y: row.y, width: row.before + row.now, height: 42), cornerWidth: 21, cornerHeight: 21, transform: nil))
+            ctx.clip()
+            ctx.setFillColor(rgb(0x6FD0A4).cgColor)
+            ctx.fill(CGRect(x: 310 + row.before, y: row.y, width: row.now, height: 42))
+            ctx.restoreGState()
+        }
+        ctx.setStrokeColor(rgb(0x2B2B28).cgColor); ctx.setLineWidth(8); ctx.setLineCap(.round)
+        ctx.move(to: CGPoint(x: 310, y: 420)); ctx.addLine(to: CGPoint(x: 714, y: 420)); ctx.strokePath()
+        bar(ctx, CGRect(x: 310, y: 330, width: 300, height: 54), rgb(0x2B2B28))
+        bar(ctx, CGRect(x: 640, y: 344, width: 74, height: 26), rgb(0xB9B3A5))
+    },
     "Parity": { ctx in
         _ = drawBase(ctx, Palette(top: rgb(0x3358C4), bottom: rgb(0x14246B), ink: .white))
         // Two galley strips, source over target. Matching words are tied by proof lines; the one that
