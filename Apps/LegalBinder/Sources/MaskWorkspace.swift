@@ -16,7 +16,7 @@ struct MaskWorkspace: View {
         @Bindable var model = model
         VStack(alignment: .leading, spacing: 12) {
             Text("Visual masking lab").font(.largeTitle.bold())
-            ProductNotice("Experimental image-only PDF. Manually mark all sensitive pixels; no guarantee all sensitive content was found. Text, forms, links and signatures are lost. Inspect the exported file independently before disclosure.")
+            ProductNotice(String(localized: "Experimental image-only PDF. Manually mark all sensitive pixels; no guarantee all sensitive content was found. Text, forms, links and signatures are lost. Inspect the exported file independently before disclosure."))
             HStack {
                 Button("Open source PDF", systemImage: "folder") { importing = true }.disabled(model.busy)
                 Spacer()

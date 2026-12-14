@@ -39,7 +39,7 @@ private struct PDFReader: NSViewRepresentable {
         view.autoScales = true
         view.displayMode = .singlePageContinuous
         view.backgroundColor = .underPageBackgroundColor
-        view.setAccessibilityLabel("Exhibit pages")
+        view.setAccessibilityLabel(String(localized: "Exhibit pages"))
         NotificationCenter.default.addObserver(context.coordinator, selector: #selector(Coordinator.pageChanged(_:)),
                                                name: .PDFViewPageChanged, object: view)
         return view

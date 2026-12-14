@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import FoundryCore
 import Observation
@@ -14,8 +15,8 @@ struct Exhibit: Identifiable, Equatable {
 
     /// Navigator subtitle: scan state, page count and Bates span once a range is planned.
     func detail(range: ExhibitRange?, prefix: String) -> String {
-        guard let scan else { return "Not scanned" }
-        let pages = scan.pages == 1 ? "1 page" : "\(scan.pages) pages"
+        guard let scan else { return String(localized: "Not scanned") }
+        let pages = LocalizedCount.pages(scan.pages)
         guard let range else { return pages }
         return "\(pages) · \(range.batesRange(prefix: prefix))"
     }
@@ -24,7 +25,17 @@ struct Exhibit: Identifiable, Equatable {
 
 /// A page-linked review item. A regex hit is not a determination; no hit is not assurance.
 struct Finding: Identifiable, Equatable {
-    enum Kind: String { case possibleIdentifier = "Possible identifier", noText = "No text layer" }
+    /// `rawValue` is a stable identifier used in ids and tests; `title` is what people read.
+    enum Kind: String {
+        case possibleIdentifier = "Possible identifier", noText = "No text layer"
+
+        var title: String {
+            switch self {
+            case .possibleIdentifier: return String(localized: "Possible identifier")
+            case .noText: return String(localized: "No text layer")
+            }
+        }
+    }
     let exhibitID: UUID
     let page: Int
     let kind: Kind
@@ -44,9 +55,16 @@ struct Finding: Identifiable, Equatable {
     var error: String?
     var output: ExportDocument?
     var exporting = false
+    /// Read-back status of the last saved binder. Cleared when the inputs change, since it no longer describes the binder.
+    var lastExport: ExportRecord?
+    /// The window's undo manager, set by the view. Reorders and removes register here.
+    @ObservationIgnored weak var undoManager: UndoManager?
     private var work: Task<Void, Never>?
     private var inputGeneration: UInt64 = 0
     private let engine = ExhibitEngine()
+    /// Removed exhibits whose access grant is held so undo can restore them. Bounded; oldest released first.
+    private var retiredGrants: [Exhibit] = []
+    private let retiredGrantLimit = 50
 
     var scanned: Bool { !exhibits.isEmpty && exhibits.allSatisfy { $0.scan != nil } }
     var totalPages: Int { exhibits.reduce(0) { $0 + ($1.scan?.pages ?? 0) } }
@@ -71,18 +89,19 @@ struct Finding: Identifiable, Equatable {
 
     /// Review ledger header. A missing flag is never presented as assurance.
     var ledgerStatus: String {
-        if exhibits.isEmpty { return "Add exhibits to begin." }
-        if !scanned { return "Not scanned. Scan text (⌘R) to list possible identifiers and text-less pages." }
-        if findings.isEmpty { return "No flags found. That is not assurance: review every page yourself." }
-        return "\(openFindings) of \(counted(findings.count, "item")) still to review · ⌘] next"
+        if exhibits.isEmpty { return String(localized: "Add exhibits to begin.") }
+        if !scanned { return String(localized: "Not scanned. Scan text (⌘R) to list possible identifiers and text-less pages.") }
+        if findings.isEmpty { return String(localized: "No flags found. That is not assurance: review every page yourself.") }
+        return String(localized: "\(openFindings) of \(LocalizedCount.items(findings.count)) still to review · ⌘] next")
     }
 
     /// Export plan summary: exhibit/page totals and the Bates span, or a prompt to scan first.
     var planSummary: String {
         guard scanned, let first = ranges.first, let last = ranges.last else {
-            return "Scan to plan Bates numbers."
+            return String(localized: "Scan to plan Bates numbers.")
         }
-        return "\(counted(exhibits.count, "exhibit")) · \(counted(totalPages, "page"))\n"
+        let totals = String(localized: "\(LocalizedCount.exhibits(exhibits.count)) · \(LocalizedCount.pages(totalPages))")
+        return totals + "\n"
             + BatesNumber.format(prefix: prefix, number: first.firstNumber) + " – "
             + BatesNumber.format(prefix: prefix, number: last.lastNumber)
     }
@@ -98,10 +117,27 @@ struct Finding: Identifiable, Equatable {
         do { add(try result.get()) } catch { self.error = error.localizedDescription }
     }
 
-    /// Save panel outcome. The built output is discarded either way; a failed save is reported.
+    /// Save panel outcome. A saved file is read back and compared with the built bytes; a failed save is reported.
+    /// The built output is discarded either way.
     func exportFinished(_ result: Result<URL, Error>) {
-        if case .failure(let failure) = result { error = failure.localizedDescription }
+        switch result {
+        case .success(let url):
+            if let built = output?.data {
+                // The save panel URL may be security scoped; access is held only for the read.
+                let granted = url.startAccessingSecurityScopedResource()
+                defer { if granted { url.stopAccessingSecurityScopedResource() } }
+                lastExport = ExportReadBack.check(saved: url, built: built)
+            }
+        case .failure(let failure):
+            error = failure.localizedDescription
+        }
         invalidateOutput()
+    }
+
+    /// Shows the last saved binder in Finder.
+    func revealLastExport() {
+        guard let url = lastExport?.url else { return }
+        NSWorkspace.shared.activateFileViewerSelecting([url])
     }
 
     /// Drag-and-drop of PDFs onto the navigator; refused while a job runs.
@@ -117,24 +153,29 @@ struct Finding: Identifiable, Equatable {
         guard !fresh.isEmpty else { return }
         exhibits += fresh.map { Exhibit(url: $0, granted: $0.startAccessingSecurityScopedResource()) }
         if selection == nil { selection = exhibits.first?.id }
+        // Undo entries hold exhibits that a new file would not be in; dropping them keeps undo from losing files.
+        undoManager?.removeAllActions(withTarget: self)
+        releaseRetiredGrants()
         invalidate()
     }
 
     func remove(_ ids: Set<UUID>) {
         guard !busy, exhibits.contains(where: { ids.contains($0.id) }) else { return }
-        for exhibit in exhibits where ids.contains(exhibit.id) && exhibit.granted {
-            exhibit.url.stopAccessingSecurityScopedResource()
-        }
-        exhibits.removeAll { ids.contains($0.id) }
+        let before = exhibits
+        let count = exhibits.filter { ids.contains($0.id) }.count
+        replaceExhibits(exhibits.filter { !ids.contains($0.id) })
         if let selection, ids.contains(selection) { self.selection = exhibits.first?.id }
         invalidate()
+        registerRestore(before, actionName: count > 1 ? String(localized: "Remove Exhibits") : String(localized: "Remove Exhibit"))
     }
 
     func move(from source: IndexSet, to destination: Int) {
         guard !busy else { return }
+        let before = exhibits
         exhibits.move(fromOffsets: source, toOffset: destination)
         inputGeneration &+= 1
         invalidateOutput()
+        recordOrder(before, actionName: String(localized: "Move Exhibit"))
     }
 
     func moveSelected(by offset: Int) {
@@ -142,9 +183,17 @@ struct Finding: Identifiable, Equatable {
         guard let index = exhibits.firstIndex(where: { $0.id == selection }) else { return }
         let target = index + offset
         guard exhibits.indices.contains(target) else { return }
+        let before = exhibits
         exhibits.swapAt(index, target)
         inputGeneration &+= 1
         invalidateOutput()
+        recordOrder(before, actionName: String(localized: "Move Exhibit"))
+    }
+
+    /// Stops access held for removed exhibits. Undo can no longer restore them once this runs.
+    func releaseRetiredGrants() {
+        for exhibit in retiredGrants { exhibit.url.stopAccessingSecurityScopedResource() }
+        retiredGrants = []
     }
 
     func jump(to finding: Finding) {
@@ -163,6 +212,28 @@ struct Finding: Identifiable, Equatable {
     func toggleReviewed(_ finding: Finding) {
         guard !busy else { return }
         if reviewed.contains(finding.id) { reviewed.remove(finding.id) } else { reviewed.insert(finding.id) }
+    }
+
+    /// The finding on the page being viewed; an open one is preferred over a reviewed one on the same page.
+    var currentFinding: Finding? {
+        let here = findings.filter { $0.exhibitID == selection && $0.page == focusedPage + 1 }
+        return here.first { !reviewed.contains($0.id) } ?? here.first
+    }
+
+    /// Keyboard toggle (⌘↩) for the finding on the current page.
+    func toggleCurrentReviewed() {
+        guard !busy, let finding = currentFinding else { return }
+        toggleReviewed(finding)
+    }
+
+    /// Keyboard review (⇧⌘↩): mark the current finding reviewed, then show the next open one, wrapping.
+    func reviewCurrentAndAdvance() {
+        guard !busy, let finding = currentFinding else { return }
+        reviewed.insert(finding.id)
+        let all = findings
+        guard let index = all.firstIndex(where: { $0.id == finding.id }) else { return }
+        let ordered = all[(index + 1)...] + all[..<index]
+        if let next = ordered.first(where: { !reviewed.contains($0.id) }) { jump(to: next) }
     }
 
     func cancel() { work?.cancel() }
@@ -221,9 +292,52 @@ struct Finding: Identifiable, Equatable {
     }
     #endif
 
+    /// Undo for a reorder or removal. Restoring a different set of exhibits clears every scan, as removal does.
+    private func restoreOrder(_ snapshot: [Exhibit], actionName: String) {
+        // Refused while busy. The entry is dropped rather than re-registered: a re-registered copy of this
+        // restore would land on the redo stack and make redo move the list backwards.
+        guard !busy else { return }
+        let previous = exhibits
+        let membershipChanged = Set(previous.map(\.id)) != Set(snapshot.map(\.id))
+        // A pure reorder restores order only: the current values (and scans) are kept, never a stale snapshot.
+        let current = Dictionary(uniqueKeysWithValues: previous.map { ($0.id, $0) })
+        replaceExhibits(membershipChanged ? snapshot : snapshot.compactMap { current[$0.id] })
+        if !exhibits.contains(where: { $0.id == selection }) { selection = exhibits.first?.id }
+        if membershipChanged { invalidate() } else { inputGeneration &+= 1; invalidateOutput() }
+        registerRestore(previous, actionName: actionName)
+    }
+
+    /// Replaces the list. Access held for dropped exhibits is parked (not released) so undo can restore them.
+    private func replaceExhibits(_ new: [Exhibit]) {
+        let kept = Set(new.map(\.id))
+        retire(exhibits.filter { $0.granted && !kept.contains($0.id) })
+        retiredGrants.removeAll { kept.contains($0.id) }
+        exhibits = new
+    }
+
+    /// Parks grants for removed exhibits, releasing the oldest once the bound is exceeded.
+    private func retire(_ dropped: [Exhibit]) {
+        retiredGrants += dropped
+        let excess = retiredGrants.count - retiredGrantLimit
+        guard excess > 0 else { return }
+        for exhibit in retiredGrants.prefix(excess) { exhibit.url.stopAccessingSecurityScopedResource() }
+        retiredGrants.removeFirst(excess)
+    }
+
+    /// Registers undo only when the order actually changed.
+    private func recordOrder(_ before: [Exhibit], actionName: String) {
+        guard before.map(\.id) != exhibits.map(\.id) else { return }
+        registerRestore(before, actionName: actionName)
+    }
+
+    private func registerRestore(_ snapshot: [Exhibit], actionName: String) {
+        undoManager?.registerUndo(withTarget: self) { $0.restoreOrder(snapshot, actionName: actionName) }
+        undoManager?.setActionName(actionName)
+    }
+
     private func invalidate() {
         inputGeneration &+= 1
         for index in exhibits.indices { exhibits[index].scan = nil }
-        reviewed = []; acknowledged = false; output = nil
+        reviewed = []; acknowledged = false; output = nil; lastExport = nil
     }
 }
