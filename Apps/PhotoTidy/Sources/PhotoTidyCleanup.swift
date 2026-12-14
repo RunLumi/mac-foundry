@@ -12,13 +12,13 @@ enum PhotoTidyCleanupError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .notAnExactDuplicateGroup:
-            "Move to Trash is available only for a file in a group of exact matches."
+            String(localized: "Move to Trash is available only for a file in a group of exact matches.")
         case .unsupportedFile:
-            "The selected item is no longer a regular image inside the scanned folder."
+            String(localized: "The selected item is no longer a regular image inside the scanned folder.")
         case .changedSinceScan:
-            "A file in this exact-duplicate group changed after the scan. Scan the folder again before moving it."
+            String(localized: "A file in this exact-duplicate group changed after the scan. Scan the folder again before moving it.")
         case .couldNotVerify:
-            "PhotoTidy could not verify this image before moving it."
+            String(localized: "PhotoTidy could not verify this image before moving it.")
         }
     }
 }
