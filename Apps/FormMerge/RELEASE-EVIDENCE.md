@@ -84,3 +84,21 @@ Engine level only, synthetic fixtures. Not a UI walkthrough, not a signed build,
 Method: the Debug app was launched with synthetic demo inputs passed in environment variables (`#if DEBUG` hooks only) and `FOUNDRY_SNAPSHOT_DIR` (FoundryUI `DebugSnapshot`), in light appearance at the default window size. The app drew its own view hierarchy; this is not a screen capture. System materials (sidebar, selection highlight) and some PDFView content are not drawn faithfully, so those areas are **not visually verified**. Nothing was clicked by hand. Keyboard-only use, VoiceOver, dark appearance and small-window layouts are **not tested**.
 
 Observed: the template loaded (2 pages, 6 of 7 fields fillable, 1 read-only) and the CSV loaded (20 rows, 7 columns). Auto-mapping matched every fillable field; the row stepper showed row 1 of 20 as "Row ready", with a live filename preview. Not verified: the filled values in the live preview canvas. The snapshot drew the page text but no form widgets, so whether the preview really shows row values on screen is unknown.
+
+## mac-improve run 2026-12-14 10:39 (source only; no build uploaded)
+
+Commit: the mac-improve 20261214-1039 PR on top of `73a63c3`. Unsigned builds only; the version and build stay 1.0 (2).
+
+- **Unit tests:** `xcodebuild test … -skip-testing:FormMergeUITests CODE_SIGNING_ALLOWED=NO` executed **102 tests, 0 failures** (51 before).
+- **Repo-root `swift test`:** exit 0. **Release build** (unsigned): BUILD SUCCEEDED, with ten `.lproj` folders.
+- **Gate evidence added (unit level only, nothing marked passed):**
+  - **G01:** a changed or missing template/CSV blocks merge before any write (`InputReloadTests`).
+  - **G02:** the stale state is shown in words plus a symbol.
+  - **G05:** menu commands with shortcuts for the trays and the problem rows; no keyboard-only walkthrough.
+  - **G06:** slug text contrast is computed at ≥ 4.5:1 in both appearances (`InkContrastTests`), and the slug is a labelled VoiceOver element; no manual VoiceOver.
+  - **G08:** wrong drop types, folders, and changed or missing inputs are refused in words (`InputDropTests`, `InputFingerprintTests`).
+- **Not run:**
+  - UI tests and the accessibility audit: the runner hung before connecting on this Mac (exit 65).
+  - Screenshots, and signed sandbox drag and drop.
+  - Native-speaker translation review.
+  - Physical-device QA and independent review: not run (founder waiver 2026-12-12).

@@ -1306,3 +1306,20 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - ClipFlow PR #53: the accessibility audit rejected the "Clear" SwiftUI `Menu`. Replaced it with two plain buttons (`1b5e016`), unit tests 69/69, merged as #53 (cbf2d61) after CI passed.
 - CutFast shipped: Trim menu with bracket shortcuts, drag and drop to open, timecode range track and entry, derivative names with length readback, nine-language catalog and ten-locale listing drafts. Unit tests 54/54; Release build OK; `swift test` OK.
 - Release: CutFast 0.1.0 (2) is in review, so no build or submission was made. Next build must be ≥ 4 (build 3 already uploaded). Queued in `docs/release-queue.md`. Run log: `docs/mac-improve-runs/20261214-0446-CutFast.md`.
+
+## 2026-12-14 10:39 +07 — mac-improve FormMerge
+- Scheduled `mac-foundry-app-improve` run (Opus reviewing, Haiku implementing).
+  - Worktree `/Volumes/SSD/mac-foundry-build/wt-improve-20261214-1039`, branch `feat/mac-improve-FormMerge-20261214-1039` from `origin/main` `73a63c3`.
+  - The shared checkout was not touched.
+  - The lock file from 04:37 was stale (more than 5 h old) and was taken over.
+- CutFast PR #54: reviewed; checks green and merge state clean; squash-merged as `73a63c3`.
+- Store state 10:38: no rejections. Redline 1.0.1 READY_FOR_SALE; all other store apps WAITING_FOR_REVIEW.
+- FormMerge shipped:
+  - drop a PDF/CSV on the window;
+  - View ▸ trays (⌘1–⌘4, ⌥⌘I) and Merge ▸ next/previous row with a problem (⌥⌘] / ⌥⌘[);
+  - Dark Mode slug contrast and a VoiceOver slug summary;
+  - a stale-input guard with Reload Inputs (⌘R);
+  - a nine-language catalog (144 keys) and ten-locale listing drafts.
+- Results: unit tests 102/102 (51 before); `swift test` exit 0; Release build OK. The UI runner hung before connecting (environmental), so there is no audit or screenshots.
+- Release: FormMerge 1.0 (2) is in review, so no build or submission was made. Queued in `docs/release-queue.md`. Run log: `docs/mac-improve-runs/20261214-1039-FormMerge.md`.
+- Disk: `/Volumes/SANDISK-Data` had 889 MB free (100%). Queued for the founder; nothing was deleted.
