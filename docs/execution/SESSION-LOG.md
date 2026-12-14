@@ -1343,3 +1343,19 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - LegalBinder shipped: keyboard review (⌘↩ / ⇧⌘↩), undo for reorder/remove, VoiceOver row sentences and actions, saved-binder read-back status, a nine-language catalog (95 keys) and ten-locale listing drafts.
 - Results: unit tests 117/117 (72 before); XCUITest accessibility audits 3/3 (light, dark, empty; the runner connected this time); `swift test` exit 0; Release build OK.
 - Release: 1.0 (3) is in review, and LegalBinder submissions need founder approval. Queued in `docs/release-queue.md`. Run log: `docs/mac-improve-runs/20261214-1639-LegalBinder.md`.
+
+## 2026-12-14 22:37 +07 — mac-improve PhotoTidy
+- Scheduled `mac-foundry-app-improve` run (Opus reviewing, Haiku implementing).
+  - Worktree `/Volumes/SSD/mac-foundry-build/wt-improve-20261214-2237`, branch `feat/mac-improve-PhotoTidy-20261214-2237` from `origin/main` `b9c2108`.
+  - The shared checkout was not touched.
+- Store state 22:37: no rejections. Redline 1.0.1 READY_FOR_SALE; all other store apps WAITING_FOR_REVIEW. No open mac-improve PRs.
+- PhotoTidy shipped:
+  - a Review menu (⌘1/⌘2) and Rescan (⌘R);
+  - drop a folder to scan;
+  - closeness words and pixel sizes on the Similar bench;
+  - VoiceOver sentences;
+  - a nine-language catalog (63 keys) and ten-locale listing drafts.
+- Results: unit tests 40/40 (11 before); Release build OK.
+  - `swift test`: one flaky FoundryFonts failure, which passed on rerun; fixed in #60.
+  - UI tests not run (Mac in use).
+- Release: 0.1.0 (3) is in review, so no build or submission was made. Queued in `docs/release-queue.md`. Run log: `docs/mac-improve-runs/20261214-2237-PhotoTidy.md`.
