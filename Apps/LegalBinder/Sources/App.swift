@@ -34,9 +34,21 @@ struct BinderCommands: Commands {
             Button("Scan Text") { model.scan() }.keyboardShortcut("r").disabled(model.busy || model.exhibits.isEmpty)
             Button("Next Finding") { model.step(finding: 1) }.keyboardShortcut("]").disabled(model.findings.isEmpty)
             Button("Previous Finding") { model.step(finding: -1) }.keyboardShortcut("[").disabled(model.findings.isEmpty)
+            Button(reviewToggleTitle) {
+                model.toggleCurrentReviewed()
+            }
+                .keyboardShortcut(.return, modifiers: .command).disabled(model.busy || model.currentFinding == nil)
+            Button("Mark Reviewed and Show Next") { model.reviewCurrentAndAdvance() }
+                .keyboardShortcut(.return, modifiers: [.command, .shift]).disabled(model.busy || model.currentFinding == nil)
             Divider()
             Button("Build Exhibit PDF…") { model.build() }.keyboardShortcut("b").disabled(!model.canBuild)
         }
+    }
+
+    /// Shown for the finding on the current page; the title follows the review state.
+    private var reviewToggleTitle: String {
+        let isReviewed = model.currentFinding.map { model.reviewed.contains($0.id) } == true
+        return isReviewed ? String(localized: "Mark Not Reviewed") : String(localized: "Mark Reviewed")
     }
 }
 
@@ -52,6 +64,7 @@ extension FocusedValues {
 struct CaseDesk: View {
     @Bindable var model: BinderModel
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.undoManager) private var undoManager
     @State private var importing = false
     @State private var showLedger = true
 
@@ -64,8 +77,11 @@ struct CaseDesk: View {
                 if showLedger { ReviewLedger(model: model).frame(minWidth: 280, idealWidth: 310, maxWidth: 380) }
             }
         }
-        .navigationTitle(model.exhibits.isEmpty ? "Legal Binder" : "Legal Binder — \(counted(model.exhibits.count, "exhibit"))")
+        .navigationTitle(model.exhibits.isEmpty ? String(localized: "Legal Binder")
+                         : String(localized: "Legal Binder — \(LocalizedCount.exhibits(model.exhibits.count))"))
         .toolbar { toolbar }
+        .onAppear { model.undoManager = undoManager }
+        .onChange(of: undoManager) { _, new in model.undoManager = new }
         .focusedSceneValue(\.addExhibits) { importing = true }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.pdf], allowsMultipleSelection: true) { result in
             model.importFinished(result)

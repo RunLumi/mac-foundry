@@ -27,6 +27,20 @@ struct ExhibitNavigator: View {
                             .contextMenu {
                                 Button("Remove from Binder") { model.remove([exhibit.id]) }.disabled(model.busy)
                             }
+                            .accessibilityAction(named: "Move Up") {
+                                guard !model.busy, index > 0 else { return }
+                                model.selection = exhibit.id
+                                model.moveSelected(by: -1)
+                            }
+                            .accessibilityAction(named: "Move Down") {
+                                guard !model.busy, index < model.exhibits.count - 1 else { return }
+                                model.selection = exhibit.id
+                                model.moveSelected(by: 1)
+                            }
+                            .accessibilityAction(named: "Remove from Binder") {
+                                guard !model.busy else { return }
+                                model.remove([exhibit.id])
+                            }
                     }
                     .onMove { model.move(from: $0, to: $1) }
                     .moveDisabled(model.busy)
@@ -48,7 +62,7 @@ struct ExhibitNavigator: View {
 
     private var footer: some View {
         HStack {
-            Text(model.scanned ? counted(model.totalPages, "page") : "Not scanned").monospacedDigit()
+            Text(model.scanned ? LocalizedCount.pages(model.totalPages) : String(localized: "Not scanned")).monospacedDigit()
             Spacer()
             Text("Remove does not delete files").foregroundStyle(.foundrySecondary)
         }
@@ -70,12 +84,15 @@ private struct ExhibitRow: View {
                 .font(.system(.callout, design: .serif).weight(.semibold)).monospacedDigit()
                 .frame(minWidth: 28).padding(.vertical, 2).padding(.horizontal, 4)
                 .background(RoundedRectangle(cornerRadius: 4).fill(.quaternary))
-                .accessibilityLabel(label.map { "Exhibit \($0)" } ?? "Position \(index + 1)")
             VStack(alignment: .leading, spacing: 2) {
                 Text(exhibit.name).lineLimit(1).truncationMode(.middle)
                 Text(exhibit.detail(range: range, prefix: prefix)).font(.caption).foregroundStyle(.foundrySecondary).monospacedDigit()
             }
         }
         .padding(.vertical, 2)
+        // One VoiceOver stop per row: the badge, name and detail are spoken as a single sentence.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(AccessibilityText.exhibitRow(label: label, position: index + 1, name: exhibit.name,
+                                                         detail: exhibit.detail(range: range, prefix: prefix)))
     }
 }

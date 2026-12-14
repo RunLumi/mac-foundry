@@ -1334,3 +1334,12 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Results: unit tests 102/102 (51 before); `swift test` exit 0; Release build OK. The UI runner hung before connecting (environmental), so there is no audit or screenshots.
 - Release: FormMerge 1.0 (2) is in review, so no build or submission was made. Queued in `docs/release-queue.md`. Run log: `docs/mac-improve-runs/20261214-1039-FormMerge.md`.
 - Disk: `/Volumes/SANDISK-Data` had 889 MB free (100%). Queued for the founder; nothing was deleted.
+
+## 2026-12-14 16:39 +07 — mac-improve LegalBinder
+- Scheduled `mac-foundry-app-improve` run (Opus reviewing, Haiku implementing).
+  - Worktree `/Volumes/SSD/mac-foundry-build/wt-improve-20261214-1639`, branch `feat/mac-improve-LegalBinder-20261214-1639` from `origin/main` `9e95394`.
+  - The shared checkout was not touched.
+- Store state 16:38: no rejections. Redline 1.0.1 READY_FOR_SALE; all other store apps WAITING_FOR_REVIEW. No open mac-improve PRs.
+- LegalBinder shipped: keyboard review (⌘↩ / ⇧⌘↩), undo for reorder/remove, VoiceOver row sentences and actions, saved-binder read-back status, a nine-language catalog (95 keys) and ten-locale listing drafts.
+- Results: unit tests 117/117 (72 before); XCUITest accessibility audits 3/3 (light, dark, empty; the runner connected this time); `swift test` exit 0; Release build OK.
+- Release: 1.0 (3) is in review, and LegalBinder submissions need founder approval. Queued in `docs/release-queue.md`. Run log: `docs/mac-improve-runs/20261214-1639-LegalBinder.md`.
