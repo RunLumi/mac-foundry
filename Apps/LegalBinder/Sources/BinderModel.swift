@@ -331,7 +331,10 @@ struct Finding: Identifiable, Equatable {
     }
 
     private func registerRestore(_ snapshot: [Exhibit], actionName: String) {
-        undoManager?.registerUndo(withTarget: self) { $0.restoreOrder(snapshot, actionName: actionName) }
+        // Undo handlers run on the main thread; older SDKs do not mark the handler main-actor isolated.
+        undoManager?.registerUndo(withTarget: self) { target in
+            MainActor.assumeIsolated { target.restoreOrder(snapshot, actionName: actionName) }
+        }
         undoManager?.setActionName(actionName)
     }
 
