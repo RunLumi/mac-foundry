@@ -1299,3 +1299,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Store state 22:38: no rejections. Redline 1.0.1 READY_FOR_SALE, all other store apps WAITING_FOR_REVIEW. ClipFlow is the first never-improved app alphabetically.
 - Shipped: History menu and keyboard recall, undo of one removal and Clear Unpinned, reading-pane facts, minutes left and VoiceOver row sentences/announcements, nine-language String Catalog and ten-locale listing drafts. ClipFlow unit tests 69/69; Release build OK; `swift test` OK.
 - Release: ClipFlow 0.1.0 (2) is in review, so no build or submission. Queued in `docs/release-queue.md`. Next: [run log](../mac-improve-runs/20261213-2238-ClipFlow.md).
+
+### 2026-12-14 04:46 +07:00 — mac-improve: CutFast (and ClipFlow PR #53 fix)
+- Scheduled `mac-foundry-app-improve` run (Opus reviewing, Haiku implementing). Worktree `/Volumes/SSD/mac-foundry-build/wt-improve-20261214-0446`, branch `feat/mac-improve-CutFast-20261214-0446` from `origin/main` `8fa3879`. The shared checkout was not touched.
+- Store state 04:38: no rejections. Redline 1.0.1 READY_FOR_SALE, all other store apps WAITING_FOR_REVIEW.
+- ClipFlow PR #53: the accessibility audit rejected the "Clear" SwiftUI `Menu`. Replaced it with two plain buttons (`1b5e016`), unit tests 69/69, merged as #53 (cbf2d61) after CI passed.
+- CutFast shipped: Trim menu with bracket shortcuts, drag and drop to open, timecode range track and entry, derivative names with length readback, nine-language catalog and ten-locale listing drafts. Unit tests 54/54; Release build OK; `swift test` OK.
+- Release: CutFast 0.1.0 (2) is in review, so no build or submission was made. Next build must be ≥ 4 (build 3 already uploaded). Queued in `docs/release-queue.md`. Run log: `docs/mac-improve-runs/20261214-0446-CutFast.md`.

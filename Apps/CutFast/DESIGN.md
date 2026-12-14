@@ -3,7 +3,10 @@
 Inherits [root DESIGN](../../DESIGN.md) and [security](../../docs/SECURITY.md). Native SwiftUI/AppKit, macOS 15+, semantic colors, resizable workspace. Persona: Mac user doing one urgent task; emotional promise: clear, composed, in control.
 
 - Working metaphor: Precise range-trimming station.
-- Signature: Set an explicit start/end interval, inspect estimated length, export to a new MOV and read back duration.
+- Signature: Set an explicit start/end interval, inspect estimated length, export to a new MOV and read back duration. The range track draws the interval as start/end brackets with timecode labels and reads as one VoiceOver element ("Trim range, from 0:04.00 to 0:12.00, 8.00 seconds of 20.00"). Start/End fields show and accept timecode or seconds.
+- Keyboard and menus (2026-12-14): Trim menu with ⌘[ / ⌘] mark start/end at playhead, ⇧⌘[ / ⇧⌘] go to start/end, ⌘R reset range, ⌘E export; File ▸ Open Video… ⌘O. Items are disabled, never hidden. Dropping one video file on the window opens it (dashed outline plus words while hovering); other drops are refused in words.
+- Result (2026-12-14): the save panel proposes `<source> (0m04s–0m12s).<ext>`. The readback line compares the exported length with the request (within 0.1 s, or the difference with a prompt to play the clip). It never says verified.
+- Languages (2026-12-14): app strings in de, es, fr, it, ja, ko, pt-BR, vi and zh-Hans (machine-drafted, not native-reviewed). Shared FoundryUI status lines and Cancel stay English.
 - App icon: two warm trim brackets frame a compact film strip. See [brand/ICON.md](brand/ICON.md); small-size, system-appearance and Finder/Dock review remain open.
 - Layout: task object dominates; native lists, inspector or output preview as appropriate. Visible import/action, scope and status; no dashboard or account wall. Keyboard-operable controls, semantic labels, no color-only outcomes.
 - States: empty, processing, cancelled, result needing review, failed, permission denied, stale when inputs change. Never label a result verified beyond actual checks.
