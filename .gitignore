@@ -20,3 +20,5 @@ QAResults/
 Apps/*/.foundry-qa-*
 build/
 /key-backup/
+# Opt-in telemetry endpoint and ingestion key; never commit (docs/TELEMETRY.md)
+*.local.xcconfig

@@ -6,6 +6,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import foundry_telemetry
+
 ROOT = Path(__file__).resolve().parents[1]
 APPS = ROOT / "Apps"
 TEMPLATE = ROOT / "templates" / "App"
@@ -32,7 +34,7 @@ def generate(name):
     run(["xcodegen", "generate"], path)
     return path
 
-def new(name, bundle):
+def new(name, bundle, telemetry=False):
     dest = APPS / name
     if any(p.name.casefold() == name.casefold() for p in APPS.iterdir()):
         raise SystemExit(f"App exists: {name}")
@@ -49,8 +51,13 @@ def new(name, bundle):
                 target = stage / source.relative_to(TEMPLATE)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(source.read_text().replace("__NAME__", name).replace("__BUNDLE__", bundle))
+        if telemetry:
+            foundry_telemetry.apply(stage, name)
         stage.rename(dest)
     print(f"Created {dest.relative_to(ROOT)}. Replace sample workflow and product/design docs.")
+    if telemetry:
+        print("Telemetry is wired in but off: it adds the network.client entitlement and TelemetryKit, "
+              "and stays inert without Telemetry.local.xcconfig. Read docs/TELEMETRY.md before shipping.")
 
 def team_id(value):
     if not re.fullmatch(r"[A-Z0-9]{10}", value):
@@ -90,6 +97,8 @@ def main():
     create = subs.add_parser("new")
     create.add_argument("name", type=valid_name)
     create.add_argument("--bundle-id", required=True, type=bundle_id)
+    create.add_argument("--telemetry", action="store_true",
+                        help="opt in to TelemetryKit: adds the network.client entitlement (see docs/TELEMETRY.md)")
     for command in ("generate", "build"):
         p = subs.add_parser(command)
         p.add_argument("name", type=valid_name)
@@ -103,7 +112,7 @@ def main():
     elif args.command == "test":
         run(["swift", "test"], ROOT)
     elif args.command == "new":
-        new(args.name, args.bundle_id)
+        new(args.name, args.bundle_id, args.telemetry)
     elif args.command == "generate":
         generate(args.name)
     elif args.command == "archive":
