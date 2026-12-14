@@ -24,6 +24,7 @@ final class PreflightReviewReportTests: XCTestCase {
         XCTAssertTrue(text.contains("Minimum bleed: 3 mm; target trim: 210 × 297 mm"))
         XCTAssertTrue(text.contains("NOT print certification"))
         XCTAssertTrue(text.contains("Manual printer approval required"))
+        XCTAssertTrue(text.contains("Files: 1 • Warnings: 1 • To review: 1"))
         XCTAssertTrue(text.contains("WARNING | Synthetic-Flyer.pdf p.1"))
         XCTAssertTrue(text.contains("NOT CHECKED: actual artwork bleed"))
         XCTAssertFalse(text.contains("Press-ready certificate"))

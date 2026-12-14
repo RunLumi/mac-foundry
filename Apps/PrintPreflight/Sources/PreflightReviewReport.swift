@@ -7,9 +7,17 @@ enum PreflightReviewReport {
             "Job: \(client)",
             "Geometric review only — NOT print certification.",
             "Manual printer approval required.",
+            summaryLine(findings),
             criteria,
             ""
         ] + findings.map(\.line)
         return try ReportPDF.make(title: "Print Preflight • Review", lines: lines)
+    }
+
+    private static func summaryLine(_ findings: [PreflightFinding]) -> String {
+        let files = Set(findings.map(\.file)).count
+        let warnings = findings.filter { $0.level == .warning }.count
+        let reviews = findings.filter { $0.level == .review }.count
+        return "Files: \(files) • Warnings: \(warnings) • To review: \(reviews)"
     }
 }
