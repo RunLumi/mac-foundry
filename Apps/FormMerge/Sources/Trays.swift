@@ -27,8 +27,8 @@ struct Trays: View {
     }
 
     private func title(_ tab: InspectorTab) -> String {
-        guard tab == .check, let report = model.report, report.errorCount > 0 else { return tab.rawValue }
-        return "Check (\(report.errorCount))"
+        guard tab == .check, let report = model.report, report.errorCount > 0 else { return tab.title }
+        return String(localized: "Check (\(report.errorCount))")
     }
 }
 
@@ -78,8 +78,9 @@ struct MappingTray: View {
     }
 
     private func detail(_ field: FormField) -> String {
-        var parts = [field.kind.label, "p. " + field.pages.map(String.init).joined(separator: ", ")]
-        if let max = field.maxLength { parts.append("max \(max)") }
+        let pages = field.pages.map(String.init).joined(separator: ", ")
+        var parts = [field.kind.label, String(localized: "p. \(pages)")]
+        if let max = field.maxLength { parts.append(String(localized: "max \(max)")) }
         if !field.options.isEmpty { parts.append(field.options.prefix(4).joined(separator: " / ")) }
         return parts.joined(separator: " · ")
     }
@@ -96,7 +97,7 @@ struct RowsTray: View {
                         get: { !model.excludedRows.contains(item.id) },
                         set: { model.setIncluded($0, row: item.id) }))
                     .labelsHidden().toggleStyle(.checkbox).disabled(model.isRunning)
-                    Button { model.showRow(item.id) } label: {
+                    Button { model.showRow(item.id, announce: true) } label: {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Row \(item.id)").font(.callout.monospacedDigit().weight(.semibold))
                             Text(summary(item, headers: table.headers)).font(.caption).foregroundStyle(.foundrySecondary).lineLimit(2)
@@ -107,7 +108,7 @@ struct RowsTray: View {
                     .buttonStyle(.plain)
                     .accessibilityHint("Shows this row in the preview")
                     if model.report?.rowsWithErrors.contains(item.id) == true {
-                        StatusLabel(text: "Problem", kind: .problem).labelStyle(.iconOnly)
+                        StatusLabel(text: String(localized: "Problem"), kind: .problem).labelStyle(.iconOnly)
                             .accessibilityLabel("Has problems")
                     }
                 }
@@ -140,14 +141,14 @@ struct CheckTray: View {
                         HStack {
                             Text("Row \(row)")
                             Spacer()
-                            Button("Show") { model.showRow(row) }.buttonStyle(.link)
+                            Button("Show") { model.showRow(row, announce: true) }.buttonStyle(.link)
                         }
                     }
                 }
                 if !report.unmappedFields.isEmpty || !report.unusedColumns.isEmpty {
                     Section("For information") {
-                        if !report.unmappedFields.isEmpty { Text("Left blank: " + report.unmappedFields.joined(separator: ", ")) }
-                        if !report.unusedColumns.isEmpty { Text("Columns not used: " + report.unusedColumns.joined(separator: ", ")) }
+                        if !report.unmappedFields.isEmpty { Text("Left blank: \(report.unmappedFields.joined(separator: ", "))") }
+                        if !report.unusedColumns.isEmpty { Text("Columns not used: \(report.unusedColumns.joined(separator: ", "))") }
                     }
                     .foregroundStyle(.foundrySecondary)
                 }
@@ -161,14 +162,19 @@ struct CheckTray: View {
     @ViewBuilder private func overview(_ report: ValidationReport) -> some View {
         let bad = report.rowsWithErrors.count
         if report.canMerge {
-            StatusLabel(text: report.includedRows.count == 1 ? "The included row passes the checks" : "All \(report.includedRows.count) included rows pass the checks", kind: .ready)
+            let included = report.includedRows.count
+            StatusLabel(text: included == 1
+                        ? String(localized: "The included row passes the checks")
+                        : String(localized: "All \(included) included rows pass the checks"), kind: .ready)
         } else {
-            StatusLabel(text: "\(counted(bad, "row")) with problems · \(counted(report.planErrors.count, "setting problem"))", kind: .problem)
+            let rowsText = String(localized: "\(bad) rows with problems")
+            let settingsText = String(localized: "\(report.planErrors.count) setting problems")
+            StatusLabel(text: "\(rowsText) · \(settingsText)", kind: .problem)
         }
         Text("Checked: column mapping, checkbox words, choice and radio options, text length. Not checked: calculated fields, scripts, how text fits the box.")
             .font(.caption).foregroundStyle(.foundrySecondary)
         if bad > 0 {
-            Button(bad == 1 ? "Exclude 1 Row With Problems" : "Exclude \(bad) Rows With Problems") { model.excludeRowsWithProblems() }.disabled(model.isRunning)
+            Button("Exclude \(bad) Rows With Problems") { model.excludeRowsWithProblems() }.disabled(model.isRunning)
         }
     }
 
@@ -185,6 +191,10 @@ struct CheckTray: View {
                 .accessibilityHidden(true)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(issue.severity == .error ? "Problem" : "Warning"): \(issue.field ?? "") \(issue.message)")
+        .accessibilityLabel("\(severityName(issue.severity)): \(issue.field ?? "") \(issue.message)")
+    }
+
+    private func severityName(_ severity: MergeIssue.Severity) -> String {
+        severity == .error ? String(localized: "Problem") : String(localized: "Warning")
     }
 }

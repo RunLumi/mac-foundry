@@ -32,12 +32,13 @@ struct ProofBench: View {
     /// The slip sheet on top of each collated set: which row, which file, what state.
     private var rowSlug: some View {
         HStack(spacing: 12) {
-            Text(model.rowCount > 0 ? "ROW \(model.previewRow)" : "TEMPLATE")
+            Text(model.rowCount > 0 ? String(localized: "ROW \(model.previewRow)") : String(localized: "TEMPLATE"))
                 .font(.headline.monospacedDigit())
-                .foregroundStyle(.white)
+                .foregroundStyle(Ink.onAccent)
                 .padding(.horizontal, 10).padding(.vertical, 4)
                 .background(Ink.accent, in: UnevenRoundedRectangle(bottomLeadingRadius: 6, bottomTrailingRadius: 6))
-                .accessibilityHidden(true)
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel(model.slugSummary)
             if model.rowCount > 0 {
                 Button("Previous row", systemImage: "chevron.left") { model.step(-1) }
                     .labelStyle(.iconOnly)
@@ -64,12 +65,12 @@ struct ProofBench: View {
     @ViewBuilder private var rowState: some View {
         if model.rowCount > 0 {
             if model.excludedRows.contains(model.previewRow) {
-                StatusLabel(text: "Excluded", kind: .neutral)
+                StatusLabel(text: String(localized: "Excluded"), kind: .neutral)
             } else if !model.previewIssues.isEmpty {
-                StatusLabel(text: "\(counted(model.previewIssues.count, "problem")), shown blank", kind: .problem)
+                StatusLabel(text: String(localized: "\(model.previewIssues.count) problems, shown blank"), kind: .problem)
                     .help(model.previewIssues.map(\.message).joined(separator: "\n"))
             } else {
-                StatusLabel(text: "Row ready", kind: .ready)
+                StatusLabel(text: String(localized: "Row ready"), kind: .ready)
             }
         }
     }
@@ -89,13 +90,15 @@ struct ProofBench: View {
     }
 
     private var footerText: String {
-        guard model.rowCount > 0 else { return "Blank template · fields listed in the Mapping tray" }
-        let mode = model.settings.flattensOutput ? "flattened (not editable)" : "editable fields"
-        return "Exact output for this row · \(mode) · ⌘[ and ⌘] step through rows"
+        guard model.rowCount > 0 else { return String(localized: "Blank template · fields listed in the Mapping tray") }
+        let mode = model.settings.flattensOutput ? String(localized: "flattened (not editable)") : String(localized: "editable fields")
+        return String(localized: "Exact output for this row · \(mode) · ⌘[ and ⌘] step through rows")
     }
 
     private var accessibilityLabel: String {
-        model.rowCount > 0 ? "Preview of row \(model.previewRow) filled into the template" : "Blank template preview"
+        model.rowCount > 0
+            ? String(localized: "Preview of row \(model.previewRow) filled into the template")
+            : String(localized: "Blank template preview")
     }
 }
 
