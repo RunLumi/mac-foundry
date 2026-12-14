@@ -28,4 +28,13 @@ Commands: Add Exhibits, Move Up/Down, Find, Next/Previous Finding, Export Plan, 
 
 **Acceptance:** synthetic multi-file cases with missing, duplicate, rotated, locked and scanned pages; expected order/Bates continuity/bookmarks; original hashes unchanged; cancellation and recovery; explicit unredacted export state; keyboard-only reordering and review. For masking, adversarial fixtures must test hidden objects, transforms, pixel coverage, original-text removal, metadata and independent reinspection. Do not ship secure-redaction claims until domain and security review. No real client evidence during preview testing.
 
-**Implementation status (2026-12-08):** navigator, evidence canvas, page-linked review ledger and export plan are implemented (see RELEASE-EVIDENCE.md for what was and was not verified). A reviewed scan is bound to each source PDF's SHA-256; export uses private temporary snapshots that must match those hashes. Add/remove/reorder/review actions are blocked during a job. Index names are measured and Bates ranges wrap when needed. Not yet built: in-canvas search, finding dispositions beyond reviewed/unreviewed, and keyboard-only review tests. Secure export still needs separate verification.
+**Implementation status (2026-12-08):** navigator, evidence canvas, page-linked review ledger and export plan are implemented (see RELEASE-EVIDENCE.md for what was and was not verified). A reviewed scan is bound to each source PDF's SHA-256; export uses private temporary snapshots that must match those hashes. Add/remove/reorder/review actions are blocked during a job. Index names are measured and Bates ranges wrap when needed. Not yet built: in-canvas search and finding dispositions beyond reviewed/unreviewed. Secure export still needs separate verification.
+
+**Update (2026-12-14, mac-improve 20261214-1639):**
+- Keyboard review: Binder ▸ Mark Reviewed / Mark Not Reviewed (⌘↩) and Mark Reviewed and Show Next (⇧⌘↩). They act only on the finding of the page on screen.
+- Undo/Redo for reorder and Remove from Binder. Undoing a removal clears every scan, so a rescan is required.
+- VoiceOver reads each exhibit row as one sentence, with Move Up/Down/Remove actions. Finding rows state their review state in words, and a visible "Reviewed" caption is shown.
+- After saving, the export plan shows a persistent read-back line (byte comparison with the built binder, page and bookmark counts) with Show in Finder. It never claims verification or redaction.
+- The UI is localized in de, es, fr, it, ja, ko, pt-BR, vi and zh-Hans; translations are not native-reviewed.
+
+Keyboard-only review has unit tests and menu commands; a keyboard-only walkthrough is still not done.
