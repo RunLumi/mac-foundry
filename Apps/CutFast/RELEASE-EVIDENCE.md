@@ -149,3 +149,8 @@ The fixture uses synthetic H.264/audio only. No real-media codec matrix, keyfram
 `python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. The CutFast overlay log and result bundle are under `/private/tmp/mac-foundry-native-ui-local-20261208-0429/CutFast/` (`xcodebuild.log`, `Tests.xcresult`). Xcode used ad-hoc test signing (`CODE_SIGN_IDENTITY=-`); no production identity was used.
 
 This action compiles the app and XCTest overlay only. **No test case ran.** It does not validate the running UI, accessibility, permissions, recovery or any G01-G15 gate.
+
+### mac-improve source evidence — 2026-12-14 04:46 (branch `feat/mac-improve-CutFast-20261214-0446`, base `8fa3879`)
+- Unsigned local checks only, Mac mini M4, macOS 27.2.1, Xcode 27.2: CutFast unit tests **54/54 passed** (`-skip-testing:CutFastUITests`, DerivedData on the internal disk); Release build succeeded with nine `.lproj` folders; repo-root `swift test` exit 0; no network APIs in `Apps/CutFast/Sources`.
+- New behaviour covered by unit tests: `TrimRange` clamp/swap rules and the 0.1 s minimum, drop acceptance and refusals, timecode formatting/parsing, derivative names, readback assessment at the 0.1 s boundary, catalog coverage in nine languages. The existing source-unchanged hash test still passes.
+- Not run: UI walkthrough, accessibility audit (CI runs it), manual VoiceOver/Full Keyboard Access, minimum-window layout with a result, signed sandbox drag and drop, physical-device QA and independent review (not run, founder waiver 2026-12-12). No build number is claimed for these changes. G01–G15 remain **unknown**.

@@ -1310,3 +1310,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Not run locally: the app was never launched, and no UI automation ran, because the owner was at the Mac (input idle about 1 s) and the keystroke-injection rule applies. `DrawUITests` is a launch smoke test for CI. Unverified: running-app screenshots, VoiceOver, Full Keyboard Access, contrast, signed/sandboxed run, real job histories, StoreKit (not implemented).
 - Screenshots: `Apps/Draw/DesignAssets/` are offscreen renders of the real SwiftUI view (no title bar or toolbar, inactive window), synthetic data, light and dark, default and minimum size. App Store: `Apps/Draw/APP-STORE-SUBMISSION.md` staged only; nothing entered in App Store Connect.
 - Next action: founder decides whether Draw (and daily builds) proceed under the strategy gate; if yes, run 5 real subcontractor job histories through Draw and compare amount due and retainage, ask which GCs accept a non-AIA layout, then decide StoreKit vs paid upfront.
+
+### 2026-12-14 04:46 +07:00 — mac-improve: CutFast (and ClipFlow PR #53 fix)
+- Scheduled `mac-foundry-app-improve` run (Opus reviewing, Haiku implementing). Worktree `/Volumes/SSD/mac-foundry-build/wt-improve-20261214-0446`, branch `feat/mac-improve-CutFast-20261214-0446` from `origin/main` `8fa3879`. The shared checkout was not touched.
+- Store state 04:38: no rejections. Redline 1.0.1 READY_FOR_SALE, all other store apps WAITING_FOR_REVIEW.
+- ClipFlow PR #53: the accessibility audit rejected the "Clear" SwiftUI `Menu`. Replaced it with two plain buttons (`1b5e016`), unit tests 69/69, merged as #53 (cbf2d61) after CI passed.
+- CutFast shipped: Trim menu with bracket shortcuts, drag and drop to open, timecode range track and entry, derivative names with length readback, nine-language catalog and ten-locale listing drafts. Unit tests 54/54; Release build OK; `swift test` OK.
+- Release: CutFast 0.1.0 (2) is in review, so no build or submission was made. Next build must be ≥ 4 (build 3 already uploaded). Queued in `docs/release-queue.md`. Run log: `docs/mac-improve-runs/20261214-0446-CutFast.md`.
