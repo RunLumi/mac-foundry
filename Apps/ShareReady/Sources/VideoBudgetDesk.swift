@@ -129,8 +129,8 @@ struct VideoBudgetDesk: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            WorkspaceTitle("Fit a video attachment")
-            ProductNotice("Lossy MP4 export; up to five minutes and 512 MiB input. Attempts supported presets and refuses outputs outside the byte budget or with materially shorter duration. Readback checks the byte limit, duration, a video track and retention of any source audio track. Use playback controls to review picture and sound before saving; no automated check certifies fidelity.")
+            WorkspaceTitle(String(localized: "Fit a video attachment"))
+            ProductNotice(String(localized: "Lossy MP4 export; up to five minutes and 512 MiB input. Attempts supported presets and refuses outputs outside the byte budget or with materially shorter duration. Readback checks the byte limit, duration, a video track and retention of any source audio track. Use playback controls to review picture and sound before saving; no automated check certifies fidelity."))
             HStack {
                 Button("Choose video", systemImage: "film") {
                     if let url = UtilityPicker.files([.movie]).first {
@@ -138,7 +138,7 @@ struct VideoBudgetDesk: View {
                         input = url
                     }
                 }.disabled(job.busy)
-                Text(input?.lastPathComponent ?? "No video selected").textSelection(.enabled)
+                Text(input?.lastPathComponent ?? String(localized: "No video selected")).textSelection(.enabled)
                 Spacer()
                 Picker("Limit", selection: $budget) {
                     Text("5 MB").tag(5_000_000); Text("10 MB").tag(10_000_000)
@@ -148,24 +148,24 @@ struct VideoBudgetDesk: View {
             Button("Compress video") {
                 guard let input, resetOutput() else { return }
                 let limit = budget
-                job.run("Trying compatible export presets…") { try await VideoBudget.compress(input, limit: limit) }
+                job.run(String(localized: "Trying compatible export presets…")) { try await VideoBudget.compress(input, limit: limit) }
             }.buttonStyle(.borderedProminent).disabled(input == nil || job.busy || previewCleanupBlocked)
             if let result = job.result {
-                GroupBox("Output review") {
+                GroupBox(String(localized: "Output review")) {
                     VStack(alignment: .leading, spacing: 8) {
                         if let previewPlayer {
                             VideoPlayer(player: previewPlayer)
                                 .frame(minHeight: 180, idealHeight: 240, maxHeight: 300)
-                                .accessibilityLabel("Compressed video preview")
+                                .accessibilityLabel(String(localized: "Compressed video preview"))
                         }
                         Text(result.sourceHadAudio
-                            ? "Play the preview to check picture and sound before sharing."
-                            : "Play the preview to check the picture before sharing.")
+                            ? String(localized: "Play the preview to check picture and sound before sharing.")
+                            : String(localized: "Play the preview to check the picture before sharing."))
                             .font(.callout).foregroundStyle(.foundrySecondary)
-                        if result.sourceHadAudio { Text("Source audio track retained · listen before sharing.").font(.callout).foregroundStyle(.foundrySecondary) }
+                        if result.sourceHadAudio { Text(String(localized: "Source audio track retained · listen before sharing.")).font(.callout).foregroundStyle(.foundrySecondary) }
                         Text(Int64(result.data.count), format: .byteCount(style: .file)).font(.largeTitle)
-                        Text("\(result.duration, format: .number.precision(.fractionLength(2))) seconds · \(result.preset) preset")
-                        Text("Original: \(result.originalBytes.formatted(.byteCount(style: .file)))")
+                        Text(ShareReadyText.videoReadback(duration: result.duration, preset: result.preset))
+                        Text(ShareReadyText.videoOriginal(bytes: result.originalBytes))
                         Button("Save new MP4…") {
                             guard let destination = UtilityPicker.destination("ShareReady.mp4", type: .mpeg4Movie) else { return }
                             do { try LocalFiles.exportNew(result.data, to: destination); saved = destination }
@@ -197,7 +197,7 @@ struct VideoBudgetDesk: View {
         job.reset()
         saved = nil
         previewCleanupBlocked = !removed
-        job.error = removed ? nil : "ShareReady could not remove its temporary video preview. The next compression is paused until cleanup succeeds."
+        job.error = removed ? nil : String(localized: "ShareReady could not remove its temporary video preview. The next compression is paused until cleanup succeeds.")
         return removed
     }
 
