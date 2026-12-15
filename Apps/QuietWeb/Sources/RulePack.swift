@@ -74,10 +74,12 @@ enum ExtensionReport: Equatable, Sendable {
     case unknown
 
     init(isEnabled: Bool?) {
-        switch isEnabled {
-        case true: self = .enabled
-        case false: self = .notEnabled
-        case nil: self = .unknown
+        if isEnabled == true {
+            self = .enabled
+        } else if isEnabled == false {
+            self = .notEnabled
+        } else {
+            self = .unknown
         }
     }
 
