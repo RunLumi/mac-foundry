@@ -1,32 +1,35 @@
 import XCTest
 
 /// Demo walkthrough for App Review and the store screenshots: the container app's own screens only. It checks
-/// Safari's reported state for the YouTube rule pack, switches to the Social shortcuts pack and asks Safari to
-/// reload its rules. It never drives Safari or System Settings, so the reported state depends on the Mac it
-/// runs on; enabling the extensions in Safari and showing a filtered page must be recorded by a person.
-/// No file fixtures are needed; like the other walkthroughs it runs only when `TEST_RUNNER_FOUNDRY_WALK_FIXTURES` is set.
+/// Safari's reported state for the YouTube rule pack, switches to the Social shortcuts pack from the keyboard
+/// and asks Safari to reload its rules. It never drives Safari or System Settings, so the reported state depends
+/// on the Mac it runs on; enabling the extensions in Safari and showing a filtered page must be recorded by a
+/// person. No file fixtures are needed; like the other walkthroughs it runs only when
+/// `TEST_RUNNER_FOUNDRY_WALK_FIXTURES` is set.
 final class WalkthroughTests: XCTestCase {
     override func setUp() { Walkthrough.currentTest = self }
     @MainActor func testWalkthrough() throws {
         guard ProcessInfo.processInfo.environment["FOUNDRY_WALK_FIXTURES"] != nil else { throw XCTSkip("Walkthrough not requested") }
         let app = Walkthrough.launch()
+        let window = app.windows.firstMatch
         Walkthrough.expect(app, "Make room for attention")
         Walkthrough.expect(app, "Home recommendations")
         waitForStatus(app, Self.checkMessages)
         Walkthrough.shot(self, app, "01-youtube-pack")
 
-        Walkthrough.click(app.buttons["Check status"].firstMatch)
+        // Send shortcuts to the window, not the application: an app-level snapshot on this Mac walks the
+        // Apple menu's Recent Items and can stall on external-volume metadata.
+        Walkthrough.key(window, "r", .command)
         waitForStatus(app, Self.checkMessages)
         Walkthrough.expect(app, "Open Safari → Settings → Extensions")
         Walkthrough.shot(self, app, "02-enable-instructions")
 
-        Walkthrough.click(app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label == 'Social shortcuts'")).firstMatch)
+        Walkthrough.key(window, "2", .command)
         Walkthrough.expect(app, "Reddit Popular and All links")
         waitForStatus(app, Self.checkMessages)
         Walkthrough.shot(self, app, "03-social-pack")
 
-        Walkthrough.click(app.buttons["Reload rules"].firstMatch)
+        Walkthrough.key(window, "r", [.command, .shift])
         waitForStatus(app, Self.reloadMessages)
         Walkthrough.shot(self, app, "04-reload")
     }
