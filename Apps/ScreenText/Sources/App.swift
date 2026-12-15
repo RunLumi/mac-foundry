@@ -33,7 +33,7 @@ enum ScreenTextRecognitionError: LocalizedError, Equatable {
     case unavailable
 
     var errorDescription: String? {
-        "Vision could not complete local text recognition. Your source image is unchanged; try again or choose Auto."
+        String(localized: "Vision could not complete local text recognition. Your source image is unchanged; try again or choose Auto.")
     }
 }
 
@@ -125,9 +125,20 @@ enum ScreenshotOCR {
         return (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
     }
 }
+
 @main struct ScreenTextApp: App {
-    var body: some Scene { WindowGroup { OCRDesk().frame(minWidth: 680, minHeight: 480).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "text.viewfinder", red: 0.199, green: 0.458, blue: 0.68)) }.defaultSize(width: 860, height: 600) }
+    var body: some Scene {
+        WindowGroup("ScreenText for Mac") {
+            OCRDesk()
+                .frame(minWidth: 680, minHeight: 480)
+                .foundryDebugHooks()
+                .foundryIdentity(FoundryIdentity(symbol: "text.viewfinder", red: 0.199, green: 0.458, blue: 0.68))
+        }
+        .defaultSize(width: 860, height: 600)
+        .commands { CommandMenu("ScreenText") { ScreenTextMenu() } }
+    }
 }
+
 struct OCRDesk: View {
     @State private var job = UtilityJob<OCRPayload>()
     @State private var filename = ""
@@ -137,28 +148,38 @@ struct OCRDesk: View {
     @State private var languageOptionsLoaded = false
     @State private var sourcePreview: NSImage?
     @State private var clipboardMessage = ""
+    @State private var dropMessage = ""
+    @State private var hovering = false
+
+    private var commandState: ScreenTextCommandState {
+        ScreenTextCommandState.make(busy: job.busy, hasSource: !filename.isEmpty, hasText: !text.isEmpty)
+    }
+
+    private var actions: ScreenTextActions {
+        ScreenTextActions(
+            state: commandState,
+            open: { openImage() },
+            paste: { pasteScreenshot() },
+            clear: { clearWorkspace() },
+            copy: { copyText() },
+            save: { saveText() },
+            cancel: { job.cancel() })
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                WorkspaceTitle("Image → text", subtitle: filename.isEmpty ? "Open a screenshot or image." : filename)
+                WorkspaceTitle(
+                    String(localized: "Image → text"),
+                    subtitle: filename.isEmpty ? String(localized: "Open a screenshot or image.") : filename)
                 Spacer()
-                Button("Open image", systemImage: "photo") {
-                    guard let file = UtilityPicker.files([.image]).first else { return }
-                    filename = file.lastPathComponent; text = ""; sourcePreview = nil; clipboardMessage = ""
-                    let locale = language
-                    job.run("Recognizing text locally…") { try ScreenshotOCR.recognize(file, language: locale) }
-                }.keyboardShortcut("o", modifiers: .command).buttonStyle(.borderedProminent).disabled(job.busy)
-                Button("Paste screenshot", systemImage: "clipboard") {
-                    let board = NSPasteboard.general, count = NSPasteboard.general.changeCount
-                    guard let data = board.data(forType: .png) ?? board.data(forType: .tiff),
-                          data.count <= 64 * 1024 * 1024, board.changeCount == count else {
-                        job.error = "No stable PNG or TIFF image under 64 MiB in clipboard."; return
-                    }
-                    filename = "Clipboard image"; text = ""; sourcePreview = nil; clipboardMessage = ""
-                    let locale = language
-                    job.run("Recognizing pasted screenshot…") { try ScreenshotOCR.recognize(data, language: locale) }
-                }.keyboardShortcut("v", modifiers: [.command, .shift]).disabled(job.busy)
-                Button("Clear") { filename = ""; text = ""; sourcePreview = nil; clipboardMessage = ""; job.reset() }.disabled(job.busy)
+                Button("Open image", systemImage: "photo") { openImage() }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(!commandState.canOpen)
+                Button("Paste screenshot", systemImage: "clipboard") { pasteScreenshot() }
+                    .disabled(!commandState.canPaste)
+                Button("Clear") { clearWorkspace() }
+                    .disabled(!commandState.canClear)
             }
             Picker("Recognition language", selection: $language) {
                 Text("Auto").tag("")
@@ -166,14 +187,33 @@ struct OCRDesk: View {
                     Text(option.title).tag(option.identifier)
                 }
             }.frame(maxWidth: 280).disabled(job.busy)
-            ProductNotice("Control–Shift–Command–4 copies a macOS screen region. Then choose Paste screenshot. No background capture. Language applies to the next recognition. Review OCR before using it.")
+                .accessibilityLabel(String(localized: "Recognition language"))
+            ProductNotice(String(localized: "Control–Shift–Command–4 copies a macOS screen region. Then choose Paste screenshot. No background capture. Language applies to the next recognition. Review OCR before using it."))
+            if !dropMessage.isEmpty {
+                Label(dropMessage, systemImage: "exclamationmark.circle")
+                    .font(.callout)
+                    .foregroundStyle(.foundrySecondary)
+            }
             if job.busy {
-                WorkspaceEmptyState("Reading image", systemImage: "text.viewfinder", detail: "Cancellation takes effect after the current Vision operation.")
+                WorkspaceEmptyState(
+                    String(localized: "Reading image"),
+                    systemImage: "text.viewfinder",
+                    detail: String(localized: "Cancellation takes effect after the current Vision operation."))
             } else if job.result != nil {
                 resultWorkspace
-            } else { WorkspaceEmptyState("Copy the words in any image", systemImage: "text.viewfinder", detail: "Choose a screenshot to begin.") }
+            } else {
+                WorkspaceEmptyState(
+                    String(localized: "Copy the words in any image"),
+                    systemImage: "text.viewfinder",
+                    detail: String(localized: "Choose a screenshot to begin."))
+            }
             UtilityJobStatus(job)
-        }.foundryWorkspace().onChange(of: job.result) { _, value in
+        }
+        .foundryWorkspace()
+        .dropDestination(for: URL.self) { urls, _ in acceptDrop(urls) } isTargeted: { hovering = $0 && !job.busy }
+        .overlay { if hovering { dropOutline } }
+        .focusedSceneValue(\.screenTextActions, actions)
+        .onChange(of: job.result) { _, value in
             if let value {
                 text = value.text
                 sourcePreview = NSImage(data: value.previewJPEG)
@@ -189,7 +229,87 @@ struct OCRDesk: View {
             }.value
             languageOptions = ScreenTextLanguages.available(from: supported)
         }
+        .onAppear { loadDemoIfRequested() }
         .onDisappear { clearWorkspace() }
+    }
+
+    private var dropOutline: some View {
+        RoundedRectangle(cornerRadius: 10)
+            .strokeBorder(Color.secondary, style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
+            .allowsHitTesting(false)
+    }
+
+    private func openImage() {
+        guard commandState.canOpen, let file = UtilityPicker.files([.image]).first else { return }
+        startRecognition(file)
+    }
+
+    private func pasteScreenshot() {
+        guard commandState.canPaste else { return }
+        let board = NSPasteboard.general, count = NSPasteboard.general.changeCount
+        guard let data = board.data(forType: .png) ?? board.data(forType: .tiff),
+              data.count <= 64 * 1024 * 1024, board.changeCount == count else {
+            job.error = ScreenTextText.clipboardError
+            return
+        }
+        filename = String(localized: "Clipboard image")
+        text = ""
+        sourcePreview = nil
+        clipboardMessage = ""
+        dropMessage = ""
+        job.error = nil
+        let locale = language
+        job.run(String(localized: "Recognizing pasted screenshot…")) {
+            try ScreenshotOCR.recognize(data, language: locale)
+        }
+    }
+
+    private func startRecognition(_ file: URL) {
+        filename = file.lastPathComponent
+        text = ""
+        sourcePreview = nil
+        clipboardMessage = ""
+        dropMessage = ""
+        job.error = nil
+        let locale = language
+        job.run(String(localized: "Recognizing text locally…")) {
+            try ScreenshotOCR.recognize(file, language: locale)
+        }
+    }
+
+    private func copyText() {
+        guard commandState.canCopy else { return }
+        clipboardMessage = UtilityPicker.copy(text)
+            ? ScreenTextText.copySuccess()
+            : ScreenTextText.copyFailure()
+    }
+
+    private func saveText() {
+        guard commandState.canSave,
+              let url = UtilityPicker.destination("ScreenText.txt", type: .plainText) else { return }
+        do { try LocalFiles.exportNew(Data(text.utf8), to: url) }
+        catch { job.error = error.localizedDescription }
+    }
+
+    private func acceptDrop(_ urls: [URL]) -> Bool {
+        guard !job.busy else { return false }
+        switch ImageDrop.liveRoute(urls) {
+        case .image(let file):
+            startRecognition(file)
+            return true
+        case .refused(let message):
+            dropMessage = message
+            return false
+        }
+    }
+
+    /// `FOUNDRY_DEMO_INPUT=<image>` recognizes a synthetic image at launch for snapshots and store screenshots (Debug only).
+    private func loadDemoIfRequested() {
+        #if DEBUG
+        guard job.result == nil, !job.busy,
+              let path = ProcessInfo.processInfo.environment["FOUNDRY_DEMO_INPUT"] else { return }
+        startRecognition(URL(fileURLWithPath: path))
+        #endif
     }
 
     private func clearWorkspace() {
@@ -198,6 +318,7 @@ struct OCRDesk: View {
         text = ""
         sourcePreview = nil
         clipboardMessage = ""
+        dropMessage = ""
         job.reset()
     }
 
@@ -209,10 +330,13 @@ struct OCRDesk: View {
                     Image(nsImage: sourcePreview)
                         .resizable()
                         .scaledToFit()
-                        .accessibilityLabel("Source image used for OCR")
+                        .accessibilityLabel(String(localized: "Source image used for OCR"))
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
-                    WorkspaceEmptyState("Preview unavailable", systemImage: "photo", detail: "The OCR text is still available for review.")
+                    WorkspaceEmptyState(
+                        String(localized: "Preview unavailable"),
+                        systemImage: "photo",
+                        detail: String(localized: "The OCR text is still available for review."))
                 }
             }
             .padding(12)
@@ -224,24 +348,30 @@ struct OCRDesk: View {
     private var textWorkspace: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Recognized text").font(.headline)
-            if text.isEmpty { Text("No text recognized, or the editor is empty.").foregroundStyle(.foundrySecondary) }
-            TextEditor(text: $text).font(.system(size: 15)).border(.quaternary).accessibilityLabel("Editable recognized text")
+            if text.isEmpty {
+                Text("No text recognized, or the editor is empty.").foregroundStyle(.foundrySecondary)
+            }
+            TextEditor(text: $text)
+                .font(.system(size: 15))
+                .border(.quaternary)
+                .accessibilityLabel(String(localized: "Editable recognized text"))
                 .onChange(of: text) { clipboardMessage = "" }
             HStack {
-                Button("Copy text", systemImage: "doc.on.doc") {
-                    clipboardMessage = UtilityPicker.copy(text)
-                        ? "Copied recognized text."
-                        : "Copy failed; recognized text remains available here."
-                }.buttonStyle(.borderedProminent)
-                Button("Save text…") {
-                    guard let url = UtilityPicker.destination("ScreenText.txt", type: .plainText) else { return }
-                    do { try LocalFiles.exportNew(Data(text.utf8), to: url) } catch { job.error = error.localizedDescription }
-                }
+                Button("Copy text", systemImage: "doc.on.doc") { copyText() }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(!commandState.canCopy)
+                Button("Save text…") { saveText() }
+                    .disabled(!commandState.canSave)
                 Spacer()
-                Text("\(text.count) characters").foregroundStyle(.foundrySecondary)
-            }.disabled(text.isEmpty)
+                Text(ScreenTextText.statsSummary(OCRTextStats.make(text)))
+                    .foregroundStyle(.foundrySecondary)
+                    .monospacedDigit()
+            }
             if !clipboardMessage.isEmpty {
-                Text(clipboardMessage).font(.caption).foregroundStyle(.foundrySecondary)
+                Text(clipboardMessage)
+                    .font(.caption)
+                    .foregroundStyle(.foundrySecondary)
+                    .accessibilityLabel(String(format: String(localized: "Status message: %@"), clipboardMessage))
             }
         }
         .padding(12)

@@ -11,6 +11,7 @@ final class WalkthroughTests: XCTestCase {
         let fixtures = try Walkthrough.fixtures()
         let out = fixtures.appendingPathComponent("out")
         let app = Walkthrough.launch(saveIn: out)
+        let window = app.windows.firstMatch
         Walkthrough.expect(app, "Copy the words in any image")
         Walkthrough.shot(self, app, "01-empty")
 
@@ -22,7 +23,8 @@ final class WalkthroughTests: XCTestCase {
         sleep(1)
         Walkthrough.shot(self, app, "02-recognized")
 
-        Walkthrough.click(app.buttons["Save text…"].firstMatch)
+        // Send the menu shortcut to the window so the query does not walk Apple-menu Recent Items metadata.
+        Walkthrough.key(window, "s", .command)
         Walkthrough.save(app, in: out, as: "Invoice INV-2048.txt")
         let saved = try String(contentsOf: out.appendingPathComponent("Invoice INV-2048.txt"), encoding: .utf8)
         XCTAssertTrue(saved.contains("INV-2048"), "The saved text does not contain the recognized invoice number")
