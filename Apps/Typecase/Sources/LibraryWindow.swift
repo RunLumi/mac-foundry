@@ -12,10 +12,10 @@ enum SidebarItem: Hashable {
 extension SidebarItem {
     @MainActor func title(in model: LibraryModel) -> String {
         switch self {
-        case .allFonts: "All Fonts"
-        case .problems: "Problems"
-        case .licences: "Licences"
-        case .project(let id): model.project(id)?.name ?? "Project"
+        case .allFonts: String(localized: "All Fonts")
+        case .problems: String(localized: "Problems")
+        case .licences: String(localized: "Licences")
+        case .project(let id): model.project(id)?.name ?? String(localized: "Project")
         }
     }
 }
@@ -69,7 +69,7 @@ struct LibraryWindow: View {
         case .licences: LicenceLedger(selection: $selectedLicence)
         case .project(let id):
             if model.project(id) != nil { ProjectDrawer(projectID: id, selection: $selectedFaces) }
-            else { ContentUnavailableView("Project removed", systemImage: "tray") }
+            else { ContentUnavailableView(String(localized: "Project removed"), systemImage: "tray") }
         }
     }
 

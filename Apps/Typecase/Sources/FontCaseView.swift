@@ -37,7 +37,7 @@ struct ComposingStick: View {
             Divider().frame(height: 20)
             Slider(value: $size, in: 10...48, step: 1) { Text("Size") }
                 .frame(width: 140)
-                .accessibilityValue("\(Int(size)) points")
+                .accessibilityValue(String(format: String(localized: "%lld points"), Int64(Int(size))))
             Text("\(Int(size)) pt").monospacedDigit().foregroundStyle(.foundrySecondary).frame(width: 40, alignment: .trailing)
         }
         .padding(.horizontal, 14).padding(.vertical, 9)
@@ -59,9 +59,9 @@ struct FontCaseView: View {
             FilterBar(filter: $filter)
             if model.faces.isEmpty {
                 ContentUnavailableView {
-                    Label("The case is empty", systemImage: "square.grid.3x3")
+                    Label(String(localized: "The case is empty"), systemImage: "square.grid.3x3")
                 } description: {
-                    Text("Add a folder of fonts. Typecase reads them where they are and never changes the files.")
+                    Text(String(localized: "Add a folder of fonts. Typecase reads them where they are and never changes the files."))
                 } actions: {
                     Button("Add Fonts or Folders…") { model.importRequested = true }.buttonStyle(.borderedProminent)
                 }
@@ -70,7 +70,7 @@ struct FontCaseView: View {
                 FaceTable(faces: results, specimen: specimen, size: size, selection: $selection)
             }
         }
-        .searchable(text: $filter.query, placement: .toolbar, prompt: "Family, style, PostScript or file name")
+        .searchable(text: $filter.query, placement: .toolbar, prompt: String(localized: "Family, style, PostScript or file name"))
     }
 
     private var results: [FontFace] {
@@ -139,11 +139,11 @@ struct FaceTable: View {
             }
         }
         .contextMenu(forSelectionType: String.self) { ids in
-            Menu("Add to Project") {
+            Menu(String(localized: "Add to Project")) {
                 ForEach(model.library.projects) { project in
                     Button(project.name) { model.add(Array(ids), to: project.id) }
                 }
-                if model.library.projects.isEmpty { Text("Create a project first") }
+                if model.library.projects.isEmpty { Text(String(localized: "Create a project first")) }
             }.disabled(ids.isEmpty)
         }
         .overlay { if faces.isEmpty { ContentUnavailableView.search } }
@@ -164,7 +164,7 @@ struct SpecimenCell: View {
         if let font = SpecimenFonts.shared.font(for: face, size: size) {
             Text(text.isEmpty ? face.fullName : text)
                 .font(font).lineLimit(1)
-                .accessibilityLabel("Specimen in \(face.fullName)")
+                .accessibilityLabel(TypecaseText.specimenIn(face.fullName))
         } else {
             Label("Cannot render: file unavailable", systemImage: "exclamationmark.triangle")
                 .foregroundStyle(.foundrySecondary).font(.caption)

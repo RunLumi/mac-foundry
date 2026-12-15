@@ -1402,3 +1402,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Local branch `feat/mac-improve-StageCue-20261216` from `origin/main` `588da52`. StageCue was next store app alphabetically without an improve pass; 0.1.0 (2) stays in review, improvements merged only.
 - Shipped: Show menu with transport/blackout/monitor/CSV shortcuts via focused OperatorCommandState; ShowText helpers; VoiceOver cue-row/timer sentences; 46-key nine-language catalog; ten-locale listing drafts; walkthrough ⌘↩/⌘E.
 - Results: 32/32 XCTest passed (Localization 4, ShowLogic 21, ShowState 3, StageCuePresentation 4) via direct XCTest-host invocation because screen locked; coverage 721/794 app lines (90.8%); Release build succeeded; nine lproj/46 catalog keys compiled. UI audits/walkthrough not run (CGSSessionScreenIsLocked = true). Run log: `docs/mac-improve-runs/20261216-0150-StageCue.md`.
+
+## 2026-12-16 02:00 +07 — mac-improve Typecase
+- Local branch `feat/mac-improve-Typecase-20261216` from `origin/main` `c93d51f`. Typecase was next app alphabetically without an improve pass; 1.0 in review, improvements merged only.
+- Shipped: 81-key nine-language localization of type-case shell/filter/table/project drawer/licence ledger/inspector basics; TypecaseText accessibility strings; localized sidebar titles/activation labels; ten-locale listing drafts. AppIcon verified already present/unchanged.
+- Results: 62/62 XCTest passed via direct XCTest-host invocation because screen locked; coverage 788/1955 app lines (40.3%, models 100%); Release build succeeded; nine lproj/81 catalog keys compiled. UI audits/FolderReopenTests/walkthrough not run (CGSSessionScreenIsLocked = true). Run log: `docs/mac-improve-runs/20261216-0200-Typecase.md`.

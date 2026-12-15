@@ -94,8 +94,8 @@ struct CoverageLedger: View {
             HStack {
                 Text("Licence coverage").font(.headline)
                 Spacer()
-                Button("Export PDF…", systemImage: "doc.richtext") { export(coverage, .pdf) }
-                Button("Export CSV…", systemImage: "tablecells") { export(coverage, .commaSeparatedText) }
+                Button(String(localized: "Export PDF…"), systemImage: "doc.richtext") { export(coverage, .pdf) }
+                Button(String(localized: "Export CSV…"), systemImage: "tablecells") { export(coverage, .commaSeparatedText) }
             }
             .disabled(coverage.lines.isEmpty)
             HStack(spacing: 16) {
@@ -136,7 +136,7 @@ struct CoverageRow: View {
                 if let project = model.project(projectID) { model.update(project.removing([line.face.id])) }
             }
             .labelStyle(.iconOnly).buttonStyle(.borderless)
-            .help("Remove \(line.face.fullName) from this project")
+            .help(TypecaseText.removeFromProject(line.face.fullName))
         }
         .padding(.vertical, 4)
         .overlay(alignment: .bottom) { Rectangle().fill(CaseStyle.rule).frame(height: 0.5) }
@@ -165,7 +165,7 @@ struct ActivationLedger: View {
                     Label("\(name): kept active for another active project", systemImage: "link")
                 }
             } else {
-                Text("Not activated by Typecase in this session.").foregroundStyle(.foundrySecondary)
+                Text(String(localized: "Not activated by Typecase in this session.")).foregroundStyle(.foundrySecondary)
             }
             ForEach(project.faceIDs, id: \.self) { id in
                 if let face = model.face(id), let resolution = model.resolutions[id] {

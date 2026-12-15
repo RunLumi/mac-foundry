@@ -41,3 +41,5 @@ No cloud or team sync, no shared libraries, no Adobe (or other) app plugin, no a
 - Buyers say licence coverage is not worth paying for over a spreadsheet, or they only want Adobe auto-activation: stop or reframe.
 - Session activation from the signed, sandboxed app cannot reach user-selected font folders reliably: do not sell activation until solved; the coverage check alone would need its own validation.
 - Any buyer reads the coverage status as a legal opinion despite the notices: change the wording before showing it further.
+
+Implementation update (mac-improve 20261216-0200): localized the core library shell, filters, project drawer and licence ledger chrome in nine languages, and localized accessibility labels for specimen/removal actions. Font scanning, activation, licence coverage and PDF/CSV engine behaviour are unchanged; signed runtime, large-library 2,000+ scan, manual VoiceOver and local-language review remain unverified.
