@@ -14,6 +14,7 @@ final class WalkthroughTests: XCTestCase {
         let photo = inputs.appendingPathComponent("Harbour Sunset.jpg")
         let photoBytes = try FileManager.default.attributesOfItem(atPath: photo.path)[.size] as? Int
         let app = Walkthrough.launch(saveIn: out)
+        let window = app.windows.firstMatch
         Walkthrough.expect(app, "Make it fit")
         Walkthrough.shot(self, app, "01-empty")
 
@@ -38,7 +39,8 @@ final class WalkthroughTests: XCTestCase {
         Walkthrough.shot(self, app, "03-image-saved")
 
         // PDF: the default limit is 2 MB; the image-only consent and page review gate the save.
-        Walkthrough.click(app.descendants(matching: .any).matching(NSPredicate(format: "label == 'PDF'")).firstMatch)
+        // Menu shortcut to the PDF tab, sent to the window to avoid Apple-menu metadata walks.
+        Walkthrough.key(window, "2", .command)
         sleep(1)
         Walkthrough.click(app.buttons["Choose PDF"].firstMatch)
         Walkthrough.open(app, in: inputs, item: "Site Survey.pdf")
