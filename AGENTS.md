@@ -70,12 +70,13 @@ Outcome: independently profitable, trustworthy native professional tools. First 
 - Keep sensitive inputs, OCR, model prompts, logs and temporary files local. Do not overwrite originals. Never commit customer data, credentials or certificates.
 - Every feature has cancellation, bounded memory, errors, accessibility and offline tests appropriate to its risk. Use synthetic fixtures.
 - Redaction, preflight and clinical notes are high-consequence workflows: no unsupported compliance claims, destructive silent fixes or unchecked AI output. Require verified export and human approval.
-- Each app has independent bundle ID, SKU, versions, permissions and distribution. Do not release, sign with production credentials or submit to stores without authorization.
+- Each app has independent bundle ID, SKU, versions, permissions and distribution. Always auto-release each app immediately after review passes and all applicable hard release gates have recorded evidence; do not pause for additional release authorization. Keep signing credentials scoped to the release pipeline and never committed. Never release past failed or unknown hard gates.
 - Read docs/research/MAC-APP-EXCELLENCE-2026-12-06.md for evidence and docs/EXCELLENCE-ROADMAP.md for priorities. Keep the skill gradient, recoverability, explicit data lifecycle, and independent artifact checks central. Share engines, not generic product experiences.
 - Apply docs/RELEASE-GATES.md and record exact-build evidence in each app's RELEASE-EVIDENCE.md. Unknown applicable hard gates block release; a successful CI build alone does not pass them. Do not mark any gate passed without evidence.
 - Build on the external SSD, never the internal disk. Pass `-derivedDataPath /Volumes/SSD/mac-foundry-build/<task>` to xcodebuild, `--scratch-path /Volumes/SSD/mac-foundry-build/<task>-spm` to `swift build`/`swift test`, and keep worktrees, result bundles and test output under `/Volumes/SSD` too. The repository scripts default to `/Volumes/SSD/mac-foundry-build` (override with `FOUNDRY_BUILD_ROOT`). On 2026-12-08, Xcode build folders under `/private/tmp` filled the internal disk (63 GB, 136 MB free) and broke builds for every session. Delete your own build output when the task ends.
 - Run swift test (with coverage) and the app build. Report actual results, coverage and missing checks; do not call scaffolding production-ready.
 - Prefer small PRs with real tests, benchmark evidence and clear rollback. No placeholder features marketed as working.
+- For every game, keep upgrading localization toward more than 30 languages for both in-game content and store metadata (title, description, keywords), aiming to support every language each game can reasonably support. Verify localized text renders correctly and never ship unchecked machine translation as final copy.
 
 ## Browser use
 
