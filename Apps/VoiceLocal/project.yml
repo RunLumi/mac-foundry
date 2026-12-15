@@ -1,5 +1,6 @@
 name: VoiceLocal
 options:
+  developmentLanguage: en
   deploymentTarget:
     macOS: "15.0"
 packages:
@@ -51,6 +52,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.voicelocal.tests
         GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/VoiceLocal.app/Contents/MacOS/VoiceLocal"
+        BUNDLE_LOADER: "$(TEST_HOST)"
   VoiceLocalUITests:
     type: bundle.ui-testing
     platform: macOS
