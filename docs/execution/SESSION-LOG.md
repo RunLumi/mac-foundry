@@ -1367,3 +1367,13 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Not done: build 3 attach, export screenshot replacement (screenshots are locked while in review). Both need the CutFast submission cancelled and resubmitted, which needs owner approval. Build 2 in review still shows the duplicate "Finished" line after export.
 - Next action: owner decides to (a) leave build 2 in review and ship build 3 as the first update, or (b) cancel the CutFast submission, attach build 3, replace screenshot 2, and resubmit.
 - 2026-12-12 owner decision: leave CutFast 0.1.0 build 2 in review. Build 3 (d193977a…, VALID) is held for the first update; its export screenshot is to be recaptured then.
+
+
+## 2026-12-15 04:39 +07 — mac-improve PrintPreflight
+- Scheduled `mac-foundry-app-improve` run (Opus reviewing, Haiku implementing).
+  - Worktree `/Volumes/SSD/mac-foundry-build/wt-improve-20261215-0439`, branch `feat/mac-improve-PrintPreflight-20261215-0439` from `origin/main` `324d87a`.
+  - The shared checkout was not touched.
+- Store state 04:38: no rejections. Redline 1.0.1 READY_FOR_SALE; all other store apps WAITING_FOR_REVIEW. No open mac-improve PRs.
+- PrintPreflight shipped: a Proof menu with shortcuts, Finder drop that adds to the batch, trim presets with an inline profile check, findings grouped by file with status words and VoiceOver sentences, a report count line, a nine-language catalog (53 keys) and ten-locale listing drafts.
+- Results: unit tests 34/34 (1 before); `swift test` exit 0; Release build OK. UI tests not run effectively: the screen was locked, so every UI test failed to activate the app.
+- Release: 0.1.0 (3) is in review, and Print Preflight submissions need founder approval. Queued in `docs/release-queue.md`. Run log: `docs/mac-improve-runs/20261215-0439-PrintPreflight.md`.

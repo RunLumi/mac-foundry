@@ -4,7 +4,16 @@ import FoundryUI
 import FoundryDocuments
 
 @main struct PrintPreflightApp: App {
-    var body: some Scene { WindowGroup { PreflightWorkspace().frame(minWidth: 760, minHeight: 500).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "viewfinder", red: 0.189, green: 0.482, blue: 0.55)) } }
+    var body: some Scene {
+        WindowGroup {
+            PreflightWorkspace()
+                .frame(minWidth: 760, minHeight: 500)
+                .foundryDebugHooks()
+                .foundryIdentity(FoundryIdentity(symbol: "viewfinder", red: 0.189, green: 0.482, blue: 0.55))
+        }
+        .defaultSize(width: 1000, height: 680)
+        .commands { CommandMenu("Proof") { ProofMenu() } }
+    }
 }
 
 struct PreflightWorkspace: View {
@@ -22,63 +31,67 @@ struct PreflightWorkspace: View {
     @State private var error: String?
     @State private var work: Task<Void, Never>?
     @State private var client = ""
+    @State private var dropMessage: String?
+    @State private var hovering = false
     private let engine = PreflightEngine()
+
+    private var profileProblem: String? {
+        ProfileCheck.problem(bleed: bleed, width: targetWidth, height: targetHeight)
+    }
+
+    private var commandState: ProofCommandState {
+        ProofCommandState.make(fileCount: files.count, findingCount: findings.count,
+                               busy: busy, profileValid: profileProblem == nil)
+    }
+
+    private var presetBinding: Binding<TrimPreset> {
+        Binding(
+            get: { TrimPreset.matching(width: targetWidth, height: targetHeight) },
+            set: { preset in
+                if let size = preset.size {
+                    targetWidth = size.width
+                    targetHeight = size.height
+                }
+            })
+    }
+
+    private var proofActions: ProofActions {
+        ProofActions(
+            state: commandState,
+            add: { importing = true },
+            inspect: { inspect() },
+            cancel: { work?.cancel() },
+            export: { makeReport() },
+            clear: { clearSelection() })
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            WorkspaceTitle("Print Preflight", subtitle: "Proofing bench for PDF page geometry")
-            ProductNotice("Checks PDF page geometry on this Mac. This does not certify print readiness.")
-            HStack {
-                Button("Choose PDFs or folders", systemImage: "folder") { importing = true }.disabled(busy)
-                Text("\(files.count) selected").foregroundStyle(.foundrySecondary)
-                Spacer()
-                Text("Minimum bleed")
-                TextField("mm", value: $bleed, format: .number).frame(width: 65).disabled(busy)
-                    .accessibilityLabel("Minimum bleed in millimetres")
-                Text("mm")
-                Button("Inspect", systemImage: "doc.text.magnifyingglass") { inspect() }
-                    .buttonStyle(.borderedProminent).disabled(busy || files.isEmpty)
-                if busy { Button("Cancel") { work?.cancel() } }
-            }
-            HStack {
-                Text("Target trim (optional)")
-                TextField("Width", value: $targetWidth, format: .number).frame(width: 72).accessibilityLabel("Target trim width in millimetres")
-                Text("×")
-                TextField("Height", value: $targetHeight, format: .number).frame(width: 72).accessibilityLabel("Target trim height in millimetres")
-                Text("mm • 0 × 0 = any").foregroundStyle(.foundrySecondary)
-                Spacer()
-                Toggle("Hide informational results", isOn: $warningsOnly)
-            }.disabled(busy)
-            TextField("Client / job reference (optional)", text: $client).accessibilityLabel("Client or job reference, optional")
+            WorkspaceTitle(String(localized: "Print Preflight"),
+                           subtitle: String(localized: "Proofing bench for PDF page geometry"))
+            ProductNotice(String(localized: "Checks PDF page geometry on this Mac. This does not certify print readiness."))
+            selectionRow
+            dropNotice
+            trimRow
+            TextField("Client / job reference (optional)", text: $client)
+                .accessibilityLabel("Client or job reference, optional")
             if busy { ProgressView("Inspecting locally…") }
-            if findings.isEmpty {
-                WorkspaceEmptyState("No findings yet", systemImage: "doc.text.magnifyingglass", detail: "Choose PDFs or a job folder and check effective page boxes against the job specification.")
-                    .frame(maxHeight: .infinity)
-            } else {
-                List(findings.filter { !warningsOnly || $0.level != .info }) { finding in
-                    HStack(alignment: .top) {
-                        Text(finding.level.rawValue.uppercased()).font(.caption.bold())
-                            .foregroundStyle(finding.level == .warning ? Color.orange : Color.secondary)
-                            .frame(width: 80, alignment: .leading)
-                        VStack(alignment: .leading) {
-                            Text(finding.file + (finding.page.map { " • Page \($0)" } ?? "")).font(.headline)
-                            Text(finding.message).foregroundStyle(.foundrySecondary)
-                        }
-                    }
-                }
-            }
-            HStack {
-                Text("\(findings.filter { $0.level == .warning }.count) warnings • untested checks require review").foregroundStyle(.foundrySecondary)
-                Spacer()
-                Button("Export review PDF", systemImage: "square.and.arrow.up") { makeReport() }
-                    .disabled(findings.isEmpty || busy)
-            }
-        }.foundryWorkspace()
+            results
+            footer
+        }
+        .foundryWorkspace()
+        .overlay { if hovering { dropOutline } }
+        .dropDestination(for: URL.self) { urls, _ in acceptDrop(urls) } isTargeted: { hovering = $0 && !busy }
+        .focusedSceneValue(\.proofActions, proofActions)
         .onChange(of: bleed) { _, _ in if !busy { findings = [] } }
         .onChange(of: targetWidth) { _, _ in if !busy { findings = [] } }
         .onChange(of: targetHeight) { _, _ in if !busy { findings = [] } }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.pdf, .folder], allowsMultipleSelection: true) { result in
-            do { files = try result.get(); findings = [] } catch { self.error = error.localizedDescription }
+            do {
+                files = try result.get()
+                findings = []
+                dropMessage = nil
+            } catch { self.error = error.localizedDescription }
         }
         .fileExporter(isPresented: $exporting, document: report, contentType: .pdf, defaultFilename: "Preflight-Review") { result in
             if case .failure(let failure) = result { error = failure.localizedDescription }
@@ -89,8 +102,126 @@ struct PreflightWorkspace: View {
         .onDisappear { work?.cancel() }
     }
 
+    private var selectionRow: some View {
+        HStack {
+            Button("Choose PDFs or folders", systemImage: "folder") { importing = true }
+                .disabled(!commandState.canAdd)
+            Text("\(files.count) selected").foregroundStyle(.foundrySecondary)
+            if !files.isEmpty {
+                Button("Clear", systemImage: "xmark.circle") { clearSelection() }
+                    .buttonStyle(.borderless)
+                    .disabled(!commandState.canClear)
+            }
+            Spacer()
+            Text("Minimum bleed")
+            TextField("mm", value: $bleed, format: .number).frame(width: 65).disabled(busy)
+                .accessibilityLabel("Minimum bleed in millimetres")
+            Text("mm")
+            Button("Inspect", systemImage: "doc.text.magnifyingglass") { inspect() }
+                .buttonStyle(.borderedProminent)
+                .disabled(!commandState.canInspect)
+            if busy { Button("Cancel") { work?.cancel() } }
+        }
+    }
+
+    @ViewBuilder private var dropNotice: some View {
+        if let dropMessage {
+            Label(dropMessage, systemImage: "exclamationmark.circle")
+                .font(.callout).foregroundStyle(.foundrySecondary)
+        }
+    }
+
+    private var trimRow: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text("Target trim (optional)")
+                Picker("Trim preset", selection: presetBinding) {
+                    ForEach(TrimPreset.allCases) { Text($0.title).tag($0) }
+                }
+                .labelsHidden()
+                .frame(width: 150)
+                .accessibilityLabel("Trim preset")
+                TextField("Width", value: $targetWidth, format: .number).frame(width: 72)
+                    .accessibilityLabel("Target trim width in millimetres")
+                Text("×")
+                TextField("Height", value: $targetHeight, format: .number).frame(width: 72)
+                    .accessibilityLabel("Target trim height in millimetres")
+                Text("mm").foregroundStyle(.foundrySecondary)
+                Spacer()
+                Toggle("Hide informational results", isOn: $warningsOnly)
+            }
+            .disabled(busy)
+            if let profileProblem {
+                Label(profileProblem, systemImage: "exclamationmark.triangle")
+                    .font(.callout).foregroundStyle(.foundrySecondary)
+                    .accessibilityLabel(profileProblem)
+            }
+        }
+    }
+
+    @ViewBuilder private var results: some View {
+        if findings.isEmpty {
+            WorkspaceEmptyState(
+                String(localized: "No findings yet"),
+                systemImage: "doc.text.magnifyingglass",
+                detail: String(localized: "Choose or drop PDFs or a job folder, then check effective page boxes against the job specification."))
+                .frame(maxHeight: .infinity)
+        } else {
+            List {
+                ForEach(Array(FindingGroups.group(findings, hideInfo: warningsOnly).enumerated()), id: \.offset) { _, group in
+                    Section {
+                        ForEach(group.findings) { FindingRow(finding: $0) }
+                    } header: {
+                        Text(verbatim: FindingGroups.header(group)).font(.headline)
+                    }
+                }
+            }
+        }
+    }
+
+    private var footer: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                if !findings.isEmpty {
+                    Text(verbatim: FindingGroups.summary(findings)).foregroundStyle(.foundrySecondary)
+                }
+                Text("Unchecked properties are listed in each file's NOT CHECKED row.")
+                    .font(.caption).foregroundStyle(.foundrySecondary)
+            }
+            Spacer()
+            Button("Export review PDF", systemImage: "square.and.arrow.up") { makeReport() }
+                .disabled(!commandState.canExport)
+        }
+    }
+
+    private var dropOutline: some View {
+        RoundedRectangle(cornerRadius: 10)
+            .strokeBorder(Color.secondary, style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
+            .allowsHitTesting(false)
+    }
+
+    private func acceptDrop(_ urls: [URL]) -> Bool {
+        guard !busy else { return false }
+        let result = FileSelection.liveAdding(urls, to: files)
+        let added = result.files.count > files.count
+        if added {
+            files = result.files
+            findings = []
+        }
+        dropMessage = FileSelection.refusalMessage(result.refusedNames)
+        return added
+    }
+
+    private func clearSelection() {
+        files = []
+        findings = []
+        dropMessage = nil
+    }
+
     private func inspect() {
-        busy = true; findings = []
+        busy = true
+        findings = []
+        dropMessage = nil
         let input = files, mm = bleed, w = targetWidth, h = targetHeight
         checkedCriteria = "Minimum bleed: \(mm) mm; target trim: \(w) × \(h) mm (0 × 0 = any)"
         work = Task {
@@ -99,6 +230,7 @@ struct PreflightWorkspace: View {
             catch is CancellationError {} catch { self.error = error.localizedDescription }
         }
     }
+
     private func makeReport() {
         do {
             let data = try PreflightReviewReport.make(client: client, criteria: checkedCriteria, findings: findings)

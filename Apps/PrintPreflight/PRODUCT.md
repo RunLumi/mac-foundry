@@ -11,3 +11,6 @@ Batch PDF geometry checks and client review report. Not a PDF/X validator.
 
 ## Validation
 Interview 10–20 qualified buyers; show the real app with synthetic inputs; ask for a paid pilot. Do not use real sensitive files before security review. Require five independent paid commitments or reframe the wedge. See RELEASE.md for feature gates.
+
+## Changes in mac-improve 20261215-0439 (not user-validated)
+Proof menu with shortcuts, Finder drop that adds to the batch, trim presets with an inline profile check, findings grouped by file with status words and VoiceOver sentences, a count line in the review PDF, and a nine-language interface (engine findings and the report stay English). See [ideas](docs/improvements/ideas-20261215-0439.md) and the [run log](../../docs/mac-improve-runs/20261215-0439-PrintPreflight.md).
