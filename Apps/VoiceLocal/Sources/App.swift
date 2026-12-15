@@ -6,7 +6,16 @@ import FoundryCore
 import FoundryUI
 
 @main struct VoiceLocalApp: App {
-    var body: some Scene { WindowGroup { TranscriptDesk().frame(minWidth: 700, minHeight: 480).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "waveform", red: 0.359, green: 0.48, blue: 0.159)) }.defaultSize(width: 900, height: 620) }
+    var body: some Scene {
+        WindowGroup("Offline Voice Transcriber") {
+            TranscriptDesk()
+                .frame(minWidth: 700, minHeight: 480)
+                .foundryDebugHooks()
+                .foundryIdentity(FoundryIdentity(symbol: "waveform", red: 0.359, green: 0.48, blue: 0.159))
+        }
+        .defaultSize(width: 900, height: 620)
+        .commands { VoiceLocalCommands() }
+    }
 }
 struct TranscriptDesk: View {
     @State private var model = TranscriptSession()
@@ -15,21 +24,43 @@ struct TranscriptDesk: View {
     @State private var confirmModel: LocalSpeechModel?
     @State private var filename = ""
     @State private var clipboardMessage = ""
+
+    private var commandState: TranscriptCommandState {
+        TranscriptCommandState.make(
+            consent: model.consent,
+            ready: models.current != nil && !models.downloading,
+            busy: model.busy,
+            canChooseAudio: model.canChooseAudio,
+            canClear: model.canClear,
+            final: model.final,
+            reviewed: model.reviewed,
+            hasTranscript: !model.transcript.isEmpty,
+            subtitleAvailable: model.subtitle != nil && model.transcript == model.rawTranscript)
+    }
+
+    private var actions: TranscriptActions {
+        TranscriptActions(
+            state: commandState,
+            chooseAudio: { chooseAudio() },
+            clear: { clearSession() },
+            copy: { copyReviewedText() },
+            saveText: { saveTranscript() },
+            saveSRT: { saveTimedSRT() })
+    }
+
     var body: some View {
         @Bindable var session = model
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                WorkspaceTitle("Local transcript", subtitle: filename)
+                WorkspaceTitle(String(localized: "Local transcript"), subtitle: filename.isEmpty ? String(localized: "No audio selected") : filename)
                 Spacer()
-                Button("Choose audio", systemImage: "waveform") {
-                    guard let url = UtilityPicker.files([.audio]).first else { return }
-                    filename = url.lastPathComponent; clipboardMessage = ""; model.selectedModel = models.current; model.start(url)
-                }.keyboardShortcut("o", modifiers: .command).buttonStyle(.borderedProminent).disabled(!model.consent || !model.canChooseAudio || models.downloading || models.current == nil)
-                Button("Clear") { model.clear(); filename = ""; clipboardMessage = "" }.disabled(!model.canClear)
+                Button("Choose audio", systemImage: "waveform") { chooseAudio() }
+                    .buttonStyle(.borderedProminent).disabled(!commandState.canChooseAudio)
+                Button("Clear") { clearSession() }.disabled(!commandState.canClear)
             }
             ProductNotice("Whisper runs entirely on this Mac. Optional model downloads contain weights only; no cloud inference. Files up to 512 MiB and two hours. Pause/resume within this window. Export to retain your text; review recognition against the source.")
             HStack {
-                Button("Model: " + (models.current?.label ?? "Unavailable"), systemImage: "cpu") { showModels = true }
+                Button(VoiceLocalText.modelButton(models.current?.label ?? String(localized: "Unavailable")), systemImage: "cpu") { showModels = true }
                     .disabled(model.busy || model.hasSession)
                     .popover(isPresented: $showModels, arrowEdge: .bottom) {
                         VStack(alignment: .leading, spacing: 12) {
@@ -83,7 +114,7 @@ struct TranscriptDesk: View {
                 if model.busy {
                     if model.totalSegmentCount > 0 {
                         ProgressView(value: model.progressFraction).frame(width: 140)
-                        Text("\(model.completedSegmentCount) / \(model.totalSegmentCount) segments").font(.caption).monospacedDigit()
+                        Text(VoiceLocalText.segments(completed: model.completedSegmentCount, total: model.totalSegmentCount)).font(.caption).monospacedDigit()
                         Button(model.pauseRequested ? "Pause queued" : "Pause after segment") { model.pauseAfterCurrentSegment() }
                             .disabled(!model.canRequestPause)
                     } else {
@@ -103,7 +134,8 @@ struct TranscriptDesk: View {
                     }.disabled(!model.consent)
                 }
             }
-            Text(model.status).font(.callout).foregroundStyle(.foundrySecondary)
+            Text(verbatim: model.status).font(.callout).foregroundStyle(.foundrySecondary)
+                .accessibilityLabel(VoiceLocalText.statusMessage(model.status))
             TextEditor(text: $session.transcript).font(.system(size: 16)).disabled(model.busy || model.canResume)
                 .accessibilityLabel("Transcript editor").onChange(of: model.transcript) { _, _ in
                     model.reviewed = false
@@ -112,24 +144,14 @@ struct TranscriptDesk: View {
             Toggle("I reviewed the completed transcript against the audio.", isOn: $session.reviewed)
                 .disabled(!model.final || model.busy || model.transcript.isEmpty)
             HStack {
-                Button("Copy reviewed text") {
-                    clipboardMessage = UtilityPicker.copy(model.transcript)
-                        ? "Copied reviewed transcript."
-                        : "Copy failed; the transcript remains available here."
-                }
-                Button("Save transcript…") {
-                    guard let url = UtilityPicker.destination("VoiceLocal.txt", type: .plainText) else { return }
-                    do { try LocalFiles.exportNew(Data(model.transcript.utf8), to: url) }
-                    catch { model.error = error.localizedDescription }
-                }.buttonStyle(.borderedProminent)
-                Button("Save timed SRT…") {
-                    guard let subtitle = model.subtitle, model.transcript == model.rawTranscript,
-                          let url = UtilityPicker.destination("VoiceLocal.srt", type: UTType(filenameExtension: "srt") ?? .data) else { return }
-                    do { try LocalFiles.exportNew(Data(subtitle.utf8), to: url) }
-                    catch { model.error = error.localizedDescription }
-                }.disabled(model.subtitle == nil || model.transcript != model.rawTranscript)
+                Button("Copy reviewed text") { copyReviewedText() }
+                    .disabled(!commandState.canCopy)
+                Button("Save transcript…") { saveTranscript() }
+                    .buttonStyle(.borderedProminent).disabled(!commandState.canSaveText)
+                Button("Save timed SRT…") { saveTimedSRT() }
+                    .disabled(!commandState.canSaveSRT)
                 Spacer()
-            }.disabled(!model.reviewed || !model.final || model.busy || !model.consent || model.transcript.isEmpty)
+            }
             if !clipboardMessage.isEmpty {
                 Text(clipboardMessage).font(.caption).foregroundStyle(.foundrySecondary)
             }
@@ -137,6 +159,45 @@ struct TranscriptDesk: View {
                 Text("Timed SRT is unavailable after editing because recognized timestamps no longer align.").font(.caption).foregroundStyle(.foundrySecondary)
             }
             if let error = model.error { Label(error, systemImage: "exclamationmark.triangle").textSelection(.enabled) }
-        }.foundryWorkspace().onDisappear { model.cancel(); model.clear(); models.cancel() }
+        }
+        .foundryWorkspace()
+        .focusedSceneValue(\.transcriptActions, actions)
+        .onDisappear { model.cancel(); model.clear(); models.cancel() }
+    }
+
+    private func chooseAudio() {
+        guard commandState.canChooseAudio, let url = UtilityPicker.files([.audio]).first else { return }
+        filename = url.lastPathComponent
+        clipboardMessage = ""
+        model.selectedModel = models.current
+        model.start(url)
+    }
+
+    private func clearSession() {
+        guard commandState.canClear else { return }
+        model.clear()
+        filename = ""
+        clipboardMessage = ""
+    }
+
+    private func copyReviewedText() {
+        guard commandState.canCopy else { return }
+        clipboardMessage = UtilityPicker.copy(model.transcript)
+            ? String(localized: "Copied reviewed transcript.")
+            : String(localized: "Copy failed; the transcript remains available here.")
+    }
+
+    private func saveTranscript() {
+        guard commandState.canSaveText,
+              let url = UtilityPicker.destination("VoiceLocal.txt", type: .plainText) else { return }
+        do { try LocalFiles.exportNew(Data(model.transcript.utf8), to: url) }
+        catch { model.error = error.localizedDescription }
+    }
+
+    private func saveTimedSRT() {
+        guard commandState.canSaveSRT, let subtitle = model.subtitle,
+              let url = UtilityPicker.destination("VoiceLocal.srt", type: UTType(filenameExtension: "srt") ?? .data) else { return }
+        do { try LocalFiles.exportNew(Data(subtitle.utf8), to: url) }
+        catch { model.error = error.localizedDescription }
     }
 }

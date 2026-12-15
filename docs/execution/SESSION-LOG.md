@@ -1407,3 +1407,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Local branch `feat/mac-improve-Typecase-20261216` from `origin/main` `c93d51f`. Typecase was next app alphabetically without an improve pass; 1.0 in review, improvements merged only.
 - Shipped: 81-key nine-language localization of type-case shell/filter/table/project drawer/licence ledger/inspector basics; TypecaseText accessibility strings; localized sidebar titles/activation labels; ten-locale listing drafts. AppIcon verified already present/unchanged.
 - Results: 62/62 XCTest passed via direct XCTest-host invocation because screen locked; coverage 788/1955 app lines (40.3%, models 100%); Release build succeeded; nine lproj/81 catalog keys compiled. UI audits/FolderReopenTests/walkthrough not run (CGSSessionScreenIsLocked = true). Run log: `docs/mac-improve-runs/20261216-0200-Typecase.md`.
+
+## 2026-12-16 02:30 +07 — mac-improve VoiceLocal
+- Local branch `feat/mac-improve-VoiceLocal-20261216` from `origin/main` `5ea39b0`; VoiceLocal was next app without an improve pass.
+- Shipped: Transcription menu (⌘O/⇧⌘C/⌘S/⌘E/⇧⌘⌫) sharing tested command state; 54-key nine-language host UI catalog; VoiceLocalPresentation helpers; ten-locale listing drafts.
+- Results: 23/23 XCTest passed via direct XCTest-host invocation because screen locked; coverage 841/1902 app lines (44.2%); Release build succeeded; nine lproj/54 catalog keys compiled. UI audits/walkthrough not run (CGSSessionScreenIsLocked = true). Run log: `docs/mac-improve-runs/20261216-0230-VoiceLocal.md`.
