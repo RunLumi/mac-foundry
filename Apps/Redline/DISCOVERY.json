@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "app": "Redline",
+  "stage": "draft",
+  "buyer": "",
+  "job": "compare two contracts offline mac",
+  "alternative": "",
+  "difference": "",
+  "stop_test": "",
+  "intents": [
+    {
+      "channel": "web",
+      "country": "US",
+      "locale": "en-US",
+      "query": "compare two contracts offline mac",
+      "evidence": {
+        "status": "unknown",
+        "source": "",
+        "date": "",
+        "method": "",
+        "observation": "",
+        "value": null,
+        "coverage": "",
+        "competitors": "",
+        "gap": ""
+      },
+      "listing": {
+        "source": "",
+        "reviewer": "",
+        "date": "",
+        "evidence": "",
+        "name": "",
+        "subtitle": "",
+        "keywords": "",
+        "description": "",
+        "promotional_text": ""
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim": "",
+      "test": ""
+    }
+  ],
+  "offline": {
+    "core_task": "",
+    "exceptions": "",
+    "test": ""
+  },
+  "web": {
+    "canonical_url": "",
+    "reviewer": "",
+    "date": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "metric": "",
+    "threshold": null,
+    "min_sample": null,
+    "window_days": null,
+    "source": "",
+    "attribution_limits": ""
+  }
+}

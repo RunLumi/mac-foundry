@@ -8,7 +8,7 @@ Packaging: one app, free tier plus in-app Pro unlock, not separate Free and Pro 
 Extract editable text from a screenshot or still image on this Mac. Target ordinary Mac users with a high-intent need. Validate willingness to pay against built-in/free substitutes before broadening scope.
 
 ## Current source scope
-User-selected still images only; no screen recording, global hotkey or direct screen-region capture. Vision OCR, up to 64 MiB input and 40 megapixels, downsampled to at most 4096 pixels on long edge. Reading order and accuracy may vary; no layout reconstruction or translation.
+User-selected still images or a pasted screenshot; no screen recording, global hotkey or direct screen-region capture. Vision OCR, up to 64 MiB input and 40 megapixels, downsampled to at most 4096 pixels on the long edge. The language picker offers Auto and only configured languages that the installed Vision request reports as supported. After recognition, a 1600-pixel-capped JPEG preview of the same oriented source appears beside editable text; it stays in memory and is cleared with the job/window. Reading order and accuracy may vary; no layout reconstruction or translation.
 
 ## Acceptance
 Recognize a synthetic screenshot with known text, compare character errors, test orientation, malformed and oversized images and cancellation. Verify only explicit copy/export leaves the window.

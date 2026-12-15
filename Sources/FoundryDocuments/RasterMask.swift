@@ -36,7 +36,10 @@ enum PageRaster {
         let bounds = CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height))
         ctx.setFillColor(CGColor(gray: 1, alpha: 1)); ctx.fill(bounds)
         ctx.saveGState()
-        ctx.concatenate(page.getDrawingTransform(.cropBox, rect: bounds, rotate: 0, preserveAspectRatio: true))
+        // getDrawingTransform only scales down: fit the page to its size in points, scaled up to the bitmap.
+        ctx.scaleBy(x: CGFloat(width) / w, y: CGFloat(height) / h)
+        ctx.concatenate(page.getDrawingTransform(.cropBox, rect: CGRect(x: 0, y: 0, width: w, height: h),
+                                                 rotate: 0, preserveAspectRatio: true))
         ctx.drawPDFPage(page)
         ctx.restoreGState()
         return ctx

@@ -3,7 +3,7 @@
 Status: engineering preview; not released, paid or clinically/legal validated.
 
 Buyer: Print shops and packaging designers.
-Price: $49/month hypothesis; test rather than assume.
+Price: Specialist Core one-time hypothesis ($49.99–99.99), test rather than assume. Subscription only for maintained, recurring checks (strategy §9).
 Packaging: one app, free tier plus in-app Pro unlock; safety and review controls never gated. See [pricing model](../../docs/PRICING-MODEL.md).
 
 ## Implemented scope

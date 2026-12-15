@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture: XLIFF 1.2 with seg-source/mrk segmentation, as CAT tools write it. -->
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file original="handbook.docx" source-language="en-GB" target-language="es-ES" datatype="x-sdlfilterframework2">
+    <body>
+      <trans-unit id="a1">
+        <source>Keep the receipt. Returns take 14 days.</source>
+        <seg-source><mrk mtype="seg" mid="1">Keep the receipt.</mrk> <mrk mtype="seg" mid="2">Returns take 14 days.</mrk></seg-source>
+        <target><mrk mtype="seg" mid="1">Guarde el recibo.</mrk> <mrk mtype="seg" mid="2">Las devoluciones tardan 41 días.</mrk></target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

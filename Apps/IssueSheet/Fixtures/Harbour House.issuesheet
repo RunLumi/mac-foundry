@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "issues": [
+    {
+      "date": "2026-11-18T10:00:00Z",
+      "entries": [
+        {
+          "byteCount": 616,
+          "filename": "A-101_A_Ground Floor Plan.pdf",
+          "fingerprint": "5478b4dd4f266e53694eaa1ea1df0665789ae889a514c66c4073b38876dc36dc",
+          "number": "A-101",
+          "revision": "A"
+        },
+        {
+          "byteCount": 615,
+          "filename": "A-102_A_First Floor Plan.pdf",
+          "fingerprint": "6cc7af8ccaf4d3fe54b2a84da58140b8516eac5aa4cdc98e8d3be6ff111ece41",
+          "number": "A-102",
+          "revision": "A"
+        },
+        {
+          "byteCount": 608,
+          "filename": "A-103_A_Roof Plan.pdf",
+          "fingerprint": "4e63a3a16dc2e904b66ac2baf97f0d25396a3245a9ba5738504c51473e4fea23",
+          "number": "A-103",
+          "revision": "A"
+        },
+        {
+          "byteCount": 609,
+          "filename": "A-201_A_Elevations.pdf",
+          "fingerprint": "f57ce91787ebf6c5fe3f5d116c4323e227de4906dba8323f05df91f73cf72876",
+          "number": "A-201",
+          "revision": "A"
+        }
+      ],
+      "id": "6F2C4A5E-0B1D-4C3E-9A8F-1D2E3F4A5B6C",
+      "purpose": "For Comment",
+      "recipients": "Client"
+    }
+  ],
+  "project": "Harbour House",
+  "sheets": [
+    {
+      "number": "A-101",
+      "title": "Ground Floor Plan"
+    },
+    {
+      "number": "A-102",
+      "title": "First Floor Plan"
+    },
+    {
+      "number": "A-103",
+      "title": "Roof Plan"
+    },
+    {
+      "number": "A-201",
+      "title": "Elevations"
+    }
+  ]
+}

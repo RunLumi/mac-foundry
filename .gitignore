@@ -16,4 +16,7 @@ xcuserdata/
 .env.*
 ! .env.example
 __pycache__/
+QAResults/
+Apps/*/.foundry-qa-*
+build/
 /key-backup/

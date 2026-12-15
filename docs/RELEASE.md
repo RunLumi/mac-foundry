@@ -2,6 +2,10 @@
 
 Each app gets its own bundle identifier, product IDs, App Store listing, versions, entitlement review and privacy disclosures. Never share a receipt or customer content across products.
 
+## Discovery preflight
+
+For normal commercial releases, use [the discovery standard](../strategy/OFFLINE-DISCOVERY.md) and run `python3 scripts/discovery.py --release <App>`; the real release QA CLI also checks this contract. Compare reviewed listing snapshots with actual store/direct copy and live canonical product page. Verify actual signed-build offline behavior, native localization, search evidence and predeclared metrics. The paid production gate, exact-candidate QA, human approvals and signing are separate, mandatory requirements. A structural pass authenticates no claim and authorizes no release.
+
 ## Mac App Store
 
 1. Register bundle ID and create App Store Connect record. Configure product-specific StoreKit products and StoreKit test configuration.

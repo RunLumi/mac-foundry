@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "app": "Draw",
+  "stage": "draft",
+  "buyer": "Small specialty subcontractors (and their office managers) billing a general contractor monthly, working on a Mac",
+  "job": "aia g702 g703 style pay application for subcontractors on mac",
+  "alternative": "Excel templates (Levelset free, Etsy about $16), free web generator, PayAppHub ($40-130/month, web), PayAppPro ($7.99-129/month)",
+  "difference": "Local document with every month carried forward, eight checks that stop a bad number at the line, verified PDF export, one-time price; not an AIA form",
+  "stop_test": "Stop if 5 real job histories disagree with the sub's own numbers, GCs reject non-AIA layouts, or fewer than 3 of 20 qualified subs would pay $29.99 after the free tier",
+  "intents": [
+    {
+      "channel": "web",
+      "country": "US",
+      "locale": "en-US",
+      "query": "subcontractor pay application software mac",
+      "evidence": {
+        "status": "unknown",
+        "source": "docs/research/daily-ideas/2026-12-14-draw.md",
+        "date": "2026-12-14",
+        "method": "desk research (vendor pages, blog posts, listings); no forum thread with first-hand complaints found",
+        "observation": "Subcontractors pay $40-130/month for web pay-application tools; free Excel templates and a free web generator also exist; Trimble lists math and change orders as classic mistakes",
+        "value": null,
+        "coverage": "vendor and blog pages 2022-2026; no search volume measured",
+        "competitors": "PayAppHub, PayAppPro, Levelset template, Pay Application Generator, Trimble Pay",
+        "gap": "No native offline one-time-priced Mac app found by web search; Mac App Store search not repeated by a human"
+      },
+      "listing": {
+        "source": "",
+        "reviewer": "",
+        "date": "",
+        "evidence": "",
+        "name": "",
+        "subtitle": "",
+        "keywords": "",
+        "description": "",
+        "promotional_text": ""
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim": "Carries every earlier application forward and computes retainage, previous certificates and amount due in whole cents",
+      "test": "Apps/Draw/Tests/CalculatorTests"
+    },
+    {
+      "claim": "Stops over-billed lines, unapproved change orders and a schedule that does not add up to the contract before export",
+      "test": "Apps/Draw/Tests/CheckTests, ExportTests.testBlockedApplicationsAreNotExported"
+    },
+    {
+      "claim": "PDF is re-read and its amounts verified before it is offered for saving",
+      "test": "Apps/Draw/Tests/ExportTests.testVerificationRejectsAPDFThatDoesNotMatchTheWorksheet"
+    }
+  ],
+  "offline": {
+    "core_task": "Importing, calculating, checking and exporting run entirely on the Mac",
+    "exceptions": "none",
+    "test": "No network APIs in the source; signed-build network-egress check not yet run"
+  },
+  "web": {
+    "canonical_url": "",
+    "reviewer": "",
+    "date": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "metric": "",
+    "threshold": null,
+    "min_sample": null,
+    "window_days": null,
+    "source": "",
+    "attribution_limits": ""
+  }
+}

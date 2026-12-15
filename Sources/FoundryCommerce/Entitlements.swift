@@ -6,12 +6,17 @@ public enum StoreEntitlements {
         var active = Set<String>()
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result,
-                  productIDs.contains(transaction.productID),
-                  transaction.revocationDate == nil,
-                  !transaction.isUpgraded else { continue }
+                  isEntitled(productID: transaction.productID, revocationDate: transaction.revocationDate,
+                             isUpgraded: transaction.isUpgraded, allowing: productIDs) else { continue }
             active.insert(transaction.productID)
         }
         return active
+    }
+
+    /// The per-transaction rule: an allowlisted product that was neither revoked nor upgraded.
+    static func isEntitled(productID: String, revocationDate: Date?, isUpgraded: Bool,
+                           allowing productIDs: Set<String>) -> Bool {
+        productIDs.contains(productID) && revocationDate == nil && !isUpgraded
     }
 
     /// Call only after an explicit user action (Restore Purchases).

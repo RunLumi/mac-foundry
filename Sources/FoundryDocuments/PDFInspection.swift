@@ -50,7 +50,10 @@ public actor PDFInspection {
             let rect = CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height))
             context.setFillColor(CGColor(gray: 1, alpha: 1))
             context.fill(rect)
-            context.concatenate(ref.getDrawingTransform(.cropBox, rect: rect, rotate: 0, preserveAspectRatio: true))
+            // getDrawingTransform only scales down: fit the page to its size in points, scaled up for OCR.
+            context.scaleBy(x: CGFloat(width) / bounds.width, y: CGFloat(height) / bounds.height)
+            context.concatenate(ref.getDrawingTransform(.cropBox, rect: CGRect(origin: .zero, size: bounds.size),
+                                                        rotate: 0, preserveAspectRatio: true))
             context.drawPDFPage(ref)
             guard let image = context.makeImage() else { throw DocumentError.renderFailed }
             let request = VNRecognizeTextRequest()

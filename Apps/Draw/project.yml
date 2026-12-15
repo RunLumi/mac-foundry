@@ -1,0 +1,79 @@
+name: Draw
+options:
+  deploymentTarget:
+    macOS: "15.0"
+targets:
+  Draw:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Draw Job
+            CFBundleTypeRole: Editor
+            LSHandlerRank: Owner
+            LSItemContentTypes: [com.runlumi.draw.job]
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.runlumi.draw.job
+            UTTypeDescription: Draw Job
+            UTTypeConformsTo: [public.json, public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [drawjob]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.draw
+        INFOPLIST_KEY_CFBundleDisplayName: "Draw"
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Info.plist
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.business
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Cloudjet Solutions Pte. Ltd."
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: App.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: YES
+  DrawTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Draw
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.draw.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Draw.app/Contents/MacOS/Draw"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  DrawUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: Draw
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.draw.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: Draw
+schemes:
+  Draw:
+    build:
+      targets:
+        Draw: all
+    test:
+      targets:
+        - DrawTests
+        - DrawUITests

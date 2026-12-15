@@ -1,0 +1,121 @@
+name: Foundry Release QA
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: App name or all
+        required: false
+        default: ArchiveFlow
+        type: string
+      native_action:
+        description: Native UI operation
+        type: choice
+        options: [none, build-for-testing, test]
+        default: none
+      maestro_report:
+        description: Run Maestro Chromium report smoke (local synthetic data only)
+        type: boolean
+        default: false
+      maestro_version:
+        description: Reviewed official Maestro release version (required for Maestro job, e.g. X.Y.Z)
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: foundry-release-qa-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  evidence-validator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover -s qa/tests -v
+      - run: python3 scripts/qa.py catalog
+  native-ui:
+    if: github.event_name == 'workflow_dispatch' && inputs.native_action != 'none'
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          brew install xcodegen
+          xcodegen --version
+      - name: Native QA (test or compile-only)
+        env:
+          TARGET: ${{ inputs.target }}
+          ACTION: ${{ inputs.native_action }}
+        run: python3 scripts/qa.py native "$TARGET" --action "$ACTION" --out "$RUNNER_TEMP/foundry-native"
+      - name: Capture recent Mac Foundry crash reports
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          out="$RUNNER_TEMP/foundry-native/crash-reports"
+          mkdir -p "$out"
+          reports="$HOME/Library/Logs/DiagnosticReports"
+          if [[ -d "$reports" ]]; then
+            find "$reports" -maxdepth 1 -type f \
+              \( -name 'com.runlumi.*.crash' -o -name 'com.runlumi.*.ips' \) \
+              -mmin -180 -exec cp {} "$out/" \; 2>/dev/null
+          fi
+      - name: Native artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/foundry-native/*/*.log
+            ${{ runner.temp }}/foundry-native/*/*.xcresult
+            ${{ runner.temp }}/foundry-native/crash-reports/*
+          if-no-files-found: warn
+          retention-days: 14
+  maestro-web:
+    if: github.event_name == 'workflow_dispatch' && inputs.maestro_report
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install explicitly selected official release
+        env:
+          VERSION: ${{ inputs.maestro_version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Provide a reviewed Maestro release version X.Y.Z."
+            exit 1
+          fi
+          archive="$RUNNER_TEMP/maestro.zip"
+          curl --fail --location --retry 2 "https://github.com/mobile-dev-inc/maestro/releases/download/cli-$VERSION/maestro.zip" --output "$archive"
+          unzip -q "$archive" -d "$RUNNER_TEMP/maestro-dist"
+          binary="$RUNNER_TEMP/maestro-dist/maestro/bin/maestro"
+          test -x "$binary"
+          echo "$(dirname "$binary")" >> "$GITHUB_PATH"
+      - name: Maestro report smoke (not native Mac coverage)
+        run: python3 scripts/qa.py maestro-smoke --out "$RUNNER_TEMP/foundry-maestro"
+      - name: Maestro artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: maestro-web-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/foundry-maestro/
+          if-no-files-found: warn
+          retention-days: 14

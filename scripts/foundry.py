@@ -52,6 +52,36 @@ def new(name, bundle):
         stage.rename(dest)
     print(f"Created {dest.relative_to(ROOT)}. Replace sample workflow and product/design docs.")
 
+def team_id(value):
+    if not re.fullmatch(r"[A-Z0-9]{10}", value):
+        raise argparse.ArgumentTypeError("Use the 10-character Apple Developer Team ID")
+    return value
+
+def archive(name, team):
+    """Signed, sandboxed Release archive for App Store Connect. Debug-only hooks are compiled out."""
+    path = generate(name)
+    dest = ROOT / "build" / "archives" / f"{name}.xcarchive"
+    run(["xcodebuild", "-project", f"{name}.xcodeproj", "-scheme", name, "-configuration", "Release",
+         "-destination", "generic/platform=macOS", "-derivedDataPath", str(ROOT / "DerivedData" / f"{name}-Release"),
+         "-archivePath", str(dest), "-allowProvisioningUpdates", f"DEVELOPMENT_TEAM={team}", "archive"], path)
+    print(f"Archived {dest.relative_to(ROOT)}")
+    return dest
+
+def export(name, team):
+    """Exports the archive as an App Store package, locally. Uploading is a separate, human step."""
+    source = ROOT / "build" / "archives" / f"{name}.xcarchive"
+    if not source.is_dir():
+        raise SystemExit(f"Archive {name} first: scripts/foundry.py archive {name} --team {team}")
+    import plistlib, tempfile
+    out = ROOT / "build" / "export" / name
+    with tempfile.NamedTemporaryFile(suffix=".plist") as options:
+        options.write(plistlib.dumps({"method": "app-store-connect", "destination": "export",
+                                      "teamID": team, "signingStyle": "automatic"}))
+        options.flush()
+        run(["xcodebuild", "-exportArchive", "-archivePath", str(source), "-exportPath", str(out),
+             "-exportOptionsPlist", options.name, "-allowProvisioningUpdates"], ROOT)
+    print(f"Exported {out.relative_to(ROOT)}")
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="command", required=True)
@@ -63,6 +93,10 @@ def main():
     for command in ("generate", "build"):
         p = subs.add_parser(command)
         p.add_argument("name", type=valid_name)
+    for command in ("archive", "export"):
+        p = subs.add_parser(command)
+        p.add_argument("name", type=valid_name)
+        p.add_argument("--team", required=True, type=team_id)
     args = parser.parse_args()
     if args.command == "list":
         print("\n".join(sorted(p.parent.name for p in APPS.glob("*/project.yml"))))
@@ -72,6 +106,10 @@ def main():
         new(args.name, args.bundle_id)
     elif args.command == "generate":
         generate(args.name)
+    elif args.command == "archive":
+        archive(args.name, args.team)
+    elif args.command == "export":
+        export(args.name, args.team)
     elif args.command == "build":
         path = generate(args.name)
         run(["xcodebuild", "-project", f"{args.name}.xcodeproj", "-scheme", args.name,
