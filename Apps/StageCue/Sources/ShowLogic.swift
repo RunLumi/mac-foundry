@@ -43,7 +43,7 @@ struct CueEditor: Equatable {
     var seconds = 120
     var replacingIndex: Int?
 
-    var title: String { replacingIndex == nil ? "New cue" : "Edit cue" }
+    var title: String { replacingIndex == nil ? String(localized: "New cue") : String(localized: "Edit cue") }
     var canSave: Bool {
         !cueTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && (1...86400).contains(seconds)
     }

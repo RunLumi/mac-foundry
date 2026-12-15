@@ -11,3 +11,5 @@ CSV run of show, operator controls, selected-cue reordering and a monotonic coun
 
 ## Validation
 Interview 10–20 qualified buyers; show the real app with synthetic inputs; ask for a paid pilot. Do not use real sensitive files before security review. Require five independent paid commitments or reframe the wedge. See RELEASE.md for feature gates.
+
+Implementation update (mac-improve 20261216-0150): added the Show menu with transport/blackout/monitor/CSV shortcuts, localized host chrome/editor/monitor/accessibility copy in nine languages, and VoiceOver cue-row/timer sentences. Timer, reorder and CSV rules are unchanged; actual external-display output, live-event hardware validation, signed runtime and local-language review remain unverified.
