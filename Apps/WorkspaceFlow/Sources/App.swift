@@ -150,7 +150,16 @@ private enum WindowAccess {
     }
 }
 @main struct WorkspaceFlowApp: App {
-    var body: some Scene { WindowGroup { LayoutDesk().frame(minWidth: 720, minHeight: 500).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "macwindow.on.rectangle", red: 0.299, green: 0.457, blue: 0.63)) }.defaultSize(width: 940, height: 630) }
+    var body: some Scene {
+        WindowGroup("WorkspaceFlow") {
+            LayoutDesk()
+                .frame(minWidth: 720, minHeight: 500)
+                .foundryDebugHooks()
+                .foundryIdentity(FoundryIdentity(symbol: "macwindow.on.rectangle", red: 0.299, green: 0.457, blue: 0.63))
+        }
+        .defaultSize(width: 940, height: 630)
+        .commands { LayoutCommands() }
+    }
 }
 struct LayoutDesk: View {
     @State private var capture = UtilityJob<LayoutSnapshot>()
@@ -169,45 +178,48 @@ struct LayoutDesk: View {
     private var displays: [String] {
         NSScreen.screens.map { NSStringFromRect($0.frame) + "|" + NSStringFromRect($0.visibleFrame) }.sorted()
     }
+    private var commandState: LayoutCommandState {
+        let busy = capture.busy || restore.busy
+        return LayoutCommandState.make(
+            permission: permission,
+            hasSnapshot: current?.windows.isEmpty == false,
+            busy: busy,
+            hasImported: imported != nil)
+    }
+    private var actions: LayoutActions {
+        LayoutActions(
+            state: commandState,
+            checkPermission: { permission = AXIsProcessTrusted() },
+            requestAccessibility: { requestAccessibility() },
+            capture: { captureWindows() },
+            restore: { confirmation = true },
+            openLayout: { openLayout() },
+            saveLayout: { saveLayout() },
+            clear: { clearLayout() })
+    }
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                WorkspaceTitle("Workspace snapshot")
+                WorkspaceTitle(String(localized: "Workspace snapshot"))
                 Spacer()
-                Button("Check permission") { permission = AXIsProcessTrusted() }
+                Button("Check permission") { actions.checkPermission() }
+                    .disabled(!commandState.canCheckPermission)
                 if !permission {
-                    Button("Request Accessibility") {
-                        _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
-                        permission = AXIsProcessTrusted()
-                    }
+                    Button("Request Accessibility") { actions.requestAccessibility() }
+                        .disabled(!commandState.canRequestAccessibility)
                 }
-                Button("Capture windows", systemImage: "rectangle.on.rectangle") {
-                    let apps = running, screens = displays
-                    restore.reset(); imported = nil
-                    capture.run("Reading accessible window frames…") { try WindowAccess.capture(apps: apps, displays: screens) }
-                }.disabled(!permission || capture.busy || restore.busy)
-                Button("Restore snapshot") { confirmation = true }.buttonStyle(.borderedProminent)
-                    .disabled(current?.windows.isEmpty != false || capture.busy || restore.busy || !permission)
+                Button("Capture windows", systemImage: "rectangle.on.rectangle") { actions.capture() }
+                    .disabled(!commandState.canCapture)
+                Button("Restore snapshot") { actions.restore() }.buttonStyle(.borderedProminent)
+                    .disabled(!commandState.canRestore)
             }
-            ProductNotice("Direct-distribution preview. Accessibility required. Window titles can be sensitive: exported JSON includes titles, app identifiers and geometry. Import never moves windows until explicitly restored.")
+            ProductNotice(String(localized: "Direct-distribution preview. Accessibility required. Window titles can be sensitive: exported JSON includes titles, app identifiers and geometry. Import never moves windows until explicitly restored."))
             HStack {
-                Button("Open layout…", systemImage: "folder") {
-                    guard let url = UtilityPicker.files([.json]).first else { return }
-                    do {
-                        let bytes = try BatchFiles.readBounded(url, maximum: 512 * 1024)
-                        let snapshot = try JSONDecoder().decode(LayoutSnapshot.self, from: bytes)
-                        try snapshot.validate(); imported = snapshot; capture.reset(); restore.reset()
-                    } catch { capture.error = error.localizedDescription }
-                }.disabled(capture.busy || restore.busy)
-                Button("Save layout…", systemImage: "square.and.arrow.up") {
-                    guard let snapshot = current, let url = UtilityPicker.destination("WorkspaceFlow.json", type: .json) else { return }
-                    do {
-                        try snapshot.validate()
-                        let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-                        try LocalFiles.exportNew(try encoder.encode(snapshot), to: url)
-                    } catch { capture.error = error.localizedDescription }
-                }.disabled(current == nil || capture.busy || restore.busy)
-                Button("Clear") { imported = nil; capture.reset(); restore.reset() }.disabled(capture.busy || restore.busy)
+                Button("Open layout…", systemImage: "folder") { actions.openLayout() }
+                    .disabled(!commandState.canOpen)
+                Button("Save layout…", systemImage: "square.and.arrow.up") { actions.saveLayout() }
+                    .disabled(!commandState.canSave)
+                Button("Clear") { actions.clear() }.disabled(!commandState.canClear)
                 Spacer()
                 if imported != nil { Text("Imported layout").foregroundStyle(.foundrySecondary) }
             }
@@ -219,7 +231,7 @@ struct LayoutDesk: View {
                     TableColumn("Position") { w in Text("\(Int(w.position.x)), \(Int(w.position.y))").monospacedDigit() }
                     TableColumn("Size") { w in Text("\(Int(w.size.width)) × \(Int(w.size.height))").monospacedDigit() }
                 }
-            } else { WorkspaceEmptyState("Capture a layout", systemImage: "rectangle.3.group", detail: "After granting Accessibility permission, capture eligible windows on your current displays.") }
+            } else { WorkspaceEmptyState(String(localized: "Capture a layout"), systemImage: "rectangle.3.group", detail: String(localized: "After granting Accessibility permission, capture eligible windows on your current displays.")) }
             if let reports = restore.result {
                 Text("Restore outcomes").font(.headline)
                 List(reports) { report in
@@ -228,22 +240,69 @@ struct LayoutDesk: View {
             }
             UtilityJobStatus(capture)
             UtilityJobStatus(restore)
-        }.foundryWorkspace().confirmationDialog("Move and resize eligible windows?", isPresented: $confirmation) {
+        }
+        .foundryWorkspace()
+        .focusedSceneValue(\.layoutActions, actions)
+        .confirmationDialog(String(localized: "Move and resize eligible windows?"), isPresented: $confirmation) {
             Button("Restore matching windows") {
                 guard let snapshot = current else { return }
                 let screens = NSScreen.screens
                 let currentDisplays = screens.map { NSStringFromRect($0.frame) + "|" + NSStringFromRect($0.visibleFrame) }.sorted()
                 guard snapshot.displays == currentDisplays else {
-                    restore.error = "Display arrangement changed. Capture a new snapshot."; return
+                    restore.error = String(localized: "Display arrangement changed. Capture a new snapshot."); return
                 }
                 let apps = running, restart = imported != nil
                 let visibleFrames = screens.map(\.visibleFrame)
-                restore.run("Restoring eligible windows…", publishesExternalChanges: true) {
+                restore.run(String(localized: "Restoring eligible windows…"), publishesExternalChanges: true) {
                     try WindowAccess.restore(snapshot, running: apps, allowRestart: restart,
                                              visibleDisplayFrames: visibleFrames)
                 }
             }
-        } message: { Text("Only uniquely matching windows on the same display arrangement are moved. An imported layout can match a restarted app by bundle ID and title. Cancellation can leave some windows moved.") }
+        } message: {
+            Text(String(localized: "Only uniquely matching windows on the same display arrangement are moved. An imported layout can match a restarted app by bundle ID and title. Cancellation can leave some windows moved."))
+        }
         .onDisappear { capture.cancel(); restore.cancel() }
+    }
+
+    private func requestAccessibility() {
+        _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
+        permission = AXIsProcessTrusted()
+    }
+
+    private func captureWindows() {
+        let apps = running, screens = displays
+        restore.reset()
+        imported = nil
+        capture.run(String(localized: "Reading accessible window frames…")) {
+            try WindowAccess.capture(apps: apps, displays: screens)
+        }
+    }
+
+    private func openLayout() {
+        guard let url = UtilityPicker.files([.json]).first else { return }
+        do {
+            let bytes = try BatchFiles.readBounded(url, maximum: 512 * 1024)
+            let snapshot = try JSONDecoder().decode(LayoutSnapshot.self, from: bytes)
+            try snapshot.validate()
+            imported = snapshot
+            capture.reset()
+            restore.reset()
+        } catch { capture.error = error.localizedDescription }
+    }
+
+    private func saveLayout() {
+        guard let snapshot = current, let url = UtilityPicker.destination("WorkspaceFlow.json", type: .json) else { return }
+        do {
+            try snapshot.validate()
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+            try LocalFiles.exportNew(try encoder.encode(snapshot), to: url)
+        } catch { capture.error = error.localizedDescription }
+    }
+
+    private func clearLayout() {
+        imported = nil
+        capture.reset()
+        restore.reset()
     }
 }
