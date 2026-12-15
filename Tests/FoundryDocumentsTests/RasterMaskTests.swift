@@ -21,8 +21,10 @@ import CoreGraphics
     let output = try await engine.export(masks: [0: [MaskRegion(x: 0, y: 0, width: 1, height: 1)]])
     let doc = try #require(PDFDocument(data: output))
     #expect(doc.pageCount == 1)
-    #expect((doc.page(at: 0)?.string ?? "").isEmpty)
-    #expect(doc.page(at: 0)?.annotations.isEmpty == true)
+    let page = try #require(doc.page(at: 0))
+    let searchableText = page.string ?? ""
+    #expect(searchableText.isEmpty)
+    #expect(page.annotations.isEmpty)
 }
 
 @Test func maskActuallyReplacesSelectedPixels() throws {

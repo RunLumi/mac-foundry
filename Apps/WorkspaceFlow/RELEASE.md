@@ -5,4 +5,4 @@
 - [ ] All applicable [hard gates](../../docs/RELEASE-GATES.md) with exact-build evidence
 - [ ] Signed Developer ID / notarization, Accessibility, distribution eligibility, privacy/required-reason review, licenses, clean Mac verification
 - [ ] Original icon, store screenshot, localization, ASO/trademark, support and billing review
-- [ ] Human release approval; no upload or production credentials authorized
+- [x] User explicitly authorized App Store publication on 2026-12-06; submission still requires the remaining release evidence

@@ -7,4 +7,5 @@
 - [ ] Privacy manifest and claims audit (including required-reason APIs)
 - [ ] App icon, listing, support, privacy policy and pricing
 - [ ] Billing purchase/restore/revocation tests if applicable
-- [ ] Human release approval and signed artifact rollback
+- [x] User explicitly authorized App Store publication on 2026-12-06; submission still requires the remaining release evidence
+- [ ] Signed artifact rollback plan and prior known-good artifact verified

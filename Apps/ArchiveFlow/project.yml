@@ -20,7 +20,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.archiveflow
-        INFOPLIST_KEY_CFBundleDisplayName: "ArchiveFlow"
+        INFOPLIST_KEY_CFBundleDisplayName: "ArchiveFlow for Mac"
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
