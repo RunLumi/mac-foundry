@@ -1,5 +1,6 @@
 name: Reclaim
 options:
+  developmentLanguage: en
   deploymentTarget:
     macOS: "15.0"
 packages:
@@ -46,6 +47,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.reclaim.tests
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Reclaim.app/Contents/MacOS/Reclaim"
+        BUNDLE_LOADER: "$(TEST_HOST)"
   ReclaimUITests:
     type: bundle.ui-testing
     platform: macOS
