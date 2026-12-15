@@ -32,18 +32,6 @@ import Foundation
         #expect(groups.first?.distinctFiles == 2)
     }
 
-    @Test func detectsClashWithInstalledSystemFont() async throws {
-        let folder = try Fixtures.folder()
-        defer { Fixtures.remove(folder) }
-        try Fixtures.copy(Fixtures.ttc, to: folder)
-        let report = await FontScanner().scan([folder])
-        let clashes = FontProblems.installedClashes(in: report.faces)
-        let baghdad = try #require(clashes.first { $0.face.postScriptName == "Baghdad" })
-        #expect(baghdad.isSystemFont)
-        #expect(baghdad.installedPath == Fixtures.ttc.path)
-        #expect(!clashes.contains { $0.face.postScriptName.hasPrefix(".") }, "hidden companion face is not installed by name")
-    }
-
     @Test func faceResolvingToItsOwnFileIsNotAClash() {
         let face = Fixtures.face("Mine", ps: "Mine-Regular", path: "/fonts/Mine.otf")
         let ownFile = InstalledFontLookup { _ in "/fonts/Mine.otf" }
@@ -65,5 +53,23 @@ import Foundation
             FamilyGap(family: "Display", note: "No upright regular-weight style"),
             FamilyGap(family: "Partial", note: "No italic for: Bold")
         ])
+    }
+}
+
+extension ProcessFontRegistryTests {
+    /// Reads real installed-font resolution, so it must not overlap ActivationTests' process-scope registration
+    /// of a copy of the same system font (that once made "Baghdad" resolve to a temporary Collection.ttc).
+    @Suite struct InstalledClashTests {
+        @Test func detectsClashWithInstalledSystemFont() async throws {
+            let folder = try Fixtures.folder()
+            defer { Fixtures.remove(folder) }
+            try Fixtures.copy(Fixtures.ttc, to: folder)
+            let report = await FontScanner().scan([folder])
+            let clashes = FontProblems.installedClashes(in: report.faces)
+            let baghdad = try #require(clashes.first { $0.face.postScriptName == "Baghdad" })
+            #expect(baghdad.isSystemFont)
+            #expect(baghdad.installedPath == Fixtures.ttc.path)
+            #expect(!clashes.contains { $0.face.postScriptName.hasPrefix(".") }, "hidden companion face is not installed by name")
+        }
     }
 }
