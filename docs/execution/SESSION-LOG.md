@@ -1412,3 +1412,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Local branch `feat/mac-improve-VoiceLocal-20261216` from `origin/main` `5ea39b0`; VoiceLocal was next app without an improve pass.
 - Shipped: Transcription menu (⌘O/⇧⌘C/⌘S/⌘E/⇧⌘⌫) sharing tested command state; 54-key nine-language host UI catalog; VoiceLocalPresentation helpers; ten-locale listing drafts.
 - Results: 23/23 XCTest passed via direct XCTest-host invocation because screen locked; coverage 841/1902 app lines (44.2%); Release build succeeded; nine lproj/54 catalog keys compiled. UI audits/walkthrough not run (CGSSessionScreenIsLocked = true). Run log: `docs/mac-improve-runs/20261216-0230-VoiceLocal.md`.
+
+## 2026-12-16 02:40 +07 — mac-improve WorkspaceFlow
+- Local branch `feat/mac-improve-WorkspaceFlow-20261216` from `origin/main` `cbf3a3f`; last app without an improve pass.
+- Shipped: Layout menu (⇧⌘P/⇧⌘C/⇧⌘R/⌘O/⌘S/⇧⌘⌫) with shared tested state; 25-key nine-language host UI catalog; presentation tests; ten-locale direct-distribution listing drafts.
+- Results: 10/10 XCTest passed via direct XCTest-host invocation because screen locked; coverage 257/550 app lines (46.7%); Release build succeeded; nine lproj/25 catalog keys compiled. UI audits/walkthrough not run (CGSSessionScreenIsLocked = true). Run log: `docs/mac-improve-runs/20261216-0240-WorkspaceFlow.md`.
