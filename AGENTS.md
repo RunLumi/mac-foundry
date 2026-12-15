@@ -63,6 +63,7 @@ The "Use when" notes come from each skill's name and listing; check what a skill
 
 Outcome: independently profitable, trustworthy native professional tools. First prove a buyer's painful job, then ship the narrowest reliable solution.
 
+- **Beat the market:** When developing any app, it must be better than similar apps in the market. Research the competing apps, identify where they fall short, and make ours demonstrably superior for the buyer's workflow; do not ship a worse or merely equal alternative.
 - Read root DESIGN.md, the app's PRODUCT.md and DESIGN.md, and docs/SECURITY.md before changes. Root DESIGN.md is the studio-wide desktop design contract.
 - Each app must have a distinct working metaphor, signature interaction, icon and task-specific layout; reuse native interaction semantics, not a generic dashboard. Follow the root design evidence, accessibility and release gates. Never claim visual or runtime validation without actual evidence.
 - Swift 6 strict concurrency, SwiftUI first; AppKit when native behavior demands it. SPM modules with explicit ownership. Never add dependencies, entitlements or services silently.
