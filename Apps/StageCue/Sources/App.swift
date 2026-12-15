@@ -60,7 +60,13 @@ import FoundryUI
 @main struct StageCueApp: App {
     @State private var show = ShowState()
     var body: some Scene {
-        WindowGroup { OperatorView(show: show).frame(minWidth: 720, minHeight: 480).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "timer", red: 0.492, green: 0.353, blue: 0.84)) }
+        WindowGroup("Stage Cue for Mac") {
+            OperatorView(show: show)
+                .frame(minWidth: 720, minHeight: 480)
+                .foundryDebugHooks()
+                .foundryIdentity(FoundryIdentity(symbol: "timer", red: 0.492, green: 0.353, blue: 0.84))
+        }
+        .commands { ShowCommands() }
         Window("Confidence Monitor", id: "monitor") {
             ConfidenceView(show: show).frame(minWidth: 480, minHeight: 270)
         }
@@ -75,10 +81,38 @@ struct OperatorView: View {
     @State private var editor = CueEditor()
     @State private var exporting = false
     @State private var document: ExportDocument?
+
+    private var commandState: OperatorCommandState {
+        OperatorCommandState.make(
+            isRunning: show.running,
+            hasCurrent: show.current != nil,
+            cueCount: show.cues.count,
+            canPrevious: show.canSelectPrevious,
+            canNext: show.canSelectNext)
+    }
+
+    private var actions: OperatorActions {
+        OperatorActions(
+            state: commandState,
+            toggle: { show.toggle() },
+            reset: { show.reset() },
+            previous: { show.select(show.index - 1) },
+            next: { show.select(show.index + 1) },
+            subtract30: { show.addTime(-30) },
+            add30: { show.addTime(30) },
+            toggleBlackout: { show.blackout.toggle() },
+            openMonitor: { openWindow(id: "monitor") },
+            importCSV: { importing = true },
+            exportCSV: {
+                document = ExportDocument(data: show.csvData)
+                exporting = true
+            })
+    }
+
     var body: some View {
         HSplitView {
             VStack(alignment: .leading, spacing: 10) {
-                WorkspaceTitle("Run of show")
+                WorkspaceTitle(String(localized: "Run of show"))
                 HStack {
                     Button("Import", systemImage: "folder") { importing = true }.disabled(show.running)
                     Button("Save CSV", systemImage: "square.and.arrow.up") {
@@ -108,32 +142,38 @@ struct OperatorView: View {
                                 Image(systemName: i == show.index ? "play.circle.fill" : "circle")
                                 VStack(alignment: .leading) { Text(cue.title).bold(); Text(cue.speaker).foregroundStyle(.foundrySecondary) }
                                 Spacer()
-                                Text("\(cue.seconds)s").monospacedDigit()
+                                Text(ShowText.duration(seconds: cue.seconds)).monospacedDigit()
                             }
-                        }.buttonStyle(.plain).disabled(show.running)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(show.running)
+                        .accessibilityLabel(ShowText.cueRow(
+                            title: cue.title, speaker: cue.speaker, seconds: cue.seconds, isCurrent: i == show.index))
                     }
                 }
             }.padding(18).frame(minWidth: 270)
             VStack(spacing: 20) {
-                Text(show.current?.title ?? "No cue").font(.title.bold())
+                Text(show.current?.title ?? String(localized: "No cue")).font(.title.bold())
                 TimelineView(.periodic(from: .now, by: 0.2)) { _ in
                     Text(show.clockText()).font(.system(size: 66, weight: .bold, design: .monospaced))
                         .foregroundStyle(show.clockTone.color(normal: .primary))
+                        .accessibilityLabel(ShowText.clockStatus(remaining: show.remaining))
                 }
                 HStack {
                     Button("Previous") { show.select(show.index - 1) }.disabled(!show.canSelectPrevious)
-                    Button(show.running ? "Pause" : "Start") { show.toggle() }
-                        .buttonStyle(.borderedProminent).keyboardShortcut(.space, modifiers: []).disabled(show.current == nil)
+                    Button(show.running ? String(localized: "Pause") : String(localized: "Start")) { show.toggle() }
+                        .buttonStyle(.borderedProminent).keyboardShortcut(.space, modifiers: []).disabled(!commandState.canToggle)
                     Button("Reset") { show.reset() }
                     Button("Next") { show.select(show.index + 1) }.disabled(!show.canSelectNext)
                 }
                 HStack {
-                    Button("−30 s") { show.addTime(-30) }.disabled(show.current == nil)
-                    Button("+30 s") { show.addTime(30) }.disabled(show.current == nil)
-                    Stepper("Warning: \(show.warningSeconds)s", value: $show.warningSeconds, in: 5...180, step: 5)
+                    Button("−30 s") { show.addTime(-30) }.disabled(!commandState.canAdjust)
+                    Button("+30 s") { show.addTime(30) }.disabled(!commandState.canAdjust)
+                    Stepper(ShowText.warning(seconds: show.warningSeconds), value: $show.warningSeconds, in: 5...180, step: 5)
                 }
                 if let next = show.next {
-                    Text("Next: \(next.title) — \(next.speaker)").font(.callout).foregroundStyle(.foundrySecondary)
+                    Text(ShowText.nextCue(title: next.title, speaker: next.speaker))
+                        .font(.callout).foregroundStyle(.foundrySecondary)
                 }
                 Toggle("Show next cue on monitor", isOn: $show.showNextCue)
                 Toggle("Show speaker lower-third", isOn: $show.lowerThird)
@@ -144,6 +184,7 @@ struct OperatorView: View {
                 Spacer()
             }.padding(24).frame(minWidth: 390)
         }
+        .focusedSceneValue(\.operatorActions, actions)
         .fileImporter(isPresented: $importing, allowedContentTypes: [.commaSeparatedText, .plainText]) { result in
             do {
                 try show.importCues(from: result.get())
@@ -196,7 +237,7 @@ struct ConfidenceView: View {
                 Color.black
                 if !show.blackout {
                     VStack(spacing: 12) {
-                        Text(show.current?.title ?? "Stand by").font(.system(size: ConfidenceLayout.titleSize(height: geo.size.height), weight: .semibold)).lineLimit(2)
+                        Text(show.current?.title ?? String(localized: "Stand by")).font(.system(size: ConfidenceLayout.titleSize(height: geo.size.height), weight: .semibold)).lineLimit(2)
                         TimelineView(.periodic(from: .now, by: 0.2)) { _ in
                             Text(show.clockText())
                                 .font(.system(size: ConfidenceLayout.clockSize(height: geo.size.height), weight: .bold, design: .monospaced))
@@ -205,7 +246,9 @@ struct ConfidenceView: View {
                         }
                         if show.lowerThird { Text(show.current?.speaker ?? "").font(.system(size: ConfidenceLayout.speakerSize(height: geo.size.height))).lineLimit(1) }
                         if show.showNextCue, let next = show.next {
-                            Text("NEXT  •  \(next.title)").font(.system(size: ConfidenceLayout.nextSize(height: geo.size.height))).foregroundStyle(.gray).lineLimit(1)
+                            Text(ShowText.monitorNext(title: next.title))
+                                .font(.system(size: ConfidenceLayout.nextSize(height: geo.size.height)))
+                                .foregroundStyle(.gray).lineLimit(1)
                         }
                     }.foregroundStyle(.white).padding(22)
                 }
