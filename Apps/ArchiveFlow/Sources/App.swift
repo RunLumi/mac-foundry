@@ -11,6 +11,20 @@ struct ArchiveResult: Sendable {
     let inputArchive: Data
 }
 
+/// What reading the saved ZIP back from disk found. A mismatch is reported, never repaired.
+enum SavedCheck: Equatable {
+    case matched(entries: Int)
+    case failed(String)
+
+    var isMatch: Bool {
+        if case .matched = self { return true }
+        return false
+    }
+
+    /// The status symbol beside the words; the outcome is always also stated in text.
+    var symbolName: String { isMatch ? "checkmark.circle" : "exclamationmark.triangle.fill" }
+}
+
 /// The archive operations behind ArchiveDesk, kept out of the view so they can be unit tested.
 enum ArchiveWorkflow {
     static let inspectionLimit = StoredZIP.maximumBytes + 2 * 1024 * 1024
@@ -26,6 +40,16 @@ enum ArchiveWorkflow {
         let bytes = try BatchFiles.readBounded(url, maximum: inspectionLimit)
         return ArchiveResult(entries: try StoredZIP.entries(in: bytes), data: nil, inputArchive: bytes)
     }
+
+    /// Reads a saved ZIP back from disk. The bytes must equal what was written, and every entry's
+    /// CRC must verify. Returns the entry count. Read-only: the file is never changed.
+    static func readBack(_ url: URL, expected: Data) throws -> Int {
+        let bytes = try BatchFiles.readBounded(url, maximum: inspectionLimit)
+        guard bytes == expected else {
+            throw UtilityError.invalid(String(localized: "The saved file doesn't match the archive that was built."))
+        }
+        return try StoredZIP.flatPayloads(in: bytes).count
+    }
 }
 
 /// Selection, job and save state behind ArchiveDesk. The view and the File menu both call the same
@@ -37,15 +61,22 @@ enum ArchiveWorkflow {
     /// What Create will do with the list right now: problems per row and the first blocking reason.
     private(set) var plan = ArchivePlan(files: [])
     private(set) var saved: URL?
+    /// The read-back result for `saved`, or nil until a save succeeds.
+    private(set) var savedCheck: SavedCheck?
     /// One line of guidance after a drop, for example a refused folder.
     private(set) var notice: String?
     /// Rows highlighted in the file list.
     var rowSelection: Set<URL> = []
+    /// The file Quick Look is showing, or nil while the preview is closed. Bound to `quickLookPreview`.
+    var previewURL: URL?
+    /// Shows files selected in Finder. A seam so tests can record the call instead of opening Finder.
+    var reveal: @MainActor ([URL]) -> Void = { NSWorkspace.shared.activateFileViewerSelecting($0) }
 
     var pickFiles: @MainActor () -> [URL] = { UtilityPicker.files(multiple: true) }
     var pickZIP: @MainActor () -> URL? = { UtilityPicker.files([.zip]).first }
     var pickFolder: @MainActor () -> URL? = { UtilityPicker.folder() }
-    var pickDestination: @MainActor () -> URL? = { UtilityPicker.destination("Archive.zip", type: .zip) }
+    /// Receives the suggested file name for the Save panel.
+    var pickDestination: @MainActor (String) -> URL? = { UtilityPicker.destination($0, type: .zip) }
 
     /// Both archive jobs block the Add/Create/Inspect controls.
     var controlsDisabled: Bool { job.busy || extraction.busy }
@@ -57,6 +88,17 @@ enum ArchiveWorkflow {
     var canExtract: Bool { !controlsDisabled && job.result != nil }
     var canRemove: Bool { !controlsDisabled && !rowSelection.isEmpty }
     var canClear: Bool { !controlsDisabled && !selected.isEmpty }
+    /// Quick Look and Show in Finder act on highlighted rows of the list, never on a manifest.
+    var canPreview: Bool { !controlsDisabled && !rowSelection.isEmpty && job.result == nil }
+    var canReveal: Bool { !controlsDisabled && !rowSelection.isEmpty && job.result == nil }
+
+    /// What the Create button says on hover and to VoiceOver: why it is blocked, or what it will make.
+    var createHelp: String {
+        if controlsDisabled { return String(localized: "Wait for the current job to finish.") }
+        if let reason = plan.blockingReason { return reason }
+        if plan.rows.count == 1 { return String(localized: "Create a ZIP from the file in the list.") }
+        return String(localized: "Create a ZIP from the \(plan.rows.count) files in the list.")
+    }
 
     /// Appends files not already listed. An empty pick, or only repeats, keeps the selection and result.
     func addFiles(_ files: [URL]) {
@@ -72,6 +114,7 @@ enum ArchiveWorkflow {
         guard canRemove else { return }
         let remaining = selected.filter { !rowSelection.contains($0) }
         rowSelection = []
+        previewURL = nil
         guard remaining.count != selected.count else { return }
         setSelection(remaining)
         resetOutcomes()
@@ -80,8 +123,37 @@ enum ArchiveWorkflow {
     func clearList() {
         guard !controlsDisabled else { return }
         rowSelection = []
+        previewURL = nil
         setSelection([])
         resetOutcomes()
+    }
+
+    /// Opens Quick Look on the first highlighted row in list order; a second call closes it.
+    func togglePreview() {
+        guard canPreview else { return }
+        if previewURL != nil {
+            previewURL = nil
+            return
+        }
+        previewURL = selected.first { rowSelection.contains($0) }
+    }
+
+    /// Context-menu entry points: the clicked rows become the highlight, then the same intent runs.
+    func quickLook(_ rows: Set<URL>) { rowSelection = rows; previewURL = nil; togglePreview() }
+    func showInFinder(_ rows: Set<URL>) { rowSelection = rows; revealSelectedRows() }
+    func removeRows(_ rows: Set<URL>) { rowSelection = rows; removeSelectedRows() }
+
+    /// Space in the list toggles Quick Look. Returns false when the key should go elsewhere.
+    func pressSpace() -> Bool {
+        guard canPreview else { return false }
+        togglePreview()
+        return true
+    }
+
+    /// Hands the highlighted rows to Finder, in list order.
+    func revealSelectedRows() {
+        guard canReveal else { return }
+        reveal(selected.filter { rowSelection.contains($0) })
     }
 
     /// One ZIP inspects it; anything else is added, and refused items are named in the notice.
@@ -104,14 +176,26 @@ enum ArchiveWorkflow {
         }
     }
 
+    /// Canonical Save-panel text for a read-back result. Names only the checks the code performs.
+    static func savedCheckText(_ check: SavedCheck) -> String {
+        switch check {
+        case .matched(let entries) where entries == 1:
+            return String(localized: "Saved and read back: 1 entry, checksums match")
+        case .matched(let entries):
+            return String(localized: "Saved and read back: \(entries) entries, checksums match")
+        case .failed(let message):
+            return String(localized: "Saved, but reading it back failed: \(message)")
+        }
+    }
+
     func createZIP() {
         let inputs = selected
-        saved = nil; notice = nil; extraction.reset()
+        saved = nil; savedCheck = nil; notice = nil; extraction.reset(); previewURL = nil
         job.run(String(localized: "Writing archive in memory…")) { try ArchiveWorkflow.create(from: inputs) }
     }
 
     func inspectZIP(_ url: URL) {
-        saved = nil; notice = nil; extraction.reset()
+        saved = nil; savedCheck = nil; notice = nil; extraction.reset(); previewURL = nil
         setSelection([])
         job.run(String(localized: "Reading the central directory…")) { try ArchiveWorkflow.inspect(url) }
     }
@@ -123,9 +207,14 @@ enum ArchiveWorkflow {
     }
 
     /// Writes the new archive without overwriting; a failure is shown on the job status line.
+    /// After a successful write the file is read back and compared; a failed read-back is reported
+    /// beside the saved file and the file itself is left exactly as written.
     func save(_ data: Data, to url: URL) {
-        do { try LocalFiles.exportNew(data, to: url); saved = url }
-        catch { job.error = error.localizedDescription }
+        do { try LocalFiles.exportNew(data, to: url) }
+        catch { job.error = error.localizedDescription; return }
+        saved = url
+        do { savedCheck = .matched(entries: try ArchiveWorkflow.readBack(url, expected: data)) }
+        catch { savedCheck = .failed(error.localizedDescription) }
     }
 
     func cancelAll() { job.cancel(); extraction.cancel() }
@@ -148,7 +237,8 @@ enum ArchiveWorkflow {
     }
 
     func chooseDestinationAndSave() {
-        guard canSave, let data = job.result?.data, let url = pickDestination() else { return }
+        guard canSave, let data = job.result?.data else { return }
+        guard let url = pickDestination(ArchiveNaming.suggestedName(for: selected)) else { return }
         save(data, to: url)
     }
 
@@ -160,7 +250,7 @@ enum ArchiveWorkflow {
 
     /// A new list or a new ZIP makes the old manifest, saved state and extraction stale.
     private func resetOutcomes() {
-        saved = nil; notice = nil; job.reset(); extraction.reset()
+        saved = nil; savedCheck = nil; notice = nil; previewURL = nil; job.reset(); extraction.reset()
     }
 }
 
@@ -200,6 +290,8 @@ struct ArchiveDesk: View {
         // Announce when a job finishes, so a repeat result with the same entry count is still spoken.
         .onChange(of: model.job.busy) { _, busy in if !busy { announceManifest() } }
         .onChange(of: model.extraction.busy) { _, busy in if !busy { announceExtraction() } }
+        // Speaks refusals and drop guidance, which otherwise appear only as text beside the list.
+        .onChange(of: model.notice) { _, notice in if let notice { AccessibilityNotification.Announcement(notice).post() } }
         .onDisappear { model.cancelAll() }
         .focusedSceneValue(\.archiveDesk, model)
     }

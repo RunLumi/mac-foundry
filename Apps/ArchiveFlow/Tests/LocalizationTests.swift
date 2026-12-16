@@ -3,12 +3,14 @@ import XCTest
 
 /// Checks that the built app ships every language and that every compiled language table is complete.
 final class LocalizationTests: XCTestCase {
-    private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi"]
+    private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi", "zh-Hant", "nl", "pl", "tr", "sv", "id"]
     private let sampleKeys = [
         "Add files",
         "Archive workbench",
         "Create ZIP",
+        "Quick Look",
         "Same name as another file in the list",
+        "Show in Finder",
     ]
 
     /// A class from the app module, so this resolves to ArchiveFlow.app even when the tests run hosted.

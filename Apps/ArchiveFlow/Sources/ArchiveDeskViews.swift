@@ -1,4 +1,6 @@
 import SwiftUI
+// QuickLook together with SwiftUI provides quickLookPreview (the system's SwiftUI overlay for QuickLook).
+import QuickLook
 import FoundryCore
 import FoundryUI
 
@@ -12,6 +14,8 @@ struct ArchiveActionRow: View {
                 .disabled(!model.canAdd)
             Button("Create ZIP") { model.createZIP() }
                 .disabled(!model.canCreate)
+                .help(model.createHelp)
+                .accessibilityHint(model.createHelp)
             Button("Inspect ZIP", systemImage: "doc.zipper") { model.chooseZIPToInspect() }
                 .disabled(!model.canInspect)
             if model.job.result == nil, !model.selected.isEmpty, let reason = model.plan.blockingReason {
@@ -42,12 +46,14 @@ struct ArchiveSelectionView: View {
                 .width(min: 70, ideal: 90)
             }
             .contextMenu(forSelectionType: URL.self) { ids in
-                Button("Remove from List") {
-                    model.rowSelection = ids
-                    model.removeSelectedRows()
-                }
+                Button("Quick Look") { model.quickLook(ids) }
+                Button("Show in Finder") { model.showInFinder(ids) }
+                Divider()
+                Button("Remove from List") { model.removeRows(ids) }
             }
             .onDeleteCommand { model.removeSelectedRows() }
+            .quickLookPreview($model.previewURL, in: model.selected)
+            .onKeyPress(.space) { model.pressSpace() ? .handled : .ignored }
             HStack(spacing: FoundrySpace.related) {
                 Text(footer).font(.callout).foregroundStyle(.foundrySecondary).monospacedDigit()
                 Spacer(minLength: FoundrySpace.related)
@@ -101,7 +107,9 @@ struct ArchiveManifestView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: FoundrySpace.related) {
-            Text("\(result.entries.count) archive entries · directory only").font(.headline)
+            Text("\(result.entries.count) archive entries · directory only")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             Text(ManifestSummary.summary(result.entries))
                 .font(.callout).foregroundStyle(.foundrySecondary).monospacedDigit()
             Table(result.entries) {
@@ -142,9 +150,24 @@ struct ArchiveManifestView: View {
                     if let saved = model.saved {
                         Button("Reveal saved ZIP") { UtilityPicker.reveal(saved) }
                     }
+                    if let check = model.savedCheck {
+                        savedCheckLabel(check)
+                    }
                 }
             }
         }
+    }
+
+    /// Read-back status for the saved file. Colour sits on the symbol only; the words stay in text colour (DESIGN.md §5).
+    /// A failure keeps its words in primary text so it reads as more urgent than a match.
+    private func savedCheckLabel(_ check: SavedCheck) -> some View {
+        Label {
+            Text(ArchiveDeskModel.savedCheckText(check))
+                .foregroundStyle(check.isMatch ? AnyShapeStyle(.foundrySecondary) : AnyShapeStyle(.primary))
+        } icon: {
+            Image(systemName: check.symbolName).foregroundStyle(check.isMatch ? Color.green : Color.orange)
+        }
+        .font(.callout)
     }
 
     private func savingText(_ entry: ZIPEntry) -> String {

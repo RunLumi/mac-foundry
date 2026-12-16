@@ -24,6 +24,12 @@ struct ArchiveCommands: Commands {
             Button("Inspect ZIP…") { model?.chooseZIPToInspect() }
                 .keyboardShortcut("o", modifiers: [.command, .shift])
                 .disabled(!(model?.canInspect ?? false))
+            Button("Quick Look") { model?.togglePreview() }
+                .keyboardShortcut("y", modifiers: .command)
+                .disabled(!(model?.canPreview ?? false))
+            Button("Show in Finder") { model?.revealSelectedRows() }
+                .keyboardShortcut("r", modifiers: [.command, .option])
+                .disabled(!(model?.canReveal ?? false))
             Divider()
             Button("Create ZIP") { model?.createZIP() }
                 .keyboardShortcut(.return, modifiers: .command)
