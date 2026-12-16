@@ -7,6 +7,7 @@ import FoundryInvoice
 struct LedgerDesk: View {
     @Bindable var model: BillableModel
     @State private var dropTargeted = false
+    @Environment(\.undoManager) private var undoManager
 
     var body: some View {
         NavigationSplitView {
@@ -62,6 +63,8 @@ struct LedgerDesk: View {
                 AccessibilityNotification.Announcement(LedgerAccessibility.announcement(for: new)).post()
             }
         }
+        .onAppear { model.undoManager = undoManager }
+        .onChange(of: undoManager) { _, new in model.undoManager = new }
     }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {

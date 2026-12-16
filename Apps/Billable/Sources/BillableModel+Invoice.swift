@@ -109,7 +109,10 @@ extension BillableModel {
             do {
                 try commit(try store.recording(invoice))
                 lastIssued = invoice
+                lastSavedPDF = url
                 excluded.formUnion(invoice.draft.entries.map(\.id))
+                // Billed entries must not be re-included by undo, so the journal history is dropped here.
+                clearJournalUndo()
                 let pages = InvoicePDFCheck.pageCount(of: item.data) ?? 0
                 let total = invoice.currency.format(invoice.totals.total)
                 message = String(localized: "\(invoice.number) issued for \(total) and saved as \(url.lastPathComponent). PDF checked: \(BillableCount.pages(pages)); number, client and total found.")
@@ -132,6 +135,30 @@ extension BillableModel {
         if case .invoicePDF(let invoice) = item.kind {
             message = String(localized: "Not issued unless the PDF was saved. \(invoice.number) is used only after a save.")
         }
+    }
+
+    // MARK: Saved PDF follow-through
+
+    var canRevealSavedPDF: Bool { lastSavedPDF != nil }
+
+    func revealSavedPDF() {
+        guard let url = existingSavedPDF() else { return }
+        revealer.reveal(url)
+    }
+
+    func openSavedPDF() {
+        guard let url = existingSavedPDF() else { return }
+        revealer.open(url)
+    }
+
+    /// The saved PDF if it is still on disk; otherwise explains why nothing happened.
+    private func existingSavedPDF() -> URL? {
+        guard let url = lastSavedPDF else { return nil }
+        guard fileExists(url) else {
+            error = String(localized: "\(url.lastPathComponent) is no longer where it was saved. It may have been moved or deleted; the ledger still records the invoice.")
+            return nil
+        }
+        return url
     }
 
     static func safe(_ name: String) -> String {

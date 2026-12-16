@@ -30,6 +30,12 @@ struct BillableCommands: Commands {
             Button("Import Time Export…") { model.requestImport = true }
                 .keyboardShortcut("o", modifiers: .command)
         }
+        CommandGroup(before: .textEditing) {
+            // Listed before the standard Find submenu so ⌘F reaches the journal's search field first.
+            Button("Find Entries…") { model.findEntries() }
+                .keyboardShortcut("f", modifiers: .command)
+                .disabled(!model.canFindEntries)
+        }
         CommandGroup(after: .sidebar) {
             Button("Next Client") { model.selectAdjacentClient(offset: 1) }
                 .keyboardShortcut("]", modifiers: .command)
@@ -63,6 +69,9 @@ struct BillableCommands: Commands {
                 .disabled(model.lastIssuedNumber == nil)
             Button("Export JSON Snapshot…") { model.exportSnapshot() }
                 .disabled(model.lastIssuedNumber == nil)
+            Button("Show Issued PDF in Finder") { model.revealSavedPDF() }
+                .keyboardShortcut("r", modifiers: [.command, .option])
+                .disabled(!model.canRevealSavedPDF)
         }
     }
 }

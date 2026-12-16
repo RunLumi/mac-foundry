@@ -73,3 +73,13 @@ Machine: Mac mini M4, macOS 27.2.1, Xcode 27.2. Details: [run log](../../docs/ma
 - Repo-root `swift test`: exit 0, 0 failures.
 - G02/G05/G06/G11: unit-level evidence only (states, menu commands, labels and contrast ratios, PDF read-back with the same PDFKit stack). Gate status unchanged: still **unknown** until manual and independent checks run.
 - Not run: UI walkthrough and screenshots, manual VoiceOver and Full Keyboard Access, minimum-width layout in German and French, physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12), native-speaker review of translations.
+
+## mac-improve run 2026-12-16 22:38 (branch feat/mac-improve-Billable-20261216-2238, unsigned, not a release build)
+
+Machine: Mac mini M4, macOS 27.2.1, Xcode 27.3. Details: [run log](../../docs/mac-improve-runs/20261216-2238-Billable.md).
+
+- `xcodebuild test … -skip-testing:BillableUITests CODE_SIGNING_ALLOWED=NO -enableCodeCoverage YES` (DerivedData on the internal disk): Executed 196 tests, 0 failures. New suites: JournalSearchTests, FindEntriesCommandTests, JournalUndoTests, SavedPDFTests. Coverage of `Billable.app`: 94.63% (2518/2661), against 94.61% (2333/2466) at base `7caa22f`.
+- Release build (`CODE_SIGNING_ALLOWED=NO`): BUILD SUCCEEDED; fifteen `.lproj` folders in the app. Catalog: 201 keys, all in 15 languages, placeholder types checked by script.
+- Repo-root `swift test`: exit 0, 0 failures.
+- G05/G06/G11: unit-level evidence only (Find, Undo/Redo and Show in Finder commands; high-contrast ratios 4.3–11.4:1; undo recovery). Gate status unchanged: still **unknown**.
+- Not run: UI walkthrough, screenshots and the XCUITest accessibility audit (Mac in use, idle-guard BUSY); ⌘F routing and Edit-menu undo names in the real window; Show in Finder from the sandboxed build; live Increase Contrast; manual VoiceOver; physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12); native-speaker review of translations.
