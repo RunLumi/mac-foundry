@@ -56,6 +56,42 @@
             "state": "translated",
             "value": "%@ 个字符"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 個字元"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ teken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ znak"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ karakter"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tecken"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ karakter"
+          }
         }
       }
     },
@@ -113,6 +149,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 个字符"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 個字元"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tekens"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ znaki"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ karakter"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tecken"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ karakter"
           }
         }
       }
@@ -172,6 +244,42 @@
             "state": "translated",
             "value": "%@ 行"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 行"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ regel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wiersz"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ satır"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ rad"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ baris"
+          }
         }
       }
     },
@@ -229,6 +337,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 行"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 行"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ regels"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wiersze"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ satır"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ rader"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ baris"
           }
         }
       }
@@ -288,6 +432,42 @@
             "state": "translated",
             "value": "剩余 %@ 分钟"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩餘 %@ 分鐘"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nog %@ min"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ min pozostało"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ dk kaldı"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ min kvar"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ mnt tersisa"
+          }
         }
       }
     },
@@ -345,6 +525,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "剩余 %@ 分钟"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩餘 %@ 分鐘"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nog %@ minuut"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ minuta pozostała"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ dakika kaldı"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ minut kvar"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ menit tersisa"
           }
         }
       }
@@ -404,6 +620,42 @@
             "state": "translated",
             "value": "剩余 %@ 分钟"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩餘 %@ 分鐘"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nog %@ minuten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ minuty pozostały"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ dakika kaldı"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ minuter kvar"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ menit tersisa"
+          }
         }
       }
     },
@@ -461,6 +713,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ / 100 项"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / 100 項"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ van 100 items"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ z 100 elementów"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 öğeden %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ av 100 objekt"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ dari 100 item"
           }
         }
       }
@@ -520,6 +808,42 @@
             "state": "translated",
             "value": "%@ 个词"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 個詞"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ woord"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ słowo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kelime"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ord"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kata"
+          }
         }
       }
     },
@@ -577,6 +901,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 个词"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 個詞"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ woorden"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ słowa"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kelime"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ord"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kata"
           }
         }
       }
@@ -636,6 +996,42 @@
             "state": "translated",
             "value": "%lld / 100"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 100"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld van 100"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld z 100"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 içinde %lld"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld av 100"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dari 100"
+          }
         }
       }
     },
@@ -693,6 +1089,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "最多只能固定 20 项。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最多只能固定 20 項。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er kunnen maximaal 20 items worden vastgezet."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Można przypiąć najwyżej 20 elementów."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En fazla 20 öğe sabitlenebilir."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Högst 20 objekt kan fästas."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maksimal 20 item dapat disematkan."
           }
         }
       }
@@ -752,6 +1184,42 @@
             "state": "translated",
             "value": "取消"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuleren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluj"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avbryt"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batal"
+          }
         }
       }
     },
@@ -809,6 +1277,136 @@
           "stringUnit": {
             "state": "translated",
             "value": "收集 15 分钟"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集 15 分鐘"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opnemen gedurende 15 min"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przechwytuj przez 15 min"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 dk yakala"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samla in i 15 min"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tangkap selama 15 mnt"
+          }
+        }
+      }
+    },
+    "Capture is off": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集已關閉"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opname is uit"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przechwytywanie wyłączone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakalama kapalı"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insamlingen är av"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perekaman nonaktif"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erfassung ist aus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La captura está desactivada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La capture est désactivée"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cattura è disattivata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取り込みはオフです"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수집이 꺼져 있음"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A captura está desativada"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang tắt thu thập"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集已关闭"
           }
         }
       }
@@ -868,6 +1466,42 @@
             "state": "translated",
             "value": "收集已关闭。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集已關閉。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opname is uit."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przechwytywanie jest wyłączone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakalama kapalı."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insamlingen är av."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perekaman nonaktif."
+          }
         }
       }
     },
@@ -925,6 +1559,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "收集已关闭"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集已關閉"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opname uit"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przechwytywanie wyłączone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakalama kapalı"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insamling av"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perekaman nonaktif"
           }
         }
       }
@@ -984,6 +1654,42 @@
             "state": "translated",
             "value": "收集已开启"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集已開啟"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opname aan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przechwytywanie włączone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakalama açık"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insamling på"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perekaman aktif"
+          }
         }
       }
     },
@@ -1041,6 +1747,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "15 分钟后已暂停收集。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 分鐘後已暫停收集。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opname na 15 minuten gepauzeerd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przechwytywanie wstrzymano po 15 minutach."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakalama 15 dakika sonra duraklatıldı."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insamlingen pausades efter 15 minuter."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perekaman dijeda setelah 15 menit."
           }
         }
       }
@@ -1100,6 +1842,42 @@
             "state": "translated",
             "value": "收集已暂停。历史记录会保留在内存中，直到清除或退出 ClipFlow。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集已暫停。歷史記錄會保留在記憶體中，直到清除或結束 ClipFlow。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opname gepauzeerd. De geschiedenis blijft in het geheugen tot je die wist of ClipFlow afsluit."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przechwytywanie wstrzymane. Historia pozostaje w pamięci do wyczyszczenia lub zamknięcia ClipFlow."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakalama duraklatıldı. Geçmiş, temizlenene veya ClipFlow kapanana kadar bellekte kalır."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insamlingen är pausad. Historiken finns kvar i minnet tills den rensas eller ClipFlow avslutas."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perekaman dijeda. Riwayat tetap di memori sampai dihapus atau ClipFlow ditutup."
+          }
         }
       }
     },
@@ -1157,6 +1935,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "只有在您开启后才会开始收集。菜单栏图标会显示收集是否处于开启状态。收集会在 15 分钟后自动暂停。历史记录会保留在内存中，直到您清除或退出 ClipFlow。已知的私密剪贴板标记会被跳过；其他机密内容仍可能被收集。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有在您開啟後才會開始收集。選單列圖示會顯示收集是否作用中。收集會在 15 分鐘後暫停。歷史記錄會保留在記憶體中，直到您清除或結束 ClipFlow。已知的隱私剪貼簿標記會被略過；其他機密內容仍可能被收集。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opname begint alleen wanneer je die inschakelt. Het pictogram in de menubalk laat zien wanneer opname actief is. Opname pauzeert na 15 minuten. De geschiedenis blijft in het geheugen tot je die wist of ClipFlow afsluit. Bekende privémarkeringen van het klembord worden overgeslagen; andere geheimen kunnen nog steeds worden opgenomen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przechwytywanie zaczyna się dopiero po jego włączeniu. Ikona na pasku menu pokazuje, kiedy jest aktywne. Przechwytywanie wstrzymuje się po 15 minutach. Historia pozostaje w pamięci, dopóki jej nie wyczyścisz lub nie zamkniesz ClipFlow. Znane prywatne znaczniki schowka są pomijane; inne sekrety mogą nadal zostać przechwycone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakalama yalnızca siz açtığınızda başlar. Menü çubuğu simgesi etkin olduğunda gösterilir. Yakalama 15 dakika sonra duraklar. Geçmiş, siz temizleyene veya ClipFlow'dan çıkana kadar bellekte kalır. Bilinen özel pano işaretleyicileri atlanır; diğer gizli bilgiler yine de yakalanabilir."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insamlingen startar först när du slår på den. Menyradsikonen visar när den är aktiv. Insamlingen pausas efter 15 minuter. Historiken stannar i minnet tills du rensar den eller avslutar ClipFlow. Kända privata urklippsmarkeringar hoppas över; andra hemligheter kan fortfarande samlas in."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perekaman hanya dimulai saat Anda mengaktifkannya. Ikon bilah menu menunjukkan saat perekaman aktif. Perekaman dijeda setelah 15 menit. Riwayat tetap di memori sampai Anda menghapusnya atau keluar dari ClipFlow. Penanda papan klip privat yang dikenal dilewati; rahasia lain mungkin tetap terekam."
           }
         }
       }
@@ -1216,6 +2030,42 @@
             "state": "translated",
             "value": "已收集新文本。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已收集新文字。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe tekst opgenomen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przechwycono nowy tekst."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni metin yakalandı."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ny text har samlats in."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teks baru ditangkap."
+          }
         }
       }
     },
@@ -1273,6 +2123,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在收集"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集中"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opname actief"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przechwytywanie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakalanıyor"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samlar in"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merekam"
           }
         }
       }
@@ -1332,6 +2218,42 @@
             "state": "translated",
             "value": "正在收集新的纯文本复制内容。将在 15 分钟后自动暂停。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在收集新的純文字複製內容。將於 15 分鐘後自動暫停。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe kopieën van platte tekst worden opgenomen. Automatisch pauzeren is ingesteld op 15 minuten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przechwytywanie nowych kopii zwykłego tekstu. Automatyczne wstrzymanie po 15 minutach."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni düz metin kopyaları yakalanıyor. Otomatik duraklatma 15 dakikaya ayarlı."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samlar in nya kopior av oformaterad text. Automatisk paus är inställd på 15 minuter."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merekam salinan teks biasa baru. Jeda otomatis diatur 15 menit."
+          }
         }
       }
     },
@@ -1389,6 +2311,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在收集 · %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集中 · %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opname actief · %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przechwytywanie · %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakalanıyor · %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samlar in · %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merekam · %@"
           }
         }
       }
@@ -1448,63 +2406,41 @@
             "state": "translated",
             "value": "正在收集，%@"
           }
-        }
-      }
-    },
-    "Clear": {
-      "localizations": {
-        "de": {
+        },
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leeren"
+            "value": "收集中，%@"
           }
         },
-        "es": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Borrar"
+            "value": "Opname actief, %@"
           }
         },
-        "fr": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Effacer"
+            "value": "Przechwytywanie, %@"
           }
         },
-        "it": {
+        "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cancella"
+            "value": "Yakalanıyor, %@"
           }
         },
-        "ja": {
+        "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "消去"
+            "value": "Samlar in, %@"
           }
         },
-        "ko": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "지우기"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Limpar"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Xóa"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "清除"
+            "value": "Merekam, %@"
           }
         }
       }
@@ -1564,6 +2500,42 @@
             "state": "translated",
             "value": "全部清除"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部清除"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles wissen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść wszystko"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümünü Temizle"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rensa alla"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus Semua"
+          }
         }
       }
     },
@@ -1621,6 +2593,136 @@
           "stringUnit": {
             "state": "translated",
             "value": "全部清除…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部清除…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles wissen…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść wszystko…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümünü Temizle…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rensa alla…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus Semua…"
+          }
+        }
+      }
+    },
+    "Clear Search and Filter": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除搜尋與篩選"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoekopdracht en filter wissen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść wyszukiwanie i filtr"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aramayı ve Filtreyi Temizle"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rensa sökning och filter"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus Pencarian dan Filter"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche und Filter löschen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar búsqueda y filtro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer la recherche et le filtre"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancella ricerca e filtro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検索とフィルタをクリア"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "검색 및 필터 지우기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar busca e filtro"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa tìm kiếm và bộ lọc"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除搜索和筛选"
           }
         }
       }
@@ -1680,6 +2782,42 @@
             "state": "translated",
             "value": "清除未固定项"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除未固定項目"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet-vastgezette wissen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść nieprzypięte"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabitlenmemişleri Temizle"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rensa ej fästa"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus yang Tidak Disematkan"
+          }
         }
       }
     },
@@ -1737,6 +2875,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "清除所有项目，包括 %@ 个已固定项目？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要清除所有項目，包括 %@ 個已固定項目嗎？"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle items wissen, inclusief %@ vastgezette?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyścić wszystkie elementy, w tym %@ przypięte?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sabitli öğe dahil tüm öğeler temizlensin mi?"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rensa alla objekt, inklusive %@ fästa?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus semua item, termasuk %@ yang disematkan?"
           }
         }
       }
@@ -1796,6 +2970,42 @@
             "state": "translated",
             "value": "清除历史记录"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除歷史記錄"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschiedenis wissen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść historię"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişi temizle"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rensa historik"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus riwayat"
+          }
         }
       }
     },
@@ -1853,6 +3063,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "清除未固定的项目或全部项目"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除未固定項目或全部項目"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet-vastgezette items of alle items wissen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść nieprzypięte elementy lub wszystkie elementy"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabitlenmemiş öğeleri veya tüm öğeleri temizle"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rensa ej fästa objekt eller alla objekt"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus item yang tidak disematkan atau semua item"
           }
         }
       }
@@ -1912,6 +3158,42 @@
             "state": "translated",
             "value": "已清除 %@ 个未固定项目，已固定项目保留。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已清除 %@ 個未固定項目，已固定項目保留。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ niet-vastgezet item gewist. Vastgezette items blijven behouden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyszczono %@ nieprzypięty element. Przypięte elementy zachowano."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sabitlenmemiş öğe temizlendi. Sabitli öğeler korundu."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ej fäst objekt rensades. Fästa objekt behölls."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ item yang tidak disematkan dihapus. Item yang disematkan tetap disimpan."
+          }
         }
       }
     },
@@ -1970,6 +3252,42 @@
             "state": "translated",
             "value": "已清除 %@ 个未固定项目，已固定项目保留。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已清除 %@ 個未固定項目，已固定項目保留。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ niet-vastgezette items gewist. Vastgezette items blijven behouden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyszczono %@ nieprzypięte elementy. Przypięte elementy zachowano."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sabitlenmemiş öğe temizlendi. Sabitli öğeler korundu."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ej fästa objekt rensades. Fästa objekt behölls."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ item yang tidak disematkan dihapus. Item yang disematkan tetap disimpan."
+          }
         }
       }
     },
@@ -2024,6 +3342,42 @@
           }
         },
         "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipFlow"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipFlow"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipFlow"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipFlow"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipFlow"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipFlow"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "ClipFlow"
@@ -2086,6 +3440,42 @@
             "state": "translated",
             "value": "ClipFlow 剪贴板历史"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipFlow 剪貼簿歷史記錄"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipFlow-klembordgeschiedenis"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historia schowka ClipFlow"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipFlow pano geçmişi"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ClipFlow-urklippshistorik"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riwayat papan klip ClipFlow"
+          }
         }
       }
     },
@@ -2143,6 +3533,230 @@
           "stringUnit": {
             "state": "translated",
             "value": "剪贴板索引"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剪貼簿索引"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klembordindex"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indeks schowka"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pano dizini"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urklippsindex"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indeks papan klip"
+          }
+        }
+      }
+    },
+    "Copied %@ character back to the clipboard.": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已將 %@ 個字元複製回剪貼簿。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ teken teruggekopieerd naar het klembord."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ponownie skopiowano %@ znak do schowka."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ karakter panoya yeniden kopyalandı."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tecken kopierades tillbaka till urklippet."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ karakter disalin kembali ke papan klip."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Zeichen zurück in die Zwischenablage kopiert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se copió de nuevo %@ carácter al portapapeles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ caractère recopié dans le presse-papiers."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ carattere ricopiato negli appunti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 文字をクリップボードに再コピーしました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 글자를 클립보드에 다시 복사했습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ caractere copiado de volta para a área de transferência."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã sao chép lại %@ ký tự vào bảng nhớ tạm."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已将 %@ 个字符复制回剪贴板。"
+          }
+        }
+      }
+    },
+    "Copied %@ characters back to the clipboard.": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已將 %@ 個字元複製回剪貼簿。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tekens teruggekopieerd naar het klembord."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ponownie skopiowano %@ znaki do schowka."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ karakter panoya yeniden kopyalandı."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tecken kopierades tillbaka till urklippet."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ karakter disalin kembali ke papan klip."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Zeichen zurück in die Zwischenablage kopiert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se copiaron de nuevo %@ caracteres al portapapeles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ caractères recopiés dans le presse-papiers."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ caratteri ricopiati negli appunti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 文字をクリップボードに再コピーしました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 글자를 클립보드에 다시 복사했습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ caracteres copiados de volta para a área de transferência."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã sao chép lại %@ ký tự vào bảng nhớ tạm."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已将 %@ 个字符复制回剪贴板。"
           }
         }
       }
@@ -2202,6 +3816,42 @@
             "state": "translated",
             "value": "已复制 %@ 次"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已複製 %@ 次"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ keer gekopieerd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiowano %@ raz"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kez kopyalandı"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopierades %@ gång"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disalin %@ kali"
+          }
         }
       }
     },
@@ -2259,6 +3909,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "已复制 %@ 次"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已複製 %@ 次"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ keer gekopieerd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiowano %@ razy"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kez kopyalandı"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopierades %@ gånger"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disalin %@ kali"
           }
         }
       }
@@ -2318,6 +4004,42 @@
             "state": "translated",
             "value": "已复制 %@ 次，最近一次在 %@。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已複製 %@ 次，最近一次在 %@。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ keer gekopieerd, laatst om %@."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiowano %@ razy, ostatnio o %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kez kopyalandı, son kez %@."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopierades %@ gånger, senast %@."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disalin %@ kali, terakhir pada %@."
+          }
         }
       }
     },
@@ -2376,63 +4098,229 @@
             "state": "translated",
             "value": "复制于 %@。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "複製於 %@。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gekopieerd om %@."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiowano o %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tarihinde kopyalandı."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopierades %@."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disalin pada %@."
+          }
         }
       }
     },
-    "Copied selected text back to the clipboard.": {
+    "Copied trimmed text, %@ character.": {
       "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已複製修剪後的文字，%@ 個字元。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gekorte tekst gekopieerd, %@ teken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiowano przycięty tekst, %@ znak."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kırpılmış metin kopyalandı, %@ karakter."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimmad text kopierad, %@ tecken."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teks yang dipangkas disalin, %@ karakter."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ausgewählten Text zurück in die Zwischenablage kopiert."
+            "value": "Bereinigter Text kopiert, %@ Zeichen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El texto seleccionado se copió de nuevo al portapapeles."
+            "value": "Texto recortado copiado, %@ carácter."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Texte sélectionné recopié dans le presse-papiers."
+            "value": "Texte épuré copié, %@ caractère."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Testo selezionato ricopiato negli appunti."
+            "value": "Testo ripulito copiato, %@ carattere."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "選択したテキストをクリップボードにコピーしました。"
+            "value": "トリム済みテキストをコピーしました（%@ 文字）。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "선택한 텍스트를 클립보드에 다시 복사했습니다."
+            "value": "다듬은 텍스트를 복사했습니다. %@ 글자."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Texto selecionado copiado de volta para a área de transferência."
+            "value": "Texto aparado copiado, %@ caractere."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đã sao chép lại văn bản đã chọn vào bảng nhớ tạm."
+            "value": "Đã sao chép văn bản đã cắt gọn, %@ ký tự."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已将所选文本复制回剪贴板。"
+            "value": "已复制修剪后的文本，%@ 个字符。"
+          }
+        }
+      }
+    },
+    "Copied trimmed text, %@ characters.": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已複製修剪後的文字，%@ 個字元。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gekorte tekst gekopieerd, %@ tekens."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiowano przycięty tekst, %@ znaki."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kırpılmış metin kopyalandı, %@ karakter."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimmad text kopierad, %@ tecken."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teks yang dipangkas disalin, %@ karakter."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereinigter Text kopiert, %@ Zeichen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto recortado copiado, %@ caracteres."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte épuré copié, %@ caractères."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testo ripulito copiato, %@ caratteri."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トリム済みテキストをコピーしました（%@ 文字）。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다듬은 텍스트를 복사했습니다. %@ 글자."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto aparado copiado, %@ caracteres."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã sao chép văn bản đã cắt gọn, %@ ký tự."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已复制修剪后的文本，%@ 个字符。"
           }
         }
       }
@@ -2492,6 +4380,42 @@
             "state": "translated",
             "value": "拷贝"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "複製"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiëren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiuj"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyala"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin"
+          }
         }
       }
     },
@@ -2549,6 +4473,136 @@
           "stringUnit": {
             "state": "translated",
             "value": "再次复制"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次複製"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opnieuw kopiëren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiuj ponownie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden Kopyala"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera igen"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin Lagi"
+          }
+        }
+      }
+    },
+    "Copy Trimmed": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修剪後複製"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gekort kopiëren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiuj przycięte"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kırpılmış Kopyala"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera trimmat"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin yang Dipangkas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereinigt kopieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar recortado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier épuré"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia ripulita"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トリム済みをコピー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다듬어 복사"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar aparado"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép đã cắt gọn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修剪后复制"
           }
         }
       }
@@ -2608,63 +4662,135 @@
             "state": "translated",
             "value": "再次复制"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次複製"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opnieuw kopiëren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiuj ponownie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden kopyala"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera igen"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin lagi"
+          }
         }
       }
     },
-    "Copy plain text in any app to add it.": {
+    "Copy plain text in any app to add it here.": {
       "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在任何 App 中複製純文字即可加入這裡。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer platte tekst in een willekeurige app om het hier toe te voegen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiuj zwykły tekst w dowolnej aplikacji, aby dodać go tutaj."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buraya eklemek için herhangi bir uygulamada düz metin kopyalayın."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera vanlig text i valfri app för att lägga till den här."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin teks biasa di aplikasi mana pun untuk menambahkannya di sini."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieren Sie Text ohne Formatierung in einer beliebigen App, um ihn hinzuzufügen."
+            "value": "Kopieren Sie in einer beliebigen App Text ohne Formatierung, um ihn hier hinzuzufügen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia texto sin formato en cualquier app para añadirlo."
+            "value": "Copie texto sin formato en cualquier app para añadirlo aquí."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiez du texte brut dans n'importe quelle app pour l'ajouter."
+            "value": "Copiez du texte brut dans une app pour l'ajouter ici."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia del testo semplice in qualsiasi app per aggiungerlo."
+            "value": "Copia testo semplice in una qualsiasi app per aggiungerlo qui."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "任意のアプリでプレーンテキストをコピーすると追加されます。"
+            "value": "任意のアプリでプレーンテキストをコピーすると、ここに追加されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "아무 앱에서나 일반 텍스트를 복사하면 추가됩니다."
+            "value": "아무 앱에서나 일반 텍스트를 복사하면 여기에 추가됩니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copie texto simples em qualquer app para adicioná-lo."
+            "value": "Copie texto simples em qualquer app para adicioná-lo aqui."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sao chép văn bản thuần trong bất kỳ ứng dụng nào để thêm vào."
+            "value": "Sao chép văn bản thuần trong bất kỳ ứng dụng nào để thêm vào đây."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在任意应用中复制纯文本即可添加。"
+            "value": "在任意 App 中复制纯文本，即可将其添加到这里。"
           }
         }
       }
@@ -2724,6 +4850,136 @@
             "state": "translated",
             "value": "将此文本复制回剪贴板"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將此文字複製回剪貼簿"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze tekst terugkopiëren naar het klembord"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiuj ten tekst ponownie do schowka"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu metni yeniden panoya kopyala"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera den här texten tillbaka till urklippet"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin teks ini kembali ke papan klip"
+          }
+        }
+      }
+    },
+    "Copy without leading or trailing spaces and line breaks. The saved item is not changed.": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "複製時去除開頭和結尾的空格與換行。已保存的項目不會變更。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer zonder spaties en regeleindes aan het begin of einde. Het opgeslagen item wordt niet gewijzigd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiuj bez spacji i znaków nowego wiersza na początku i na końcu. Zapisany element nie zostaje zmieniony."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baştaki ve sondaki boşlukları ile satır sonlarını kaldırarak kopyalar. Kayıtlı öğe değiştirilmez."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera utan inledande eller avslutande blanksteg och radbrytningar. Det sparade objektet ändras inte."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin tanpa spasi atau jeda baris di awal dan akhir. Item yang tersimpan tidak diubah."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne führende und nachgestellte Leerzeichen und Zeilenumbrüche kopieren. Der gespeicherte Eintrag bleibt unverändert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia sin espacios ni saltos de línea al principio o al final. El elemento guardado no cambia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie sans espaces ni sauts de ligne en début et en fin de texte. L'élément enregistré n'est pas modifié."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia senza spazi o interruzioni di riga iniziali e finali. L'elemento salvato non viene modificato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先頭と末尾の空白と改行を除いてコピーします。保存済みの項目は変更されません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앞뒤의 공백과 줄바꿈을 제외하고 복사합니다. 저장된 항목은 바뀌지 않습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia sem espaços e quebras de linha no início e no fim. O item salvo não é alterado."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép không kèm khoảng trắng và ngắt dòng ở đầu hoặc cuối. Mục đã lưu không thay đổi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制时去除开头和结尾的空格与换行。已保存的项目不会更改。"
+          }
         }
       }
     },
@@ -2781,6 +5037,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法将此项目复制回剪贴板。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法將此項目複製回剪貼簿。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit item kon niet terug naar het klembord worden gekopieerd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się skopiować tego elementu ponownie do schowka."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu öğe panoya yeniden kopyalanamadı."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det här objektet kunde inte kopieras tillbaka till urklippet."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item ini tidak dapat disalin kembali ke papan klip."
           }
         }
       }
@@ -2840,63 +5132,41 @@
             "state": "translated",
             "value": "电子邮件地址"
           }
-        }
-      }
-    },
-    "Enable capture, then copy text in any app.": {
-      "localizations": {
-        "de": {
+        },
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aufnahme einschalten und dann Text in einer beliebigen App kopieren."
+            "value": "電子郵件地址"
           }
         },
-        "es": {
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activa la captura y luego copia texto en cualquier app."
+            "value": "E-mailadres"
           }
         },
-        "fr": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activez la capture, puis copiez du texte dans une app."
+            "value": "Adres e-mail"
           }
         },
-        "it": {
+        "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Attiva la cattura, poi copia del testo in qualsiasi app."
+            "value": "E-posta adresi"
           }
         },
-        "ja": {
+        "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "取り込みをオンにしてから、任意のアプリでテキストをコピーしてください。"
+            "value": "E-postadress"
           }
         },
-        "ko": {
+        "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "수집을 켠 다음 아무 앱에서나 텍스트를 복사하세요."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ative a captura e depois copie texto em qualquer app."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bật thu thập, rồi sao chép văn bản trong bất kỳ ứng dụng nào."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请先开启收集，然后在任意应用中复制文本。"
+            "value": "Alamat email"
           }
         }
       }
@@ -2956,6 +5226,42 @@
             "state": "translated",
             "value": "以换行结尾。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以換行結尾。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eindigt met een regeleinde."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kończy się znakiem nowego wiersza."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satır sonu ile biter."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slutar med en radbrytning."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diakhiri dengan jeda baris."
+          }
         }
       }
     },
@@ -3013,6 +5319,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "以空格结尾。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以空格結尾。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eindigt met spaties."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kończy się spacjami."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boşlukla biter."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slutar med blanksteg."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diakhiri dengan spasi."
           }
         }
       }
@@ -3072,6 +5414,42 @@
             "state": "translated",
             "value": "查找"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尋找"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoeken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Znajdź"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bul"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sök"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temukan"
+          }
         }
       }
     },
@@ -3129,6 +5507,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "历史记录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歷史記錄"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschiedenis"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historia"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historik"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riwayat"
           }
         }
       }
@@ -3188,6 +5602,42 @@
             "state": "translated",
             "value": "历史记录已清除。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歷史記錄已清除。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschiedenis gewist."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historia wyczyszczona."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş temizlendi."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historiken rensades."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riwayat dihapus."
+          }
         }
       }
     },
@@ -3245,6 +5695,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "历史记录已清除。收集仍保持开启。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歷史記錄已清除。收集仍保持開啟。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschiedenis gewist. Opname blijft aan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historia wyczyszczona. Przechwytywanie pozostaje włączone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş temizlendi. Yakalama açık kalır."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historiken rensades. Insamlingen är kvar på."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riwayat dihapus. Perekaman tetap aktif."
           }
         }
       }
@@ -3304,6 +5790,42 @@
             "state": "translated",
             "value": "最近复制于 %@"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近複製於 %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatst gekopieerd om %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatnio skopiowano o %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son kopyalama: %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senast kopierad %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terakhir disalin pada %@"
+          }
         }
       }
     },
@@ -3361,6 +5883,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "链接"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連結"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Länk"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tautan"
           }
         }
       }
@@ -3420,6 +5978,42 @@
             "state": "translated",
             "value": "主窗口已关闭。收集仍保持开启；可在菜单栏中暂停或清除。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主視窗已關閉。收集仍保持開啟；可從選單列暫停或清除。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoofdvenster gesloten. Opname blijft aan; pauzeer of wis via de menubalk."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okno główne zamknięte. Przechwytywanie pozostaje włączone; wstrzymaj lub wyczyść z paska menu."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana pencere kapatıldı. Yakalama açık kalır; menü çubuğundan duraklatın veya temizleyin."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huvudfönstret stängdes. Insamlingen är kvar på; pausa eller rensa från menyraden."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jendela utama ditutup. Perekaman tetap aktif; jeda atau hapus dari bilah menu."
+          }
         }
       }
     },
@@ -3477,6 +6071,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "多行文本"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多行文字"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekst met meerdere regels"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekst wielowierszowy"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çok satırlı metin"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flerradig text"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teks banyak baris"
           }
         }
       }
@@ -3536,6 +6166,136 @@
             "state": "translated",
             "value": "下一项"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一項"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgend item"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Następny element"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki Öğe"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nästa objekt"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item Berikutnya"
+          }
+        }
+      }
+    },
+    "No item matches the search or the Pinned only filter.": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有符合搜尋或「僅顯示已固定」篩選條件的項目。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen item voldoet aan de zoekopdracht of het filter Alleen vastgezette."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Żaden element nie pasuje do wyszukiwania ani filtra Tylko przypięte."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama veya Yalnızca sabitlenenler filtresiyle eşleşen öğe yok."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inget objekt matchar sökningen eller filtret Endast fästa."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada item yang cocok dengan pencarian atau filter Hanya yang Disematkan."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Eintrag entspricht der Suche oder dem Filter „Nur angeheftete“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ningún elemento coincide con la búsqueda ni con el filtro «Solo fijados»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun élément ne correspond à la recherche ni au filtre « Épinglés uniquement »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun elemento corrisponde alla ricerca o al filtro «Solo fissati»."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検索条件または「ピン留めのみ」フィルタに一致する項目がありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "검색 또는 '고정된 항목만' 필터와 일치하는 항목이 없습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum item corresponde à busca ou ao filtro «Somente fixados»."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có mục nào khớp với tìm kiếm hoặc bộ lọc «Chỉ mục đã ghim»."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有与搜索或“仅显示已固定”筛选条件匹配的项目。"
+          }
         }
       }
     },
@@ -3593,6 +6353,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "没有匹配的复制内容"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有符合的複製內容"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen overeenkomende kopieën"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak pasujących kopii"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşleşen kopya yok"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inga matchande kopior"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada salinan yang cocok"
           }
         }
       }
@@ -3652,6 +6448,42 @@
             "state": "translated",
             "value": "数字"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "數字"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getal"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liczba"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayı"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tal"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angka"
+          }
         }
       }
     },
@@ -3709,6 +6541,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开完整历史记录…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟完整歷史記錄…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volledige geschiedenis openen…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz pełną historię…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm geçmişi aç…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öppna hela historiken…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka riwayat lengkap…"
           }
         }
       }
@@ -3768,6 +6636,42 @@
             "state": "translated",
             "value": "暂停收集"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暫停收集"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opname pauzeren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wstrzymaj przechwytywanie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakalamayı Duraklat"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa insamling"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeda Perekaman"
+          }
         }
       }
     },
@@ -3825,6 +6729,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "固定"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "固定"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vastzetten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przypnij"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabitle"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fäst"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sematkan"
           }
         }
       }
@@ -3884,6 +6824,42 @@
             "state": "translated",
             "value": "固定项目"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "固定項目"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item vastzetten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przypnij element"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öğeyi sabitle"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fäst objekt"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sematkan item"
+          }
         }
       }
     },
@@ -3941,6 +6917,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "已固定"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已固定"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vastgezet"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przypięte"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabitlendi"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fäst"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disematkan"
           }
         }
       }
@@ -4000,6 +7012,42 @@
             "state": "translated",
             "value": "仅显示已固定"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅顯示已固定"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen vastgezette"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko przypięte"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca sabitlenenler"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endast fästa"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya yang disematkan"
+          }
         }
       }
     },
@@ -4057,6 +7105,136 @@
           "stringUnit": {
             "state": "translated",
             "value": "已固定。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已固定。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vastgezet."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przypięto."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabitlendi."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fäst."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disematkan."
+          }
+        }
+      }
+    },
+    "Press Return to copy the selected item back, or ⌘1 to ⌘9 for the first nine.": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按下 Return 將所選項目複製回剪貼簿，或按 ⌘1 至 ⌘9 複製前九項。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Druk op Return om het geselecteerde item terug te kopiëren, of op ⌘1 tot ⌘9 voor de eerste negen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naciśnij Return, aby ponownie skopiować wybrany element, lub ⌘1 do ⌘9, aby skopiować pierwsze dziewięć."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili öğeyi yeniden kopyalamak için Return'e basın; ilk dokuz öğe için ⌘1 ile ⌘9 tuşlarını kullanın."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryck på Retur för att kopiera tillbaka det valda objektet, eller ⌘1 till ⌘9 för de första nio."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekan Return untuk menyalin kembali item yang dipilih, atau ⌘1 sampai ⌘9 untuk sembilan item pertama."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drücken Sie Return, um den ausgewählten Eintrag zurückzukopieren, oder ⌘1 bis ⌘9 für die ersten neun."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulse Retorno para copiar de nuevo el elemento seleccionado, o ⌘1 a ⌘9 para los primeros nueve."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuyez sur Retour pour recopier l'élément sélectionné, ou sur ⌘1 à ⌘9 pour les neuf premiers."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premi Invio per ricopiare l'elemento selezionato, oppure ⌘1 a ⌘9 per i primi nove."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return キーで選択中の項目を再コピー、⌘1〜⌘9 で最初の 9 件を再コピーします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return을 눌러 선택한 항목을 다시 복사하거나, ⌘1~⌘9로 처음 아홉 개 항목을 복사하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione Return para copiar de volta o item selecionado, ou ⌘1 a ⌘9 para os primeiros nove."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhấn Return để sao chép lại mục đã chọn, hoặc ⌘1 đến ⌘9 cho chín mục đầu tiên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按 Return 复制回所选项目，或按 ⌘1 至 ⌘9 复制回前九项。"
           }
         }
       }
@@ -4116,6 +7294,42 @@
             "state": "translated",
             "value": "上一项"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一項"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorig item"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poprzedni element"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki Öğe"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Föregående objekt"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item Sebelumnya"
+          }
         }
       }
     },
@@ -4173,6 +7387,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "最近复制"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近複製"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recente kopieën"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatnie kopie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son kopyalar"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senaste kopior"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan terbaru"
           }
         }
       }
@@ -4232,6 +7482,42 @@
             "state": "translated",
             "value": "从历史记录中移除"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從歷史記錄移除"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit geschiedenis verwijderen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń z historii"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişten Kaldır"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta bort från historiken"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus dari Riwayat"
+          }
         }
       }
     },
@@ -4289,6 +7575,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "从历史记录中移除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從歷史記錄移除"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit geschiedenis verwijderen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń z historii"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişten kaldır"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta bort från historiken"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus dari riwayat"
           }
         }
       }
@@ -4348,6 +7670,42 @@
             "state": "translated",
             "value": "已从历史记录中移除一项。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已從歷史記錄移除一項。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén item uit de geschiedenis verwijderd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usunięto jeden element z historii."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişten bir öğe kaldırıldı."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ett objekt togs bort från historiken."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satu item dihapus dari riwayat."
+          }
         }
       }
     },
@@ -4405,6 +7763,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "恢复已移除的项目"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復原已移除的項目"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijderd item herstellen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przywróć usunięty element"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldırılan Öğeyi Geri Yükle"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Återställ borttaget objekt"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulihkan Item yang Dihapus"
           }
         }
       }
@@ -4464,6 +7858,42 @@
             "state": "translated",
             "value": "已恢复移除的项目。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已復原移除的項目。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijderd item hersteld."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przywrócono usunięty element."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldırılan öğe geri yüklendi."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det borttagna objektet återställdes."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item yang dihapus telah dipulihkan."
+          }
         }
       }
     },
@@ -4521,6 +7951,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "搜索剪贴板历史"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜尋剪貼簿歷史記錄"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klembordgeschiedenis doorzoeken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przeszukaj historię schowka"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pano geçmişinde ara"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sök i urklippshistoriken"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cari riwayat papan klip"
           }
         }
       }
@@ -4580,6 +8046,42 @@
             "state": "translated",
             "value": "搜索历史记录"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜尋歷史記錄"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschiedenis doorzoeken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przeszukaj historię"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişte ara"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sök i historiken"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cari riwayat"
+          }
         }
       }
     },
@@ -4637,6 +8139,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择一条最近的复制内容"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選取一筆最近的複製內容"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecteer een recente kopie"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz ostatnią kopię"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son bir kopya seçin"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj en senaste kopia"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih salinan terbaru"
           }
         }
       }
@@ -4696,6 +8234,42 @@
             "state": "translated",
             "value": "开始收集"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始收集"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opname starten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozpocznij przechwytywanie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakalamayı Başlat"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starta insamling"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulai Perekaman"
+          }
         }
       }
     },
@@ -4753,6 +8327,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "以空格或换行开头。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以空格或換行開頭。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begint met spaties of een regeleinde."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaczyna się od spacji lub znaku nowego wiersza."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boşlukla veya satır sonuyla başlar."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Börjar med blanksteg eller en radbrytning."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diawali spasi atau jeda baris."
           }
         }
       }
@@ -4812,63 +8422,135 @@
             "state": "translated",
             "value": "文本"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekst"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekst"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teks"
+          }
         }
       }
     },
-    "Turn capture on to collect new copies.": {
+    "Turn capture on, then copy text in any app. ClipFlow keeps new copies for 15 minutes.": {
       "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟收集，然後在任何 App 中複製文字。ClipFlow 會保留新的複製內容 15 分鐘。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schakel opname in en kopieer daarna tekst in een willekeurige app. ClipFlow bewaart nieuwe kopieën 15 minuten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz przechwytywanie, a następnie skopiuj tekst w dowolnej aplikacji. ClipFlow przechowuje nowe kopie przez 15 minut."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakalamayı açın, ardından herhangi bir uygulamada metin kopyalayın. ClipFlow yeni kopyaları 15 dakika saklar."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå på insamling och kopiera sedan text i valfri app. ClipFlow behåller nya kopior i 15 minuter."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktifkan perekaman, lalu salin teks di aplikasi mana pun. ClipFlow menyimpan salinan baru selama 15 menit."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schalten Sie die Aufnahme ein, um neue Kopien zu sammeln."
+            "value": "Aktivieren Sie die Erfassung und kopieren Sie dann Text in einer beliebigen App. ClipFlow behält neue Kopien 15 Minuten lang."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activa la captura para reunir nuevas copias."
+            "value": "Active la captura y copie texto en cualquier app. ClipFlow conserva las copias nuevas durante 15 minutos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activez la capture pour collecter de nouvelles copies."
+            "value": "Activez la capture, puis copiez du texte dans une app. ClipFlow conserve les nouvelles copies pendant 15 minutes."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Attiva la cattura per raccogliere nuove copie."
+            "value": "Attiva la cattura, poi copia testo in una qualsiasi app. ClipFlow conserva le nuove copie per 15 minuti."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "取り込みをオンにすると、新しいコピーが集められます。"
+            "value": "取り込みをオンにしてから、任意のアプリでテキストをコピーしてください。ClipFlow は新しいコピーを 15 分間保持します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "수집을 켜면 새 복사 항목이 모입니다."
+            "value": "수집을 켠 다음 아무 앱에서나 텍스트를 복사하세요. ClipFlow는 새 복사 항목을 15분 동안 보관합니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ative a captura para reunir novas cópias."
+            "value": "Ative a captura e copie texto em qualquer app. O ClipFlow mantém as novas cópias por 15 minutos."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bật thu thập để lưu các bản sao mới."
+            "value": "Bật thu thập, rồi sao chép văn bản trong bất kỳ ứng dụng nào. ClipFlow giữ các bản sao mới trong 15 phút."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "开启收集即可记录新的复制内容。"
+            "value": "开启收集，然后在任意 App 中复制文本。ClipFlow 会将新复制的内容保留 15 分钟。"
           }
         }
       }
@@ -4928,6 +8610,42 @@
             "state": "translated",
             "value": "撤销"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復原"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ongedaan maken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cofnij"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri Al"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ångra"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urungkan"
+          }
         }
       }
     },
@@ -4986,6 +8704,42 @@
             "state": "translated",
             "value": "取消固定"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消固定"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Losmaken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odepnij"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabitlemeyi kaldır"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lossa"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lepas Sematan"
+          }
         }
       }
     },
@@ -5043,6 +8797,136 @@
           "stringUnit": {
             "state": "translated",
             "value": "取消固定项目"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消固定項目"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item losmaken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odepnij element"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öğenin sabitlemesini kaldır"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lossa objekt"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lepas sematan item"
+          }
+        }
+      }
+    },
+    "Waiting for copies": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待複製內容"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachten op kopieën"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oczekiwanie na kopie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopya bekleniyor"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Väntar på kopior"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menunggu salinan"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warten auf Kopien"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando copias"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente de copies"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In attesa di copie"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コピーを待っています"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복사를 기다리는 중"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aguardando cópias"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang chờ bản sao"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待复制内容"
           }
         }
       }

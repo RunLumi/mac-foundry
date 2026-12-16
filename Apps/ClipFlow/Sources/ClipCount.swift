@@ -32,6 +32,22 @@ enum ClipCount {
         String(localized: "Copied \(count.formatted()) times, last at \(time).")
     }
 
+    /// "Copied 1 character back to the clipboard.", "Copied 42 characters back to the clipboard."
+    static func copiedBack(characters count: Int) -> String {
+        let number = count.formatted()
+        return count == 1
+            ? String(localized: "Copied \(number) character back to the clipboard.")
+            : String(localized: "Copied \(number) characters back to the clipboard.")
+    }
+
+    /// "Copied trimmed text, 1 character.", "Copied trimmed text, 40 characters."
+    static func copiedTrimmed(characters count: Int) -> String {
+        let number = count.formatted()
+        return count == 1
+            ? String(localized: "Copied trimmed text, \(number) character.")
+            : String(localized: "Copied trimmed text, \(number) characters.")
+    }
+
     /// "1 of 100 items", "37 of 100 items".
     static func itemsOfLimit(_ count: Int) -> String {
         String(localized: "\(count.formatted()) of 100 items")
