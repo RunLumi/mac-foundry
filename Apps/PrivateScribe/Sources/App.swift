@@ -307,6 +307,7 @@ struct ScribeWorkspace: View {
                             Text("Recording \(elapsed)").monospacedDigit()
                         }
                         .accessibilityElement(children: .ignore)
+                        .accessibilityAddTraits(.isStaticText)
                         .accessibilityLabel("Recording, elapsed \(elapsed)")
                     }
                 }
@@ -400,6 +401,7 @@ private struct ScribeReviewStrip: View {
             Text(progress.nextStep).font(.caption).foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .ignore)
+        .accessibilityAddTraits(.isStaticText)
         .accessibilityLabel(progress.accessibilitySummary)
     }
 }

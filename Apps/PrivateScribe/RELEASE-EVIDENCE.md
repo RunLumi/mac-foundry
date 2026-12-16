@@ -118,8 +118,8 @@ This action compiles the app and XCTest overlay only. **No test case ran.** It d
 
 ## mac-improve 20261216-0742: Session menu, review strip, template guard, localization (source on branch `feat/mac-improve-PrivateScribe-20261216-0742`)
 
-- Unit tests: `xcodebuild test … -skip-testing:PrivateScribeUITests -enableCodeCoverage YES CODE_SIGNING_ALLOWED=NO`: **94 tests, 0 failures**. App-target line coverage was **91.65% (790/862)**, up from 88.40% (526/595) on `origin/main` `c1f420b`, measured the same way in the same run.
+- Unit tests: `xcodebuild test … -skip-testing:PrivateScribeUITests -enableCodeCoverage YES CODE_SIGNING_ALLOWED=NO`: **94 tests, 0 failures**. App-target line coverage was **91.70% (795/867)**, up from 88.40% (526/595) on `origin/main` `c1f420b`, measured the same way in the same run.
 - Shared `swift test`: exit 0, all suites passed.
-- Release build (unsigned): succeeded, with nine `.lproj` folders. Executable SHA-256 `fafbd6f91aad35b71d1ddfe486e3a1d3ba9360740f786613bafc4d921ca0838b`. This is not the signed store candidate.
+- Release build (unsigned): succeeded, with nine `.lproj` folders. Executable SHA-256 `c2b7597b48bcb9cb1ee04f29b485e67bd6b81ca0506fcdc3f91677defa55041d`. This is not the signed store candidate.
 - **Not run:** XCUITest walkthrough and accessibility audit (the screen was locked), screenshots, VoiceOver, contrast measurement, native review of translations, clinical/domain review, physical-device QA and independent review ("not run (founder waiver 2026-12-12)"). No build was uploaded or submitted. PrivateScribe submission requires founder approval (high-consequence workflow).
 - **No G01–G15 hard gate is passed by this evidence.**
