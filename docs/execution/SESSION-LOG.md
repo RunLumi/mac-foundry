@@ -1442,3 +1442,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Branch `claude/daily-app-20261216` from `origin/main` `c1f420b`. Researched seven candidates (card offload, NEC load calc, stage plot, ACX check, body-art consent, interpreter invoices, home inspection reports). All were crowded or had free equivalents, and no first-hand pain threads were found.
 - Shipped: research note only, `docs/research/daily-ideas/2026-12-16-no-build.md`. No app scaffolded; no code, tests or builds run because nothing changed.
 - Unverified: all market claims come from standard web search listings, not buyer contact. Next action: founder confirms whether daily builds continue under the gate and supplies a niche with first-hand evidence.
+
+## 2026-12-17 04:38 +07 — mac-improve ClipFlow
+- Branch `feat/mac-improve-ClipFlow-20261217-0438` from `origin/main` `befe2fa`. ClipFlow's pass (2026-12-13) was the oldest; 0.1.0 (2) is in review, so improvements are merged only.
+- Shipped: ⌘1–⌘9 quick recall with row badges; Copy Trimmed (⌥⇧⌘C); copy-back status with character count, announced; state-aware empty states with one next action; six more languages (95-key catalog in 15 languages) and 16-locale listing drafts (not native-reviewed).
+- Results: 102/102 app unit tests (was 69); app coverage 68.83% (base 64.94%); Release build succeeded; root swift test exit 0. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261217-0438-ClipFlow.md`.

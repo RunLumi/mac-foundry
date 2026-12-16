@@ -14,6 +14,16 @@ struct ClipMenuBarView: View {
         Binding(get: { history.selectedID }, set: { history.select($0) })
     }
 
+    /// The index only shows its empty state when the visible list is empty, so a selection never applies here.
+    private var emptyState: ClipEmptyState {
+        ClipEmptyState.resolve(
+            clipCount: history.clips.count,
+            visibleCount: history.visibleClips.count,
+            isCapturing: history.isCapturing,
+            hasSelection: true
+        ) ?? .noMatches
+    }
+
     /// Up and down move the selection through the visible list; Return copies the selected item back.
     private func recallKeys<Content: View>(_ content: Content) -> some View {
         content
@@ -30,6 +40,41 @@ struct ClipMenuBarView: View {
                 history.copySelection()
                 return .handled
             }
+    }
+
+    /// One row: text and time, an optional ⌘1–⌘9 badge for the first nine, then Copy and Pin.
+    private func clipRow(_ clip: Clip, badge: String?) -> some View {
+        HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(clip.text).lineLimit(2)
+                Text(clip.date, style: .time).font(.caption2).foregroundStyle(.foundrySecondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            if let badge {
+                Text(badge)
+                    .font(.caption2.monospaced())
+                    .foregroundStyle(.foundrySecondary)
+                    .accessibilityHidden(true)
+            }
+            Button("Copy") { history.copyBack(clip.id) }
+                .buttonStyle(.borderless)
+                .help("Copy this text back to the clipboard")
+            Button {
+                history.togglePinned(clip.id)
+            } label: {
+                Image(systemName: clip.pinned ? "pin.fill" : "pin")
+            }
+            .buttonStyle(.borderless)
+            .help(clip.pinned ? String(localized: "Unpin item") : String(localized: "Pin item"))
+            .accessibilityLabel(clip.pinned ? String(localized: "Unpin item") : String(localized: "Pin item"))
+        }
+        .padding(.vertical, 3)
+        .tag(clip.id)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(ClipAccessibility.rowLabel(for: clip))
+        .accessibilityAction(named: "Copy") { history.copyBack(clip.id) }
+        .accessibilityAction(named: clip.pinned ? String(localized: "Unpin") : String(localized: "Pin")) { history.togglePinned(clip.id) }
     }
 
     var body: some View {
@@ -61,41 +106,13 @@ struct ClipMenuBarView: View {
             Toggle("Pinned only", isOn: $history.pinnedOnly)
 
             if history.visibleClips.isEmpty {
-                WorkspaceEmptyState(
-                    String(localized: "No matching copies"),
-                    systemImage: "clipboard",
-                    detail: history.isCapturing
-                        ? String(localized: "Copy plain text in any app to add it.")
-                        : String(localized: "Turn capture on to collect new copies.")
-                )
+                ClipEmptyStateView(state: emptyState, history: history)
                     .frame(maxHeight: .infinity)
             } else {
-                recallKeys(List(history.visibleClips, selection: selection) { clip in
-                    HStack(spacing: 8) {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(clip.text).lineLimit(2)
-                            Text(clip.date, style: .time).font(.caption2).foregroundStyle(.foundrySecondary)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-
-                        Button("Copy") { history.copyBack(clip.id) }
-                            .buttonStyle(.borderless)
-                            .help("Copy this text back to the clipboard")
-                        Button {
-                            history.togglePinned(clip.id)
-                        } label: {
-                            Image(systemName: clip.pinned ? "pin.fill" : "pin")
-                        }
-                        .buttonStyle(.borderless)
-                        .help(clip.pinned ? String(localized: "Unpin item") : String(localized: "Pin item"))
-                        .accessibilityLabel(clip.pinned ? String(localized: "Unpin item") : String(localized: "Pin item"))
+                recallKeys(List(selection: selection) {
+                    ForEach(Array(history.visibleClips.enumerated()), id: \.element.id) { position in
+                        clipRow(position.element, badge: ClipQuickCopy.badge(forVisibleIndex: position.offset))
                     }
-                    .padding(.vertical, 3)
-                    .tag(clip.id)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(ClipAccessibility.rowLabel(for: clip))
-                    .accessibilityAction(named: "Copy") { history.copyBack(clip.id) }
-                    .accessibilityAction(named: clip.pinned ? String(localized: "Unpin") : String(localized: "Pin")) { history.togglePinned(clip.id) }
                 }
                 .listStyle(.plain))
             }
@@ -106,6 +123,7 @@ struct ClipMenuBarView: View {
                 Button("Open full history…") { openWindow(id: "history") }
             }
         }
+        .clipQuickCopyKeys(history)
         .padding(14)
         .frame(width: 400, height: 500)
     }
