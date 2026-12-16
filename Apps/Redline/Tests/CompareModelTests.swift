@@ -77,7 +77,8 @@ final class CompareModelTests: RedlineTestCase {
         XCTAssertFalse(model.place(URL(fileURLWithPath: "/nowhere/photo.png"), in: .revised))
         XCTAssertEqual(model.url(for: .revised), good)
         XCTAssertEqual(model.slotMessage, "“photo.png” is not a PDF, Word, RTF or text file.")
-        XCTAssertTrue(model.place(good, in: .original))
+        // A different file: the same file in both slips is refused with its own message (SameFileGuardTests).
+        XCTAssertTrue(model.place(URL(fileURLWithPath: "/nowhere/b.txt"), in: .original))
         XCTAssertNil(model.slotMessage, "a successful placement clears the previous message")
     }
 

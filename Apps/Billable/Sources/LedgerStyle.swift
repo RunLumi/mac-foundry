@@ -8,24 +8,43 @@ enum Ledger {
     /// An sRGB colour as plain components, so colours can be measured as well as drawn.
     typealias RGB = (Double, Double, Double)
 
-    static func dynamic(light: RGB, dark: RGB) -> Color {
+    /// A dynamic colour that resolves per appearance. The Increase Contrast variants fall back to the
+    /// standard light or dark value when no high-contrast value is supplied.
+    static func dynamic(light: RGB, dark: RGB, highContrastLight: RGB? = nil, highContrastDark: RGB? = nil) -> Color {
         Color(nsColor: NSColor(name: nil) { appearance in
-            let isDark = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
-            let c = isDark ? dark : light
+            let name = appearance.bestMatch(from: [.aqua, .darkAqua, .accessibilityHighContrastAqua, .accessibilityHighContrastDarkAqua]) ?? .aqua
+            let c = components(for: name, light: light, dark: dark, highContrastLight: highContrastLight, highContrastDark: highContrastDark)
             return NSColor(srgbRed: CGFloat(c.0), green: CGFloat(c.1), blue: CGFloat(c.2), alpha: 1)
         })
+    }
+
+    /// The colour an appearance resolves to, as plain components. Pure, so resolution can be tested without drawing.
+    static func components(for appearanceName: NSAppearance.Name, light: RGB, dark: RGB,
+                           highContrastLight: RGB?, highContrastDark: RGB?) -> RGB {
+        switch appearanceName {
+        case .accessibilityHighContrastAqua: return highContrastLight ?? light
+        case .accessibilityHighContrastDarkAqua: return highContrastDark ?? dark
+        case .darkAqua: return dark
+        default: return light
+        }
     }
 
     static let paperRGB: (light: RGB, dark: RGB) = ((0.984, 0.976, 0.941), (0.125, 0.137, 0.129))
     static let ruleRGB: (light: RGB, dark: RGB) = ((0.737, 0.827, 0.769), (0.212, 0.298, 0.251))
     static let inkRGB: (light: RGB, dark: RGB) = ((0.184, 0.365, 0.290), (0.549, 0.780, 0.659))
+    /// Increase Contrast rule: at least 3:1 on `paperRGB` in both appearances.
+    static let ruleHighContrastRGB: (light: RGB, dark: RGB) = ((0.33, 0.50, 0.40), (0.45, 0.62, 0.52))
+    /// Increase Contrast ink: at least 7:1 on `paperRGB` in both appearances.
+    static let inkHighContrastRGB: (light: RGB, dark: RGB) = ((0.10, 0.25, 0.18), (0.70, 0.90, 0.79))
 
     /// Ledger paper.
     static let paper = dynamic(light: paperRGB.light, dark: paperRGB.dark)
     /// Green ruling between ledger rows.
-    static let rule = dynamic(light: ruleRGB.light, dark: ruleRGB.dark)
+    static let rule = dynamic(light: ruleRGB.light, dark: ruleRGB.dark,
+                              highContrastLight: ruleHighContrastRGB.light, highContrastDark: ruleHighContrastRGB.dark)
     /// Ledger-green ink for headings and the total (≈ 7:1 on paper in light mode).
-    static let ink = dynamic(light: inkRGB.light, dark: inkRGB.dark)
+    static let ink = dynamic(light: inkRGB.light, dark: inkRGB.dark,
+                             highContrastLight: inkHighContrastRGB.light, highContrastDark: inkHighContrastRGB.dark)
 
     /// WCAG 2.x contrast ratio between two sRGB colours, from 1 (none) to 21 (black on white).
     static func contrastRatio(_ a: RGB, _ b: RGB) -> Double {

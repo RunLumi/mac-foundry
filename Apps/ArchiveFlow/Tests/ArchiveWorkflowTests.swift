@@ -81,6 +81,44 @@ final class ArchiveWorkflowTests: XCTestCase {
         XCTAssertEqual(try String(contentsOf: folder.appendingPathComponent("two.txt"), encoding: .utf8), "world")
     }
 
+    func testReadBackReturnsEntryCountWhenBytesMatch() throws {
+        let created = try ArchiveWorkflow.create(from: [try write("one.txt", "1"), try write("two.txt", "22")])
+        let saved = directory.appendingPathComponent("Saved.zip")
+        try XCTUnwrap(created.data).write(to: saved)
+        XCTAssertEqual(try ArchiveWorkflow.readBack(saved, expected: try XCTUnwrap(created.data)), 2)
+    }
+
+    func testReadBackRefusesChangedFileAndLeavesItUntouched() throws {
+        let created = try ArchiveWorkflow.create(from: [try write("keep.txt", "hello"), try write("two.txt", "world")])
+        let original = try XCTUnwrap(created.data)
+        let saved = directory.appendingPathComponent("Saved.zip")
+        try original.write(to: saved)
+        // Someone edits the file after the app wrote it: one payload byte changes.
+        var changed = original
+        changed[changed.startIndex + 38] ^= 0x01
+        try changed.write(to: saved)
+
+        XCTAssertThrowsError(try ArchiveWorkflow.readBack(saved, expected: original)) { error in
+            XCTAssertEqual(error.localizedDescription, "The saved file doesn't match the archive that was built.")
+        }
+        XCTAssertEqual(try Data(contentsOf: saved), changed, "the app must not repair, replace or delete the file")
+    }
+
+    func testReadBackReportsCRCFailureWhenBytesAgreeButPayloadIsCorrupt() throws {
+        let created = try ArchiveWorkflow.create(from: [try write("keep.txt", "hello"), try write("two.txt", "world")])
+        var corrupt = try XCTUnwrap(created.data)
+        corrupt[corrupt.startIndex + 38] ^= 0x01
+        let saved = directory.appendingPathComponent("Saved.zip")
+        try corrupt.write(to: saved)
+        XCTAssertThrowsError(try ArchiveWorkflow.readBack(saved, expected: corrupt)) { error in
+            XCTAssertTrue(error.localizedDescription.contains("CRC"), error.localizedDescription)
+        }
+    }
+
+    func testReadBackThrowsForMissingFile() {
+        XCTAssertThrowsError(try ArchiveWorkflow.readBack(directory.appendingPathComponent("gone.zip"), expected: Data()))
+    }
+
     func testResultIsSendableValueAcrossJobBoundary() {
         let result = ArchiveResult(entries: [], data: nil, inputArchive: Data())
         let sendable: any Sendable = result

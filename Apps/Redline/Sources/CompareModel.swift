@@ -7,7 +7,7 @@ import FoundryUI
 enum Slot: String, Identifiable {
     case original, revised
     var id: String { rawValue }
-    var title: String { self == .original ? "Original" : "Revised" }
+    var title: String { self == .original ? String(localized: "Original") : String(localized: "Revised") }
 }
 
 /// One comparison bench per window. Changing either file or an option makes the result stale and
@@ -22,6 +22,12 @@ final class CompareModel {
     var importing: Slot? { didSet { if let importing { requestedSlot = importing } } }
     private var requestedSlot: Slot?
     var selected: Int?
+    /// Which kinds of change are listed and stepped through; the numbers and exports always keep every change.
+    var filter: ChangeFilter = .all {
+        didSet {
+            if let selected, !visibleChanges.contains(where: { $0.id == selected }) { self.selected = nil }
+        }
+    }
     var slotMessage: String?
     var exportDocument: ExportDocument?
     var exporting = false
@@ -30,10 +36,20 @@ final class CompareModel {
     let job = UtilityJob<CompareResult>()
     let exportJob = UtilityJob<Data>()
 
+    /// Shown when both slots hold the same file; Compare stays off until one slot changes.
+    static let sameFileMessage = String(localized: "Both slips hold the same file. Choose the other version for one of them.")
+
     var result: CompareResult? { job.result }
     var isBusy: Bool { job.busy || exportJob.busy }
-    var canCompare: Bool { original != nil && revised != nil && !isBusy }
-    var hasChanges: Bool { !(result?.changes.isEmpty ?? true) && !isBusy }
+    /// True when both slots are filled and hold the same file (two different files with equal text are not the same).
+    var sameFileInBothSlots: Bool {
+        guard let original, let revised else { return false }
+        return Self.isSameFile(original, revised)
+    }
+    var canCompare: Bool { original != nil && revised != nil && !isBusy && !sameFileInBothSlots }
+    /// The changes the current filter shows, in order.
+    var visibleChanges: [Change] { filter.apply(to: result?.changes ?? []) }
+    var hasChanges: Bool { !visibleChanges.isEmpty && !isBusy }
     var canExport: Bool { result != nil && !isBusy }
     var errorMessage: String? { job.error ?? exportJob.error }
 
@@ -54,13 +70,23 @@ final class CompareModel {
     @discardableResult
     func place(_ url: URL, in slot: Slot) -> Bool {
         guard SourceFormat.detect(pathExtension: url.pathExtension) != nil else {
-            slotMessage = "“\(url.lastPathComponent)” is not a PDF, Word, RTF or text file."
+            slotMessage = String(localized: "“\(url.lastPathComponent)” is not a PDF, Word, RTF or text file.")
             return false
         }
         slotMessage = nil
         if slot == .original { original = url } else { revised = url }
         invalidate()
+        if sameFileInBothSlots { slotMessage = Self.sameFileMessage }
         return true
+    }
+
+    /// Two URLs name the same file when their standardized, symlink-resolved paths match.
+    private static func isSameFile(_ a: URL, _ b: URL) -> Bool {
+        canonicalPath(a) == canonicalPath(b)
+    }
+
+    private static func canonicalPath(_ url: URL) -> String {
+        url.standardizedFileURL.resolvingSymlinksInPath().path
     }
 
     /// Fills the original slot first, then the revised slot; when both are full, replaces the revised file.
@@ -82,18 +108,22 @@ final class CompareModel {
     @discardableResult
     func placePair(_ urls: [URL]) -> Bool {
         guard urls.count == 2 else {
-            slotMessage = "Drop one file on a slip, or two files to fill both."
+            slotMessage = String(localized: "Drop one file on a slip, or two files to fill both.")
             return false
         }
         if let unsupported = urls.first(where: { SourceFormat.detect(pathExtension: $0.pathExtension) == nil }) {
-            slotMessage = "“\(unsupported.lastPathComponent)” is not a PDF, Word, RTF or text file."
+            slotMessage = String(localized: "“\(unsupported.lastPathComponent)” is not a PDF, Word, RTF or text file.")
             return false
         }
         let (first, second) = (urls[0], urls[1])
+        if Self.isSameFile(first, second) {
+            slotMessage = Self.sameFileMessage
+            return false
+        }
         let secondIsOlder = modificationDate(of: second) < modificationDate(of: first)
         (original, revised) = secondIsOlder ? (second, first) : (first, second)
         invalidate()
-        slotMessage = "Ordered by modification date. Swap if that’s wrong."
+        slotMessage = String(localized: "Ordered by modification date. Swap if that’s wrong.")
         return true
     }
 
@@ -101,22 +131,27 @@ final class CompareModel {
         (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast
     }
 
+    /// Empties a slot; drops the same-file message, since the slots can no longer hold one file twice.
     func clear(_ slot: Slot) {
         if slot == .original { original = nil } else { revised = nil }
         invalidate()
+        if slotMessage == Self.sameFileMessage { slotMessage = nil }
     }
 
+    /// Swaps the slots; a same-file message stays, because swapping one file with itself changes nothing.
     func swap() {
         guard !isBusy else { return }
         (original, revised) = (revised, original)
         invalidate()
+        if sameFileInBothSlots { slotMessage = Self.sameFileMessage }
     }
 
     func compare() {
         guard canCompare, let original, let revised else { return }
         selected = nil
+        filter = .all
         let options = CompareOptions(normalization: NormalizationOptions(foldQuotes: foldQuotes))
-        job.run("Comparing locally on this Mac…") {
+        job.run(String(localized: "Comparing locally on this Mac…")) {
             try DocumentComparer(options: options).compare(originalURL: original, revisedURL: revised)
         }
     }
@@ -126,10 +161,16 @@ final class CompareModel {
         exportJob.cancel()
     }
 
+    /// Moves through the visible changes only. Without a selection, Next takes the first and Previous the last.
     func step(_ delta: Int) {
-        guard let count = result?.changes.count, count > 0 else { return }
-        let current = selected ?? (delta > 0 ? 0 : count + 1)
-        selected = min(max(current + delta, 1), count)
+        let visible = visibleChanges
+        guard let first = visible.first, let last = visible.last else { return }
+        guard let selected, let index = visible.firstIndex(where: { $0.id == selected }) else {
+            self.selected = (delta > 0 ? first : last).id
+            return
+        }
+        let target = min(max(index + delta, 0), visible.count - 1)
+        self.selected = visible[target].id
     }
 
     /// Re-checks both sources against the compared bytes before rendering; a changed or missing file
@@ -138,7 +179,7 @@ final class CompareModel {
         guard canExport, let result else { return }
         let originalURL = original, revisedURL = revised
         let limit = CompareLimits().maxFileBytes
-        exportJob.run("Checking both drafts, then rendering redline PDF…") {
+        exportJob.run(String(localized: "Checking both drafts, then rendering redline PDF…")) {
             try SourceFingerprint.verify(originalURL, matches: result.original, limit: limit)
             try SourceFingerprint.verify(revisedURL, matches: result.revised, limit: limit)
             let data = try RedlinePDF.render(result)
@@ -168,6 +209,7 @@ final class CompareModel {
 
     private func invalidate() {
         selected = nil
+        filter = .all
         exportDocument = nil
         if job.busy { job.cancel() } else { job.reset() }
         exportJob.reset()

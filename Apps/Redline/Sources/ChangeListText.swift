@@ -6,9 +6,10 @@ enum ChangeListText {
     /// The header, one block per change in id order, and a scope note.
     static func text(for result: CompareResult) -> String {
         let summary = result.isIdentical
-            ? "No differences were found in the compared text."
-            : result.summary.countsLabel
-        let header = "Redline: \(result.original.name) → \(result.revised.name)\n\(summary)"
+            ? String(localized: "No differences were found in the compared text.")
+            : RedlineText.counts(result.summary)
+        let title = String(localized: "Redline: \(result.original.name) → \(result.revised.name)")
+        let header = "\(title)\n\(summary)"
         let blocks = [header] + result.changes.map(block)
         return blocks.joined(separator: "\n\n") + "\n\n" + scopeNote
     }
@@ -20,11 +21,14 @@ enum ChangeListText {
         pasteboard.setString(text(for: result), forType: .string)
     }
 
-    private static let scopeNote = "Text comparison only; formatting, tables and images were not compared."
+    private static var scopeNote: String {
+        String(localized: "Text comparison only; formatting, tables and images were not compared.")
+    }
 
     private static func block(_ change: Change) -> String {
-        let location = change.locationLabel.isEmpty ? "" : " — \(change.locationLabel)"
-        var lines = ["[\(change.id)] \(change.kind.label)\(location)"]
+        let location = RedlineText.location(change)
+        let locationPart = location.isEmpty ? "" : " — \(location)"
+        var lines = ["[\(change.id)] \(RedlineText.kind(change.kind))\(locationPart)"]
         if !change.deletedText.isEmpty { lines.append("  − \(change.deletedText)") }
         if !change.insertedText.isEmpty { lines.append("  + \(change.insertedText)") }
         if !change.movedText.isEmpty { lines.append("  ⇅ \(change.movedText)") }

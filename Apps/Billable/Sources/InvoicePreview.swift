@@ -39,6 +39,15 @@ struct InvoicePreview: View {
                 Button("JSON Snapshot…") { model.exportSnapshot() }
             }
             .controlSize(.small)
+            if model.canRevealSavedPDF {
+                HStack {
+                    Button("Show in Finder", systemImage: "folder") { model.revealSavedPDF() }
+                        .help(String(localized: "Show the saved invoice PDF in Finder"))
+                    Button("Open PDF", systemImage: "doc.richtext") { model.openSavedPDF() }
+                        .help(String(localized: "Open the saved invoice PDF"))
+                }
+                .controlSize(.small)
+            }
         }
     }
 

@@ -12,11 +12,11 @@ struct LedgerSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Invoice").font(Ledger.heading).foregroundStyle(Ledger.ink)
+                Text("Invoice").font(Ledger.heading).foregroundStyle(Ledger.ink).accessibilityAddTraits(.isHeader)
                 Spacer()
                 Text("next: \(model.previewNumber(on: DayDate(Date())))").font(Ledger.smallFigure).foregroundStyle(.foundrySecondary)
             }
-            Text(draft.request.client).font(Ledger.subheading)
+            Text(draft.request.client).font(Ledger.subheading).accessibilityAddTraits(.isHeader)
             columnHeader
             ForEach(draft.lines) { line in
                 LineRow(line: line, currency: currency)
@@ -54,6 +54,12 @@ struct LedgerSheet: View {
 
     private var totals: some View {
         let t = draft.totals
+        let summary = LedgerAccessibility.totalsSummary(
+            subtotal: currency.format(t.subtotal),
+            discount: t.discount > 0 ? currency.format(t.discount) : nil,
+            taxTitle: draft.request.tax?.title,
+            tax: draft.request.tax == nil ? nil : currency.format(t.tax),
+            total: currency.format(t.total))
         return VStack(alignment: .trailing, spacing: 5) {
             FigureRow(label: String(localized: "Subtotal"), value: currency.format(t.subtotal))
             if t.discount > 0 { FigureRow(label: String(localized: "Discount"), value: "−" + currency.format(t.discount)) }
@@ -66,6 +72,8 @@ struct LedgerSheet: View {
             LedgerRule(double: true, color: Ledger.ink).frame(width: 140)
         }
         .padding(.leading, 60)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(summary)
     }
 
     /// The rounding difference, always shown explicitly.

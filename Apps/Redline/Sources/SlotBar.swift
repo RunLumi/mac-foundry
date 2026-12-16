@@ -6,20 +6,23 @@ import FoundryCompare
 
 /// Visual vocabulary of the proofreader's desk. Deletion red and insertion blue are semantic marks,
 /// always paired with strikethrough or underline; the brand accent is galley ochre, used for slip labels.
+/// The inks are measured at 4.5:1 or better against the paper and the highlighted paper (see `DeskPalette`).
 enum Desk {
-    static let notice = "Text comparison only. Formatting, tables, images and tracked changes inside the files "
-        + "are not compared. Review before relying on it."
+    static let notice = String(localized: "Text comparison only. Formatting, tables, images and tracked changes inside the files are not compared. Review before relying on it.")
     static let acceptedTypes: [UTType] = SourceFormat.supportedExtensions.compactMap { UTType(filenameExtension: $0) }
-    static let deletion = Color(nsColor: .systemRed)
-    static let insertion = Color(nsColor: .systemBlue)
-    static let ochre = Color(nsColor: NSColor(name: "RedlineOchre") { appearance in
-        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-            ? NSColor(srgbRed: 0.89, green: 0.72, blue: 0.38, alpha: 1)
-            : NSColor(srgbRed: 0.54, green: 0.35, blue: 0.0, alpha: 1)
-    })
+    static let deletion = Color(nsColor: DeskPalette.dynamic(
+        name: "RedlineDeletion", light: DeskPalette.deletionLight, dark: DeskPalette.deletionDark,
+        lightHigh: DeskPalette.deletionLightHigh, darkHigh: DeskPalette.deletionDarkHigh))
+    static let insertion = Color(nsColor: DeskPalette.dynamic(
+        name: "RedlineInsertion", light: DeskPalette.insertionLight, dark: DeskPalette.insertionDark,
+        lightHigh: DeskPalette.insertionLightHigh, darkHigh: DeskPalette.insertionDarkHigh))
+    static let ochre = Color(nsColor: DeskPalette.dynamic(
+        name: "RedlineOchre", light: DeskPalette.ochreLight, dark: DeskPalette.ochreDark))
     static let surface = Color(nsColor: .underPageBackgroundColor)
     static let paper = Color(nsColor: .textBackgroundColor)
-    static let highlight = Color.yellow.opacity(0.32)
+    static let highlight = Color(nsColor: DeskPalette.dynamic(
+        name: "RedlineHighlight", light: DeskPalette.highlightLight, dark: DeskPalette.highlightDark))
+        .opacity(DeskPalette.highlightAlpha)
 }
 
 /// Two proof slips side by side, Original and Revised, each a drop target with a file picker.
@@ -88,6 +91,6 @@ struct SlotSlip: View {
     }
 
     private func format(_ url: URL) -> String {
-        SourceFormat.detect(pathExtension: url.pathExtension)?.displayName ?? "Unsupported"
+        SourceFormat.detect(pathExtension: url.pathExtension)?.displayName ?? String(localized: "Unsupported")
     }
 }
