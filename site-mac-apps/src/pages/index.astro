@@ -1,0 +1,129 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { APPS, SITE_ORIGIN, PAGE_DESCRIPTION, PAGE_PATH, PAGE_TITLE } from '../data/apps';
+
+export const prerender = true;
+
+const pageUrl = new URL(PAGE_PATH, SITE_ORIGIN).toString();
+const collectionId = `${pageUrl}#collection`;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_ORIGIN}/#organization`,
+      name: 'RunLumi',
+      url: `${SITE_ORIGIN}/`,
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${SITE_ORIGIN}/#organization` },
+      about: { '@id': collectionId },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'RunLumi', item: `${SITE_ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'Mac apps', item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      '@id': collectionId,
+      name: 'RunLumi Mac apps in development',
+      numberOfItems: APPS.length,
+      itemListElement: APPS.map((app, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: app.name,
+        description: app.job,
+        url: `${pageUrl}#${app.slug}`,
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Can I download these Mac apps now?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No. All ten are in development and none is available to download yet. This page will say so when a release is ready.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Who makes these apps?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'RunLumi, at runlumi.app, builds them as small, single-purpose Mac utilities for ordinary Mac users.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Will these apps be free?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Pricing has not been announced. Nothing on this page is a price or an offer.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<SiteLayout>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <p class="kicker">Mac apps · in development</p>
+      <h1 id="title">Ten small tools, each for one ordinary job on your Mac.</h1>
+      <p class="lede">
+        RunLumi is building a set of focused utilities for everyday Mac tasks: finding duplicate photos, exporting one clip from a video, making a screenshot readable as text. Each one is meant to do a single job well.
+      </p>
+      <p class="status-line">
+        <strong>None of these apps is available to download yet.</strong> Details are in <a href="#status">Status</a>.
+      </p>
+    </section>
+
+    <section class="apps" id="apps" aria-labelledby="apps-title">
+      <h2 id="apps-title">The ten apps</h2>
+      <ol class="ledger">
+        {APPS.map((app, index) => (
+          <li id={app.slug}>
+            <span class="num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{app.name}</h3>
+            <p>{app.job}</p>
+            <span class="tag">In development</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="status" id="status" aria-labelledby="status-title">
+      <h2 id="status-title">Status</h2>
+      <p>
+        Each app is in development. None has a release date, price, or download link yet. This page will be updated when a release is ready, and no app is offered for sale before then.
+      </p>
+    </section>
+
+    <section class="questions" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Questions</h2>
+      <dl>
+        <dt>Can I download these Mac apps now?</dt>
+        <dd>No. All ten are in development and none is available to download yet.</dd>
+        <dt>Who makes these apps?</dt>
+        <dd>RunLumi, at <a href="https://runlumi.app/">runlumi.app</a>.</dd>
+        <dt>Will these apps be free?</dt>
+        <dd>Pricing has not been announced. Nothing on this page is a price or an offer.</dd>
+      </dl>
+    </section>
+  </main>
+</SiteLayout>
