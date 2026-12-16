@@ -92,3 +92,12 @@ Changes: change-kind filter (⌘1–⌘5, margin-note picker, filtered stepping,
 - Release build (unsigned): BUILD SUCCEEDED; nine `.lproj` folders in the app.
 - Gate movement (unit-level evidence only, none marked passed): G02/G05 filter and same-file refusal; G06 computed ink contrast; G13 catalog completeness and placeholder parity (translations not native-reviewed).
 - Not run: UI walkthrough, accessibility audit and screenshots (Mac in use: idle-guard BUSY), on-screen contrast and Increase Contrast, VoiceOver/Full Keyboard Access by hand, physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12).
+
+## Candidate 1.0.2 (4) — 2026-12-16 (mac-improve release step)
+
+- Source: `origin/main` b7e8230 (PR #78) plus this bump (MARKETING_VERSION 1.0.2, CURRENT_PROJECT_VERSION 4; highest uploaded build was 3).
+- Redline unit tests at the bump commit: Executed 111 tests, 0 failures. Repo `swift test` on the PR #78 content: exit 0, 111 passed.
+- `xcodebuild archive -configuration Release DEVELOPMENT_TEAM=7MBXZKYSY4`: ARCHIVE SUCCEEDED; archive reports 1.0.2 (4).
+- Signed with a run-local copy of `sign-mas.sh` whose profile folder symlinks the Xcode-managed "Mac Team Store Provisioning Profile: com.runlumi.redline" (identity 011AACAA…); `codesign --verify --strict --deep` passed; entitlements: app-sandbox, files.user-selected.read-write only; installer signature checked with pkgutil. `Redline.pkg` SHA-256 `64bcb43afc6ee876f1a2835349eb6bb65d13ee5c796302cc908c38971b97c0a7`.
+- Physical-device QA on other Macs and independent review: not run (founder waiver 2026-12-12). UI walkthrough, accessibility audit, manual VoiceOver/keyboard: not run (Mac in use).
+- Publication approval: founder's standing authorization of 2026-12-12 for the mac-improve cycle. Release to sale stays with the founder (MANUAL).
