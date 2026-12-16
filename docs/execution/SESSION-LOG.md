@@ -1437,3 +1437,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Branch `feat/mac-improve-Billable-20261216-2238` from `origin/main` `7caa22f`. Billable's pass (2026-12-13) was the oldest; 1.0 (2) is in review, so improvements are merged only.
 - Shipped: journal search with Find Entries (⌘F); Undo/Redo for include/exclude; Show in Finder / Open PDF for the saved invoice (⌥⌘R); Increase Contrast ledger colours, VoiceOver headings and spoken totals; six more languages (201-key catalog in 15 languages) and 16-locale listing drafts (not native-reviewed).
 - Results: 196/196 app unit tests (was 145); app coverage 94.63% (base 94.61%); Release build succeeded; root swift test exit 0. UI automation not run (Mac in use). Run log: `docs/mac-improve-runs/20261216-2238-Billable.md`.
+
+## 2026-12-16 — daily niche app (no build)
+- Branch `claude/daily-app-20261216` from `origin/main` `c1f420b`. Researched seven candidates (card offload, NEC load calc, stage plot, ACX check, body-art consent, interpreter invoices, home inspection reports). All were crowded or had free equivalents, and no first-hand pain threads were found.
+- Shipped: research note only, `docs/research/daily-ideas/2026-12-16-no-build.md`. No app scaffolded; no code, tests or builds run because nothing changed.
+- Unverified: all market claims come from standard web search listings, not buyer contact. Next action: founder confirms whether daily builds continue under the gate and supplies a niche with first-hand evidence.
