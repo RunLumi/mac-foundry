@@ -309,7 +309,7 @@ final class ArchiveDeskModelTests: XCTestCase {
 
     func testCancelledDestinationPickerSavesNothing() async throws {
         let model = try await createdModel()
-        model.pickDestination = { nil }
+        model.pickDestination = { _ in nil }
         model.chooseDestinationAndSave()
         XCTAssertNil(model.saved)
         XCTAssertNil(model.job.error)
@@ -318,10 +318,76 @@ final class ArchiveDeskModelTests: XCTestCase {
     func testChosenDestinationSavesThroughSeam() async throws {
         let model = try await createdModel()
         let destination = directory.appendingPathComponent("Archive.zip")
-        model.pickDestination = { destination }
+        model.pickDestination = { _ in destination }
         model.chooseDestinationAndSave()
         XCTAssertEqual(model.saved, destination)
         XCTAssertTrue(FileManager.default.fileExists(atPath: destination.path))
+    }
+
+    func testSaveDestinationSeamReceivesFolderNameForFilesFromOneFolder() async throws {
+        let model = try await createdModel()
+        var suggested: String?
+        model.pickDestination = { suggested = $0; return nil }
+        model.chooseDestinationAndSave()
+        XCTAssertEqual(suggested, directory.lastPathComponent + ".zip", "a.txt and b.txt share one folder")
+    }
+
+    func testSaveDestinationSeamReceivesOwnNameForSingleFile() async throws {
+        let model = ArchiveDeskModel()
+        model.addFiles([try write("report.pdf", "pdf body")])
+        model.createZIP()
+        await finish(model)
+        var suggested: String?
+        model.pickDestination = { suggested = $0; return nil }
+        model.chooseDestinationAndSave()
+        XCTAssertEqual(suggested, "report.zip")
+    }
+
+    func testSaveReadsBackAndReportsEntryCount() async throws {
+        let model = try await createdModel()
+        let destination = directory.appendingPathComponent("Archive.zip")
+        model.save(try XCTUnwrap(model.job.result?.data), to: destination)
+        XCTAssertEqual(model.savedCheck, .matched(entries: 2))
+    }
+
+    func testFailedExportReportsNoReadBack() async throws {
+        let model = try await createdModel()
+        let destination = try write("Archive.zip", "precious")
+        model.save(try XCTUnwrap(model.job.result?.data), to: destination)
+        XCTAssertNil(model.savedCheck, "the write was refused, so there is nothing to read back")
+        XCTAssertEqual(try String(contentsOf: destination, encoding: .utf8), "precious")
+    }
+
+    func testAddFilesClearsSavedCheck() async throws {
+        let model = try await createdModel()
+        model.save(try XCTUnwrap(model.job.result?.data), to: directory.appendingPathComponent("Archive.zip"))
+        XCTAssertEqual(model.savedCheck, .matched(entries: 2))
+        model.addFiles([try write("c.txt", "gamma")])
+        XCTAssertNil(model.savedCheck)
+        XCTAssertNil(model.saved)
+    }
+
+    func testCreateAndInspectClearSavedCheck() async throws {
+        let model = try await createdModel()
+        model.save(try XCTUnwrap(model.job.result?.data), to: directory.appendingPathComponent("Archive.zip"))
+        model.createZIP()
+        XCTAssertNil(model.savedCheck)
+        await finish(model)
+
+        model.save(try XCTUnwrap(model.job.result?.data), to: directory.appendingPathComponent("Second.zip"))
+        XCTAssertNotNil(model.savedCheck)
+        model.inspectZIP(directory.appendingPathComponent("Second.zip"))
+        XCTAssertNil(model.savedCheck)
+        await finish(model)
+    }
+
+    func testSavedCheckTextSingularPluralAndFailure() {
+        XCTAssertEqual(ArchiveDeskModel.savedCheckText(.matched(entries: 1)),
+                       "Saved and read back: 1 entry, checksums match")
+        XCTAssertEqual(ArchiveDeskModel.savedCheckText(.matched(entries: 2)),
+                       "Saved and read back: 2 entries, checksums match")
+        XCTAssertEqual(ArchiveDeskModel.savedCheckText(.failed("CRC check failed.")),
+                       "Saved, but reading it back failed: CRC check failed.")
     }
 
     func testDeskRendersProblemRowAndNotice() throws {
@@ -378,5 +444,188 @@ final class ArchiveDeskModelTests: XCTestCase {
         model.inspectZIP(directory.appendingPathComponent("missing.zip"))
         await finish(model)
         XCTAssertGreaterThan(render(model).fittingSize.width, 0)
+    }
+
+    /// A two-file list with the first row highlighted and its Quick Look preview open.
+    private func modelWithPreviewOpen() throws -> ArchiveDeskModel {
+        let model = ArchiveDeskModel()
+        model.addFiles([try write("a.txt", "alpha"), try write("b.txt", "beta")])
+        model.rowSelection = [model.selected[0]]
+        model.togglePreview()
+        XCTAssertEqual(model.previewURL, model.selected[0])
+        return model
+    }
+
+    func testTogglePreviewWithNothingHighlightedLeavesPreviewClosed() throws {
+        let model = ArchiveDeskModel()
+        model.addFiles([try write("a.txt", "alpha")])
+        XCTAssertFalse(model.canPreview)
+        model.togglePreview()
+        XCTAssertNil(model.previewURL)
+    }
+
+    func testTogglePreviewOpensFirstHighlightedRowInListOrderAndCloses() throws {
+        let model = ArchiveDeskModel()
+        let a = try write("a.txt", "alpha")
+        let b = try write("b.txt", "beta")
+        model.addFiles([a, b])
+        model.rowSelection = [b, a]
+        model.togglePreview()
+        XCTAssertEqual(model.previewURL, a, "the first highlighted row in list order is previewed")
+        model.togglePreview()
+        XCTAssertNil(model.previewURL, "a second toggle closes the preview")
+        model.rowSelection = [b]
+        model.togglePreview()
+        XCTAssertEqual(model.previewURL, b)
+    }
+
+    func testPreviewAndRevealAreUnavailableWhileBusy() throws {
+        let model = ArchiveDeskModel()
+        model.addFiles([try write("a.txt", "alpha")])
+        model.rowSelection = Set(model.selected)
+        XCTAssertTrue(model.canPreview)
+        XCTAssertTrue(model.canReveal)
+        model.createZIP()
+        XCTAssertFalse(model.canPreview, "busy disables Quick Look")
+        XCTAssertFalse(model.canReveal, "busy disables Show in Finder")
+        model.togglePreview()
+        XCTAssertNil(model.previewURL)
+        model.cancelAll()
+    }
+
+    func testPreviewAndRevealAreUnavailableOnceManifestShows() async throws {
+        let model = try await createdModel()
+        model.rowSelection = Set(model.selected)
+        XCTAssertFalse(model.canPreview, "the manifest replaces the list, so there is no row to preview")
+        XCTAssertFalse(model.canReveal)
+        model.togglePreview()
+        XCTAssertNil(model.previewURL)
+    }
+
+    func testAddFilesClosesPreview() throws {
+        let model = try modelWithPreviewOpen()
+        model.addFiles([try write("c.txt", "gamma")])
+        XCTAssertNil(model.previewURL)
+    }
+
+    func testRemoveSelectedRowsClosesPreview() throws {
+        let model = try modelWithPreviewOpen()
+        model.removeSelectedRows()
+        XCTAssertNil(model.previewURL)
+        XCTAssertTrue(model.rowSelection.isEmpty)
+    }
+
+    func testClearListClosesPreview() throws {
+        let model = try modelWithPreviewOpen()
+        model.clearList()
+        XCTAssertNil(model.previewURL)
+    }
+
+    func testCreateAndInspectClosePreview() async throws {
+        let created = try modelWithPreviewOpen()
+        created.createZIP()
+        XCTAssertNil(created.previewURL)
+        await finish(created)
+
+        let zip = try await zipOnDisk(named: "preview.zip")
+        let inspected = try modelWithPreviewOpen()
+        inspected.inspectZIP(zip)
+        XCTAssertNil(inspected.previewURL)
+        await finish(inspected)
+    }
+
+    func testShowInFinderPassesHighlightedRowsInListOrder() throws {
+        let model = ArchiveDeskModel()
+        let a = try write("a.txt", "alpha")
+        let b = try write("b.txt", "beta")
+        let c = try write("c.txt", "gamma")
+        model.addFiles([a, b, c])
+        var revealed: [URL]?
+        model.reveal = { revealed = $0 }
+        model.rowSelection = [c, a]
+        model.revealSelectedRows()
+        XCTAssertEqual(revealed, [a, c])
+    }
+
+    func testShowInFinderDoesNothingWithoutHighlight() throws {
+        let model = ArchiveDeskModel()
+        model.addFiles([try write("a.txt", "alpha")])
+        var calls = 0
+        model.reveal = { _ in calls += 1 }
+        XCTAssertFalse(model.canReveal)
+        model.revealSelectedRows()
+        XCTAssertEqual(calls, 0)
+    }
+
+    func testCreateHelpExplainsEmptyListAndCountsRows() throws {
+        let model = ArchiveDeskModel()
+        XCTAssertEqual(model.createHelp, "Add files to create a ZIP.")
+        XCTAssertEqual(model.createHelp, ArchivePlan(files: []).blockingReason)
+
+        model.addFiles([try write("a.txt", "alpha")])
+        XCTAssertEqual(model.createHelp, "Create a ZIP from the file in the list.")
+
+        model.addFiles([try write("b.txt", "beta")])
+        XCTAssertEqual(model.createHelp, "Create a ZIP from the 2 files in the list.")
+    }
+
+    func testCreateHelpNamesBlockingReasonForFolderInList() throws {
+        let model = ArchiveDeskModel()
+        let file = try write("a.txt", "alpha")
+        let folder = directory.appendingPathComponent("Photos", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        model.addFiles([file, folder])
+        XCTAssertEqual(model.createHelp, ArchivePlan(files: [file, folder]).blockingReason)
+        XCTAssertEqual(model.createHelp, "1 file can't go in a ZIP. Remove it to continue.")
+    }
+
+    func testCreateHelpWaitsWhileBusy() throws {
+        let model = ArchiveDeskModel()
+        model.addFiles([try write("a.txt", "alpha")])
+        model.createZIP()
+        XCTAssertEqual(model.createHelp, "Wait for the current job to finish.")
+        model.cancelAll()
+    }
+
+    // MARK: Context menu and Space key entry points
+
+    func testContextQuickLookOpensTheClickedRowEvenWhenAnotherPreviewIsOpen() throws {
+        let model = try modelWithPreviewOpen()
+        let second = model.selected[1]
+        model.quickLook([second])
+        XCTAssertEqual(model.rowSelection, [second])
+        XCTAssertEqual(model.previewURL, second, "the clicked row is shown, not toggled closed")
+    }
+
+    func testContextShowInFinderAndRemoveActOnTheClickedRows() throws {
+        let model = ArchiveDeskModel()
+        model.addFiles([try write("a.txt", "alpha"), try write("b.txt", "beta"), try write("c.txt", "gamma")])
+        let (a, b, c) = (model.selected[0], model.selected[1], model.selected[2])
+        var revealed: [URL] = []
+        model.reveal = { revealed = $0 }
+        model.showInFinder([c, a])
+        XCTAssertEqual(revealed, [a, c], "list order, not click order")
+        model.removeRows([b])
+        XCTAssertEqual(model.selected, [a, c])
+        XCTAssertTrue(model.rowSelection.isEmpty)
+    }
+
+    func testSpaceTogglesQuickLookOnlyWhenARowIsHighlighted() throws {
+        let model = ArchiveDeskModel()
+        model.addFiles([try write("a.txt", "alpha")])
+        XCTAssertFalse(model.pressSpace(), "no highlight: Space goes elsewhere")
+        XCTAssertNil(model.previewURL)
+        model.rowSelection = [model.selected[0]]
+        XCTAssertTrue(model.pressSpace())
+        XCTAssertEqual(model.previewURL, model.selected[0])
+        XCTAssertTrue(model.pressSpace())
+        XCTAssertNil(model.previewURL)
+    }
+
+    func testSavedCheckSymbolAndMatchFlag() {
+        XCTAssertTrue(SavedCheck.matched(entries: 3).isMatch)
+        XCTAssertEqual(SavedCheck.matched(entries: 3).symbolName, "checkmark.circle")
+        XCTAssertFalse(SavedCheck.failed("x").isMatch)
+        XCTAssertEqual(SavedCheck.failed("x").symbolName, "exclamationmark.triangle.fill")
     }
 }

@@ -1418,6 +1418,26 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Shipped: Layout menu (⇧⌘P/⇧⌘C/⇧⌘R/⌘O/⌘S/⇧⌘⌫) with shared tested state; 25-key nine-language host UI catalog; presentation tests; ten-locale direct-distribution listing drafts.
 - Results: 10/10 XCTest passed via direct XCTest-host invocation because screen locked; coverage 257/550 app lines (46.7%); Release build succeeded; nine lproj/25 catalog keys compiled. UI audits/walkthrough not run (CGSSessionScreenIsLocked = true). Run log: `docs/mac-improve-runs/20261216-0240-WorkspaceFlow.md`.
 
+## 2026-12-16 07:42 +07 — mac-improve PrivateScribe
+- Branch `feat/mac-improve-PrivateScribe-20261216-0742` from `origin/main` `c1f420b`. PrivateScribe was the only store app without an improve pass; 0.1.0 (3) is in review, and its submission is queued for founder approval (high-consequence app).
+- Shipped: a Session menu with gated, tested dispatch (⇧⌘R/⌘O/⌘T/⌘./⇧⌘D/⌘E/⇧⌘⌫); a review path strip with the next step (status shown with text, not colour alone); a recording elapsed-time indicator; an unfilled-template export guard; a 53-key nine-language catalog; nine-locale listing drafts (not native-reviewed).
+- Results: 94/94 unit tests passed; app coverage 91.65% (baseline 88.40%); Release build succeeded; shared swift test passed. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261216-0742-PrivateScribe.md`.
+
+## 2026-12-16 10:38 +07 — mac-improve Redline
+- Branch `feat/mac-improve-Redline-20261216-1038` from `origin/main` `c79b7bd`. Redline had the oldest improve pass and is READY_FOR_SALE (1.0.1).
+- Shipped: change-kind filter (⌘1–⌘5) with stable numbers; same-file guard; contrast-safe inks (computed ≥ 4.5:1, Increase Contrast ≥ 7:1); 100-key nine-language catalog; 1.0.2 What's New and nine localized listings (not native-reviewed).
+- Results: 111/111 Redline unit tests; Release build succeeded; root swift test 111 passed. UI automation not run (Mac in use). Run log: `docs/mac-improve-runs/20261216-1038-Redline.md`.
+
+## 2026-12-16 16:38 +07 — mac-improve ArchiveFlow
+- Branch `feat/mac-improve-ArchiveFlow-20261216-1638` from `origin/main` `2ce76cb`. Every store app has had a pass; ArchiveFlow's (2026-12-13) was the oldest. 0.1.0 (2) is in review, so improvements are merged only.
+- Shipped: Quick Look (Space/⌘Y) and Show in Finder (⌥⌘R) on list rows; suggested Save name; read-back of the saved ZIP (bytes compared, CRCs checked); Create help/VoiceOver hint and announced notices; six more languages (62-key catalog in 15 languages) and 16-locale listing drafts (not native-reviewed).
+- Results: 122/122 app unit tests; app coverage 86.18% (baseline 84.08%); Release build succeeded; root swift test 111 + 220 passed. UI automation not run (Mac in use). Run log: `docs/mac-improve-runs/20261216-1638-ArchiveFlow.md`.
+
+## 2026-12-16 22:38 +07 — mac-improve Billable
+- Branch `feat/mac-improve-Billable-20261216-2238` from `origin/main` `7caa22f`. Billable's pass (2026-12-13) was the oldest; 1.0 (2) is in review, so improvements are merged only.
+- Shipped: journal search with Find Entries (⌘F); Undo/Redo for include/exclude; Show in Finder / Open PDF for the saved invoice (⌥⌘R); Increase Contrast ledger colours, VoiceOver headings and spoken totals; six more languages (201-key catalog in 15 languages) and 16-locale listing drafts (not native-reviewed).
+- Results: 196/196 app unit tests (was 145); app coverage 94.63% (base 94.61%); Release build succeeded; root swift test exit 0. UI automation not run (Mac in use). Run log: `docs/mac-improve-runs/20261216-2238-Billable.md`.
+
 ## 2026-12-16 — daily niche app (no build)
 - Branch `claude/daily-app-20261216` from `origin/main` `c1f420b`. Researched seven candidates (card offload, NEC load calc, stage plot, ACX check, body-art consent, interpreter invoices, home inspection reports). All were crowded or had free equivalents, and no first-hand pain threads were found.
 - Shipped: research note only, `docs/research/daily-ideas/2026-12-16-no-build.md`. No app scaffolded; no code, tests or builds run because nothing changed.

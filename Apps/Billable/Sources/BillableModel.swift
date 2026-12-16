@@ -52,6 +52,10 @@ enum DiscountKind: String, CaseIterable, Identifiable {
     var excluded: Set<String> = []
     /// Entry ids selected in the ledger table. Journal intents act only on the ones that are visible.
     var journalSelection: Set<String> = []
+    /// Text typed in the journal's search field. It narrows the table and the journal intents only, never the invoice.
+    var journalSearch = ""
+    /// Set by Find Entries (⌘F); the journal focuses its search field and clears the request.
+    var findEntriesRequested = false
     var grouping: LineGrouping
     var rounding: RoundingRule
     var useCSVRates: Bool
@@ -68,6 +72,14 @@ enum DiscountKind: String, CaseIterable, Identifiable {
     /// The item whose save panel was dismissed without a completion yet (see exporterDismissed).
     var dismissedItem: ExportItem?
     var lastIssued: Invoice?
+    /// Where the last issued invoice PDF was saved. In memory only; cleared by a new import.
+    var lastSavedPDF: URL?
+    /// Shows or opens saved files. Tests replace it with a spy.
+    @ObservationIgnored var revealer: any FileRevealer = WorkspaceRevealer()
+    /// Receives undo registrations for journal include and exclude changes. The window supplies it.
+    @ObservationIgnored weak var undoManager: UndoManager?
+    /// Whether a saved file is still on disk. Tests replace it.
+    @ObservationIgnored var fileExists: (URL) -> Bool = { FileManager.default.fileExists(atPath: $0.path) }
     var message: String?
     var error: String?
 
@@ -134,9 +146,12 @@ enum DiscountKind: String, CaseIterable, Identifiable {
         imported = result
         sourceName = pending.fileName
         self.pending = nil
+        clearJournalUndo()
         excluded = []
         journalSelection = []
+        journalSearch = ""
         lastIssued = nil
+        lastSavedPDF = nil
         applyDefaults()
         select(clients.first?.name)
         message = result.summary
@@ -183,6 +198,7 @@ enum DiscountKind: String, CaseIterable, Identifiable {
     func select(_ client: String?) {
         selectedClient = client
         journalSelection = []
+        journalSearch = ""
         let days = clientEntries(in: DayRange()).map(\.date)
         if let first = days.min(), let last = days.max() {
             periodFrom = Self.localDate(first)
@@ -236,8 +252,27 @@ enum DiscountKind: String, CaseIterable, Identifiable {
 
     // MARK: Journal selection
 
-    /// Ids of the entries shown in the ledger table (selected client and period).
-    var visibleEntryIDs: [String] { clientEntries(in: period).map(\.id) }
+    /// True when the journal search has a term to match (a whitespace-only query is not a search).
+    /// Find Entries needs a journal on screen, which only exists while a client is selected.
+    var canFindEntries: Bool { selectedClient != nil }
+
+    /// Asks the journal to focus its search field. Does nothing without a selected client.
+    func findEntries() {
+        guard canFindEntries else { return }
+        findEntriesRequested = true
+    }
+
+    var isJournalSearchActive: Bool {
+        !journalSearch.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    /// The selected client's entries in the period that match the journal search, in table order.
+    var searchedEntries: [TimeEntry] {
+        clientEntries(in: period).filter { JournalSearch.matches($0, query: journalSearch) }
+    }
+
+    /// Ids of the entries shown in the ledger table (selected client, period and search).
+    var visibleEntryIDs: [String] { searchedEntries.map(\.id) }
 
     /// The selected ids that are on screen. Selection never reaches entries outside the table.
     private var visibleSelection: Set<String> { journalSelection.intersection(visibleEntryIDs) }
@@ -251,26 +286,61 @@ enum DiscountKind: String, CaseIterable, Identifiable {
         return visibleEntryIDs.contains { billed[$0] != nil }
     }
 
+    /// The single choke point for changing which journal entries are excluded. Every change that can be undone goes
+    /// through here. A change that leaves the set as it is registers nothing. The undo handler calls this again, so
+    /// redo works without extra code.
+    func setExcluded(_ next: Set<String>, actionName: String) {
+        guard next != excluded else { return }
+        let previous = excluded
+        excluded = next
+        guard let undoManager else { return }
+        undoManager.registerUndo(withTarget: self) { model in
+            MainActor.assumeIsolated { model.setExcluded(previous, actionName: actionName) }
+        }
+        undoManager.setActionName(actionName)
+    }
+
+    /// Includes or excludes one entry (the row checkbox), as one undoable step.
+    func setIncluded(_ id: String, _ included: Bool) {
+        var next = excluded
+        if included { next.remove(id) } else { next.insert(id) }
+        setExcluded(next, actionName: included ? String(localized: "Include Entry") : String(localized: "Exclude Entry"))
+    }
+
+    /// Drops the undo history for journal changes. Used when the ledger changes under it (an import, or a billed invoice),
+    /// so undo cannot re-include entries that were just billed.
+    func clearJournalUndo() {
+        undoManager?.removeAllActions(withTarget: self)
+    }
+
     /// Includes the selected entries.
-    func includeSelected() { excluded = excluded.subtracting(visibleSelection) }
+    func includeSelected() {
+        setExcluded(excluded.subtracting(visibleSelection), actionName: String(localized: "Include Entries"))
+    }
 
     /// Excludes the selected entries.
-    func excludeSelected() { excluded = excluded.union(visibleSelection) }
+    func excludeSelected() {
+        setExcluded(excluded.union(visibleSelection), actionName: String(localized: "Exclude Entries"))
+    }
 
     /// Excludes the selection when every selected entry is included; otherwise includes them all.
     func toggleSelected() {
         let selected = visibleSelection
         guard !selected.isEmpty else { return }
-        excluded = selected.isDisjoint(with: excluded) ? excluded.union(selected) : excluded.subtracting(selected)
+        let next = selected.isDisjoint(with: excluded) ? excluded.union(selected) : excluded.subtracting(selected)
+        setExcluded(next, actionName: String(localized: "Toggle Entries"))
     }
 
     /// Includes every entry in the ledger table.
-    func includeAllVisible() { excluded = excluded.subtracting(visibleEntryIDs) }
+    func includeAllVisible() {
+        setExcluded(excluded.subtracting(visibleEntryIDs), actionName: String(localized: "Include All"))
+    }
 
     /// Excludes the visible entries that are already on an issued invoice.
     func excludeBilledVisible() {
         let billed = billedOn
-        excluded = excluded.union(visibleEntryIDs.filter { billed[$0] != nil })
+        setExcluded(excluded.union(visibleEntryIDs.filter { billed[$0] != nil }),
+                    actionName: String(localized: "Exclude Already Billed"))
     }
 
     nonisolated static func localDate(_ day: DayDate) -> Date {

@@ -9,7 +9,7 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and [security contract](../../
 - **Emotional promise:** exact, calm, accountable.
 - **Working metaphor / archetype:** the proofreader's desk, a comparison bench (root §4). Two proof slips on the desk, the marked galley in front, numbered proof marks in the margin.
 - **Signature interaction:** numbered margin notes tied to "[n]" proof marks in the galley. Selecting a note, or pressing ⌘] / ⌘[, scrolls the galley to that change and highlights it. The same numbers appear in the PDF body and its change list, so a reviewer can say "change 7" and everyone finds it.
-- **Visual fingerprint:** paper-white galley on the under-page desk surface; serif reading text; proof marks and slip labels in galley ochre (#8A5A00 light / #E3B862 dark, not contrast-measured); red strikethrough and blue underline reserved for the marks. Icon concept (not drawn): two offset sheets with one red strike and one blue double underline crossing them.
+- **Visual fingerprint:** paper-white galley on the under-page desk surface; serif reading text; proof marks and slip labels in galley ochre (#8A5A00 light / #E3B862 dark); red strikethrough (#B3261E light / #FF8A80 dark) and blue underline (#0B57D0 / #8AB4F8) reserved for the marks, deeper inks under Increase Contrast. Ratios computed in `DeskContrastTests` (≥ 4.5:1 on paper and highlighted paper; ≥ 7:1 for Increase Contrast inks); not measured on screen. Icon concept (not drawn): two offset sheets with one red strike and one blue double underline crossing them.
 - **Anti-reference:** a diff tool for code (gutters, line numbers, green/red line bands), a dashboard of change statistics, a chatbot "summarise the changes" panel.
 - **Competitors and references:** Word Compare (three-pane, Word only), Draftable (side-by-side, no Mac app), DocCompare (Mac, small). Transferable: Transmit's two adjacent contexts; Final Cut's domain-specific model.
 
@@ -28,12 +28,13 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and [security contract](../../
 ⓘ Text comparison only. …
 ```
 
-- Commands: File › Choose Original… (⌘O), Choose Revised… (⇧⌘O), Choose Both Versions… (⌥⌘O); Compare › Compare (⌘R), Previous/Next Change (⌘[ / ⌘]), Swap Original and Revised, Export Redline PDF… (⌘E), Copy Change List (⇧⌘C). Toolbar mirrors Compare, previous/next and export, with help tags.
+- Commands: File › Choose Original… (⌘O), Choose Revised… (⇧⌘O), Choose Both Versions… (⌥⌘O); View › Show All Changes / Insertions / Deletions / Replacements / Moves (⌘1–⌘5, also a picker in the Margin notes header; numbers never change and stepping stays within the shown kind); Compare › Compare (⌘R), Previous/Next Change (⌘[ / ⌘]), Swap Original and Revised, Export Redline PDF… (⌘E), Copy Change List (⇧⌘C). Toolbar mirrors Compare, previous/next and export, with help tags.
 - Drag and drop has file-picker and menu equivalents. Two files dropped on either slip or the empty desk fill both slips, older modification date as Original, and the status line says so. Cancel is available while busy (Escape).
 
 ## States and trust
 
-- First launch / empty: explains the job and accepted formats; Compare disabled until both slips are filled.
+- First launch / empty: explains the job and accepted formats; Compare disabled until both slips are filled, and while both slips hold the same file (status line: "Both slips hold the same file…").
+- Filtered: a kind with no changes shows "No deletions in this comparison." with Show All Changes; the filter resets to All on any new file, swap, option change or Compare.
 - Busy: phase text and Cancel; a cancelled job publishes nothing.
 - Error: alert with the engine's plain-language message (locked, scanned/needs OCR, unsupported, empty, too large). Unsupported drops are refused with a message in the status line.
 - Stale: changing a file, swapping or toggling quote folding discards the result and selection. Export re-hashes both sources and refuses if either is missing or changed since Compare, and checks the rendered PDF opens with pages before the save panel.
@@ -44,6 +45,7 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and [security contract](../../
 
 - Colour is never the only signal: strikethrough vs underline, "−" / "+" prefixes in notes, kind labels with symbols, and a PDF legend. Galley paragraphs speak "deleted: … inserted: …"; notes speak number, kind, location and text. Icon-only buttons have labels.
 - Status line shows "Change n of N" while stepping; selecting a change and finishing a comparison post a VoiceOver announcement; with Reduce Motion the galley jumps without animation.
+- Interface localized in nine languages (de, es, fr, it, ja, ko, pt-BR, vi, zh-Hans; not native-reviewed). Exported PDFs, the export file name and shared-engine messages (cancel/failure status, file errors, format names) stay English.
 - Not yet done: VoiceOver walkthrough, Full Keyboard Access, contrast measurement, Increase Contrast, dark-mode capture.
 - Engine sanity: 20k words with 50 edits diffs in well under a second in a debug test run; not a measured benchmark on target hardware.
 
@@ -56,6 +58,8 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and [security contract](../../
 - [ ] Real screenshots, icon sources and design scorecard recorded.
 
 ## Decision log
+
+- 2026-12-16: The change-kind filter narrows the margin notes and stepping only; the galley, Copy Change List and PDF keep every change so numbers stay shared. Same file in both slips refuses Compare rather than reporting "no differences". Custom inks replace system red/blue for contrast; Increase Contrast uses separate deeper inks.
 
 - 2026-12-12: Two-file drop orders by modification date (oldest = Original) rather than by name; wrong guesses are one Swap away and are announced in the status line. Export guard re-hashes sources (cost bounded by the 200 MB limit, cancellable).
 

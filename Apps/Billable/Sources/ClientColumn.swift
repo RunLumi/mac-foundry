@@ -15,7 +15,7 @@ struct ClientColumn: View {
                         ClientRow(client: client, currency: model.currency).tag(client.name)
                     }
                 } header: {
-                    Text("Unbilled").font(Ledger.columnLabel)
+                    Text("Unbilled").font(Ledger.columnLabel).accessibilityAddTraits(.isHeader)
                 } footer: {
                     Text("\(model.sourceName) · \(BillableCount.entries(imported.entries.count)). Amounts use the current invoice settings, before discount and tax.")
                         .font(.caption).foregroundStyle(.foundrySecondary)
@@ -27,7 +27,7 @@ struct ClientColumn: View {
                         IssuedRow(issued: issued)
                     }
                 } header: {
-                    Text("Issued (\(model.store.ledger.count))").font(Ledger.columnLabel)
+                    Text("Issued (\(model.store.ledger.count))").font(Ledger.columnLabel).accessibilityAddTraits(.isHeader)
                 }
                 .selectionDisabled()
             }

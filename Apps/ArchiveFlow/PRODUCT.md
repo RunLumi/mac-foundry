@@ -12,6 +12,8 @@ Bounded ZIP32 STORE/DEFLATE creation, central directory preview and CRC-checked 
 
 Since 2026-12-13 (source, not yet in a store build): files can be dropped onto the window (one ZIP is inspected instead), the list is appended to and edited, and each file is checked before Create with the writer's own rules. Interface in English plus de, es, fr, it, ja, ko, pt-BR, zh-Hans and vi (machine-drafted, not native-reviewed).
 
+Since 2026-12-16 (source, not yet in a store build): Quick Look (Space/⌘Y) and Show in Finder on list rows, a suggested Save name, a read-back of the saved ZIP (byte comparison and CRC check), Create's reason on hover and to VoiceOver, and six more interface languages: zh-Hant, nl, pl, tr, sv, id (machine-drafted, not native-reviewed).
+
 ## Acceptance
 Test with independent unzip, corrupt CRCs, traversal, symlinks, ambiguous Unicode names and expanded-size caps; verify no overwrite and cancellation.
 

@@ -78,6 +78,23 @@ final class ViewTests: XCTestCase {
         render(view)
     }
 
+    func testEntryLedgerRendersSearchMatchesTheNoMatchStateAndAFindRequest() async throws {
+        let model = try await northwindModel()
+        let view = EntryLedger(model: model)
+        model.journalSearch = "design"
+        XCTAssertEqual(view.rows.count, 1)
+        render(view)
+        model.journalSearch = "no such entry"
+        XCTAssertTrue(view.rows.isEmpty)
+        XCTAssertTrue(model.isJournalSearchActive)
+        render(view)
+        model.journalSearch = ""
+        model.findEntries()
+        XCTAssertTrue(model.findEntriesRequested)
+        render(view)
+        XCTAssertFalse(model.findEntriesRequested, "the journal consumes the focus request")
+    }
+
     func testEntryLedgerRendersWithNoClientSelected() throws {
         let model = try Support.makeModel(in: try Support.tempDir(self))
         XCTAssertTrue(EntryLedger(model: model).rows.isEmpty)
@@ -95,6 +112,15 @@ final class ViewTests: XCTestCase {
     }
 
     // MARK: Invoice preview
+
+    func testPreviewOffersShowInFinderAfterTheInvoicePDFIsSaved() async throws {
+        let model = try await northwindModel()
+        render(InvoicePreview(model: model), size: CGSize(width: 420, height: 900))
+        try Support.issueAndSave(model)
+        XCTAssertTrue(model.canRevealSavedPDF)
+        render(InvoicePreview(model: model), size: CGSize(width: 420, height: 900))
+    }
+
 
     func testPreviewExplainsWhyThereIsNoDraft() throws {
         let model = try Support.makeModel(in: try Support.tempDir(self))

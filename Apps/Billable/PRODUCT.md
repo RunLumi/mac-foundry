@@ -38,6 +38,14 @@ $39.99 one-time Professional Core (a strategy §7 price test; $29.99 is the defa
 - VoiceOver sentences and announcements; warning text readable on ledger paper.
 - Interface in nine more languages (invoice PDF still English).
 
+## Added 2026-12-16 (mac-improve run, unit-tested only)
+
+- Find Entries (⌘F): search the journal by description, project or date; Entries intents act on the matching rows only; the invoice is unaffected.
+- Undo and Redo for every include/exclude change.
+- Show in Finder / Open PDF for the invoice saved in this session (⌥⌘R).
+- Increase Contrast ledger colours, VoiceOver headings and a spoken totals summary.
+- Interface in fifteen languages besides English (invoice PDF still English).
+
 ## Excluded scope
 
 Automatic time tracking, timers, calendar import; sync, accounts, multi-user; sending email or payment links; payment tracking, reminders, partial payments, credit notes; multiple tax lines, compound or per-line tax, reverse-charge wording; expenses; multi-currency conversion; jurisdiction-specific invoice templates (e-invoicing, Peppol, ZUGFeRD); custom PDF branding or logos; editing an issued invoice.

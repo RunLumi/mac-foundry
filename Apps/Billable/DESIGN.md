@@ -50,6 +50,9 @@ Default window 1280 × 780; minimum 980 × 560. Native `NavigationSplitView` wit
 | Include All | ⌥⌘A |
 | Exclude Already Billed | ⇧⌘B |
 | Next Client / Previous Client | ⌘] / ⌘[ (View menu; no wrap-around) |
+| Find Entries… | ⌘F (Edit menu): focuses the toolbar search field; the search narrows the journal and the Entries intents, never the invoice |
+| Undo / Redo journal changes | ⌘Z / ⇧⌘Z (Edit menu, named actions such as "Undo Exclude Entries"); cleared by a new import and by issuing |
+| Show Issued PDF in Finder | ⌥⌘R (Invoice menu); the issued panel also has Show in Finder and Open PDF. Session only: the saved location is kept in memory |
 | Billing period | Period pop-up beside From/To: Whole Export, This Month, Last Month, Custom |
 | Settings | ⌘, |
 | Save Settings | ⌘S in Settings |
@@ -65,17 +68,18 @@ Default window 1280 × 780; minimum 980 × 560. Native `NavigationSplitView` wit
 | Review needed | Already-billed entries flagged in orange; issue requires a confirmation toggle. |
 | Issuing | Sheet with number preview, issue and due dates, client address and total. |
 | PDF check failed | The rendered PDF is re-opened (PDFKit) before the save panel; if the page count, number, client or total is missing, nothing is issued and the number is unused. Same stack as the renderer, so not an independent check. |
+| No search matches | The table is replaced by "No entries match “…”" with Clear Search; the count line reads "n shown of m entries" whenever a search is active. |
 | Success | Status line names the invoice, total and saved file and what the PDF check found; Lines CSV / JSON Snapshot exports appear. |
 | Cancelled save | "Not issued … number was not used"; ledger unchanged. |
 | Store unreadable | Orange status: "Ledger not saved"; saving is blocked so the damaged file is preserved. |
 
 ## Accessibility
 
-Native controls throughout. Include checkboxes are labelled with the entry description and date, and invoice lines read as one element ("Website: 2.25 hours at $120.00, $270.00"). Warnings use an orange symbol with primary-colour text (orange text on ledger paper is below 4.5:1). Issued-ledger and client rows read as one sentence; status-line messages are announced to VoiceOver. Ink-on-paper contrast is measured in unit tests (WCAG formula, light and dark). **Not yet verified** with VoiceOver, Full Keyboard Access or Increase Contrast by hand.
+Native controls throughout. Include checkboxes are labelled with the entry description and date, and invoice lines read as one element ("Website: 2.25 hours at $120.00, $270.00"). Warnings use an orange symbol with primary-colour text (orange text on ledger paper is below 4.5:1). Issued-ledger and client rows read as one sentence; status-line messages are announced to VoiceOver. Ink-on-paper contrast is measured in unit tests (WCAG formula, light and dark). With Increase Contrast, rules use a deeper green (≥ 3:1 on paper; measured 4.3:1 light, 5.3:1 dark) and ink ≥ 7:1 (11.0:1 light, 11.4:1 dark); the default look is unchanged. VoiceOver headings: Unbilled, Issued, Invoice and the client name; the totals block reads as one sentence (subtotal, discount and tax when present, total due). **Not yet verified** with VoiceOver, Full Keyboard Access or Increase Contrast by hand.
 
 ## Languages
 
-Interface in English plus de, es, fr, it, ja, ko, pt-BR, zh-Hans and vi (String Catalog, machine-drafted, not native-reviewed). Labels and messages from the shared FoundryInvoice module and the invoice PDF itself stay English.
+Interface in English plus de, es, fr, it, ja, ko, pt-BR, zh-Hans, vi, zh-Hant, nl, pl, tr, sv and id (String Catalog, 201 keys, machine-drafted, not native-reviewed; plural forms are fixed, so Polish and other languages can read awkwardly for a count of 1). Labels and messages from the shared FoundryInvoice module and the invoice PDF itself stay English.
 
 ## Honest notices (always visible)
 

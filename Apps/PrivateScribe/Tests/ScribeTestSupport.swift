@@ -59,6 +59,7 @@ struct ScribeTestFailure: LocalizedError {
     var onDraft: (() -> Void)?
     private(set) var draftRequests: [ScribeDraftRequest] = []
     var timeout: Duration = .seconds(60)
+    var clock = Date(timeIntervalSince1970: 1_000_000)
 
     init(support: URL) { self.support = support }
 
@@ -89,7 +90,8 @@ struct ScribeTestFailure: LocalizedError {
                 onDraft?()
                 return try draftOutcome.get()
             },
-            transcriptionTimeout: timeout
+            transcriptionTimeout: timeout,
+            now: { [self] in clock }
         )
     }
 

@@ -15,11 +15,11 @@ enum ExportGuardError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .missing(let name):
-            "“\(name)” can no longer be read. Compare again before exporting."
+            String(localized: "“\(name)” can no longer be read. Compare again before exporting.")
         case .changed(let name):
-            "“\(name)” changed after it was compared. Compare again before exporting."
+            String(localized: "“\(name)” changed after it was compared. Compare again before exporting.")
         case .unreadableOutput:
-            "The redline PDF could not be checked after rendering. Nothing was saved."
+            String(localized: "The redline PDF could not be checked after rendering. Nothing was saved.")
         }
     }
 }

@@ -82,3 +82,25 @@ Changes: two-file drop / Choose Both Versions… (⌥⌘O); Copy Change List (�
 - Physical-device QA on other Macs and independent review: not run (founder waiver 2026-12-12). UI walkthrough, manual VoiceOver/keyboard: not run.
 - Publication approval: founder's standing authorization of 2026-12-12 for the mac-improve cycle. Release to sale stays with the founder (MANUAL).
 - App Review: submitted 2026-12-13 00:48 +07, submission `7ec37f17-e5c7-4153-bf50-fa06204b9c5c`, state WAITING_FOR_REVIEW.
+
+## mac-improve run 2026-12-16 10:38 (branch `feat/mac-improve-Redline-20261216-1038`)
+
+Changes: change-kind filter (⌘1–⌘5, margin-note picker, filtered stepping, stable numbers); same-file guard; contrast-safe inks with Increase Contrast variants; nine-language interface (100 keys); 1.0.2 listing and nine localized listings. See [ideas](docs/improvements/ideas-20261216-1038.md) and [run log](../../docs/mac-improve-runs/20261216-1038-Redline.md).
+
+- `swift test` (repo root, own scratch path): exit 0, 111 test cases passed, 0 failed.
+- `xcodebuild test … -skip-testing:RedlineUITests CODE_SIGNING_ALLOWED=NO`: **Executed 111 tests, 0 failures, TEST SUCCEEDED** (40 new).
+- Release build (unsigned): BUILD SUCCEEDED; nine `.lproj` folders in the app.
+- Gate movement (unit-level evidence only, none marked passed): G02/G05 filter and same-file refusal; G06 computed ink contrast; G13 catalog completeness and placeholder parity (translations not native-reviewed).
+- Not run: UI walkthrough, accessibility audit and screenshots (Mac in use: idle-guard BUSY), on-screen contrast and Increase Contrast, VoiceOver/Full Keyboard Access by hand, physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12).
+
+## Candidate 1.0.2 (4) — 2026-12-16 (mac-improve release step)
+
+- Source: `origin/main` b7e8230 (PR #78) plus this bump (MARKETING_VERSION 1.0.2, CURRENT_PROJECT_VERSION 4; highest uploaded build was 3).
+- Redline unit tests at the bump commit: Executed 111 tests, 0 failures. Repo `swift test` on the PR #78 content: exit 0, 111 passed.
+- `xcodebuild archive -configuration Release DEVELOPMENT_TEAM=7MBXZKYSY4`: ARCHIVE SUCCEEDED; archive reports 1.0.2 (4).
+- Signed with a run-local copy of `sign-mas.sh` whose profile folder symlinks the Xcode-managed "Mac Team Store Provisioning Profile: com.runlumi.redline" (identity 011AACAA…); `codesign --verify --strict --deep` passed; entitlements: app-sandbox, files.user-selected.read-write only; installer signature checked with pkgutil. `Redline.pkg` SHA-256 `64bcb43afc6ee876f1a2835349eb6bb65d13ee5c796302cc908c38971b97c0a7`.
+- Physical-device QA on other Macs and independent review: not run (founder waiver 2026-12-12). UI walkthrough, accessibility audit, manual VoiceOver/keyboard: not run (Mac in use).
+- Publication approval: founder's standing authorization of 2026-12-12 for the mac-improve cycle. Release to sale stays with the founder (MANUAL).
+- iTMSTransporter upload: "1 package was uploaded successfully"; build 4 processing state VALID; usesNonExemptEncryption false; attached to version 1.0.2 (created 2026-12-16 via the API, release type MANUAL). `origin/main` 19b4c80 (PR #79) has the same Apps/Redline content as the archived commit.
+- Listing: en-US description, promotional text, keywords, What's New and review notes from APP-STORE.md; nine localized version and app-info localizations (de-DE, es-ES, fr-FR, it, ja, ko, pt-BR, zh-Hans, vi; machine-drafted, not native-reviewed). Screenshot carried over from 1.0.1 (does not show the new filter picker; recapture queued). `asc_ready.py`: all fields present.
+- App Review: submitted 2026-12-16 14:26 +07, submission `e03106e7-9699-4366-b68d-640a518687c9`, state WAITING_FOR_REVIEW.
