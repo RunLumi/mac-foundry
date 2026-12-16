@@ -82,3 +82,13 @@ Changes: two-file drop / Choose Both Versions… (⌥⌘O); Copy Change List (�
 - Physical-device QA on other Macs and independent review: not run (founder waiver 2026-12-12). UI walkthrough, manual VoiceOver/keyboard: not run.
 - Publication approval: founder's standing authorization of 2026-12-12 for the mac-improve cycle. Release to sale stays with the founder (MANUAL).
 - App Review: submitted 2026-12-13 00:48 +07, submission `7ec37f17-e5c7-4153-bf50-fa06204b9c5c`, state WAITING_FOR_REVIEW.
+
+## mac-improve run 2026-12-16 10:38 (branch `feat/mac-improve-Redline-20261216-1038`)
+
+Changes: change-kind filter (⌘1–⌘5, margin-note picker, filtered stepping, stable numbers); same-file guard; contrast-safe inks with Increase Contrast variants; nine-language interface (100 keys); 1.0.2 listing and nine localized listings. See [ideas](docs/improvements/ideas-20261216-1038.md) and [run log](../../docs/mac-improve-runs/20261216-1038-Redline.md).
+
+- `swift test` (repo root, own scratch path): exit 0, 111 test cases passed, 0 failed.
+- `xcodebuild test … -skip-testing:RedlineUITests CODE_SIGNING_ALLOWED=NO`: **Executed 111 tests, 0 failures, TEST SUCCEEDED** (40 new).
+- Release build (unsigned): BUILD SUCCEEDED; nine `.lproj` folders in the app.
+- Gate movement (unit-level evidence only, none marked passed): G02/G05 filter and same-file refusal; G06 computed ink contrast; G13 catalog completeness and placeholder parity (translations not native-reviewed).
+- Not run: UI walkthrough, accessibility audit and screenshots (Mac in use: idle-guard BUSY), on-screen contrast and Increase Contrast, VoiceOver/Full Keyboard Access by hand, physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12).

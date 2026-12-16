@@ -8,27 +8,55 @@ import FoundryCompare
 struct MarginNotes: View {
     let result: CompareResult
     @Binding var selected: Int?
+    @Binding var filter: ChangeFilter
+
+    init(result: CompareResult, selected: Binding<Int?>, filter: Binding<ChangeFilter> = .constant(.all)) {
+        self.result = result
+        _selected = selected
+        _filter = filter
+    }
+
+    private var visible: [Change] { filter.apply(to: result.changes) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Margin notes").font(.headline)
                 Spacer()
-                Text("\(result.changes.count)").font(.headline).monospacedDigit().foregroundStyle(.foundrySecondary)
-                    .accessibilityLabel(counted(result.changes.count, "change"))
+                Picker("Show changes", selection: $filter) {
+                    ForEach(ChangeFilter.allCases) { option in
+                        Label(option.title, systemImage: option.systemImage).tag(option)
+                    }
+                }
+                .pickerStyle(.menu).labelsHidden().fixedSize()
+                .help("Show one kind of change. Numbers, Copy Change List and the PDF always include every change.")
+                .accessibilityLabel("Show changes")
+                Text("\(visible.count)").font(.headline).monospacedDigit().foregroundStyle(.foundrySecondary)
+                    .accessibilityLabel(countLabel)
             }
             .padding(.horizontal, 14).padding(.vertical, 10)
             Divider()
             if result.changes.isEmpty {
                 ContentUnavailableView("No changes", systemImage: "checkmark.circle",
                                        description: Text("The compared text is the same. Formatting, tables and images were not compared."))
+            } else if visible.isEmpty {
+                ContentUnavailableView {
+                    Label(filter.emptyMessage, systemImage: filter.systemImage)
+                } actions: {
+                    Button("Show All Changes") { filter = .all }
+                }
             } else {
-                List(result.changes, selection: $selected) { change in
+                List(visible, selection: $selected) { change in
                     NoteRow(change: change).tag(change.id)
                 }
                 .listStyle(.sidebar)
             }
         }
+    }
+
+    private var countLabel: String {
+        let total = RedlineText.changeCount(result.changes.count)
+        return filter == .all ? total : String(localized: "\(visible.count) of \(total) shown")
     }
 }
 
@@ -42,8 +70,8 @@ struct NoteRow: View {
                 .frame(minWidth: 22, minHeight: 22)
                 .overlay(Circle().strokeBorder(Desk.ochre, lineWidth: 1.2))
             VStack(alignment: .leading, spacing: 3) {
-                Label(change.kind.label, systemImage: symbol).font(.callout.weight(.semibold))
-                Text(change.locationLabel).font(.caption).foregroundStyle(.foundrySecondary)
+                Label(RedlineText.kind(change.kind), systemImage: symbol).font(.callout.weight(.semibold))
+                Text(RedlineText.location(change)).font(.caption).foregroundStyle(.foundrySecondary)
                 excerpts
             }
         }
@@ -75,11 +103,15 @@ struct NoteRow: View {
     }
 
     private var spoken: String {
-        var parts = ["Change \(change.id)", change.kind.label, change.locationLabel]
-        if !change.deletedText.isEmpty { parts.append("deleted: \(clip(change.deletedText))") }
-        if !change.insertedText.isEmpty { parts.append("inserted: \(clip(change.insertedText))") }
-        if !change.movedText.isEmpty { parts.append("moved: \(clip(change.movedText))") }
-        return parts.joined(separator: ", ")
+        var parts = [
+            String(localized: "Change \(change.id)"),
+            RedlineText.kind(change.kind),
+            RedlineText.location(change),
+        ]
+        if !change.deletedText.isEmpty { parts.append(String(localized: "deleted: \(clip(change.deletedText))")) }
+        if !change.insertedText.isEmpty { parts.append(String(localized: "inserted: \(clip(change.insertedText))")) }
+        if !change.movedText.isEmpty { parts.append(String(localized: "moved: \(clip(change.movedText))")) }
+        return parts.joined(separator: RedlineText.listSeparator)
     }
 
     private func clip(_ text: String) -> String {

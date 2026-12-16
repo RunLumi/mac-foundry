@@ -32,6 +32,13 @@ struct CompareCommands: Commands {
                 .keyboardShortcut("o", modifiers: [.command, .option])
                 .disabled(model?.isBusy ?? true)
         }
+        CommandGroup(after: .toolbar) {
+            filterButton(.all, "Show All Changes", "1")
+            filterButton(.insertion, "Show Insertions", "2")
+            filterButton(.deletion, "Show Deletions", "3")
+            filterButton(.replacement, "Show Replacements", "4")
+            filterButton(.move, "Show Moves", "5")
+        }
         CommandMenu("Compare") {
             Button("Compare") { model?.compare() }
                 .keyboardShortcut("r", modifiers: .command)
@@ -54,5 +61,12 @@ struct CompareCommands: Commands {
                 .keyboardShortcut("c", modifiers: [.command, .shift])
                 .disabled(model?.result == nil || (model?.isBusy ?? true))
         }
+    }
+
+    /// One View-menu entry that shows only the given kind of change in the margin notes.
+    private func filterButton(_ filter: ChangeFilter, _ title: LocalizedStringKey, _ key: Character) -> some View {
+        Button(title) { model?.filter = filter }
+            .keyboardShortcut(KeyEquivalent(key), modifiers: .command)
+            .disabled(model?.result == nil || (model?.isBusy ?? true))
     }
 }

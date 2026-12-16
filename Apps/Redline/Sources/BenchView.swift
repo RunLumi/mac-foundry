@@ -64,7 +64,7 @@ struct BenchView: View {
             HSplitView {
                 RedlineGalley(result: result, selected: model.selected)
                     .frame(minWidth: 460, maxWidth: .infinity, maxHeight: .infinity)
-                MarginNotes(result: result, selected: $model.selected)
+                MarginNotes(result: result, selected: $model.selected, filter: $model.filter)
                     .frame(minWidth: 260, idealWidth: 310, maxWidth: 380, maxHeight: .infinity)
             }
         } else {
@@ -132,10 +132,7 @@ struct EmptyDesk: View {
         ContentUnavailableView {
             Label("Lay two versions on the desk", systemImage: "doc.on.doc")
         } description: {
-            Text("Drop the original contract on the left slip and the revised one on the right, then Compare (⌘R). "
-                 + "You can also drop both drafts on this desk at once; the older one becomes the original. "
-                 + "Redline reads PDF, Word (.docx, .doc), RTF and plain text, marks every inserted, deleted and "
-                 + "moved passage, and exports a redline PDF. Files are read on this Mac and never changed.")
+            Text(String(localized: "Drop the original contract on the left slip and the revised one on the right, then Compare (⌘R). You can also drop both drafts on this desk at once; the older one becomes the original. Redline reads PDF, Word (.docx, .doc), RTF and plain text, marks every inserted, deleted and moved passage, and exports a redline PDF. Files are read on this Mac and never changed."))
         } actions: {
             Button("Compare", action: compare)
                 .buttonStyle(.borderedProminent)
@@ -166,15 +163,15 @@ struct StatusLine: View {
 
     @ViewBuilder private var counts: some View {
         if let summary = model.result?.summary {
-            if let position = ChangeNavigation.position(selected: model.selected, in: model.result) {
+            if let position = ChangeNavigation.position(selected: model.selected, in: model.result, filter: model.filter) {
                 Text(position).monospacedDigit().foregroundStyle(.foundrySecondary)
             }
-            Text(summary.countsLabel).monospacedDigit()
+            Text(RedlineText.counts(summary)).monospacedDigit()
             Text("+\(summary.wordsAdded) / −\(summary.wordsRemoved) words").monospacedDigit()
                 .foregroundStyle(.foundrySecondary)
                 .accessibilityLabel("\(summary.wordsAdded) words added, \(summary.wordsRemoved) words removed")
         } else {
-            Text(model.slotMessage ?? "Not compared yet").foregroundStyle(.foundrySecondary)
+            Text(model.slotMessage ?? String(localized: "Not compared yet")).foregroundStyle(.foundrySecondary)
         }
     }
 }
