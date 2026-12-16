@@ -20,3 +20,4 @@ QAResults/
 Apps/*/.foundry-qa-*
 build/
 /key-backup/
+node_modules/
