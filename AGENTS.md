@@ -11,6 +11,15 @@ Read [strategy/STRATEGY.md](strategy/STRATEGY.md) and [strategy/README.md](strat
 - Agents prepare research, demos and drafts. Only the founder sends offers, quotes a price to a named person, spends ad budget or takes payment.
 - After editing the ledgers, run `python3 scripts/strategy.py ledger --write` and `python3 -m unittest discover -s strategy/tests`.
 
+## Offline-first product strategy
+
+Choose recurring jobs where working locally removes a real obstacle such as an upload restriction, poor connectivity, latency or loss of access. In the validation brief and discovery record, name the user, current workaround, local input, expected result and measurable advantage over the best alternative. Reject a proposal whose only advantage is an offline badge.
+
+- Keep launch, the core task, saving, reopening and applicable export or recovery usable without connectivity, a service account or a live license check after documented setup. Disclose any initial activation or asset download before users commit. Test first launch separately.
+- Prefer deterministic local code, then on-device inference where it improves outcomes. Document device limits, model size and recovery from interrupted downloads. Never silently switch to remote processing.
+- Keep network features optional and isolated. Document the destination, purpose, data sent and failure behavior. Require informed opt-in before sending content. Keep telemetry off and respect the sandbox. A timeout, revoked permission or unavailable service must leave local work intact.
+- Before release, run the [offline checks](docs/EXCELLENCE-ROADMAP.md#offline-release-checks) on the shipping build. Record missing evidence as unverified. Block release for a broken core path, data loss or undisclosed transmission. Limit public claims to the tested scope.
+
 ## Offline-first long-tail SEO / GEO / ASO (2026-12-10)
 
 Read [The Long Tail of Professional Workflows](strategy/OFFLINE-DISCOVERY.md) before scope, naming, marketing or release. Register existing/new projects in strategy/discovery/portfolio.json and create app-owned DISCOVERY.json using the template before new scope. Exact query, market, language, evidence source, competitor gap, buyer outcome and falsifiable test precede code. Distinguish Mac demand from iOS or web proxies. Offline/local claims require actual signed-build tests and documented exceptions; do not imply compliance. Map reviewed local-language metadata, real screenshots and public product facts to the tested workflow. One primary intent owner per market/locale/channel; no duplicate apps or doorway sites. Run python3 scripts/discovery.py and strategy tests; commercial QA also checks the discovery record. Preserve score ≥70, three independent paid commitments, at most one active product, parked lifetime track, one-time Core and all founder approval/security gates. No new spend, outreach, payments, telemetry, store submission or public deployment.
