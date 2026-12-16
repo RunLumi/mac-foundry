@@ -1427,3 +1427,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Branch `feat/mac-improve-Redline-20261216-1038` from `origin/main` `c79b7bd`. Redline had the oldest improve pass and is READY_FOR_SALE (1.0.1).
 - Shipped: change-kind filter (⌘1–⌘5) with stable numbers; same-file guard; contrast-safe inks (computed ≥ 4.5:1, Increase Contrast ≥ 7:1); 100-key nine-language catalog; 1.0.2 What's New and nine localized listings (not native-reviewed).
 - Results: 111/111 Redline unit tests; Release build succeeded; root swift test 111 passed. UI automation not run (Mac in use). Run log: `docs/mac-improve-runs/20261216-1038-Redline.md`.
+
+## 2026-12-16 16:38 +07 — mac-improve ArchiveFlow
+- Branch `feat/mac-improve-ArchiveFlow-20261216-1638` from `origin/main` `2ce76cb`. Every store app has had a pass; ArchiveFlow's (2026-12-13) was the oldest. 0.1.0 (2) is in review, so improvements are merged only.
+- Shipped: Quick Look (Space/⌘Y) and Show in Finder (⌥⌘R) on list rows; suggested Save name; read-back of the saved ZIP (bytes compared, CRCs checked); Create help/VoiceOver hint and announced notices; six more languages (62-key catalog in 15 languages) and 16-locale listing drafts (not native-reviewed).
+- Results: 122/122 app unit tests; app coverage 86.18% (baseline 84.08%); Release build succeeded; root swift test 111 + 220 passed. UI automation not run (Mac in use). Run log: `docs/mac-improve-runs/20261216-1638-ArchiveFlow.md`.
