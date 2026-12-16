@@ -1422,3 +1422,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Branch `feat/mac-improve-PrivateScribe-20261216-0742` from `origin/main` `c1f420b`. PrivateScribe was the only store app without an improve pass; 0.1.0 (3) is in review, and its submission is queued for founder approval (high-consequence app).
 - Shipped: a Session menu with gated, tested dispatch (⇧⌘R/⌘O/⌘T/⌘./⇧⌘D/⌘E/⇧⌘⌫); a review path strip with the next step (status shown with text, not colour alone); a recording elapsed-time indicator; an unfilled-template export guard; a 53-key nine-language catalog; nine-locale listing drafts (not native-reviewed).
 - Results: 94/94 unit tests passed; app coverage 91.65% (baseline 88.40%); Release build succeeded; shared swift test passed. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261216-0742-PrivateScribe.md`.
+
+## 2026-12-16 10:38 +07 — mac-improve Redline
+- Branch `feat/mac-improve-Redline-20261216-1038` from `origin/main` `c79b7bd`. Redline had the oldest improve pass and is READY_FOR_SALE (1.0.1).
+- Shipped: change-kind filter (⌘1–⌘5) with stable numbers; same-file guard; contrast-safe inks (computed ≥ 4.5:1, Increase Contrast ≥ 7:1); 100-key nine-language catalog; 1.0.2 What's New and nine localized listings (not native-reviewed).
+- Results: 111/111 Redline unit tests; Release build succeeded; root swift test 111 passed. UI automation not run (Mac in use). Run log: `docs/mac-improve-runs/20261216-1038-Redline.md`.

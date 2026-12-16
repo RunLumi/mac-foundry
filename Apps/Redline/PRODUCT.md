@@ -17,7 +17,8 @@ Job: compare two versions of a contract (PDF, Word or text) and produce a clean 
 - Normalises ligatures, soft hyphens, zero-width characters, odd spaces and line endings; curly vs straight quotes fold by default (toggle).
 - Word-level, paragraph-aware comparison: unchanged paragraphs are anchors; exact moved paragraphs are one "move"; everything else is a word and punctuation diff. Paragraph breaks and whitespace are not compared, so reflowed PDF text creates no noise.
 - Numbered changes (insertion, deletion, replacement, move) with original/revised paragraph and, for PDFs, page.
-- In-app redline with strikethrough and underline, numbered margin notes, click to scroll, ⌘] / ⌘[, "Change n of N" status; Copy Change List (⇧⌘C) as plain text.
+- In-app redline with strikethrough and underline, numbered margin notes, click to scroll, ⌘] / ⌘[, "Change n of N" status; show one kind of change at a time (⌘1–⌘5) with stable numbers; Copy Change List (⇧⌘C) as plain text.
+- Refuses to compare a file with itself. Interface in English plus de, es, fr, it, ja, ko, pt-BR, vi, zh-Hans (not native-reviewed); the PDF export stays English.
 - Redline PDF export (refused if either source changed or went missing after Compare): cover with file names, SHA-256, date, counts and legend; the redlined body; a numbered change list; page numbers.
 - Rejects locked PDFs, PDFs without a text layer ("needs OCR"), empty, unsupported and over-limit files (2,000 pages, 2M characters, 200 MB).
 
