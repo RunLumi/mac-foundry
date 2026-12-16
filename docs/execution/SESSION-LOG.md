@@ -1417,3 +1417,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Local branch `feat/mac-improve-WorkspaceFlow-20261216` from `origin/main` `cbf3a3f`; last app without an improve pass.
 - Shipped: Layout menu (⇧⌘P/⇧⌘C/⇧⌘R/⌘O/⌘S/⇧⌘⌫) with shared tested state; 25-key nine-language host UI catalog; presentation tests; ten-locale direct-distribution listing drafts.
 - Results: 10/10 XCTest passed via direct XCTest-host invocation because screen locked; coverage 257/550 app lines (46.7%); Release build succeeded; nine lproj/25 catalog keys compiled. UI audits/walkthrough not run (CGSSessionScreenIsLocked = true). Run log: `docs/mac-improve-runs/20261216-0240-WorkspaceFlow.md`.
+
+## 2026-12-16 — daily niche app (no build)
+- Branch `claude/daily-app-20261216` from `origin/main` `c1f420b`. Researched seven candidates (card offload, NEC load calc, stage plot, ACX check, body-art consent, interpreter invoices, home inspection reports). All were crowded or had free equivalents, and no first-hand pain threads were found.
+- Shipped: research note only, `docs/research/daily-ideas/2026-12-16-no-build.md`. No app scaffolded; no code, tests or builds run because nothing changed.
+- Unverified: all market claims come from standard web search listings, not buyer contact. Next action: founder confirms whether daily builds continue under the gate and supplies a niche with first-hand evidence.
