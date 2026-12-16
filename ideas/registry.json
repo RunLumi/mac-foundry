@@ -17,23 +17,20 @@
       "title": "Windows-Native Air-Gapped Meeting Recorder & Summarizer",
       "category": "local-ai-privacy",
       "platforms": [
-        "Windows",
-        "macOS"
+        "Windows"
       ],
       "target_foundries": [
-        "windows-foundry",
-        "mac-foundry"
+        "windows-foundry"
       ],
       "primary_buyer": "Law firms and SMB teams handling confidential meetings",
       "job_to_be_done": "Record a meeting locally, transcribe it and extract reviewable action items without meeting bots or cloud uploads.",
       "offline_value": "Audio, transcript and summaries stay on the device and remain available without connectivity.",
       "price_hypothesis": "$19–$29/month or $149/year per seat",
-      "disposition": "existing-work-extension",
+      "disposition": "route-elsewhere",
       "evidence_status": "unvalidated-hypothesis",
       "related_work": [
-        "Apps/PrivateScribe/PRODUCT.md",
-        "Apps/VoiceLocal/PRODUCT.md",
-        "strategy/opportunities.json (id interview-transcription)"
+        "Windows Foundry is the target repo for this Windows-specific concept.",
+        "Apps/PrivateScribe/PRODUCT.md is a comparable Mac workflow, not a reason to build a Mac duplicate."
       ],
       "next_test": "Test a signed local prototype with privacy-sensitive meeting professionals; compare it with current recording practice and offer a paid pilot.",
       "stop_condition": "Stop if buyers do not need local processing or cannot adopt recording under their consent and retention policies.",
@@ -64,8 +61,7 @@
       "disposition": "overlap-review",
       "evidence_status": "unvalidated-hypothesis",
       "related_work": [
-        "strategy/opportunities.json (id pdf-redaction)",
-        "Apps/Redline/PRODUCT.md"
+        "strategy/opportunities.json (id pdf-redaction)"
       ],
       "next_test": "Test detection and irreversible removal on a labeled synthetic corpus, then observe professionals handling false positives and output review.",
       "stop_condition": "Stop if redactions cannot be independently verified or users require legal and compliance claims the app cannot support.",
@@ -97,8 +93,7 @@
       "evidence_status": "unvalidated-hypothesis",
       "related_work": [
         "strategy/opportunities.json (id ocr-searchable-pdf)",
-        "strategy/opportunities.json (id receipt-invoice-extraction)",
-        "Apps/ArchiveFlow/PRODUCT.md"
+        "strategy/opportunities.json (id receipt-invoice-extraction)"
       ],
       "next_test": "Benchmark a bounded mixed PDF corpus on target hardware; verify citations, indexing time, memory and stale-file handling.",
       "stop_condition": "Stop or narrow if existing local search tools deliver the same task with less setup and better evidence.",
@@ -115,21 +110,20 @@
       "title": "Native Windows Offline Hotkey Dictation",
       "category": "local-ai-privacy",
       "platforms": [
-        "Windows",
-        "macOS"
+        "Windows"
       ],
       "target_foundries": [
-        "windows-foundry",
-        "mac-foundry"
+        "windows-foundry"
       ],
       "primary_buyer": "Windows professionals dictating into email, documents and work apps",
       "job_to_be_done": "Press a hotkey, speak and insert editable text locally into the active field.",
       "offline_value": "Dictation works without a network after model setup.",
       "price_hypothesis": "$49–$79 one-time plus optional updates",
-      "disposition": "existing-work-extension",
+      "disposition": "route-elsewhere",
       "evidence_status": "unvalidated-hypothesis",
       "related_work": [
-        "Apps/VoiceLocal/PRODUCT.md"
+        "Windows Foundry is the target repo for this Windows-specific concept.",
+        "Apps/VoiceLocal/PRODUCT.md already covers a related Mac dictation workflow."
       ],
       "next_test": "Compare insertion latency and corrected-word error rate with built-in Windows dictation and the existing Private Dictation concept on the same devices.",
       "stop_condition": "Do not start a separate product if Private Dictation can serve the workflow.",
@@ -217,8 +211,7 @@
       "evidence_status": "unvalidated-hypothesis",
       "related_work": [
         "strategy/opportunities.json (id batch-image-export)",
-        "strategy/opportunities.json (id video-transcode-proxy)",
-        "Apps/CutFast/PRODUCT.md"
+        "strategy/opportunities.json (id video-transcode-proxy)"
       ],
       "next_test": "Test repeated delivery jobs against current desktop tools; compare time, output constraints, quality and recovery.",
       "stop_condition": "Do not build another general converter unless users show a repeated workflow incumbents handle poorly.",
@@ -308,7 +301,7 @@
       "job_to_be_done": "Capture an explicitly selected local webhook, replay payloads and generate mock responses in a versionable collection.",
       "offline_value": "Fixtures remain local and can be committed as ordinary files; replay works offline.",
       "price_hypothesis": "$49–$99/year",
-      "disposition": "existing-work-extension",
+      "disposition": "new-candidate",
       "evidence_status": "unvalidated-hypothesis",
       "related_work": [
         "Windows Foundry: docs/products/competitive-specs.json (spec 16, dev-proxy)"
