@@ -71,8 +71,15 @@ enum ScribeDrafting {
         format == "SOAP" ? ["Subjective", "Objective", "Assessment", "Plan"] : ["Data", "Assessment", "Plan"]
     }
 
+    static let placeholder = "[Clinician to complete from transcript]"
+
     static func manualTemplate(sections: [String]) -> String {
-        sections.map { "\($0):\n[Clinician to complete from transcript]" }.joined(separator: "\n\n")
+        sections.map { "\($0):\n\(placeholder)" }.joined(separator: "\n\n")
+    }
+
+    /// Non-overlapping count of template placeholders still left in a note.
+    static func unfilledPlaceholderCount(in note: String) -> Int {
+        note.components(separatedBy: placeholder).count - 1
     }
 
     /// Returns the on-device model's draft, or nil when the model is unavailable on this Mac.
@@ -96,6 +103,7 @@ struct ScribeDependencies {
     var makeSpeechEngine: @MainActor () -> any ScribeSpeechEngine
     var localDraft: @MainActor @Sendable (ScribeDraftRequest) async throws -> String?
     var transcriptionTimeout: Duration
+    var now: @MainActor () -> Date
 
     static var system: ScribeDependencies {
         ScribeDependencies(
@@ -121,7 +129,8 @@ struct ScribeDependencies {
             },
             makeSpeechEngine: { SystemScribeSpeechEngine() },
             localDraft: { try await ScribeDrafting.systemDraft($0) },
-            transcriptionTimeout: .seconds(180)
+            transcriptionTimeout: .seconds(180),
+            now: { Date() }
         )
     }
 }

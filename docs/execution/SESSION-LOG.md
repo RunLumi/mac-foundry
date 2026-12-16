@@ -1417,3 +1417,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Local branch `feat/mac-improve-WorkspaceFlow-20261216` from `origin/main` `cbf3a3f`; last app without an improve pass.
 - Shipped: Layout menu (⇧⌘P/⇧⌘C/⇧⌘R/⌘O/⌘S/⇧⌘⌫) with shared tested state; 25-key nine-language host UI catalog; presentation tests; ten-locale direct-distribution listing drafts.
 - Results: 10/10 XCTest passed via direct XCTest-host invocation because screen locked; coverage 257/550 app lines (46.7%); Release build succeeded; nine lproj/25 catalog keys compiled. UI audits/walkthrough not run (CGSSessionScreenIsLocked = true). Run log: `docs/mac-improve-runs/20261216-0240-WorkspaceFlow.md`.
+
+## 2026-12-16 07:42 +07 — mac-improve PrivateScribe
+- Branch `feat/mac-improve-PrivateScribe-20261216-0742` from `origin/main` `c1f420b`. PrivateScribe was the only store app without an improve pass; 0.1.0 (3) is in review, and its submission is queued for founder approval (high-consequence app).
+- Shipped: a Session menu with gated, tested dispatch (⇧⌘R/⌘O/⌘T/⌘./⇧⌘D/⌘E/⇧⌘⌫); a review path strip with the next step (status shown with text, not colour alone); a recording elapsed-time indicator; an unfilled-template export guard; a 53-key nine-language catalog; nine-locale listing drafts (not native-reviewed).
+- Results: 94/94 unit tests passed; app coverage 91.65% (baseline 88.40%); Release build succeeded; shared swift test passed. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261216-0742-PrivateScribe.md`.
