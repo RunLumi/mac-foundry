@@ -59,9 +59,14 @@ struct FontCaseView: View {
             FilterBar(filter: $filter)
             if model.faces.isEmpty {
                 ContentUnavailableView {
-                    Label(String(localized: "The case is empty"), systemImage: "square.grid.3x3")
+                    Label {
+                        Text(String(localized: "The case is empty")).foregroundStyle(.primary)
+                    } icon: {
+                        Image(systemName: "square.grid.3x3")
+                    }
                 } description: {
                     Text(String(localized: "Add a folder of fonts. Typecase reads them where they are and never changes the files."))
+                        .foregroundStyle(.foundrySecondary)
                 } actions: {
                     Button("Add Fonts or Folders…") { model.importRequested = true }.buttonStyle(.borderedProminent)
                 }
