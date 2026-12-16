@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "runlumi-mac-apps",
+  "compatibility_date": "2026-11-08",
+  "workers_dev": false,
+  // Static assets only. The Worker claims /mac-apps paths; the more specific
+  // routes take precedence over the root site's runlumi.app/* route.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "routes": [
+    { "pattern": "runlumi.app/mac-apps", "zone_name": "runlumi.app" },
+    { "pattern": "runlumi.app/mac-apps/*", "zone_name": "runlumi.app" },
+  ],
+}
