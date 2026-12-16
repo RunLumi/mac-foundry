@@ -45,6 +45,43 @@ final class AccessibilityLabelTests: XCTestCase {
         XCTAssertEqual(row, "Bluebird, 0:00 hours unbilled, about $0.00, 1 entry already billed")
     }
 
+    func testTotalsSummaryPlainHasNoDiscountOrTax() {
+        let summary = LedgerAccessibility.totalsSummary(subtotal: "$1,000.00", discount: nil, taxTitle: nil,
+                                                        tax: nil, total: "$1,000.00")
+        XCTAssertTrue(summary.contains("Subtotal $1,000.00"), summary)
+        XCTAssertTrue(summary.contains("total due $1,000.00"), summary)
+        XCTAssertFalse(summary.lowercased().contains("discount"), summary)
+        XCTAssertFalse(summary.contains("VAT"), summary)
+    }
+
+    func testTotalsSummaryWithDiscountOnly() {
+        let summary = LedgerAccessibility.totalsSummary(subtotal: "$1,000.00", discount: "$100.00", taxTitle: nil,
+                                                        tax: nil, total: "$900.00")
+        XCTAssertTrue(summary.contains("discount $100.00"), summary)
+        XCTAssertTrue(summary.contains("total due $900.00"), summary)
+        XCTAssertFalse(summary.contains("VAT"), summary)
+    }
+
+    func testTotalsSummaryWithTaxOnly() {
+        let summary = LedgerAccessibility.totalsSummary(subtotal: "$1,000.00", discount: nil, taxTitle: "VAT 20%",
+                                                        tax: "$200.00", total: "$1,200.00")
+        XCTAssertTrue(summary.contains("VAT 20% $200.00"), summary)
+        XCTAssertTrue(summary.contains("total due $1,200.00"), summary)
+        XCTAssertFalse(summary.lowercased().contains("discount"), summary)
+    }
+
+    func testTotalsSummaryWithDiscountAndTax() {
+        let summary = LedgerAccessibility.totalsSummary(subtotal: "$1,000.00", discount: "$100.00",
+                                                        taxTitle: "VAT 20%", tax: "$180.00", total: "$1,080.00")
+        XCTAssertEqual(summary, "Subtotal $1,000.00, discount $100.00, VAT 20% $180.00, total due $1,080.00")
+    }
+
+    func testTotalsSummaryIgnoresTaxTitleWithoutTaxAmount() {
+        let summary = LedgerAccessibility.totalsSummary(subtotal: "$10.00", discount: nil, taxTitle: "VAT",
+                                                        tax: nil, total: "$10.00")
+        XCTAssertFalse(summary.contains("VAT"), summary)
+    }
+
     func testShouldAnnounceOnlyNewNonEmptyMessages() {
         XCTAssertTrue(LedgerAccessibility.shouldAnnounce(old: nil, new: "Imported 3 entries"))
         XCTAssertFalse(LedgerAccessibility.shouldAnnounce(old: "Imported 3 entries", new: "Imported 3 entries"))

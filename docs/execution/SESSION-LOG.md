@@ -1432,3 +1432,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Branch `feat/mac-improve-ArchiveFlow-20261216-1638` from `origin/main` `2ce76cb`. Every store app has had a pass; ArchiveFlow's (2026-12-13) was the oldest. 0.1.0 (2) is in review, so improvements are merged only.
 - Shipped: Quick Look (Space/⌘Y) and Show in Finder (⌥⌘R) on list rows; suggested Save name; read-back of the saved ZIP (bytes compared, CRCs checked); Create help/VoiceOver hint and announced notices; six more languages (62-key catalog in 15 languages) and 16-locale listing drafts (not native-reviewed).
 - Results: 122/122 app unit tests; app coverage 86.18% (baseline 84.08%); Release build succeeded; root swift test 111 + 220 passed. UI automation not run (Mac in use). Run log: `docs/mac-improve-runs/20261216-1638-ArchiveFlow.md`.
+
+## 2026-12-16 22:38 +07 — mac-improve Billable
+- Branch `feat/mac-improve-Billable-20261216-2238` from `origin/main` `7caa22f`. Billable's pass (2026-12-13) was the oldest; 1.0 (2) is in review, so improvements are merged only.
+- Shipped: journal search with Find Entries (⌘F); Undo/Redo for include/exclude; Show in Finder / Open PDF for the saved invoice (⌥⌘R); Increase Contrast ledger colours, VoiceOver headings and spoken totals; six more languages (201-key catalog in 15 languages) and 16-locale listing drafts (not native-reviewed).
+- Results: 196/196 app unit tests (was 145); app coverage 94.63% (base 94.61%); Release build succeeded; root swift test exit 0. UI automation not run (Mac in use). Run log: `docs/mac-improve-runs/20261216-2238-Billable.md`.
