@@ -72,7 +72,7 @@ struct TranscriptDesk: View {
                                     VStack(alignment: .leading) {
                                         Text(item.label + (models.current?.id == item.id ? " ✓" : ""))
                                         Text("\(item.mb) MB · " + (item.bundled ? "Built in" : SpeechModelFiles.available(item) ? "Installed" : "Download"))
-                                            .font(.caption).foregroundStyle(.secondary)
+                                            .font(.caption).foregroundStyle(.foundrySecondary)
                                     }
                                     Spacer()
                                     if SpeechModelFiles.available(item) {
@@ -93,7 +93,7 @@ struct TranscriptDesk: View {
                             Button("Cancel", role: .cancel) { confirmModel = nil }
                         } message: { Text("Audio is never uploaded. You can remove downloaded models later.") }
                     }
-                Text(models.downloading ? "Downloading…" : "No cloud inference").foregroundStyle(.secondary).font(.caption)
+                Text(models.downloading ? "Downloading…" : "No cloud inference").foregroundStyle(.foundrySecondary).font(.caption)
             }
             HStack {
                 Toggle("I have permission to process this recording.", isOn: $session.consent).disabled(!model.canClear)

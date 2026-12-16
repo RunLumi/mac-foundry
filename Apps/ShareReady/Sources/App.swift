@@ -91,6 +91,7 @@ private struct ShareReadyWorkspace: View {
                         .accessibilityHidden(true)
                     Text(message)
                         .font(.callout)
+                        .foregroundStyle(.primary)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 8)
                     Button("Dismiss") { interruptedPreviewCount = 0 }
@@ -99,7 +100,7 @@ private struct ShareReadyWorkspace: View {
                 }
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
-                .background(.quaternary)
+                .background(Color(nsColor: .controlBackgroundColor))
                 .accessibilityElement(children: .contain)
             }
             TabView(selection: $selectedTab) {
