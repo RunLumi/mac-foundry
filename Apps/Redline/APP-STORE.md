@@ -59,7 +59,7 @@ No sign-in, no network. Create two short text files (for example "The fee is 10.
 
 ## Localized listings (draft, not native-reviewed)
 
-Drafted for the 1.0.2 build. Not pushed to App Store Connect. Translations are machine-drafted and must be checked by a native speaker before upload. Limits: name and subtitle 30 characters, promotional text 170 characters, keywords 100 UTF-8 bytes. "PDF", "RTF", "SHA-256", "⌘" and file extensions stay untranslated, and every language keeps the not-legal-advice disclaimer.
+Pushed to App Store Connect with 1.0.2 (4) on 2026-12-16. Translations are machine-drafted and not yet checked by a native speaker. Limits: name and subtitle 30 characters, promotional text 170 characters, keywords 100 UTF-8 bytes. "PDF", "RTF", "SHA-256", "⌘" and file extensions stay untranslated, and every language keeps the not-legal-advice disclaimer.
 
 ### de-DE
 
