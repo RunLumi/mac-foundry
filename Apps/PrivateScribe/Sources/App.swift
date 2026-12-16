@@ -4,7 +4,24 @@ import FoundryUI
 
 @main struct PrivateScribeApp: App {
     @State private var session = ScribeSession()
-    var body: some Scene { WindowGroup { ScribeWorkspace(model: session).frame(minWidth: 850, minHeight: 540).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "note.text", red: 0.243, green: 0.49, blue: 0.408)) } }
+    @State private var router = ScribeCommandRouter()
+    var body: some Scene {
+        WindowGroup {
+            ScribeWorkspace(model: session, router: router).frame(minWidth: 850, minHeight: 540).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "note.text", red: 0.243, green: 0.49, blue: 0.408))
+        }
+        .commands {
+            CommandMenu("Session") {
+                ForEach(Array(ScribeCommand.menuGroups.enumerated()), id: \.offset) { index, group in
+                    if index > 0 { Divider() }
+                    ForEach(group, id: \.self) { command in
+                        Button(command.menuTitle(recording: session.recording)) { Task { await session.perform(command, router: router) } }
+                            .keyboardShortcut(command.shortcut)
+                            .disabled(!session.isEnabled(command))
+                    }
+                }
+            }
+        }
+    }
 }
 
 @MainActor @Observable final class ScribeSession {
@@ -13,6 +30,7 @@ import FoundryUI
     var note = ""
     var error: String?
     var recording = false
+    private(set) var recordingStartedAt: Date?
     var transcribing = false
     var drafting = false
     var format = "SOAP"
@@ -111,12 +129,13 @@ import FoundryUI
             let device = try dependencies.makeRecorder(file)
             guard device.record() else { throw CocoaError(.fileWriteUnknown) }
             recorder = device; recordingURL = file; recording = true
+            recordingStartedAt = dependencies.now()
             status = "Recording microphone locally."
         } catch { try? FileManager.default.removeItem(at: file); self.error = error.localizedDescription }
     }
     func stopRecording() {
         guard recording else { return }
-        recorder?.stop(); recorder = nil; recording = false
+        recorder?.stop(); recorder = nil; recording = false; recordingStartedAt = nil
         status = "Recording stopped. Transcribe or delete the local audio."
     }
     func transcribeRecording() {
@@ -227,9 +246,14 @@ extension ScribeSession {
     var canDeleteRecording: Bool { !busy && hasRecording }
     var canConfirmTranscript: Bool { !busy && !transcript.isEmpty }
     var canDraft: Bool { consent && transcriptChecked && !busy && !transcript.isEmpty }
-    var canConfirmReview: Bool { !busy && !note.isEmpty }
+    var unfilledPlaceholders: Int { ScribeDrafting.unfilledPlaceholderCount(in: note) }
+    var canConfirmReview: Bool { !busy && !note.isEmpty && unfilledPlaceholders == 0 }
     var canChooseDeleteAfterExport: Bool { hasRecording && !busy }
-    var canExport: Bool { !busy && consent && transcriptChecked && reviewed && !note.isEmpty }
+    var canExport: Bool { !busy && consent && transcriptChecked && reviewed && !note.isEmpty && unfilledPlaceholders == 0 }
+    var reviewProgress: ScribeReviewProgress {
+        .make(consent: consent, hasTranscript: !transcript.isEmpty, transcriptChecked: transcriptChecked,
+              hasNote: !note.isEmpty, unfilledPlaceholders: unfilledPlaceholders, reviewed: reviewed, busy: busy)
+    }
 
     /// Editing the transcript invalidates the accuracy check, the review and the draft built from it.
     func transcriptDidChange() { transcriptChecked = false; reviewed = false; note = "" }
@@ -258,6 +282,7 @@ extension ScribeSession {
 
 struct ScribeWorkspace: View {
     @Bindable var model: ScribeSession
+    let router: ScribeCommandRouter
     @State private var importing = false
     @State private var exporting = false
     @State private var document: ExportDocument?
@@ -265,8 +290,8 @@ struct ScribeWorkspace: View {
     @State private var shouldDeleteRecording = false
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            WorkspaceTitle("Private Scribe", subtitle: "Listening desk · local recognition")
-            ProductNotice("English local recognition only. Obtain informed consent. Drafts are not medical advice or final records.")
+            WorkspaceTitle(String(localized: "Private Scribe"), subtitle: String(localized: "Listening desk · local recognition"))
+            ProductNotice(String(localized: "English local recognition only. Obtain informed consent. Drafts are not medical advice or final records."))
             Toggle("I have permission from all participants to record or process this audio.", isOn: $model.consent)
                 .disabled(model.busy)
             Text("App-created audio stays in local app storage until deleted. Closing the window keeps this session. After quitting, a pending recording can be recovered; transcript and draft text are not saved. Imported audio is never deleted.")
@@ -274,6 +299,17 @@ struct ScribeWorkspace: View {
             HStack {
                 if model.recording { Button("Stop recording", systemImage: "stop.circle.fill") { model.stopRecording() } }
                 else { Button("Record microphone", systemImage: "mic") { Task { await model.beginRecording() } }.disabled(!model.canStartRecording) }
+                if model.recording, let start = model.recordingStartedAt {
+                    TimelineView(.periodic(from: .now, by: 1)) { context in
+                        let elapsed = ScribeElapsed.label(context.date.timeIntervalSince(start))
+                        HStack {
+                            Image(systemName: "record.circle").foregroundStyle(.red)
+                            Text("Recording \(elapsed)").monospacedDigit()
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("Recording, elapsed \(elapsed)")
+                    }
+                }
                 Button("Import audio", systemImage: "folder") { importing = true }.disabled(!model.canImportAudio)
                 Button("Transcribe recording") { model.transcribeRecording() }.disabled(!model.canTranscribeRecording)
                 if model.transcribing { Button("Cancel") { model.cancelTranscription() } }
@@ -282,6 +318,7 @@ struct ScribeWorkspace: View {
                 Button("Delete local recording") { model.removeRecording() }.disabled(!model.canDeleteRecording)
             }
             Text(model.status).font(.callout).foregroundStyle(.foundrySecondary)
+            ScribeReviewStrip(progress: model.reviewProgress)
             HSplitView {
                 VStack(alignment: .leading) {
                     Text("Transcript").font(.headline)
@@ -308,13 +345,15 @@ struct ScribeWorkspace: View {
                 Spacer()
                 Toggle("Delete app recording after export", isOn: $model.deleteAfterExport)
                     .disabled(!model.canChooseDeleteAfterExport || exporting)
-                Button("Export reviewed note", systemImage: "square.and.arrow.up") {
-                    guard let export = model.prepareExport() else { return }
-                    shouldDeleteRecording = export.deleteRecordingAfterExport
-                    document = ExportDocument(data: export.data); exporting = true
-                }.buttonStyle(.borderedProminent).disabled(!model.canExport)
+                Button("Export reviewed note", systemImage: "square.and.arrow.up") { startExport() }
+                    .buttonStyle(.borderedProminent).disabled(!model.canExport)
             }
         }.foundryWorkspace()
+        .onAppear {
+            router.requestImport = { importing = true }
+            router.requestExport = { startExport() }
+            router.requestClear = { clearConfirmation = true }
+        }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.audio]) { result in
             model.importFinished(result)
         }
@@ -330,5 +369,37 @@ struct ScribeWorkspace: View {
             Button("Cancel", role: .cancel) {}
         } message: { Text("This cannot be undone. Imported source audio is never deleted.") }
         .onDisappear { model.windowDidDisappear() }
+    }
+
+    private func startExport() {
+        guard let export = model.prepareExport() else { return }
+        shouldDeleteRecording = export.deleteRecordingAfterExport
+        document = ExportDocument(data: export.data); exporting = true
+    }
+}
+
+/// The review path as a strip of steps plus the single next action. One accessibility element.
+private struct ScribeReviewStrip: View {
+    let progress: ScribeReviewProgress
+    var body: some View {
+        HStack(spacing: 8) {
+            ForEach(Array(progress.steps.enumerated()), id: \.offset) { index, step in
+                if index > 0 {
+                    Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.tertiary).accessibilityHidden(true)
+                }
+                Label {
+                    Text(step.title)
+                } icon: {
+                    Image(systemName: step.done ? "checkmark.circle.fill" : "circle")
+                        .foregroundStyle(step.done ? Color.accentColor : Color.secondary)
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
+            Spacer()
+            Text(progress.nextStep).font(.caption).foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(progress.accessibilitySummary)
     }
 }
