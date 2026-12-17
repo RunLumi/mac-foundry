@@ -4,6 +4,8 @@ import SwiftUI
 /// One accessibility element: the label names the control, the value reads the interval.
 struct RangeTrack: View {
     let range: TrimRange
+    /// Called with +1 or -1 when VoiceOver adjusts the track. Nil leaves the track read-only.
+    var adjust: ((Double) -> Void)? = nil
 
     private static let trackHeight: CGFloat = 10
     private static let bracketWidth: CGFloat = 6
@@ -43,6 +45,14 @@ struct RangeTrack: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Trim range")
         .accessibilityValue(Self.spokenValue(range))
+        .accessibilityHint(adjust == nil ? Text(verbatim: "") : Text("Adjust to move the end by one second."))
+        .accessibilityAdjustableAction { direction in
+            switch direction {
+            case .increment: adjust?(1)
+            case .decrement: adjust?(-1)
+            @unknown default: break
+            }
+        }
     }
 
     @ViewBuilder

@@ -7,6 +7,10 @@ import UniformTypeIdentifiers
 /// One trim workspace: the source video, its range, the format, the preview and both jobs.
 /// The window, the Trim menu and the drop target all act through this model.
 @MainActor @Observable final class TrimSession {
+    /// Step sizes for the Trim menu's nudge commands, in seconds.
+    static let coarseNudge = 1.0
+    static let fineNudge = 0.1
+
     private(set) var inspection = UtilityJob<MediaInfo>()
     private(set) var export = UtilityJob<TrimResult>()
     var source: URL?
@@ -16,6 +20,8 @@ import UniformTypeIdentifiers
     var player: AVPlayer?
     var dropError: String?
     private var previewScope: URL?
+    /// The boundary observer that stops range playback, with the player that registered it.
+    @ObservationIgnored private var rangeStopObserver: (player: AVPlayer, token: Any)?
 
     var hasVideo: Bool { inspection.result != nil && source != nil }
     var busy: Bool { inspection.busy || export.busy }
@@ -57,12 +63,14 @@ import UniformTypeIdentifiers
 
     func markStartAtPlayhead() {
         guard canEditRange, let player, let current = range else { return }
+        stopRangePlayback()
         range = current.marking(start: player.currentTime().seconds)
         resetExportIfIdle()
     }
 
     func markEndAtPlayhead() {
         guard canEditRange, let player, let current = range else { return }
+        stopRangePlayback()
         range = current.marking(end: player.currentTime().seconds)
         resetExportIfIdle()
     }
@@ -70,8 +78,23 @@ import UniformTypeIdentifiers
     func goToStart() { seek(to: range?.start) }
     func goToEnd() { seek(to: range?.end) }
 
+    func nudgeStart(by step: Double) {
+        guard canEditRange, let current = range else { return }
+        stopRangePlayback()
+        range = current.nudging(start: step)
+        resetExportIfIdle()
+    }
+
+    func nudgeEnd(by step: Double) {
+        guard canEditRange, let current = range else { return }
+        stopRangePlayback()
+        range = current.nudging(end: step)
+        resetExportIfIdle()
+    }
+
     func resetRange() {
         guard canEditRange, let duration = range?.duration else { return }
+        stopRangePlayback()
         range = .whole(duration: duration)
         resetExportIfIdle()
     }
@@ -79,14 +102,33 @@ import UniformTypeIdentifiers
     /// Raw typed or dragged values: no swap, so the user can type the end before the start.
     func setStart(_ value: Double) {
         guard let current = range, value.isFinite else { return }
+        stopRangePlayback()
         range = TrimRange(start: min(max(value, 0), current.duration), end: current.end, duration: current.duration)
         resetExportIfIdle()
     }
 
     func setEnd(_ value: Double) {
         guard let current = range, value.isFinite else { return }
+        stopRangePlayback()
         range = TrimRange(start: current.start, end: min(max(value, 0), current.duration), duration: current.duration)
         resetExportIfIdle()
+    }
+
+    /// Plays the selected range from its start and pauses at its end.
+    func playRange() {
+        guard canEditRange, let player, let window = range?.playbackWindow else { return }
+        stopRangePlayback()
+        let stopTime = CMTime(seconds: window.upperBound, preferredTimescale: 600)
+        let token = player.addBoundaryTimeObserver(forTimes: [NSValue(time: stopTime)], queue: .main) { [weak self] in
+            MainActor.assumeIsolated { self?.finishRangePlayback() }
+        }
+        rangeStopObserver = (player, token)
+        player.seek(
+            to: CMTime(seconds: window.lowerBound, preferredTimescale: 600),
+            toleranceBefore: .zero,
+            toleranceAfter: .zero
+        )
+        player.play()
     }
 
     func resetExportIfIdle() {
@@ -115,6 +157,19 @@ import UniformTypeIdentifiers
         player.seek(to: CMTime(seconds: min(max(target, 0), duration), preferredTimescale: 600))
     }
 
+    /// Called when playback reaches the end of the range: pause and drop the boundary observer.
+    private func finishRangePlayback() {
+        rangeStopObserver?.player.pause()
+        stopRangePlayback()
+    }
+
+    /// Removes the range-end observer from the player that registered it. Does not pause playback.
+    private func stopRangePlayback() {
+        guard let observer = rangeStopObserver else { return }
+        observer.player.removeTimeObserver(observer.token)
+        rangeStopObserver = nil
+    }
+
     private func openPreview(_ url: URL) {
         closePreview()
         if url.startAccessingSecurityScopedResource() { previewScope = url }
@@ -122,6 +177,7 @@ import UniformTypeIdentifiers
     }
 
     private func closePreview() {
+        stopRangePlayback()
         player?.pause()
         player = nil
         previewScope?.stopAccessingSecurityScopedResource()

@@ -3,7 +3,7 @@ import XCTest
 
 /// Checks that the built app ships every language and that every compiled language table is complete.
 final class LocalizationTests: XCTestCase {
-    private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi"]
+    private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi", "zh-Hant", "nl", "pl", "tr", "sv", "id"]
     private let sampleKeys = [
         "Trim",
         "Trim range",
@@ -15,7 +15,7 @@ final class LocalizationTests: XCTestCase {
     /// A class from the app module, so this resolves to CutFast.app even when the tests run hosted.
     private var appBundle: Bundle { Bundle(for: TrimSession.self) }
 
-    func testCatalogCoversAllNineLanguages() {
+    func testCatalogCoversAllLanguages() {
         let shipped = Set(appBundle.localizations.map { $0.lowercased() })
         for language in languages {
             XCTAssertTrue(

@@ -51,6 +51,11 @@ enum VideoTrim {
         let info = try await inspect(url)
         guard start.isFinite, end.isFinite, start >= 0, end > start, end <= info.duration,
               end - start >= 0.1 else { throw UtilityError.invalid(String(localized: "Choose an interval of at least 0.1 seconds within the video.")) }
+        let required = ExportSpace.estimateBytes(sourceBytes: info.bytes, duration: info.duration, length: end - start)
+        let available = (try? FileManager.default.temporaryDirectory.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?.volumeAvailableCapacityForImportantUsage
+        if case .failure(let error) = ExportSpace.check(required: required, available: available) {
+            throw UtilityError.invalid(error.message)
+        }
         let asset = AVURLAsset(url: url)
         let sourceAudioTracks = try await asset.loadTracks(withMediaType: .audio)
         guard let exporter = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetPassthrough),
@@ -105,69 +110,80 @@ struct TrimDesk: View {
                 Button("Open video", systemImage: "film") { session.chooseAndOpen() }
                     .disabled(session.busy)
             }
-            if let dropError = session.dropError {
-                Label {
-                    Text(dropError).foregroundStyle(.primary).textSelection(.enabled)
-                } icon: {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                }
-            }
-            ProductNotice(String(localized: "Passthrough MOV or compatible MP4. No re-encoding fallback. Keyframes and container behavior may change the exact interval; check the exported clip before relying on it."))
-            if let info = session.inspection.result, let source = session.source, let range = session.range {
-                Text(source.lastPathComponent).font(.headline).textSelection(.enabled)
-                Text("\(info.duration, format: .number.precision(.fractionLength(2))) seconds · \(Timecode.string(info.duration))").foregroundStyle(.foundrySecondary)
-                if let player = session.player {
-                    VideoPlayer(player: player).frame(minHeight: 140, idealHeight: 230, maxHeight: 290)
-                        .accessibilityLabel("Source video preview")
-                    HStack {
-                        Button("Mark start at playhead") { session.markStartAtPlayhead() }
-                        Button("Mark end at playhead") { session.markEndAtPlayhead() }
-                        Button("Go to start") { session.goToStart() }
-                        Button("Go to end") { session.goToEnd() }
-                    }.disabled(session.export.busy)
-                }
-                RangeTrack(range: range)
-                GroupBox("Trim range") {
-                    VStack(alignment: .leading, spacing: 12) {
-                        HStack {
-                            Text("Start")
-                            Slider(value: startBinding, in: 0...info.duration).accessibilityLabel("Start time")
-                            TextField("Start seconds", value: startBinding, format: TimecodeFormat()).frame(width: 110)
-                        }
-                        HStack {
-                            Text("End")
-                            Slider(value: endBinding, in: 0...info.duration).accessibilityLabel("End time")
-                            TextField("End seconds", value: endBinding, format: TimecodeFormat()).frame(width: 110)
-                        }
-                        Text("Requested length: \(range.length, format: .number.precision(.fractionLength(2))) s (\(Timecode.string(range.length)))").monospacedDigit()
-                    }.padding(8).disabled(session.export.busy)
-                }
-                HStack {
-                    Picker("Container", selection: Bindable(session).format) {
-                        ForEach(TrimFormat.allCases) { item in Text(item.rawValue).tag(item) }
-                    }.fixedSize().disabled(session.export.busy)
-                    Button("Export new clip…") { session.exportNewClip() }
-                        .buttonStyle(.borderedProminent).disabled(!session.canExportClip)
-                    Spacer()
-                }
-                if let result = session.export.result {
-                    Text("Saved \(result.destination.lastPathComponent). Readback duration: \(result.duration, format: .number.precision(.fractionLength(2))) s; requested: \(result.requested, format: .number.precision(.fractionLength(2))) s.")
-                        .textSelection(.enabled)
-                    let assessment = TrimReadback.assess(requested: result.requested, actual: result.duration)
-                    Label {
-                        Text(TrimReadback.summary(requested: result.requested, actual: result.duration))
-                            .foregroundStyle(.primary).textSelection(.enabled)
-                    } icon: {
-                        if assessment == .close {
-                            Image(systemName: "checkmark.circle").foregroundStyle(.secondary)
-                        } else {
-                            Image(systemName: "info.circle").foregroundStyle(.orange)
+            // Scrolls so the minimum window still reaches the result. The title and status line stay pinned.
+            ScrollView(.vertical) {
+                VStack(alignment: .leading, spacing: 16) {
+                    if let dropError = session.dropError {
+                        Label {
+                            Text(dropError).foregroundStyle(.primary).textSelection(.enabled)
+                        } icon: {
+                            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
                         }
                     }
-                    Button("Reveal exported video") { UtilityPicker.reveal(result.destination) }
+                    ProductNotice(String(localized: "Passthrough MOV or compatible MP4. No re-encoding fallback. Keyframes and container behavior may change the exact interval; check the exported clip before relying on it."))
+                    if let info = session.inspection.result, let source = session.source, let range = session.range {
+                        Text(source.lastPathComponent).font(.headline).textSelection(.enabled)
+                        Text("\(info.duration, format: .number.precision(.fractionLength(2))) seconds · \(Timecode.string(info.duration))").foregroundStyle(.foundrySecondary)
+                        if let player = session.player {
+                            VideoPlayer(player: player).frame(height: 230)
+                                .accessibilityLabel("Source video preview")
+                            HStack {
+                                Button("Mark start at playhead") { session.markStartAtPlayhead() }
+                                Button("Mark end at playhead") { session.markEndAtPlayhead() }
+                                Button("Go to start") { session.goToStart() }
+                                Button("Go to end") { session.goToEnd() }
+                                Button("Play range", systemImage: "play") { session.playRange() }
+                                    .disabled(!session.canExportClip)
+                                    .help("Play from the start bracket and pause at the end bracket (⌘↩)")
+                            }.disabled(session.export.busy)
+                        }
+                        RangeTrack(range: range, adjust: { session.nudgeEnd(by: $0) })
+                        GroupBox("Trim range") {
+                            VStack(alignment: .leading, spacing: 12) {
+                                HStack {
+                                    Text("Start")
+                                    Slider(value: startBinding, in: 0...info.duration).accessibilityLabel("Start time")
+                                    TextField("Start seconds", value: startBinding, format: TimecodeFormat()).frame(width: 110)
+                                }
+                                HStack {
+                                    Text("End")
+                                    Slider(value: endBinding, in: 0...info.duration).accessibilityLabel("End time")
+                                    TextField("End seconds", value: endBinding, format: TimecodeFormat()).frame(width: 110)
+                                }
+                                Text("Requested length: \(range.length, format: .number.precision(.fractionLength(2))) s (\(Timecode.string(range.length)))").monospacedDigit()
+                            }.padding(8).disabled(session.export.busy)
+                        }
+                        HStack {
+                            Picker("Container", selection: Bindable(session).format) {
+                                ForEach(TrimFormat.allCases) { item in Text(item.rawValue).tag(item) }
+                            }.fixedSize().disabled(session.export.busy)
+                            Button("Export new clip…") { session.exportNewClip() }
+                                .buttonStyle(.borderedProminent).disabled(!session.canExportClip)
+                            Spacer()
+                        }
+                        if let result = session.export.result {
+                            Text("Saved \(result.destination.lastPathComponent). Readback duration: \(result.duration, format: .number.precision(.fractionLength(2))) s; requested: \(result.requested, format: .number.precision(.fractionLength(2))) s.")
+                                .textSelection(.enabled)
+                            let assessment = TrimReadback.assess(requested: result.requested, actual: result.duration)
+                            Label {
+                                Text(TrimReadback.summary(requested: result.requested, actual: result.duration))
+                                    .foregroundStyle(.primary).textSelection(.enabled)
+                            } icon: {
+                                if assessment == .close {
+                                    Image(systemName: "checkmark.circle").foregroundStyle(.secondary)
+                                } else {
+                                    Image(systemName: "info.circle").foregroundStyle(.orange)
+                                }
+                            }
+                            Button("Reveal exported video") { UtilityPicker.reveal(result.destination) }
+                        }
+                    } else {
+                        WorkspaceEmptyState(String(localized: "Choose a local video"), systemImage: "film", detail: String(localized: "Drop a video here or choose Open video. Set start and end times; save a separate clip."))
+                            .frame(maxWidth: .infinity, minHeight: 300)
+                    }
                 }
-                Spacer()
-            } else { WorkspaceEmptyState(String(localized: "Choose a local video"), systemImage: "film", detail: String(localized: "Drop a video here or choose Open video. Set start and end times; save a separate clip.")) }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
             // One status line: the export's once it has started, otherwise the video inspection's.
             if session.export.hasActivity { UtilityJobStatus(session.export) } else { UtilityJobStatus(session.inspection) }
         }

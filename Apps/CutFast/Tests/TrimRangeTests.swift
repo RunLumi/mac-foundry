@@ -76,4 +76,81 @@ final class TrimRangeTests: XCTestCase {
         XCTAssertFalse(TrimRange(start: 1, end: .nan, duration: 10).canExport)
         XCTAssertFalse(TrimRange(start: 6, end: 2, duration: 10).canExport, "an end before the start is refused")
     }
+
+    func testNudgingStartInsideMovesStart() {
+        let range = TrimRange(start: 2, end: 6, duration: 10).nudging(start: 1)
+        XCTAssertEqual(range.start, 3, accuracy: 1e-9)
+        XCTAssertEqual(range.end, 6)
+    }
+
+    func testNudgingStartBelowZeroClampsToZero() {
+        let range = TrimRange(start: 0.5, end: 6, duration: 10).nudging(start: -1)
+        XCTAssertEqual(range.start, 0)
+        XCTAssertEqual(range.end, 6)
+    }
+
+    func testNudgingStartAgainstEndStopsAtMinimumLength() {
+        let range = TrimRange(start: 2, end: 5, duration: 10).nudging(start: 10)
+        XCTAssertEqual(range.start, 4.9, accuracy: 1e-9, "the start stops one minimum length before the end")
+        XCTAssertEqual(range.end, 5)
+    }
+
+    func testNudgingEndInsideMovesEnd() {
+        let range = TrimRange(start: 2, end: 6, duration: 10).nudging(end: -1)
+        XCTAssertEqual(range.start, 2)
+        XCTAssertEqual(range.end, 5, accuracy: 1e-9)
+    }
+
+    func testNudgingEndPastDurationClampsToDuration() {
+        let range = TrimRange(start: 2, end: 9.5, duration: 10).nudging(end: 3)
+        XCTAssertEqual(range.start, 2)
+        XCTAssertEqual(range.end, 10)
+    }
+
+    func testNudgingEndAgainstStartStopsAtMinimumLength() {
+        let range = TrimRange(start: 2, end: 6, duration: 10).nudging(end: -10)
+        XCTAssertEqual(range.start, 2)
+        XCTAssertEqual(range.end, 2.1, accuracy: 1e-9, "the end stops one minimum length after the start")
+    }
+
+    func testNonFiniteNudgeReturnsSelf() {
+        let range = TrimRange(start: 2, end: 6, duration: 10)
+        XCTAssertEqual(range.nudging(start: .nan), range)
+        XCTAssertEqual(range.nudging(start: .infinity), range)
+        XCTAssertEqual(range.nudging(end: -.infinity), range)
+        XCTAssertEqual(range.nudging(end: .nan), range)
+    }
+
+    func testNudgingNarrowRangeNeverSwapsOrLeavesVideo() {
+        let narrow = TrimRange(start: 2, end: 2.05, duration: 10)
+        let movedStart = narrow.nudging(start: 5)
+        XCTAssertLessThanOrEqual(movedStart.start, movedStart.end)
+        XCTAssertTrue((0...10).contains(movedStart.start))
+        XCTAssertTrue((0...10).contains(movedStart.end))
+
+        let movedEnd = narrow.nudging(end: -5)
+        XCTAssertLessThanOrEqual(movedEnd.start, movedEnd.end)
+        XCTAssertEqual(movedEnd.end, 2.1, accuracy: 1e-9, "a narrow end is pushed out to the minimum length")
+        XCTAssertTrue((0...10).contains(movedEnd.end))
+    }
+
+    func testNudgingZeroLengthRangeAtDurationStaysInside() {
+        let atDuration = TrimRange(start: 10, end: 10, duration: 10)
+        let movedStart = atDuration.nudging(start: 1)
+        XCTAssertLessThanOrEqual(movedStart.start, movedStart.end)
+        XCTAssertTrue((0...10).contains(movedStart.start))
+
+        let movedEnd = atDuration.nudging(end: 1)
+        XCTAssertEqual(movedEnd.end, 10)
+        XCTAssertLessThanOrEqual(movedEnd.start, movedEnd.end)
+    }
+
+    func testPlaybackWindowIsTheRangeWhenExportable() {
+        let window = TrimRange(start: 1, end: 4, duration: 10).playbackWindow
+        XCTAssertEqual(window, 1...4)
+    }
+
+    func testPlaybackWindowIsNilWhenShorterThanMinimum() {
+        XCTAssertNil(TrimRange(start: 1, end: 1.05, duration: 10).playbackWindow)
+    }
 }

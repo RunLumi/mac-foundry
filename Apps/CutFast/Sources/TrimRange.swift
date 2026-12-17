@@ -32,11 +32,34 @@ struct TrimRange: Equatable, Sendable {
         return next
     }
 
+    /// Moves the start by `step` seconds. It stays within 0 and the end minus the minimum length.
+    /// A range narrower than the minimum is pulled back to a valid start, never past the end.
+    func nudging(start step: Double) -> TrimRange {
+        guard step.isFinite else { return self }
+        let highest = max(0, min(end - Self.minimumLength, duration))
+        var next = self
+        next.start = min(max(start + step, 0), highest)
+        return next
+    }
+
+    /// Moves the end by `step` seconds. It stays within the start plus the minimum length and the duration.
+    /// A range narrower than the minimum is pushed out to a valid end, never before the start.
+    func nudging(end step: Double) -> TrimRange {
+        guard step.isFinite else { return self }
+        let lowest = max(0, min(start + Self.minimumLength, duration))
+        var next = self
+        next.end = min(max(end + step, lowest), duration)
+        return next
+    }
+
     var length: Double { max(0, end - start) }
 
     var canExport: Bool {
         start.isFinite && end.isFinite && start >= 0 && end <= duration && end - start >= Self.minimumLength
     }
+
+    /// The interval to play in the preview, or nil when the range cannot be exported.
+    var playbackWindow: ClosedRange<Double>? { canExport ? start...end : nil }
 
     private func clampedTime(_ time: Double) -> Double {
         min(max(time, 0), duration)
