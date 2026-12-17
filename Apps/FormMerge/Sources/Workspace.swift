@@ -28,19 +28,7 @@ struct Workspace: View {
             isDropTargeted = $0
         }
         .overlay {
-            if isDropTargeted {
-                RoundedRectangle(cornerRadius: 10)
-                    .strokeBorder(Color(nsColor: .separatorColor), style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
-                    .padding(8)
-                    .overlay {
-                        Text("Drop a fillable PDF or a CSV")
-                            .font(.title3)
-                            .foregroundStyle(.secondary)
-                            .padding(12)
-                            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
-                    }
-                    .allowsHitTesting(false)
-            }
+            if isDropTargeted { DropHint() }
         }
         .navigationTitle(model.templateName.isEmpty ? "Form Merge" : model.templateName)
         .toolbar {
@@ -64,6 +52,23 @@ struct Workspace: View {
 
     private var importPresented: Binding<Bool> {
         Binding(get: { model.pendingImport != nil }, set: { if !$0 { model.pendingImport = nil } })
+    }
+}
+
+/// The dashed outline shown while a file hovers over the window. No animation; it never takes clicks.
+struct DropHint: View {
+    var body: some View {
+        RoundedRectangle(cornerRadius: 10)
+            .strokeBorder(Color(nsColor: .separatorColor), style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
+            .padding(8)
+            .overlay {
+                Text("Drop a fillable PDF or a CSV")
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+                    .padding(12)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
+            }
+            .allowsHitTesting(false)
     }
 }
 
@@ -163,8 +168,11 @@ struct OutputSettings: View {
                 Text("Flatten").tag(true)
             }
             .pickerStyle(.segmented)
-            TextField("File name pattern", text: $model.settings.namePattern, prompt: Text("{Last Name} - {First Name}"))
-                .help("Use {Column Name} for any column and {row} for the row number.")
+            HStack {
+                TextField("File name pattern", text: $model.settings.namePattern, prompt: Text("{Last Name} - {First Name}"))
+                    .help("Use {Column Name} for any column and {row} for the row number.")
+                insertColumnMenu
+            }
             namePreview
         } else {
             TextField("Combined file name", text: $model.settings.combinedFileName)
@@ -180,6 +188,28 @@ struct OutputSettings: View {
         }
         Text("Existing files are never replaced; a clash gets “ (2)”. The template is never changed.")
             .font(.caption).foregroundStyle(.foundrySecondary)
+    }
+
+    private var insertColumnMenu: some View {
+        Menu {
+            ForEach(NamePatternTokens.insertableColumns(model.table?.headers ?? []), id: \.self) { column in
+                Button(action: { insertToken(NamePatternTokens.token(for: column)) }) {
+                    Text(verbatim: column)
+                }
+            }
+            Divider()
+            Button("Row Number") { insertToken(NamePatternTokens.rowToken) }
+        } label: {
+            Label("Insert Column", systemImage: "plus.circle")
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .help("Insert a column name into the file name pattern")
+        .disabled(model.table == nil || model.isRunning)
+    }
+
+    private func insertToken(_ token: String) {
+        model.insertIntoNamePattern(token)
     }
 
     @ViewBuilder private var namePreview: some View {

@@ -78,6 +78,9 @@ struct MergeCommands: Commands {
             Button("Next Row With Problem") { model.showNextProblemRow() }
                 .keyboardShortcut("]", modifiers: [.command, .option])
                 .disabled(!model.hasProblemRows)
+            Button("Copy Row Values") { model.copyRowToPasteboard() }
+                .keyboardShortcut("c", modifiers: [.command, .shift])
+                .disabled(!model.canCopyRow)
             Divider()
             Button("Exclude Rows With Problems") { model.excludeRowsWithProblems() }
                 .disabled(model.isRunning || (model.report?.rowsWithErrors.isEmpty ?? true))

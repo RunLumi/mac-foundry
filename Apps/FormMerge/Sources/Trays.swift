@@ -88,39 +88,114 @@ struct MappingTray: View {
 
 struct RowsTray: View {
     @Bindable var model: WorkspaceModel
+    @State private var query: String
+    @State private var scope: RowScope
+
+    init(model: WorkspaceModel, query: String = "", scope: RowScope = .all) {
+        self.model = model
+        _query = State(initialValue: query)
+        _scope = State(initialValue: scope)
+    }
 
     var body: some View {
         if let table = model.table {
-            List(model.rowItems) { item in
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Toggle("Include row \(item.id)", isOn: Binding(
-                        get: { !model.excludedRows.contains(item.id) },
-                        set: { model.setIncluded($0, row: item.id) }))
-                    .labelsHidden().toggleStyle(.checkbox).disabled(model.isRunning)
-                    Button { model.showRow(item.id, announce: true) } label: {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Row \(item.id)").font(.callout.monospacedDigit().weight(.semibold))
-                            Text(summary(item, headers: table.headers)).font(.caption).foregroundStyle(.foundrySecondary).lineLimit(2)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityHint("Shows this row in the preview")
-                    if model.report?.rowsWithErrors.contains(item.id) == true {
-                        StatusLabel(text: String(localized: "Problem"), kind: .problem).labelStyle(.iconOnly)
-                            .accessibilityLabel("Has problems")
-                    }
-                }
-                .listRowBackground(item.id == model.previewRow ? Ink.accent.opacity(0.12) : Color.clear)
+            VStack(spacing: 0) {
+                RowFilterBar(query: $query, scope: $scope)
+                Divider()
+                rowList(headers: table.headers)
             }
         } else {
             ContentUnavailableView("No rows", systemImage: "tablecells", description: Text("Choose a CSV to see its rows."))
         }
     }
 
+    private var visibleRows: [RowItem] {
+        RowFilter.matching(model.rowItems, query: query, scope: scope,
+                           problemRows: Set(model.report?.rowsWithErrors ?? []),
+                           excludedRows: model.excludedRows)
+    }
+
+    @ViewBuilder private func rowList(headers: [String]) -> some View {
+        let rows = visibleRows
+        if rows.isEmpty, !model.rowItems.isEmpty {
+            ContentUnavailableView {
+                Label("No matching rows", systemImage: "magnifyingglass")
+            } description: {
+                Text("Try another value, or show all rows.")
+            } actions: {
+                Button("Show All Rows") {
+                    query = ""
+                    scope = .all
+                }
+            }
+        } else {
+            ScrollViewReader { proxy in
+                List(rows) { item in
+                    rowLine(item, headers: headers)
+                        .id(item.id)
+                        .listRowBackground(item.id == model.previewRow ? Ink.accent.opacity(0.12) : Color.clear)
+                }
+                // No animation: scrolling follows the preview only, and Reduce Motion is honoured.
+                .onChange(of: model.previewRow) { _, row in proxy.scrollTo(row) }
+            }
+        }
+    }
+
+    private func rowLine(_ item: RowItem, headers: [String]) -> some View {
+        let isIncluded = !model.excludedRows.contains(item.id)
+        let hasProblems = model.report?.rowsWithErrors.contains(item.id) == true
+        let isOnProof = item.id == model.previewRow
+        return HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Image(systemName: "arrowtriangle.right.fill")
+                .font(.caption)
+                .foregroundStyle(Ink.accent)
+                .opacity(isOnProof ? 1 : 0)
+                .accessibilityHidden(true)
+            Toggle("Include row \(item.id)", isOn: Binding(
+                get: { isIncluded },
+                set: { model.setIncluded($0, row: item.id) }))
+            .labelsHidden().toggleStyle(.checkbox).disabled(model.isRunning)
+            Button { model.showRow(item.id, announce: true) } label: {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Row \(item.id)").font(.callout.monospacedDigit().weight(.semibold))
+                    Text(summary(item, headers: headers)).font(.caption).foregroundStyle(.foundrySecondary).lineLimit(2)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(RowFilter.accessibilitySummary(row: item.id, isIncluded: isIncluded,
+                                                               hasProblems: hasProblems, isOnProof: isOnProof))
+            .accessibilityHint("Shows this row in the preview")
+            if hasProblems {
+                StatusLabel(text: String(localized: "Problem"), kind: .problem).labelStyle(.iconOnly)
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+
     private func summary(_ item: RowItem, headers: [String]) -> String {
         zip(headers, item.values).prefix(4).map { "\($0): \($1)" }.joined(separator: " · ")
+    }
+}
+
+/// The find field and scope picker above the row stack.
+private struct RowFilterBar: View {
+    @Binding var query: String
+    @Binding var scope: RowScope
+
+    var body: some View {
+        VStack(spacing: 8) {
+            TextField("Find row", text: $query, prompt: Text("Find a row or value"))
+                .textFieldStyle(.roundedBorder)
+            Picker("Show", selection: $scope) {
+                ForEach(RowScope.allCases) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 8)
     }
 }
 

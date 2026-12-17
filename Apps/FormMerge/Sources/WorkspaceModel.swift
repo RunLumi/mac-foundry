@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import Observation
 import PDFKit
@@ -90,6 +91,30 @@ struct RowItem: Identifiable, Sendable {
     var rowCount: Int { table?.rows.count ?? 0 }
     var canMerge: Bool { !isRunning && folder != nil && report?.canMerge == true }
     var hasProblemRows: Bool { !(report?.rowsWithErrors.isEmpty ?? true) }
+    var canCopyRow: Bool { rowCount > 0 }
+
+    /// The proof row as plain text with its problems; nil when there is no table or no such row.
+    func copyRowText() -> String? {
+        guard let table, rowItems.indices.contains(previewRow - 1) else { return nil }
+        return RowClipboard.text(
+            row: previewRow,
+            headers: table.headers,
+            values: rowItems[previewRow - 1].values,
+            issues: previewIssues
+        )
+    }
+
+    /// Puts the current proof row on the pasteboard (the general one unless a test passes its own) as plain text.
+    func copyRowToPasteboard(_ pasteboard: NSPasteboard = .general) {
+        guard let text = copyRowText() else { return }
+        pasteboard.clearContents()
+        pasteboard.setString(text, forType: .string)
+    }
+
+    /// Appends a column or row token to the file name pattern.
+    func insertIntoNamePattern(_ token: String) {
+        settings.namePattern = NamePatternTokens.inserting(token, into: settings.namePattern)
+    }
 
     /// The next problem row strictly after (forward) or before (backward) `current`, wrapping around.
     /// Nil when there is no other problem row to go to, including when `current` is the only one.
