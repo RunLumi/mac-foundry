@@ -204,6 +204,8 @@ struct OutputSettings: View {
         }
         .menuStyle(.borderlessButton)
         .fixedSize()
+        // A borderless menu button exposes no description of its own; name it for VoiceOver and the audit.
+        .accessibilityLabel("Insert Column")
         .help("Insert a column name into the file name pattern")
         .disabled(model.table == nil || model.isRunning)
     }
