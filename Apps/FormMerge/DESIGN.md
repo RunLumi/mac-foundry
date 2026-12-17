@@ -43,7 +43,7 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and the [security contract](..
   - File menu: open template, open CSV, choose folder, Reload Inputs (⌘R).
   - View menu: Show/Hide Trays (⌥⌘I), and Mapping, Rows, Check and Results (⌘1–⌘4).
   - Merge menu: previous/next row, previous/next row with a problem (⌥⌘[ / ⌥⌘], wraps around), Copy Row Values (⇧⌘C: the proof row as `Column: value` lines plus its problems, plain text on the clipboard, added 2026-12-17), exclude rows with problems, include all rows, merge, cancel.
-  - Output settings: an Insert Column pull-down beside the file name pattern appends `{Column}` or `{row}` (2026-12-17). Columns with braces, empty names or the name "row" are not offered, because they cannot round-trip through the pattern.
+  - Output settings: an Insert Column menu picker beside the file name pattern appends `{Column}` or `{row}` (2026-12-17). Columns with braces, empty names or the name "row" are not offered, because they cannot round-trip through the pattern.
   - Rows tray (2026-12-17): a find field matches any cell (case- and diacritic-insensitive) or a row number; a segmented filter shows All, Problems or Excluded. "No matching rows" is a designed empty state with Show All Rows. The stack scrolls (without animation) to the row on the proof whenever the proof row changes, never while typing a query.
   - Every toolbar or tray action is also a button.
   - Dropping a PDF and/or a CSV on the window is a shortcut only (added 2026-12-14). Nothing depends on dragging.
