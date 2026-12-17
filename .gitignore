@@ -21,3 +21,6 @@ Apps/*/.foundry-qa-*
 build/
 /key-backup/
 node_modules/
+
+# Cloudflare Wrangler local cache
+.wrangler/
