@@ -1459,3 +1459,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Shipped: Play Range (⌘↩) that pauses at the end bracket; 1 s / 0.1 s bracket nudges (⌥⌘ / ⌥⇧⌘ arrows) and VoiceOver adjust; free-space check before export; scrolling workspace for the minimum window; six more languages (63 keys × 15) and 16-locale 0.1.1 listing drafts.
 - Results: 79/79 app unit tests (was 54); app coverage 61.91% (base 55.32%); Release build succeeded; root swift test exit 0. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261217-1038-CutFast.md`.
 
+
+## 2026-12-17 16:38 +07 — mac-improve FormMerge
+- Branch `feat/mac-improve-FormMerge-20261217-1638` from `origin/main` `d1975de`. Form Merge's pass (2026-12-14) was the oldest among store apps; 1.0 (2) is in review, so improvements are merged only.
+- Shipped: Copy Row Values (⇧⌘C); Rows tray find and All/Problems/Excluded filter; the row stack follows the proof with a non-colour current-row marker and combined VoiceOver labels; Insert Column for the file name pattern; six more languages (158 keys × 15) and 16-locale listing drafts.
+- Results: 156/156 app unit tests (was 102); app coverage 94.78% (base 93.98%); Release build succeeded; root swift test exit 0. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261217-1638-FormMerge.md`.
