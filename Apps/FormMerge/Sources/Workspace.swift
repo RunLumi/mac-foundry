@@ -190,22 +190,23 @@ struct OutputSettings: View {
             .font(.caption).foregroundStyle(.foundrySecondary)
     }
 
+    /// A menu picker, not a `Menu`: a labelled picker gives VoiceOver and the accessibility audit a description
+    /// (a SwiftUI `Menu` pop-up does not). Choosing a token inserts it; the picker then reads "Insert Column" again.
     private var insertColumnMenu: some View {
-        Menu {
+        Picker("Insert Column", selection: Binding(
+            get: { "" },
+            set: { token in if !token.isEmpty { insertToken(token) } })) {
+            Text("Insert Column").tag("")
+            Divider()
             ForEach(NamePatternTokens.insertableColumns(model.table?.headers ?? []), id: \.self) { column in
-                Button(action: { insertToken(NamePatternTokens.token(for: column)) }) {
-                    Text(verbatim: column)
-                }
+                Text(verbatim: column).tag(NamePatternTokens.token(for: column))
             }
             Divider()
-            Button("Row Number") { insertToken(NamePatternTokens.rowToken) }
-        } label: {
-            Label("Insert Column", systemImage: "plus.circle")
+            Text("Row Number").tag(NamePatternTokens.rowToken)
         }
-        .menuStyle(.borderlessButton)
+        .pickerStyle(.menu)
+        .labelsHidden()
         .fixedSize()
-        // A borderless menu button exposes no description of its own; name it for VoiceOver and the audit.
-        .accessibilityLabel("Insert Column")
         .help("Insert a column name into the file name pattern")
         .disabled(model.table == nil || model.isRunning)
     }
