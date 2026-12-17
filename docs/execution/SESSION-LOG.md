@@ -1453,3 +1453,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Researched three candidates: music cue sheets from DAW markers, locksmith master key charts, ADR cue sheets. Cue sheets lead with five first-hand forum threads (Gearspace, VI-Control x2, Steinberg, MOTUnation) and paid alternatives at $99–$349 one-time or about $180 a year; no one-time, offline, every-DAW Mac tool was found.
 - Shipped: research note only, `docs/research/daily-ideas/2026-12-17-cue-sheet-lead.md`. No app scaffolded: 0 paid commitments, the AGENTS.md gate, and the founder question on daily builds is still open. No code, tests or builds run because no code changed.
 - Unverified: threads are 2016–2020; no composer interviewed; Mac share and the current PRO template not checked. Next action: founder answers the daily-build question; if pursuing, add the niche to `strategy/opportunities.json` and run 10 composer conversations.
+
+## 2026-12-17 10:38 +07 — mac-improve CutFast
+- Branch `feat/mac-improve-CutFast-20261217-1038` from `origin/main` `b0474b4`. CutFast's pass (2026-12-14) was the oldest among store apps; 0.1.0 (2) is in review, so improvements are merged only.
+- Shipped: Play Range (⌘↩) that pauses at the end bracket; 1 s / 0.1 s bracket nudges (⌥⌘ / ⌥⇧⌘ arrows) and VoiceOver adjust; free-space check before export; scrolling workspace for the minimum window; six more languages (63 keys × 15) and 16-locale 0.1.1 listing drafts.
+- Results: 79/79 app unit tests (was 54); app coverage 61.91% (base 55.32%); Release build succeeded; root swift test exit 0. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261217-1038-CutFast.md`.
+
