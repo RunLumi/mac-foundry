@@ -104,3 +104,13 @@ Changes: change-kind filter (⌘1–⌘5, margin-note picker, filtered stepping,
 - iTMSTransporter upload: "1 package was uploaded successfully"; build 4 processing state VALID; usesNonExemptEncryption false; attached to version 1.0.2 (created 2026-12-16 via the API, release type MANUAL). `origin/main` 19b4c80 (PR #79) has the same Apps/Redline content as the archived commit.
 - Listing: en-US description, promotional text, keywords, What's New and review notes from APP-STORE.md; nine localized version and app-info localizations (de-DE, es-ES, fr-FR, it, ja, ko, pt-BR, zh-Hans, vi; machine-drafted, not native-reviewed). Screenshot carried over from 1.0.1 (does not show the new filter picker; recapture queued). `asc_ready.py`: all fields present.
 - App Review: submitted 2026-12-16 14:26 +07, submission `e03106e7-9699-4366-b68d-640a518687c9`, state WAITING_FOR_REVIEW.
+
+## mac-improve run 2026-12-17 22:38 (branch `feat/mac-improve-Redline-20261217-2238`)
+
+Changes: Find in changes (⌘F); Copy Selected Change (⌥⌘C) and note shortcut menu; slip size/date with a non-blocking order warning and Swap; Compare Again after a source-changed/missing export refusal; six more languages (110 keys × 15) and 1.0.3 listings for 16 locales. See [ideas](docs/improvements/ideas-20261217-2238.md) and [run log](../../docs/mac-improve-runs/20261217-2238-Redline.md).
+
+- `swift test` (repo root, own scratch path): exit 0, 138 test cases passed, 0 failed.
+- `xcodebuild test … -skip-testing:RedlineUITests CODE_SIGNING_ALLOWED=NO -enableCodeCoverage YES`: **Executed 146 tests, 0 failures, TEST SUCCEEDED** (35 new). Redline.app line coverage 90.94 % → 91.97 %.
+- Release build (unsigned): BUILD SUCCEEDED; 15 `.lproj` folders.
+- Gate movement (unit-level evidence only, none marked passed): G02/G05 search and single-change copy; G08/G11 order check and recompare recovery; G13 catalog completeness (not native-reviewed).
+- Not run: UI walkthrough, accessibility audit and screenshots (screen locked), VoiceOver/Full Keyboard Access by hand, physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12).

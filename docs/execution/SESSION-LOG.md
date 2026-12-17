@@ -1464,3 +1464,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Branch `feat/mac-improve-FormMerge-20261217-1638` from `origin/main` `d1975de`. Form Merge's pass (2026-12-14) was the oldest among store apps; 1.0 (2) is in review, so improvements are merged only.
 - Shipped: Copy Row Values (⇧⌘C); Rows tray find and All/Problems/Excluded filter; the row stack follows the proof with a non-colour current-row marker and combined VoiceOver labels; Insert Column for the file name pattern; six more languages (158 keys × 15) and 16-locale listing drafts.
 - Results: 156/156 app unit tests (was 102); app coverage 94.78% (base 93.98%); Release build succeeded; root swift test exit 0. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261217-1638-FormMerge.md`.
+
+## 2026-12-17 22:38 +07 — mac-improve Redline
+- Branch `feat/mac-improve-Redline-20261217-2238` from `origin/main` `8ed5871`. Redline 1.0.2 (4) is READY_FOR_SALE and every other store app is in review, so Redline is the only app this run can release.
+- Shipped: Find in changes (⌘F); Copy Selected Change (⌥⌘C); slip size/date with an order warning and Swap; Compare Again after a refused export; six more languages (110 keys × 15) and 16-locale 1.0.3 listings.
+- Results: 146/146 app unit tests (was 111); app coverage 91.97 % (base 90.94 %); Release build succeeded; root swift test exit 0. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261217-2238-Redline.md`.
