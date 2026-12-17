@@ -138,7 +138,7 @@ final class ClipHistoryTests: XCTestCase {
         XCTAssertEqual(item.text, "synthetic external copy")
         history.copyBack(item.id)
         XCTAssertEqual(board.string(forType: .string), "synthetic external copy")
-        XCTAssertEqual(history.status, "Copied selected text back to the clipboard.")
+        XCTAssertEqual(history.status, "Copied 23 characters back to the clipboard.")
         history.pauseCapture()
     }
 
