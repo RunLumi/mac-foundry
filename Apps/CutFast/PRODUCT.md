@@ -13,6 +13,9 @@ Passthrough MOV export only for compatible files; 2 GiB source cap, 4-hour durat
 ## 2026-12-14 improvements (mac-improve, proposal not user-validated)
 Trim menu and bracket shortcuts, drag and drop to open, timecode range track and timecode entry, derivative file names with a length readback comparison, nine UI languages. Scope unchanged: one interval, passthrough only, no re-encoding, no frame-accuracy claim. See [ideas](docs/improvements/ideas-20261214-0446.md) and the [run log](../../docs/mac-improve-runs/20261214-0446-CutFast.md).
 
+## 2026-12-17 improvements (mac-improve, proposal not user-validated)
+Play Range (⌘↩) to check the cut before saving, 1 s / 0.1 s bracket nudges from the Trim menu and VoiceOver adjust, a free-space check before export, a scrolling workspace for the minimum window, and six more UI languages (zh-Hant, nl, pl, tr, sv, id). Scope unchanged: one interval, passthrough only, no re-encoding, no frame-accuracy claim. See [ideas](docs/improvements/ideas-20261217-1038.md) and the [run log](../../docs/mac-improve-runs/20261217-1038-CutFast.md).
+
 ## Acceptance
 Use synthetic MOV with audio/video tracks, trim a known interval, independently check streams, timestamps, duration, playable output and unchanged input. Test incompatible codecs, cancellation, disk exhaustion and existing destination. Do not claim frame accuracy or universal losslessness.
 
