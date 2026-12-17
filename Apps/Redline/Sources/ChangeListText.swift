@@ -21,6 +21,18 @@ enum ChangeListText {
         pasteboard.setString(text(for: result), forType: .string)
     }
 
+    /// One change's block, byte-identical to that change's block in `text(for:)`.
+    static func text(for change: Change) -> String {
+        block(change)
+    }
+
+    /// Replaces the pasteboard contents with one change's block as plain text.
+    @MainActor
+    static func copy(change: Change, to pasteboard: NSPasteboard = .general) {
+        pasteboard.clearContents()
+        pasteboard.setString(text(for: change), forType: .string)
+    }
+
     private static var scopeNote: String {
         String(localized: "Text comparison only; formatting, tables and images were not compared.")
     }

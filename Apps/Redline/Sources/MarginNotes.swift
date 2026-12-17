@@ -9,14 +9,22 @@ struct MarginNotes: View {
     let result: CompareResult
     @Binding var selected: Int?
     @Binding var filter: ChangeFilter
+    @Binding var searchText: String
+    /// Changing this value (Find in Changes, ⌘F) moves keyboard focus to the search field.
+    let focusRequest: Int
+    @FocusState private var searchFocused: Bool
 
-    init(result: CompareResult, selected: Binding<Int?>, filter: Binding<ChangeFilter> = .constant(.all)) {
+    init(result: CompareResult, selected: Binding<Int?>, filter: Binding<ChangeFilter> = .constant(.all),
+         searchText: Binding<String> = .constant(""), focusRequest: Int = 0) {
         self.result = result
         _selected = selected
         _filter = filter
+        _searchText = searchText
+        self.focusRequest = focusRequest
     }
 
-    private var visible: [Change] { filter.apply(to: result.changes) }
+    private var visible: [Change] { filter.apply(to: result.changes, query: searchText) }
+    private var trimmedQuery: String { searchText.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -35,28 +43,47 @@ struct MarginNotes: View {
                     .accessibilityLabel(countLabel)
             }
             .padding(.horizontal, 14).padding(.vertical, 10)
+            if !result.changes.isEmpty {
+                TextField("Find in changes", text: $searchText)
+                    .textFieldStyle(.roundedBorder)
+                    .focused($searchFocused)
+                    .onExitCommand { searchText = "" }
+                    .accessibilityLabel("Find in changes")
+                    .padding(.horizontal, 14).padding(.bottom, 8)
+            }
             Divider()
             if result.changes.isEmpty {
                 ContentUnavailableView("No changes", systemImage: "checkmark.circle",
                                        description: Text("The compared text is the same. Formatting, tables and images were not compared."))
             } else if visible.isEmpty {
-                ContentUnavailableView {
-                    Label(filter.emptyMessage, systemImage: filter.systemImage)
-                } actions: {
-                    Button("Show All Changes") { filter = .all }
+                if trimmedQuery.isEmpty {
+                    ContentUnavailableView {
+                        Label(filter.emptyMessage, systemImage: filter.systemImage)
+                    } actions: {
+                        Button("Show All Changes") { filter = .all }
+                    }
+                } else {
+                    ContentUnavailableView {
+                        Label(String(localized: "No changes contain “\(trimmedQuery)”."), systemImage: "magnifyingglass")
+                    } actions: {
+                        Button("Clear Search") { searchText = "" }
+                    }
                 }
             } else {
                 List(visible, selection: $selected) { change in
                     NoteRow(change: change).tag(change.id)
+                        .contextMenu { Button("Copy Change") { ChangeListText.copy(change: change) } }
                 }
                 .listStyle(.sidebar)
             }
         }
+        .onChange(of: focusRequest) { searchFocused = true }
     }
 
     private var countLabel: String {
         let total = RedlineText.changeCount(result.changes.count)
-        return filter == .all ? total : String(localized: "\(visible.count) of \(total) shown")
+        let narrowed = filter != .all || !trimmedQuery.isEmpty
+        return narrowed ? String(localized: "\(visible.count) of \(total) shown") : total
     }
 }
 
