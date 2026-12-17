@@ -1447,3 +1447,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Branch `feat/mac-improve-ClipFlow-20261217-0438` from `origin/main` `befe2fa`. ClipFlow's pass (2026-12-13) was the oldest; 0.1.0 (2) is in review, so improvements are merged only.
 - Shipped: ⌘1–⌘9 quick recall with row badges; Copy Trimmed (⌥⇧⌘C); copy-back status with character count, announced; state-aware empty states with one next action; six more languages (95-key catalog in 15 languages) and 16-locale listing drafts (not native-reviewed).
 - Results: 102/102 app unit tests (was 69); app coverage 68.83% (base 64.94%); Release build succeeded; root swift test exit 0. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261217-0438-ClipFlow.md`.
+
+## 2026-12-17 — daily niche app (lead found, no build)
+- Branch `claude/daily-app-20261217` from `origin/main` `e54fe4a`, worktree under `/Volumes/SSD/mac-foundry-build`. The shared checkout was not touched.
+- Researched three candidates: music cue sheets from DAW markers, locksmith master key charts, ADR cue sheets. Cue sheets lead with five first-hand forum threads (Gearspace, VI-Control x2, Steinberg, MOTUnation) and paid alternatives at $99–$349 one-time or about $180 a year; no one-time, offline, every-DAW Mac tool was found.
+- Shipped: research note only, `docs/research/daily-ideas/2026-12-17-cue-sheet-lead.md`. No app scaffolded: 0 paid commitments, the AGENTS.md gate, and the founder question on daily builds is still open. No code, tests or builds run because no code changed.
+- Unverified: threads are 2016–2020; no composer interviewed; Mac share and the current PRO template not checked. Next action: founder answers the daily-build question; if pursuing, add the niche to `strategy/opportunities.json` and run 10 composer conversations.
