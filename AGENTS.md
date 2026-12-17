@@ -11,6 +11,15 @@ Read [strategy/STRATEGY.md](strategy/STRATEGY.md) and [strategy/README.md](strat
 - Agents prepare research, demos and drafts. Only the founder sends offers, quotes a price to a named person, spends ad budget or takes payment.
 - After editing the ledgers, run `python3 scripts/strategy.py ledger --write` and `python3 -m unittest discover -s strategy/tests`.
 
+## Long-tail publishing and offline ASO
+
+Plan toward **500 distinct, maintained products across all four Foundries**. Mac Foundry has a provisional share of 50. Follow the [portfolio roadmap](docs/EXCELLENCE-ROADMAP.md#long-tail-portfolio-plan) before selecting work, changing a title or preparing a store update. Existing approval and release requirements apply.
+
+- For each listing, record market, locale, one primary search phrase, buyer or player, competing alternative and the specific job or mechanic that earns a separate product. Check existing listings for overlap. Consolidate variants that serve the same intent.
+- Use DISCOVERY.json and the existing discovery portfolio. Lead with the input and deliverable. Compare “offline” with “on-device” or “local” where confidentiality matters. Keep the one-active-product limit and paid validation gates.
+- For every title review, record the current name, a natural localized challenger, why offline use matters and where the term belongs. Use the title only when it improves clarity. Otherwise use a supported secondary field, screenshot or description, or omit it. Avoid repeated keywords, cloned listings and literal translations. Check each store’s current metadata rules.
+- Demonstrate the advertised task disconnected on the release build, including restart and recovery. State any required initial download or activation. Preserve product identity and IDs. Record proposed edits and evidence before publishing through the normal release process.
+
 ## Offline-first product strategy
 
 Choose recurring jobs where working locally removes a real obstacle such as an upload restriction, poor connectivity, latency or loss of access. In the validation brief and discovery record, name the user, current workaround, local input, expected result and measurable advantage over the best alternative. Reject a proposal whose only advantage is an offline badge.
