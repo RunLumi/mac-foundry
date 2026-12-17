@@ -2,6 +2,43 @@
 
 Source: [December 6 research playbook](research/MAC-APP-EXCELLENCE-2026-12-06.md). Design authority: [DESIGN.md](../DESIGN.md). Security: [SECURITY.md](SECURITY.md). Release gates: [RELEASE-GATES.md](RELEASE-GATES.md).
 
+## Long-tail portfolio plan
+
+Target **500 distinct maintained experiences across four Foundries** over a provisional 24–36 months. Track experiences, supported binaries and store listings separately. Count each standalone experience or substantive suite activity once. Exclude suite shells, ports, localizations, reskins and prototypes. Keep stable IDs and a parent listing for every activity.
+
+| Portfolio | Planning allocation |
+| --- | ---: |
+| Game Foundry | 250 (100 card and board, 100 word and logic, 50 other accessible games for older adults) |
+| App Foundry | 150 (100 everyday utilities, 50 professional and field tools) |
+| Mac Foundry | 50 |
+| Windows Foundry | 50 |
+
+Revisit the mix at **100, 250 and 500** maintained experiences. Start with 60% of effort on distinct search opportunities, 25% on proven winners and 15% on premium professional experiments. Treat these as adjustable budgets. Protect maintenance time first and retain existing product gates.
+
+### Next release cycle
+
+- [ ] Week 1. Inventory each listing, audience, closest sibling, distinct interaction, release owner and annual upkeep. Classify as standalone, suite candidate, existing feature or hold. Review the highest-overlap group first.
+- [ ] Week 2. Prototype a shared document workspace for related PDF actions. Evaluate whether FormMerge and LegalBinder serve sufficiently different buyers to stay independent. Preserve live listings while evaluating the alternative.
+- [ ] Before every release. Attach the [design, artwork and review evidence](../AGENTS.md#product-specific-design-and-store-art) to the release record. Require a product-specific design brief, comparison captures, localized asset review and a working native review flow or documented channel exception. Mark gaps pending and block release until resolved.
+- [ ] Monthly. Track hours per binary, store submissions and rejections, repeat use, organic acquisition, ratings and revenue after support costs. Compare both activity-level engagement and listing-level reach. Do not count the same person twice when reporting unique MAU. If deduplication is unavailable, report summed title MAU explicitly.
+
+### First ASO experiments
+
+These are proposals for review. Confirm current listings before editing. Localize for actual search language in each market.
+
+| Product | Candidate or baseline | Test |
+| --- | --- | --- |
+| FormMerge | “FormMerge: PDF Mail Merge” | Show CSV to filled PDF in the first screenshot. Test “Fill PDFs offline on Mac” in the subtitle. |
+| VoiceLocal | “Offline Voice Transcriber” | Compare with a task-led title only after local model setup and transcript export are verified. |
+
+### First 90 days and checkpoint decisions
+
+1. **Days 1–30.** Inventory live listings with first availability date, territory, channel, title history and primary intent. Separate launch days 1–7 and 8–14 from days 15–30. Include zero-download days. Keep incomplete windows pending.
+2. **Days 31–60.** Compare two full weeks before and after one approved metadata change in one locale, using an unchanged comparable listing to check seasonal effects. Record search impressions, first-time organic downloads, conversion and completion of the core task. Separate paid, browse and referral traffic where available. Treat aggregate lifts as directional evidence. They cannot identify the exact query.
+3. **Days 61–90.** Compare mature D7 and D30 return, lifetime revenue estimates per download, actual net proceeds, support hours and contribution after maintenance. Mark unavailable metrics unknown. Retain title changes only when acquisition improves without material loss of activation or retention. Revert harmful changes and extend inconclusive trials.
+
+At each checkpoint report mean and median daily organic first downloads per title in days 15–30 (16 days), by release cohort, store and category. Below 0.3 on average, pause that category and diagnose visibility. From 0.3 to under 1, improve listings. From 1 to under 3, continue limited trials. At 3 or more across two mature cohorts, consider expansion if the median also improves and expected contribution covers upkeep. At 5 or more, prioritize proven titles. Check for displaced installs in sibling products. Judge low-volume professional tools by paid demand and contribution as well. At 500, review what to maintain, combine or retire.
+
 ## Offline-first priorities
 
 The [strategy](../strategy/STRATEGY.md) and [discovery plan](../strategy/OFFLINE-DISCOVERY.md) govern this roadmap. Keep at most one product active. Treat the examples below as candidates. Before production, require a score of at least 70 and three independent paid commitments. Keep unvalidated work within the approved demo scope.
