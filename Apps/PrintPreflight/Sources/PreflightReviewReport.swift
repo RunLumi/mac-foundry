@@ -2,9 +2,11 @@ import Foundation
 import FoundryDocuments
 
 enum PreflightReviewReport {
-    static func make(client: String, criteria: String, findings: [PreflightFinding]) throws -> Data {
+    static func make(client: String, criteria: String, findings: [PreflightFinding],
+                     made: Date = Date(), timeZone: TimeZone = .current) throws -> Data {
         let lines = [
             "Job: \(client)",
+            ReportCriteria.madeLine(made, timeZone: timeZone),
             "Geometric review only — NOT print certification.",
             "Manual printer approval required.",
             summaryLine(findings),

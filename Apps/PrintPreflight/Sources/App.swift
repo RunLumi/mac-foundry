@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 import UniformTypeIdentifiers
 import FoundryUI
 import FoundryDocuments
@@ -33,6 +34,9 @@ struct PreflightWorkspace: View {
     @State private var client = ""
     @State private var dropMessage: String?
     @State private var hovering = false
+    @State private var selection: PreflightFinding.ID?
+    @State private var reportName = "Preflight-Review"
+    @State private var inspectedBleed = 3.0
     private let engine = PreflightEngine()
 
     private var profileProblem: String? {
@@ -41,7 +45,19 @@ struct PreflightWorkspace: View {
 
     private var commandState: ProofCommandState {
         ProofCommandState.make(fileCount: files.count, findingCount: findings.count,
-                               busy: busy, profileValid: profileProblem == nil)
+                               busy: busy, profileValid: profileProblem == nil,
+                               warningCount: visibleFindings.filter { $0.level == .warning }.count,
+                               hasSelection: selectedFinding != nil)
+    }
+
+    private var groups: [FindingGroup] { FindingGroups.group(findings, hideInfo: warningsOnly) }
+
+    /// Findings in on-screen order, so stepping follows what the list shows.
+    private var visibleFindings: [PreflightFinding] { groups.flatMap(\.findings) }
+
+    private var selectedFinding: PreflightFinding? {
+        guard let selection else { return nil }
+        return visibleFindings.first { $0.id == selection }
     }
 
     private var presetBinding: Binding<TrimPreset> {
@@ -62,7 +78,10 @@ struct PreflightWorkspace: View {
             inspect: { inspect() },
             cancel: { work?.cancel() },
             export: { makeReport() },
-            clear: { clearSelection() })
+            clear: { clearSelection() },
+            nextWarning: { stepWarning(forward: true) },
+            previousWarning: { stepWarning(forward: false) },
+            copyFinding: { copySelectedFinding() })
     }
 
     var body: some View {
@@ -93,7 +112,7 @@ struct PreflightWorkspace: View {
                 dropMessage = nil
             } catch { self.error = error.localizedDescription }
         }
-        .fileExporter(isPresented: $exporting, document: report, contentType: .pdf, defaultFilename: "Preflight-Review") { result in
+        .fileExporter(isPresented: $exporting, document: report, contentType: .pdf, defaultFilename: reportName) { result in
             if case .failure(let failure) = result { error = failure.localizedDescription }
         }
         .alert("Preflight", isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {
@@ -167,14 +186,26 @@ struct PreflightWorkspace: View {
                 detail: String(localized: "Choose or drop PDFs or a job folder, then check effective page boxes against the job specification."))
                 .frame(maxHeight: .infinity)
         } else {
-            List {
-                ForEach(Array(FindingGroups.group(findings, hideInfo: warningsOnly).enumerated()), id: \.offset) { _, group in
-                    Section {
-                        ForEach(group.findings) { FindingRow(finding: $0) }
-                    } header: {
-                        Text(verbatim: FindingGroups.header(group)).font(.headline)
+            HStack(spacing: 0) {
+                List(selection: $selection) {
+                    ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
+                        Section {
+                            ForEach(group.findings) { FindingRow(finding: $0).tag($0.id) }
+                        } header: {
+                            Text(verbatim: FindingGroups.header(group)).font(.headline)
+                        }
                     }
                 }
+                .onCopyCommand {
+                    guard let line = selectedFinding?.line else { return [] }
+                    return [NSItemProvider(object: line as NSString)]
+                }
+                Divider()
+                GeometryInspector(
+                    finding: selectedFinding,
+                    url: selectedFinding.flatMap { FindingLocator.url(for: $0.file, in: files) },
+                    requiredMM: inspectedBleed)
+                    .frame(width: 280)
             }
         }
     }
@@ -212,7 +243,20 @@ struct PreflightWorkspace: View {
         return added
     }
 
+    private func stepWarning(forward: Bool) {
+        if let next = WarningStepper.step(from: selection, in: visibleFindings, forward: forward) {
+            selection = next
+        }
+    }
+
+    private func copySelectedFinding() {
+        guard let line = selectedFinding?.line else { return }
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(line, forType: .string)
+    }
+
     private func clearSelection() {
+        selection = nil
         files = []
         findings = []
         dropMessage = nil
@@ -220,10 +264,12 @@ struct PreflightWorkspace: View {
 
     private func inspect() {
         busy = true
+        selection = nil
         findings = []
         dropMessage = nil
         let input = files, mm = bleed, w = targetWidth, h = targetHeight
-        checkedCriteria = "Minimum bleed: \(mm) mm; target trim: \(w) × \(h) mm (0 × 0 = any)"
+        inspectedBleed = mm
+        checkedCriteria = ReportCriteria.line(bleed: mm, width: w, height: h)
         work = Task {
             defer { busy = false }
             do { findings = try await engine.inspect(input, minimumBleedMM: mm, targetWidthMM: w, targetHeightMM: h) }
@@ -235,6 +281,7 @@ struct PreflightWorkspace: View {
         do {
             let data = try PreflightReviewReport.make(client: client, criteria: checkedCriteria, findings: findings)
             report = ExportDocument(data: data)
+            reportName = ReportCriteria.fileName(reference: client, date: Date())
             exporting = true
         } catch { self.error = error.localizedDescription }
     }

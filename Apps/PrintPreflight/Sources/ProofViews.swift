@@ -18,6 +18,16 @@ struct ProofMenu: View {
             .keyboardShortcut(".", modifiers: .command)
             .disabled(state?.canCancel != true)
         Divider()
+        Button("Next Warning") { actions?.nextWarning() }
+            .keyboardShortcut("]", modifiers: .command)
+            .disabled(state?.canStepWarnings != true)
+        Button("Previous Warning") { actions?.previousWarning() }
+            .keyboardShortcut("[", modifiers: .command)
+            .disabled(state?.canStepWarnings != true)
+        Button("Copy Finding") { actions?.copyFinding() }
+            .keyboardShortcut("c", modifiers: [.command, .shift])
+            .disabled(state?.canCopy != true)
+        Divider()
         Button("Export Review PDF…") { actions?.export() }
             .keyboardShortcut("e", modifiers: .command)
             .disabled(state?.canExport != true)

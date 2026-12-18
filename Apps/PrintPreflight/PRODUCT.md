@@ -14,3 +14,6 @@ Interview 10–20 qualified buyers; show the real app with synthetic inputs; ask
 
 ## Changes in mac-improve 20261215-0439 (not user-validated)
 Proof menu with shortcuts, Finder drop that adds to the batch, trim presets with an inline profile check, findings grouped by file with status words and VoiceOver sentences, a count line in the review PDF, and a nine-language interface (engine findings and the report stay English). See [ideas](docs/improvements/ideas-20261215-0439.md) and the [run log](../../docs/mac-improve-runs/20261215-0439-PrintPreflight.md).
+
+## Changes in mac-improve 20261218-2238 (not user-validated)
+Page-box inspector with measured bleed per edge (the issue-to-geometry interaction), warning stepping and copy, a readable review PDF criteria line with date and a job-named file, and six more languages (15 in all). See [ideas](docs/improvements/ideas-20261218-2238.md) and the [run log](../../docs/mac-improve-runs/20261218-2238-PrintPreflight.md).

@@ -31,4 +31,27 @@ final class ProofCommandsTests: XCTestCase {
         let state = ProofCommandState.make(fileCount: 5, findingCount: 5, busy: true, profileValid: true)
         XCTAssertEqual(state, ProofCommandState(canAdd: false, canInspect: false, canCancel: true, canExport: false, canClear: false))
     }
+
+    func testStepWarningsNeedsWarningsAndIdle() {
+        let idle = ProofCommandState.make(fileCount: 1, findingCount: 2, busy: false, profileValid: true, warningCount: 2)
+        XCTAssertTrue(idle.canStepWarnings)
+        let none = ProofCommandState.make(fileCount: 1, findingCount: 2, busy: false, profileValid: true, warningCount: 0)
+        XCTAssertFalse(none.canStepWarnings)
+        let busy = ProofCommandState.make(fileCount: 1, findingCount: 2, busy: true, profileValid: true, warningCount: 2)
+        XCTAssertFalse(busy.canStepWarnings)
+    }
+
+    func testStepWarningsDefaultsOffWithoutWarningCount() {
+        let state = ProofCommandState.make(fileCount: 1, findingCount: 2, busy: false, profileValid: true)
+        XCTAssertFalse(state.canStepWarnings)
+    }
+
+    func testCopyFollowsSelectionOnly() {
+        let selected = ProofCommandState.make(fileCount: 1, findingCount: 2, busy: false, profileValid: true, hasSelection: true)
+        XCTAssertTrue(selected.canCopy)
+        let unselected = ProofCommandState.make(fileCount: 1, findingCount: 2, busy: false, profileValid: true, hasSelection: false)
+        XCTAssertFalse(unselected.canCopy)
+        let busySelected = ProofCommandState.make(fileCount: 1, findingCount: 2, busy: true, profileValid: true, hasSelection: true)
+        XCTAssertTrue(busySelected.canCopy)
+    }
 }

@@ -120,3 +120,10 @@ This action compiles the app and XCTest overlay only. **No test case ran.** It d
 - Catalog: 53 extracted keys = 53 catalog keys; translations not native-reviewed.
 - UI tests: not run effectively. The screen was locked; all 4 UI tests failed with "Failed to activate application (Running Background)". No audit or screenshots.
 - Not a release candidate: no build number, archive, signature or upload for this source. Physical-device QA and independent review: not run (founder waiver 2026-12-12). Printer-domain review: not run. G01–G15 unchanged (unknown).
+
+### mac-improve 20261218-2238 — source on branch `feat/mac-improve-PrintPreflight-20261218-2238` (base `fc105b0`)
+- Scope: page-box inspector with per-edge bleed (app-side `PageGeometry`), warning stepping and copy, review PDF criteria/date/file name, 15-language catalog (75 keys). Shared modules unchanged.
+- `xcodebuild test … -skip-testing:PrintPreflightUITests -enableCodeCoverage YES CODE_SIGNING_ALLOWED=NO`: **96 tests, 0 failures** (base 34); app coverage 75.59% (base 68.15%). Repo-root `swift test`: exit 0. Release build (`CODE_SIGNING_ALLOWED=NO`): BUILD SUCCEEDED, 15 `.lproj`.
+- Catalog: 75 extracted keys = 75 catalog keys; translations not native-reviewed.
+- UI tests, audit and screenshots: not run (Mac in use; idle guard BUSY).
+- Not a release candidate: no build number, archive, signature or upload for this source. Physical-device QA and independent review: not run (founder waiver 2026-12-12). Printer-domain review: not run. G01–G15 unchanged (unknown).
