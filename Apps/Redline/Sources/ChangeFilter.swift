@@ -1,3 +1,4 @@
+import Foundation
 import FoundryCompare
 
 /// Which kinds of change the margin notes and change stepping show. Numbers never change.
@@ -39,6 +40,21 @@ enum ChangeFilter: String, CaseIterable, Identifiable, Sendable {
     /// The changes this filter shows, in their original order and with their original numbers.
     func apply(to changes: [Change]) -> [Change] {
         changes.filter { includes($0.kind) }
+    }
+
+    /// The changes this filter and the search query both keep, in their original order and with their original numbers.
+    func apply(to changes: [Change], query: String) -> [Change] {
+        apply(to: changes).filter { Self.matches($0, query: query) }
+    }
+
+    /// True when the query appears in a change's deleted, inserted or moved text, ignoring case and accents.
+    /// A blank query matches every change.
+    static func matches(_ change: Change, query: String) -> Bool {
+        let needle = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !needle.isEmpty else { return true }
+        return [change.deletedText, change.insertedText, change.movedText].contains { text in
+            text.range(of: needle, options: [.caseInsensitive, .diacriticInsensitive]) != nil
+        }
     }
 
     /// Shown when the comparison has changes but this filter hides all of them.

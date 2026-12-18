@@ -143,6 +143,10 @@ final class ViewTests: XCTestCase {
         assertRenders(Workspace(model: model), "workspace")
     }
 
+    func testDropHintDrawsItsOutlineAndWords() {
+        assertRenders(DropHint(), "drop hint")
+    }
+
     func testStatusLabelsRenderEveryKind() {
         for kind in [StatusLabel.Kind.ready, .warning, .problem, .neutral] {
             assertRenders(StatusLabel(text: "State", kind: kind), "\(kind) label", file: #filePath)

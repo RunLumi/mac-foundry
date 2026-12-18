@@ -21,6 +21,12 @@
             "value" : "%@ secondes · %@"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ detik · %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39,10 +45,34 @@
             "value" : "%@초 · %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ seconden · %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sekund · %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ segundos · %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sekunder · %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ saniye · %@"
           }
         },
         "vi" : {
@@ -52,6 +82,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 秒 · %@"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 秒 · %@"
@@ -79,6 +115,12 @@
             "value" : "%@ – %@"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ – %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -97,7 +139,31 @@
             "value" : "%@ – %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ – %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ – %@"
+          }
+        },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ – %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ – %@"
+          }
+        },
+        "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ – %@"
@@ -113,6 +179,106 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ – %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ – %@"
+          }
+        }
+      }
+    },
+    "Adjust to move the end by one second." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anpassen, um das Ende um eine Sekunde zu verschieben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajusta para mover el final un segundo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustez pour déplacer la fin d’une seconde."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesuaikan untuk memindahkan akhir satu detik."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regola per spostare la fine di un secondo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "調整すると終了位置が 1 秒動きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조정하면 끝 지점이 1초 이동합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas aan om het einde één seconde te verplaatsen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dostosuj, aby przesunąć koniec o jedną sekundę."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuste para mover o fim em um segundo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Justera för att flytta slutet en sekund."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitişi bir saniye taşımak için ayarlayın."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Điều chỉnh để di chuyển điểm kết thúc một giây."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调整以将结束位置移动一秒。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "調整以將結束位置移動一秒。"
           }
         }
       }
@@ -137,6 +303,12 @@
             "value" : "Choisir une vidéo locale"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih video lokal"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -155,10 +327,34 @@
             "value" : "로컬 비디오 선택"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies een lokale video"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz lokalne wideo"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha um vídeo local"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj en lokal video"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerel bir video seçin"
           }
         },
         "vi" : {
@@ -171,6 +367,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择本地视频"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇本機影片"
           }
         }
       }
@@ -195,6 +397,12 @@
             "value" : "Choisissez une nouvelle destination. Les fichiers existants ne sont jamais remplacés."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih tujuan baru. File yang sudah ada tidak pernah diganti."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -213,10 +421,34 @@
             "value" : "새 대상을 선택하세요. 기존 파일은 절대 대체되지 않습니다."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies een nieuwe bestemming. Bestaande bestanden worden nooit vervangen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz nowe miejsce docelowe. Istniejące pliki nigdy nie są zastępowane."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha um novo destino. Arquivos existentes nunca são substituídos."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj en ny plats. Befintliga filer ersätts aldrig."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni bir hedef seçin. Mevcut dosyalar asla değiştirilmez."
           }
         },
         "vi" : {
@@ -229,6 +461,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请选择新的目标位置。已有文件永远不会被替换。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請選擇新的儲存位置。既有檔案絕不會被取代。"
           }
         }
       }
@@ -253,6 +491,12 @@
             "value" : "Choisissez un intervalle d’au moins 0,1 seconde dans la vidéo."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih rentang minimal 0,1 detik di dalam video."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -271,10 +515,34 @@
             "value" : "비디오 안에서 0.1초 이상의 구간을 선택하세요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies een interval van minstens 0,1 seconde binnen de video."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz odcinek co najmniej 0,1 sekundy w obrębie wideo."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha um intervalo de pelo menos 0,1 segundo dentro do vídeo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj ett intervall på minst 0,1 sekunder i videon."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video içinde en az 0,1 saniyelik bir aralık seçin."
           }
         },
         "vi" : {
@@ -287,6 +555,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请选择视频内至少 0.1 秒的区间。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在影片中選擇至少 0.1 秒的區間。"
           }
         }
       }
@@ -311,6 +585,12 @@
             "value" : "Format"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontainer"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -329,10 +609,34 @@
             "value" : "형식"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Container"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontener"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Formato"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behållare"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapsayıcı"
           }
         },
         "vi" : {
@@ -342,6 +646,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "格式"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "格式"
@@ -369,6 +679,12 @@
             "value" : "Déposez un fichier vidéo, pas un dossier."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letakkan file video, bukan folder."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -387,10 +703,34 @@
             "value" : "폴더가 아닌 비디오 파일을 놓으세요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet een videobestand neer, geen map."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upuść plik wideo, a nie folder."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arraste um arquivo de vídeo, não uma pasta."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Släpp en videofil, inte en mapp."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klasör değil, bir video dosyası bırakın."
           }
         },
         "vi" : {
@@ -403,6 +743,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请拖入视频文件，而不是文件夹。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請拖入影片檔案，而不是資料夾。"
           }
         }
       }
@@ -427,6 +773,12 @@
             "value" : "Déposez une vidéo ici ou choisissez Ouvrir la vidéo. Réglez les heures de début et de fin ; enregistrez un clip séparé."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letakkan video di sini atau pilih Buka video. Atur waktu mulai dan selesai, lalu simpan klip terpisah."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -445,10 +797,34 @@
             "value" : "여기에 비디오를 놓거나 비디오 열기를 선택하세요. 시작과 끝 시간을 설정하고 별도의 클립으로 저장하세요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet hier een video neer of kies Video openen. Stel begin- en eindtijden in en sla een afzonderlijke clip op."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upuść tutaj wideo lub wybierz Otwórz wideo. Ustaw czas początku i końca, a następnie zapisz osobny klip."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arraste um vídeo para cá ou escolha Abrir vídeo. Defina os horários de início e fim; salve um clipe separado."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Släpp en video här eller välj Öppna video. Ange start- och sluttid och spara ett separat klipp."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videoyu buraya bırakın ya da Video aç seçeneğini belirleyin. Başlangıç ve bitiş zamanlarını ayarlayın; ayrı bir klip kaydedin."
           }
         },
         "vi" : {
@@ -461,6 +837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将视频拖到这里，或选择“打开视频”。设置开始和结束时间，然后另存为单独的剪辑。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將影片拖到這裡，或選擇「打開影片」。設定開始與結束時間，然後另存為獨立的剪輯。"
           }
         }
       }
@@ -485,6 +867,12 @@
             "value" : "Déposez une seule vidéo à la fois."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letakkan satu video dalam satu waktu."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -503,10 +891,34 @@
             "value" : "비디오는 한 번에 하나만 놓으세요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet één video tegelijk neer."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upuszczaj po jednym wideo naraz."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arraste um vídeo por vez."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Släpp en video i taget."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her seferinde yalnızca bir video bırakın."
           }
         },
         "vi" : {
@@ -519,6 +931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每次只能拖入一个视频。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一次只能拖入一部影片。"
           }
         }
       }
@@ -543,6 +961,12 @@
             "value" : "Déposez un fichier vidéo."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letakkan satu file video."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -561,10 +985,34 @@
             "value" : "비디오 파일 하나를 놓으세요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet één videobestand neer."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upuść jeden plik wideo."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arraste um arquivo de vídeo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Släpp en videofil."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir video dosyası bırakın."
           }
         },
         "vi" : {
@@ -577,6 +1025,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请拖入一个视频文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請拖入一個影片檔案。"
           }
         }
       }
@@ -601,6 +1055,12 @@
             "value" : "Déposer pour ouvrir cette vidéo"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lepaskan untuk membuka video ini"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -619,10 +1079,34 @@
             "value" : "놓아서 이 비디오 열기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laat los om deze video te openen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upuść, aby otworzyć to wideo"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solte para abrir este vídeo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Släpp för att öppna den här videon"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu videoyu açmak için bırakın"
           }
         },
         "vi" : {
@@ -635,6 +1119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "松开以打开此视频"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放開以開啟此影片"
           }
         }
       }
@@ -659,6 +1149,12 @@
             "value" : "Fin"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akhir"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -677,10 +1173,34 @@
             "value" : "끝"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einde"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koniec"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fim"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slut"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitiş"
           }
         },
         "vi" : {
@@ -693,6 +1213,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "结束"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結束"
           }
         }
       }
@@ -717,6 +1243,12 @@
             "value" : "Secondes de fin"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detik akhir"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -735,10 +1267,34 @@
             "value" : "끝 초"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eindseconden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sekundy końca"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Segundos finais"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slutsekunder"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitiş saniyesi"
           }
         },
         "vi" : {
@@ -751,6 +1307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "结束秒数"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結束秒數"
           }
         }
       }
@@ -775,6 +1337,12 @@
             "value" : "Heure de fin"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waktu akhir"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -793,10 +1361,34 @@
             "value" : "끝 시간"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eindtijd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czas końca"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hora de fim"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluttid"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitiş zamanı"
           }
         },
         "vi" : {
@@ -809,6 +1401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "结束时间"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結束時間"
           }
         }
       }
@@ -833,6 +1431,12 @@
             "value" : "Exporter un nouveau clip…"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekspor Klip Baru…"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -851,10 +1455,34 @@
             "value" : "새 클립 내보내기…"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe clip exporteren…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksportuj nowy klip…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exportar novo clipe…"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportera nytt klipp…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni Klip Dışa Aktar…"
           }
         },
         "vi" : {
@@ -867,6 +1495,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导出新剪辑…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯出新剪輯…"
           }
         }
       }
@@ -891,6 +1525,12 @@
             "value" : "L’export n’a pas conservé les pistes requises ni réussi la relecture vidéo de base. Aucune destination n’a été publiée."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekspor tidak mempertahankan trek yang diperlukan atau lolos pemeriksaan pembacaan video dasar. Tidak ada tujuan yang dipublikasikan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -909,10 +1549,34 @@
             "value" : "내보내기에서 필요한 트랙이 유지되지 않았거나 기본 비디오 읽기 확인을 통과하지 못했습니다. 대상은 게시되지 않았습니다."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De export heeft de vereiste sporen niet behouden of de basiscontrole van de video niet doorstaan. Er is geen bestemming gepubliceerd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksport nie zachował wymaganych ścieżek ani nie przeszedł podstawowego sprawdzenia odczytu wideo. Nie opublikowano żadnego miejsca docelowego."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A exportação não manteve as faixas necessárias nem passou na leitura básica do vídeo. Nenhum destino foi publicado."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporten behöll inte de nödvändiga spåren eller klarade inte den grundläggande läskontrollen av videon. Ingen plats publicerades."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dışa aktarma, gerekli parçaları korumadı ya da temel video okuma denetimini geçemedi. Hedef yayımlanmadı."
           }
         },
         "vi" : {
@@ -925,6 +1589,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导出未保留所需的轨道，也未通过基本的视频读取检查。未发布任何目标文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯出未保留必要的軌道，也未通過基本的影片讀回檢查。未發布任何目的檔案。"
           }
         }
       }
@@ -949,6 +1619,12 @@
             "value" : "Exporter un nouveau clip…"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekspor klip baru…"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -967,10 +1643,34 @@
             "value" : "새 클립 내보내기…"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe clip exporteren…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksportuj nowy klip…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exportar novo clipe…"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportera nytt klipp…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni klip dışa aktar…"
           }
         },
         "vi" : {
@@ -983,6 +1683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导出新剪辑…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯出新剪輯…"
           }
         }
       }
@@ -1007,6 +1713,12 @@
             "value" : "Le clip exporté dure %@ s ; vous aviez demandé %@ s (à 0,1 s près)."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klip yang diekspor berdurasi %@ dtk; Anda meminta %@ dtk (dalam 0,1 dtk)."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1025,10 +1737,34 @@
             "value" : "내보낸 클립은 %@초이며, 요청한 길이는 %@초입니다(0.1초 이내)."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De geëxporteerde clip duurt %@ s; je vroeg om %@ s (binnen 0,1 s)."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyeksportowany klip trwa %@ s; zażądano %@ s (w granicach 0,1 s)."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "O clipe exportado tem %@ s; você pediu %@ s (dentro de 0,1 s)."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det exporterade klippet är %@ s; du begärde %@ s (inom 0,1 s)."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dışa aktarılan klip %@ sn; istediğiniz süre %@ sn (0,1 sn içinde)."
           }
         },
         "vi" : {
@@ -1041,6 +1777,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导出的剪辑长 %@ 秒；你要求的是 %@ 秒（误差在 0.1 秒以内）。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯出的剪輯長 %@ 秒；您要求的是 %@ 秒（誤差在 0.1 秒內）。"
           }
         }
       }
@@ -1065,6 +1807,12 @@
             "value" : "Le clip exporté dure %@ s ; vous aviez demandé %@ s. La durée diffère de %@ s, souvent parce que les coupes s’alignent sur les images clés. Lisez le clip avant de vous y fier."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klip yang diekspor berdurasi %@ dtk; Anda meminta %@ dtk. Durasinya berbeda %@ dtk, sering kali karena potongan menempel ke keyframe. Putar klip sebelum mengandalkannya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1083,10 +1831,34 @@
             "value" : "내보낸 클립은 %@초이며, 요청한 길이는 %@초입니다. 길이가 %@초 차이 나며, 대개 컷이 키프레임에 맞춰지기 때문입니다. 사용하기 전에 클립을 재생해 확인하세요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De geëxporteerde clip duurt %@ s; je vroeg om %@ s. De lengte wijkt %@ s af, vaak doordat knippunten op keyframes vastklikken. Speel de clip af voordat je erop vertrouwt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyeksportowany klip trwa %@ s; zażądano %@ s. Długość różni się o %@ s, najczęściej dlatego, że cięcia są dopasowywane do klatek kluczowych. Przed poleganiem na klipie odtwórz go."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "O clipe exportado tem %@ s; você pediu %@ s. A duração difere em %@ s, geralmente porque os cortes se ajustam aos quadros-chave. Reproduza o clipe antes de confiar nele."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det exporterade klippet är %@ s; du begärde %@ s. Längden skiljer sig med %@ s, ofta för att klippen snäpper till nyckelbildrutor. Spela upp klippet innan du litar på det."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dışa aktarılan klip %@ sn; istediğiniz süre %@ sn. Süre %@ sn fark ediyor; çoğu zaman kesimlerin anahtar karelere oturtulmasından kaynaklanır. Güvenmeden önce klibi oynatın."
           }
         },
         "vi" : {
@@ -1099,6 +1871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导出的剪辑长 %@ 秒；你要求的是 %@ 秒。长度相差 %@ 秒，通常是因为剪切点对齐到了关键帧。请先播放剪辑再依赖它。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯出的剪輯長 %@ 秒；您要求的是 %@ 秒。長度相差 %@ 秒，通常是因為剪輯點對齊到關鍵影格。依賴前請先播放剪輯。"
           }
         }
       }
@@ -1123,6 +1901,12 @@
             "value" : "Export en passthrough…"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengekspor dengan passthrough…"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1141,10 +1925,34 @@
             "value" : "패스스루로 내보내는 중…"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporteren met passthrough…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksportowanie metodą passthrough…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exportando com passthrough…"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporterar med passthrough…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passthrough ile dışa aktarılıyor…"
           }
         },
         "vi" : {
@@ -1157,6 +1965,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在以直通方式导出…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在以直通方式匯出…"
           }
         }
       }
@@ -1181,6 +1995,12 @@
             "value" : "Aller à la fin"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ke Akhir"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1199,10 +2019,34 @@
             "value" : "끝으로 이동"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naar einde gaan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejdź do końca"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ir para o fim"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gå till slut"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sona Git"
           }
         },
         "vi" : {
@@ -1215,6 +2059,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "跳到结尾"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳到結尾"
           }
         }
       }
@@ -1239,6 +2089,12 @@
             "value" : "Aller au début"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ke Mulai"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1257,10 +2113,34 @@
             "value" : "처음으로 이동"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naar begin gaan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejdź do początku"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ir para o início"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gå till start"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlangıca Git"
           }
         },
         "vi" : {
@@ -1273,6 +2153,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "跳到开头"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳到開頭"
           }
         }
       }
@@ -1297,6 +2183,12 @@
             "value" : "Aller à la fin"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ke akhir"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1315,10 +2207,34 @@
             "value" : "끝으로 이동"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naar einde gaan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejdź do końca"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ir para o fim"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gå till slutet"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sona git"
           }
         },
         "vi" : {
@@ -1331,6 +2247,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "跳到结尾"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳到結尾"
           }
         }
       }
@@ -1355,6 +2277,12 @@
             "value" : "Aller au début"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ke awal"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1373,10 +2301,34 @@
             "value" : "처음으로 이동"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naar begin gaan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejdź do początku"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ir para o início"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gå till början"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başa git"
           }
         },
         "vi" : {
@@ -1389,6 +2341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "跳到开头"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳到開頭"
           }
         }
       }
@@ -1413,6 +2371,12 @@
             "value" : "Marquer la fin à la tête de lecture"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tandai Akhir di Playhead"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1431,10 +2395,34 @@
             "value" : "재생헤드 위치에서 끝 표시"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einde markeren bij afspeelkop"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oznacz koniec przy głowicy odtwarzania"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Marcar fim na cabeça de reprodução"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markera slut vid spelhuvudet"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitişi Oynatma Başında İşaretle"
           }
         },
         "vi" : {
@@ -1447,6 +2435,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在播放头处标记结束"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在播放頭標記結束"
           }
         }
       }
@@ -1471,6 +2465,12 @@
             "value" : "Marquer le début à la tête de lecture"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tandai Mulai di Playhead"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1489,10 +2489,34 @@
             "value" : "재생헤드 위치에서 시작 표시"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begin markeren bij afspeelkop"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oznacz początek przy głowicy odtwarzania"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Marcar início na cabeça de reprodução"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markera start vid spelhuvudet"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlangıcı Oynatma Başında İşaretle"
           }
         },
         "vi" : {
@@ -1505,6 +2529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在播放头处标记开始"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在播放頭標記開始"
           }
         }
       }
@@ -1529,6 +2559,12 @@
             "value" : "Marquer la fin à la tête de lecture"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tandai akhir di playhead"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1547,10 +2583,34 @@
             "value" : "재생헤드 위치에서 끝 표시"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einde markeren bij afspeelkop"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oznacz koniec przy głowicy odtwarzania"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Marcar fim na cabeça de reprodução"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markera slut vid spelhuvudet"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitişi oynatma başında işaretle"
           }
         },
         "vi" : {
@@ -1563,6 +2623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在播放头处标记结束"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在播放頭處標記結束"
           }
         }
       }
@@ -1587,6 +2653,12 @@
             "value" : "Marquer le début à la tête de lecture"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tandai awal di playhead"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1605,10 +2677,34 @@
             "value" : "재생헤드 위치에서 시작 표시"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begin markeren bij afspeelkop"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oznacz początek przy głowicy odtwarzania"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Marcar início na cabeça de reprodução"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markera start vid spelhuvudet"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlangıcı oynatma başında işaretle"
           }
         },
         "vi" : {
@@ -1621,6 +2717,858 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在播放头处标记开始"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在播放頭處標記開始"
+          }
+        }
+      }
+    },
+    "Move End 0.1 s Earlier" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ende 0,1 s früher verschieben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover el fin 0,1 s antes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer la fin de 0,1 s plus tôt"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geser titik akhir 0,1 detik lebih awal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anticipa la fine di 0,1 s"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "終了を 0.1 秒早める"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "끝을 0.1초 앞당기기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einde 0,1 s eerder verplaatsen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przesuń koniec o 0,1 s wcześniej"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover o fim 0,1 s antes"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flytta slutet 0,1 s tidigare"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitişi 0,1 sn önceye taşı"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dời điểm kết thúc sớm 0,1 giây"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将结束位置提前 0.1 秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將結束位置提前 0.1 秒"
+          }
+        }
+      }
+    },
+    "Move End 0.1 s Later" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ende 0,1 s später verschieben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover el fin 0,1 s después"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer la fin de 0,1 s plus tard"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geser titik akhir 0,1 detik lebih lambat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritarda la fine di 0,1 s"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "終了を 0.1 秒遅らせる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "끝을 0.1초 늦추기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einde 0,1 s later verplaatsen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przesuń koniec o 0,1 s później"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover o fim 0,1 s depois"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flytta slutet 0,1 s senare"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitişi 0,1 sn sonraya taşı"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dời điểm kết thúc muộn 0,1 giây"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将结束位置延后 0.1 秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將結束位置延後 0.1 秒"
+          }
+        }
+      }
+    },
+    "Move End 1 s Earlier" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ende 1 s früher verschieben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover el fin 1 s antes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer la fin de 1 s plus tôt"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geser titik akhir 1 detik lebih awal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anticipa la fine di 1 s"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "終了を 1 秒早める"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "끝을 1초 앞당기기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einde 1 s eerder verplaatsen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przesuń koniec o 1 s wcześniej"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover o fim 1 s antes"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flytta slutet 1 s tidigare"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitişi 1 sn önceye taşı"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dời điểm kết thúc sớm 1 giây"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将结束位置提前 1 秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將結束位置提前 1 秒"
+          }
+        }
+      }
+    },
+    "Move End 1 s Later" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ende 1 s später verschieben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover el fin 1 s después"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer la fin de 1 s plus tard"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geser titik akhir 1 detik lebih lambat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritarda la fine di 1 s"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "終了を 1 秒遅らせる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "끝을 1초 늦추기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einde 1 s later verplaatsen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przesuń koniec o 1 s później"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover o fim 1 s depois"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flytta slutet 1 s senare"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitişi 1 sn sonraya taşı"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dời điểm kết thúc muộn 1 giây"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将结束位置延后 1 秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將結束位置延後 1 秒"
+          }
+        }
+      }
+    },
+    "Move Start 0.1 s Earlier" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfang 0,1 s früher verschieben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover el inicio 0,1 s antes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer le début de 0,1 s plus tôt"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geser titik mulai 0,1 detik lebih awal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anticipa l’inizio di 0,1 s"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始を 0.1 秒早める"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작을 0.1초 앞당기기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begin 0,1 s eerder verplaatsen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przesuń początek o 0,1 s wcześniej"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover o início 0,1 s antes"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flytta starten 0,1 s tidigare"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlangıcı 0,1 sn önceye taşı"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dời điểm bắt đầu sớm 0,1 giây"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将开始位置提前 0.1 秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將開始位置提前 0.1 秒"
+          }
+        }
+      }
+    },
+    "Move Start 0.1 s Later" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfang 0,1 s später verschieben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover el inicio 0,1 s después"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer le début de 0,1 s plus tard"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geser titik mulai 0,1 detik lebih lambat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritarda l’inizio di 0,1 s"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始を 0.1 秒遅らせる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작을 0.1초 늦추기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begin 0,1 s later verplaatsen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przesuń początek o 0,1 s później"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover o início 0,1 s depois"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flytta starten 0,1 s senare"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlangıcı 0,1 sn sonraya taşı"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dời điểm bắt đầu muộn 0,1 giây"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将开始位置延后 0.1 秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將開始位置延後 0.1 秒"
+          }
+        }
+      }
+    },
+    "Move Start 1 s Earlier" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfang 1 s früher verschieben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover el inicio 1 s antes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer le début de 1 s plus tôt"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geser titik mulai 1 detik lebih awal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anticipa l’inizio di 1 s"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始を 1 秒早める"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작을 1초 앞당기기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begin 1 s eerder verplaatsen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przesuń początek o 1 s wcześniej"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover o início 1 s antes"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flytta starten 1 s tidigare"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlangıcı 1 sn önceye taşı"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dời điểm bắt đầu sớm 1 giây"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将开始位置提前 1 秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將開始位置提前 1 秒"
+          }
+        }
+      }
+    },
+    "Move Start 1 s Later" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfang 1 s später verschieben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover el inicio 1 s después"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer le début de 1 s plus tard"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geser titik mulai 1 detik lebih lambat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritarda l’inizio di 1 s"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始を 1 秒遅らせる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작을 1초 늦추기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begin 1 s later verplaatsen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przesuń początek o 1 s później"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover o início 1 s depois"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flytta starten 1 s senare"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlangıcı 1 sn sonraya taşı"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dời điểm bắt đầu muộn 1 giây"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将开始位置延后 1 秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將開始位置延後 1 秒"
+          }
+        }
+      }
+    },
+    "Not enough free space to export this clip. It needs about %@, and %@ is available. Free some space or shorten the range." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht genug freier Speicherplatz, um diesen Clip zu exportieren. Er benötigt etwa %@, verfügbar sind aber nur %@. Machen Sie Speicherplatz frei oder kürzen Sie den Bereich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay suficiente espacio libre para exportar este clip. Necesita unos %@ y hay disponibles %@. Libera espacio o acorta el rango."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espace libre insuffisant pour exporter ce clip. Il faut environ %@, et %@ sont disponibles. Libérez de l’espace ou raccourcissez la plage."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruang kosong tidak cukup untuk mengekspor klip ini. Dibutuhkan sekitar %@, dan yang tersedia %@. Kosongkan ruang atau persingkat rentang."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spazio libero insufficiente per esportare questa clip. Servono circa %@, e ne sono disponibili %@. Libera spazio o accorcia l’intervallo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このクリップを書き出すには空き容量が足りません。約 %@ 必要ですが、空き容量は %@ です。空き容量を増やすか、範囲を短くしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 클립을 내보내기에는 여유 공간이 부족합니다. 필요한 공간은 약 %@, 사용 가능한 공간은 %@입니다. 공간을 확보하거나 범위를 줄이세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet genoeg vrije ruimte om deze clip te exporteren. Er is ongeveer %@ nodig, en er is %@ beschikbaar. Maak ruimte vrij of kort het bereik in."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Za mało wolnego miejsca, by wyeksportować ten klip. Potrzeba około %@, a dostępne jest %@. Zwolnij miejsce lub skróć zakres."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há espaço livre suficiente para exportar este clipe. Ele precisa de cerca de %@, e há %@ disponíveis. Libere espaço ou encurte o intervalo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det finns inte tillräckligt med ledigt utrymme för att exportera klippet. Det behövs cirka %@, och %@ finns tillgängligt. Frigör utrymme eller förkorta intervallet."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu klibi dışa aktarmak için yeterli boş alan yok. Yaklaşık %@ gerekiyor, kullanılabilir alan ise %@. Biraz alan açın ya da aralığı kısaltın."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không đủ dung lượng trống để xuất clip này. Cần khoảng %@, còn %@ khả dụng. Hãy giải phóng dung lượng hoặc rút ngắn phạm vi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可用空间不足，无法导出此剪辑。需要约 %@，当前可用 %@。请释放一些空间，或缩短范围。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可用空間不足，無法匯出此剪輯。需要約 %@，目前可用 %@。請釋放一些空間，或縮短範圍。"
           }
         }
       }
@@ -1645,6 +3593,12 @@
             "value" : "Ouvrir la vidéo…"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka Video…"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1663,10 +3617,34 @@
             "value" : "비디오 열기…"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video openen…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz wideo…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir vídeo…"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna video…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video Aç…"
           }
         },
         "vi" : {
@@ -1679,6 +3657,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开视频…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打開影片…"
           }
         }
       }
@@ -1703,6 +3687,12 @@
             "value" : "Ouvrir la vidéo"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka video"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1721,10 +3711,34 @@
             "value" : "비디오 열기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video openen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz wideo"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir vídeo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna video"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video aç"
           }
         },
         "vi" : {
@@ -1737,6 +3751,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开视频"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打開影片"
           }
         }
       }
@@ -1761,6 +3781,12 @@
             "value" : "MOV ou MP4 compatible en passthrough. Pas de réencodage de secours. Les images clés et le comportement du conteneur peuvent modifier l’intervalle exact ; vérifiez le clip exporté avant de vous y fier."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV atau MP4 yang kompatibel dengan passthrough. Tidak ada cadangan pengodean ulang. Keyframe dan perilaku kontainer dapat mengubah rentang yang tepat; periksa klip yang diekspor sebelum mengandalkannya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1779,10 +3805,34 @@
             "value" : "패스스루 MOV 또는 호환되는 MP4. 재인코딩으로 대체하지 않습니다. 키프레임과 컨테이너 동작에 따라 정확한 구간이 달라질 수 있으니, 사용하기 전에 내보낸 클립을 확인하세요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV of compatibele MP4 met passthrough. Geen terugval naar opnieuw coderen. Keyframes en het gedrag van de container kunnen het exacte interval veranderen; controleer de geëxporteerde clip voordat je erop vertrouwt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV lub zgodny MP4 w trybie passthrough. Bez awaryjnego ponownego kodowania. Klatki kluczowe i zachowanie kontenera mogą zmienić dokładny odcinek; przed poleganiem na nim sprawdź wyeksportowany klip."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "MOV ou MP4 compatível com passthrough. Sem recodificação alternativa. Quadros-chave e o comportamento do contêiner podem mudar o intervalo exato; confira o clipe exportado antes de confiar nele."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV eller kompatibel MP4 med passthrough. Ingen återgång till omkodning. Nyckelbildrutor och containerns beteende kan ändra det exakta intervallet; kontrollera det exporterade klippet innan du litar på det."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passthrough MOV veya uyumlu MP4. Yeniden kodlamaya geri dönüş yok. Anahtar kareler ve kapsayıcı davranışı tam aralığı değiştirebilir; güvenmeden önce dışa aktarılan klibi kontrol edin."
           }
         },
         "vi" : {
@@ -1795,6 +3845,294 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "直通的 MOV 或兼容的 MP4。不会回退到重新编码。关键帧和容器行为可能改变确切区间；依赖前请先检查导出的剪辑。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直通的 MOV 或相容的 MP4。不會改用重新編碼。關鍵影格與容器格式可能改變確切區間；依賴前請先檢查匯出的剪輯。"
+          }
+        }
+      }
+    },
+    "Play Range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereich abspielen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir rango"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire la plage"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Putar Rentang"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riproduci intervallo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "範囲を再生"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "범위 재생"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereik afspelen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odtwórz zakres"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduzir intervalo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spela upp intervall"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aralığı Oynat"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phát phạm vi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放范围"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放範圍"
+          }
+        }
+      }
+    },
+    "Play from the start bracket and pause at the end bracket (⌘↩)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vom Startmarker abspielen und am Endmarker pausieren (⌘↩)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir desde la marca de inicio y pausar en la marca de fin (⌘↩)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire depuis le repère de début et mettre en pause au repère de fin (⌘↩)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Putar dari penanda awal dan jeda di penanda akhir (⌘↩)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riproduci dal segnalino di inizio e metti in pausa al segnalino di fine (⌘↩)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始位置から再生し、終了位置で一時停止します (⌘↩)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작 표시에서 재생하고 끝 표시에서 일시정지 (⌘↩)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afspelen vanaf de startmarkering en pauzeren bij de eindmarkering (⌘↩)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odtwórz od znacznika początku i zatrzymaj na znaczniku końca (⌘↩)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduzir desde a marca de início e pausar na marca de fim (⌘↩)"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spela upp från startmarkeringen och pausa vid slutmarkeringen (⌘↩)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlangıç işaretinden oynat ve bitiş işaretinde duraklat (⌘↩)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phát từ điểm đánh dấu bắt đầu và tạm dừng tại điểm đánh dấu kết thúc (⌘↩)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从开始标记处播放，并在结束标记处暂停 (⌘↩)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從開始標記處播放，並在結束標記處暫停 (⌘↩)"
+          }
+        }
+      }
+    },
+    "Play range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereich abspielen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir rango"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire la plage"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Putar rentang"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riproduci intervallo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "範囲を再生"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "범위 재생"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereik afspelen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odtwórz zakres"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduzir intervalo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spela upp intervall"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aralığı oynat"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phát phạm vi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放范围"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放範圍"
           }
         }
       }
@@ -1819,6 +4157,12 @@
             "value" : "Lecture de la durée et des pistes de la vidéo…"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membaca durasi dan trek video…"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1837,10 +4181,34 @@
             "value" : "비디오 길이와 트랙을 읽는 중…"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videoduur en sporen lezen…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczytywanie długości i ścieżek wideo…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lendo a duração e as faixas do vídeo…"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läser videons längd och spår…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video süresi ve parçaları okunuyor…"
           }
         },
         "vi" : {
@@ -1853,6 +4221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在读取视频时长和轨道…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在讀取影片長度與軌道…"
           }
         }
       }
@@ -1877,6 +4251,12 @@
             "value" : "Durée demandée : %@ s (%@)"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durasi yang diminta: %@ dtk (%@)"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1895,10 +4275,34 @@
             "value" : "요청한 길이: %@초 (%@)"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gevraagde lengte: %@ s (%@)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Żądana długość: %@ s (%@)"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duração solicitada: %@ s (%@)"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begärd längd: %@ s (%@)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İstenen uzunluk: %@ sn (%@)"
           }
         },
         "vi" : {
@@ -1911,6 +4315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要求长度：%@ 秒（%@）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要求長度：%@ 秒（%@）"
           }
         }
       }
@@ -1935,6 +4345,12 @@
             "value" : "Rétablir la plage sur toute la vidéo"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atur Ulang Rentang ke Seluruh Video"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1953,10 +4369,34 @@
             "value" : "범위를 전체 비디오로 재설정"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereik terugzetten naar hele video"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zresetuj zakres do całego wideo"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Redefinir intervalo para o vídeo inteiro"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Återställ intervallet till hela videon"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aralığı Tüm Videoya Sıfırla"
           }
         },
         "vi" : {
@@ -1969,6 +4409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将范围重置为整个视频"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將範圍重設為整部影片"
           }
         }
       }
@@ -1993,6 +4439,12 @@
             "value" : "Afficher la vidéo exportée dans le Finder"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tampilkan video yang diekspor di Finder"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2011,10 +4463,34 @@
             "value" : "내보낸 비디오를 Finder에서 보기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geëxporteerde video tonen in Finder"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokaż wyeksportowane wideo w Finderze"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar vídeo exportado no Finder"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa exporterad video i Finder"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dışa aktarılan videoyu Finder'da göster"
           }
         },
         "vi" : {
@@ -2027,6 +4503,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在访达中显示导出的视频"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Finder 中顯示匯出的影片"
           }
         }
       }
@@ -2051,6 +4533,12 @@
             "value" : "Enregistré : %@. Durée relue : %@ s ; demandée : %@ s."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tersimpan %@. Durasi saat dibaca: %@ dtk; diminta: %@ dtk."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2069,10 +4557,34 @@
             "value" : "저장됨: %@. 읽어 본 길이: %@초, 요청: %@초."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opgeslagen %@. Gelezen duur: %@ s; gevraagd: %@ s."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisano %@. Odczytany czas trwania: %@ s; żądany: %@ s."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvo: %@. Duração lida: %@ s; solicitada: %@ s."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sparad %@. Läst längd: %@ s; begärd: %@ s."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kaydedildi. Okunan süre: %@ sn; istenen: %@ sn."
           }
         },
         "vi" : {
@@ -2085,6 +4597,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已保存 %@。读取时长：%@ 秒；要求：%@ 秒。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已儲存 %@。讀回長度：%@ 秒；要求：%@ 秒。"
           }
         }
       }
@@ -2109,6 +4627,12 @@
             "value" : "Choisissez une vidéo lisible d’une durée maximale de quatre heures."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih video yang dapat dibaca dengan durasi hingga empat jam."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2127,10 +4651,34 @@
             "value" : "4시간 이하의 읽을 수 있는 비디오를 선택하세요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecteer een leesbare video van maximaal vier uur."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz czytelne wideo o długości do czterech godzin."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha um vídeo legível de até quatro horas."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj en läsbar video på högst fyra timmar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Okunabilen, en fazla dört saat uzunluğunda bir video seçin."
           }
         },
         "vi" : {
@@ -2143,6 +4691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请选择可读取且不超过四小时的视频。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請選擇可讀取且不超過四小時的影片。"
           }
         }
       }
@@ -2167,6 +4721,12 @@
             "value" : "Choisissez un fichier vidéo ordinaire d’au plus 2 Gio."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih file video biasa berukuran paling besar 2 GiB."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2185,10 +4745,34 @@
             "value" : "2GiB 이하의 일반 비디오 파일을 선택하세요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecteer een gewoon videobestand van maximaal 2 GiB."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz zwykły plik wideo o rozmiarze co najwyżej 2 GiB."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha um arquivo de vídeo comum de até 2 GiB."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj en vanlig videofil på högst 2 GiB."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En fazla 2 GiB boyutunda normal bir video dosyası seçin."
           }
         },
         "vi" : {
@@ -2201,6 +4785,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请选择不超过 2 GiB 的普通视频文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請選擇不超過 2 GiB 的一般影片檔案。"
           }
         }
       }
@@ -2225,6 +4815,12 @@
             "value" : "Aperçu de la vidéo source"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pratinjau video sumber"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2243,10 +4839,34 @@
             "value" : "원본 비디오 미리보기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorbeeld van bronvideo"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podgląd wideo źródłowego"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pré-visualização do vídeo de origem"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Förhandsgranskning av källvideo"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaynak video önizlemesi"
           }
         },
         "vi" : {
@@ -2259,6 +4879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "源视频预览"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "來源影片預覽"
           }
         }
       }
@@ -2283,6 +4909,12 @@
             "value" : "Début"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mulai"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2301,10 +4933,34 @@
             "value" : "시작"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begin"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Początek"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Início"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlangıç"
           }
         },
         "vi" : {
@@ -2317,6 +4973,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开始"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始"
           }
         }
       }
@@ -2341,6 +5003,12 @@
             "value" : "Secondes de début"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detik awal"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2359,10 +5027,34 @@
             "value" : "시작 초"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginseconden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sekundy początku"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Segundos iniciais"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startsekunder"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlangıç saniyesi"
           }
         },
         "vi" : {
@@ -2375,6 +5067,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开始秒数"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始秒數"
           }
         }
       }
@@ -2399,6 +5097,12 @@
             "value" : "Heure de début"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waktu mulai"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2417,10 +5121,34 @@
             "value" : "시작 시간"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starttijd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czas początku"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hora de início"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starttid"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlangıç zamanı"
           }
         },
         "vi" : {
@@ -2433,6 +5161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开始时间"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始時間"
           }
         }
       }
@@ -2457,6 +5191,12 @@
             "value" : "Le dossier temporaire du système est indisponible."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder sementara sistem tidak tersedia."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2475,10 +5215,34 @@
             "value" : "시스템 임시 폴더를 사용할 수 없습니다."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De tijdelijke map van het systeem is niet beschikbaar."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemowy folder tymczasowy jest niedostępny."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A pasta temporária do sistema não está disponível."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemets tillfälliga mapp är inte tillgänglig."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistemin geçici klasörü kullanılamıyor."
           }
         },
         "vi" : {
@@ -2491,6 +5255,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "系统临时文件夹不可用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系統暫存資料夾無法使用。"
           }
         }
       }
@@ -2515,6 +5285,12 @@
             "value" : "Ce fichier n’est pas une vidéo que CutFast peut ouvrir."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File ini bukan video yang dapat dibuka CutFast."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2533,10 +5309,34 @@
             "value" : "CutFast에서 열 수 있는 비디오 파일이 아닙니다."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit bestand is geen video die CutFast kan openen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten plik nie jest wideo, które CutFast może otworzyć."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este arquivo não é um vídeo que o CutFast pode abrir."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filen är inte en video som CutFast kan öppna."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu dosya CutFast'in açabileceği bir video değil."
           }
         },
         "vi" : {
@@ -2549,6 +5349,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此文件不是 CutFast 可以打开的视频。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此檔案不是 CutFast 可以開啟的影片。"
           }
         }
       }
@@ -2573,6 +5379,12 @@
             "value" : "Cette vidéo ne peut pas être exportée dans le format choisi en passthrough. Pas de réencodage de secours."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video ini tidak dapat diekspor dalam format yang dipilih menggunakan passthrough. Tidak ada cadangan pengodean ulang."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2591,10 +5403,34 @@
             "value" : "이 비디오는 선택한 형식으로 패스스루 내보내기를 할 수 없습니다. 재인코딩으로 대체하지 않습니다."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze video kan niet met passthrough in het gekozen formaat worden geëxporteerd. Er is geen terugval naar opnieuw coderen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tego wideo nie można wyeksportować w wybranym formacie metodą passthrough. Brak awaryjnego ponownego kodowania."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este vídeo não pode ser exportado no formato escolhido com passthrough. Sem recodificação alternativa."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videon kan inte exporteras i det valda formatet med passthrough. Ingen återgång till omkodning."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu video seçilen biçimde passthrough ile dışa aktarılamıyor. Yeniden kodlamaya geri dönüş yok."
           }
         },
         "vi" : {
@@ -2607,6 +5443,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法以所选格式通过直通方式导出此视频。不会回退到重新编码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法以所選格式使用直通方式匯出此影片。不會改用重新編碼。"
           }
         }
       }
@@ -2631,6 +5473,12 @@
             "value" : "Rogner"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potong"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2649,10 +5497,34 @@
             "value" : "다듬기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bijsnijden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przytnij"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cortar"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trimma"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kırp"
           }
         },
         "vi" : {
@@ -2662,6 +5534,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "修剪"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "修剪"
@@ -2689,6 +5567,12 @@
             "value" : "Rogner une vidéo"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potong video"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2707,10 +5591,34 @@
             "value" : "비디오 다듬기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een video bijsnijden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przytnij wideo"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cortar um vídeo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trimma en video"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir videoyu kırp"
           }
         },
         "vi" : {
@@ -2723,6 +5631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "修剪视频"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "修剪影片"
           }
         }
       }
@@ -2747,6 +5661,12 @@
             "value" : "Plage de rognage"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rentang potong"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2765,10 +5685,34 @@
             "value" : "다듬기 범위"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bijsnijdbereik"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zakres przycinania"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intervalo de corte"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trimningsintervall"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kırpma aralığı"
           }
         },
         "vi" : {
@@ -2781,6 +5725,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "修剪范围"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "修剪範圍"
           }
         }
       }
@@ -2805,6 +5755,12 @@
             "value" : "Attendez la fin de la tâche en cours avant d’ouvrir une autre vidéo."
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunggu hingga proses saat ini selesai sebelum membuka video lain."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2823,10 +5779,34 @@
             "value" : "현재 작업이 끝난 후 다른 비디오를 여세요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wacht tot de huidige taak is voltooid voordat je een andere video opent."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poczekaj na zakończenie bieżącego zadania, zanim otworzysz kolejne wideo."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aguarde a conclusão da tarefa atual antes de abrir outro vídeo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vänta tills det aktuella jobbet är klart innan du öppnar en annan video."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başka bir video açmadan önce geçerli işin bitmesini bekleyin."
           }
         },
         "vi" : {
@@ -2839,6 +5819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请等待当前任务完成后再打开其他视频。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請等待目前的工作完成，再開啟其他影片。"
           }
         }
       }
@@ -2863,6 +5849,12 @@
             "value" : "de %@ à %@, %@ secondes sur %@"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dari %@ sampai %@, %@ detik dari %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2881,10 +5873,34 @@
             "value" : "%@부터 %@까지, %@초 / 전체 %@초"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "van %@ tot %@, %@ seconden van %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "od %@ do %@, %@ sekund z %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "de %@ a %@, %@ segundos de %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "från %@ till %@, %@ sekunder av %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ile %@ arası, %@ saniye (toplam %@)"
           }
         },
         "vi" : {
@@ -2897,6 +5913,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "从 %@ 到 %@，共 %@ 秒（总长 %@ 秒）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從 %@ 到 %@，共 %@ 秒（總長 %@ 秒）"
           }
         }
       }

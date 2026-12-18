@@ -11,6 +11,98 @@ Read [strategy/STRATEGY.md](strategy/STRATEGY.md) and [strategy/README.md](strat
 - Agents prepare research, demos and drafts. Only the founder sends offers, quotes a price to a named person, spends ad budget or takes payment.
 - After editing the ledgers, run `python3 scripts/strategy.py ledger --write` and `python3 -m unittest discover -s strategy/tests`.
 
+## Long-tail publishing and offline ASO
+
+Plan toward **500 distinct experiences across four Foundries**, including substantive activities inside suites. The provisional share here is 50 experiences. Track standalone store listings separately. Follow the [portfolio roadmap](docs/EXCELLENCE-ROADMAP.md#long-tail-portfolio-plan) before selecting work, changing a title or preparing a store update. Existing approval and release requirements apply.
+
+- For each listing, record market, locale, one primary search phrase, buyer or player, competing alternative and the specific job or mechanic that earns a separate product. Check existing listings for overlap. Consolidate variants that serve the same intent.
+- Use DISCOVERY.json and the existing discovery portfolio. Lead with the input and deliverable. Compare “offline” with “on-device” or “local” where confidentiality matters. Keep the one-active-product limit and paid validation gates.
+- For every title review, record the current name, a natural localized challenger, why offline use matters and where the term belongs. Use the title only when it improves clarity. Otherwise use a supported secondary field, screenshot or description, or omit it. Avoid repeated keywords, cloned listings and literal translations. Check each store’s current metadata rules.
+- Demonstrate the advertised task disconnected on the release build, including restart and recovery. State any required initial download or activation. Preserve product identity and IDs. Record proposed edits and evidence before publishing through the normal release process.
+
+### Search intent and direct competition
+
+Apply this review to every new concept and every material product or listing update. Start with the most frequent, costly or frustrating problem the target user can demonstrate. Use the phrases below as search hypotheses. Choose one primary intent per locale and only supporting terms that describe the actual experience.
+
+| Intent | Example searches | What the product must deliver before claiming it |
+| --- | --- | --- |
+| Offline | Offline Chess, Offline Canasta | Complete, save and resume the core activity disconnected. Disclose setup downloads. |
+| No WiFi | Solitaire No WiFi | Play with Wi-Fi and cellular disabled, including a cold start. |
+| No ads | Sudoku No Ads | Verify all advertised modes and tiers. If only a paid tier removes ads, name that tier explicitly. |
+| Large print | Large Print Word Search | Keep the grid, clues and controls legible at larger sizes on the smallest supported screen. |
+| Seniors | Card Games for Seniors | Observe older players starting, playing and recovering from mistakes without assistance. |
+| Two players | Two Player Checkers | Two people can finish a match. Name the mode, such as pass-and-play, local network or online. |
+| No timer | Sudoku Without Timer | Let people finish without a countdown, timeout or time penalty. |
+| Travel | Airplane Games Offline | Test airplane mode, interruptions, restart and recovery during a trip. |
+| Privacy | Private Offline Journal | Verify storage, backups, deletion and outbound traffic. Explain any optional sharing. |
+| Professional | Offline Temperature Log | Complete a real shift offline and produce a usable record. Avoid unsupported compliance claims. |
+| Local AI | Offline Voice Transcriber | Run inference disconnected on supported hardware. State model size, setup and device limits. |
+| Ownership | PDF Editor No Subscription | Verify purchase terms, ongoing access and export. Name any separately billed services. |
+
+### Product, ASO and offline acceptance tests
+
+For each product and locale, choose **2–4 relevant modifiers** below around one unbranded task. Record the exact query, the reason someone would switch, and a build test for each promise. Lead with the natural local phrase in the title where it fits. Use the subtitle or short description to explain the benefit and screenshot one to show it. Avoid repetition, keyword stuffing and claims the shipped tier cannot prove.
+
+| Search modifiers | Evidence required |
+| --- | --- |
+| offline, no wifi, no internet, works offline | From a fresh install with radios off, cold-start, complete every core flow, save, relaunch, restore and export without an account. Separately disclose and test optional downloads. Label LAN dependencies explicitly. |
+| no subscription, one time purchase, no account, buy once | Keep basic local work free of recurring cloud gates. Where paid access is authorized, prefer a transparent one-time unlock and test continued offline use. |
+| no ads, ad free, minimal, no bloat, fast | Open directly into a usable action in under 3 seconds on the slowest supported device. No onboarding carousel, login wall or forced interstitial. Verify ad-free claims across the promised scope. |
+| private, local only, no cloud, encrypted, on device | Store locally by default. Exclude third-party ad tracking. Check traffic, logs, backup destinations and encryption boundaries. |
+| offline ai, local ai, on device ai, private ai | Test inference disconnected and inspect traffic when connected. No silent remote fallback. Measure model size, latency, memory and unsupported-device behavior. |
+| log, tracker, inspector, calculator, offline report | Complete a real field task and generate a usable local PDF or CSV where records are needed. |
+| large print, for seniors, big buttons, high contrast, simple | Offer a preset with body text at least 18 pt or platform equivalent, generous targets and a mode meeting WCAG AAA text contrast. Check scaling and clipping. |
+| no timer, untimed, relaxed, calm | Make countdown challenges opt-in for relaxed modes. Avoid energy gates and artificial waits. |
+| airplane, flight, road trip, travel offline | Aim for a base download below 50 MB where feasible. Measure battery use and test preloaded packs without service. |
+| two player, 2 player, same device, pass and play | Start a local round without signup or a lobby. Test private handoff and resume for both players. |
+
+For every product with saved user data or progress, ship offline backup, tested restore and human-readable export (CSV, JSON, PDF or Markdown). Protect sensitive backups and require explicit user action for readable exports. Never dump secrets by default. Record when a stateless tool has nothing to export.
+
+### Choosing what to build or improve
+
+1. **Rank demand before coding.** Compare the proposed work with improving an existing title for the same audience. Record the storefront, locale, date and sources in the product brief. Favor repeated user problems with evidence of search demand, repeat use or spending. Seek two independent signals such as store acquisition data and recent reviews across competing products. Mark missing data unknown. Autocomplete, chart rank and a launch spike alone cannot establish demand.
+2. **Compete with current leaders.** Before feature coding, compare 3–5 leading direct competitors. Use dated top-grossing evidence for the category and storefront where available. Otherwise mark grossing rank unknown and cite observable proxies such as charts and recent review activity. Group recent 1–3 star reviews by repeated complaint, record sample sizes and dates, and choose the most consequential recurring pain. Benchmark the frequent task in taps, time or errors and define the improvement that would justify switching. If evidence is sparse, test with users before treating the pain as established. Include the strongest free or built-in alternative and a paid leader where relevant. Record names, links, versions, prices and why each is comparable. Keep competitor names out of keyword fields. Use original branding, assets and interactions.
+3. **Win a task users care about.** Reproduce a recurring complaint on the current rival where possible. Before building, write down the user, task, baseline, target improvement and stop condition. Run the same task on comparable devices and record failures as well as wins. Keep untested comparisons labeled as hypotheses. If users see no meaningful advantage, narrow the scope, improve an existing product or park the idea.
+4. **Measure the result.** Compare search discovery, completion, repeat use and net contribution against the previous listing and sibling titles. Check displacement across the portfolio. Expand only when the gain persists beyond launch and meets the existing Foundry gates. Avoid separate releases for synonymous keywords.
+
+For FormMerge, compare a 50-row batch with two invalid entries against the leading Mac alternative. Measure correction time and wrong outputs.
+
+### Standalone listing or suite
+
+Apply this decision to every existing product at its next update and to new proposals before scaffolding. Compare the closest sibling and a current category leader side by side. Default to an existing app, mode or themed suite when the audience, core interaction and return reason overlap. A standalone release needs an independent user need, substantial distinct functionality, a recognizable experience and an owner who can support it. A new keyword, skin, difficulty, region or rules toggle alone fails. Keep a suite coherent with shared progress or work history, direct entry to favorites and offline resume. Make it easy to reach each activity without browsing a catalog.
+
+Record the decision, alternatives, evidence, cost and review date in the product brief. For live titles, preserve access, purchases, saves, files and accessibility. Require an explicit migration and rollback plan before consolidation. Never delist automatically. Review [Apple 4.3 and 5.6.1](https://developer.apple.com/app-store/review/guidelines/) and [Google Play repetitive content](https://support.google.com/googleplay/android-developer/answer/9899034) where applicable. Verify current SDK, privacy, ratings, testing and submission requirements per account and channel before each release.
+
+### Product-specific design and store art
+
+- Every app, game and suite activity needs its own design direction. Document the audience, visual reference, signature interaction, screen hierarchy and one unconventional choice that improves the job or play. Define typography and scale, contrast, spacing, controls, icons, illustration, feedback, motion and reduced motion. Reuse engines, accessibility primitives and platform conventions. Keep suite navigation predictable while giving each activity its own visual logic.
+- Review first use, active work or play, completion, interruption, error and return on real target devices. Hide names, logos and color in side-by-side captures. If reviewers cannot recognize the product by layout and behavior or explain why the design helps, revise it. Benchmark time to first useful action and unaided completion against the leading alternative. Reject novelty that harms readability or recovery.
+- Art-direct an original icon, screenshot sequence and every applicable banner, feature graphic, preview and promotional crop. Lead with the real outcome or playable moment, then show the distinctive interaction and a verified benefit. Use current build captures with realistic synthetic data. No invented UI, generic device mockups, placeholder art, copied trade dress or unsupported claims.
+- Review each localized asset at search-thumbnail and full size, on narrow and wide surfaces. Check focal point, legibility, safe crops, contrast, text expansion and consistency with the shipped experience. Retain editable sources, rights, build ID and approved exports. Compare conversion and first-task completion after changing one asset at a time.
+
+### Required review feature for returning users
+
+Every eligible store build must implement a native review request at a natural pause after repeat use. Define a meaningful completion event per product. Default to three completed tasks or rounds across at least three distinct local days. Count every completed round regardless of outcome. Wait until work is saved and the user is idle. Use one shared budget across a suite, never one per mode.
+
+- Persist only local day counts, completion count, last attempt date and version. Reserve the attempt atomically before invoking the API. Allow at most one attempt per version and one per 120 days across updates, whichever is stricter. Respect platform suppression. Never retry on dismissal, failure or an invisible prompt. A new attempt requires a later qualifying session after both limits expire.
+- Never interrupt launch, onboarding, active tasks, purchases, sensitive workflows, errors or permission dialogs. Never use notifications, custom rating dialogs, satisfaction screening, rewards, positive-only selection or requests for a specific score. Keep support available to everyone. Suppress requests in child-directed contexts and where channel rules prohibit them. Record channel exceptions and use optional user-initiated feedback for unsupported builds.
+- Document the trigger, platform integration and suppression cases. Verify fresh install, eligible return, loss or win, duplicate events, restart, update, offline operation and unavailable API. A request is neither a guaranteed display nor a submitted review. Use aggregate store reports for ratings and written reviews per 1,000 first downloads over comparable periods. Monitor return rates and complaints. Disable intrusive triggers if experience deteriorates.
+
+Use [StoreKit RequestReviewAction](https://developer.apple.com/documentation/storekit/requesting-app-store-reviews) for Mac App Store distribution. FormMerge should pair the field mapping with a live document proof. Ask after a completed batch when the user has returned to the project list.
+
+## Offline-first product strategy
+
+Choose recurring jobs where working locally removes a real obstacle such as an upload restriction, poor connectivity, latency or loss of access. In the validation brief and discovery record, name the user, current workaround, local input, expected result and measurable advantage over the best alternative. Reject a proposal whose only advantage is an offline badge.
+
+- Keep launch, the core task, saving, reopening and applicable export or recovery usable without connectivity, a service account or a live license check after documented setup. Disclose any initial activation or asset download before users commit. Test first launch separately.
+- Prefer deterministic local code, then on-device inference where it improves outcomes. Document device limits, model size and recovery from interrupted downloads. Never silently switch to remote processing.
+- Keep network features optional and isolated. Document the destination, purpose, data sent and failure behavior. Require informed opt-in before sending content. Keep telemetry off and respect the sandbox. A timeout, revoked permission or unavailable service must leave local work intact.
+- Before release, run the [offline checks](docs/EXCELLENCE-ROADMAP.md#offline-release-checks) on the shipping build. Record missing evidence as unverified. Block release for a broken core path, data loss or undisclosed transmission. Limit public claims to the tested scope.
+
+## Idea intake registry
+
+Use the shared [idea registry](ideas/README.md) for incoming concepts. Keep new entries unvalidated, retain their source IDs, and link any overlap to `strategy/opportunities.json` or an existing `Apps/*/PRODUCT.md`. The registry does not change opportunity scores, recorded evidence, the one-active-product limit, the 70-point gate or the requirement for three independent paid commitments.
+
 ## Offline-first long-tail SEO / GEO / ASO (2026-12-10)
 
 Read [The Long Tail of Professional Workflows](strategy/OFFLINE-DISCOVERY.md) before scope, naming, marketing or release. Register existing/new projects in strategy/discovery/portfolio.json and create app-owned DISCOVERY.json using the template before new scope. Exact query, market, language, evidence source, competitor gap, buyer outcome and falsifiable test precede code. Distinguish Mac demand from iOS or web proxies. Offline/local claims require actual signed-build tests and documented exceptions; do not imply compliance. Map reviewed local-language metadata, real screenshots and public product facts to the tested workflow. One primary intent owner per market/locale/channel; no duplicate apps or doorway sites. Run python3 scripts/discovery.py and strategy tests; commercial QA also checks the discovery record. Preserve score ≥70, three independent paid commitments, at most one active product, parked lifetime track, one-time Core and all founder approval/security gates. No new spend, outreach, payments, telemetry, store submission or public deployment.

@@ -102,3 +102,13 @@ Commit: the mac-improve 20261214-1039 PR on top of `73a63c3`. Unsigned builds on
   - Screenshots, and signed sandbox drag and drop.
   - Native-speaker translation review.
   - Physical-device QA and independent review: not run (founder waiver 2026-12-12).
+
+## mac-improve run 2026-12-17 16:38 (source only; no build uploaded)
+
+Commit: the mac-improve 20261217-1638 PR on top of `d1975de`. Unsigned builds only; the version and build stay 1.0 (2), which is still WAITING_FOR_REVIEW.
+
+- **Unit tests:** `xcodebuild test … -skip-testing:FormMergeUITests -enableCodeCoverage YES CODE_SIGNING_ALLOWED=NO` executed **156 tests, 0 failures** (102 at base).
+- **Coverage:** FormMerge.app lines 94.78 % (1778/1876); base 93.98 % (1515/1612).
+- **Repo-root `swift test`:** exit 0. **Release build** (unsigned): BUILD SUCCEEDED, with 16 `.lproj` folders. Catalog: 158 extracted = 158 catalog keys, all 15 languages complete.
+- **Gate evidence added (unit level only, nothing marked passed):** G05 (Copy Row Values command and shortcut), G06 (current row marked by a symbol, combined VoiceOver row labels), G08 (file name pattern built from real columns).
+- **Not run:** UI tests, accessibility audit and screenshots (screen locked); manual VoiceOver and keyboard walkthrough; 5,000-row filter timing; native-speaker translation review; physical-device QA and independent review: not run (founder waiver 2026-12-12).

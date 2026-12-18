@@ -12,9 +12,15 @@ enum ChangeNavigation {
 
     /// Position under a filter: "Change 7 · 2 of 5 shown", where 7 is the change number. Unfiltered, same as above.
     static func position(selected: Int?, in result: CompareResult?, filter: ChangeFilter) -> String? {
-        guard filter != .all else { return position(selected: selected, in: result) }
+        position(selected: selected, in: result, filter: filter, query: "")
+    }
+
+    /// Position under a filter and a search query, counted over the changes both keep. A blank query is no search.
+    static func position(selected: Int?, in result: CompareResult?, filter: ChangeFilter, query: String) -> String? {
+        let searching = !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        guard filter != .all || searching else { return position(selected: selected, in: result) }
         guard let selected, let changes = result?.changes else { return nil }
-        let visible = filter.apply(to: changes)
+        let visible = filter.apply(to: changes, query: query)
         guard let index = visible.firstIndex(where: { $0.id == selected }) else { return nil }
         return String(localized: "Change \(selected) · \(index + 1) of \(visible.count) shown")
     }

@@ -28,15 +28,17 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and [security contract](../../
 ⓘ Text comparison only. …
 ```
 
-- Commands: File › Choose Original… (⌘O), Choose Revised… (⇧⌘O), Choose Both Versions… (⌥⌘O); View › Show All Changes / Insertions / Deletions / Replacements / Moves (⌘1–⌘5, also a picker in the Margin notes header; numbers never change and stepping stays within the shown kind); Compare › Compare (⌘R), Previous/Next Change (⌘[ / ⌘]), Swap Original and Revised, Export Redline PDF… (⌘E), Copy Change List (⇧⌘C). Toolbar mirrors Compare, previous/next and export, with help tags.
+- Commands: File › Choose Original… (⌘O), Choose Revised… (⇧⌘O), Choose Both Versions… (⌥⌘O); View › Show All Changes / Insertions / Deletions / Replacements / Moves (⌘1–⌘5, also a picker in the Margin notes header; numbers never change and stepping stays within the shown kind); Edit › Find in Changes (⌘F, listed before the standard Find submenu; focuses the search field under the Margin notes header, Escape clears it); Compare › Compare (⌘R), Previous/Next Change (⌘[ / ⌘]), Swap Original and Revised, Export Redline PDF… (⌘E), Copy Change List (⇧⌘C), Copy Selected Change (⌥⌘C; also Copy Change in a margin note's shortcut menu, same text as that change's block in the list). Toolbar mirrors Compare, previous/next and export, with help tags.
 - Drag and drop has file-picker and menu equivalents. Two files dropped on either slip or the empty desk fill both slips, older modification date as Original, and the status line says so. Cancel is available while busy (Escape).
 
 ## States and trust
 
 - First launch / empty: explains the job and accepted formats; Compare disabled until both slips are filled, and while both slips hold the same file (status line: "Both slips hold the same file…").
+- Slips: each filled slip reads "Format · size · Modified <date>" (missing values left out). When the Original's modification date is later than the Revised's, a line under the slips says "The Original was modified after the Revised. Swap if that's wrong." with a Swap button (icon and words, not colour). It is a hint and never blocks Compare.
+- Searching: Find in changes matches the deleted, inserted and moved text, ignoring case and accents, together with the kind filter; the header count and status line read "n of N shown"; no match shows "No changes contain “x”." with Clear Search. The query clears with the filter on any new file, swap, option change or Compare.
 - Filtered: a kind with no changes shows "No deletions in this comparison." with Show All Changes; the filter resets to All on any new file, swap, option change or Compare.
 - Busy: phase text and Cancel; a cancelled job publishes nothing.
-- Error: alert with the engine's plain-language message (locked, scanned/needs OCR, unsupported, empty, too large). Unsupported drops are refused with a message in the status line.
+- Error: alert with the engine's plain-language message (locked, scanned/needs OCR, unsupported, empty, too large). An export refused because a draft changed or went missing after Compare offers Compare Again beside OK. Unsupported drops are refused with a message in the status line.
 - Stale: changing a file, swapping or toggling quote folding discards the result and selection. Export re-hashes both sources and refuses if either is missing or changed since Compare, and checks the rendered PDF opens with pages before the save panel.
 - Result: identical text says "No differences were found in the compared text" and never implies formatting was checked. The notice is always visible.
 - Ownership: files are read, hashed and released; nothing is written beside them. Export goes only where the user chooses. No network, no telemetry. Sandbox: user-selected read-write only.
@@ -45,7 +47,7 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and [security contract](../../
 
 - Colour is never the only signal: strikethrough vs underline, "−" / "+" prefixes in notes, kind labels with symbols, and a PDF legend. Galley paragraphs speak "deleted: … inserted: …"; notes speak number, kind, location and text. Icon-only buttons have labels.
 - Status line shows "Change n of N" while stepping; selecting a change and finishing a comparison post a VoiceOver announcement; with Reduce Motion the galley jumps without animation.
-- Interface localized in nine languages (de, es, fr, it, ja, ko, pt-BR, vi, zh-Hans; not native-reviewed). Exported PDFs, the export file name and shared-engine messages (cancel/failure status, file errors, format names) stay English.
+- Interface localized in fifteen languages (de, es, fr, it, ja, ko, pt-BR, vi, zh-Hans; zh-Hant, nl, pl, tr, sv, id added 2026-12-17; none native-reviewed). Exported PDFs, the export file name and shared-engine messages (cancel/failure status, file errors, format names) stay English.
 - Not yet done: VoiceOver walkthrough, Full Keyboard Access, contrast measurement, Increase Contrast, dark-mode capture.
 - Engine sanity: 20k words with 50 edits diffs in well under a second in a debug test run; not a measured benchmark on target hardware.
 
@@ -58,6 +60,8 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and [security contract](../../
 - [ ] Real screenshots, icon sources and design scorecard recorded.
 
 ## Decision log
+
+- 2026-12-17: Find in changes narrows the margin notes and stepping only, like the kind filter; numbers, galley, change list and PDF keep every change. ⌘F goes to the Edit menu ahead of the system Find submenu (Billable's pattern). Slip dates are a hint (copied files and attachments can carry misleading dates), so the order line never blocks. Compare Again appears only for the source-changed/missing export refusals, matched against this comparison's own messages.
 
 - 2026-12-16: The change-kind filter narrows the margin notes and stepping only; the galley, Copy Change List and PDF keep every change so numbers stay shared. Same file in both slips refuses Compare rather than reporting "no differences". Custom inks replace system red/blue for contrast; Increase Contrast uses separate deeper inks.
 

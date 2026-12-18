@@ -1453,3 +1453,25 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Researched three candidates: music cue sheets from DAW markers, locksmith master key charts, ADR cue sheets. Cue sheets lead with five first-hand forum threads (Gearspace, VI-Control x2, Steinberg, MOTUnation) and paid alternatives at $99–$349 one-time or about $180 a year; no one-time, offline, every-DAW Mac tool was found.
 - Shipped: research note only, `docs/research/daily-ideas/2026-12-17-cue-sheet-lead.md`. No app scaffolded: 0 paid commitments, the AGENTS.md gate, and the founder question on daily builds is still open. No code, tests or builds run because no code changed.
 - Unverified: threads are 2016–2020; no composer interviewed; Mac share and the current PRO template not checked. Next action: founder answers the daily-build question; if pursuing, add the niche to `strategy/opportunities.json` and run 10 composer conversations.
+
+## 2026-12-17 10:38 +07 — mac-improve CutFast
+- Branch `feat/mac-improve-CutFast-20261217-1038` from `origin/main` `b0474b4`. CutFast's pass (2026-12-14) was the oldest among store apps; 0.1.0 (2) is in review, so improvements are merged only.
+- Shipped: Play Range (⌘↩) that pauses at the end bracket; 1 s / 0.1 s bracket nudges (⌥⌘ / ⌥⇧⌘ arrows) and VoiceOver adjust; free-space check before export; scrolling workspace for the minimum window; six more languages (63 keys × 15) and 16-locale 0.1.1 listing drafts.
+- Results: 79/79 app unit tests (was 54); app coverage 61.91% (base 55.32%); Release build succeeded; root swift test exit 0. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261217-1038-CutFast.md`.
+
+
+## 2026-12-17 16:38 +07 — mac-improve FormMerge
+- Branch `feat/mac-improve-FormMerge-20261217-1638` from `origin/main` `d1975de`. Form Merge's pass (2026-12-14) was the oldest among store apps; 1.0 (2) is in review, so improvements are merged only.
+- Shipped: Copy Row Values (⇧⌘C); Rows tray find and All/Problems/Excluded filter; the row stack follows the proof with a non-colour current-row marker and combined VoiceOver labels; Insert Column for the file name pattern; six more languages (158 keys × 15) and 16-locale listing drafts.
+- Results: 156/156 app unit tests (was 102); app coverage 94.78% (base 93.98%); Release build succeeded; root swift test exit 0. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261217-1638-FormMerge.md`.
+
+## 2026-12-17 22:38 +07 — mac-improve Redline
+- Branch `feat/mac-improve-Redline-20261217-2238` from `origin/main` `8ed5871`. Redline 1.0.2 (4) is READY_FOR_SALE and every other store app is in review, so Redline is the only app this run can release.
+- Shipped: Find in changes (⌘F); Copy Selected Change (⌥⌘C); slip size/date with an order warning and Swap; Compare Again after a refused export; six more languages (110 keys × 15) and 16-locale 1.0.3 listings.
+- Results: 146/146 app unit tests (was 111); app coverage 91.97 % (base 90.94 %); Release build succeeded; root swift test exit 0. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261217-2238-Redline.md`.
+
+## 2026-12-18 — daily niche app (no build)
+- Branch `claude/daily-app-20261218` from `origin/main` `265f499`, worktree under `/Volumes/SSD/mac-foundry-build`. The shared checkout was not touched.
+- Researched four candidates: translator word count and quotes, embroidery file viewer, UCS sound-effects renaming, and well-plate maps. All four were rejected for differentiation: a Mac-native tool (Wordledger $19.99, StitchBuddy $49.99) or free tools already do the narrow job.
+- Shipped: research note only, `docs/research/daily-ideas/2026-12-18-no-build.md`. No app scaffolded: no candidate passed, there are 0 paid commitments, and the founder question on daily builds is still open. No code, tests or builds were run because no code changed.
+- Unverified: all market claims come from web search, not buyer contact. Competitors' counting accuracy was not tested. Next action: founder decides whether the daily job keeps searching for niches or turns to validating the shortlist and the 12-17 cue-sheet lead.

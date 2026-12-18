@@ -2,7 +2,7 @@ import XCTest
 @testable import Redline
 
 final class LocalizationTests: XCTestCase {
-    private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi"]
+    private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi", "zh-Hant", "nl", "pl", "tr", "sv", "id"]
     private let sampleKeys = [
         "Lay two versions on the desk",
         "Margin notes",
@@ -12,11 +12,14 @@ final class LocalizationTests: XCTestCase {
         "Change %lld of %lld",
         "Both slips hold the same file. Choose the other version for one of them.",
         "Comparing locally on this Mac…",
+        "Find in changes",
+        "Copy Selected Change",
+        "Compare Again",
     ]
 
     private var appBundle: Bundle { Bundle(for: RedlineBundleToken.self) }
 
-    func testCatalogCoversAllNineLanguages() {
+    func testCatalogCoversAllFifteenLanguages() {
         let shipped = Set(appBundle.localizations.map { $0.lowercased() })
         for language in languages {
             XCTAssertTrue(
@@ -56,8 +59,8 @@ final class LocalizationTests: XCTestCase {
             }
         }
         let union = keySets.values.reduce(into: Set<String>()) { $0.formUnion($1) }
-        // 100 keys in the catalog; the floor leaves room for keys added or moved to a plural form.
-        XCTAssertGreaterThanOrEqual(union.count, 98, "the catalog lost strings")
+        // 110 keys in the catalog; the floor leaves room for keys added or moved to a plural form.
+        XCTAssertGreaterThanOrEqual(union.count, 108, "the catalog lost strings")
         for (language, keys) in keySets {
             XCTAssertEqual(keys, union, "\(language) is missing \(union.subtracting(keys).sorted())")
         }

@@ -104,3 +104,26 @@ Changes: change-kind filter (⌘1–⌘5, margin-note picker, filtered stepping,
 - iTMSTransporter upload: "1 package was uploaded successfully"; build 4 processing state VALID; usesNonExemptEncryption false; attached to version 1.0.2 (created 2026-12-16 via the API, release type MANUAL). `origin/main` 19b4c80 (PR #79) has the same Apps/Redline content as the archived commit.
 - Listing: en-US description, promotional text, keywords, What's New and review notes from APP-STORE.md; nine localized version and app-info localizations (de-DE, es-ES, fr-FR, it, ja, ko, pt-BR, zh-Hans, vi; machine-drafted, not native-reviewed). Screenshot carried over from 1.0.1 (does not show the new filter picker; recapture queued). `asc_ready.py`: all fields present.
 - App Review: submitted 2026-12-16 14:26 +07, submission `e03106e7-9699-4366-b68d-640a518687c9`, state WAITING_FOR_REVIEW.
+
+## mac-improve run 2026-12-17 22:38 (branch `feat/mac-improve-Redline-20261217-2238`)
+
+Changes: Find in changes (⌘F); Copy Selected Change (⌥⌘C) and note shortcut menu; slip size/date with a non-blocking order warning and Swap; Compare Again after a source-changed/missing export refusal; six more languages (110 keys × 15) and 1.0.3 listings for 16 locales. See [ideas](docs/improvements/ideas-20261217-2238.md) and [run log](../../docs/mac-improve-runs/20261217-2238-Redline.md).
+
+- `swift test` (repo root, own scratch path): exit 0, 138 test cases passed, 0 failed.
+- `xcodebuild test … -skip-testing:RedlineUITests CODE_SIGNING_ALLOWED=NO -enableCodeCoverage YES`: **Executed 146 tests, 0 failures, TEST SUCCEEDED** (35 new). Redline.app line coverage 90.94 % → 91.97 %.
+- Release build (unsigned): BUILD SUCCEEDED; 15 `.lproj` folders.
+- Gate movement (unit-level evidence only, none marked passed): G02/G05 search and single-change copy; G08/G11 order check and recompare recovery; G13 catalog completeness (not native-reviewed).
+- Not run: UI walkthrough, accessibility audit and screenshots (screen locked), VoiceOver/Full Keyboard Access by hand, physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12).
+
+## Candidate 1.0.3 (5) — 2026-12-17 (mac-improve release step)
+
+- Source: `origin/main` 728139a (PR #93) plus this bump (MARKETING_VERSION 1.0.3, CURRENT_PROJECT_VERSION 5; highest uploaded build was 4).
+- Redline unit tests at the bump commit: **Executed 146 tests, 0 failures**. Repo `swift test` on the PR #93 content: exit 0, 138 passed.
+- `xcodebuild archive -configuration Release DEVELOPMENT_TEAM=7MBXZKYSY4`: ARCHIVE SUCCEEDED; archive reports 1.0.3 (5).
+- Signed with a run-local copy of `sign-mas.sh` whose profile folder symlinks the Xcode-managed "Mac Team Store Provisioning Profile: com.runlumi.redline" (expires 2027-12-07); `codesign --verify --strict --deep` passed; entitlements: app-sandbox and files.user-selected.read-write only; installer signature checked with pkgutil. `Redline.pkg` SHA-256 `354293fe2f4ebdbbf59c87069a2f750bc16563ac3c6cac252cfec1676958c990`.
+- iTMSTransporter upload: "1 package was uploaded successfully"; build 5 VALID; usesNonExemptEncryption false (from Info.plist); attached to version 1.0.3, created 2026-12-17 via the API with release type **AFTER_APPROVAL** (founder instruction 2026-12-17).
+- Listing: en-US description, promotional text, keywords and What's New 1.0.3 from APP-STORE.md; 15 localized version listings (de-DE, es-ES, fr-FR, it, ja, ko, pt-BR, zh-Hans, vi, and new zh-Hant, nl-NL, pl, tr, sv, id) and app-info names/subtitles; support URL set on the six new locales; review notes updated with the ⌘F and ⌥⌘C steps. Machine-drafted translations, not native-reviewed. Screenshot carried over from 1.0.1 (it shows nothing the build lacks but not the new search field or slip captions; recapture queued). `asc_ready.py`: all fields present.
+- App Privacy "Data Not Collected" unchanged: no network APIs, analytics or accounts in `Apps/Redline/Sources`.
+- Physical-device QA on other Macs and independent review: not run (founder waiver 2026-12-12). UI walkthrough, accessibility audit, manual VoiceOver/keyboard: not run (screen locked).
+- Publication approval: founder's standing authorization of 2026-12-12 for the mac-improve cycle; release type AFTER_APPROVAL, so an approved build goes on sale without a separate release step.
+- App Review: submitted 2026-12-17 23:13 +07, submission `92def247-5dce-48bc-aa65-70b2296e055a`, state WAITING_FOR_REVIEW.

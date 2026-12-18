@@ -32,6 +32,12 @@ struct CompareCommands: Commands {
                 .keyboardShortcut("o", modifiers: [.command, .option])
                 .disabled(model?.isBusy ?? true)
         }
+        CommandGroup(before: .textEditing) {
+            // Listed before the standard Find submenu so ⌘F reaches the margin notes' search field first.
+            Button("Find in Changes") { model?.searchFocusRequest += 1 }
+                .keyboardShortcut("f", modifiers: .command)
+                .disabled(model?.result == nil || (model?.isBusy ?? true))
+        }
         CommandGroup(after: .toolbar) {
             filterButton(.all, "Show All Changes", "1")
             filterButton(.insertion, "Show Insertions", "2")
@@ -60,6 +66,9 @@ struct CompareCommands: Commands {
             Button("Copy Change List") { if let result = model?.result { ChangeListText.copy(result) } }
                 .keyboardShortcut("c", modifiers: [.command, .shift])
                 .disabled(model?.result == nil || (model?.isBusy ?? true))
+            Button("Copy Selected Change") { if let change = model?.selectedChange { ChangeListText.copy(change: change) } }
+                .keyboardShortcut("c", modifiers: [.command, .option])
+                .disabled(model?.selectedChange == nil || (model?.isBusy ?? true))
         }
     }
 

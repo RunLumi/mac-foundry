@@ -30,14 +30,27 @@ struct SlotBar: View {
     let model: CompareModel
 
     var body: some View {
-        HStack(alignment: .center, spacing: 12) {
-            SlotSlip(slot: .original, model: model)
-            Button("Swap Original and Revised", systemImage: "arrow.left.arrow.right") { model.swap() }
-                .labelStyle(.iconOnly)
-                .buttonStyle(.borderless)
-                .help("Swap Original and Revised")
-                .disabled(model.isBusy || (model.original == nil && model.revised == nil))
-            SlotSlip(slot: .revised, model: model)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .center, spacing: 12) {
+                SlotSlip(slot: .original, model: model)
+                Button("Swap Original and Revised", systemImage: "arrow.left.arrow.right") { model.swap() }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.borderless)
+                    .help("Swap Original and Revised")
+                    .disabled(model.isBusy || (model.original == nil && model.revised == nil))
+                SlotSlip(slot: .revised, model: model)
+            }
+            if model.showsOrderWarning {
+                HStack(spacing: 12) {
+                    Label(SlipDetails.orderWarning, systemImage: "exclamationmark.triangle")
+                        .font(.callout)
+                        .foregroundStyle(.foundrySecondary)
+                    Button("Swap") { model.swap() }
+                        .controlSize(.small)
+                        .disabled(model.isBusy)
+                    Spacer(minLength: 8)
+                }
+            }
         }
         .padding(.horizontal, 16).padding(.vertical, 12)
     }
@@ -56,7 +69,10 @@ struct SlotSlip: View {
                     .foregroundStyle(Desk.ochre)
                 if let url = model.url(for: slot) {
                     Text(url.lastPathComponent).font(.headline).lineLimit(1).truncationMode(.middle)
-                    Text(format(url)).font(.caption).foregroundStyle(.foundrySecondary)
+                    Text(SlipDetails.caption(format: format(url), bytes: model.info(for: slot)?.bytes,
+                                             modified: model.info(for: slot)?.modified))
+                        .font(.caption).foregroundStyle(.foundrySecondary)
+                        .lineLimit(1).truncationMode(.tail)
                 } else {
                     Text("Drop a file here").font(.headline).foregroundStyle(.foundrySecondary)
                     Text("PDF, Word, RTF or text").font(.caption).foregroundStyle(.foundrySecondary)

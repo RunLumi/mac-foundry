@@ -37,6 +37,9 @@ struct BenchView: View {
             if let result { ChangeNavigation.announce(ChangeNavigation.finished(result)) }
         }
         .alert("Redline could not finish", isPresented: errorShown) {
+            if model.canRecompareAfterError {
+                Button("Compare Again") { model.recompareAfterError() }
+            }
             Button("OK") { model.dismissError() }
         } message: { Text(model.errorMessage ?? "") }
         .onDisappear { model.cancel() }
@@ -64,7 +67,8 @@ struct BenchView: View {
             HSplitView {
                 RedlineGalley(result: result, selected: model.selected)
                     .frame(minWidth: 460, maxWidth: .infinity, maxHeight: .infinity)
-                MarginNotes(result: result, selected: $model.selected, filter: $model.filter)
+                MarginNotes(result: result, selected: $model.selected, filter: $model.filter,
+                            searchText: $model.searchText, focusRequest: model.searchFocusRequest)
                     .frame(minWidth: 260, idealWidth: 310, maxWidth: 380, maxHeight: .infinity)
             }
         } else {
@@ -163,7 +167,8 @@ struct StatusLine: View {
 
     @ViewBuilder private var counts: some View {
         if let summary = model.result?.summary {
-            if let position = ChangeNavigation.position(selected: model.selected, in: model.result, filter: model.filter) {
+            if let position = ChangeNavigation.position(selected: model.selected, in: model.result, filter: model.filter,
+                                                        query: model.searchText) {
                 Text(position).monospacedDigit().foregroundStyle(.foundrySecondary)
             }
             Text(RedlineText.counts(summary)).monospacedDigit()

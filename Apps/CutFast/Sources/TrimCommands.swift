@@ -22,19 +22,49 @@ struct TrimCommands: Commands {
                 .disabled(session?.busy ?? true)
         }
         CommandMenu("Trim") {
-            Button("Mark Start at Playhead") { session?.markStartAtPlayhead() }
-                .keyboardShortcut("[", modifiers: .command)
-                .disabled(!(session?.canEditRange ?? false))
-            Button("Mark End at Playhead") { session?.markEndAtPlayhead() }
-                .keyboardShortcut("]", modifiers: .command)
-                .disabled(!(session?.canEditRange ?? false))
+            Group {
+                Button("Mark Start at Playhead") { session?.markStartAtPlayhead() }
+                    .keyboardShortcut("[", modifiers: .command)
+                    .disabled(!(session?.canEditRange ?? false))
+                Button("Mark End at Playhead") { session?.markEndAtPlayhead() }
+                    .keyboardShortcut("]", modifiers: .command)
+                    .disabled(!(session?.canEditRange ?? false))
+                Divider()
+                Button("Go to Start") { session?.goToStart() }
+                    .keyboardShortcut("[", modifiers: [.command, .shift])
+                    .disabled(!(session?.canEditRange ?? false))
+                Button("Go to End") { session?.goToEnd() }
+                    .keyboardShortcut("]", modifiers: [.command, .shift])
+                    .disabled(!(session?.canEditRange ?? false))
+            }
             Divider()
-            Button("Go to Start") { session?.goToStart() }
-                .keyboardShortcut("[", modifiers: [.command, .shift])
-                .disabled(!(session?.canEditRange ?? false))
-            Button("Go to End") { session?.goToEnd() }
-                .keyboardShortcut("]", modifiers: [.command, .shift])
-                .disabled(!(session?.canEditRange ?? false))
+            Button("Play Range") { session?.playRange() }
+                .keyboardShortcut(.return, modifiers: .command)
+                .disabled(!(session?.canExportClip ?? false))
+            Divider()
+            Group {
+                Button("Move Start 1 s Earlier") { session?.nudgeStart(by: -TrimSession.coarseNudge) }
+                    .keyboardShortcut(.leftArrow, modifiers: [.command, .option])
+                    .disabled(!(session?.canEditRange ?? false))
+                Button("Move Start 1 s Later") { session?.nudgeStart(by: TrimSession.coarseNudge) }
+                    .keyboardShortcut(.rightArrow, modifiers: [.command, .option])
+                    .disabled(!(session?.canEditRange ?? false))
+                Button("Move End 1 s Earlier") { session?.nudgeEnd(by: -TrimSession.coarseNudge) }
+                    .keyboardShortcut(.leftArrow, modifiers: [.command, .option, .shift])
+                    .disabled(!(session?.canEditRange ?? false))
+                Button("Move End 1 s Later") { session?.nudgeEnd(by: TrimSession.coarseNudge) }
+                    .keyboardShortcut(.rightArrow, modifiers: [.command, .option, .shift])
+                    .disabled(!(session?.canEditRange ?? false))
+                Divider()
+                Button("Move Start 0.1 s Earlier") { session?.nudgeStart(by: -TrimSession.fineNudge) }
+                    .disabled(!(session?.canEditRange ?? false))
+                Button("Move Start 0.1 s Later") { session?.nudgeStart(by: TrimSession.fineNudge) }
+                    .disabled(!(session?.canEditRange ?? false))
+                Button("Move End 0.1 s Earlier") { session?.nudgeEnd(by: -TrimSession.fineNudge) }
+                    .disabled(!(session?.canEditRange ?? false))
+                Button("Move End 0.1 s Later") { session?.nudgeEnd(by: TrimSession.fineNudge) }
+                    .disabled(!(session?.canEditRange ?? false))
+            }
             Divider()
             Button("Reset Range to Whole Video") { session?.resetRange() }
                 .keyboardShortcut("r", modifiers: .command)

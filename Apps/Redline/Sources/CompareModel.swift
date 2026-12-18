@@ -2,6 +2,7 @@ import SwiftUI
 import Observation
 import PDFKit
 import FoundryCompare
+import FoundryCore
 import FoundryUI
 
 enum Slot: String, Identifiable {
@@ -16,6 +17,9 @@ enum Slot: String, Identifiable {
 final class CompareModel {
     private(set) var original: URL?
     private(set) var revised: URL?
+    /// Size and modification date of each slot's file, read when the file is placed.
+    private(set) var originalInfo: SlipFileInfo?
+    private(set) var revisedInfo: SlipFileInfo?
     var foldQuotes = true { didSet { invalidate() } }
     /// Presents the file importer while non-nil. SwiftUI clears it through the `isPresented`
     /// binding *before* delivering the chosen file, so the request is also kept in `requestedSlot`.
@@ -23,11 +27,11 @@ final class CompareModel {
     private var requestedSlot: Slot?
     var selected: Int?
     /// Which kinds of change are listed and stepped through; the numbers and exports always keep every change.
-    var filter: ChangeFilter = .all {
-        didSet {
-            if let selected, !visibleChanges.contains(where: { $0.id == selected }) { self.selected = nil }
-        }
-    }
+    var filter: ChangeFilter = .all { didSet { dropHiddenSelection() } }
+    /// Text typed in Find in changes; narrows the list together with `filter`.
+    var searchText: String = "" { didSet { dropHiddenSelection() } }
+    /// Incremented by Find in Changes (⌘F) so the margin notes move keyboard focus to the search field.
+    var searchFocusRequest = 0
     var slotMessage: String?
     var exportDocument: ExportDocument?
     var exporting = false
@@ -47,13 +51,30 @@ final class CompareModel {
         return Self.isSameFile(original, revised)
     }
     var canCompare: Bool { original != nil && revised != nil && !isBusy && !sameFileInBothSlots }
-    /// The changes the current filter shows, in order.
-    var visibleChanges: [Change] { filter.apply(to: result?.changes ?? []) }
+    /// The changes the current filter and search show, in order.
+    var visibleChanges: [Change] { filter.apply(to: result?.changes ?? [], query: searchText) }
+    /// The selected change itself, for copying a single block.
+    var selectedChange: Change? { result?.changes.first { $0.id == selected } }
     var hasChanges: Bool { !visibleChanges.isEmpty && !isBusy }
     var canExport: Bool { result != nil && !isBusy }
     var errorMessage: String? { job.error ?? exportJob.error }
 
     func url(for slot: Slot) -> URL? { slot == .original ? original : revised }
+
+    func info(for slot: Slot) -> SlipFileInfo? { slot == .original ? originalInfo : revisedInfo }
+
+    /// True when the Original file is newer than the Revised one, so the slots may be in the wrong order.
+    var showsOrderWarning: Bool {
+        SlipDetails.originalIsNewer(original: originalInfo?.modified, revised: revisedInfo?.modified)
+    }
+
+    /// Reads size and modification date; a value the file system does not report is nil.
+    private static func fileInfo(of url: URL) -> SlipFileInfo {
+        let values = LocalFiles.withAccess(to: url) { file in
+            try? file.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey])
+        }
+        return SlipFileInfo(bytes: values?.fileSize, modified: values?.contentModificationDate)
+    }
 
     /// Handles the file importer's answer for the slot that requested it; a result is used once.
     func finishImport(_ outcome: Result<URL, Error>) {
@@ -74,7 +95,13 @@ final class CompareModel {
             return false
         }
         slotMessage = nil
-        if slot == .original { original = url } else { revised = url }
+        if slot == .original {
+            original = url
+            originalInfo = Self.fileInfo(of: url)
+        } else {
+            revised = url
+            revisedInfo = Self.fileInfo(of: url)
+        }
         invalidate()
         if sameFileInBothSlots { slotMessage = Self.sameFileMessage }
         return true
@@ -121,7 +148,9 @@ final class CompareModel {
             return false
         }
         let secondIsOlder = modificationDate(of: second) < modificationDate(of: first)
-        (original, revised) = secondIsOlder ? (second, first) : (first, second)
+        let (older, newer) = secondIsOlder ? (second, first) : (first, second)
+        (original, revised) = (older, newer)
+        (originalInfo, revisedInfo) = (Self.fileInfo(of: older), Self.fileInfo(of: newer))
         invalidate()
         slotMessage = String(localized: "Ordered by modification date. Swap if that’s wrong.")
         return true
@@ -133,7 +162,13 @@ final class CompareModel {
 
     /// Empties a slot; drops the same-file message, since the slots can no longer hold one file twice.
     func clear(_ slot: Slot) {
-        if slot == .original { original = nil } else { revised = nil }
+        if slot == .original {
+            original = nil
+            originalInfo = nil
+        } else {
+            revised = nil
+            revisedInfo = nil
+        }
         invalidate()
         if slotMessage == Self.sameFileMessage { slotMessage = nil }
     }
@@ -142,6 +177,7 @@ final class CompareModel {
     func swap() {
         guard !isBusy else { return }
         (original, revised) = (revised, original)
+        (originalInfo, revisedInfo) = (revisedInfo, originalInfo)
         invalidate()
         if sameFileInBothSlots { slotMessage = Self.sameFileMessage }
     }
@@ -150,6 +186,7 @@ final class CompareModel {
         guard canCompare, let original, let revised else { return }
         selected = nil
         filter = .all
+        searchText = ""
         let options = CompareOptions(normalization: NormalizationOptions(foldQuotes: foldQuotes))
         job.run(String(localized: "Comparing locally on this Mac…")) {
             try DocumentComparer(options: options).compare(originalURL: original, revisedURL: revised)
@@ -202,14 +239,38 @@ final class CompareModel {
         exportJob.error = nil
     }
 
+    /// True when the export was refused because a source changed or went missing, both slots still hold
+    /// files, and the bench is idle. The refusal is matched against the messages this comparison could produce.
+    var canRecompareAfterError: Bool {
+        guard let message = exportJob.error, let result, original != nil, revised != nil, !isBusy else { return false }
+        let refusals: [ExportGuardError] = [
+            .changed(name: result.original.name), .missing(name: result.original.name),
+            .changed(name: result.revised.name), .missing(name: result.revised.name),
+        ]
+        return refusals.contains { $0.errorDescription == message }
+    }
+
+    /// Dismisses a refused export and compares the files again, so the new result reads them as they are now.
+    func recompareAfterError() {
+        guard canRecompareAfterError else { return }
+        dismissError()
+        compare()
+    }
+
     var exportName: String {
         let names = [original, revised].compactMap { $0?.deletingPathExtension().lastPathComponent }
         return "Redline – " + names.joined(separator: " vs ") + ".pdf"
     }
 
+    /// Clears the selection when the change it names is no longer in the visible list.
+    private func dropHiddenSelection() {
+        if let selected, !visibleChanges.contains(where: { $0.id == selected }) { self.selected = nil }
+    }
+
     private func invalidate() {
         selected = nil
         filter = .all
+        searchText = ""
         exportDocument = nil
         if job.busy { job.cancel() } else { job.reset() }
         exportJob.reset()

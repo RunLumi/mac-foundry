@@ -3,19 +3,27 @@ import XCTest
 
 /// Checks that the built app ships every language and that every compiled language table is complete.
 final class LocalizationTests: XCTestCase {
-    private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi"]
+    private let languages = [
+        "de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi",
+        "zh-Hant", "nl", "pl", "tr", "sv", "id",
+    ]
     private let sampleKeys = [
         "Merge",
         "Choose Template PDF…",
         "Reload Inputs",
         "Next Row With Problem",
         "Drop a fillable PDF or a CSV",
+        "Copy Row Values",
+        "Find a row or value",
+        "Insert Column",
+        "No matching rows",
+        "on the proof",
     ]
 
     /// A class from the app module, so this resolves to FormMerge.app even when the tests run hosted.
     private var appBundle: Bundle { Bundle(for: WorkspaceModel.self) }
 
-    func testCatalogCoversAllNineLanguages() {
+    func testCatalogCoversAllFifteenLanguages() {
         let shipped = Set(appBundle.localizations.map { $0.lowercased() })
         for language in languages {
             XCTAssertTrue(
@@ -62,8 +70,8 @@ final class LocalizationTests: XCTestCase {
             }
         }
         let union = keySets.values.reduce(into: Set<String>()) { $0.formUnion($1) }
-        // 139 plain keys in the catalog; the floor leaves room for keys that move to a plural form.
-        XCTAssertGreaterThanOrEqual(union.count, 111, "the catalog lost strings")
+        // 153 plain keys in the catalog; the floor leaves room for keys that move to a plural form.
+        XCTAssertGreaterThanOrEqual(union.count, 125, "the catalog lost strings")
         for (language, keys) in keySets {
             XCTAssertEqual(keys, union, "\(language) is missing \(union.subtracting(keys).sorted())")
         }
