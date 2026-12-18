@@ -1486,3 +1486,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Branch `feat/mac-improve-PhotoTidy-20261218-1638` from `origin/main` `b7510d0`. PhotoTidy's pass (2026-12-14) was the oldest among store apps; 0.1.0 (3) is in review, so improvements are merged only.
 - Shipped: plural-correct summaries; creation date and "Oldest copy" date label on exact copies; results kept after a Trash move; pair stepping (⌘[ / ⌘]) and Reveal Both in Finder; six more languages (76 keys × 15) and 16-locale listing drafts.
 - Results: 96/96 app unit tests (was 40); app coverage 60.32% (base 54.55%); Release build succeeded; root swift test exit 0; 3/3 accessibility audits (empty state only). Run log: `docs/mac-improve-runs/20261218-1638-PhotoTidy.md`.
+
+## 2026-12-18 22:38 +07 — mac-improve PrintPreflight
+- Branch `feat/mac-improve-PrintPreflight-20261218-2238` from `origin/main` `fc105b0`. PrintPreflight's pass (2026-12-15) was the oldest among store apps; 0.1.0 (3) is in review and the app is high-consequence, so improvements are merged only.
+- Shipped: page-box inspector with measured bleed per edge (issue-to-geometry, first cut); Next/Previous Warning (⌘] / ⌘[) and copy finding; review PDF criteria line, date and job-named file; six more languages (75 keys × 15) and 16-locale listing drafts.
+- Results: 96/96 app unit tests (was 34); app coverage 75.59% (base 68.15%); Release build succeeded; root swift test exit 0; UI tests not run (Mac in use). Run log: `docs/mac-improve-runs/20261218-2238-PrintPreflight.md`.

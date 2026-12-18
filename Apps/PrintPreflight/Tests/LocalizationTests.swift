@@ -3,7 +3,10 @@ import XCTest
 
 /// Checks that the built app ships every language and that every compiled language table is complete.
 final class LocalizationTests: XCTestCase {
-    private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi"]
+    private let languages = [
+        "de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi",
+        "zh-Hant", "nl", "pl", "tr", "sv", "id",
+    ]
     private let sampleKeys = [
         "Inspect",
         "Choose PDFs or folders",
@@ -11,6 +14,8 @@ final class LocalizationTests: XCTestCase {
         "Export review PDF",
         "Trim preset",
         "Clear Selection",
+        "Next Warning",
+        "Page boxes",
     ]
     /// Prepress paper-size names and the app name legitimately read the same in every language.
     private let identicalAllowed: Set<String> = ["A4", "A5", "A6"]
@@ -18,7 +23,7 @@ final class LocalizationTests: XCTestCase {
     /// A class from the app module, so this resolves to PrintPreflight.app even when the tests run hosted.
     private var appBundle: Bundle { Bundle(for: PrintPreflightBundleToken.self) }
 
-    func testCatalogCoversAllNineLanguages() {
+    func testCatalogCoversAllFifteenLanguages() {
         let shipped = Set(appBundle.localizations.map { $0.lowercased() })
         for language in languages {
             XCTAssertTrue(
@@ -67,8 +72,8 @@ final class LocalizationTests: XCTestCase {
             }
         }
         let union = keySets.values.reduce(into: Set<String>()) { $0.formUnion($1) }
-        // 53 keys in the catalog; the floor leaves room for keys that move to a plural form.
-        XCTAssertGreaterThanOrEqual(union.count, 50, "the catalog lost strings")
+        // 75 keys in the catalog; the floor leaves room for keys that move to a plural form.
+        XCTAssertGreaterThanOrEqual(union.count, 72, "the catalog lost strings")
         for (language, keys) in keySets {
             XCTAssertEqual(keys, union, "\(language) is missing \(union.subtracting(keys).sorted())")
         }

@@ -29,4 +29,20 @@ final class PreflightReviewReportTests: XCTestCase {
         XCTAssertTrue(text.contains("NOT CHECKED: actual artwork bleed"))
         XCTAssertFalse(text.contains("Press-ready certificate"))
     }
+
+    func testReviewReportPrintsMadeTimestampInGivenTimeZone() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "UTC"))
+        let made = try XCTUnwrap(calendar.date(from: DateComponents(year: 2026, month: 12, day: 18, hour: 15, minute: 40)))
+        let data = try PreflightReviewReport.make(
+            client: "Synthetic job",
+            criteria: "Minimum bleed: 3 mm; target trim: any size",
+            findings: [],
+            made: made,
+            timeZone: try XCTUnwrap(TimeZone(identifier: "UTC"))
+        )
+        let text = try XCTUnwrap(PDFDocument(data: data)).string ?? ""
+
+        XCTAssertTrue(text.contains("Made: 2026-12-18 15:40"))
+    }
 }
