@@ -20,16 +20,29 @@ import FoundryDocuments
 struct BinderCommands: Commands {
     let model: BinderModel
     @FocusedValue(\.addExhibits) private var addExhibits
+    @FocusedValue(\.canvasFind) private var canvasFind
+    @FocusedValue(\.goToBates) private var goToBates
 
     var body: some Commands {
         CommandGroup(after: .newItem) {
             Button("Add Exhibits…") { addExhibits?() }.keyboardShortcut("o").disabled(model.busy)
+        }
+        CommandGroup(after: .pasteboard) {
+            Button("Find…") { canvasFind?.open() }
+                .keyboardShortcut("f").disabled(canvasFind == nil || model.selected == nil)
+            Button("Find Next") { canvasFind?.next() }
+                .keyboardShortcut("g").disabled(canvasFind?.search.hitPages.isEmpty ?? true)
+            Button("Find Previous") { canvasFind?.previous() }
+                .keyboardShortcut("g", modifiers: [.command, .shift]).disabled(canvasFind?.search.hitPages.isEmpty ?? true)
         }
         CommandMenu("Binder") {
             Button("Move Exhibit Up") { model.moveSelected(by: -1) }
                 .keyboardShortcut(.upArrow, modifiers: [.command, .option]).disabled(model.busy)
             Button("Move Exhibit Down") { model.moveSelected(by: 1) }
                 .keyboardShortcut(.downArrow, modifiers: [.command, .option]).disabled(model.busy)
+            Divider()
+            Button("Go to Bates Number…") { goToBates?() }
+                .keyboardShortcut("l").disabled(!model.scanned || model.busy)
             Divider()
             Button("Scan Text") { model.scan() }.keyboardShortcut("r").disabled(model.busy || model.exhibits.isEmpty)
             Button("Next Finding") { model.step(finding: 1) }.keyboardShortcut("]").disabled(model.findings.isEmpty)
@@ -53,10 +66,20 @@ struct BinderCommands: Commands {
 }
 
 struct AddExhibitsKey: FocusedValueKey { typealias Value = () -> Void }
+struct CanvasFindKey: FocusedValueKey { typealias Value = CanvasFindController }
+struct GoToBatesKey: FocusedValueKey { typealias Value = () -> Void }
 extension FocusedValues {
     var addExhibits: (() -> Void)? {
         get { self[AddExhibitsKey.self] }
         set { self[AddExhibitsKey.self] = newValue }
+    }
+    var canvasFind: CanvasFindController? {
+        get { self[CanvasFindKey.self] }
+        set { self[CanvasFindKey.self] = newValue }
+    }
+    var goToBates: (() -> Void)? {
+        get { self[GoToBatesKey.self] }
+        set { self[GoToBatesKey.self] = newValue }
     }
 }
 
@@ -67,13 +90,15 @@ struct CaseDesk: View {
     @Environment(\.undoManager) private var undoManager
     @State private var importing = false
     @State private var showLedger = true
+    @State private var find = CanvasFindController()
+    @State private var goingToBates = false
 
     var body: some View {
         NavigationSplitView {
             ExhibitNavigator(model: model).navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 340)
         } detail: {
             HSplitView {
-                EvidenceCanvas(model: model).frame(minWidth: 360)
+                EvidenceCanvas(model: model, find: find).frame(minWidth: 360)
                 if showLedger { ReviewLedger(model: model).frame(minWidth: 280, idealWidth: 310, maxWidth: 380) }
             }
         }
@@ -83,6 +108,9 @@ struct CaseDesk: View {
         .onAppear { model.undoManager = undoManager }
         .onChange(of: undoManager) { _, new in model.undoManager = new }
         .focusedSceneValue(\.addExhibits) { importing = true }
+        .focusedSceneValue(\.canvasFind, find)
+        .focusedSceneValue(\.goToBates) { goingToBates = true }
+        .sheet(isPresented: $goingToBates) { GoToBatesSheet(model: model) }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.pdf], allowsMultipleSelection: true) { result in
             model.importFinished(result)
         }
@@ -119,5 +147,60 @@ struct CaseDesk: View {
             Button("Visual Masking Lab", systemImage: "eye.slash") { openWindow(id: "mask-lab") }
             Toggle(isOn: $showLedger) { Label("Review Ledger", systemImage: "sidebar.trailing") }
         }
+    }
+}
+
+/// Go to Bates Number (⌘L). "SMITH000123", "123" or "smith123" opens that exhibit page; a bad entry stays open.
+struct GoToBatesSheet: View {
+    let model: BinderModel
+    @Environment(\.dismiss) private var dismiss
+    @State private var typed: String
+    @State private var problem: String?
+    @FocusState private var fieldFocused: Bool
+
+    /// `typed` pre-fills the field, for example with a number already on the pasteboard.
+    init(model: BinderModel, typed: String = "") {
+        self.model = model
+        _typed = State(initialValue: typed)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Go to Bates Number").font(.headline)
+            TextField("Bates number", text: $typed, prompt: Text(verbatim: example))
+                .textFieldStyle(.roundedBorder)
+                .focused($fieldFocused)
+                .onSubmit(go)
+                .onChange(of: typed) { _, _ in problem = nil }
+            if let span = model.batesSpan {
+                Text(verbatim: span).font(.caption).foregroundStyle(.foundrySecondary).monospacedDigit()
+            }
+            if let problem {
+                // Words carry the problem at full contrast; the red icon only adds emphasis.
+                Label {
+                    Text(problem).fixedSize(horizontal: false, vertical: true)
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.red)
+                }
+                .font(.caption)
+            }
+            HStack {
+                Spacer()
+                Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction)
+                Button("Go", action: go).keyboardShortcut(.defaultAction)
+            }
+        }
+        .padding(20)
+        .frame(width: 360)
+        .onAppear { fieldFocused = true }
+    }
+
+    /// The first planned number, shown as the placeholder so the expected form is visible.
+    private var example: String {
+        model.ranges.first.map { BatesNumber.format(prefix: model.prefix, number: $0.firstNumber) } ?? ""
+    }
+
+    private func go() {
+        if let message = model.goToBates(typed) { problem = message } else { dismiss() }
     }
 }

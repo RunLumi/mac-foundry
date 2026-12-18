@@ -22,7 +22,7 @@ struct ExhibitNavigator: View {
                     ForEach(Array(model.exhibits.enumerated()), id: \.element.id) { index, exhibit in
                         ExhibitRow(index: index, exhibit: exhibit, label: label(index),
                                    range: model.ranges.indices.contains(index) ? model.ranges[index] : nil,
-                                   prefix: model.prefix)
+                                   prefix: model.prefix, openFindings: model.openFindings(for: exhibit.id))
                             .tag(exhibit.id)
                             .contextMenu {
                                 Button("Remove from Binder") { model.remove([exhibit.id]) }.disabled(model.busy)
@@ -77,6 +77,8 @@ private struct ExhibitRow: View {
     let label: String?
     let range: ExhibitRange?
     let prefix: String
+    /// Findings in this exhibit that are not yet reviewed.
+    let openFindings: Int
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -87,12 +89,22 @@ private struct ExhibitRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(exhibit.name).lineLimit(1).truncationMode(.middle)
                 Text(exhibit.detail(range: range, prefix: prefix)).font(.caption).foregroundStyle(.foundrySecondary).monospacedDigit()
+                if openFindings > 0 {
+                    // Text and icon carry the count; the colour only adds emphasis.
+                    Label {
+                        Text("\(openFindings) to review").foregroundStyle(.foundrySecondary)
+                    } icon: {
+                        Image(systemName: "exclamationmark.magnifyingglass").foregroundStyle(.orange)
+                    }
+                    .font(.caption).monospacedDigit()
+                }
             }
         }
         .padding(.vertical, 2)
-        // One VoiceOver stop per row: the badge, name and detail are spoken as a single sentence.
+        // One VoiceOver stop per row: the badge, name, detail and open findings are spoken as a single sentence.
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(AccessibilityText.exhibitRow(label: label, position: index + 1, name: exhibit.name,
-                                                         detail: exhibit.detail(range: range, prefix: prefix)))
+                                                         detail: exhibit.detail(range: range, prefix: prefix),
+                                                         openFindings: openFindings))
     }
 }

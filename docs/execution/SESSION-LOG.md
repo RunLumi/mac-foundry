@@ -1475,3 +1475,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Researched four candidates: translator word count and quotes, embroidery file viewer, UCS sound-effects renaming, and well-plate maps. All four were rejected for differentiation: a Mac-native tool (Wordledger $19.99, StitchBuddy $49.99) or free tools already do the narrow job.
 - Shipped: research note only, `docs/research/daily-ideas/2026-12-18-no-build.md`. No app scaffolded: no candidate passed, there are 0 paid commitments, and the founder question on daily builds is still open. No code, tests or builds were run because no code changed.
 - Unverified: all market claims come from web search, not buyer contact. Competitors' counting accuracy was not tested. Next action: founder decides whether the daily job keeps searching for niches or turns to validating the shortlist and the 12-17 cue-sheet lead.
+
+## 2026-12-18 04:38 → 10:37 +07 — mac-improve LegalBinder
+- Branch `feat/mac-improve-LegalBinder-20261218-0438`. The 04:38 session implemented the five ideas but stopped before committing, on a test that hangs when DerivedData is on the external SSD. The 10:37 run took over the stale lock and the same worktree, merged `origin/main` `a41b1c2`, reviewed the work and finished it. 1.0 (3) is in review, and this is a high-consequence app, so the improvements are merged only.
+- Shipped: Find in exhibit (⌘F/⌘G/⇧⌘G); Go to Bates Number (⌘L); Bates number in the canvas footer and open-flag counts per exhibit row; Export Review Log CSV (formula-neutralised, review aid wording); six more languages (116 keys × 15) and 16-locale listing drafts.
+- Results: 183/183 app unit tests (was 117); app source coverage 93.28% (base 92.36%); Release build succeeded; root swift test exit 0; 3/3 accessibility audits (the demo-state capture showed a removable-volume permission prompt, not clicked). Run log: `docs/mac-improve-runs/20261218-0438-LegalBinder.md`.
+
