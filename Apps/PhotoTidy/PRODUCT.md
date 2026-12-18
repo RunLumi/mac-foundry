@@ -12,6 +12,8 @@ Exact byte duplicates plus separate, bounded dHash visual candidate pairs with i
 
 Next-version additions on main (2026-12-14, not yet in a store build): Review menu with ⌘1/⌘2, Rescan (⌘R), drop one folder to scan, closeness words and pixel-size facts on the Similar bench, VoiceOver sentences, and the interface in ten languages. Closeness words describe the fingerprint distance only; they are not a duplicate verdict.
 
+Further next-version additions (2026-12-18, not yet in a store build): creation date per exact copy with an "Oldest copy" date label (a fact, not a recommendation), results kept after a Trash move (only the moved file leaves its group), pair stepping with ⌘[ / ⌘] and Reveal Both in Finder, plural-correct summaries, and six more interface languages (16 with English).
+
 ## Acceptance
 Test exact and perceptual candidates on a representative labeled image corpus, measure false matches and recall at each threshold, skipped files and source hashes; review thumbnail orientation and accessibility. For cleanup, test cancellation, one-file selection, confirmation, stale-source/hash rejection and unchanged source bytes using a fake Trash mover. Separately validate Finder Trash behavior in a controlled macOS runtime before claiming cleanup acceptance. Existing synthetic checks are behavior tests, not accuracy estimates.
 

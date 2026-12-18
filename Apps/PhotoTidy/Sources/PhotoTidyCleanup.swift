@@ -70,6 +70,7 @@ struct SystemPhotoTidyTrashMover: PhotoTidyTrashMoving {
 
 struct PhotoTidyTrashResult: Sendable, Equatable {
     let fileName: String
+    let url: URL
 }
 
 struct PhotoTidyCleanupCandidate: Sendable {
@@ -160,7 +161,7 @@ enum PhotoTidyCleanup {
         }
         if let operationError { throw operationError }
         guard moved else { throw PhotoTidyCleanupError.couldNotVerify }
-        return PhotoTidyTrashResult(fileName: file.url.lastPathComponent)
+        return PhotoTidyTrashResult(fileName: file.url.lastPathComponent, url: file.url)
     }
 
     private static func verifyCurrent(

@@ -1481,3 +1481,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Shipped: Find in exhibit (⌘F/⌘G/⇧⌘G); Go to Bates Number (⌘L); Bates number in the canvas footer and open-flag counts per exhibit row; Export Review Log CSV (formula-neutralised, review aid wording); six more languages (116 keys × 15) and 16-locale listing drafts.
 - Results: 183/183 app unit tests (was 117); app source coverage 93.28% (base 92.36%); Release build succeeded; root swift test exit 0; 3/3 accessibility audits (the demo-state capture showed a removable-volume permission prompt, not clicked). Run log: `docs/mac-improve-runs/20261218-0438-LegalBinder.md`.
 
+
+## 2026-12-18 16:38 +07 — mac-improve PhotoTidy
+- Branch `feat/mac-improve-PhotoTidy-20261218-1638` from `origin/main` `b7510d0`. PhotoTidy's pass (2026-12-14) was the oldest among store apps; 0.1.0 (3) is in review, so improvements are merged only.
+- Shipped: plural-correct summaries; creation date and "Oldest copy" date label on exact copies; results kept after a Trash move; pair stepping (⌘[ / ⌘]) and Reveal Both in Finder; six more languages (76 keys × 15) and 16-locale listing drafts.
+- Results: 96/96 app unit tests (was 40); app coverage 60.32% (base 54.55%); Release build succeeded; root swift test exit 0; 3/3 accessibility audits (empty state only). Run log: `docs/mac-improve-runs/20261218-1638-PhotoTidy.md`.
