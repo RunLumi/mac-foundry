@@ -1469,3 +1469,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Branch `feat/mac-improve-Redline-20261217-2238` from `origin/main` `8ed5871`. Redline 1.0.2 (4) is READY_FOR_SALE and every other store app is in review, so Redline is the only app this run can release.
 - Shipped: Find in changes (⌘F); Copy Selected Change (⌥⌘C); slip size/date with an order warning and Swap; Compare Again after a refused export; six more languages (110 keys × 15) and 16-locale 1.0.3 listings.
 - Results: 146/146 app unit tests (was 111); app coverage 91.97 % (base 90.94 %); Release build succeeded; root swift test exit 0. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261217-2238-Redline.md`.
+
+## 2026-12-18 — daily niche app (no build)
+- Branch `claude/daily-app-20261218` from `origin/main` `265f499`, worktree under `/Volumes/SSD/mac-foundry-build`. The shared checkout was not touched.
+- Researched four candidates: translator word count and quotes, embroidery file viewer, UCS sound-effects renaming, and well-plate maps. All four were rejected for differentiation: a Mac-native tool (Wordledger $19.99, StitchBuddy $49.99) or free tools already do the narrow job.
+- Shipped: research note only, `docs/research/daily-ideas/2026-12-18-no-build.md`. No app scaffolded: no candidate passed, there are 0 paid commitments, and the founder question on daily builds is still open. No code, tests or builds were run because no code changed.
+- Unverified: all market claims come from web search, not buyer contact. Competitors' counting accuracy was not tested. Next action: founder decides whether the daily job keeps searching for niches or turns to validating the shortlist and the 12-17 cue-sheet lead.
