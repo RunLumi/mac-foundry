@@ -3,19 +3,24 @@ import XCTest
 
 /// Checks that the built app ships every language and that every compiled language table is complete.
 final class LocalizationTests: XCTestCase {
-    private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi"]
+    private let languages = [
+        "de", "es", "fr", "it", "ja", "ko", "pt-BR", "vi", "zh-Hans",
+        "zh-Hant", "nl", "pl", "tr", "sv", "id",
+    ]
     private let sampleKeys = [
         "Rescan",
         "Drop a folder to scan",
         "Same pixel size",
         "Exact Duplicates",
         "Reveal in Finder",
+        "Oldest copy",
+        "Reveal Both in Finder",
     ]
 
     /// A class from the app module, so this resolves to PhotoTidy.app even when the tests run hosted.
     private var appBundle: Bundle { Bundle(for: PhotoTidyBundleToken.self) }
 
-    func testCatalogCoversAllNineLanguages() {
+    func testCatalogCoversAllFifteenLanguages() {
         let shipped = Set(appBundle.localizations.map { $0.lowercased() })
         for language in languages {
             XCTAssertTrue(
@@ -62,7 +67,7 @@ final class LocalizationTests: XCTestCase {
             }
         }
         let union = keySets.values.reduce(into: Set<String>()) { $0.formUnion($1) }
-        // 62 plain keys in the catalog; the floor leaves room for keys that move to a plural form.
+        // 71 plain keys in the catalog (76 in all, 5 plural); the floor leaves room for keys that move to a plural form.
         XCTAssertGreaterThanOrEqual(union.count, 60, "the catalog lost strings")
         for (language, keys) in keySets {
             XCTAssertEqual(keys, union, "\(language) is missing \(union.subtracting(keys).sorted())")

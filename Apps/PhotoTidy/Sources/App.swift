@@ -27,9 +27,21 @@ struct DuplicateDesk: View {
     @State private var scannedFolder: URL?
     @State private var cleanupJob = UtilityJob<PhotoTidyTrashResult>()
     @State private var pendingCleanup: PhotoTidyCleanupCandidate?
+    @State private var removed: Set<URL> = []
+    @State private var copyDates: [URL: CopyDates] = [:]
     @State private var dropMessage: String?
     @State private var hovering = false
     private var scanBusy: Bool { job.busy || cleanupJob.busy || pendingCleanup != nil }
+    /// Scan groups with files already moved to Trash removed. Nil until a scan completes.
+    private var groups: [PrunedGroup<ScannedFile>]? {
+        job.result.map { result in
+            GroupPruning.remaining(result.map { (id: $0.id, files: $0.files) }, url: { $0.url }, removing: removed)
+        }
+    }
+    /// Redundant bytes in a group: every copy after the first one.
+    private static func redundantBytes(_ group: PrunedGroup<ScannedFile>) -> Int64 {
+        (group.files.first?.bytes ?? 0) * Int64(max(0, group.files.count - 1))
+    }
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
@@ -49,7 +61,7 @@ struct DuplicateDesk: View {
                     .disabled(scanBusy)
             }
             ProductNotice(String(localized: "Exact duplicates are candidates, not deletion advice. Choose one file and confirm before moving it to Finder Trash. PhotoTidy checks that its bytes still match the scan."))
-            if let groups = job.result {
+            if let groups {
                 if groups.isEmpty {
                     WorkspaceEmptyState(String(localized: "No exact duplicates found"), systemImage: "checkmark.seal", detail: String(localized: "Within the scanned scope only."))
                 } else {
@@ -57,19 +69,21 @@ struct DuplicateDesk: View {
                         List(groups, selection: $selection) { group in
                             VStack(alignment: .leading) {
                                 Text("\(group.files.count) matching files").font(.headline)
-                                Text(group.duplicateBytes, format: .byteCount(style: .file)).foregroundStyle(.foundrySecondary)
+                                Text(DuplicateDesk.redundantBytes(group), format: .byteCount(style: .file)).foregroundStyle(.foundrySecondary)
                             }
                             .accessibilityElement(children: .ignore)
-                            .accessibilityLabel(AccessibilityText.group(fileCount: group.files.count, redundantBytes: group.duplicateBytes))
+                            .accessibilityLabel(AccessibilityText.group(fileCount: group.files.count, redundantBytes: DuplicateDesk.redundantBytes(group)))
                             .tag(group.id)
                         }.frame(minWidth: 230)
                         if let group = groups.first(where: { $0.id == selection }) {
                             VStack(alignment: .leading) {
+                                let oldestURL = oldestCopy(in: group)
                                 Text("Identical file bytes at scan time").font(.headline)
                                 List(group.files) { file in
                                     VStack(alignment: .leading, spacing: 5) {
                                         Text(file.url.lastPathComponent).fontWeight(.medium)
                                         Text(file.url.path).font(.caption).foregroundStyle(.foundrySecondary).textSelection(.enabled)
+                                        CopyDateLine(dates: copyDates[file.url], isOldest: file.url == oldestURL)
                                         HStack {
                                             Button("Reveal in Finder") { UtilityPicker.reveal(file.url) }
                                             Spacer(minLength: 8)
@@ -92,7 +106,7 @@ struct DuplicateDesk: View {
                             }.padding(12).frame(minWidth: 300)
                         } else { WorkspaceEmptyState(String(localized: "Select a match group"), systemImage: "photo.on.rectangle.angled") }
                     }
-                    Text("Estimated redundant logical bytes: \(groups.reduce(Int64(0)) { $0 + $1.duplicateBytes }.formatted(.byteCount(style: .file)))")
+                    Text(ScanSummary.exact(groups: groups.count, redundantBytes: groups.reduce(Int64(0)) { $0 + DuplicateDesk.redundantBytes($1) }))
                         .font(.callout).foregroundStyle(.foundrySecondary)
                 }
             } else { WorkspaceEmptyState(String(localized: "Your images stay yours"), systemImage: "photo.on.rectangle.angled", detail: String(localized: "Select a folder. Review matches before making any changes in Finder.")) }
@@ -133,11 +147,14 @@ struct DuplicateDesk: View {
             } message: {
                 Text("Only this chosen file will move, and only while another unchanged exact copy remains in the selected folder. It goes to Finder Trash, not permanent deletion.")
             }
-            .onChange(of: cleanupJob.result?.fileName) { _, result in
-                guard result != nil else { return }
-                selection = nil
-                job.reset()
+            .onChange(of: cleanupJob.result?.url) { _, _ in
+                guard let trashed = cleanupJob.result else { return }
+                removed.insert(trashed.url)
+                if let current = selection, groups?.contains(where: { $0.id == current }) != true {
+                    selection = nil
+                }
             }
+            .task(id: "\(selection ?? "")|\(removed.count)") { await loadCopyDates() }
             .onDisappear {
                 pendingCleanup = nil
                 job.cancel()
@@ -147,9 +164,28 @@ struct DuplicateDesk: View {
 
     private func startScan(_ root: URL) {
         dropMessage = nil
-        folderName = root.lastPathComponent; scannedFolder = root; selection = nil; pendingCleanup = nil
+        folderName = root.lastPathComponent; scannedFolder = root; selection = nil; pendingCleanup = nil; removed = []
         cleanupJob.reset()
         job.run(String(localized: "Comparing image sizes and SHA-256 hashes…")) { try UtilityFiles.exactImageDuplicates(in: root) }
+    }
+
+    /// Reads creation and modification dates for the selected group off the main thread. Keyed by file URL.
+    private func loadCopyDates() async {
+        copyDates = [:]
+        guard let group = groups?.first(where: { $0.id == selection }) else { return }
+        let urls = group.files.map(\.url)
+        let folder = scannedFolder
+        let loaded = await Task.detached { () -> [URL: CopyDates] in
+            CopyFacts.dates(of: urls, accessRoot: folder)
+        }.value
+        guard !Task.isCancelled else { return }
+        copyDates = loaded
+    }
+
+    /// Earliest copy in one group, computed once per group rather than per row.
+    private func oldestCopy(in group: PrunedGroup<ScannedFile>) -> URL? {
+        let urls = Set(group.files.map(\.url))
+        return CopyFacts.oldest(copyDates.filter { urls.contains($0.key) })
     }
 
     private func startTrash() {
@@ -204,7 +240,7 @@ struct SimilarDesk: View {
             }
             ProductNotice(String(localized: "Visual similarity is a heuristic, not proof of duplicates. Different images can match. Review both photos; nothing is deleted."))
             if let scan = job.result {
-                Text("\(scan.examined) examined · \(scan.skipped) skipped · \(scan.pairs.count) candidate pairs\(scan.truncated ? String(localized: " · more matches omitted") : "")")
+                Text(ScanSummary.similar(examined: scan.examined, skipped: scan.skipped, pairs: scan.pairs.count, truncated: scan.truncated))
                     .foregroundStyle(.foundrySecondary)
                 HSplitView {
                     List(scan.pairs, selection: $selected) { pair in
@@ -229,6 +265,9 @@ struct SimilarDesk: View {
                     }.frame(minWidth: 230)
                     if let pair = scan.pairs.first(where: { $0.id == selected }) {
                         VStack(alignment: .leading, spacing: 12) {
+                            PairBar(ids: scan.pairs.map(\.id), selected: $selected) {
+                                NSWorkspace.shared.activateFileViewerSelecting([pair.first.file.url, pair.second.file.url])
+                            }
                             sizeSummary(pair)
                             HStack(alignment: .top, spacing: 16) {
                                 photo(pair.first); photo(pair.second)
@@ -312,6 +351,57 @@ struct SimilarDesk: View {
             Text(photo.file.bytes, format: .byteCount(style: .file)).foregroundStyle(.foundrySecondary)
             Button("Reveal in Finder") { UtilityPicker.reveal(photo.file.url) }
         }.frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// Position in the list, previous and next pair buttons, and Reveal Both. Icon-only buttons keep their text labels for VoiceOver.
+struct PairBar: View {
+    let ids: [String]
+    @Binding var selected: String?
+    let revealBoth: () -> Void
+
+    var body: some View {
+        HStack(spacing: 8) {
+            if let position = PairStepper.position(ids: ids, current: selected) {
+                Text("Pair \(position) of \(ids.count)").font(.callout).foregroundStyle(.foundrySecondary)
+            }
+            Spacer()
+            Button("Previous Pair", systemImage: "chevron.left") { previous() }
+                .labelStyle(.iconOnly).help("Previous Pair").keyboardShortcut("[", modifiers: .command)
+                .disabled(!PairStepper.canStep(ids: ids, current: selected, forward: false))
+            Button("Next Pair", systemImage: "chevron.right") { next() }
+                .labelStyle(.iconOnly).help("Next Pair").keyboardShortcut("]", modifiers: .command)
+                .disabled(!PairStepper.canStep(ids: ids, current: selected, forward: true))
+            Button("Reveal Both in Finder", systemImage: "folder") { revealBoth() }
+                .keyboardShortcut("r", modifiers: [.command, .shift])
+        }
+    }
+
+    func previous() {
+        selected = PairStepper.step(ids: ids, current: selected, forward: false)
+    }
+
+    func next() {
+        selected = PairStepper.step(ids: ids, current: selected, forward: true)
+    }
+}
+
+/// Caption and "Oldest copy" marker for one duplicate row. Missing dates show no caption.
+struct CopyDateLine: View {
+    let dates: CopyDates?
+    let isOldest: Bool
+
+    var body: some View {
+        HStack(spacing: 8) {
+            if let caption = CopyFacts.caption(dates ?? CopyDates(created: nil, modified: nil)) {
+                Text(caption).font(.caption).foregroundStyle(.foundrySecondary)
+            }
+            if isOldest {
+                Label("Oldest copy", systemImage: "clock")
+                    .font(.caption).foregroundStyle(.foundrySecondary)
+                    .help("Earliest creation date in this group. A date fact, not a recommendation.")
+            }
+        }
     }
 }
 

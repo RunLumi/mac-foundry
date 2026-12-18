@@ -253,3 +253,11 @@ This verifies the cleanup unit suite for the local ImageIO fix and resolves the 
 - Release build (`-configuration Release CODE_SIGNING_ALLOWED=NO`): BUILD SUCCEEDED, no PhotoTidy warnings; the app ships de, en, es, fr, it, ja, ko, pt-BR, vi and zh-Hans `.lproj` folders. Catalog keys equal the keys extracted with `SWIFT_EMIT_LOC_STRINGS=YES` (63/63).
 - Not run: UI walkthrough, accessibility audit and screenshots (Mac in use: idle-guard BUSY); manual VoiceOver and Full Keyboard Access; folder drop in the signed sandboxed build; native-speaker review. Physical-device QA and independent review: not run (founder waiver 2026-12-12).
 - No store build was made: 0.1.0 (3) is WAITING_FOR_REVIEW. No gate is marked passed.
+
+## mac-improve source changes — 2026-12-18 16:38 (branch `feat/mac-improve-PhotoTidy-20261218-1638`, base `b7510d0`)
+- Added: plural-correct scan summaries, creation date and "Oldest copy" date label per exact copy, results kept after a Trash move (pruned groups also feed the Trash recheck), pair stepping (⌘[ / ⌘]) and Reveal Both in Finder (⇧⌘R), six more languages (76 keys × 15). See `docs/mac-improve-runs/20261218-1638-PhotoTidy.md`.
+- Unit tests (`xcodebuild test … -skip-testing:PhotoTidyUITests -enableCodeCoverage YES CODE_SIGNING_ALLOWED=NO`, DerivedData in `$TMPDIR`, macOS 27.2, Xcode 27.2): **Executed 96 tests, with 0 failures** (40 at base). App source coverage 60.32% (874/1449); base 54.55% (659/1208).
+- Release build (`-configuration Release CODE_SIGNING_ALLOWED=NO`): BUILD SUCCEEDED, no PhotoTidy warnings, 16 `.lproj` folders. Catalog keys equal extracted keys (76/76).
+- Accessibility audit (`scripts/run_accessibility_audits.sh`, unsandboxed test build): 3/3 passed, empty state only (no demo input).
+- Not run: walkthrough and screenshots; manual VoiceOver and Full Keyboard Access; signed sandboxed build behaviour for dates and repeated Trash moves; native-speaker review. Physical-device QA and independent review: not run (founder waiver 2026-12-12).
+- No store build was made: 0.1.0 (3) is WAITING_FOR_REVIEW. No gate is marked passed.

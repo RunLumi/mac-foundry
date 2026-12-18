@@ -27,7 +27,7 @@ final class WalkthroughTests: XCTestCase {
         sleep(1)
         Walkthrough.click(app.buttons["Scan images"].firstMatch)
         Walkthrough.open(app, in: fixtures, item: "Trip Photos")
-        Walkthrough.expect(app, "candidate pairs")
+        Walkthrough.expect(app, "candidate pair")
         Walkthrough.click(Walkthrough.expect(app, "IMG_1044-edit.jpg"))
         sleep(2)
         Walkthrough.shot(self, app, "04-similar")
