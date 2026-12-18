@@ -1491,3 +1491,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Branch `feat/mac-improve-PrintPreflight-20261218-2238` from `origin/main` `fc105b0`. PrintPreflight's pass (2026-12-15) was the oldest among store apps; 0.1.0 (3) is in review and the app is high-consequence, so improvements are merged only.
 - Shipped: page-box inspector with measured bleed per edge (issue-to-geometry, first cut); Next/Previous Warning (⌘] / ⌘[) and copy finding; review PDF criteria line, date and job-named file; six more languages (75 keys × 15) and 16-locale listing drafts.
 - Results: 96/96 app unit tests (was 34); app coverage 75.59% (base 68.15%); Release build succeeded; root swift test exit 0; UI tests not run (Mac in use). Run log: `docs/mac-improve-runs/20261218-2238-PrintPreflight.md`.
+
+## 2026-12-19 04:38 +07 — mac-improve QuietWeb
+- Branch `feat/mac-improve-QuietWeb-20261219-0438` from `origin/main` `ab6dc82`. QuietWeb's pass (2026-12-15) was the oldest among store apps. 0.1.0 (2) is in review, so the improvements are merged only. Store check: no rejections. Redline 1.0.3 is now READY_FOR_SALE.
+- Shipped: Open in Safari Settings (⌥⌘,); a Packs in Safari summary; re-check on return with a Checked time; localized extension descriptions; 15 host languages (37 keys) and 16-locale listing drafts. Safari state moved into a testable `QuietDeskModel` with an injected `SafariClient`.
+- Results: 46/46 app unit tests (was 21); app coverage 97.49% (base 90.77%); Release build succeeded; root swift test exit 0; UI tests not run (screen locked). Run log: `docs/mac-improve-runs/20261219-0438-QuietWeb.md`.

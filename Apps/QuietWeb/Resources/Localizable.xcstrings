@@ -56,6 +56,42 @@
             "state": "translated",
             "value": "规则包"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "規則包"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regelpakket"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakiet reguł"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kural paketi"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regelpaket"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket aturan"
+          }
         }
       }
     },
@@ -113,6 +149,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "检查状态"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢查狀態"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status controleren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź stan"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durumu kontrol et"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollera status"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa status"
           }
         }
       }
@@ -172,6 +244,42 @@
             "state": "translated",
             "value": "重新加载规则"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新載入規則"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regels opnieuw laden"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Załaduj reguły ponownie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuralları yeniden yükle"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs in regler igen"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muat ulang aturan"
+          }
         }
       }
     },
@@ -226,6 +334,42 @@
           }
         },
         "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "YouTube"
@@ -288,6 +432,42 @@
             "state": "translated",
             "value": "社交快捷入口"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "社群捷徑"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sociale snelkoppelingen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skróty do mediów społecznościowych"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sosyal kısayollar"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sociala genvägar"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pintasan sosial"
+          }
         }
       }
     },
@@ -345,6 +525,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开 Safari → 设置 → 扩展，然后启用 %@。返回此处检查其状态。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開 Safari →「設定」→「延伸功能」，然後啟用 %@。返回這裡檢查其狀態。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Safari → Instellingen → Extensies en schakel %@ in. Kom hier terug om de status te controleren."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz Safari → Ustawienia → Rozszerzenia, a następnie włącz %@. Wróć tutaj, aby sprawdzić jego stan."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari → Ayarlar → Uzantılar bölümünü açın, ardından %@ uzantısını etkinleştirin. Durumunu kontrol etmek için buraya dönün."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öppna Safari → Inställningar → Tillägg och aktivera %@. Gå tillbaka hit för att kontrollera dess status."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Safari → Pengaturan → Ekstensi, lalu aktifkan %@. Kembali ke sini untuk memeriksa statusnya."
           }
         }
       }
@@ -404,6 +620,42 @@
             "state": "translated",
             "value": "首页推荐"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首頁推薦"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aanbevelingen op de startpagina"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekomendacje na stronie głównej"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana sayfa önerileri"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekommendationer på startsidan"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekomendasi beranda"
+          }
         }
       }
     },
@@ -461,6 +713,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shorts 货架和导航链接"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shorts 片架與導覽連結"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shorts-rijen en navigatielink"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Półki Shorts i link nawigacji"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shorts rafları ve gezinme bağlantısı"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shorts-hyllor och navigeringslänk"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rak Shorts dan tautan navigasi"
           }
         }
       }
@@ -520,6 +808,42 @@
             "state": "translated",
             "value": "相关视频面板"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相關影片面板"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paneel met gerelateerde video’s"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panel powiązanych filmów"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlgili video paneli"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panel med relaterade videor"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panel video terkait"
+          }
         }
       }
     },
@@ -577,6 +901,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Instagram Reels 和“探索”快捷入口"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instagram Reels 與探索捷徑"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instagram Reels- en Verkennen-snelkoppelingen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skróty do Reels i Eksploruj w Instagramie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instagram Reels ve Keşfet kısayolları"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instagram Reels- och Utforska-genvägar"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pintasan Reels dan Jelajahi Instagram"
           }
         }
       }
@@ -636,6 +996,42 @@
             "state": "translated",
             "value": "X 的“探索”和精选趋势"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X 探索與選定的熱門話題"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X Verkennen en geselecteerde trends"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksploruj w X i wybrane trendy"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X Keşfet ve seçili trendler"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X Utforska och valda trender"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X Jelajahi dan tren terpilih"
+          }
         }
       }
     },
@@ -693,6 +1089,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reddit 的“热门”和“全部”链接"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reddit 熱門與全部連結"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reddit Populair- en Alles-links"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linki Popularne i Wszystko w Reddit"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reddit Popüler ve Tümü bağlantıları"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reddit Populärt- och Alla-länkar"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tautan Populer dan Semua di Reddit"
           }
         }
       }
@@ -752,6 +1184,42 @@
             "state": "translated",
             "value": "已在 Safari 中启用"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已在 Safari 中啟用"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingeschakeld in Safari"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włączone w Safari"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari'de etkin"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiverat i Safari"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diaktifkan di Safari"
+          }
         }
       }
     },
@@ -809,6 +1277,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "未启用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未啟用"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet ingeschakeld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie włączono"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkin değil"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inte aktiverat"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak diaktifkan"
           }
         }
       }
@@ -868,6 +1372,42 @@
             "state": "translated",
             "value": "状态未知"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狀態不明"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status onbekend"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stan nieznany"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durum bilinmiyor"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status okänd"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status tidak diketahui"
+          }
         }
       }
     },
@@ -925,6 +1465,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "检查 Safari 扩展状态。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢查 Safari 延伸功能狀態。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleer de status van de Safari-extensie."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź stan rozszerzenia Safari."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari uzantısının durumunu kontrol edin."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollera status för Safari-tillägget."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa status ekstensi Safari."
           }
         }
       }
@@ -984,6 +1560,42 @@
             "state": "translated",
             "value": "为注意力留出空间"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "為專注騰出空間"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruimte maken voor aandacht"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrób miejsce na uwagę"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikkat için yer açın"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ge utrymme åt fokus"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beri ruang untuk perhatian"
+          }
         }
       }
     },
@@ -1041,6 +1653,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "两个独立的 Safari 规则包"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "兩個獨立的 Safari 規則包"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twee onafhankelijke Safari-regelpakketten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dwa niezależne pakiety reguł Safari"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki bağımsız Safari kural paketi"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Två oberoende regelpaket för Safari"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dua paket aturan Safari yang independen"
           }
         }
       }
@@ -1100,6 +1748,42 @@
             "state": "translated",
             "value": "规则包"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "規則包"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regelpakket"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakiet reguł"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kural paketi"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regelpaket"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket aturan"
+          }
         }
       }
     },
@@ -1157,6 +1841,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Safari 扩展"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 延伸功能"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari-extensie"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozszerzenie Safari"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari uzantısı"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari-tillägg"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekstensi Safari"
           }
         }
       }
@@ -1216,6 +1936,42 @@
             "state": "translated",
             "value": "Safari 扩展状态：%@"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 延伸功能狀態：%@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status van Safari-extensie: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stan rozszerzenia Safari: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari uzantısı durumu: %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status för Safari-tillägg: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status ekstensi Safari: %@"
+          }
         }
       }
     },
@@ -1273,6 +2029,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "状态消息：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狀態訊息：%@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statusbericht: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komunikat o stanie: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durum iletisi: %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statusmeddelande: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesan status: %@"
           }
         }
       }
@@ -1332,6 +2124,42 @@
             "state": "translated",
             "value": "内置规则针对的内容"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "內建規則的目標"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waarop de ingebouwde regels zich richten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na co celują wbudowane reguły"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerleşik kuralların hedefleri"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vad de inbyggda reglerna riktar sig mot"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target aturan bawaan"
+          }
         }
       }
     },
@@ -1389,6 +2217,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "实验性选择器可能在网站更新后不再匹配。不会有意阻止搜索和视频播放。不收集浏览历史记录。实际执行由 Safari 控制。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "實驗性選擇器可能在網站更新後不再符合。搜尋與影片播放並非刻意封鎖。不會收集瀏覽紀錄。實際執行由 Safari 控制。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimentele selectors kunnen na een websiteupdate niet meer overeenkomen. Zoeken en videoweergave worden niet bewust geblokkeerd. Er wordt geen browsegeschiedenis verzameld. Safari bepaalt wat er daadwerkelijk wordt toegepast."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksperymentalne selektory mogą przestać pasować po aktualizacji witryny. Wyszukiwanie i odtwarzanie wideo nie są celowo blokowane. Historia przeglądania nie jest zbierana. Egzekwowaniem zarządza Safari."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deneysel seçiciler, bir site güncellemesinden sonra eşleşmeyi bırakabilir. Arama ve video oynatma bilerek engellenmez. Tarama geçmişi toplanmaz. Uygulamanın gerçek etkisini Safari denetler."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimentella selektorer kan sluta matcha efter en webbplatsuppdatering. Sökning och videouppspelning blockeras inte medvetet. Ingen webbhistorik samlas in. Safari styr den faktiska tillämpningen."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selektor eksperimental dapat berhenti cocok setelah pembaruan situs. Pencarian dan pemutaran video tidak sengaja diblokir. Riwayat penjelajahan tidak dikumpulkan. Safari mengendalikan penerapan yang sebenarnya."
           }
         }
       }
@@ -1448,6 +2312,42 @@
             "state": "translated",
             "value": "Safari 已报告扩展状态。这并不验证页面选择器是否仍然匹配。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 回報了延伸功能狀態。這不代表已確認頁面選擇器會符合。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari heeft de status van de extensie gemeld. Dit bevestigt niet dat de paginaselectors overeenkomen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari zgłosił stan rozszerzenia. To nie potwierdza, że selektory stron pasują."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari uzantının durumunu bildirdi. Bu, sayfa seçicilerinin eşleştiğini doğrulamaz."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari rapporterade tilläggets status. Detta verifierar inte att sidselektorerna matchar."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari melaporkan status ekstensi. Ini tidak memverifikasi bahwa selektor halaman cocok."
+          }
         }
       }
     },
@@ -1505,6 +2405,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Safari 已接受重新加载请求。请刷新受影响的页面以检查效果。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 已接受重新載入請求。請重新整理受影響的頁面以檢查效果。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari heeft het verzoek om opnieuw te laden geaccepteerd. Ververs de betreffende pagina om het effect te controleren."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari przyjął żądanie ponownego załadowania. Odśwież odpowiednią stronę, aby sprawdzić efekt."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari yeniden yükleme isteğini kabul etti. Etkisini kontrol etmek için ilgili sayfayı yenileyin."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari godkände begäran om att läsa in om. Ladda om den berörda sidan för att kontrollera effekten."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari menerima permintaan muat ulang. Segarkan halaman terkait untuk memeriksa hasilnya."
           }
         }
       }
@@ -1564,6 +2500,42 @@
             "state": "translated",
             "value": "Safari 未及时响应。请打开 Safari → 设置 → 扩展，确认规则包已开启，然后再次选择“检查状态”。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 未及時回應。請打開 Safari →「設定」→「延伸功能」，確認規則包已開啟，然後再次選擇「檢查狀態」。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari heeft niet op tijd gereageerd. Open Safari → Instellingen → Extensies, controleer of het regelpakket aan staat en kies daarna opnieuw Status controleren."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari nie odpowiedział na czas. Otwórz Safari → Ustawienia → Rozszerzenia, sprawdź, czy pakiet reguł jest włączony, a następnie ponownie wybierz Sprawdź stan."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari zamanında yanıt vermedi. Safari → Ayarlar → Uzantılar bölümünü açın, kural paketinin açık olduğunu kontrol edin, ardından Durumu kontrol et seçeneğini yeniden seçin."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari svarade inte i tid. Öppna Safari → Inställningar → Tillägg, kontrollera att regelpaketet är på och välj sedan Kontrollera status igen."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari tidak merespons tepat waktu. Buka Safari → Pengaturan → Ekstensi, periksa bahwa paket aturan aktif, lalu pilih Periksa status lagi."
+          }
         }
       }
     },
@@ -1621,6 +2593,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Safari 尚未注册此规则包。请打开 Safari → 设置 → 扩展，将其开启，然后选择“检查状态”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 尚未註冊此規則包。請打開 Safari →「設定」→「延伸功能」，將其開啟，然後選擇「檢查狀態」。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari heeft dit regelpakket nog niet geregistreerd. Open Safari → Instellingen → Extensies, zet het aan en kies daarna Status controleren."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari nie zarejestrował jeszcze tego pakietu reguł. Otwórz Safari → Ustawienia → Rozszerzenia, włącz go, a następnie wybierz Sprawdź stan."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari bu kural paketini henüz kaydetmedi. Safari → Ayarlar → Uzantılar bölümünü açın, paketi açın, ardından Durumu kontrol et seçeneğini seçin."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari har ännu inte registrerat det här regelpaketet. Öppna Safari → Inställningar → Tillägg, slå på det och välj sedan Kontrollera status."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari belum mendaftarkan paket aturan ini. Buka Safari → Pengaturan → Ekstensi, aktifkan, lalu pilih Periksa status."
           }
         }
       }
@@ -1680,6 +2688,42 @@
             "state": "translated",
             "value": "Safari 无法读取此规则包的规则。请重新安装 QuietWeb，然后选择“重新加载规则”。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 無法讀取此規則包的規則。請重新安裝 QuietWeb，然後選擇「重新載入規則」。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari kon de regels van dit regelpakket niet lezen. Installeer QuietWeb opnieuw en kies daarna Regels opnieuw laden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari nie mógł odczytać reguł tego pakietu. Zainstaluj QuietWeb ponownie, a następnie wybierz Załaduj reguły ponownie."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari bu kural paketinin kurallarını okuyamadı. QuietWeb'i yeniden yükleyin, ardından Kuralları yeniden yükle seçeneğini seçin."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari kunde inte läsa regelpaketets regler. Installera om QuietWeb och välj sedan Läs in regler igen."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari tidak dapat membaca aturan paket ini. Instal ulang QuietWeb, lalu pilih Muat ulang aturan."
+          }
         }
       }
     },
@@ -1738,6 +2782,42 @@
             "state": "translated",
             "value": "Safari 在规则加载完成前停止了。请选择“重新加载规则”重试。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 在規則載入完成前停止了載入。請選擇「重新載入規則」再試一次。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari is gestopt met het laden van de regels voordat dat klaar was. Kies Regels opnieuw laden om het opnieuw te proberen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari przerwał ładowanie reguł, zanim się zakończyło. Wybierz Załaduj reguły ponownie, aby spróbować jeszcze raz."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari kuralları tamamlanmadan yüklemeyi durdurdu. Yeniden denemek için Kuralları yeniden yükle seçeneğini seçin."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari slutade läsa in reglerna innan de var klara. Välj Läs in regler igen för att försöka igen."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari berhenti memuat aturan sebelum selesai. Pilih Muat ulang aturan untuk mencoba lagi."
+          }
         }
       }
     },
@@ -1795,6 +2875,606 @@
           "stringUnit": {
             "state": "translated",
             "value": "Safari 未报告规则包的状态（%@）。请检查 Safari → 设置 → 扩展。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 未回報此規則包的狀態（%@）。請檢查 Safari →「設定」→「延伸功能」。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari heeft de status van het regelpakket (%@) niet gemeld. Controleer Safari → Instellingen → Extensies."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari nie zgłosił stanu pakietu reguł (%@). Sprawdź Safari → Ustawienia → Rozszerzenia."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari kural paketinin durumunu (%@) bildirmedi. Safari → Ayarlar → Uzantılar bölümünü kontrol edin."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari rapporterade inte regelpaketets status (%@). Kontrollera Safari → Inställningar → Tillägg."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari tidak melaporkan status paket aturan (%@). Periksa Safari → Pengaturan → Ekstensi."
+          }
+        }
+      }
+    },
+    "Open in Safari Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Safari-Einstellungen öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir en los ajustes de Safari"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir dans les réglages de Safari"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri nelle impostazioni di Safari"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari の設定を開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 설정에서 열기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir nos ajustes do Safari"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở trong cài đặt Safari"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Safari 设置中打开"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Safari 設定中打開"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in Safari-instellingen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz w ustawieniach Safari"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari Ayarları'nda aç"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öppna i Safari-inställningarna"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka di Pengaturan Safari"
+          }
+        }
+      }
+    },
+    "Packs in Safari": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakete in Safari"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquetes en Safari"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquets dans Safari"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pacchetti in Safari"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 内のパック"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari의 팩"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pacotes no Safari"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gói trong Safari"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 中的规则包"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 中的規則包"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakketten in Safari"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakiety w Safari"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari'deki paketler"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket i Safari"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket di Safari"
+          }
+        }
+      }
+    },
+    "Safari opened its settings. Turn the rule pack on, then return here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari hat seine Einstellungen geöffnet. Schalten Sie das Regelpaket ein und kehren Sie dann hierher zurück."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari abrió sus ajustes. Active el paquete de reglas y luego vuelva aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari a ouvert ses réglages. Activez le paquet de règles, puis revenez ici."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari ha aperto le sue impostazioni. Attiva il pacchetto di regole, poi torna qui."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari で設定を開きました。ルールパックをオンにしてから、ここに戻ってください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari에서 설정을 열었습니다. 규칙 팩을 켠 다음 여기로 돌아오세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Safari abriu os ajustes dele. Ative o pacote de regras e depois volte aqui."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari đã mở cài đặt của nó. Bật gói quy tắc, rồi quay lại đây."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 已打开其设置。请开启规则包，然后返回这里。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 已打開其設定。請開啟規則包，然後返回這裡。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari heeft de instellingen geopend. Zet het regelpakket aan en kom daarna hier terug."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari otworzył swoje ustawienia. Włącz pakiet reguł, a następnie wróć tutaj."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari ayarlarını açtı. Kural paketini açın, ardından buraya dönün."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari öppnade sina inställningar. Slå på regelpaketet och gå sedan tillbaka hit."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari membuka pengaturannya. Aktifkan paket aturan, lalu kembali ke sini."
+          }
+        }
+      }
+    },
+    "Safari could not open the settings for %@. Open Safari → Settings → Extensions and turn it on there.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari konnte die Einstellungen für %@ nicht öffnen. Öffnen Sie Safari → Einstellungen → Erweiterungen und schalten Sie sie dort ein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari no pudo abrir los ajustes de %@. Abra Safari → Ajustes → Extensiones y actívela allí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari n’a pas pu ouvrir les réglages de %@. Ouvrez Safari → Réglages → Extensions et activez-la là."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari non è riuscito ad aprire le impostazioni di %@. Apri Safari → Impostazioni → Estensioni e attivala lì."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ の設定を Safari で開けませんでした。Safari → 設定 → 機能拡張 を開き、そこでオンにしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@의 설정을 Safari에서 열 수 없습니다. Safari → 설정 → 확장 프로그램을 열고 거기에서 켜세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Safari não conseguiu abrir os ajustes de %@. Abra Safari → Ajustes → Extensões e ative-a por lá."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari không thể mở cài đặt của %@. Mở Safari → Cài đặt → Tiện ích mở rộng và bật tiện ích ở đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 无法打开 %@ 的设置。请打开 Safari → 设置 → 扩展，然后在那里开启它。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 無法開啟 %@ 的設定。請打開 Safari →「設定」→「延伸功能」，然後在那裡開啟它。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari kon de instellingen voor %@ niet openen. Open Safari → Instellingen → Extensies en zet de extensie daar aan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari nie mógł otworzyć ustawień dla %@. Otwórz Safari → Ustawienia → Rozszerzenia i włącz je tam."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari, %@ için ayarları açamadı. Safari → Ayarlar → Uzantılar bölümünü açın ve uzantıyı orada etkinleştirin."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari kunde inte öppna inställningarna för %@. Öppna Safari → Inställningar → Tillägg och slå på det där."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari tidak dapat membuka pengaturan untuk %@. Buka Safari → Pengaturan → Ekstensi dan aktifkan di sana."
+          }
+        }
+      }
+    },
+    "%1$@: %2$@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ : %2$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@：%2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@：%2$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@：%2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Checked %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geprüft um %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobado a las %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifié à %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificato alle %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ に確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@에 확인함"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificado às %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã kiểm tra lúc %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次检查于 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次檢查於 %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gecontroleerd om %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzono o %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son kontrol: %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollerad kl. %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diperiksa pukul %@"
           }
         }
       }

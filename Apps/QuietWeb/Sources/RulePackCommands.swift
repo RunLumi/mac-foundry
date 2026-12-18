@@ -25,6 +25,7 @@ struct RulePackActions {
     let select: (RulePack) -> Void
     let check: () -> Void
     let reload: () -> Void
+    let openSettings: () -> Void
 }
 
 struct RulePackActionsKey: FocusedValueKey { typealias Value = RulePackActions }
@@ -49,6 +50,9 @@ struct RulePackMenu: View {
                 .disabled(state?.canSelect(pack) != true)
         }
         Divider()
+        Button("Open in Safari Settings") { actions?.openSettings() }
+            .keyboardShortcut(",", modifiers: [.command, .option])
+            .disabled(state?.canCheck != true)
         Button("Check status") { actions?.check() }
             .keyboardShortcut("r", modifiers: .command)
             .disabled(state?.canCheck != true)
