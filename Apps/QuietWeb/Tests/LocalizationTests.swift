@@ -3,7 +3,10 @@ import XCTest
 
 /// Checks that the built app ships every language and that every compiled language table is complete.
 final class LocalizationTests: XCTestCase {
-    private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi"]
+    private let languages = [
+        "de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi",
+        "zh-Hant", "nl", "pl", "tr", "sv", "id"
+    ]
     private let sampleKeys = [
         "Rule Pack",
         "Check status",
@@ -12,6 +15,8 @@ final class LocalizationTests: XCTestCase {
         "Make room for attention",
         "Safari extension status: %@",
         "Safari accepted the reload request. Refresh the affected page to check the effect.",
+        "Open in Safari Settings",
+        "Packs in Safari",
     ]
     /// Product names that legitimately read the same in every language.
     private let identicalAllowed: Set<String> = ["YouTube"]
@@ -19,7 +24,7 @@ final class LocalizationTests: XCTestCase {
     /// A class from the app module, so this resolves to QuietWeb.app even when the tests run hosted.
     private var appBundle: Bundle { Bundle(for: QuietWebBundleToken.self) }
 
-    func testCatalogCoversAllNineLanguages() {
+    func testCatalogCoversAllFifteenLanguages() {
         let shipped = Set(appBundle.localizations.map { $0.lowercased() })
         for language in languages {
             XCTAssertTrue(
@@ -67,8 +72,8 @@ final class LocalizationTests: XCTestCase {
             }
         }
         let union = keySets.values.reduce(into: Set<String>()) { $0.formUnion($1) }
-        // 31 keys in the catalog; the floor leaves room for keys added or moved to a plural form.
-        XCTAssertGreaterThanOrEqual(union.count, 30, "the catalog lost strings")
+        // 37 keys in the catalog; the floor leaves room for keys added or moved to a plural form.
+        XCTAssertGreaterThanOrEqual(union.count, 36, "the catalog lost strings")
         for (language, keys) in keySets {
             XCTAssertEqual(keys, union, "\(language) is missing \(union.subtracting(keys).sorted())")
         }

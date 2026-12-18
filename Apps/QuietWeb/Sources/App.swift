@@ -1,5 +1,4 @@
 import SwiftUI
-import SafariServices
 import FoundryUI
 
 @main struct QuietWebApp: App {
@@ -16,29 +15,22 @@ import FoundryUI
 }
 
 struct QuietDesk: View {
-    @State private var enabled: Bool?
-    @State private var status = String(localized: "Check Safari extension status.")
-    @State private var busy = false
-    /// Counts Safari requests so a late answer or the timeout only applies to the request still showing.
-    @State private var request = 0
-    @State private var pack: RulePack = .youtube
-
-    private var report: ExtensionReport { ExtensionReport(isEnabled: enabled) }
-
-    private var commandState: RulePackCommandState {
-        RulePackCommandState.make(busy: busy, selected: pack)
-    }
+    @State private var model = QuietDeskModel()
+    @Environment(\.scenePhase) private var scenePhase
 
     private var actions: RulePackActions {
-        RulePackActions(
-            state: commandState,
-            select: { select($0) },
-            check: { check() },
-            reload: { reload() })
+        let model = model
+        return RulePackActions(
+            state: model.commandState,
+            select: { model.select($0) },
+            check: { model.check() },
+            reload: { model.reload() },
+            openSettings: { model.openSettings() })
     }
 
     private var packBinding: Binding<RulePack> {
-        Binding(get: { pack }, set: { select($0) })
+        let model = model
+        return Binding(get: { model.pack }, set: { model.select($0) })
     }
 
     var body: some View {
@@ -52,35 +44,62 @@ struct QuietDesk: View {
                     }
                 }
                 .pickerStyle(.segmented)
-                .disabled(!commandState.canChoosePack)
+                .disabled(!model.commandState.canChoosePack)
                 .accessibilityLabel(String(localized: "Rule pack"))
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Packs in Safari")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    ForEach(RulePack.allCases) { entry in
+                        Label {
+                            Text(verbatim: model.board.accessibilityLine(for: entry))
+                        } icon: {
+                            Image(systemName: model.board.report(for: entry).systemImage)
+                        }
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityLabel(model.board.accessibilityLine(for: entry))
+                    }
+                }
 
                 GroupBox(String(localized: "Safari extension")) {
                     VStack(alignment: .leading, spacing: 10) {
                         Label {
-                            Text(report.title).font(.headline)
+                            Text(model.report.title).font(.headline)
                         } icon: {
-                            Image(systemName: report.systemImage)
+                            Image(systemName: model.report.systemImage)
                         }
                         .accessibilityElement(children: .combine)
-                        .accessibilityLabel(String(format: String(localized: "Safari extension status: %@"), report.title))
+                        .accessibilityLabel(String(format: String(localized: "Safari extension status: %@"), model.report.title))
 
-                        Text(pack.instructions)
+                        Text(model.pack.instructions)
                             .fixedSize(horizontal: false, vertical: true)
 
                         HStack {
-                            Button("Check status") { check() }
-                                .disabled(!commandState.canCheck)
-                            Button("Reload rules") { reload() }
-                                .disabled(!commandState.canReload)
-                            if busy { ProgressView().controlSize(.small) }
+                            Button { model.openSettings() } label: {
+                                Label("Open in Safari Settings", systemImage: "safari")
+                            }
+                            .disabled(!model.commandState.canCheck)
+                            Button("Check status") { model.check() }
+                                .disabled(!model.commandState.canCheck)
+                            Button("Reload rules") { model.reload() }
+                                .disabled(!model.commandState.canReload)
+                            if model.busy { ProgressView().controlSize(.small) }
                         }
 
-                        Text(verbatim: status)
+                        Text(verbatim: model.status)
                             .font(.callout)
                             .fixedSize(horizontal: false, vertical: true)
                             .textSelection(.enabled)
-                            .accessibilityLabel(String(format: String(localized: "Status message: %@"), status))
+                            .accessibilityLabel(String(format: String(localized: "Status message: %@"), model.status))
+
+                        if let line = PackStatusBoard.checkedLine(model.board.lastChecked(model.pack)) {
+                            Text(verbatim: line)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(8)
@@ -88,7 +107,7 @@ struct QuietDesk: View {
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text("What the built-in rules target").font(.headline)
-                    ForEach(pack.targets) { target in
+                    ForEach(model.pack.targets) { target in
                         Label(target.title, systemImage: target.systemImage)
                     }
                 }
@@ -98,63 +117,10 @@ struct QuietDesk: View {
             .foundryWorkspace()
         }
         .focusedSceneValue(\.rulePackActions, actions)
-        .onAppear { check() }
-    }
-
-    private func select(_ next: RulePack) {
-        guard commandState.canSelect(next) else { return }
-        pack = next
-        enabled = nil
-        check()
-    }
-
-    // Safari calls these completions on a background queue. Without @Sendable, Swift 6 infers main-actor
-    // isolation from the view and traps at run time when built with SDKs that do not annotate them (Xcode 16).
-    private func check() {
-        guard commandState.canCheck else { return }
-        let token = begin()
-        let identifier = pack.identifier
-        SFContentBlockerManager.getStateOfContentBlocker(withIdentifier: identifier) { @Sendable state, error in
-            let value = state?.isEnabled
-            let message = error.map(SafariStatusMessage.text)
-            Task { @MainActor in
-                guard request == token else { return }
-                enabled = value
-                busy = false
-                status = message ?? String(localized: "Safari reported the extension state. This does not verify that page selectors match.")
-            }
+        .onAppear { model.refreshAll() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { model.returnedToApp() }
         }
-    }
-
-    private func reload() {
-        guard commandState.canReload else { return }
-        let token = begin()
-        let identifier = pack.identifier
-        SFContentBlockerManager.reloadContentBlocker(withIdentifier: identifier) { @Sendable error in
-            let message = error.map(SafariStatusMessage.text)
-            Task { @MainActor in
-                guard request == token else { return }
-                busy = false
-                status = message ?? String(localized: "Safari accepted the reload request. Refresh the affected page to check the effect.")
-                if message != nil { enabled = nil }
-            }
-        }
-    }
-
-    /// Marks a Safari request as running and stops waiting if Safari never answers, so the controls never stay disabled.
-    private func begin() -> Int {
-        busy = true
-        request += 1
-        let token = request
-        Task { @MainActor in
-            try? await Task.sleep(for: SafariStatusMessage.answerTimeout)
-            guard busy, request == token else { return }
-            request += 1
-            busy = false
-            enabled = nil
-            status = SafariStatusMessage.noAnswer
-        }
-        return token
     }
 }
 
