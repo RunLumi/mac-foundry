@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "retrieved": "2026-12-07",
-  "method": "Stage A desk research: vendor pages, App Store listings, community threads and review sites, compiled on 2026-12-07 by AI research agents, then link-checked and spot-checked by Claude (Draftable Mac gap, Adobe mail-merge thread activity, Bundle Builder and LIT SUITE listings). Not yet reviewed by the founder. Reddit was inaccessible to the research tools. No search volume, CPC, revenue or conversion data was available, so none is recorded. Scores cap willingness to pay at 3 and distribution at 1 until our own paid and channel evidence exists. Stop flags are the reviewer's judgement against §5.5.",
+  "retrieved": "2026-12-17",
+  "method": "Stage A desk research: vendor pages, App Store listings, community threads and review sites, compiled on 2026-12-07 by AI research agents, then link-checked and spot-checked by Claude (Draftable Mac gap, Adobe mail-merge thread activity, Bundle Builder and LIT SUITE listings). Not yet reviewed by the founder. Reddit was inaccessible to the research tools. No search volume, CPC, revenue or conversion data was available, so none is recorded. Scores cap willingness to pay at 3 and distribution at 1 until our own paid and channel evidence exists. Stop flags are the reviewer's judgement against §5.5. One additional candidate, music cue sheets from DAW markers, was added 2026-12-17 from current vendor pages, older first-hand workflow reports, and Semrush U.S. estimates. The other 30 niche records were not refreshed; this candidate has no direct buyer or payment evidence.",
   "link_check": "All 203 cited URLs were requested on 2026-12-07. 7 citations whose URL returned 404 were removed; 33 URLs block automated requests (403/timeout) and are kept and marked.",
   "niches": [
     {
@@ -3482,6 +3482,113 @@
         }
       },
       "notes": "MailSteward price from MacUpdate snippet only. Mailbox to PDF is a competitor in the exact $19/$99 price pattern as website screenshot runner."
+    },
+    {
+      "id": "music-cue-sheet",
+      "title": "Music cue sheets from DAW markers",
+      "family": "agency-production",
+      "job": "Turn DAW markers into a cue sheet with titles, timecodes, durations, usage codes, writers, publishers, and shares.",
+      "buyer": "Independent U.S. film or television composer or music editor on Mac who personally prepares a cue sheet; payer and purchasing authority are unverified.",
+      "status": "candidate",
+      "confidence": "low",
+      "stop_flags": [],
+      "existing_assets": [],
+      "competitors": [
+        {
+          "name": "CueDB",
+          "url": "https://cuedb.com/pricing",
+          "price": "$17.99 month-to-month or $14.99/month billed yearly ($179.88/year); free tier cannot export cue sheets",
+          "model": "subscription",
+          "platform": "cloud; imports cues from DAWs, Excel, and CSV; exports RapidCue and MusicForce PRO sheets"
+        },
+        {
+          "name": "PT Music Sheets",
+          "url": "https://petegates.com/pt-sheets",
+          "price": "$150 USD one-time lifetime license",
+          "model": "one-time",
+          "platform": "native macOS; creates sheets from Pro Tools sessions; offline after activation"
+        },
+        {
+          "name": "Smart Cue Sheet",
+          "url": "https://smartcuesheet.com/",
+          "price": "not published; invite-only beta",
+          "model": "unknown",
+          "platform": "browser on Mac, Windows, iPad, and iPhone; imports multiple DAW, MIDI, QLab, audio, and Excel sources; SGAE codes; cue sheets stored in cloud, audio analyzed locally"
+        }
+      ],
+      "demand_signals": [
+        {
+          "signal": "A 2019 Logic user described 500-600 cues across 39 episodes and continuing spreadsheet work after export; first-hand but old and not U.S. Mac buyer research",
+          "url": "https://gearspace.com/threads/software-to-help-me-make-music-cue-sheets.1247355/",
+          "kind": "indirect"
+        },
+        {
+          "signal": "A 2020 composer described exporting Reaper regions into a Google Docs template for each film; first-hand but old",
+          "url": "https://vi-control.net/community/threads/cue-sheet-app-website-generator-recommendation.100526/",
+          "kind": "indirect"
+        },
+        {
+          "signal": "Semrush U.S. database estimates retrieved 2026-12-17: music cue sheet 170, cue sheet software 20, cue sheet generator 30, cue sheet software mac 0, film music cue sheet 20 monthly searches. Third-party Google-search estimates, not Keyword Planner or demand proof.",
+          "url": "https://www.semrush.com/analytics/keywordoverview/?db=us&q=music+cue+sheet%3Bcue+sheet+software%3Bcue+sheet+generator%3Bcue+sheet+software+mac%3Bfilm+music+cue+sheet",
+          "kind": "estimated"
+        },
+        {
+          "signal": "Smart Cue Sheet's current invite-only beta documents a multi-DAW cue-sheet workflow; this is a supply signal, not a buyer count or price",
+          "url": "https://smartcuesheet.com/guide",
+          "kind": "indirect"
+        }
+      ],
+      "complaints": [
+        {
+          "summary": "Nuendo users asked for cue-sheet export; one reported needing spreadsheet formulas for minutes and seconds",
+          "url": "https://forums.steinberg.net/t/how-to-export-a-cue-sheet-the-same-way-as-you-can-with-pro-tools/103695"
+        },
+        {
+          "summary": "A Digital Performer composer described preparing cue sheets so a director could complete BMI registration; the DAW had no export",
+          "url": "https://www.motunation.com/forum/viewtopic.php?t=65856"
+        },
+        {
+          "summary": "A Cubase composer shared a script to convert markers to XLS, calling manual creation a two-hour job",
+          "url": "https://vi-control.net/community/threads/create-a-cue-sheet-from-cubases-marker-track.53838/"
+        }
+      ],
+      "substitutes": "DAW marker exports edited in Excel/Google Sheets, handwritten cue sheets, CueDB free collaboration without export, and free marker-to-spreadsheet scripts.",
+      "ai_prompt_risk": "medium: a general model can draft spreadsheet formulas or scripts, but cannot reliably handle each DAW format, frame rate, rights code, and accepted output without tested tooling.",
+      "keywords": [
+        "music cue sheet",
+        "cue sheet software",
+        "cue sheet generator",
+        "cue sheet software mac",
+        "film music cue sheet"
+      ],
+      "risk": "U.S. composer ownership of the job is unverified; current Mac-specific search estimate is zero; a new closed-beta multi-DAW competitor exists; timecode and frame-rate correctness, DAW format churn, and regional PRO templates create maintenance and support burden.",
+      "scores": {
+        "wtp": {
+          "score": 3,
+          "why": "Paid alternatives range from $150 lifetime to $179.88/year, but no buyer has committed to this product; cap at 3 without our own paid evidence."
+        },
+        "pain": {
+          "score": 3,
+          "why": "Multiple first-hand reports describe spreadsheet work and missing DAW export, but the reports date from 2016-2020 and no current U.S. buyer has been interviewed."
+        },
+        "distribution": {
+          "score": 1,
+          "why": "Semrush U.S. estimate is 0 for cue sheet software mac; broader queries are ambiguous, CPC estimate is $0.00, Apple Ads popularity is unavailable, and no reachable channel or CPC test exists."
+        },
+        "competitive_weakness": {
+          "score": 2,
+          "why": "CueDB and Smart Cue Sheet advertise broad imports and cue-sheet exports; a local U.S.-specific advantage is only a hypothesis."
+        },
+        "low_burden": {
+          "score": 2,
+          "why": "Supporting multiple DAW formats, frame rates, rights codes, and regional templates carries correctness and update burden."
+        },
+        "adjacency": {
+          "score": 3,
+          "why": "This fits Mac creative work, but the studio has no confirmed composer customer channel."
+        }
+      },
+      "notes": "Candidate added 2026-12-17 from the daily cue-sheet research lead. Independent STRATEGY.md §5.3 score is 47/100; not the earlier daily note's separate 18/25 screen. Keep only as a validation hypothesis. No direct buyer evidence or paid commitments. App Store name and app project are not selected."
     }
   ]
 }
