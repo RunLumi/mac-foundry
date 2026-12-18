@@ -2,10 +2,13 @@ import FoundryCore
 import SwiftUI
 import FoundryUI
 import FoundryDocuments
+import UniformTypeIdentifiers
 
 /// Page-linked review ledger plus the export plan. Building waits until every finding is reviewed.
 struct ReviewLedger: View {
     @Bindable var model: BinderModel
+    @State private var logExporting = false
+    @State private var logDocument: ExportDocument?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -15,6 +18,10 @@ struct ReviewLedger: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(.background.secondary)
+        .fileExporter(isPresented: $logExporting, document: logDocument, contentType: .commaSeparatedText,
+                      defaultFilename: ReviewLog.defaultFileName(prefix: model.prefixValid ? model.prefix : "Binder")) { result in
+            if case .failure(let failure) = result { model.error = failure.localizedDescription }
+        }
     }
 
     @ViewBuilder private var findings: some View {
@@ -22,6 +29,16 @@ struct ReviewLedger: View {
         Text(model.ledgerStatus).font(.caption).foregroundStyle(.foundrySecondary).fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 14).padding(.bottom, 6)
         if model.scanned && !model.findings.isEmpty {
+            Button {
+                logDocument = ExportDocument(data: Data(ReviewLog.csv(rows: ReviewLog.rows(for: model)).utf8))
+                logExporting = true
+            } label: {
+                Label("Export Review Log…", systemImage: "list.bullet.rectangle")
+            }
+            .controlSize(.small)
+            .disabled(model.busy)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 14).padding(.bottom, 6)
             List(model.findings) { finding in
                 FindingRow(finding: finding, exhibit: model.exhibits.first { $0.id == finding.exhibitID },
                            reviewed: model.reviewed.contains(finding.id),

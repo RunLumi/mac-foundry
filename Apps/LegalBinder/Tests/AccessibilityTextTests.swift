@@ -36,6 +36,24 @@ final class AccessibilityTextTests: XCTestCase {
         XCTAssertFalse(text.contains("·"), text)
     }
 
+    func testOpenFindingsAreSpokenAfterTheDetail() {
+        let text = AccessibilityText.exhibitRow(label: "A", position: 1, name: "Smith Complaint",
+                                                detail: "3 pages · EX-000001 – EX-000003", openFindings: 2)
+        XCTAssertEqual(text, "Exhibit A, Smith Complaint, 3 pages, EX-000001 to EX-000003, 2 to review")
+    }
+
+    func testZeroOpenFindingsAddsNothingToTheRow() {
+        let text = AccessibilityText.exhibitRow(label: "A", position: 1, name: "Smith Complaint",
+                                                detail: "3 pages · EX-000001 – EX-000003", openFindings: 0)
+        XCTAssertEqual(text, "Exhibit A, Smith Complaint, 3 pages, EX-000001 to EX-000003")
+        XCTAssertFalse(text.contains("to review"), text)
+    }
+
+    func testUnlabelledRowWithOpenFindingsKeepsThePosition() {
+        let text = AccessibilityText.exhibitRow(label: nil, position: 4, name: "Beta", detail: "Not scanned", openFindings: 1)
+        XCTAssertEqual(text, "Position 4, Beta, Not scanned, 1 to review")
+    }
+
     // MARK: Finding rows
 
     func testFindingRowSpeaksReviewedState() {

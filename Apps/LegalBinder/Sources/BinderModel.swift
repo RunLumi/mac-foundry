@@ -95,15 +95,47 @@ struct Finding: Identifiable, Equatable {
         return String(localized: "\(openFindings) of \(LocalizedCount.items(findings.count)) still to review · ⌘] next")
     }
 
+    /// First to last planned Bates number, or nil before a scan.
+    var batesSpan: String? {
+        guard scanned, let first = ranges.first, let last = ranges.last else { return nil }
+        return BatesNumber.format(prefix: prefix, number: first.firstNumber) + " – "
+            + BatesNumber.format(prefix: prefix, number: last.lastNumber)
+    }
+
     /// Export plan summary: exhibit/page totals and the Bates span, or a prompt to scan first.
     var planSummary: String {
-        guard scanned, let first = ranges.first, let last = ranges.last else {
-            return String(localized: "Scan to plan Bates numbers.")
-        }
+        guard let span = batesSpan else { return String(localized: "Scan to plan Bates numbers.") }
         let totals = String(localized: "\(LocalizedCount.exhibits(exhibits.count)) · \(LocalizedCount.pages(totalPages))")
-        return totals + "\n"
-            + BatesNumber.format(prefix: prefix, number: first.firstNumber) + " – "
-            + BatesNumber.format(prefix: prefix, number: last.lastNumber)
+        return totals + "\n" + span
+    }
+
+    /// Bates number of the page on screen, or nil unless the binder is scanned and the selected exhibit is planned.
+    var currentBates: String? {
+        guard scanned, let index = exhibits.firstIndex(where: { $0.id == selection }),
+              let number = BatesLookup.number(exhibitIndex: index, page: focusedPage, in: ranges) else { return nil }
+        return BatesNumber.format(prefix: prefix, number: number)
+    }
+
+    /// Go to Bates Number (⌘L). Selects the exhibit and page that hold the number and returns nil, or returns the
+    /// message to show when the input cannot be used.
+    func goToBates(_ text: String) -> String? {
+        guard let span = batesSpan else { return String(localized: "Scan first to plan Bates numbers.") }
+        let typed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let number = BatesLookup.parse(typed, prefix: prefix) else {
+            return String(localized: "Enter a Bates number such as \(BatesNumber.format(prefix: prefix, number: start)).")
+        }
+        guard let location = BatesLookup.locate(number, in: ranges) else {
+            return String(localized: "\(typed) is outside this binder (\(span)).")
+        }
+        // Selection first: focusedPage is then set for the exhibit the canvas is about to show.
+        selection = exhibits[location.exhibitIndex].id
+        focusedPage = location.page
+        return nil
+    }
+
+    /// Findings in one exhibit that are not yet reviewed. The navigator shows this on each row.
+    func openFindings(for exhibitID: UUID) -> Int {
+        findings.filter { $0.exhibitID == exhibitID && !reviewed.contains($0.id) }.count
     }
 
     /// Whether the error alert is showing; dismissing it clears the message.
