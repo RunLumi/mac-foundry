@@ -1496,3 +1496,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Branch `feat/mac-improve-QuietWeb-20261219-0438` from `origin/main` `ab6dc82`. QuietWeb's pass (2026-12-15) was the oldest among store apps. 0.1.0 (2) is in review, so the improvements are merged only. Store check: no rejections. Redline 1.0.3 is now READY_FOR_SALE.
 - Shipped: Open in Safari Settings (⌥⌘,); a Packs in Safari summary; re-check on return with a Checked time; localized extension descriptions; 15 host languages (37 keys) and 16-locale listing drafts. Safari state moved into a testable `QuietDeskModel` with an injected `SafariClient`.
 - Results: 46/46 app unit tests (was 21); app coverage 97.49% (base 90.77%); Release build succeeded; root swift test exit 0; UI tests not run (screen locked). Run log: `docs/mac-improve-runs/20261219-0438-QuietWeb.md`.
+
+## 2026-12-19 — daily niche app (no build)
+- Branch `claude/daily-app-20261219` from `origin/main` `719f24e`, worktree under `/Volumes/SSD/mac-foundry-build`. The shared checkout was not touched.
+- Researched six candidates: drawing issue register, appraisal report writer, FF&E schedules, PDF imposition, survey CSV to DXF, and piano technician records. All six were rejected. The drawing register duplicates IssueSheet, and its Graphisoft complaint threads are recorded as IssueSheet interview leads. The rest fail on differentiation (SpecSchedule, Octavo/BookletMaker, Gazelle), scope or Mac demand.
+- Shipped: research note only, `docs/research/daily-ideas/2026-12-19-no-build.md`. No app scaffolded: no candidate passed, there are 0 paid commitments, and the founder question on daily builds is still open. No code changed, so no tests or builds were run.
+- Unverified: all market claims come from web search, not buyer contact. Next action: founder decides whether the daily job keeps searching or turns to validating IssueSheet, the cue-sheet lead and the shortlist.
