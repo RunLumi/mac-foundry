@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "app": "CueSheet",
+  "stage": "draft",
+  "buyer": "Independent U.S. film or television composer or music editor on a Mac who prepares the music cue sheet (hypothesis; payer unknown).",
+  "job": "Turn DAW markers into a music cue sheet with cue numbers, titles, usage, timecodes, durations, composers, publishers and shares, then export CSV or PDF without uploading session files.",
+  "alternative": "Manual DAW marker export plus a spreadsheet template; CueDB (cloud subscription); PT Music Sheets ($150, Pro Tools); Music Cue Manager (per-sheet credits); CueARC ($29.99).",
+  "difference": "Hypothesis only: a one-time-price local Mac tool that accepts non-Pro-Tools marker exports and checks shares and overlaps before export. Unverified with any buyer or recipient.",
+  "stop_test": "Stop or reframe if fewer than 4 of 10 qualified U.S. Mac composers prepare cue sheets themselves, if fewer than 3 independent buyers pay $29.99, or if a competitor ships the same local workflow at equal or lower total cost (decision 0004).",
+  "intents": [
+    {
+      "channel": "mac_app_store",
+      "country": "US",
+      "locale": "en-US",
+      "query": "music cue sheet",
+      "evidence": {
+        "status": "unknown",
+        "source": "",
+        "date": "",
+        "method": "",
+        "observation": "",
+        "value": null,
+        "coverage": "",
+        "competitors": "",
+        "gap": ""
+      },
+      "listing": {
+        "source": "",
+        "reviewer": "",
+        "date": "",
+        "evidence": "",
+        "name": "",
+        "subtitle": "",
+        "keywords": "",
+        "description": "",
+        "promotional_text": ""
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim": "Works offline: import, edit and export a cue sheet with no network.",
+      "test": "Signed build, radios off, cold start: import a synthetic marker file, fix issues, export CSV and PDF, relaunch."
+    }
+  ],
+  "offline": {
+    "core_task": "Import markers, edit credits and usage, export CSV and PDF.",
+    "exceptions": "None planned.",
+    "test": "Not run yet."
+  },
+  "web": {
+    "canonical_url": "",
+    "reviewer": "",
+    "date": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "metric": "",
+    "threshold": null,
+    "min_sample": null,
+    "window_days": null,
+    "source": "",
+    "attribution_limits": ""
+  }
+}

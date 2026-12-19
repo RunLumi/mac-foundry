@@ -1,0 +1,78 @@
+name: CueSheet
+options:
+  developmentLanguage: en
+  deploymentTarget:
+    macOS: "15.0"
+packages:
+  MacFoundry:
+    path: ../..
+targets:
+  CueSheet:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources
+    dependencies:
+      - package: MacFoundry
+        product: FoundryCore
+      - package: MacFoundry
+        product: FoundryUI
+      - package: MacFoundry
+        product: TelemetryKit
+    configFiles:
+      Debug: Telemetry.xcconfig
+      Release: Telemetry.xcconfig
+    settings:
+      base:
+        INFOPLIST_FILE: Telemetry-Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.cuesheet
+        INFOPLIST_KEY_CFBundleDisplayName: "CueSheet"
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.music
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: App.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: YES
+  CueSheetTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: CueSheet
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.cuesheet.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/CueSheet.app/Contents/MacOS/CueSheet"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  CueSheetUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: ../../qa/UITests
+      - path: UITests
+    dependencies:
+      - target: CueSheet
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.cuesheet.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        TEST_TARGET_NAME: CueSheet
+schemes:
+  CueSheet:
+    build:
+      targets:
+        CueSheet: all
+    test:
+      targets:
+        - CueSheetTests
+        - CueSheetUITests

@@ -79,6 +79,7 @@ A sandboxed Mac app sends nothing without `com.apple.security.network.client`. T
 - ArchiveFlow
 - Billable
 - ClipFlow
+- CueSheet
 - CutFast
 - Draw
 - FormMerge
@@ -100,7 +101,7 @@ A sandboxed Mac app sends nothing without `com.apple.security.network.client`. T
 - VoiceLocal
 <!-- /network-entitlement -->
 
-- 21 of them gained it on 2026-12-19 for telemetry only. **VoiceLocal** already had it for its explicit model download.
+- 21 of them gained it on 2026-12-19 for telemetry only. **CueSheet**, an unreleased engineering preview (decision 0004), was wired the same day when it was first committed. **VoiceLocal** already had it for its explicit model download.
 - **WorkspaceFlow** is not sandboxed (`ENABLE_APP_SANDBOX: NO`, no entitlements file). It needs no entitlement; its direct-distribution review applies.
 - **QuietWeb**: only the host app has the entitlement and telemetry. Its two Safari content-blocker extensions (`Blocker`, `SocialBlocker`) have no network access, link nothing from TelemetryKit and keep an empty collected-data list.
 
