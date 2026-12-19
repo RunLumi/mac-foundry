@@ -179,6 +179,12 @@ test('images are served near their display size', () => {
   assert.deepEqual(missing, []);
 });
 
+test('the IndexNow key file is published and matches its name', () => {
+  const keys = readdirSync(site).filter((name) => /^[0-9a-f]{32}\.txt$/.test(name));
+  assert.equal(keys.length, 1, 'expected exactly one IndexNow key file');
+  assert.equal(readFileSync(join(site, keys[0]), 'utf8').trim(), keys[0].slice(0, -4));
+});
+
 test('sitemap lists every indexable page and nothing else', () => {
   const sitemap = readFileSync(join(site, 'sitemap.xml'), 'utf8');
   const locs = new Set(all(sitemap, /<loc>([^<]+)<\/loc>/g));
