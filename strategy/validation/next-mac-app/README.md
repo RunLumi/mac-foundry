@@ -6,6 +6,10 @@ The proposed price is **$29.99 one time** in the U.S. Mac App Store. The candida
 
 The earlier photo delivery caption-check candidate is **closed**. Parergon's current Mac app imports per-file metadata from CSV, previews current and proposed values before writing, and exports the review plan. That gives a photographer a documented way to compare embedded fields with assigned values. The published U.S. offer is five edits a day free, then $4.99/month or $44.99/year. This removes the proposed standalone gap. Details and source links are in the [2026-12-17 decision log](2026-12-17.md). The old photo design and synthetic demo remain historical artifacts; they are not active scope.
 
+## Build decision
+
+On 2026-12-19 the founder chose to build CueSheet before it passes the production gate ([decision 0004](../../decisions/0004-build-cuesheet-before-gate.md)). The score stays 47/100 and commitments stay 0 of 3; the app is not validated and is not submitted. Engineering happens under `Apps/CueSheet/`.
+
 ## Schedule
 
 Resume this record on each weekday automation run. Add dated evidence, source URLs, the decision, checks, and the next action. Keep one candidate in validation.
