@@ -1,4 +1,6 @@
 import SwiftUI
+import AppKit
+import QuickLook
 import UniformTypeIdentifiers
 import FoundryCore
 import FoundryUI
@@ -33,21 +35,35 @@ struct StorageDesk: View {
     @State private var folderName = ""
     @State private var category = "All types"
     @State private var minimumMB = 0
+    @State private var selectedFolder: ReclaimFolderShare?
+    @State private var untouchedMonths = 0
+    @State private var sortOrder = [ReclaimSortComparator(key: .logical, order: .reverse)]
+    @State private var previewURL: URL?
     @State private var showSummary = true
     @State private var dropMessage: String?
     @State private var hovering = false
 
     private var filtersActive: Bool {
         !query.isEmpty || category != Self.allTypes || minimumMB != 0
+            || selectedFolder != nil || untouchedMonths != 0
     }
 
+    private var sortKey: ReclaimSortKey { sortOrder.first?.key ?? .logical }
+
+    private var sortAscending: Bool { sortOrder.first.map { $0.order == .forward } ?? false }
+
+    /// Filtered rows in the order the table shows them. Selection is never reset by sorting.
     private var visibleFiles: [ReclaimFileMeasurement] {
         guard let files = job.result else { return [] }
-        return ReclaimMeasurement.filtered(
+        let filtered = ReclaimMeasurement.filtered(
             files,
             nameQuery: query,
             typeCategory: category == Self.allTypes ? nil : category,
-            minimumLogicalBytes: Int64(minimumMB) * 1_000_000)
+            minimumLogicalBytes: Int64(minimumMB) * 1_000_000,
+            folderKey: selectedFolder?.key,
+            root: lastFolder,
+            untouchedSince: ReclaimMeasurement.cutoff(monthsAgo: untouchedMonths, now: Date(), calendar: .current))
+        return ReclaimSort.sorted(filtered, by: sortKey, ascending: sortAscending)
     }
 
     private var commandState: ReclaimCommandState {
@@ -69,7 +85,9 @@ struct StorageDesk: View {
             cancel: { job.cancel() },
             reveal: { revealSelected() },
             export: { exportVisible() },
-            clearFilters: { clearFilters() })
+            clearFilters: { clearFilters() },
+            quickLook: { previewSelected() },
+            copyPath: { copySelectedPath() })
     }
 
     var body: some View {
@@ -99,6 +117,7 @@ struct StorageDesk: View {
             }
             if let files = job.result {
                 let summary = ReclaimSummary.typeRanks(files)
+                let folders = lastFolder.map { ReclaimFolders.ranks(files, root: $0) } ?? []
                 let knownAllocated = files.filter { $0.allocatedBytes != nil }.count
                 let reportedAllocatedTotal = ReclaimMeasurement.reportedAllocatedTotal(files)
                 Text(ReclaimSummary.logicalTotal(files), format: .byteCount(style: .file)).font(.system(size: 36, weight: .semibold)).monospacedDigit()
@@ -132,6 +151,7 @@ struct StorageDesk: View {
                             }.frame(maxWidth: .infinity, alignment: .leading)
                         }
                     }
+                    LargestFoldersSummary(folders: folders) { selectedFolder = $0 }
                 }
                 HStack {
                     TextField("Filter filenames", text: $query)
@@ -149,21 +169,27 @@ struct StorageDesk: View {
                     Toggle("Summary", isOn: $showSummary).toggleStyle(.switch)
                 }
                 .disabled(job.busy)
+                Group {
+                    AgeAndFolderFilters(untouchedMonths: $untouchedMonths, selectedFolder: selectedFolder) {
+                        selectedFolder = nil
+                    }
+                }
+                .disabled(job.busy)
                 let visible = visibleFiles
                 Text(ReclaimText.matches(count: visible.count, logicalBytes: ReclaimSummary.logicalTotal(visible)))
                     .foregroundStyle(.foundrySecondary)
-                Table(visible, selection: $selected) {
-                    TableColumn("File") { file in
+                Table(visible, selection: $selected, sortOrder: $sortOrder) {
+                    TableColumn("File", sortUsing: ReclaimSortComparator(key: .name, order: .forward)) { file in
                         Text(file.url.lastPathComponent)
                             .accessibilityLabel(ReclaimText.rowLabel(for: file))
                     }
-                    TableColumn("Logical size") { file in
+                    TableColumn("Logical size", sortUsing: ReclaimSortComparator(key: .logical, order: .forward)) { file in
                         HStack {
                             ProgressView(value: Double(file.logicalBytes), total: Double(max(1, files.first?.logicalBytes ?? 1))).tint(.accentColor)
                             Text(file.logicalBytes, format: .byteCount(style: .file)).monospacedDigit()
                         }
                     }
-                    TableColumn("Reported allocated") { file in
+                    TableColumn("Reported allocated", sortUsing: ReclaimSortComparator(key: .allocated, order: .forward)) { file in
                         VStack(alignment: .leading, spacing: 2) {
                             if let bytes = file.allocatedBytes {
                                 Text(bytes, format: .byteCount(style: .file)).monospacedDigit()
@@ -174,9 +200,26 @@ struct StorageDesk: View {
                             if file.mayShareFileContent == true { Text("May share blocks").font(.caption).foregroundStyle(.foundrySecondary) }
                         }
                     }
-                    TableColumn("Location") { file in Text(file.url.deletingLastPathComponent().path).lineLimit(1) }
+                    TableColumn("Last modified", sortUsing: ReclaimSortComparator(key: .modified, order: .forward)) { file in
+                        Text(ReclaimText.modifiedDate(file.modified)).monospacedDigit()
+                    }
+                    TableColumn("Location", sortUsing: ReclaimSortComparator(key: .location, order: .forward)) { file in
+                        Text(file.url.deletingLastPathComponent().path).lineLimit(1)
+                    }
                 }
                 .frame(minHeight: 240)
+                .onKeyPress(.space) {
+                    guard commandState.canQuickLook else { return .ignored }
+                    previewSelected()
+                    return .handled
+                }
+                .contextMenu(forSelectionType: URL.self) { urls in
+                    if let url = urls.first {
+                        Button("Quick Look") { previewFile(url) }
+                        Button("Reveal in Finder") { revealFile(url) }
+                        Button("Copy Path") { copyPath(url) }
+                    }
+                }
                 HStack {
                     Button("Reveal in Finder") { revealSelected() }
                         .disabled(!commandState.canReveal)
@@ -197,6 +240,7 @@ struct StorageDesk: View {
         }
         .dropDestination(for: URL.self) { urls, _ in acceptDrop(urls) } isTargeted: { hovering = $0 && !job.busy }
         .overlay { if hovering { dropOutline } }
+        .quickLookPreview($previewURL)
         .focusedSceneValue(\.reclaimActions, actions)
         .onAppear { loadDemoIfRequested() }
         .onDisappear { job.cancel() }
@@ -239,6 +283,9 @@ struct StorageDesk: View {
         query = ""
         category = Self.allTypes
         minimumMB = 0
+        selectedFolder = nil
+        untouchedMonths = 0
+        previewURL = nil
         dropMessage = nil
         folderName = root.lastPathComponent
         job.error = nil
@@ -253,11 +300,45 @@ struct StorageDesk: View {
         query = ""
         category = Self.allTypes
         minimumMB = 0
+        selectedFolder = nil
+        untouchedMonths = 0
+    }
+
+    /// Only files in the current visible list can be acted on, so a stale selection never reaches Finder.
+    private func isVisible(_ url: URL) -> Bool {
+        visibleFiles.contains { $0.url == url }
     }
 
     private func revealSelected() {
-        guard let selected, visibleFiles.contains(where: { $0.url == selected }) else { return }
-        UtilityPicker.reveal(selected)
+        guard let selected else { return }
+        revealFile(selected)
+    }
+
+    private func revealFile(_ url: URL) {
+        guard isVisible(url) else { return }
+        UtilityPicker.reveal(url)
+    }
+
+    private func previewSelected() {
+        guard let selected else { return }
+        previewFile(selected)
+    }
+
+    private func previewFile(_ url: URL) {
+        guard isVisible(url) else { return }
+        previewURL = url
+    }
+
+    private func copySelectedPath() {
+        guard let selected else { return }
+        copyPath(selected)
+    }
+
+    private func copyPath(_ url: URL) {
+        guard isVisible(url) else { return }
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.setString(url.path, forType: .string)
     }
 
     private func exportVisible() {

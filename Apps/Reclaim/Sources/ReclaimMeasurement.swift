@@ -6,6 +6,8 @@ struct ReclaimFileMeasurement: Sendable, Identifiable {
     let allocatedBytes: Int64?
     let mayShareFileContent: Bool?
     let isSparse: Bool?
+    /// Content modification date, or nil when the file system does not report one.
+    let modified: Date?
 
     var id: URL { scanned.url }
     var url: URL { scanned.url }
@@ -19,7 +21,8 @@ enum ReclaimMeasurement {
         .isRegularFileKey,
         .isSymbolicLinkKey,
         .mayShareFileContentKey,
-        .isSparseKey
+        .isSparseKey,
+        .contentModificationDateKey
     ]
 
     /// Measures file-system allocation while the selected folder's security scope is open.
@@ -59,15 +62,22 @@ enum ReclaimMeasurement {
             scanned: file,
             allocatedBytes: allocatedBytes,
             mayShareFileContent: values.mayShareFileContent,
-            isSparse: values.isSparse
+            isSparse: values.isSparse,
+            modified: values.contentModificationDate
         )
     }
 
+    /// Applies every visible filter. `folderKey` needs `root` to name the folder of each file; without
+    /// a root it matches nothing. A non-nil `untouchedSince` keeps files modified at or before that date
+    /// and hides files with no modification date.
     static func filtered(
         _ files: [ReclaimFileMeasurement],
         nameQuery: String = "",
         typeCategory: String? = nil,
-        minimumLogicalBytes: Int64 = 0
+        minimumLogicalBytes: Int64 = 0,
+        folderKey: String? = nil,
+        root: URL? = nil,
+        untouchedSince: Date? = nil
     ) -> [ReclaimFileMeasurement] {
         let minimum = max(0, minimumLogicalBytes)
         let category = typeCategory?.lowercased()
@@ -75,7 +85,27 @@ enum ReclaimMeasurement {
             (nameQuery.isEmpty || file.url.lastPathComponent.localizedCaseInsensitiveContains(nameQuery))
                 && (category == nil || UtilityFiles.typeCategory(for: file.scanned) == category)
                 && file.logicalBytes >= minimum
+                && isInFolder(file, folderKey: folderKey, root: root)
+                && isUntouched(file, since: untouchedSince)
         }
+    }
+
+    private static func isInFolder(_ file: ReclaimFileMeasurement, folderKey: String?, root: URL?) -> Bool {
+        guard let folderKey else { return true }
+        guard let root else { return false }
+        return ReclaimFolders.key(for: file, root: root) == folderKey
+    }
+
+    private static func isUntouched(_ file: ReclaimFileMeasurement, since cutoff: Date?) -> Bool {
+        guard let cutoff else { return true }
+        guard let modified = file.modified else { return false }
+        return modified <= cutoff
+    }
+
+    /// Cutoff for "untouched for N months". Zero or negative means no filter.
+    static func cutoff(monthsAgo: Int, now: Date, calendar: Calendar) -> Date? {
+        guard monthsAgo > 0 else { return nil }
+        return calendar.date(byAdding: .month, value: -monthsAgo, to: now)
     }
 
     /// Returns a complete sum of per-file reported allocation, or nil if any value is unavailable
@@ -93,6 +123,8 @@ enum ReclaimMeasurement {
 
     /// Export measured values without converting them into a reclaimable-space estimate.
     static func allocationCSV(_ files: [ReclaimFileMeasurement]) throws -> Data {
+        let dateFormatter = ISO8601DateFormatter()
+        dateFormatter.formatOptions = [.withInternetDateTime]
         let rows = try files.map { file -> String in
             let path = file.url.path
             guard file.url.isFileURL, path.hasPrefix("/"), file.logicalBytes >= 0,
@@ -103,9 +135,10 @@ enum ReclaimMeasurement {
             let allocationStatus = file.allocatedBytes == nil ? "unknown" : "reported"
             let shared = file.mayShareFileContent.map { $0 ? "true" : "false" } ?? "unknown"
             let sparse = file.isSparse.map { $0 ? "true" : "false" } ?? "unknown"
-            return "\(csvField(path)),\(file.logicalBytes),\(allocated),\(allocationStatus),\(shared),\(sparse)"
+            let modified = file.modified.map { dateFormatter.string(from: $0) } ?? ""
+            return "\(csvField(path)),\(file.logicalBytes),\(allocated),\(allocationStatus),\(shared),\(sparse),\(modified)"
         }
-        let header = "path,logical_bytes,file_allocated_bytes,allocation_status,may_share_file_content,is_sparse"
+        let header = "path,logical_bytes,file_allocated_bytes,allocation_status,may_share_file_content,is_sparse,last_modified"
         return Data(([header] + rows).joined(separator: "\r\n").appending("\r\n").utf8)
     }
 

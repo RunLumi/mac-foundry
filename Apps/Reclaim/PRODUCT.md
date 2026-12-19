@@ -8,7 +8,7 @@ Packaging: one app, free tier plus in-app Pro unlock, not separate Free and Pro 
 Locate the largest ordinary files inside an explicitly selected folder. Target ordinary Mac users with a high-intent, occasional need. Validate willingness to pay against built-in/free substitutes before broadening scope.
 
 ## Current source scope
-Selected-folder logical-size analysis with file-extension summary, size/type filters and explicit CSV export. Also shows file-system-reported allocated blocks when available for regular files. APFS clones may share blocks, so per-file allocation can overlap; it is not a recoverable-space estimate. No automatic deletion. Paths in CSV are sensitive; export only on request.
+Selected-folder logical-size analysis with file-extension and largest-subfolder summaries, name/type/size/folder/"untouched for" filters, sortable columns, Quick Look and explicit CSV export (with a `last_modified` column, ISO 8601 UTC). Also shows file-system-reported allocated blocks when available for regular files. APFS clones may share blocks, so per-file allocation can overlap; it is not a recoverable-space estimate. No automatic deletion. Paths in CSV are sensitive; export only on request.
 
 ## Acceptance
 Compare counts and logical bytes to independent fixtures. Test regular and sparse-file allocation, unavailable allocation metadata, APFS sharing indications and source changes during scan; inspect CSV escaping and formula-like basenames. Never present per-file allocated bytes as recoverable space.
