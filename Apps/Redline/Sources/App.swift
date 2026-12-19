@@ -2,6 +2,10 @@ import SwiftUI
 
 @main
 struct RedlineApp: App {
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         WindowGroup("Redline") {
             BenchView()
@@ -9,6 +13,9 @@ struct RedlineApp: App {
         }
         .defaultSize(width: 1180, height: 760)
         .commands { CompareCommands() }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 

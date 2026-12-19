@@ -18,7 +18,7 @@ final class ScribeRecordingTests: ScribeTestCase {
         XCTAssertTrue(session.canRecord)
         XCTAssertFalse(session.hasRecording)
         XCTAssertNil(session.error)
-        XCTAssertEqual(session.status, "Ready — nothing is sent to a cloud service.")
+        XCTAssertEqual(session.status, "Ready — audio and notes stay on this Mac.")
     }
 
     func testSupportDirectoryFailureDisablesRecordingWithClearMessage() async {

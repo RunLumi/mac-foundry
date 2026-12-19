@@ -5,6 +5,10 @@ import FoundryUI
 @main struct PrivateScribeApp: App {
     @State private var session = ScribeSession()
     @State private var router = ScribeCommandRouter()
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         WindowGroup {
             ScribeWorkspace(model: session, router: router).frame(minWidth: 850, minHeight: 540).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "note.text", red: 0.243, green: 0.49, blue: 0.408))
@@ -21,6 +25,9 @@ import FoundryUI
                 }
             }
         }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 
@@ -36,7 +43,7 @@ import FoundryUI
     var format = "SOAP"
     var reviewed = false
     var transcriptChecked = false
-    var status = "Ready — nothing is sent to a cloud service."
+    var status = "Ready — audio and notes stay on this Mac."
     var deleteAfterExport = false
     private let recordingsDirectory: URL?
     private let dependencies: ScribeDependencies

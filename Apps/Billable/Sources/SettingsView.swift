@@ -1,4 +1,5 @@
 import SwiftUI
+import TelemetryKit
 import FoundryUI
 import FoundryInvoice
 
@@ -14,6 +15,7 @@ struct SettingsView: View {
             ProfileTab(edit: $edit).tabItem { Label("Profile", systemImage: "person.text.rectangle") }
             RatesTab(edit: $edit).tabItem { Label("Rates", systemImage: "dollarsign.circle") }
             DefaultsTab(edit: $edit).tabItem { Label("Invoices", systemImage: "doc.text") }
+            TelemetrySettingsPane().tabItem { Label(TelemetryDisclosure.tabTitle, systemImage: "hand.raised") }
         }
         .safeAreaInset(edge: .bottom) {
             HStack {

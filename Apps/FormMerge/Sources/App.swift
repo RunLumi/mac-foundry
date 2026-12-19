@@ -7,6 +7,10 @@ import FoundryUI
 struct FormMergeApp: App {
     @State private var model = WorkspaceModel()
 
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         // One window, one job: a single model never serves two windows.
         Window("Form Merge", id: "collating-table") {
@@ -18,6 +22,9 @@ struct FormMergeApp: App {
         }
         .defaultSize(width: 1320, height: 820)
         .commands { MergeCommands(model: model) }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 

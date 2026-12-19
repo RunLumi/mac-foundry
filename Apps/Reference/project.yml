@@ -19,8 +19,14 @@ targets:
         product: FoundryUI
       - package: MacFoundry
         product: FoundryDocuments
+      - package: MacFoundry
+        product: TelemetryKit
+    configFiles:
+      Debug: Telemetry.xcconfig
+      Release: Telemetry.xcconfig
     settings:
       base:
+        INFOPLIST_FILE: Telemetry-Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.macfoundry.reference
         INFOPLIST_KEY_CFBundleDisplayName: "Mac Foundry Reference"
         SWIFT_VERSION: "6.0"

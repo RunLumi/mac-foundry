@@ -16,7 +16,7 @@ final class WalkthroughTests: XCTestCase {
         let fixtures = try Walkthrough.fixtures()
         let out = fixtures.appendingPathComponent("out")
         let app = Walkthrough.launch(saveIn: out)
-        Walkthrough.expect(app, "nothing is sent to a cloud service")
+        Walkthrough.expect(app, "audio and notes stay on this Mac")
         Walkthrough.shot(self, app, "01-consent")
 
         Walkthrough.click(app.checkBoxes["I have permission from all participants to record or process this audio."].firstMatch)
