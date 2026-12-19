@@ -150,6 +150,10 @@ private enum WindowAccess {
     }
 }
 @main struct WorkspaceFlowApp: App {
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         WindowGroup("WorkspaceFlow") {
             LayoutDesk()
@@ -159,6 +163,9 @@ private enum WindowAccess {
         }
         .defaultSize(width: 940, height: 630)
         .commands { LayoutCommands() }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 struct LayoutDesk: View {

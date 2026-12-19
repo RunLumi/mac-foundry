@@ -20,8 +20,14 @@ targets:
         product: FoundryUI
       - package: MacFoundry
         product: FoundryMerge
+      - package: MacFoundry
+        product: TelemetryKit
+    configFiles:
+      Debug: Telemetry.xcconfig
+      Release: Telemetry.xcconfig
     settings:
       base:
+        INFOPLIST_FILE: Telemetry-Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.formmerge
         INFOPLIST_KEY_CFBundleDisplayName: "Form Merge"
         SWIFT_VERSION: "6.0"

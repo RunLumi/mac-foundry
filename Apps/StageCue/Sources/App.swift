@@ -59,6 +59,10 @@ import FoundryUI
 
 @main struct StageCueApp: App {
     @State private var show = ShowState()
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         WindowGroup("Stage Cue for Mac") {
             OperatorView(show: show)
@@ -69,6 +73,9 @@ import FoundryUI
         .commands { ShowCommands() }
         Window("Confidence Monitor", id: "monitor") {
             ConfidenceView(show: show).frame(minWidth: 480, minHeight: 270)
+        }
+        Settings {
+            TelemetrySettingsPane()
         }
     }
 }

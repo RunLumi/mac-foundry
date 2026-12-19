@@ -36,7 +36,7 @@ Legal Binder assembles exhibit PDFs into a single binder, ready to review.
 - After you save, Legal Binder reads the saved file back and shows its page and bookmark count, with Show in Finder
 - Available in 16 languages
 
-Your files never leave your Mac. Legal Binder has no account, no cloud and no network access, and it never changes your original PDFs.
+Your files never leave your Mac. Legal Binder has no account and no cloud, and it never changes your original PDFs. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
 Important: Legal Binder does not redact. Text flags are a review aid, not a guarantee, and scanned pages need OCR before their text can be checked. Pages are redrawn, so form fields, annotations, links and signatures are not kept. Check your court's rules for exhibit format.
 
@@ -78,7 +78,7 @@ Legal Binder fasst Anlagen-PDFs zu einem einzigen Bündel zusammen, das bereit z
 - Nach dem Speichern liest Legal Binder die gespeicherte Datei erneut ein und zeigt Seiten- und Lesezeichenanzahl sowie „Im Finder zeigen“
 - In 16 Sprachen verfügbar
 
-Ihre Dateien verlassen Ihren Mac nie. Legal Binder hat kein Konto, keine Cloud und keinen Netzwerkzugriff, und Ihre Original-PDFs werden nie verändert.
+Ihre Dateien verlassen Ihren Mac nie. Legal Binder hat kein Konto und keine Cloud, und Ihre Original-PDFs werden nie verändert. Sendet anonyme Nutzungsstatistiken (App-Starts, Sitzungsdauer) an unseren eigenen Server. Nicht mit Ihnen verknüpft, nicht zum Tracking verwendet. In den Einstellungen abschaltbar.
 
 Wichtig: Legal Binder schwärzt nicht. Textwarnungen sind eine Prüfhilfe, keine Garantie, und gescannte Seiten brauchen OCR, bevor ihr Text geprüft werden kann. Seiten werden neu gezeichnet, daher bleiben Formularfelder, Anmerkungen, Links und Unterschriften nicht erhalten. Prüfen Sie die Vorgaben Ihres Gerichts zum Anlagenformat.
 
@@ -120,7 +120,7 @@ Legal Binder reúne PDF de anexos en un único expediente listo para revisar.
 - Tras guardar, Legal Binder vuelve a leer el archivo guardado y muestra su número de páginas y de marcadores, con Mostrar en el Finder
 - Disponible en 16 idiomas
 
-Tus archivos nunca salen de tu Mac. Legal Binder no tiene cuenta, nube ni acceso a la red, y nunca modifica tus PDF originales.
+Tus archivos nunca salen de tu Mac. Legal Binder no tiene cuenta ni nube, y nunca modifica tus PDF originales. Envía estadísticas de uso anónimas (aperturas de la app, duración de la sesión) a nuestro propio servidor. No vinculadas a ti ni usadas para rastrearte. Puedes desactivarlo en Ajustes.
 
 Importante: Legal Binder no oculta información, no es una herramienta de tachado. Las marcas de texto son una ayuda para la revisión, no una garantía, y las páginas escaneadas necesitan OCR antes de que se pueda revisar su texto. Las páginas se vuelven a dibujar, por lo que no se conservan los campos de formulario, anotaciones, enlaces ni firmas. Consulta las normas de tu tribunal sobre el formato de los anexos.
 
@@ -162,7 +162,7 @@ Legal Binder assemble des PDF de pièces en un seul classeur, prêt à être rel
 - Après l'enregistrement, Legal Binder relit le fichier enregistré et affiche son nombre de pages et de signets, avec Afficher dans le Finder
 - Disponible en 16 langues
 
-Vos fichiers ne quittent jamais votre Mac. Legal Binder n'a ni compte, ni cloud, ni accès réseau, et il ne modifie jamais vos PDF d'origine.
+Vos fichiers ne quittent jamais votre Mac. Legal Binder n'a ni compte ni cloud, et il ne modifie jamais vos PDF d'origine. Envoie des statistiques d’utilisation anonymes (ouvertures de l’app, durée des sessions) à notre propre serveur. Non associées à vous, non utilisées pour le suivi. Désactivable dans les Réglages.
 
 Important : Legal Binder ne caviarde pas. Les signalements de texte sont une aide à la relecture, pas une garantie, et les pages numérisées nécessitent une reconnaissance de caractères (OCR) avant que leur texte puisse être contrôlé. Les pages sont redessinées : les champs de formulaire, annotations, liens et signatures ne sont pas conservés. Consultez les règles de votre tribunal concernant le format des pièces.
 
@@ -204,7 +204,7 @@ Legal Binder raccoglie i PDF degli allegati in un unico fascicolo, pronto per la
 - Dopo il salvataggio, Legal Binder rilegge il file salvato e mostra il numero di pagine e di segnalibri, con Mostra nel Finder
 - Disponibile in 16 lingue
 
-I tuoi file non lasciano mai il Mac. Legal Binder non ha account, cloud né accesso alla rete, e non modifica mai i PDF originali.
+I tuoi file non lasciano mai il Mac. Legal Binder non ha account né cloud, e non modifica mai i PDF originali. Invia statistiche di utilizzo anonime (aperture dell’app, durata delle sessioni) al nostro server. Non collegate a te, non usate per il tracciamento. Puoi disattivarle nelle Impostazioni.
 
 Importante: Legal Binder non oscura. Le segnalazioni sul testo sono un aiuto alla revisione, non una garanzia, e le pagine scansionate richiedono un OCR prima che il loro testo possa essere controllato. Le pagine vengono ridisegnate, quindi campi di modulo, annotazioni, link e firme non vengono conservati. Consulta le regole del tuo tribunale sul formato degli allegati.
 
@@ -246,7 +246,7 @@ Legal Binderは、複数の証拠PDFを1つの束にまとめ、確認できる�
 - 保存後、Legal Binderは保存されたファイルを読み直し、ページ数としおりの数を表示します。Finderで表示することもできます
 - 16言語に対応
 
-ファイルがMacの外に出ることはありません。Legal Binderはアカウント、クラウド、ネットワークアクセスを使わず、元のPDFを変更することもありません。
+ファイルがMacの外に出ることはありません。Legal Binderはアカウントやクラウドを使わず、元のPDFを変更することもありません。匿名の使用状況統計（アプリの起動、セッションの長さ）を当社のサーバへ送信します。あなた個人とは結び付けられず、トラッキングには使用されません。設定でオフにできます。
 
 重要: Legal Binderは黒塗り（墨消し）を行いません。テキストの警告は確認を補助するもので、保証ではありません。スキャンされたページは、テキストを確認する前にOCRが必要です。ページは描き直されるため、フォームフィールド、注釈、リンク、署名は保持されません。証拠の書式については裁判所の規則を確認してください。
 
@@ -288,7 +288,7 @@ Legal Binder는 증거 PDF를 검토할 수 있도록 하나의 묶음으로 합
 - 저장 후 Legal Binder가 저장된 파일을 다시 읽어 페이지 수와 책갈피 수를 보여 주며, Finder에서 보기를 지원합니다
 - 16개 언어 지원
 
-파일은 Mac을 떠나지 않습니다. Legal Binder에는 계정, 클라우드, 네트워크 접근이 없으며 원본 PDF를 바꾸지 않습니다.
+파일은 Mac을 떠나지 않습니다. Legal Binder에는 계정이나 클라우드가 없으며 원본 PDF를 바꾸지 않습니다. 익명 사용 통계(앱 실행, 세션 길이)를 자체 서버로 보냅니다. 사용자와 연결되지 않으며 추적에 사용되지 않습니다. 설정에서 끌 수 있습니다.
 
 중요: Legal Binder는 가리기(레닥션)를 하지 않습니다. 텍스트 표시는 검토를 돕는 기능이지 보장이 아니며, 스캔된 페이지는 텍스트를 확인하기 전에 OCR이 필요합니다. 페이지는 다시 그려지므로 양식 필드, 주석, 링크, 서명은 유지되지 않습니다. 증거 형식은 법원 규칙을 확인하세요.
 
@@ -330,7 +330,7 @@ O Legal Binder reúne PDFs de anexos em um único dossiê, pronto para revisão.
 - Depois de salvar, o Legal Binder relê o arquivo salvo e mostra o número de páginas e de marcadores, com Mostrar no Finder
 - Disponível em 16 idiomas
 
-Seus arquivos nunca saem do seu Mac. O Legal Binder não tem conta, nuvem nem acesso à rede, e nunca altera seus PDFs originais.
+Seus arquivos nunca saem do seu Mac. O Legal Binder não tem conta nem nuvem, e nunca altera seus PDFs originais. Envia estatísticas de uso anônimas (aberturas do app, duração das sessões) para o nosso próprio servidor. Não vinculadas a você, não usadas para rastreamento. Desative em Ajustes.
 
 Importante: o Legal Binder não tarja informações. Os alertas de texto são um apoio à revisão, não uma garantia, e páginas digitalizadas precisam de OCR antes que o texto possa ser conferido. As páginas são redesenhadas, por isso campos de formulário, anotações, links e assinaturas não são mantidos. Confira as regras do seu tribunal sobre o formato dos anexos.
 
@@ -372,7 +372,7 @@ Legal Binder ghép các tệp PDF phụ lục thành một bộ duy nhất, sẵ
 - Sau khi lưu, Legal Binder đọc lại tệp đã lưu và hiển thị số trang và số dấu trang, kèm Hiện trong Finder
 - Hỗ trợ 16 ngôn ngữ
 
-Tệp của bạn không bao giờ rời khỏi máy Mac. Legal Binder không có tài khoản, không có đám mây, không truy cập mạng và không bao giờ thay đổi các tệp PDF gốc.
+Tệp của bạn không bao giờ rời khỏi máy Mac. Legal Binder không có tài khoản, không có đám mây và không bao giờ thay đổi các tệp PDF gốc. Gửi thống kê sử dụng ẩn danh (số lần mở ứng dụng, thời lượng phiên) đến máy chủ của chúng tôi. Không liên kết với bạn, không dùng để theo dõi. Có thể tắt trong Cài đặt.
 
 Quan trọng: Legal Binder không che thông tin (không phải công cụ tô đen). Cảnh báo văn bản chỉ hỗ trợ xem xét, không phải là bảo đảm. Trang quét cần OCR trước khi có thể kiểm tra văn bản. Các trang được vẽ lại nên trường biểu mẫu, chú thích, liên kết và chữ ký không được giữ lại. Hãy kiểm tra quy định của tòa án về định dạng phụ lục.
 
@@ -414,7 +414,7 @@ Legal Binder 将证据 PDF 合并为一份卷宗，便于审阅。
 - 保存后，Legal Binder 会重新读取已保存的文件，显示页数和书签数，并可在访达中显示
 - 支持 16 种语言
 
-你的文件不会离开你的 Mac。Legal Binder 没有账户、没有云端，也不访问网络，并且从不修改你的原始 PDF。
+你的文件不会离开你的 Mac。Legal Binder 没有账户、没有云端，并且从不修改你的原始 PDF。向我们自己的服务器发送匿名使用统计（应用打开次数、会话时长）。不与你关联，不用于跟踪。可在设置中关闭。
 
 重要：Legal Binder 不做涂黑（遮盖）处理。文字提示只是审阅辅助，不是保证；扫描页面需要先进行 OCR，才能检查其中的文字。页面会被重新绘制，因此表单字段、批注、链接和签名不会保留。证据格式请查阅你所在法院的规定。
 
@@ -456,7 +456,7 @@ Legal Binder 將證物 PDF 合併成一份卷宗，便於審閱。
 - 儲存後，Legal Binder 會重新讀取已儲存的檔案，顯示頁數與書籤數，並可在 Finder 中顯示
 - 支援 16 種語言
 
-你的檔案不會離開你的 Mac。Legal Binder 沒有帳號、沒有雲端，也不存取網路，並且從不修改你的原始 PDF。
+你的檔案不會離開你的 Mac。Legal Binder 沒有帳號、沒有雲端，並且從不修改你的原始 PDF。向我們自己的伺服器傳送匿名使用統計（App 開啟次數、工作階段長度）。不會與你連結，也不用於追蹤。可在設定中關閉。
 
 重要：Legal Binder 不做塗黑（遮蓋）處理。文字提示只是審閱輔助，不是保證；掃描頁面需要先進行 OCR，才能檢查其中的文字。頁面會被重新繪製，因此表單欄位、註解、連結與簽名不會保留。證物格式請查閱你所在法院的規定。
 
@@ -498,7 +498,7 @@ Legal Binder bundelt bijlage-pdf's tot één productiebundel, klaar voor control
 - Na het opslaan wordt het opgeslagen bestand opnieuw ingelezen en worden het aantal pagina's en bladwijzers getoond, met Tonen in Finder
 - Beschikbaar in 16 talen
 
-Uw bestanden verlaten uw Mac nooit. Legal Binder heeft geen account, geen cloud en geen netwerktoegang, en wijzigt uw originele pdf's nooit.
+Uw bestanden verlaten uw Mac nooit. Legal Binder heeft geen account en geen cloud, en wijzigt uw originele pdf's nooit. Stuurt anonieme gebruiksstatistieken (het openen van de app, sessieduur) naar onze eigen server. Niet aan u gekoppeld, niet gebruikt om u te volgen. Uit te zetten in Instellingen.
 
 Belangrijk: Legal Binder redigeert niet en maakt geen tekst zwart. Tekstsignaleringen zijn een hulpmiddel bij de controle, geen garantie, en gescande pagina's hebben OCR nodig voordat hun tekst gecontroleerd kan worden. Pagina's worden opnieuw getekend, dus formuliervelden, annotaties, links en handtekeningen blijven niet behouden. Controleer de regels van uw rechtbank over het bijlageformaat.
 
@@ -540,7 +540,7 @@ Legal Binder łączy pliki PDF załączników w jeden zbiór gotowy do przegląd
 - Po zapisaniu zapisany plik jest odczytywany ponownie, a liczba stron i zakładek jest wyświetlana wraz z Pokaż w Finderze
 - Dostępne w 16 językach
 
-Twoje pliki nigdy nie opuszczają Maca. Legal Binder nie ma konta, chmury ani dostępu do sieci i nigdy nie zmienia oryginalnych plików PDF.
+Twoje pliki nigdy nie opuszczają Maca. Legal Binder nie ma konta ani chmury i nigdy nie zmienia oryginalnych plików PDF. Wysyła anonimowe statystyki użycia (uruchomienia aplikacji, długość sesji) na nasz własny serwer. Niepowiązane z Tobą, nieużywane do śledzenia. Można to wyłączyć w Ustawieniach.
 
 Ważne: Legal Binder nie zamazuje informacji i nie jest narzędziem do redakcji. Oznaczenia tekstu są pomocą przy przeglądzie, nie gwarancją, a skanowane strony wymagają OCR, zanim można sprawdzić ich tekst. Strony są rysowane na nowo, więc pola formularzy, adnotacje, linki i podpisy nie są zachowywane. Sprawdź zasady swojego sądu dotyczące formatu załączników.
 
@@ -582,7 +582,7 @@ Legal Binder ek PDF dosyalarını, incelemeye hazır tek bir dosyada birleştiri
 - Kaydettikten sonra Legal Binder kaydedilen dosyayı yeniden okur ve sayfa ile yer imi sayısını, Finder'da Göster ile birlikte gösterir
 - 16 dilde kullanılabilir
 
-Dosyalarınız hiçbir zaman Mac'inizden çıkmaz. Legal Binder hesap, bulut veya ağ erişimi gerektirmez ve orijinal PDF dosyalarınızı asla değiştirmez.
+Dosyalarınız hiçbir zaman Mac'inizden çıkmaz. Legal Binder hesap veya bulut gerektirmez ve orijinal PDF dosyalarınızı asla değiştirmez. Anonim kullanım istatistiklerini (uygulama açılışları, oturum süresi) kendi sunucumuza gönderir. Sizinle ilişkilendirilmez, izleme için kullanılmaz. Ayarlar’dan kapatabilirsiniz.
 
 Önemli: Legal Binder karartma (redaksiyon) yapmaz. Metin uyarıları bir inceleme yardımcısıdır, garanti değildir; taranmış sayfaların metninin kontrol edilebilmesi için önce OCR gerekir. Sayfalar yeniden çizildiği için form alanları, açıklamalar, bağlantılar ve imzalar korunmaz. Ek biçimi için mahkemenizin kurallarını kontrol edin.
 
@@ -624,7 +624,7 @@ Legal Binder samlar bilagors PDF-filer i ett enda paket, redo att granskas.
 - Efter att du sparat läses den sparade filen in igen, och antalet sidor och bokmärken visas, med Visa i Finder
 - Tillgänglig på 16 språk
 
-Dina filer lämnar aldrig din Mac. Legal Binder har inget konto, ingen molntjänst och ingen nätverksåtkomst, och ändrar aldrig dina ursprungliga PDF-filer.
+Dina filer lämnar aldrig din Mac. Legal Binder har inget konto och ingen molntjänst, och ändrar aldrig dina ursprungliga PDF-filer. Skickar anonym användningsstatistik (appstarter, sessionslängd) till vår egen server. Inte kopplad till dig och används inte för spårning. Kan stängas av i Inställningar.
 
 Viktigt: Legal Binder svärtar inte ut något och redigerar inte innehåll. Textvarningar är ett granskningsstöd, inte en garanti, och skannade sidor behöver OCR innan deras text kan kontrolleras. Sidor ritas om, så formulärfält, anteckningar, länkar och signaturer bevaras inte. Kontrollera din domstols regler för bilageformat.
 
@@ -666,7 +666,7 @@ Legal Binder menggabungkan PDF lampiran menjadi satu berkas yang siap ditinjau.
 - Setelah menyimpan, Legal Binder membaca ulang berkas yang disimpan dan menampilkan jumlah halaman dan penanda, dengan Tampilkan di Finder
 - Tersedia dalam 16 bahasa
 
-File Anda tidak pernah meninggalkan Mac. Legal Binder tidak memiliki akun, cloud, atau akses jaringan, dan tidak pernah mengubah PDF asli Anda.
+File Anda tidak pernah meninggalkan Mac. Legal Binder tidak memiliki akun atau cloud, dan tidak pernah mengubah PDF asli Anda. Mengirim statistik penggunaan anonim (pembukaan app, lama sesi) ke server kami sendiri. Tidak ditautkan ke Anda, tidak digunakan untuk pelacakan. Nonaktifkan di Pengaturan.
 
 Penting: Legal Binder tidak menghitamkan teks dan tidak melakukan redaksi. Penanda teks adalah alat bantu tinjauan, bukan jaminan, dan halaman hasil pindai memerlukan OCR sebelum teksnya dapat diperiksa. Halaman digambar ulang, sehingga kolom formulir, anotasi, tautan, dan tanda tangan tidak dipertahankan. Periksa aturan pengadilan Anda tentang format lampiran.
 
@@ -749,7 +749,7 @@ Review flags are prompts, not legal determinations. This is not secure redaction
 
 **Screenshots and previews:** Not captured. Use actual candidate-build screens after native QA; concept art is not a product screenshot.
 
-**Privacy labels and age rating:** Not completed against the exact candidate build.
+**Privacy labels and age rating:** Not completed against the exact candidate build. Privacy label answer since 2026-12-19 (TelemetryKit): Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID); not used to track. See [docs/TELEMETRY.md](../../docs/TELEMETRY.md).
 
 **App Review notes:** Not ready. Add verified, app-specific test steps and limitations before submission.
 

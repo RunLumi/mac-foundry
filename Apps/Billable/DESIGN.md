@@ -85,4 +85,4 @@ Interface in English plus de, es, fr, it, ja, ko, pt-BR, zh-Hans, vi, zh-Hant, n
 
 - Not tax or legal advice; check invoice requirements in your jurisdiction.
 - Billable does not track time.
-- Files are read locally; nothing is uploaded. No network code.
+- Files are read locally; files and invoice data are never uploaded. The only network use is anonymous usage statistics (lifecycle events only); on by default, off in Settings › Privacy ([docs/TELEMETRY.md](../../docs/TELEMETRY.md)).

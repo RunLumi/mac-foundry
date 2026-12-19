@@ -5,6 +5,10 @@ import FoundryUI
 
 @main struct PhotoTidyApp: App {
     @State private var bench: Bench = .exact
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene { WindowGroup { TabView(selection: $bench) {
             DuplicateDesk().tabItem { Label("Exact duplicates", systemImage: "doc.on.doc") }.tag(Bench.exact)
             SimilarDesk().tabItem { Label("Similar photos", systemImage: "photo.on.rectangle") }.tag(Bench.similar)
@@ -17,6 +21,9 @@ import FoundryUI
                 Button { bench = .similar } label: { Text(Bench.similar.title) }
                     .keyboardShortcut(KeyEquivalent(Character(String(Bench.similar.shortcutNumber))), modifiers: .command)
             }
+        }
+        Settings {
+            TelemetrySettingsPane()
         }
     }
 }

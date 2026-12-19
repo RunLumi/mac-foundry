@@ -53,8 +53,8 @@
   ],
   "offline": {
     "core_task": "Importing, calculating, checking and exporting run entirely on the Mac",
-    "exceptions": "none",
-    "test": "No network APIs in the source; signed-build network-egress check not yet run"
+    "exceptions": "Anonymous usage statistics (TelemetryKit, lifecycle events only) are sent when online; on by default, off in Settings; queued locally and never needed for the core task",
+    "test": "No network APIs in the app sources; TelemetryKit is the only network client; signed-build network-egress check not yet run"
   },
   "web": {
     "canonical_url": "",

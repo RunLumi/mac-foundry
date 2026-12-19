@@ -1,0 +1,6 @@
+/* TelemetryKit consent disclosure. Keep in step with TelemetryConsentView.swift and docs/TELEMETRY.md. */
+"telemetry.title" = "分享匿名使用統計";
+"telemetry.summary" = "向我們自己的伺服器傳送匿名使用統計：App 開啟次數、工作階段長度、App 與 macOS 版本、你的語言以及一個隨機安裝 ID。不會與你連結，也不用於追蹤。絕不傳送你的檔案、檔名或文字。預設為開啟。關閉後會停止傳送，並清除所有尚未傳送的資料。";
+"telemetry.detail" = "伺服器只保存根據網路請求推斷的大致國家或地區，不保存你的 IP 位址。";
+"telemetry.unavailable" = "此版本不會傳送使用統計。";
+"telemetry.tab" = "隱私權";

@@ -45,3 +45,7 @@ BLOCKED pending applicable evidence. Do not store customer data here.
 - Critical/high defects and independent review: AI code review (3 HIGH) and AI security review (2 HIGH) on 2026-12-10, all fixed with regression tests (`HostileInputTests`, `ReviewRegressionTests`); no human review
 
 Use scripts/qa.py and docs/QA-RUBRIC.md; preserve exact candidate evidence. No applicable gate is marked passed by this template.
+
+## Telemetry
+
+2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.

@@ -23,13 +23,13 @@ Nothing here has been entered in App Store Connect. No app record, bundle ID reg
 | Primary / secondary category | Business / Finance |
 | Price | Free download; in-app purchase "Draw Pro" $29.99 (owner chooses the price tier) |
 | Age rating | 4+ |
-| App Privacy | Data Not Collected |
+| App Privacy | Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Not used to track. Since 2026-12-19 (TelemetryKit); see [docs/TELEMETRY.md](../../docs/TELEMETRY.md). |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` (no encryption used) |
 | Support / privacy URLs | Portfolio defaults: https://cjs.vn/mac-app-support and https://cjs.vn/mac-app-privacy (owner to confirm) |
 | Copyright | 2026 Cloudjet Solutions Pte. Ltd. |
 
 ### Promotional text (≤170)
-Carry every month forward, apply retainage and see the amount due move as you bill. Draw stops an over-billed line before the application goes out. Nothing leaves your Mac.
+Carry every month forward, apply retainage and see the amount due move as you bill. Draw stops an over-billed line before the application goes out. Your files stay local.
 
 ### Description
 Draw prepares your monthly pay application.
@@ -46,7 +46,7 @@ Import the schedule of values from your spreadsheet as a CSV. Each month, enter 
 
 Free: every calculation, every check, every application on any number of jobs, plus 3 PDF applications a month. Draw Pro ($29.99, one-time): unlimited PDF applications.
 
-Your files stay on your Mac. No account, no upload, no network access.
+Your files stay on your Mac and are never uploaded. No account. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
 Draw checks arithmetic and consistency. It does not know your contract, lien or prompt-payment law, and a clean result does not mean the application will be paid. It prints its own layout and is not an AIA document.
 
@@ -62,7 +62,7 @@ pay application,progress billing,retainage,schedule of values,subcontractor,cont
 - Review screenshot: the purchase sheet, once implemented.
 
 ## App Privacy answers (per docs/execution/APP-PRIVACY-DRAFT.md)
-"No, we do not collect data from this app." No network code, analytics, crash reporting or accounts. The imported CSV is only read; job files and exports are saved only where the user chooses. Privacy manifest (scaffold): tracking false, no collected data types, no tracking domains, no required-reason API categories. Confirm with a signed-binary network-egress check before publishing. macOS keeps its own recent-documents list and document autosave versions; Draw does not control them.
+"Yes, we collect data from this app" (since 2026-12-19, TelemetryKit; see [docs/TELEMETRY.md](../../docs/TELEMETRY.md)): Usage Data › Product Interaction and Identifiers › Device ID, both not linked to the user, not used for tracking, purpose Analytics. Label: Data Not Linked to You. The only network use is these anonymous lifecycle events (first open, session start and end, active day) sent to our own server; on by default, off in Settings. No third-party analytics, crash reporting or accounts. The imported CSV is only read; job files and exports are saved only where the user chooses. Privacy manifest: tracking false; collected types Product Interaction and Device ID (not linked, not tracking, Analytics); no tracking domains; recheck required-reason API categories with TelemetryKit linked. Confirm with a signed-binary network-egress check (only the telemetry host) before publishing. macOS keeps its own recent-documents list and document autosave versions; Draw does not control them.
 
 ## Review notes (pre-empting Guideline 2.1 "Information Needed")
 Five portfolio submissions (Legal Binder, Form Merge, Redline, Billable, Typecase, 2026-12-09) were returned under **Guideline 2.1 – Information Needed – New App Submission**: Apple asked for a launch-to-workflow screen recording on a physical Mac running the latest macOS plus details about purpose, setup, external services, regional differences and regulated material (see docs/execution/PROGRESS.md). Answer them up front in the Notes field, and avoid "preview" or "beta" wording in the UI and screenshots (guideline 2.2 risk):
@@ -70,7 +70,7 @@ Five portfolio submissions (Legal Binder, Form Merge, Redline, Billable, Typecas
 - **Purpose and audience:** progress billing for contractors. Draw prepares the monthly payment application that a subcontractor sends to a general contractor: it carries earlier months forward, applies retainage and totals the amount due. For small subcontractors and their office staff.
 - **Setup / sign-in:** none. No account.
 - **How to test:** open a new document, then choose "Try the sample job" in the window (or Help ▸ Open Sample Job). Application 3 opens with "2 problems to fix before this can be sent": line 1 is billed past its scheduled value and line 14 is a change order billed before approval. Type `0` in line 1's "This period" cell (Tab moves between cells) and the problem clears; export stays blocked until line 14 is fixed in Application ▸ Edit Schedule of Values (⇧⌘L, tick Approved). Press ⌘[ to view Application 2, which is clean and read-only. File ▸ Export Application as PDF… (⌘E) writes the PDF once there are no open problems. The synthetic `Fixtures/riverside-schedule.csv` can be imported with ⌘I into an empty job.
-- **External services:** none. The app makes no network connections.
+- **External services:** only our own usage-statistics server (telemetry.runlumi.app): anonymous lifecycle events (first open, session start and end, active day), no document content. On by default; Settings (⌘,) turns it off. No other network connections.
 - **Regional differences:** none. Amounts are shown in US dollars; no other currency or locale handling.
 - **Regulated or third-party material:** none bundled. The sample job uses invented names. The app prints its own layout and is not affiliated with or endorsed by the American Institute of Architects; it does not reproduce AIA forms.
 - **In-app purchase:** Draw Pro removes the limit of 3 PDF applications per month; Restore Purchases in the app menu (once implemented).
@@ -81,7 +81,7 @@ Source renders (offscreen render of the real SwiftUI view, synthetic data, 1240�
 - `problems-light.png` / `problems-dark.png`: Application 3 with two problems. Caption: "Stops an over-billed line before it goes out".
 - `working-light.png` / `working-dark.png`: Application 2, clean. Caption: "Every month carried forward, to the cent".
 - `result-light.png`: Application 3 after the fixes, amount due on the tape. Caption: "Know exactly what you are asking for".
-- `empty-light.png` / `empty-dark.png`: first launch. Caption: "Nothing leaves your Mac".
+- `empty-light.png` / `empty-dark.png`: first launch. Caption: "Your files stay on your Mac".
 - `minimum-light.png` / `minimum-dark.png` (1180×540): layout evidence, not for the store.
 
 These are not captures of the running app: they have no title bar or toolbar and show an inactive window (prominent buttons draw grey). Store canvases (2880×1800) are not made: capture the running app with an active window and compose with `scripts/compose_screenshot.swift`.
@@ -92,7 +92,7 @@ These are not captures of the running app: they have no title bar or toolbar and
 - [ ] Trademark and name check for "Draw"; decide on any "G702/G703" wording.
 - [ ] Register bundle ID `com.runlumi.draw` and create the macOS app record (name and SKU above).
 - [ ] Create the in-app purchase and set its price; accept any pending agreements yourself.
-- [ ] Confirm support and privacy URLs; complete App Privacy as "Data Not Collected".
+- [ ] Confirm support and privacy URLs; complete App Privacy as "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID)", not used to track.
 - [ ] Capture screenshots from the running app with an active window; record the 2.1 review video on a physical Mac.
 - [ ] Archive and sign with your team: `python3 scripts/foundry.py archive Draw --team <TEAM>`, then export and upload per docs/APP-STORE-UPLOAD.md.
 - [ ] Run `DrawUITests`, the accessibility audit and a VoiceOver and keyboard pass on that exact build; fill the RELEASE-EVIDENCE.md hard gates; human release approval.

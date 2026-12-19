@@ -128,3 +128,7 @@ Source base: `f0d9ba5` (origin/main) plus the Reclaim improvement edits in this 
 - **UI tests:** **not run**. `scripts/run_accessibility_audits.sh ... Reclaim` stalled at `Launch com.runlumi.reclaim` while the screen was locked (`CGSSessionScreenIsLocked = true`); no accessibility audit, walkthrough or store screenshot was produced. The updated keyboard walkthrough exists in source for a future unlocked run.
 - **Static network check:** `grep -rnE "URLSession|NWConnection|https?://" Apps/Reclaim/Sources` found no matches. Entitlements remain app sandbox only; no network or telemetry. `python3 scripts/strategy.py check`, `scripts/discovery.py`, strategy tests (36) and QA tests (10) passed: structure only, not release authorization.
 - **Unverified:** signed/sandboxed runtime, full-volume accuracy, unique APFS allocation, cancellation UI, VoiceOver, Full Keyboard Access, Increase Contrast, dark mode, localized layouts at minimum size, native-speaker review, physical-device QA and independent review. G01–G15 remain unknown; no gate is promoted.
+
+## Telemetry
+
+2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.

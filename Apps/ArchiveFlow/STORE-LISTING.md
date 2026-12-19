@@ -28,7 +28,7 @@ Create a ZIP archive from files you choose, or look at an existing ZIP's file li
 • Every action has a menu command, most with a keyboard shortcut.
 • Available in English, German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Simplified Chinese, Traditional Chinese, Dutch, Polish, Turkish, Swedish, Indonesian and Vietnamese.
 
-ArchiveFlow does not support ZIP64, encrypted archives, nested folders, RAR or 7z. The file list is not a complete inspection of every ZIP feature or a guarantee against every malicious archive. Your original files are never changed, and nothing leaves your Mac.
+ArchiveFlow does not support ZIP64, encrypted archives, nested folders, RAR or 7z. The file list is not a complete inspection of every ZIP feature or a guarantee against every malicious archive. Your original files are never changed and never leave your Mac. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
 **What's New, next version (642/4000 characters):**
 
@@ -67,7 +67,7 @@ Erstellen Sie ein ZIP-Archiv aus Dateien Ihrer Wahl oder sehen Sie sich die Date
 • Jede Aktion hat einen Menübefehl, die meisten mit Tastaturkürzel.
 • Verfügbar auf Englisch, Deutsch, Spanisch, Französisch, Italienisch, Japanisch, Koreanisch, Portugiesisch (Brasilien), Vereinfachtem Chinesisch, Traditionellem Chinesisch, Niederländisch, Polnisch, Türkisch, Schwedisch, Indonesisch und Vietnamesisch.
 
-ArchiveFlow unterstützt ZIP64, verschlüsselte Archive, verschachtelte Ordner, RAR oder 7z nicht. Die Dateiliste ist keine vollständige Prüfung aller ZIP-Funktionen und keine Garantie gegen jedes schädliche Archiv. Ihre Originaldateien werden nie verändert, und nichts verlässt Ihren Mac.
+ArchiveFlow unterstützt ZIP64, verschlüsselte Archive, verschachtelte Ordner, RAR oder 7z nicht. Die Dateiliste ist keine vollständige Prüfung aller ZIP-Funktionen und keine Garantie gegen jedes schädliche Archiv. Ihre Originaldateien werden nie verändert und verlassen Ihren Mac nie. Sendet anonyme Nutzungsstatistiken (App-Starts, Sitzungsdauer) an unseren eigenen Server. Nicht mit Ihnen verknüpft, nicht zum Tracking verwendet. In den Einstellungen abschaltbar.
 
 - **What's New (841/4000 characters):**
 
@@ -98,7 +98,7 @@ Crea un archivo ZIP a partir de los archivos que elijas, o revisa la lista de ar
 • Cada acción tiene un comando de menú, la mayoría con atajo de teclado.
 • Disponible en inglés, alemán, español, francés, italiano, japonés, coreano, portugués (Brasil), chino simplificado, chino tradicional, neerlandés, polaco, turco, sueco, indonesio y vietnamita.
 
-ArchiveFlow no admite ZIP64, archivos cifrados, carpetas anidadas, RAR ni 7z. La lista de archivos no es una inspección completa de todas las funciones de ZIP ni una garantía contra cada archivo malicioso. Tus archivos originales nunca se modifican, y nada sale de tu Mac.
+ArchiveFlow no admite ZIP64, archivos cifrados, carpetas anidadas, RAR ni 7z. La lista de archivos no es una inspección completa de todas las funciones de ZIP ni una garantía contra cada archivo malicioso. Tus archivos originales nunca se modifican ni salen de tu Mac. Envía estadísticas de uso anónimas (aperturas de la app, duración de la sesión) a nuestro propio servidor. No vinculadas a ti ni usadas para rastrearte. Puedes desactivarlo en Ajustes.
 
 - **What's New (735/4000 characters):**
 
@@ -129,7 +129,7 @@ Créez une archive ZIP à partir des fichiers de votre choix, ou consultez la li
 • Chaque action a une commande de menu, la plupart avec un raccourci clavier.
 • Disponible en anglais, allemand, espagnol, français, italien, japonais, coréen, portugais (Brésil), chinois simplifié, chinois traditionnel, néerlandais, polonais, turc, suédois, indonésien et vietnamien.
 
-ArchiveFlow ne prend pas en charge ZIP64, les archives chiffrées, les dossiers imbriqués, RAR ni 7z. La liste des fichiers n'est pas une inspection complète de toutes les fonctions ZIP et ne garantit pas contre toutes les archives malveillantes. Vos fichiers originaux ne sont jamais modifiés, et rien ne quitte votre Mac.
+ArchiveFlow ne prend pas en charge ZIP64, les archives chiffrées, les dossiers imbriqués, RAR ni 7z. La liste des fichiers n'est pas une inspection complète de toutes les fonctions ZIP et ne garantit pas contre toutes les archives malveillantes. Vos fichiers originaux ne sont jamais modifiés et ne quittent jamais votre Mac. Envoie des statistiques d’utilisation anonymes (ouvertures de l’app, durée des sessions) à notre propre serveur. Non associées à vous, non utilisées pour le suivi. Désactivable dans les Réglages.
 
 - **What's New (845/4000 characters):**
 
@@ -160,7 +160,7 @@ Crea un archivio ZIP dai file che scegli, oppure consulta l'elenco dei file di u
 • Ogni azione ha un comando di menu, quasi sempre con una scorciatoia da tastiera.
 • Disponibile in inglese, tedesco, spagnolo, francese, italiano, giapponese, coreano, portoghese (Brasile), cinese semplificato, cinese tradizionale, olandese, polacco, turco, svedese, indonesiano e vietnamita.
 
-ArchiveFlow non supporta ZIP64, archivi cifrati, cartelle annidate, RAR o 7z. L'elenco dei file non è un'ispezione completa di ogni funzione ZIP né una garanzia contro ogni archivio dannoso. I file originali non vengono mai modificati e nulla lascia il tuo Mac.
+ArchiveFlow non supporta ZIP64, archivi cifrati, cartelle annidate, RAR o 7z. L'elenco dei file non è un'ispezione completa di ogni funzione ZIP né una garanzia contro ogni archivio dannoso. I file originali non vengono mai modificati e non lasciano mai il tuo Mac. Invia statistiche di utilizzo anonime (aperture dell’app, durata delle sessioni) al nostro server. Non collegate a te, non usate per il tracciamento. Puoi disattivarle nelle Impostazioni.
 
 - **What's New (783/4000 characters):**
 
@@ -191,7 +191,7 @@ ArchiveFlow non supporta ZIP64, archivi cifrati, cartelle annidate, RAR o 7z. L'
 • すべての操作をメニューから実行でき、ほとんどにキーボードショートカットがあります。
 • 英語、ドイツ語、スペイン語、フランス語、イタリア語、日本語、韓国語、ポルトガル語（ブラジル）、簡体字中国語、繁体字中国語、オランダ語、ポーランド語、トルコ語、スウェーデン語、インドネシア語、ベトナム語に対応しています。
 
-ArchiveFlow は ZIP64、暗号化されたアーカイブ、入れ子のフォルダ、RAR、7z に対応していません。ファイル一覧は、ZIP のすべての機能の完全な確認や、あらゆる悪意のあるアーカイブに対する保証ではありません。元のファイルが変更されることはなく、データが Mac の外に出ることもありません。
+ArchiveFlow は ZIP64、暗号化されたアーカイブ、入れ子のフォルダ、RAR、7z に対応していません。ファイル一覧は、ZIP のすべての機能の完全な確認や、あらゆる悪意のあるアーカイブに対する保証ではありません。元のファイルが変更されることはなく、ファイルが Mac の外に出ることもありません。匿名の使用状況統計（アプリの起動、セッションの長さ）を当社のサーバへ送信します。あなた個人とは結び付けられず、トラッキングには使用されません。設定でオフにできます。
 
 - **What's New (391/4000 characters):**
 
@@ -222,7 +222,7 @@ ArchiveFlow は ZIP64、暗号化されたアーカイブ、入れ子のフォ�
 • 모든 작업을 메뉴에서 실행할 수 있으며 대부분 키보드 단축키가 있습니다.
 • 영어, 독일어, 스페인어, 프랑스어, 이탈리아어, 일본어, 한국어, 포르투갈어(브라질), 중국어 간체, 중국어 번체, 네덜란드어, 폴란드어, 튀르키예어, 스웨덴어, 인도네시아어, 베트남어로 제공됩니다.
 
-ArchiveFlow는 ZIP64, 암호화된 아카이브, 중첩된 폴더, RAR 또는 7z를 지원하지 않습니다. 파일 목록은 모든 ZIP 기능에 대한 완전한 검사가 아니며, 모든 악성 아카이브에 대한 보장도 아닙니다. 원본 파일은 변경되지 않으며, 어떤 것도 Mac 밖으로 나가지 않습니다.
+ArchiveFlow는 ZIP64, 암호화된 아카이브, 중첩된 폴더, RAR 또는 7z를 지원하지 않습니다. 파일 목록은 모든 ZIP 기능에 대한 완전한 검사가 아니며, 모든 악성 아카이브에 대한 보장도 아닙니다. 원본 파일은 변경되지 않으며 Mac 밖으로 나가지 않습니다. 익명 사용 통계(앱 실행, 세션 길이)를 자체 서버로 보냅니다. 사용자와 연결되지 않으며 추적에 사용되지 않습니다. 설정에서 끌 수 있습니다.
 
 - **What's New (388/4000 characters):**
 
@@ -253,7 +253,7 @@ Crie um arquivo ZIP a partir dos arquivos que você escolher, ou veja a lista de
 • Todas as ações têm um comando de menu, a maioria com atalho de teclado.
 • Disponível em inglês, alemão, espanhol, francês, italiano, japonês, coreano, português (Brasil), chinês simplificado, chinês tradicional, holandês, polonês, turco, sueco, indonésio e vietnamita.
 
-O ArchiveFlow não oferece suporte a ZIP64, arquivos criptografados, pastas aninhadas, RAR ou 7z. A lista de arquivos não é uma inspeção completa de todos os recursos de ZIP nem uma garantia contra todo arquivo malicioso. Seus arquivos originais nunca são alterados, e nada sai do seu Mac.
+O ArchiveFlow não oferece suporte a ZIP64, arquivos criptografados, pastas aninhadas, RAR ou 7z. A lista de arquivos não é uma inspeção completa de todos os recursos de ZIP nem uma garantia contra todo arquivo malicioso. Seus arquivos originais nunca são alterados nem saem do seu Mac. Envia estatísticas de uso anônimas (aberturas do app, duração das sessões) para o nosso próprio servidor. Não vinculadas a você, não usadas para rastreamento. Desative em Ajustes.
 
 - **What's New (720/4000 characters):**
 
@@ -284,7 +284,7 @@ O ArchiveFlow não oferece suporte a ZIP64, arquivos criptografados, pastas anin
 • 所有操作都有菜单命令，大多数还带有键盘快捷键。
 • 支持英语、德语、西班牙语、法语、意大利语、日语、韩语、葡萄牙语（巴西）、简体中文、繁体中文、荷兰语、波兰语、土耳其语、瑞典语、印度尼西亚语和越南语。
 
-ArchiveFlow 不支持 ZIP64、加密归档、嵌套文件夹、RAR 或 7z。文件列表并不能完整检查 ZIP 的所有功能，也不能保证防范每一个恶意归档。您的原始文件绝不会被更改，任何内容也不会离开您的 Mac。
+ArchiveFlow 不支持 ZIP64、加密归档、嵌套文件夹、RAR 或 7z。文件列表并不能完整检查 ZIP 的所有功能，也不能保证防范每一个恶意归档。您的原始文件绝不会被更改，也不会离开您的 Mac。向我们自己的服务器发送匿名使用统计（应用打开次数、会话时长）。不与您关联，不用于跟踪。可在设置中关闭。
 
 - **What's New (260/4000 characters):**
 
@@ -315,7 +315,7 @@ Tạo tệp ZIP từ các tệp bạn chọn, hoặc xem danh sách tệp của 
 • Mọi thao tác đều có lệnh trong menu, phần lớn có phím tắt.
 • Có sẵn bằng tiếng Anh, Đức, Tây Ban Nha, Pháp, Ý, Nhật, Hàn, Bồ Đào Nha (Brazil), tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Hà Lan, tiếng Ba Lan, tiếng Thổ Nhĩ Kỳ, tiếng Thụy Điển, tiếng Indonesia và tiếng Việt.
 
-ArchiveFlow không hỗ trợ ZIP64, kho nén được mã hóa, thư mục lồng nhau, RAR hoặc 7z. Danh sách tệp không phải là kiểm tra đầy đủ mọi tính năng ZIP và không đảm bảo chống lại mọi kho nén độc hại. Các tệp gốc của bạn không bao giờ bị thay đổi, và không có gì rời khỏi Mac của bạn.
+ArchiveFlow không hỗ trợ ZIP64, kho nén được mã hóa, thư mục lồng nhau, RAR hoặc 7z. Danh sách tệp không phải là kiểm tra đầy đủ mọi tính năng ZIP và không đảm bảo chống lại mọi kho nén độc hại. Các tệp gốc của bạn không bao giờ bị thay đổi và không bao giờ rời khỏi Mac của bạn. Gửi thống kê sử dụng ẩn danh (số lần mở ứng dụng, thời lượng phiên) đến máy chủ của chúng tôi. Không liên kết với bạn, không dùng để theo dõi. Có thể tắt trong Cài đặt.
 
 - **What's New (699/4000 characters):**
 
@@ -346,7 +346,7 @@ ArchiveFlow không hỗ trợ ZIP64, kho nén được mã hóa, thư mục lồ
 • 每個動作都有選單指令，大多數還有鍵盤快速鍵。
 • 提供英文、德文、西班牙文、法文、義大利文、日文、韓文、葡萄牙文（巴西）、簡體中文、繁體中文、荷蘭文、波蘭文、土耳其文、瑞典文、印尼文和越南文。
 
-ArchiveFlow 不支援 ZIP64、加密的封存檔、巢狀資料夾、RAR 或 7z。檔案清單並非對所有 ZIP 功能的完整檢查，也不保證能防範每個惡意封存檔。您的原始檔案絕不會被更動，任何內容也不會離開您的 Mac。
+ArchiveFlow 不支援 ZIP64、加密的封存檔、巢狀資料夾、RAR 或 7z。檔案清單並非對所有 ZIP 功能的完整檢查，也不保證能防範每個惡意封存檔。您的原始檔案絕不會被更動，也不會離開您的 Mac。向我們自己的伺服器傳送匿名使用統計（App 開啟次數、工作階段長度）。不會與您連結，也不用於追蹤。可在設定中關閉。
 
 - **What's New (262/4000 characters):**
 
@@ -377,7 +377,7 @@ Maak een ZIP-archief van bestanden die u kiest, of bekijk de bestandslijst van e
 • Elke actie heeft een menuopdracht, de meeste met een sneltoets.
 • Beschikbaar in het Engels, Duits, Spaans, Frans, Italiaans, Japans, Koreaans, Portugees (Brazilië), Vereenvoudigd Chinees, Traditioneel Chinees, Nederlands, Pools, Turks, Zweeds, Indonesisch en Vietnamees.
 
-ArchiveFlow ondersteunt ZIP64, versleutelde archieven, geneste mappen, RAR of 7z niet. De bestandslijst is geen volledige controle van alle ZIP-functies en geen garantie tegen elk schadelijk archief. Uw oorspronkelijke bestanden worden nooit gewijzigd en niets verlaat uw Mac.
+ArchiveFlow ondersteunt ZIP64, versleutelde archieven, geneste mappen, RAR of 7z niet. De bestandslijst is geen volledige controle van alle ZIP-functies en geen garantie tegen elk schadelijk archief. Uw oorspronkelijke bestanden worden nooit gewijzigd en verlaten uw Mac nooit. Stuurt anonieme gebruiksstatistieken (het openen van de app, sessieduur) naar onze eigen server. Niet aan u gekoppeld, niet gebruikt om u te volgen. Uit te zetten in Instellingen.
 
 - **What's New (780/4000 characters):**
 
@@ -408,7 +408,7 @@ Utwórz archiwum ZIP z wybranych plików albo przejrzyj listę plików istnieją
 • Każda czynność ma polecenie w menu, większość z skrótem klawiszowym.
 • Dostępny po angielsku, niemiecku, hiszpańsku, francusku, włosku, japońsku, koreańsku, portugalsku (brazylijsku), chińsku uproszczonym, chińsku tradycyjnym, niderlandzku, polsku, turecku, szwedzku, indonezyjsku i wietnamsku.
 
-ArchiveFlow nie obsługuje ZIP64, zaszyfrowanych archiwów, zagnieżdżonych folderów, RAR ani 7z. Lista plików nie jest pełnym sprawdzeniem wszystkich funkcji ZIP ani gwarancją ochrony przed każdym złośliwym archiwum. Twoje oryginalne pliki nigdy nie są zmieniane, a nic nie opuszcza Twojego Maca.
+ArchiveFlow nie obsługuje ZIP64, zaszyfrowanych archiwów, zagnieżdżonych folderów, RAR ani 7z. Lista plików nie jest pełnym sprawdzeniem wszystkich funkcji ZIP ani gwarancją ochrony przed każdym złośliwym archiwum. Twoje oryginalne pliki nigdy nie są zmieniane ani nie opuszczają Twojego Maca. Wysyła anonimowe statystyki użycia (uruchomienia aplikacji, długość sesji) na nasz własny serwer. Niepowiązane z Tobą, nieużywane do śledzenia. Można to wyłączyć w Ustawieniach.
 
 - **What's New (730/4000 characters):**
 
@@ -439,7 +439,7 @@ Seçtiğiniz dosyalardan bir ZIP arşivi oluşturun ya da herhangi bir şeyi ç�
 • Her işlemin bir menü komutu vardır; çoğunun klavye kısayolu vardır.
 • Kullanılabilir diller: İngilizce, Almanca, İspanyolca, Fransızca, İtalyanca, Japonca, Korece, Portekizce (Brezilya), Basitleştirilmiş Çince, Geleneksel Çince, Hollandaca, Lehçe, Türkçe, İsveççe, Endonezyaca ve Vietnamca.
 
-ArchiveFlow, ZIP64'ü, şifreli arşivleri, iç içe klasörleri, RAR'ı veya 7z'yi desteklemez. Dosya listesi, tüm ZIP özelliklerinin eksiksiz bir incelemesi değildir ve her kötü amaçlı arşive karşı garanti vermez. Orijinal dosyalarınız asla değiştirilmez ve hiçbir şey Mac'inizi terk etmez.
+ArchiveFlow, ZIP64'ü, şifreli arşivleri, iç içe klasörleri, RAR'ı veya 7z'yi desteklemez. Dosya listesi, tüm ZIP özelliklerinin eksiksiz bir incelemesi değildir ve her kötü amaçlı arşive karşı garanti vermez. Orijinal dosyalarınız asla değiştirilmez ve Mac'inizden asla çıkmaz. Anonim kullanım istatistiklerini (uygulama açılışları, oturum süresi) kendi sunucumuza gönderir. Sizinle ilişkilendirilmez, izleme için kullanılmaz. Ayarlar’dan kapatabilirsiniz.
 
 - **What's New (710/4000 characters):**
 
@@ -470,7 +470,7 @@ Skapa ett ZIP-arkiv av filer du väljer, eller titta på fillistan i ett befintl
 • Varje åtgärd har ett menykommando, de flesta med ett kortkommando.
 • Tillgänglig på engelska, tyska, spanska, franska, italienska, japanska, koreanska, portugisiska (Brasilien), förenklad kinesiska, traditionell kinesiska, nederländska, polska, turkiska, svenska, indonesiska och vietnamesiska.
 
-ArchiveFlow stöder inte ZIP64, krypterade arkiv, kapslade mappar, RAR eller 7z. Fillistan är inte en fullständig granskning av alla ZIP-funktioner och ingen garanti mot varje skadligt arkiv. Dina originalfiler ändras aldrig, och ingenting lämnar din Mac.
+ArchiveFlow stöder inte ZIP64, krypterade arkiv, kapslade mappar, RAR eller 7z. Fillistan är inte en fullständig granskning av alla ZIP-funktioner och ingen garanti mot varje skadligt arkiv. Dina originalfiler ändras aldrig och lämnar aldrig din Mac. Skickar anonym användningsstatistik (appstarter, sessionslängd) till vår egen server. Inte kopplad till dig och används inte för spårning. Kan stängas av i Inställningar.
 
 - **What's New (725/4000 characters):**
 
@@ -501,7 +501,7 @@ Buat arsip ZIP dari berkas yang Anda pilih, atau lihat daftar berkas ZIP yang su
 • Setiap tindakan memiliki perintah menu, sebagian besar dengan pintasan keyboard.
 • Tersedia dalam bahasa Inggris, Jerman, Spanyol, Prancis, Italia, Jepang, Korea, Portugis (Brasil), Tionghoa Sederhana, Tionghoa Tradisional, Belanda, Polandia, Turki, Swedia, Indonesia, dan Vietnam.
 
-ArchiveFlow tidak mendukung ZIP64, arsip terenkripsi, folder bersarang, RAR, atau 7z. Daftar berkas bukan pemeriksaan lengkap atas semua fitur ZIP dan bukan jaminan terhadap setiap arsip berbahaya. Berkas asli Anda tidak pernah diubah, dan tidak ada yang keluar dari Mac Anda.
+ArchiveFlow tidak mendukung ZIP64, arsip terenkripsi, folder bersarang, RAR, atau 7z. Daftar berkas bukan pemeriksaan lengkap atas semua fitur ZIP dan bukan jaminan terhadap setiap arsip berbahaya. Berkas asli Anda tidak pernah diubah dan tidak pernah keluar dari Mac Anda. Mengirim statistik penggunaan anonim (pembukaan app, lama sesi) ke server kami sendiri. Tidak ditautkan ke Anda, tidak digunakan untuk pelacakan. Nonaktifkan di Pengaturan.
 
 - **What's New (705/4000 characters):**
 
@@ -560,7 +560,7 @@ Counted with Python on the exact text above: characters for name, subtitle, desc
 
 **Shared status text:** Status lines from FoundryUI (for example "Finished. Review the result.") and system error text stay in English. ArchiveFlow does not localize them, and the listing does not claim they are translated.
 
-**Privacy labels and age rating:** Not completed against the exact candidate build.
+**Privacy labels and age rating:** Not completed against the exact candidate build. Privacy label answer since 2026-12-19 (TelemetryKit): Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID); not used to track. See [docs/TELEMETRY.md](../../docs/TELEMETRY.md).
 
 **App Review notes:** Not ready. Add verified, app-specific test steps and limitations before submission.
 

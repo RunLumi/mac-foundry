@@ -19,6 +19,7 @@ Status: engineering preview (daily niche-app run, 2026-12-10). Not release-ready
 | Description text, threshold | The `.traverse` document the person saves (JSON), plus macOS autosave/versions for that document | When the person deletes the document |
 | Imported source files (.txt/.rtf/.docx/.pdf) | Read once through the open panel; never written, moved or kept open | Unchanged; Traverse keeps only the extracted text in the document |
 | Exported PDF reports and CSV | Where the person saves them | Under the person's control |
-| Caches, temporary files, logs | None written by Traverse. No analytics, telemetry, network or account | — |
+| Caches, temporary files, logs | None written by Traverse. No third-party analytics, no account | — |
+| Anonymous usage statistics (TelemetryKit) | Lifecycle events (first open, session start and end, active day) with a random install ID, queued locally and sent to our own server. No file names, paths or content | On by default; turning it off in Settings erases anything not yet sent |
 
-Nothing leaves the Mac. The sandbox grants only user-selected file read/write.
+Descriptions and files never leave the Mac. The sandbox grants user-selected file read/write and outgoing network access, used only for the usage statistics above ([docs/TELEMETRY.md](../../docs/TELEMETRY.md)).

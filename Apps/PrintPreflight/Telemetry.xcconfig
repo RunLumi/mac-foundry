@@ -1,0 +1,8 @@
+// Telemetry build settings for PrintPreflight. Committed on purpose, and empty on purpose.
+// With nothing set, the Info.plist keys are empty and telemetry is a silent no-op.
+//
+// Real values come from Telemetry.local.xcconfig, which is gitignored: the repository-wide one that
+// scripts/telemetry_config.py writes (release CI does this from GitHub Actions secrets), then an optional
+// per-app one next to this file. Never commit an endpoint-key pair.
+#include? "../../Telemetry.local.xcconfig"
+#include? "Telemetry.local.xcconfig"

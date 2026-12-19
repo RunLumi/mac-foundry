@@ -8,7 +8,7 @@
 | Primary / secondary category | Productivity / Business |
 | Price | $49.99 one-time (founder approved 2026-12-08; was the hypothesis in PRODUCT.md / the validation brief) |
 | Age rating | 4+ |
-| App Privacy | Data Not Collected |
+| App Privacy | Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Not used to track. Since 2026-12-19 (TelemetryKit); see [docs/TELEMETRY.md](../../docs/TELEMETRY.md). |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` |
 | Support URL / Privacy policy URL | https://cjs.vn/mac-app-support / https://cjs.vn/mac-app-privacy |
 | Copyright | 2026 Cloudjet Solutions Pte. Ltd. |
@@ -34,7 +34,7 @@ Redline compares two versions of a document and shows every change.
 
 Available in English, German, Spanish, French, Italian, Dutch, Swedish, Danish, Norwegian, Finnish, Polish, Czech, Turkish, Indonesian, Vietnamese, Japanese, Korean, Brazilian Portuguese, and Simplified and Traditional Chinese; exported PDFs are in English.
 
-Everything runs on your Mac: no account, no upload, no network access.
+Everything runs on your Mac: no account, and your documents are never uploaded. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
 Redline compares text. It does not compare formatting, images, tables as tables, comments or tracked changes inside the files, and PDFs without a text layer need OCR first. It is a reading aid, not legal advice.
 
@@ -72,7 +72,7 @@ compare,diff,redline,contract,pdf,word,docx,changes,lawyer,legal,blackline,versi
 • Export checks that both files are unchanged since you compared them.
 
 ## Review notes
-No sign-in, no network. Create two short text files (for example "The fee is 10. Payment within thirty days." and "The fee is 12. Payment within forty-five days."), drag both onto the window at once (or File › Choose Both Versions…), then Compare (⌘R). Step with ⌘] / ⌘[, choose Compare › Copy Change List, then Export Redline PDF… (⌘E). Press ⌘3 to show only deletions, then ⌘1 to show all. Press ⌘F and type "forty" to list only matching changes; Escape clears it. Select a margin note and press ⌥⌘C to copy that one change. Press ⌘L, type 2 and Return to go to change 2. Choose Compare › Export Change List as CSV… (⇧⌘E) to save a CSV.
+No sign-in. Create two short text files (for example "The fee is 10. Payment within thirty days." and "The fee is 12. Payment within forty-five days."), drag both onto the window at once (or File › Choose Both Versions…), then Compare (⌘R). Step with ⌘] / ⌘[, choose Compare › Copy Change List, then Export Redline PDF… (⌘E). Press ⌘3 to show only deletions, then ⌘1 to show all. Press ⌘F and type "forty" to list only matching changes; Escape clears it. Select a margin note and press ⌥⌘C to copy that one change. Press ⌘L, type 2 and Return to go to change 2. Choose Compare › Export Change List as CSV… (⇧⌘E) to save a CSV.
 
 ## Screenshots
 `screenshots/1.png` (1440×900): the real window with synthetic data, made with the Debug snapshot hook and `scripts/compose_screenshot.swift`.
@@ -110,7 +110,7 @@ Redline vergleicht zwei Fassungen eines Dokuments und zeigt jede Änderung.
 
 Verfügbar auf Englisch, Deutsch, Spanisch, Französisch, Italienisch, Niederländisch, Schwedisch, Dänisch, Norwegisch, Finnisch, Polnisch, Tschechisch, Türkisch, Indonesisch, Vietnamesisch, Japanisch, Koreanisch, brasilianischem Portugiesisch, vereinfachtem und traditionellem Chinesisch; exportierte PDFs sind auf Englisch.
 
-Alles läuft auf Ihrem Mac: kein Konto, kein Upload, kein Netzwerkzugriff.
+Alles läuft auf Ihrem Mac: kein Konto, kein Upload. Sendet anonyme Nutzungsstatistiken (App-Starts, Sitzungsdauer) an unseren eigenen Server. Nicht mit Ihnen verknüpft, nicht zum Tracking verwendet. In den Einstellungen abschaltbar.
 
 Redline vergleicht Text. Formatierung, Bilder, Tabellen als Tabellen, Kommentare und Änderungsverfolgung innerhalb der Dateien werden nicht verglichen, und PDFs ohne Textebene benötigen zuerst OCR. Es ist eine Lesehilfe, keine Rechtsberatung.
 
@@ -158,7 +158,7 @@ Redline compara dos versiones de un documento y muestra cada cambio.
 
 Disponible en inglés, alemán, español, francés, italiano, neerlandés, sueco, danés, noruego, finés, polaco, checo, turco, indonesio, vietnamita, japonés, coreano, portugués de Brasil, chino simplificado y chino tradicional; los PDF exportados están en inglés.
 
-Todo se ejecuta en su Mac: sin cuenta, sin subida de archivos y sin acceso a la red.
+Todo se ejecuta en su Mac: sin cuenta y sin subida de archivos. Envía estadísticas de uso anónimas (aperturas de la app, duración de la sesión) a nuestro propio servidor. No vinculadas a usted ni usadas para rastrearle. Puede desactivarlo en Ajustes.
 
 Redline compara texto. No compara formato, imágenes, tablas como tablas, comentarios ni control de cambios dentro de los archivos, y los PDF sin capa de texto necesitan OCR antes. Es una ayuda para la lectura, no asesoramiento jurídico.
 
@@ -206,7 +206,7 @@ Redline compare deux versions d'un document et affiche chaque modification.
 
 Disponible en anglais, allemand, espagnol, français, italien, néerlandais, suédois, danois, norvégien, finnois, polonais, tchèque, turc, indonésien, vietnamien, japonais, coréen, portugais (Brésil), chinois simplifié et chinois traditionnel ; les PDF exportés sont en anglais.
 
-Tout fonctionne sur votre Mac : pas de compte, pas d'envoi de fichiers, pas d'accès au réseau.
+Tout fonctionne sur votre Mac : pas de compte, pas d'envoi de fichiers. Envoie des statistiques d’utilisation anonymes (ouvertures de l’app, durée des sessions) à notre propre serveur. Non associées à vous, non utilisées pour le suivi. Désactivable dans les Réglages.
 
 Redline compare le texte. Il ne compare ni la mise en forme, ni les images, ni les tableaux en tant que tels, ni les commentaires ou les modifications suivies présents dans les fichiers ; les PDF sans couche de texte nécessitent d'abord une reconnaissance OCR. C'est une aide à la lecture, pas un conseil juridique.
 
@@ -254,7 +254,7 @@ Redline confronta due versioni di un documento e mostra ogni modifica.
 
 Disponibile in inglese, tedesco, spagnolo, francese, italiano, olandese, svedese, danese, norvegese, finlandese, polacco, ceco, turco, indonesiano, vietnamita, giapponese, coreano, portoghese brasiliano, cinese semplificato e cinese tradizionale; i PDF esportati sono in inglese.
 
-Tutto funziona sul tuo Mac: nessun account, nessun caricamento, nessun accesso alla rete.
+Tutto funziona sul tuo Mac: nessun account, nessun caricamento. Invia statistiche di utilizzo anonime (aperture dell’app, durata delle sessioni) al nostro server. Non collegate a te, non usate per il tracciamento. Puoi disattivarle nelle Impostazioni.
 
 Redline confronta il testo. Non confronta formattazione, immagini, tabelle come tali, commenti o revisioni tracciate all'interno dei file, e i PDF senza livello di testo richiedono prima un OCR. È uno strumento di lettura, non una consulenza legale.
 
@@ -302,7 +302,7 @@ Redline は文書の 2 つのバージョンを比較し、すべての変更を
 
 英語、ドイツ語、スペイン語、フランス語、イタリア語、オランダ語、スウェーデン語、デンマーク語、ノルウェー語、フィンランド語、ポーランド語、チェコ語、トルコ語、インドネシア語、ベトナム語、日本語、韓国語、ポルトガル語（ブラジル）、簡体字中国語、繁体字中国語に対応しています。書き出した PDF は英語です。
 
-すべて Mac の中で処理されます。アカウント、アップロード、ネットワークアクセスはありません。
+すべて Mac の中で処理されます。アカウントやアップロードはありません。匿名の使用状況統計（アプリの起動、セッションの長さ）を当社のサーバへ送信します。あなた個人とは結び付けられず、トラッキングには使用されません。設定でオフにできます。
 
 Redline はテキストを比較します。書式、画像、表としての表、コメント、ファイル内の変更履歴は比較しません。テキストレイヤーのない PDF には先に OCR が必要です。これは読解の補助であり、法的助言ではありません。
 
@@ -350,7 +350,7 @@ Redline은 문서의 두 버전을 비교하고 모든 변경 사항을 보여 �
 
 영어, 독일어, 스페인어, 프랑스어, 이탈리아어, 네덜란드어, 스웨덴어, 덴마크어, 노르웨이어, 핀란드어, 폴란드어, 체코어, 터키어, 인도네시아어, 베트남어, 일본어, 한국어, 포르투갈어(브라질), 중국어 간체, 중국어 번체로 제공됩니다. 내보낸 PDF는 영어입니다.
 
-모든 작업은 Mac에서 이루어집니다. 계정, 업로드, 네트워크 접근이 없습니다.
+모든 작업은 Mac에서 이루어집니다. 계정이나 업로드가 없습니다. 익명 사용 통계(앱 실행, 세션 길이)를 자체 서버로 보냅니다. 사용자와 연결되지 않으며 추적에 사용되지 않습니다. 설정에서 끌 수 있습니다.
 
 Redline은 텍스트를 비교합니다. 서식, 이미지, 표 구조, 댓글, 파일 내부의 변경 내용 추적은 비교하지 않으며, 텍스트 레이어가 없는 PDF는 먼저 OCR이 필요합니다. 읽기 보조 도구이며 법률 자문이 아닙니다.
 
@@ -398,7 +398,7 @@ O Redline compara duas versões de um documento e mostra cada alteração.
 
 Disponível em inglês, alemão, espanhol, francês, italiano, holandês, sueco, dinamarquês, norueguês, finlandês, polonês, tcheco, turco, indonésio, vietnamita, japonês, coreano, português (Brasil), chinês simplificado e chinês tradicional; os PDFs exportados ficam em inglês.
 
-Tudo roda no seu Mac: sem conta, sem envio de arquivos e sem acesso à rede.
+Tudo roda no seu Mac: sem conta e sem envio de arquivos. Envia estatísticas de uso anônimas (aberturas do app, duração das sessões) para o nosso próprio servidor. Não vinculadas a você, não usadas para rastreamento. Desative em Ajustes.
 
 O Redline compara texto. Ele não compara formatação, imagens, tabelas como tabelas, comentários ou controle de alterações dentro dos arquivos, e PDFs sem camada de texto precisam de OCR antes. É um apoio à leitura, não aconselhamento jurídico.
 
@@ -446,7 +446,7 @@ Redline 对比文档的两个版本，并显示每一处修改。
 
 支持英语、德语、西班牙语、法语、意大利语、荷兰语、瑞典语、丹麦语、挪威语、芬兰语、波兰语、捷克语、土耳其语、印度尼西亚语、越南语、日语、韩语、葡萄牙语（巴西）、简体中文和繁体中文。导出的 PDF 为英文。
 
-所有处理都在您的 Mac 上完成：无需账户，不上传，不访问网络。
+所有处理都在您的 Mac 上完成：无需账户，不上传。向我们自己的服务器发送匿名使用统计（应用打开次数、会话时长）。不与您关联，不用于跟踪。可在设置中关闭。
 
 Redline 只对比文本。它不对比格式、图片、表格结构、批注或文件内的修订标记；没有文本层的 PDF 需要先进行 OCR。它是阅读辅助工具，不是法律建议。
 
@@ -494,7 +494,7 @@ Redline so sánh hai phiên bản của một tài liệu và hiển thị mọi
 
 Có sẵn bằng tiếng Anh, Đức, Tây Ban Nha, Pháp, Ý, Hà Lan, Thụy Điển, Đan Mạch, Na Uy, Phần Lan, Ba Lan, Séc, Thổ Nhĩ Kỳ, Indonesia, tiếng Việt, Nhật, Hàn, Bồ Đào Nha (Brazil), tiếng Trung giản thể và tiếng Trung phồn thể; các PDF đã xuất bằng tiếng Anh.
 
-Mọi thứ chạy trên Mac của bạn: không cần tài khoản, không tải lên, không truy cập mạng.
+Mọi thứ chạy trên Mac của bạn: không cần tài khoản, không tải lên. Gửi thống kê sử dụng ẩn danh (số lần mở ứng dụng, thời lượng phiên) đến máy chủ của chúng tôi. Không liên kết với bạn, không dùng để theo dõi. Có thể tắt trong Cài đặt.
 
 Redline so sánh văn bản. Không so sánh định dạng, hình ảnh, bảng dưới dạng bảng, nhận xét hoặc theo dõi thay đổi bên trong tệp; PDF không có lớp văn bản cần OCR trước. Đây là công cụ hỗ trợ đọc, không phải tư vấn pháp lý.
 
@@ -542,7 +542,7 @@ Redline 比對文件的兩個版本，並顯示每一處修改。
 
 支援英文、德文、西班牙文、法文、義大利文、荷蘭文、瑞典文、丹麥文、挪威文、芬蘭文、波蘭文、捷克文、土耳其文、印尼文、越南文、日文、韓文、葡萄牙文（巴西）、簡體中文和繁體中文。匯出的 PDF 為英文。
 
-所有處理都在您的 Mac 上完成：無需帳戶、不上傳、不連線網路。
+所有處理都在您的 Mac 上完成：無需帳戶、不上傳。向我們自己的伺服器傳送匿名使用統計（App 開啟次數、工作階段長度）。不會與您連結，也不用於追蹤。可在設定中關閉。
 
 Redline 只比對文字。它不比對格式、圖片、表格結構、註解或檔案內的修訂追蹤；沒有文字層的 PDF 需要先進行 OCR。它是閱讀輔助工具，不是法律建議。
 
@@ -583,7 +583,7 @@ Redline vergelijkt twee versies van een document en toont elke wijziging.
 
 Beschikbaar in het Engels, Duits, Spaans, Frans, Italiaans, Nederlands, Zweeds, Deens, Noors, Fins, Pools, Tsjechisch, Turks, Indonesisch, Vietnamees, Japans, Koreaans, Braziliaans Portugees, en vereenvoudigd en traditioneel Chinees; geëxporteerde PDF's zijn in het Engels.
 
-Alles draait op uw Mac: geen account, geen upload, geen netwerktoegang.
+Alles draait op uw Mac: geen account, geen upload. Stuurt anonieme gebruiksstatistieken (het openen van de app, sessieduur) naar onze eigen server. Niet aan u gekoppeld, niet gebruikt om u te volgen. Uit te zetten in Instellingen.
 
 Redline vergelijkt tekst. Het vergelijkt geen opmaak, afbeeldingen, tabellen als tabellen, opmerkingen of wijzigingen die in de bestanden zijn bijgehouden, en pdf's zonder tekstlaag hebben eerst OCR nodig. Het is een leeshulp, geen juridisch advies.
 
@@ -624,7 +624,7 @@ Redline porównuje dwie wersje dokumentu i pokazuje każdą zmianę.
 
 Dostępne w językach: angielskim, niemieckim, hiszpańskim, francuskim, włoskim, niderlandzkim, szwedzkim, duńskim, norweskim, fińskim, polskim, czeskim, tureckim, indonezyjskim, wietnamskim, japońskim, koreańskim, portugalskim (brazylijskim) oraz chińskim uproszczonym i tradycyjnym; eksportowane PDF-y są po angielsku.
 
-Wszystko działa na Twoim Macu: bez konta, bez wysyłania plików i bez dostępu do sieci.
+Wszystko działa na Twoim Macu: bez konta i bez wysyłania plików. Wysyła anonimowe statystyki użycia (uruchomienia aplikacji, długość sesji) na nasz własny serwer. Niepowiązane z Tobą, nieużywane do śledzenia. Można to wyłączyć w Ustawieniach.
 
 Redline porównuje tekst. Nie porównuje formatowania, obrazów, tabel jako tabel, komentarzy ani śledzenia zmian w plikach, a PDF-y bez warstwy tekstowej wymagają najpierw OCR. To narzędzie pomocnicze do czytania, a nie porada prawna.
 
@@ -665,7 +665,7 @@ Redline, bir belgenin iki sürümünü karşılaştırır ve her değişikliği 
 
 Şu dillerde kullanılabilir: İngilizce, Almanca, İspanyolca, Fransızca, İtalyanca, Hollandaca, İsveççe, Danca, Norveççe, Fince, Lehçe, Çekçe, Türkçe, Endonezyaca, Vietnamca, Japonca, Korece, Brezilya Portekizcesi ile basitleştirilmiş ve geleneksel Çince; dışa aktarılan PDF'ler İngilizcedir.
 
-Her şey Mac'inizde çalışır: hesap yok, yükleme yok, ağ erişimi yok.
+Her şey Mac'inizde çalışır: hesap yok, yükleme yok. Anonim kullanım istatistiklerini (uygulama açılışları, oturum süresi) kendi sunucumuza gönderir. Sizinle ilişkilendirilmez, izleme için kullanılmaz. Ayarlar’dan kapatabilirsiniz.
 
 Redline metni karşılaştırır. Biçimlendirmeyi, görselleri, tabloları tablo olarak, yorumları veya dosyaların içindeki izlenen değişiklikleri karşılaştırmaz; metin katmanı olmayan PDF'ler için önce OCR gerekir. Bu bir okuma yardımcısıdır, hukuki tavsiye değildir.
 
@@ -706,7 +706,7 @@ Redline jämför två versioner av ett dokument och visar varje ändring.
 
 Tillgänglig på engelska, tyska, spanska, franska, italienska, nederländska, svenska, danska, norska, finska, polska, tjeckiska, turkiska, indonesiska, vietnamesiska, japanska, koreanska, brasiliansk portugisiska samt förenklad och traditionell kinesiska; exporterade PDF-filer är på engelska.
 
-Allt körs på din Mac: inget konto, ingen uppladdning, ingen nätverksåtkomst.
+Allt körs på din Mac: inget konto, ingen uppladdning. Skickar anonym användningsstatistik (appstarter, sessionslängd) till vår egen server. Inte kopplad till dig och används inte för spårning. Kan stängas av i Inställningar.
 
 Redline jämför text. Det jämför inte formatering, bilder, tabeller som tabeller, kommentarer eller spårade ändringar i filerna, och PDF-filer utan textlager behöver OCR först. Det är ett läshjälpmedel, inte juridisk rådgivning.
 
@@ -747,7 +747,7 @@ Redline membandingkan dua versi dokumen dan menampilkan setiap perubahan.
 
 Tersedia dalam bahasa Inggris, Jerman, Spanyol, Prancis, Italia, Belanda, Swedia, Denmark, Norwegia, Finlandia, Polandia, Ceko, Turki, Indonesia, Vietnam, Jepang, Korea, Portugis Brasil, serta Mandarin sederhana dan tradisional; PDF yang diekspor berbahasa Inggris.
 
-Semuanya berjalan di Mac Anda: tanpa akun, tanpa unggah, tanpa akses jaringan.
+Semuanya berjalan di Mac Anda: tanpa akun, tanpa unggah. Mengirim statistik penggunaan anonim (pembukaan app, lama sesi) ke server kami sendiri. Tidak ditautkan ke Anda, tidak digunakan untuk pelacakan. Nonaktifkan di Pengaturan.
 
 Redline membandingkan teks. Redline tidak membandingkan format, gambar, tabel sebagai tabel, komentar, atau perubahan terlacak di dalam file, dan PDF tanpa lapisan teks memerlukan OCR terlebih dahulu. Ini adalah alat bantu membaca, bukan nasihat hukum.
 
@@ -788,7 +788,7 @@ Redline sammenligner to versioner af et dokument og viser hver ændring.
 
 Tilgængelig på engelsk, tysk, spansk, fransk, italiensk, hollandsk, svensk, dansk, norsk, finsk, polsk, tjekkisk, tyrkisk, indonesisk, vietnamesisk, japansk, koreansk, brasiliansk portugisisk samt forenklet og traditionel kinesisk; eksporterede PDF'er er på engelsk.
 
-Alt kører på din Mac: ingen konto, ingen upload, ingen netværksadgang.
+Alt kører på din Mac: ingen konto, ingen upload. Sender anonym brugsstatistik (åbninger af appen, sessionslængde) til vores egen server. Ikke knyttet til dig og ikke brugt til sporing. Kan slås fra i Indstillinger.
 
 Redline sammenligner tekst. Den sammenligner ikke formatering, billeder, tabeller som tabeller, kommentarer eller sporede ændringer inde i filerne, og PDF'er uden et tekstlag skal først igennem OCR. Det er en læsehjælp, ikke juridisk rådgivning.
 
@@ -829,7 +829,7 @@ Redline vertaa asiakirjan kahta versiota ja näyttää jokaisen muutoksen.
 
 Saatavilla englanniksi, saksaksi, espanjaksi, ranskaksi, italiaksi, hollanniksi, ruotsiksi, tanskaksi, norjaksi, suomeksi, puolaksi, tšekiksi, turkiksi, indonesiaksi, vietnamiksi, japaniksi, koreaksi, brasilianportugaliksi sekä yksinkertaistetuksi ja perinteiseksi kiinaksi; viedyt PDF-tiedostot ovat englanniksi.
 
-Kaikki toimii Macillasi: ei tiliä, ei lähetyksiä, ei verkkoyhteyttä.
+Kaikki toimii Macillasi: ei tiliä, ei tiedostojen lähetystä. Lähettää nimettömiä käyttötilastoja (apin avaukset, istuntojen kesto) omalle palvelimellemme. Ei yhdistetä sinuun eikä käytetä seurantaan. Voit poistaa sen käytöstä asetuksista.
 
 Redline vertaa tekstiä. Se ei vertaa muotoilua, kuvia, taulukoita taulukkona, kommentteja tai tiedostojen sisäisiä jäljitettyjä muutoksia, ja PDF-tiedostot ilman tekstikerrosta tarvitsevat ensin OCR:n. Se on lukuapu, ei oikeudellista neuvontaa.
 
@@ -870,7 +870,7 @@ Redline sammenligner to versjoner av et dokument og viser hver endring.
 
 Tilgjengelig på engelsk, tysk, spansk, fransk, italiensk, nederlandsk, svensk, dansk, norsk, finsk, polsk, tsjekkisk, tyrkisk, indonesisk, vietnamesisk, japansk, koreansk, brasiliansk portugisisk, forenklet og tradisjonell kinesisk; eksporterte PDF-er er på engelsk.
 
-Alt kjører på Macen din: ingen konto, ingen opplasting, ingen nettverkstilgang.
+Alt kjører på Macen din: ingen konto, ingen opplasting. Sender anonym bruksstatistikk (åpninger av appen, øktlengde) til vår egen server. Ikke knyttet til deg og ikke brukt til sporing. Kan slås av i Innstillinger.
 
 Redline sammenligner tekst. Det sammenligner ikke formatering, bilder, tabeller som tabeller, kommentarer eller sporede endringer i filene, og PDF-er uten tekstlag må gjennom OCR først. Det er et lesehjelpemiddel, ikke juridisk rådgivning.
 
@@ -911,7 +911,7 @@ Redline porovná dvě verze dokumentu a zobrazí každou změnu.
 
 Dostupné v angličtině, němčině, španělštině, francouzštině, italštině, nizozemštině, švédštině, dánštině, norštině, finštině, polštině, češtině, turečtině, indonéštině, vietnamštině, japonštině, korejštině, brazilské portugalštině a zjednodušené i tradiční čínštině; exportovaná PDF jsou v angličtině.
 
-Vše běží na vašem Macu: bez účtu, bez nahrávání a bez přístupu k síti.
+Vše běží na vašem Macu: bez účtu a bez nahrávání. Odesílá anonymní statistiky používání (spuštění aplikace, délka relace) na náš vlastní server. Nepropojeno s vámi, nepoužívá se ke sledování. Lze vypnout v Nastavení.
 
 Redline porovnává text. Neporovnává formátování, obrázky, tabulky jako tabulky, komentáře ani sledované změny uvnitř souborů a PDF bez textové vrstvy nejdříve potřebují OCR. Je to pomůcka pro čtení, nikoli právní poradenství.
 

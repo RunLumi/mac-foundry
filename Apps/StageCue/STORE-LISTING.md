@@ -40,7 +40,7 @@ The monitor is an app window. Stage Cue does not verify external-display connect
 
 **Screenshots and previews:** Not captured. Use actual candidate-build screens after native QA; concept art is not a product screenshot.
 
-**Privacy labels and age rating:** Not completed against the exact candidate build.
+**Privacy labels and age rating:** Not completed against the exact candidate build. Privacy label answer since 2026-12-19 (TelemetryKit): Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID); not used to track. See [docs/TELEMETRY.md](../../docs/TELEMETRY.md).
 
 **App Review notes:** Not ready. Add verified, app-specific test steps and limitations before submission.
 
@@ -62,7 +62,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Load a run-of-show CSV, move through cues, and control a countdown from the operator window. Open a separate confidence monitor window to show the current cue and time to a speaker.
 
-  The monitor is an app window. Stage Cue does not verify external-display connection, NDI/OBS output, or what another app presents. Test your display setup before a live event. Cue files stay on this Mac; no network, account or telemetry.
+  The monitor is an app window. Stage Cue does not verify external-display connection, NDI/OBS output, or what another app presents. Test your display setup before a live event. Cue files stay on this Mac; no account. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
 - **What's New** (497/4000):
 
@@ -81,7 +81,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Ablaufplan-CSV laden, durch Cues wechseln und einen Countdown im Bedienerfenster steuern. Einen separaten Vertrauensmonitor öffnen, um dem Sprecher aktuellen Cue und Zeit zu zeigen.
 
-  Der Monitor ist ein App-Fenster. Stage Cue prüft keine externe Displayverbindung, keinen NDI/OBS-Ausgang und nicht, was eine andere App zeigt. Testen Sie die Displayeinrichtung vor einer Live-Veranstaltung. Cue-Dateien bleiben auf diesem Mac; kein Netzwerk, Konto oder Telemetrie.
+  Der Monitor ist ein App-Fenster. Stage Cue prüft keine externe Displayverbindung, keinen NDI/OBS-Ausgang und nicht, was eine andere App zeigt. Testen Sie die Displayeinrichtung vor einer Live-Veranstaltung. Cue-Dateien bleiben auf diesem Mac; kein Konto. Sendet anonyme Nutzungsstatistiken (App-Starts, Sitzungsdauer) an unseren eigenen Server. Nicht mit Ihnen verknüpft, nicht zum Tracking verwendet. In den Einstellungen abschaltbar.
 
 - **What's New** (530/4000):
 
@@ -100,7 +100,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Cargue un CSV de guion, recorra los cues y controle una cuenta atrás desde la ventana del operador. Abra una ventana de monitor de confianza aparte para mostrar al ponente el cue y la hora actuales.
 
-  El monitor es una ventana de la app. Stage Cue no verifica la conexión a pantalla externa, la salida NDI/OBS ni lo que presenta otra app. Pruebe su configuración de pantallas antes de un evento en vivo. Los archivos de cues permanecen en este Mac; sin red, cuenta ni telemetría.
+  El monitor es una ventana de la app. Stage Cue no verifica la conexión a pantalla externa, la salida NDI/OBS ni lo que presenta otra app. Pruebe su configuración de pantallas antes de un evento en vivo. Los archivos de cues permanecen en este Mac; sin cuenta. Envía estadísticas de uso anónimas (aperturas de la app, duración de la sesión) a nuestro propio servidor. No vinculadas a usted ni usadas para rastrearle. Puede desactivarlo en Ajustes.
 
 - **What's New** (541/4000):
 
@@ -119,7 +119,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Chargez un CSV de déroulé, parcourez les cues et contrôlez un compte à rebours depuis la fenêtre opérateur. Ouvrez une fenêtre de moniteur de confiance distincte pour montrer le cue et l’heure actuels à l’intervenant.
 
-  Le moniteur est une fenêtre de l’app. Stage Cue ne vérifie pas la connexion à un écran externe, la sortie NDI/OBS ni ce qu’affiche une autre app. Testez votre installation d’écrans avant un événement en direct. Les fichiers de cues restent sur ce Mac ; aucun réseau, compte ou télémétrie.
+  Le moniteur est une fenêtre de l’app. Stage Cue ne vérifie pas la connexion à un écran externe, la sortie NDI/OBS ni ce qu’affiche une autre app. Testez votre installation d’écrans avant un événement en direct. Les fichiers de cues restent sur ce Mac ; aucun compte. Envoie des statistiques d’utilisation anonymes (ouvertures de l’app, durée des sessions) à notre propre serveur. Non associées à vous, non utilisées pour le suivi. Désactivable dans les Réglages.
 
 - **What's New** (572/4000):
 
@@ -138,7 +138,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Carica un CSV di scaletta, scorri i cue e controlla un conto alla rovescia dalla finestra operatore. Apri una finestra separata di monitor di conferma per mostrare al relatore il cue e l’ora correnti.
 
-  Il monitor è una finestra dell’app. Stage Cue non verifica il collegamento a display esterni, l’uscita NDI/OBS né ciò che mostra un’altra app. Verifica la configurazione degli schermi prima di un evento dal vivo. I file dei cue restano su questo Mac; nessuna rete, account o telemetria.
+  Il monitor è una finestra dell’app. Stage Cue non verifica il collegamento a display esterni, l’uscita NDI/OBS né ciò che mostra un’altra app. Verifica la configurazione degli schermi prima di un evento dal vivo. I file dei cue restano su questo Mac; nessun account. Invia statistiche di utilizzo anonime (aperture dell’app, durata delle sessioni) al nostro server. Non collegate a te, non usate per il tracciamento. Puoi disattivarle nelle Impostazioni.
 
 - **What's New** (538/4000):
 
@@ -157,7 +157,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   進行表 CSV を読み込み、キューを移動し、オペレータウインドウからカウントダウンを操作します。別のコンフィデンスモニターウインドウを開き、現在のキューと残り時間を演者に表示します。
 
-  モニターはアプリのウインドウです。Stage Cue は外部ディスプレイ接続、NDI/OBS 出力、他のアプリが表示している内容を検証しません。ライブイベント前にディスプレイ構成をテストしてください。キューファイルはこの Mac に残り、ネットワーク、アカウント、テレメトリはありません。
+  モニターはアプリのウインドウです。Stage Cue は外部ディスプレイ接続、NDI/OBS 出力、他のアプリが表示している内容を検証しません。ライブイベント前にディスプレイ構成をテストしてください。キューファイルはこの Mac に残り、アカウントは不要です。匿名の使用状況統計（アプリの起動、セッションの長さ）を当社のサーバへ送信します。あなた個人とは結び付けられず、トラッキングには使用されません。設定でオフにできます。
 
 - **What's New** (292/4000):
 
@@ -176,7 +176,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   진행표 CSV를 불러오고 큐를 이동하며 운영자 창에서 카운트다운을 제어합니다. 별도의 신뢰도 모니터 창을 열어 발표자에게 현재 큐와 시간을 표시하세요.
 
-  모니터는 앱 창입니다. Stage Cue는 외부 디스플레이 연결, NDI/OBS 출력 또는 다른 앱이 표시하는 내용을 검증하지 않습니다. 라이브 이벤트 전에 디스플레이 구성을 테스트하세요. 큐 파일은 이 Mac에 남으며 네트워크, 계정 또는 텔레메트리가 없습니다.
+  모니터는 앱 창입니다. Stage Cue는 외부 디스플레이 연결, NDI/OBS 출력 또는 다른 앱이 표시하는 내용을 검증하지 않습니다. 라이브 이벤트 전에 디스플레이 구성을 테스트하세요. 큐 파일은 이 Mac에 남으며 계정이 필요 없습니다. 익명 사용 통계(앱 실행, 세션 길이)를 자체 서버로 보냅니다. 사용자와 연결되지 않으며 추적에 사용되지 않습니다. 설정에서 끌 수 있습니다.
 
 - **What's New** (297/4000):
 
@@ -195,7 +195,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Carregue um CSV de roteiro, percorra os cues e controle uma contagem regressiva na janela do operador. Abra uma janela separada de monitor de confiança para mostrar ao palestrante o cue e o horário atuais.
 
-  O monitor é uma janela do app. O Stage Cue não verifica conexão com tela externa, saída NDI/OBS nem o que outro app apresenta. Teste sua configuração de telas antes de um evento ao vivo. Os arquivos de cues ficam neste Mac; sem rede, conta ou telemetria.
+  O monitor é uma janela do app. O Stage Cue não verifica conexão com tela externa, saída NDI/OBS nem o que outro app apresenta. Teste sua configuração de telas antes de um evento ao vivo. Os arquivos de cues ficam neste Mac; sem conta. Envia estatísticas de uso anônimas (aberturas do app, duração das sessões) para o nosso próprio servidor. Não vinculadas a você, não usadas para rastreamento. Desative em Ajustes.
 
 - **What's New** (540/4000):
 
@@ -214,7 +214,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Tải CSV lịch chương trình, di chuyển qua các cue và điều khiển đồng hồ đếm ngược từ cửa sổ điều hành. Mở cửa sổ màn hình tin cậy riêng để hiển thị cue và thời gian hiện tại cho diễn giả.
 
-  Màn hình là một cửa sổ ứng dụng. Stage Cue không xác minh kết nối màn hình ngoài, đầu ra NDI/OBS hay nội dung ứng dụng khác trình bày. Hãy kiểm tra thiết lập màn hình trước sự kiện trực tiếp. Tệp cue ở lại trên Mac này; không có mạng, tài khoản hay đo từ xa.
+  Màn hình là một cửa sổ ứng dụng. Stage Cue không xác minh kết nối màn hình ngoài, đầu ra NDI/OBS hay nội dung ứng dụng khác trình bày. Hãy kiểm tra thiết lập màn hình trước sự kiện trực tiếp. Tệp cue ở lại trên Mac này; không cần tài khoản. Gửi thống kê sử dụng ẩn danh (số lần mở ứng dụng, thời lượng phiên) đến máy chủ của chúng tôi. Không liên kết với bạn, không dùng để theo dõi. Có thể tắt trong Cài đặt.
 
 - **What's New** (510/4000):
 
@@ -233,7 +233,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   载入演出流程 CSV，切换提示，并在操作员窗口中控制倒计时。打开单独的信心监视器窗口，向演讲者显示当前提示和时间。
 
-  监视器是一个应用窗口。Stage Cue 不验证外接显示器连接、NDI/OBS 输出或其他应用显示的内容。请在现场活动前测试显示器设置。提示文件留在这台 Mac 上；没有网络、账户或遥测。
+  监视器是一个应用窗口。Stage Cue 不验证外接显示器连接、NDI/OBS 输出或其他应用显示的内容。请在现场活动前测试显示器设置。提示文件留在这台 Mac 上；无需账户。向我们自己的服务器发送匿名使用统计（应用打开次数、会话时长）。不与你关联，不用于跟踪。可在设置中关闭。
 
 - **What's New** (228/4000):
 

@@ -8,7 +8,7 @@
 | Primary / secondary category | Productivity / Business |
 | Price | $29.99 one-time (founder approved 2026-12-08; was the hypothesis in PRODUCT.md / the validation brief) |
 | Age rating | 4+ |
-| App Privacy | Data Not Collected |
+| App Privacy | Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Not used to track. Since 2026-12-19 (TelemetryKit); see [docs/TELEMETRY.md](../../docs/TELEMETRY.md). |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` |
 | Support URL / Privacy policy URL | https://cjs.vn/mac-app-support / https://cjs.vn/mac-app-privacy |
 | Copyright | 2026 Cloudjet Solutions Pte. Ltd. |
@@ -26,7 +26,7 @@ Form Merge fills an existing fillable PDF form with the rows of a CSV file.
 • File names from your columns, e.g. "{Last name} enrolment"; existing files are never overwritten
 • Progress, cancel at any time, and a CSV log of what was written
 
-No account, no upload, no network access.
+No account, and your files are never uploaded. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
 Form Merge works with standard AcroForm PDFs. It does not support XFA (dynamic) forms, run form scripts, recalculate calculated fields, apply signatures or send email. Export Numbers or Excel sheets as CSV first.
 

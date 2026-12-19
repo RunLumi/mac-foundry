@@ -274,7 +274,7 @@ struct ArchiveDesk: View {
                 ArchiveManifestView(model: model, result: result)
             } else if model.selected.isEmpty {
                 WorkspaceEmptyState(String(localized: "Choose files or a ZIP"), systemImage: "archivebox",
-                                    detail: String(localized: "Drop files here to add them, or drop one ZIP to inspect it. Nothing is uploaded."))
+                                    detail: String(localized: "Drop files here to add them, or drop one ZIP to inspect it. Your files are not uploaded."))
             } else {
                 ArchiveSelectionView(model: model)
             }
@@ -327,6 +327,10 @@ struct ArchiveDesk: View {
 }
 
 @main struct ArchiveFlowApp: App {
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         WindowGroup {
             ArchiveDesk().frame(minWidth: 680, minHeight: 460).foundryDebugHooks()
@@ -334,5 +338,8 @@ struct ArchiveDesk: View {
         }
         .defaultSize(width: 900, height: 600)
         .commands { ArchiveCommands() }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }

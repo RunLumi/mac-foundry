@@ -159,3 +159,7 @@ This action compiles the app and XCTest overlay only. **No test case ran.** It d
 - Unsigned local checks only, Mac mini M4, macOS 27.2.1, Xcode 27.2: CutFast unit tests **79/79 passed** (`-skip-testing:CutFastUITests`, DerivedData on the internal disk); CutFast.app line coverage 61.91 % (base 55.32 %); Release build succeeded with 15 `.lproj` folders; repo-root `swift test` exit 0; catalog 63/63 keys in 15 languages; no network APIs in `Apps/CutFast/Sources`.
 - New behaviour covered by unit tests: bracket nudges (clamps, 0.1 s minimum, no swap, non-finite steps), the playback window, no-op nudge/play without a video, free-space estimate and refusal (boundaries, overflow, unknown space, message), 15-language catalog coverage.
 - Not run: UI walkthrough, accessibility audit and screenshots (screen locked), Play Range on a real file, manual VoiceOver/Full Keyboard Access, free-space refusal on a full volume, physical-device QA and independent review (not run, founder waiver 2026-12-12). No build number is claimed for these changes. G01–G15 remain **unknown**.
+
+## Telemetry
+
+2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.

@@ -20,8 +20,14 @@ targets:
         product: FoundryUI
       - package: MacFoundry
         product: FoundryFonts
+      - package: MacFoundry
+        product: TelemetryKit
+    configFiles:
+      Debug: Telemetry.xcconfig
+      Release: Telemetry.xcconfig
     settings:
       base:
+        INFOPLIST_FILE: Telemetry-Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.typecase
         INFOPLIST_KEY_CFBundleDisplayName: "Typecase"
         SWIFT_VERSION: "6.0"

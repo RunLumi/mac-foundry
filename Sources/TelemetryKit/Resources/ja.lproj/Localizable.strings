@@ -1,0 +1,6 @@
+/* TelemetryKit consent disclosure. Keep in step with TelemetryConsentView.swift and docs/TELEMETRY.md. */
+"telemetry.title" = "匿名の使用状況統計を共有";
+"telemetry.summary" = "匿名の使用状況統計を当社のサーバへ送信します：アプリの起動、セッションの長さ、アプリとmacOSのバージョン、言語、ランダムなインストールID。あなた個人とは結び付けられず、トラッキングには使用されません。ファイル、ファイル名、テキストは一切送信しません。デフォルトでオンです。オフにすると送信を停止し、未送信のデータを消去します。";
+"telemetry.detail" = "サーバに保存されるのはネットワークリクエストから推定したおおよその国で、IPアドレスは保存されません。";
+"telemetry.unavailable" = "このビルドは使用状況統計を送信しません。";
+"telemetry.tab" = "プライバシー";

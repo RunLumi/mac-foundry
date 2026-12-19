@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "MacFoundry",
+    defaultLocalization: "en",
     platforms: [.macOS(.v15)],
     products: [
         .library(name: "FoundryCore", targets: ["FoundryCore"]),
@@ -13,7 +14,9 @@ let package = Package(
         .library(name: "FoundryCompare", targets: ["FoundryCompare"]),
         .library(name: "FoundryMerge", targets: ["FoundryMerge"]),
         .library(name: "FoundryInvoice", targets: ["FoundryInvoice"]),
-        .library(name: "FoundryFonts", targets: ["FoundryFonts"])
+        .library(name: "FoundryFonts", targets: ["FoundryFonts"]),
+        // First-party usage telemetry, on by default with a Settings switch. Every app links it; see docs/TELEMETRY.md.
+        .library(name: "TelemetryKit", targets: ["TelemetryKit"])
     ],
     targets: [
         .target(name: "FoundryCore"),
@@ -25,6 +28,7 @@ let package = Package(
         .target(name: "FoundryMerge", dependencies: ["FoundryCore"]),
         .target(name: "FoundryInvoice", dependencies: ["FoundryCore"]),
         .target(name: "FoundryFonts", dependencies: ["FoundryCore"]),
+        .target(name: "TelemetryKit", resources: [.process("Resources")]),
         .testTarget(name: "FoundryCoreTests", dependencies: ["FoundryCore"]),
         .testTarget(name: "FoundryDocumentsTests", dependencies: ["FoundryDocuments"]),
         .testTarget(name: "FoundryUITests", dependencies: ["FoundryUI"]),
@@ -33,7 +37,8 @@ let package = Package(
         .testTarget(name: "FoundryCompareTests", dependencies: ["FoundryCompare"]),
         .testTarget(name: "FoundryMergeTests", dependencies: ["FoundryMerge"]),
         .testTarget(name: "FoundryInvoiceTests", dependencies: ["FoundryInvoice"]),
-        .testTarget(name: "FoundryFontsTests", dependencies: ["FoundryFonts"])
+        .testTarget(name: "FoundryFontsTests", dependencies: ["FoundryFonts"]),
+        .testTarget(name: "TelemetryKitTests", dependencies: ["TelemetryKit"])
     ],
     swiftLanguageModes: [.v6]
 )
