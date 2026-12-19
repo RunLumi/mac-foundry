@@ -112,8 +112,9 @@ const isCurrent = (href: string): 'page' | undefined => (current === href ? 'pag
           Made by {BRAND}. Published on the Mac App Store by {PUBLISHER.name}.
         </p>
         <p>
-          <a href={PUBLISHER.supportUrl}>Support</a> · <a href={PUBLISHER.privacyUrl}>Privacy policy</a> ·
-          <a href={`${BASE_PATH}about/`}>How we build</a> · <a href="https://runlumi.app/">runlumi.app</a>
+          <a href={PUBLISHER.supportUrl}>Support</a> · <a href={PUBLISHER.privacyUrl}>Privacy policy</a>{' · '}
+          <a href={`${BASE_PATH}about/`}>How we build</a> · <a href="https://runlumi.app/apps/">iPhone apps</a>{' · '}
+          <a href="https://runlumi.app/">runlumi.app</a>
         </p>
         <p>Facts on this site were last checked against the builds on <time datetime={CONTENT_UPDATED}>{longDate(CONTENT_UPDATED)}</time>.</p>
       </div>
