@@ -2,10 +2,12 @@ import type { Screenshot } from './types';
 
 // Captures of real builds with synthetic data, copied from Apps/<App>/screenshots
 // or Apps/<App>/DesignAssets and resized to 1440 px wide JPEG. Icons in
-// public/icons come from each app's AppIcon.appiconset. Only add a capture that
+// public/icons come from each app's AppIcon.appiconset. The -800.jpg and
+// -112.png copies come from scripts/resize-images.sh. Only add a capture that
 // shows a shipped or current build: no mockups, no system dialogs.
 const shot = (slug: string, width: number, height: number, alt: string): Screenshot => ({
   src: `/mac-apps/shots/${slug}.jpg`,
+  srcset: `/mac-apps/shots/${slug}-800.jpg 800w, /mac-apps/shots/${slug}.jpg ${width}w`,
   width,
   height,
   alt,

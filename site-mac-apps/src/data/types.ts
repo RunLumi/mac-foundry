@@ -70,6 +70,8 @@ export interface Release {
 
 export interface Screenshot {
   readonly src: string;
+  /** 800 px copy plus the full-size file, for <img srcset>. */
+  readonly srcset: string;
   readonly width: number;
   readonly height: number;
   readonly alt: string;
@@ -82,6 +84,8 @@ export interface CatalogApp extends AppFacts {
   readonly release: Release | null;
   readonly group: Group;
   readonly icon: string;
+  /** 112 px copy of the icon for lists, shown at 48-56 px. */
+  readonly iconSmall: string;
   readonly screenshot: Screenshot | null;
   readonly url: string;
   readonly path: string;

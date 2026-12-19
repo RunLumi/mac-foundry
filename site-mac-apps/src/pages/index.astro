@@ -77,7 +77,7 @@ const jsonLd = graph([
         <div class="feature-text">
           <p class="kicker kicker-live">On the Mac App Store</p>
           <h2 id="feature-title">
-            <img class="app-icon" src={lead.icon} width="48" height="48" alt="" />
+            <img class="app-icon" src={lead.iconSmall} width="48" height="48" alt="" />
             {lead.name}
           </h2>
           <p class="feature-tagline">{lead.tagline}</p>
@@ -91,10 +91,11 @@ const jsonLd = graph([
           <a class="feature-shot" href={lead.path} tabindex="-1" aria-hidden="true">
             <img
               src={lead.screenshot.src}
+              srcset={lead.screenshot.srcset}
+              sizes="(min-width: 1100px) 600px, (min-width: 761px) 55vw, 100vw"
               width={lead.screenshot.width}
               height={lead.screenshot.height}
               alt=""
-              fetchpriority="high"
               decoding="async"
             />
           </a>
