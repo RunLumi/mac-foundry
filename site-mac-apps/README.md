@@ -33,6 +33,7 @@ npm test               # facts rules and built-page checks (run after build)
 npm run check:store    # compares releases.json with the public Mac App Store; run before every deploy
 CHROME_BIN=/path/to/chrome npm run og   # re-render public/og/*.png after facts, releases or icons change
 npm run images                          # write the -112.png icons and -800.jpg screenshots (macOS sips)
+npm run indexnow                        # after a deploy: tell Bing and other IndexNow engines what changed
 ```
 
 ## When an app goes on sale

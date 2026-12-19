@@ -10,7 +10,8 @@
     "test": "node --test tests/*.test.mjs",
     "check:store": "node scripts/check-store.mjs",
     "og": "node scripts/render-og.mjs",
-    "images": "sh scripts/resize-images.sh"
+    "images": "sh scripts/resize-images.sh",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "astro": "7.4.14"
