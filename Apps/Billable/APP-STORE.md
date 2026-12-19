@@ -8,7 +8,7 @@
 | Primary / secondary category | Business / Finance |
 | Price | $39.99 one-time (founder approved 2026-12-08; was the hypothesis in PRODUCT.md / the validation brief) |
 | Age rating | 4+ |
-| App Privacy | Data Not Collected |
+| App Privacy | Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Not used to track. Since 2026-12-19 (TelemetryKit); see [docs/TELEMETRY.md](../../docs/TELEMETRY.md). |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` |
 | Support URL / Privacy policy URL | https://cjs.vn/mac-app-support / https://cjs.vn/mac-app-privacy |
 | Copyright | 2026 Cloudjet Solutions Pte. Ltd. |
@@ -26,7 +26,7 @@ Billable turns tracked hours into an invoice. It doesn't track time; it works wi
 • A live invoice preview, then a multi-page PDF, a CSV of lines and a JSON snapshot
 • Every issued entry is remembered, so billing it again asks for confirmation
 
-Your data stays on your Mac: no account, no cloud, no network access.
+Your time data and invoices stay on your Mac: no account, no cloud. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings › Privacy.
 
 Billable is not tax or legal advice; check the invoice requirements where you work. It does not send invoices, take payments or handle multiple currencies.
 

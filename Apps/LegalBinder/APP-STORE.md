@@ -10,7 +10,7 @@ Everything below is a draft for the founder to review in App Store Connect. Fiel
 | Primary / secondary category | Business / Productivity |
 | Price | $59.99 one-time (founder approved 2026-12-08; was the hypothesis in PRODUCT.md / the validation brief) |
 | Age rating | 4+ (no objectionable content, no web access, no user-generated content) |
-| App Privacy | Data Not Collected (no network, no analytics, no account) |
+| App Privacy | Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Not used to track. Since 2026-12-19 (TelemetryKit); see [docs/TELEMETRY.md](../../docs/TELEMETRY.md). |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` is set in Info.plist |
 | Support URL / Privacy policy URL | https://cjs.vn/mac-app-support / https://cjs.vn/mac-app-privacy |
 | Copyright | 2026 Cloudjet Solutions Pte. Ltd. |
@@ -27,7 +27,7 @@ Legal Binder assembles exhibit PDFs into a single binder, ready to review.
 • Bookmarks for every exhibit
 • A review ledger that flags text that may be sensitive, and pages with no text layer, so you can check them before building
 
-Your files never leave your Mac. Legal Binder has no account, no cloud and no network access, and it never changes your original PDFs.
+Your files never leave your Mac. Legal Binder has no account and no cloud, and it never changes your original PDFs. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
 Important: Legal Binder does not redact. Text flags are a review aid, not a guarantee, and scanned pages need OCR before their text can be checked. Pages are redrawn, so form fields, annotations, links and signatures are not kept. Check your court's rules for exhibit format.
 

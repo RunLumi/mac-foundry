@@ -8,7 +8,7 @@
 | Primary / secondary category | Graphics & Design / Productivity |
 | Price | $49.99 one-time (founder approved 2026-12-08; was the hypothesis in PRODUCT.md / the validation brief) |
 | Age rating | 4+ |
-| App Privacy | Data Not Collected |
+| App Privacy | Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Not used to track. Since 2026-12-19 (TelemetryKit); see [docs/TELEMETRY.md](../../docs/TELEMETRY.md). |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` |
 | Support URL / Privacy policy URL | https://cjs.vn/mac-app-support / https://cjs.vn/mac-app-privacy |
 | Copyright | 2026 Cloudjet Solutions Pte. Ltd. |
@@ -26,7 +26,7 @@ Typecase keeps your font library and your font licences in one place.
 • A coverage check for each project: Covered, Not covered or Unknown, with the reason
 • Export a client handoff report as PDF and CSV
 
-Typecase only reads your font files; it never moves, copies or edits them. No account, no cloud, no network access.
+Typecase only reads your font files; it never moves, copies or edits them. No account, no cloud; your fonts never leave your Mac. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
 Licence tracking is record-keeping, not legal advice. Typecase does not read or interpret EULAs.
 

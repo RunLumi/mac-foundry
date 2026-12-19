@@ -42,7 +42,7 @@ Source files are not overwritten. Temporary video previews are removed on normal
 
 **Screenshots and previews:** Not captured. Use actual candidate-build screens after native QA; concept art is not a product screenshot.
 
-**Privacy labels and age rating:** Not completed against the exact candidate build.
+**Privacy labels and age rating:** Not completed against the exact candidate build. Privacy label answer since 2026-12-19 (TelemetryKit): Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID); not used to track. See [docs/TELEMETRY.md](../../docs/TELEMETRY.md).
 
 **App Review notes:** Not ready. Add verified, app-specific test steps and limitations before submission.
 
@@ -66,7 +66,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Review the output's measured size before saving a separate file. JPEG and video encoding are lossy. PDF pages become images, so text, links, forms, signatures, metadata, and accessibility structure are not preserved. A preview helps you inspect the result but does not prove visual fidelity.
 
-  Source files are never overwritten. Temporary video previews are removed on normal close; interrupted-preview cleanup is tested with synthetic fixtures, not force-quit behavior. No network, account, or cloud service.
+  Source files are never overwritten. Temporary video previews are removed on normal close; interrupted-preview cleanup is tested with synthetic fixtures, not force-quit behavior. No account or cloud service; your files are never uploaded. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
 - **What's New** (370/4000):
 
@@ -87,7 +87,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Prüfen Sie die gemessene Größe der Ausgabe, bevor Sie eine separate Datei sichern. JPEG- und Videokodierung sind verlustbehaftet. PDF-Seiten werden Bilder; Text, Links, Formulare, Signaturen, Metadaten und Barrierefreiheitsstruktur bleiben nicht erhalten. Eine Vorschau hilft beim Prüfen, belegt aber keine Bildtreue.
 
-  Quelldateien werden nie überschrieben. Temporäre Videovorschauen werden beim normalen Schließen entfernt; die Bereinigung unterbrochener Vorschauen ist mit synthetischen Fixtures getestet, nicht mit Force-Quit. Kein Netzwerk, Konto oder Cloud-Dienst.
+  Quelldateien werden nie überschrieben. Temporäre Videovorschauen werden beim normalen Schließen entfernt; die Bereinigung unterbrochener Vorschauen ist mit synthetischen Fixtures getestet, nicht mit Force-Quit. Kein Konto und kein Cloud-Dienst. Sendet anonyme Nutzungsstatistiken (App-Starts, Sitzungsdauer) an unseren eigenen Server. Nicht mit Ihnen verknüpft, nicht zum Tracking verwendet. In den Einstellungen abschaltbar.
 
 - **What's New** (389/4000):
 
@@ -108,7 +108,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Revise el tamaño medido de la salida antes de guardar un archivo separado. La codificación JPEG y de vídeo es con pérdida. Las páginas del PDF se convierten en imágenes, por lo que no se conservan texto, enlaces, formularios, firmas, metadatos ni estructura de accesibilidad. La vista previa ayuda a inspeccionar, pero no demuestra fidelidad visual.
 
-  Los archivos originales nunca se sobrescriben. Las vistas previas temporales de vídeo se eliminan al cerrar normalmente; la limpieza de vistas interrumpidas se prueba con fixtures sintéticos, no con cierre forzado. Sin red, cuenta ni servicio en la nube.
+  Los archivos originales nunca se sobrescriben. Las vistas previas temporales de vídeo se eliminan al cerrar normalmente; la limpieza de vistas interrumpidas se prueba con fixtures sintéticos, no con cierre forzado. Sin cuenta ni servicio en la nube. Envía estadísticas de uso anónimas (aperturas de la app, duración de la sesión) a nuestro propio servidor. No vinculadas a usted ni usadas para rastrearle. Puede desactivarlo en Ajustes.
 
 - **What's New** (399/4000):
 
@@ -129,7 +129,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Vérifiez la taille mesurée de la sortie avant d’enregistrer un fichier séparé. L’encodage JPEG et vidéo est avec perte. Les pages PDF deviennent des images : texte, liens, formulaires, signatures, métadonnées et structure d’accessibilité ne sont pas conservés. Un aperçu aide à inspecter sans prouver la fidélité visuelle.
 
-  Les fichiers source ne sont jamais écrasés. Les aperçus vidéo temporaires sont supprimés à la fermeture normale ; le nettoyage des aperçus interrompus est testé avec des fixtures synthétiques, pas avec un arrêt forcé. Aucun réseau, compte ou service cloud.
+  Les fichiers source ne sont jamais écrasés. Les aperçus vidéo temporaires sont supprimés à la fermeture normale ; le nettoyage des aperçus interrompus est testé avec des fixtures synthétiques, pas avec un arrêt forcé. Aucun compte ni service cloud. Envoie des statistiques d’utilisation anonymes (ouvertures de l’app, durée des sessions) à notre propre serveur. Non associées à vous, non utilisées pour le suivi. Désactivable dans les Réglages.
 
 - **What's New** (389/4000):
 
@@ -150,7 +150,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Controlla la dimensione misurata dell’output prima di salvare un file separato. La codifica JPEG e video è con perdita. Le pagine PDF diventano immagini, quindi testo, link, moduli, firme, metadati e struttura di accessibilità non vengono conservati. L’anteprima aiuta a ispezionare ma non prova la fedeltà visiva.
 
-  I file originali non vengono mai sovrascritti. Le anteprime video temporanee vengono rimosse alla chiusura normale; la pulizia delle anteprime interrotte è testata con fixture sintetiche, non con chiusura forzata. Nessuna rete, account o servizio cloud.
+  I file originali non vengono mai sovrascritti. Le anteprime video temporanee vengono rimosse alla chiusura normale; la pulizia delle anteprime interrotte è testata con fixture sintetiche, non con chiusura forzata. Nessun account né servizio cloud. Invia statistiche di utilizzo anonime (aperture dell’app, durata delle sessioni) al nostro server. Non collegate a te, non usate per il tracciamento. Puoi disattivarle nelle Impostazioni.
 
 - **What's New** (360/4000):
 
@@ -171,7 +171,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   別ファイルとして保存する前に、出力の計測サイズを確認してください。JPEG と動画のエンコードは非可逆です。PDF のページは画像になるため、テキスト、リンク、フォーム、署名、メタデータ、アクセシビリティ構造は保持されません。プレビューは確認に役立ちますが、視覚的な忠実さを証明しません。
 
-  元のファイルは上書きされません。一時的な動画プレビューは通常終了時に削除されます。中断されたプレビューのクリーンアップは合成フィクスチャでテストされ、強制終了動作は未確認です。ネットワーク、アカウント、クラウドサービスはありません。
+  元のファイルは上書きされません。一時的な動画プレビューは通常終了時に削除されます。中断されたプレビューのクリーンアップは合成フィクスチャでテストされ、強制終了動作は未確認です。アカウントやクラウドサービスはありません。匿名の使用状況統計（アプリの起動、セッションの長さ）を当社のサーバへ送信します。あなた個人とは結び付けられず、トラッキングには使用されません。設定でオフにできます。
 
 - **What's New** (178/4000):
 
@@ -192,7 +192,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   별도 파일로 저장하기 전에 출력의 측정 크기를 확인하세요. JPEG 및 동영상 인코딩은 손실입니다. PDF 페이지는 이미지가 되므로 텍스트, 링크, 양식, 서명, 메타데이터 및 접근성 구조는 보존되지 않습니다. 미리보기는 확인에 도움이 되지만 시각적 충실도를 증명하지 않습니다.
 
-  원본 파일은 덮어쓰지 않습니다. 임시 동영상 미리보기는 정상 종료 시 제거됩니다. 중단된 미리보기 정리는 합성 픽스처로 테스트되었으며 강제 종료 동작은 검증되지 않았습니다. 네트워크, 계정 또는 클라우드 서비스가 없습니다.
+  원본 파일은 덮어쓰지 않습니다. 임시 동영상 미리보기는 정상 종료 시 제거됩니다. 중단된 미리보기 정리는 합성 픽스처로 테스트되었으며 강제 종료 동작은 검증되지 않았습니다. 계정이나 클라우드 서비스가 없습니다. 익명 사용 통계(앱 실행, 세션 길이)를 자체 서버로 보냅니다. 사용자와 연결되지 않으며 추적에 사용되지 않습니다. 설정에서 끌 수 있습니다.
 
 - **What's New** (199/4000):
 
@@ -213,7 +213,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Revise o tamanho medido da saída antes de salvar um arquivo separado. A codificação JPEG e de vídeo é com perdas. As páginas do PDF viram imagens, portanto texto, links, formulários, assinaturas, metadados e estrutura de acessibilidade não são preservados. A pré-visualização ajuda a inspecionar, mas não prova fidelidade visual.
 
-  Os arquivos originais nunca são sobrescritos. Pré-visualizações temporárias de vídeo são removidas ao fechar normalmente; a limpeza de pré-visualizações interrompidas é testada com fixtures sintéticas, não com encerramento forçado. Sem rede, conta ou serviço em nuvem.
+  Os arquivos originais nunca são sobrescritos. Pré-visualizações temporárias de vídeo são removidas ao fechar normalmente; a limpeza de pré-visualizações interrompidas é testada com fixtures sintéticas, não com encerramento forçado. Sem conta ou serviço em nuvem. Envia estatísticas de uso anônimas (aberturas do app, duração das sessões) para o nosso próprio servidor. Não vinculadas a você, não usadas para rastreamento. Desative em Ajustes.
 
 - **What's New** (408/4000):
 
@@ -234,7 +234,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Xem kích thước đo được của đầu ra trước khi lưu tệp riêng. Mã hóa JPEG và video có tổn hao. Các trang PDF trở thành ảnh nên văn bản, liên kết, biểu mẫu, chữ ký, siêu dữ liệu và cấu trúc trợ năng không được giữ lại. Bản xem trước giúp kiểm tra nhưng không chứng minh độ trung thực thị giác.
 
-  Tệp gốc không bao giờ bị ghi đè. Bản xem trước video tạm được xóa khi đóng bình thường; dọn bản xem trước bị gián đoạn được thử với dữ liệu tổng hợp, không phải buộc thoát. Không có mạng, tài khoản hay dịch vụ đám mây.
+  Tệp gốc không bao giờ bị ghi đè. Bản xem trước video tạm được xóa khi đóng bình thường; dọn bản xem trước bị gián đoạn được thử với dữ liệu tổng hợp, không phải buộc thoát. Không có tài khoản hay dịch vụ đám mây. Gửi thống kê sử dụng ẩn danh (số lần mở ứng dụng, thời lượng phiên) đến máy chủ của chúng tôi. Không liên kết với bạn, không dùng để theo dõi. Có thể tắt trong Cài đặt.
 
 - **What's New** (349/4000):
 
@@ -255,7 +255,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   存储单独文件前，请检查输出的测得大小。JPEG 和视频编码是有损的。PDF 页面会变成图像，因此不保留文本、链接、表单、签名、元数据和无障碍结构。预览有助于检查，但不能证明视觉保真度。
 
-  源文件绝不会被覆盖。临时视频预览会在正常关闭时删除；中断预览清理使用合成夹具测试，未验证强制退出行为。没有网络、账户或云服务。
+  源文件绝不会被覆盖。临时视频预览会在正常关闭时删除；中断预览清理使用合成夹具测试，未验证强制退出行为。没有账户或云服务。向我们自己的服务器发送匿名使用统计（应用打开次数、会话时长）。不与你关联，不用于跟踪。可在设置中关闭。
 
 - **What's New** (142/4000):
 

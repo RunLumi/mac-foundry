@@ -44,13 +44,13 @@
     },
     {
       "claim": "Files are read, never changed or uploaded",
-      "test": "FixtureTests.testOriginalsAreNeverModified; no network code (static); signed-build egress test not done"
+      "test": "FixtureTests.testOriginalsAreNeverModified; no network code in the app sources (static); TelemetryKit sends only anonymous lifecycle events, no file data; signed-build egress test not done"
     }
   ],
   "offline": {
     "core_task": "Reading XLIFF, checking and exporting reports run entirely on the Mac",
-    "exceptions": "none",
-    "test": "No network APIs in the source; signed-build network-egress check not yet run"
+    "exceptions": "Anonymous usage statistics (TelemetryKit, lifecycle events only) are sent when online; on by default, off in Settings; queued locally and never needed for the core task",
+    "test": "No network APIs in the app sources; TelemetryKit is the only network client; signed-build network-egress check not yet run"
   },
   "web": {
     "canonical_url": "",

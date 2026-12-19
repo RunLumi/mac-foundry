@@ -48,7 +48,7 @@
   • Dateinamen aus Ihren Spalten; vorhandene Dateien werden nie überschrieben
   • Fortschritt, jederzeit abbrechen, und ein CSV-Protokoll
 
-  Kein Konto, kein Upload, kein Netzwerkzugriff.
+  Kein Konto, kein Upload. Sendet anonyme Nutzungsstatistiken (App-Starts, Sitzungsdauer) an unseren eigenen Server. Nicht mit Ihnen verknüpft, nicht zum Tracking verwendet. In den Einstellungen abschaltbar.
 
   Form Merge unterstützt Standard-AcroForm-PDFs. XFA-Formulare (dynamisch), Formularskripte, berechnete Felder, Signaturen und E-Mail-Versand werden nicht unterstützt. Exportieren Sie Numbers- oder Excel-Tabellen zuerst als CSV.
 - **What's New:** PDF oder CSV auf das Fenster ziehen. Mit ⌥⌘] und ⌥⌘[ zu Zeilen mit Problemen springen. Bereiche mit ⌘1–⌘4 öffnen. Vor dem Zusammenführen prüft Form Merge, ob sich Vorlage oder Tabelle geändert haben; Ablage ▸ Eingaben neu laden (⌘R). Besser lesbare Zeilenmarke im dunklen Modus, mit VoiceOver. Jetzt auf Deutsch. Zeilen-Tray nach Wert oder Zeilennummer durchsuchen und nach Alle, Probleme oder Ausgeschlossene filtern. Der Tray folgt der Vorschau beim Blättern und markiert die aktuelle Zeile mit einem Symbol, nicht nur mit Farbe. Zusammenführen ▸ Zeilenwerte kopieren (⇧⌘C) kopiert die Zeile mit ihren Problemen als Klartext. Spalte einfügen: Spalte oder Zeilennummer ins Dateinamenmuster. Jetzt auch auf Traditionell-Chinesisch, Niederländisch, Polnisch, Türkisch, Schwedisch und Indonesisch.
@@ -68,7 +68,7 @@
   • Noms de fichiers tirés de vos colonnes ; un fichier existant n’est jamais remplacé
   • Progression, annulation à tout moment et journal CSV
 
-  Aucun compte, aucun envoi, aucun accès réseau.
+  Aucun compte, aucun envoi. Envoie des statistiques d’utilisation anonymes (ouvertures de l’app, durée des sessions) à notre propre serveur. Non associées à vous, non utilisées pour le suivi. Désactivable dans les Réglages.
 
   Form Merge fonctionne avec les PDF AcroForm standard. Il ne prend pas en charge les formulaires XFA (dynamiques), n’exécute pas les scripts, ne recalcule pas les champs calculés, n’applique pas de signature et n’envoie pas d’e-mail. Exportez d’abord vos feuilles Numbers ou Excel en CSV.
 - **What's New:** Glissez un PDF ou un CSV sur la fenêtre. Passez d’une ligne à problème à l’autre avec ⌥⌘] et ⌥⌘[. Ouvrez les panneaux avec ⌘1–⌘4. Avant de fusionner, Form Merge vérifie que le modèle et le tableur n’ont pas changé ; Fichier ▸ Recharger les entrées (⌘R). Étiquette de ligne plus lisible en mode sombre, lue par VoiceOver. Désormais en français. Filtrez le tiroir des lignes par valeur ou numéro de ligne, en affichant toutes les lignes, celles à problème ou les lignes exclues. Le tiroir suit l’aperçu quand vous parcourez les lignes et marque la ligne active d’un symbole, pas seulement d’une couleur. Fusionner ▸ Copier les valeurs de la ligne (⇧⌘C) copie la ligne et ses problèmes en texte brut. Insérer une colonne ajoute une colonne ou le numéro de ligne au modèle de nom de fichier. Désormais aussi en chinois traditionnel, néerlandais, polonais, turc, suédois et indonésien.
@@ -88,7 +88,7 @@
   • Nombres de archivo a partir de tus columnas; nunca se sobrescribe un archivo existente
   • Progreso, cancelación en cualquier momento y un registro CSV
 
-  Sin cuenta, sin subidas, sin acceso a la red.
+  Sin cuenta, sin subidas. Envía estadísticas de uso anónimas (aperturas de la app, duración de la sesión) a nuestro propio servidor. No vinculadas a ti ni usadas para rastrearte. Puedes desactivarlo en Ajustes.
 
   Form Merge funciona con PDF AcroForm estándar. No admite formularios XFA (dinámicos), no ejecuta scripts, no recalcula campos calculados, no aplica firmas ni envía correo. Exporta primero tus hojas de Numbers o Excel como CSV.
 - **What's New:** Arrastra un PDF o un CSV a la ventana. Salta entre filas con problemas con ⌥⌘] y ⌥⌘[. Abre los paneles con ⌘1–⌘4. Antes de combinar, Form Merge comprueba que la plantilla y la hoja no hayan cambiado; Archivo ▸ Volver a cargar entradas (⌘R). Etiqueta de fila más legible en modo oscuro y leída por VoiceOver. Ahora en español. Busca y filtra la bandeja de filas por cualquier valor o número de fila, y muestra todas, las que tienen problemas o las excluidas. La bandeja sigue la vista previa al avanzar por las filas y marca la fila actual con un símbolo, no solo con color. Combinar ▸ Copiar valores de la fila (⇧⌘C) copia la fila con sus problemas como texto sin formato. Insertar columna añade una columna o el número de fila al patrón del nombre de archivo. Ahora también en chino tradicional, neerlandés, polaco, turco, sueco e indonesio.
@@ -108,7 +108,7 @@
   • Nomi dei file dalle tue colonne; un file esistente non viene mai sovrascritto
   • Avanzamento, annullamento in qualsiasi momento e registro CSV
 
-  Nessun account, nessun caricamento, nessun accesso alla rete.
+  Nessun account, nessun caricamento. Invia statistiche di utilizzo anonime (aperture dell’app, durata delle sessioni) al nostro server. Non collegate a te, non usate per il tracciamento. Puoi disattivarle nelle Impostazioni.
 
   Form Merge funziona con i PDF AcroForm standard. Non supporta i moduli XFA (dinamici), non esegue script, non ricalcola i campi calcolati, non applica firme e non invia e-mail. Esporta prima i fogli di Numbers o Excel in CSV.
 - **What's New:** Trascina un PDF o un CSV sulla finestra. Passa tra le righe con problemi con ⌥⌘] e ⌥⌘[. Apri i pannelli con ⌘1–⌘4. Prima di unire, Form Merge controlla che modello e foglio non siano cambiati; File ▸ Ricarica input (⌘R). Etichetta di riga più leggibile in modalità scura e letta da VoiceOver. Ora in italiano. Cerca e filtra il pannello Righe per qualsiasi valore o numero di riga, mostrando tutte le righe, quelle con problemi o quelle escluse. Il pannello segue l’anteprima mentre scorri le righe e contrassegna la riga corrente con un simbolo, non solo con il colore. Unisci ▸ Copia valori riga (⇧⌘C) copia la riga con i suoi problemi come testo semplice. Inserisci colonna aggiunge una colonna o il numero di riga al modello del nome file. Ora anche in cinese tradizionale, olandese, polacco, turco, svedese e indonesiano.
@@ -128,7 +128,7 @@
   • 列からファイル名を作成。既存のファイルは上書きしません
   • 進行状況の表示、いつでもキャンセル、CSVログ
 
-  アカウント不要、アップロードなし、ネットワークアクセスなし。
+  アカウント不要、アップロードなし。匿名の使用状況統計（アプリの起動、セッションの長さ）を当社のサーバへ送信します。あなた個人とは結び付けられず、トラッキングには使用されません。設定でオフにできます。
 
   Form Merge は標準的な AcroForm PDF に対応しています。XFA（ダイナミック）フォーム、フォームのスクリプト、計算フィールドの再計算、署名、メール送信には対応していません。Numbers や Excel の表は先に CSV で書き出してください。
 - **What's New:** PDFやCSVをウインドウにドロップして開けるようになりました。⌥⌘] と ⌥⌘[ で問題のある行に移動できます。⌘1〜⌘4 でトレイを表示。結合の前に、テンプレートと表が開いた後に変更されていないかを確認します（ファイル ▸ 入力を再読み込み ⌘R）。ダークモードで行ラベルが読みやすくなり、VoiceOver で読み上げられます。日本語に対応しました。行トレイは値や行番号で検索でき、すべて・問題あり・除外済みの行で絞り込めます。行トレイは行を移動するとプレビューに追従し、現在の行を色だけでなく記号でも示します。結合 ▸ 行の値をコピー（⇧⌘C）は、問題を含む行をプレーンテキストでコピーします。列を挿入で、列または行番号をファイル名のパターンに追加できます。繁体字中国語、オランダ語、ポーランド語、トルコ語、スウェーデン語、インドネシア語にも対応しました。
@@ -148,7 +148,7 @@
   • 열 값으로 파일 이름 만들기; 기존 파일은 절대 덮어쓰지 않습니다
   • 진행 상황, 언제든 취소, CSV 기록
 
-  계정, 업로드, 네트워크 접근이 없습니다.
+  계정이나 업로드가 없습니다. 익명 사용 통계(앱 실행, 세션 길이)를 자체 서버로 보냅니다. 사용자와 연결되지 않으며 추적에 사용되지 않습니다. 설정에서 끌 수 있습니다.
 
   Form Merge는 표준 AcroForm PDF에서 작동합니다. XFA(동적) 양식, 양식 스크립트, 계산 필드 재계산, 서명 적용, 이메일 발송은 지원하지 않습니다. Numbers나 Excel 시트는 먼저 CSV로 내보내세요.
 - **What's New:** PDF나 CSV를 윈도우에 끌어다 놓아 열 수 있습니다. ⌥⌘] 및 ⌥⌘[로 문제가 있는 행으로 이동합니다. ⌘1–⌘4로 트레이를 엽니다. 병합하기 전에 템플릿과 스프레드시트가 바뀌지 않았는지 확인합니다(파일 ▸ 입력 다시 읽기 ⌘R). 다크 모드에서 행 라벨이 더 잘 보이고 VoiceOver가 읽어 줍니다. 이제 한국어를 지원합니다. 행 트레이에서 값이나 행 번호로 검색하고, 전체·문제 있는 행·제외된 행으로 필터링할 수 있습니다. 행 트레이는 행을 넘기면 미리 보기를 따라가며, 현재 행을 색뿐 아니라 기호로도 표시합니다. 병합 ▸ 행 값 복사(⇧⌘C)는 문제와 함께 행을 일반 텍스트로 복사합니다. 열 삽입으로 열 또는 행 번호를 파일 이름 패턴에 추가합니다. 번체 중국어, 네덜란드어, 폴란드어, 터키어, 스웨덴어, 인도네시아어도 지원합니다.
@@ -168,7 +168,7 @@
   • Nomes de arquivo a partir das suas colunas; um arquivo existente nunca é substituído
   • Progresso, cancelamento a qualquer momento e um registro em CSV
 
-  Sem conta, sem envio de arquivos, sem acesso à rede.
+  Sem conta, sem envio de arquivos. Envia estatísticas de uso anônimas (aberturas do app, duração das sessões) para o nosso próprio servidor. Não vinculadas a você, não usadas para rastreamento. Desative em Ajustes.
 
   O Form Merge funciona com PDFs AcroForm padrão. Não oferece suporte a formulários XFA (dinâmicos), não executa scripts, não recalcula campos calculados, não aplica assinaturas e não envia e-mails. Exporte antes suas planilhas do Numbers ou do Excel como CSV.
 - **What's New:** Arraste um PDF ou um CSV para a janela. Vá para as linhas com problemas com ⌥⌘] e ⌥⌘[. Abra os painéis com ⌘1–⌘4. Antes de mesclar, o Form Merge verifica se o modelo e a planilha mudaram; Arquivo ▸ Recarregar entradas (⌘R). Rótulo da linha mais legível no modo escuro e lido pelo VoiceOver. Agora em português. Pesquise a bandeja de Linhas por qualquer valor ou número de linha e filtre por Todas, Problemas ou Excluídas. A bandeja acompanha a pré-visualização ao avançar entre linhas e marca a linha atual com um símbolo, não apenas com cor. Mesclar ▸ Copiar valores da linha (⇧⌘C) copia a linha, com seus problemas, como texto simples. Inserir coluna adiciona uma coluna ou o número da linha ao padrão do nome de arquivo. Agora também em chinês tradicional, holandês, polonês, turco, sueco e indonésio.
@@ -188,7 +188,7 @@
   • Tên tệp lấy từ các cột của bạn; không bao giờ ghi đè tệp đã có
   • Hiển thị tiến độ, hủy bất cứ lúc nào và nhật ký CSV
 
-  Không tài khoản, không tải lên, không truy cập mạng.
+  Không tài khoản, không tải lên. Gửi thống kê sử dụng ẩn danh (số lần mở ứng dụng, thời lượng phiên) đến máy chủ của chúng tôi. Không liên kết với bạn, không dùng để theo dõi. Có thể tắt trong Cài đặt.
 
   Form Merge hoạt động với PDF AcroForm tiêu chuẩn. Ứng dụng không hỗ trợ biểu mẫu XFA (động), không chạy script, không tính lại trường tính toán, không áp dụng chữ ký và không gửi email. Hãy xuất bảng Numbers hoặc Excel sang CSV trước.
 - **What's New:** Kéo một PDF hoặc CSV vào cửa sổ để mở. Chuyển giữa các dòng có vấn đề bằng ⌥⌘] và ⌥⌘[. Mở các khay bằng ⌘1–⌘4. Trước khi trộn, Form Merge kiểm tra mẫu và bảng tính có thay đổi kể từ khi mở không; Tệp ▸ Tải lại đầu vào (⌘R). Nhãn dòng dễ đọc hơn ở Chế độ tối và được VoiceOver đọc. Nay có tiếng Việt. Tìm và lọc khay Hàng theo mọi giá trị hoặc số hàng, rồi chọn xem Tất cả, Có vấn đề hoặc Đã loại trừ. Khay Hàng theo dõi bản xem trước khi bạn chuyển hàng và đánh dấu hàng hiện tại bằng biểu tượng, không chỉ bằng màu. Trộn ▸ Sao chép giá trị hàng (⇧⌘C) sao chép hàng cùng các vấn đề dưới dạng văn bản thuần. Chèn cột thêm cột hoặc số hàng vào mẫu tên tệp. Nay còn có tiếng Trung phồn thể, Hà Lan, Ba Lan, Thổ Nhĩ Kỳ, Thụy Điển và Indonesia.
@@ -208,7 +208,7 @@
   • 用你的列生成文件名；绝不覆盖已有文件
   • 显示进度，随时取消，并导出 CSV 日志
 
-  无需账户，不上传，不访问网络。
+  无需账户，不上传。向我们自己的服务器发送匿名使用统计（应用打开次数、会话时长）。不与你关联，不用于跟踪。可在设置中关闭。
 
   Form Merge 支持标准 AcroForm PDF。不支持 XFA（动态）表单，不运行表单脚本，不重新计算计算字段，不应用签名，也不发送邮件。请先将 Numbers 或 Excel 表格导出为 CSV。
 - **What's New:** 可将 PDF 或 CSV 拖到窗口中打开。用 ⌥⌘] 和 ⌥⌘[ 在有问题的行之间跳转。用 ⌘1–⌘4 打开各个托盘。合并前，Form Merge 会检查模板和表格在打开后是否有改动（文件 ▸ 重新读取输入 ⌘R）。深色模式下行标签更易读，并由 VoiceOver 朗读。现已支持简体中文。可在“行”托盘中按任意值或行号搜索，并筛选显示全部、有问题或已排除的行。逐行浏览时，托盘会跟随预览，并用符号（而不仅是颜色）标出当前行。合并 ▸ 复制行值（⇧⌘C）以纯文本复制预览中的行及其问题。插入列可将某一列或行号加入文件名模板。现已支持繁体中文、荷兰语、波兰语、土耳其语、瑞典语和印度尼西亚语。
@@ -228,7 +228,7 @@
   • 用你的欄位產生檔名，例如「{姓氏} 報名」；既有檔案絕不覆寫
   • 顯示進度、隨時取消，並匯出 CSV 紀錄
 
-  無需帳號，不上傳，不存取網路。
+  無需帳號，不上傳。向我們自己的伺服器傳送匿名使用統計（App 開啟次數、工作階段長度）。不會與你連結，也不用於追蹤。可在設定中關閉。
 
   Form Merge 適用於標準 AcroForm PDF。不支援 XFA（動態）表單、不執行表單腳本、不重新計算計算欄位、不套用簽名，也不寄送電子郵件。請先將 Numbers 或 Excel 試算表匯出為 CSV。
 - **What's New:** 介面已支援德文、西班牙文、法文、義大利文、日文、韓文、葡萄牙文（巴西）、越南文與簡體中文，本次新增繁體中文、荷蘭文、波蘭文、土耳其文、瑞典文與印尼文。將 PDF 或 CSV 拖到視窗即可開啟。用 ⌥⌘] 與 ⌥⌘[ 跳到有問題的列。⌘1–⌘4 顯示對應、列、檢查與結果托盤；⌥⌘I 顯示或隱藏托盤。合併前，Form Merge 會檢查範本與試算表自開啟後是否有變動；檔案 ▸ 重新載入輸入（⌘R）可重新讀取。深色模式下列標籤更易讀，並由 VoiceOver 朗讀。可依任意值或列號搜尋列托盤，並篩選全部、有問題或已排除的列；托盤會隨預覽逐列跟進，並以符號標出目前列。合併 ▸ 複製列值（⇧⌘C）以純文字複製預覽中的列及其問題。插入欄位可將欄位或列號加入檔名範本。
@@ -248,7 +248,7 @@
   • Bestandsnamen uit je kolommen; bestaande bestanden worden nooit overschreven
   • Voortgang, op elk moment annuleren, en een CSV-logboek van wat is geschreven
 
-  Geen account, geen upload, geen netwerktoegang.
+  Geen account, geen upload. Stuurt anonieme gebruiksstatistieken (het openen van de app, sessieduur) naar onze eigen server. Niet aan jou gekoppeld, niet gebruikt om je te volgen. Uit te zetten in Instellingen.
 
   Form Merge werkt met standaard AcroForm-PDF's. XFA-formulieren (dynamisch), formulierscripts, herberekening van berekende velden, handtekeningen en het verzenden van e-mail worden niet ondersteund. Exporteer Numbers- of Excel-bladen eerst als CSV.
 - **What's New:** Sleep een PDF of CSV op het venster om het te openen. Spring met ⌥⌘] en ⌥⌘[ naar rijen met problemen. ⌘1–⌘4 opent de panelen Koppelen, Rijen, Controle en Resultaten; ⌥⌘I toont of verbergt ze. Vóór het samenvoegen controleert Form Merge of sjabloon en spreadsheet sinds het openen zijn gewijzigd; Archief ▸ Invoer opnieuw laden (⌘R) leest ze opnieuw in. Het rijlabel is beter leesbaar in de donkere modus en wordt door VoiceOver voorgelezen. Zoek in het paneel Rijen op een waarde of rijnummer en filter op Alle, Problemen of Uitgesloten. Het paneel volgt de voorvertoning als je door rijen bladert en markeert de huidige rij met een symbool, niet alleen met kleur. Bewerk ▸ Rijwaarden kopiëren (⇧⌘C) kopieert de rij met haar problemen als platte tekst. Kolom invoegen voegt een kolom of rijnummer toe aan het patroon voor bestandsnamen. De interface is nu ook beschikbaar in Traditioneel Chinees, Nederlands, Pools, Turks, Zweeds en Indonesisch, en eerder in het Duits, Spaans, Frans, Italiaans, Japans, Koreaans, Portugees (Brazilië), Vietnamees en Vereenvoudigd Chinees.
@@ -268,7 +268,7 @@
   • Nazwy plików z Twoich kolumn; istniejące pliki nigdy nie są nadpisywane
   • Postęp, anulowanie w dowolnym momencie i dziennik CSV zapisanych plików
 
-  Bez konta, bez przesyłania danych, bez dostępu do sieci.
+  Bez konta, bez przesyłania plików. Wysyła anonimowe statystyki użycia (uruchomienia aplikacji, długość sesji) na nasz własny serwer. Niepowiązane z Tobą, nieużywane do śledzenia. Można to wyłączyć w Ustawieniach.
 
   Form Merge obsługuje standardowe formularze AcroForm w formacie PDF. Nie obsługuje formularzy XFA (dynamicznych), nie uruchamia skryptów formularzy, nie przelicza pól obliczeniowych, nie nakłada podpisów i nie wysyła e-maili. Najpierw wyeksportuj arkusze Numbers lub Excel do CSV.
 - **What's New:** Przeciągnij PDF lub CSV na okno, aby je otworzyć. Przechodź do wierszy z problemami klawiszami ⌥⌘] i ⌥⌘[. ⌘1–⌘4 pokazuje panele Mapowanie, Wiersze, Kontrola i Wyniki; ⌥⌘I pokazuje lub ukrywa panele. Przed scaleniem Form Merge sprawdza, czy szablon i arkusz nie zmieniły się od otwarcia; Plik ▸ Wczytaj ponownie dane wejściowe (⌘R). Etykieta wiersza jest czytelniejsza w trybie ciemnym i czytana przez VoiceOver. W panelu Wiersze wyszukasz dowolną wartość lub numer wiersza i filtrujesz: Wszystkie, Problemy lub Wykluczone. Panel podąża za podglądem, gdy przechodzisz między wierszami, i oznacza bieżący wiersz symbolem, nie tylko kolorem. Edycja ▸ Kopiuj wartości wiersza (⇧⌘C) kopiuje wiersz z problemami jako zwykły tekst. Wstaw kolumnę dodaje kolumnę lub numer wiersza do wzorca nazwy pliku. Interfejs jest dostępny także po chińsku tradycyjnym, niderlandzku, polsku, turecku, szwedzku i indonezyjsku; wcześniej po niemiecku, hiszpańsku, francusku, włosku, japońsku, koreańsku, portugalsku (brazylijskim), wietnamsku i chińsku uproszczonym.
@@ -288,7 +288,7 @@
   • Dosya adları sütunlarınızdan oluşturulur; mevcut dosyaların üzerine asla yazılmaz
   • İlerleme, istediğiniz zaman iptal etme ve yazılan dosyaların CSV günlüğü
 
-  Hesap yok, yükleme yok, ağ erişimi yok.
+  Hesap yok, yükleme yok. Anonim kullanım istatistiklerini (uygulama açılışları, oturum süresi) kendi sunucumuza gönderir. Sizinle ilişkilendirilmez, izleme için kullanılmaz. Ayarlar’dan kapatabilirsiniz.
 
   Form Merge standart AcroForm PDF'lerle çalışır. XFA (dinamik) formları desteklemez; form betiklerini çalıştırmaz, hesaplanan alanları yeniden hesaplamaz, imza uygulamaz ve e-posta göndermez. Önce Numbers veya Excel tablolarını CSV olarak dışa aktarın.
 - **What's New:** PDF'yi veya CSV'yi pencereye sürükleyerek açın. ⌥⌘] ve ⌥⌘[ ile sorunlu satırlara geçin. ⌘1–⌘4 Eşleme, Satırlar, Kontrol ve Sonuçlar panellerini açar; ⌥⌘I panelleri gösterir veya gizler. Birleştirmeden önce Form Merge, şablon ve tablonun açıldıktan sonra değişip değişmediğini denetler; Dosya ▸ Girdileri Yeniden Yükle (⌘R) bunları yeniden okur. Satır etiketi karanlık modda daha okunaklı ve VoiceOver tarafından okunur. Satırlar panelinde herhangi bir değer veya satır numarasını arayıp Tümü, Sorunlar veya Hariç tutulanlar olarak filtreleyebilirsiniz. Panel, satırlar arasında gezinirken önizlemeyi izler ve geçerli satırı yalnızca renkle değil simgeyle de işaretler. Düzenle ▸ Satır Değerlerini Kopyala (⇧⌘C) satırı sorunlarıyla birlikte düz metin olarak kopyalar. Sütun Ekle, dosya adı desenine bir sütun veya satır numarası ekler. Arayüz artık Geleneksel Çince, Hollandaca, Lehçe, Türkçe, İsveççe ve Endonezyaca da kullanılabiliyor; daha önce Almanca, İspanyolca, Fransızca, İtalyanca, Japonca, Korece, Portekizce (Brezilya), Vietnamca ve Basitleştirilmiş Çince de vardı.
@@ -308,7 +308,7 @@
   • Filnamn från dina kolumner; befintliga filer skrivs aldrig över
   • Förlopp, avbryt när som helst och en CSV-logg över vad som skrevs
 
-  Inget konto, ingen uppladdning, ingen nätverksåtkomst.
+  Inget konto, ingen uppladdning. Skickar anonym användningsstatistik (appstarter, sessionslängd) till vår egen server. Inte kopplad till dig och används inte för spårning. Kan stängas av i Inställningar.
 
   Form Merge fungerar med vanliga AcroForm-PDF-filer. Det stöder inte XFA-formulär (dynamiska), kör inte formulärskript, räknar inte om beräknade fält, tillämpar inte signaturer och skickar inte e-post. Exportera Numbers- eller Excel-blad som CSV först.
 - **What's New:** Dra en PDF eller CSV till fönstret för att öppna den. Hoppa till rader med problem med ⌥⌘] och ⌥⌘[. ⌘1–⌘4 visar panelerna Mappning, Rader, Kontroll och Resultat; ⌥⌘I visar eller döljer dem. Före sammanslagning kontrollerar Form Merge att mallen och kalkylbladet inte har ändrats sedan du öppnade dem; Arkiv ▸ Läs in indata igen (⌘R). Radetiketten är lättare att läsa i mörkt läge och läses upp av VoiceOver. Sök i panelen Rader efter valfritt värde eller radnummer och filtrera på Alla, Problem eller Exkluderade. Panelen följer förhandsvisningen när du går mellan rader och markerar aktuell rad med en symbol, inte bara med färg. Redigera ▸ Kopiera radvärden (⇧⌘C) kopierar raden med dess problem som oformaterad text. Infoga kolumn lägger till en kolumn eller radnumret i mönstret för filnamn. Gränssnittet finns nu även på traditionell kinesiska, nederländska, polska, turkiska, svenska och indonesiska, och tidigare på tyska, spanska, franska, italienska, japanska, koreanska, portugisiska (Brasilien), vietnamesiska och förenklad kinesiska.
@@ -328,7 +328,7 @@
   • Nama file dari kolom Anda; file yang sudah ada tidak pernah ditimpa
   • Kemajuan, batalkan kapan saja, dan log CSV tentang apa yang ditulis
 
-  Tanpa akun, tanpa unggahan, tanpa akses jaringan.
+  Tanpa akun, tanpa unggahan. Mengirim statistik penggunaan anonim (pembukaan app, lama sesi) ke server kami sendiri. Tidak ditautkan ke Anda, tidak digunakan untuk pelacakan. Nonaktifkan di Pengaturan.
 
   Form Merge bekerja dengan PDF AcroForm standar. Aplikasi ini tidak mendukung formulir XFA (dinamis), tidak menjalankan skrip formulir, tidak menghitung ulang kolom terhitung, tidak menerapkan tanda tangan, dan tidak mengirim email. Ekspor lembar Numbers atau Excel ke CSV terlebih dahulu.
 - **What's New:** Seret PDF atau CSV ke jendela untuk membukanya. Lompat ke baris bermasalah dengan ⌥⌘] dan ⌥⌘[. ⌘1–⌘4 menampilkan panel Pemetaan, Baris, Periksa, dan Hasil; ⌥⌘I menampilkan atau menyembunyikan panel. Sebelum menggabungkan, Form Merge memeriksa apakah templat dan spreadsheet berubah sejak dibuka; File ▸ Muat Ulang Input (⌘R) membacanya kembali. Label baris lebih mudah dibaca dalam Mode Gelap dan dibacakan oleh VoiceOver. Di panel Baris, cari nilai atau nomor baris apa pun dan filter ke Semua, Bermasalah, atau Dikecualikan. Panel mengikuti pratinjau saat Anda berpindah baris dan menandai baris saat ini dengan simbol, tidak hanya warna. Edit ▸ Salin Nilai Baris (⇧⌘C) menyalin baris beserta masalahnya sebagai teks biasa. Sisipkan Kolom memilih kolom atau nomor baris untuk ditambahkan ke pola nama file. Antarmuka kini juga tersedia dalam Mandarin Tradisional, Belanda, Polandia, Turki, Swedia, dan Indonesia; sebelumnya tersedia dalam Jerman, Spanyol, Prancis, Italia, Jepang, Korea, Portugis (Brasil), Vietnam, dan Tionghoa Sederhana.

@@ -40,7 +40,7 @@ These rules do not block entire sites, general ads, network requests, or video p
 
 **Screenshots and previews:** Not captured. Use actual candidate-build screens after native QA; concept art is not a product screenshot.
 
-**Privacy labels and age rating:** Not completed against the exact candidate build.
+**Privacy labels and age rating:** Not completed against the exact candidate build. Privacy label answer since 2026-12-19 (TelemetryKit): Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID); not used to track. See [docs/TELEMETRY.md](../../docs/TELEMETRY.md).
 
 **App Review notes:** Not ready. Add verified, app-specific test steps and limitations before submission.
 

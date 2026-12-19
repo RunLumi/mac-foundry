@@ -22,13 +22,13 @@ Nothing here has been entered in App Store Connect. No app record, bundle ID reg
 | Primary / secondary category | Business / Productivity |
 | Price | Free download; in-app purchase "Parity Pro" $29.99 (owner chooses the price tier) |
 | Age rating | 4+ |
-| App Privacy | Data Not Collected |
+| App Privacy | Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Not used to track. Since 2026-12-19 (TelemetryKit); see [docs/TELEMETRY.md](../../docs/TELEMETRY.md). |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` (no encryption used) |
 | Support / privacy URLs | Portfolio defaults: https://cjs.vn/mac-app-support and https://cjs.vn/mac-app-privacy (owner to confirm) |
 | Copyright | 2026 Cloudjet Solutions Pte. Ltd. |
 
 ### Promotional text (≤170)
-Drop your bilingual files and see every wrong number, lost tag and untranslated segment before the client does. Checked on your Mac; nothing is uploaded.
+Drop your bilingual files and see every wrong number, lost tag and untranslated segment before the client does. Checked on your Mac; your files are never uploaded.
 
 ### Description
 Parity checks a translation before you deliver it.
@@ -49,7 +49,7 @@ Export a PDF QA report to send with the delivery, or the findings as CSV.
 
 Free: every check on any number of files, plus 3 PDF QA reports a month. Parity Pro ($29.99, one-time): unlimited reports.
 
-Your files stay on your Mac. Parity only reads them; it never changes them. No account, no upload, no network access.
+Your files stay on your Mac. Parity only reads them; it never changes them. No account, and your files are never uploaded. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
 Parity checks the form of a translation, not its meaning: it does not check grammar, spelling or style.
 
@@ -65,7 +65,7 @@ xliff,translation,translator,qa,quality,localization,sdlxliff,mqxliff,terminolog
 - Review screenshot: the purchase sheet, once implemented.
 
 ## App Privacy answers (per docs/execution/APP-PRIVACY-DRAFT.md)
-"No, we do not collect data from this app." No network code, analytics, crash reporting or accounts. Files are only read; reports are saved only where the user saves them. Privacy manifest (scaffold): tracking false, no collected data types, no tracking domains, no required-reason API categories — confirm that the file-size check (`URLResourceValues.fileSize`) needs no required-reason declaration, and confirm with a signed-binary network-egress check before publishing.
+"Yes, we collect data from this app" (since 2026-12-19, TelemetryKit; see [docs/TELEMETRY.md](../../docs/TELEMETRY.md)): Usage Data › Product Interaction and Identifiers › Device ID, both not linked to the user, not used for tracking, purpose Analytics. Label: Data Not Linked to You. The only network use is these anonymous lifecycle events (first open, session start and end, active day) sent to our own server; on by default, off in Settings. No third-party analytics, crash reporting or accounts. Files are only read; reports are saved only where the user saves them. Privacy manifest: tracking false; collected types Product Interaction and Device ID (not linked, not tracking, Analytics); no tracking domains; no required-reason API categories declared by the app — confirm that the file-size check (`URLResourceValues.fileSize`) needs no required-reason declaration, recheck with TelemetryKit linked, and confirm with a signed-binary network-egress check (only the telemetry host) before publishing.
 
 ## Review notes (pre-empting Guideline 2.1 "Information Needed")
 Five portfolio submissions (Legal Binder, Form Merge, Redline, Billable, Typecase, 2026-12-09) were returned under **Guideline 2.1 – Information Needed – New App Submission**: Apple asked for a launch-to-workflow screen recording on a physical Mac running the latest macOS plus details about purpose, setup, external services, regional differences and regulated material. Answer them up front in the Notes field, and avoid "preview" or "beta" wording in the UI and screenshots (guideline 2.2 risk noted for Private Scribe and Print Preflight):
@@ -73,7 +73,7 @@ Five portfolio submissions (Legal Binder, Form Merge, Redline, Billable, Typecas
 - **Purpose and audience:** quality checks for translators. Parity reads bilingual XLIFF files exported from translation tools and lists segments where numbers, tags, links, terminology or consistency differ between the source and the translation. For freelance translators and translation agencies.
 - **Setup / sign-in:** none. No account.
 - **How to test:** Help ▸ Open Sample Project opens a synthetic English–German brochure with a sample glossary. The verdict reads "4 errors to fix". Press ⌘] to select the first finding (segment 2, numbers 1,250 and 1.205 marked), then ⌘K to mark it "Not an error": the verdict changes to "3 errors to fix"; ⌘Z restores it. File ▸ Export QA Report… writes a PDF. We can attach the synthetic `Fixtures/` files.
-- **External services:** none. The app makes no network connections.
+- **External services:** only our own usage-statistics server (telemetry.runlumi.app): anonymous lifecycle events (first open, session start and end, active day), no document content. On by default; Settings (⌘,) turns it off. No other network connections.
 - **Regional differences:** none.
 - **Regulated or third-party material:** none. Only the synthetic sample is bundled; the app does not translate or judge meaning.
 - **In-app purchase:** Parity Pro removes the limit of 3 PDF reports per month; Restore Purchases in the app menu (once implemented).
@@ -84,7 +84,7 @@ Source captures (Debug self-snapshot hook, synthetic data, Retina, 1120×740 win
 - `findings-light.png` / `findings-dark.png`: the proof sheet with number, tag, link and untranslated findings. Caption: "Every wrong number and lost tag, marked in both languages".
 - `filtered-numbers-light.png`: Numbers filter across two files. Caption: "Filter by check across every file in the job".
 - `ready-light.png` / `ready-dark.png`: clean file, "Ready to deliver". Caption: "Know when it is ready to deliver".
-- `empty-light.png` / `empty-dark.png`: drop target. Caption: "Checked on your Mac. Nothing is uploaded."
+- `empty-light.png` / `empty-dark.png`: drop target. Caption: "Checked on your Mac. Your files are never uploaded."
 - `minimum-light.png` / `minimum-dark.png` (780×480), `error-alert-light.png`, `error-window-light.png`: layout and error evidence, not for the store.
 
 Captures are drawn by the app itself (layout evidence, not pixel-exact screen captures) and some show an inactive window (grey traffic lights). Store canvases (2880×1800) are not made yet: recapture with the window active and compose with `scripts/compose_screenshot.swift`.
@@ -95,7 +95,7 @@ Captures are drawn by the app itself (layout evidence, not pixel-exact screen ca
 - [ ] Trademark and name check for "Parity".
 - [ ] Register bundle ID `com.runlumi.parity` and create the macOS app record (name and SKU above).
 - [ ] Create the in-app purchase and set its price; accept any pending agreements yourself.
-- [ ] Confirm support and privacy URLs; complete App Privacy as "Data Not Collected".
+- [ ] Confirm support and privacy URLs; complete App Privacy as "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID)", not used to track.
 - [ ] Recapture screenshots on an active window; record the 2.1 review video on a physical Mac.
 - [ ] Archive and sign with your team: `python3 scripts/foundry.py archive Parity --team <TEAM>`, then export and upload per docs/APP-STORE-UPLOAD.md.
 - [ ] Fill the RELEASE-EVIDENCE.md hard gates on that exact build; human release approval.

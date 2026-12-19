@@ -40,7 +40,7 @@ Inputs are capped at 2 GiB and four hours. Multiple cuts and incompatible codecs
 
 **Screenshots and previews:** Not captured. Use actual candidate-build screens after native QA; concept art is not a product screenshot.
 
-**Privacy labels and age rating:** Not completed against the exact candidate build.
+**Privacy labels and age rating:** Not completed against the exact candidate build. Privacy label answer since 2026-12-19 (TelemetryKit): Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID); not used to track. See [docs/TELEMETRY.md](../../docs/TELEMETRY.md).
 
 **App Review notes:** Not ready. Add verified, app-specific test steps and limitations before submission.
 
@@ -65,7 +65,7 @@ Export uses passthrough. CutFast does not re-encode, and it writes a new MOV or 
 
 The original file is never overwritten. Inputs are capped at 2 GiB and four hours. Multiple cuts and incompatible codecs are not supported.
 
-CutFast works offline. It needs no account and collects no data.
+CutFast works offline. It needs no account, and your videos never leave your Mac. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
 **Keywords (88/100 bytes):** MOV,MP4,video cut,export,timecode,keyframe,passthrough,video range,start end,short video
 
@@ -94,7 +94,7 @@ Der Export nutzt Passthrough. CutFast kodiert nicht neu und schreibt ein neues M
 
 Das Original wird nie überschrieben. Eingaben sind auf 2 GiB und vier Stunden begrenzt. Mehrfachschnitte und inkompatible Codecs werden nicht unterstützt.
 
-CutFast funktioniert offline. Es braucht kein Konto und erfasst keine Daten. Einige Systemmeldungen, etwa „Abbrechen“ und Statuszeilen von Aufträgen, können weiterhin auf Englisch erscheinen.
+CutFast funktioniert offline. Es braucht kein Konto. Sendet anonyme Nutzungsstatistiken (App-Starts, Sitzungsdauer) an unseren eigenen Server. Nicht mit Ihnen verknüpft, nicht zum Tracking verwendet. In den Einstellungen abschaltbar. Einige Systemmeldungen, etwa „Abbrechen“ und Statuszeilen von Aufträgen, können weiterhin auf Englisch erscheinen.
 
 **Keywords (92/100 bytes):** MOV,MP4,Video-Schnitt,Export,Timecode,Keyframe,Passthrough,Videobereich,Start Ende,Kurzvideo
 
@@ -123,7 +123,7 @@ La exportación usa passthrough. CutFast no recodifica y escribe un MOV nuevo o 
 
 El original nunca se sobrescribe. Las entradas están limitadas a 2 GiB y cuatro horas. No se admiten varios cortes ni códecs incompatibles.
 
-CutFast funciona sin conexión. No necesita cuenta y no recopila datos. Algunos mensajes del sistema, como Cancelar y las líneas de estado de los trabajos, pueden seguir apareciendo en inglés.
+CutFast funciona sin conexión. No necesita cuenta. Envía estadísticas de uso anónimas (aperturas de la app, duración de la sesión) a nuestro propio servidor. No vinculadas a ti ni usadas para rastrearte. Puedes desactivarlo en Ajustes. Algunos mensajes del sistema, como Cancelar y las líneas de estado de los trabajos, pueden seguir apareciendo en inglés.
 
 **Keywords (89/100 bytes):** MOV,MP4,corte de vídeo,exportar,código de tiempo,fotograma clave,passthrough,inicio fin
 
@@ -152,7 +152,7 @@ L’export utilise le passthrough. CutFast ne réencode pas et écrit un MOV ou 
 
 L’original n’est jamais écrasé. Les entrées sont limitées à 2 Gio et quatre heures. Les coupes multiples et les codecs incompatibles ne sont pas pris en charge.
 
-CutFast fonctionne hors ligne. Aucun compte n’est requis et aucune donnée n’est collectée. Certains messages système, comme Annuler et les lignes d’état des tâches, peuvent encore apparaître en anglais.
+CutFast fonctionne hors ligne. Aucun compte n’est requis. Envoie des statistiques d’utilisation anonymes (ouvertures de l’app, durée des sessions) à notre propre serveur. Non associées à vous, non utilisées pour le suivi. Désactivable dans les Réglages. Certains messages système, comme Annuler et les lignes d’état des tâches, peuvent encore apparaître en anglais.
 
 **Keywords (91/100 bytes):** MOV,MP4,découpe vidéo,export,code temporel,image clé,passthrough,plage vidéo,début fin
 
@@ -181,7 +181,7 @@ L’esportazione usa il passthrough. CutFast non ricodifica e scrive un MOV o un
 
 L’originale non viene mai sovrascritto. Gli input sono limitati a 2 GiB e quattro ore. Tagli multipli e codec incompatibili non sono supportati.
 
-CutFast funziona offline. Non richiede un account e non raccoglie dati. Alcuni messaggi di sistema, come Annulla e le righe di stato delle operazioni, possono comparire ancora in inglese.
+CutFast funziona offline. Non richiede un account. Invia statistiche di utilizzo anonime (aperture dell’app, durata delle sessioni) al nostro server. Non collegate a te, non usate per il tracciamento. Puoi disattivarle nelle Impostazioni. Alcuni messaggi di sistema, come Annulla e le righe di stato delle operazioni, possono comparire ancora in inglese.
 
 **Keywords (96/100 bytes):** MOV,MP4,taglio video,esporta,timecode,fotogramma chiave,passthrough,intervallo video,inizio fine
 
@@ -210,7 +210,7 @@ CutFast は、動画から開始位置と終了位置を指定して切り出し
 
 元のファイルは上書きされません。入力は 2 GiB、4 時間までです。複数のカットや互換性のないコーデックには対応していません。
 
-CutFast はオフラインで動作します。アカウントは不要で、データは収集しません。 「キャンセル」やジョブの状態表示など、一部のシステムメッセージは英語のまま表示されることがあります。
+CutFast はオフラインで動作します。アカウントは不要です。匿名の使用状況統計（アプリの起動、セッションの長さ）を当社のサーバへ送信します。あなた個人とは結び付けられず、トラッキングには使用されません。設定でオフにできます。 「キャンセル」やジョブの状態表示など、一部のシステムメッセージは英語のまま表示されることがあります。
 
 **Keywords (87/100 bytes):** MOV,MP4,動画切り出し,書き出し,タイムコード,パススルー,開始終了
 
@@ -239,7 +239,7 @@ CutFast는 동영상의 시작과 끝 시간을 지정해 잘라낸 뒤 결과�
 
 원본 파일은 덮어쓰지 않습니다. 입력은 2GiB, 4시간까지 지원합니다. 여러 구간 자르기와 호환되지 않는 코덱은 지원하지 않습니다.
 
-CutFast는 오프라인에서 작동합니다. 계정이 필요 없고 어떤 데이터도 수집하지 않습니다. '취소'나 작업 상태 줄 같은 일부 시스템 메시지는 여전히 영어로 표시될 수 있습니다.
+CutFast는 오프라인에서 작동합니다. 계정이 필요 없습니다. 익명 사용 통계(앱 실행, 세션 길이)를 자체 서버로 보냅니다. 사용자와 연결되지 않으며 추적에 사용되지 않습니다. 설정에서 끌 수 있습니다. '취소'나 작업 상태 줄 같은 일부 시스템 메시지는 여전히 영어로 표시될 수 있습니다.
 
 **Keywords (97/100 bytes):** MOV,MP4,동영상 자르기,내보내기,타임코드,키프레임,패스스루,구간,시작 끝
 
@@ -268,7 +268,7 @@ A exportação usa passthrough. O CutFast não recodifica e grava um MOV novo ou
 
 O original nunca é sobrescrito. As entradas são limitadas a 2 GiB e quatro horas. Vários cortes e codecs incompatíveis não são aceitos.
 
-O CutFast funciona offline. Não exige conta e não coleta dados. Algumas mensagens do sistema, como Cancelar e as linhas de status de tarefas, ainda podem aparecer em inglês.
+O CutFast funciona offline. Não exige conta. Envia estatísticas de uso anônimas (aberturas do app, duração das sessões) para o nosso próprio servidor. Não vinculadas a você, não usadas para rastreamento. Desative em Ajustes. Algumas mensagens do sistema, como Cancelar e as linhas de status de tarefas, ainda podem aparecer em inglês.
 
 **Keywords (86/100 bytes):** MOV,MP4,corte de vídeo,exportar,código de tempo,quadro-chave,passthrough,início fim
 
@@ -297,7 +297,7 @@ Xuất dùng chế độ passthrough. CutFast không mã hóa lại và ghi ra t
 
 Bản gốc không bao giờ bị ghi đè. Đầu vào tối đa 2 GiB và bốn giờ. Không hỗ trợ nhiều lần cắt và codec không tương thích.
 
-CutFast hoạt động ngoại tuyến. Không cần tài khoản và không thu thập dữ liệu. Một số thông báo hệ thống, chẳng hạn Hủy và dòng trạng thái tác vụ, vẫn có thể hiển thị bằng tiếng Anh.
+CutFast hoạt động ngoại tuyến. Không cần tài khoản. Gửi thống kê sử dụng ẩn danh (số lần mở ứng dụng, thời lượng phiên) đến máy chủ của chúng tôi. Không liên kết với bạn, không dùng để theo dõi. Có thể tắt trong Cài đặt. Một số thông báo hệ thống, chẳng hạn Hủy và dòng trạng thái tác vụ, vẫn có thể hiển thị bằng tiếng Anh.
 
 **Keywords (91/100 bytes):** MOV,MP4,cắt video,xuất,mã thời gian,khung khóa,passthrough,bắt đầu kết thúc
 
@@ -326,7 +326,7 @@ CutFast 从视频中截取一个开始时间和结束时间，并把结果保存
 
 原始文件不会被覆盖。输入文件最大 2 GiB、四小时。不支持多段剪切和不兼容的编解码器。
 
-CutFast 可离线使用，无需账户，不收集任何数据。 部分系统消息（例如“取消”和任务状态行）可能仍以英文显示。
+CutFast 可离线使用，无需账户。向我们自己的服务器发送匿名使用统计（应用打开次数、会话时长）。不与你关联，不用于跟踪。可在设置中关闭。 部分系统消息（例如“取消”和任务状态行）可能仍以英文显示。
 
 **Keywords (90/100 bytes):** MOV,MP4,视频剪切,导出,时间码,关键帧,直通,视频范围,开始结束,短视频
 
@@ -355,7 +355,7 @@ CutFast 從影片中截取一個開始時間和結束時間，並把結果儲存
 
 原始檔案不會被覆寫。輸入檔案最大 2 GiB、四小時。不支援多段剪切與不相容的編解碼器。
 
-CutFast 可離線使用，不需要帳號，也不收集任何資料。部分系統訊息（例如「取消」和工作狀態列）可能仍以英文顯示。
+CutFast 可離線使用，不需要帳號。向我們自己的伺服器傳送匿名使用統計（App 開啟次數、工作階段長度）。不會與你連結，也不用於追蹤。可在設定中關閉。部分系統訊息（例如「取消」和工作狀態列）可能仍以英文顯示。
 
 **Keywords (93/100 bytes):** MOV,MP4,影片剪輯,匯出,時間碼,關鍵影格,直通,影片範圍,開始結束,短影片
 
@@ -384,7 +384,7 @@ Export gebruikt passthrough. CutFast codeert niet opnieuw en schrijft een nieuwe
 
 Het origineel wordt nooit overschreven. Invoerbestanden zijn beperkt tot 2 GiB en vier uur. Meerdere knippen en incompatibele codecs worden niet ondersteund.
 
-CutFast werkt offline. Er is geen account nodig en er worden geen gegevens verzameld. Sommige systeemberichten, zoals Annuleren en taakstatusregels, kunnen nog in het Engels verschijnen.
+CutFast werkt offline. Er is geen account nodig. Stuurt anonieme gebruiksstatistieken (het openen van de app, sessieduur) naar onze eigen server. Niet aan jou gekoppeld, niet gebruikt om je te volgen. Uit te zetten in Instellingen. Sommige systeemberichten, zoals Annuleren en taakstatusregels, kunnen nog in het Engels verschijnen.
 
 **Keywords (97/100 bytes):** MOV,MP4,video knippen,exporteren,timecode,keyframe,passthrough,videobereik,begin eind,korte video
 
@@ -413,7 +413,7 @@ Eksport używa passthrough. CutFast nie koduje ponownie i zapisuje nowy plik MOV
 
 Oryginalny plik nigdy nie jest nadpisywany. Pliki wejściowe są ograniczone do 2 GiB i czterech godzin. Wiele cięć i niezgodne kodeki nie są obsługiwane.
 
-CutFast działa offline. Nie wymaga konta i nie zbiera danych. Niektóre komunikaty systemowe, np. Anuluj i wiersze stanu zadań, mogą nadal pojawiać się po angielsku.
+CutFast działa offline. Nie wymaga konta. Wysyła anonimowe statystyki użycia (uruchomienia aplikacji, długość sesji) na nasz własny serwer. Niepowiązane z Tobą, nieużywane do śledzenia. Można to wyłączyć w Ustawieniach. Niektóre komunikaty systemowe, np. Anuluj i wiersze stanu zadań, mogą nadal pojawiać się po angielsku.
 
 **Keywords (97/100 bytes):** MOV,MP4,cięcie wideo,eksport,kod czasu,klatka kluczowa,passthrough,zakres wideo,początek koniec
 
@@ -442,7 +442,7 @@ Dışa aktarma passthrough kullanır. CutFast yeniden kodlama yapmaz ve yeni bir
 
 Özgün dosya asla üzerine yazılmaz. Girdiler 2 GiB ve dört saatle sınırlıdır. Birden çok kesim ve uyumsuz codec'ler desteklenmez.
 
-CutFast çevrimdışı çalışır. Hesap gerektirmez ve veri toplamaz. İptal gibi bazı sistem iletileri ve iş durum satırları hâlâ İngilizce görünebilir.
+CutFast çevrimdışı çalışır. Hesap gerektirmez. Anonim kullanım istatistiklerini (uygulama açılışları, oturum süresi) kendi sunucumuza gönderir. Sizinle ilişkilendirilmez, izleme için kullanılmaz. Ayarlar’dan kapatabilirsiniz. İptal gibi bazı sistem iletileri ve iş durum satırları hâlâ İngilizce görünebilir.
 
 **Keywords (85/100 bytes):** MOV,MP4,video kesme,dışa aktar,zaman kodu,anahtar kare,passthrough,video aralığı
 
@@ -471,7 +471,7 @@ Export använder passthrough. CutFast kodar inte om och skriver en ny MOV eller 
 
 Originalfilen skrivs aldrig över. Indata är begränsade till 2 GiB och fyra timmar. Flera klipp och inkompatibla codecs stöds inte.
 
-CutFast fungerar offline. Det kräver inget konto och samlar inte in några uppgifter. Vissa systemmeddelanden, till exempel Avbryt och statusrader för jobb, kan fortfarande visas på engelska.
+CutFast fungerar offline. Det kräver inget konto. Skickar anonym användningsstatistik (appstarter, sessionslängd) till vår egen server. Inte kopplad till dig och används inte för spårning. Kan stängas av i Inställningar. Vissa systemmeddelanden, till exempel Avbryt och statusrader för jobb, kan fortfarande visas på engelska.
 
 **Keywords (96/100 bytes):** MOV,MP4,videoklipp,exportera,tidskod,nyckelbild,passthrough,videointervall,start slut,kort video
 
@@ -500,7 +500,7 @@ Ekspor menggunakan passthrough. CutFast tidak meng-encode ulang dan menulis MOV 
 
 File asli tidak pernah ditimpa. Input dibatasi 2 GiB dan empat jam. Beberapa potongan dan codec yang tidak kompatibel tidak didukung.
 
-CutFast berfungsi offline. Tidak perlu akun dan tidak mengumpulkan data. Beberapa pesan sistem, seperti Batal dan baris status tugas, mungkin masih muncul dalam bahasa Inggris.
+CutFast berfungsi offline. Tidak perlu akun. Mengirim statistik penggunaan anonim (pembukaan app, lama sesi) ke server kami sendiri. Tidak ditautkan ke Anda, tidak digunakan untuk pelacakan. Nonaktifkan di Pengaturan. Beberapa pesan sistem, seperti Batal dan baris status tugas, mungkin masih muncul dalam bahasa Inggris.
 
 **Keywords (100/100 bytes):** MOV,MP4,potong video,ekspor,kode waktu,frame kunci,passthrough,rentang video,awal akhir,video pendek
 

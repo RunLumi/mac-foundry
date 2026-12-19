@@ -181,3 +181,7 @@ Source base: `5ea39b0` (origin/main) plus VoiceLocal improvement edits in this P
 - **Static check:** `URLSession` exists only in SpeechModels for explicit verified model downloads (existing feature); no audio upload/network code added. Strategy/QA/discovery files unchanged.
 - **UI tests / visual review:** **not run** (screen locked). No new screenshots, dark mode, Increase Contrast, VoiceOver, minimum-size localized layout, microphone permission, real Whisper transcription, playback quality, signed offline first launch or independent review.
 - **Unverified:** recognition accuracy/locale coverage, silence/hallucination behavior, playback/sleep interruption, force-quit recovery, signed runtime, native-speaker review and independent review. G01–G15 remain unknown; no gate promoted.
+
+## Telemetry
+
+2026-12-19: TelemetryKit added (on by default, Settings switch; it uses the existing network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.

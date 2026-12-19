@@ -264,3 +264,7 @@ Source base: `65a939a` (origin/main) plus the ShareReady improvement edits in th
 - **Static network check:** `grep -rnE "URLSession|NWConnection|https?://" Apps/ShareReady/Sources` found no matches. Entitlements unchanged; no screen recording, network or telemetry.
 - **UI tests / visual review:** **not run**. `CGSSessionScreenIsLocked = true`; the updated window-targeted ⌘2 PDF-tab walkthrough and three accessibility audits exist in source for an unlocked run. No new screenshot, dark mode, Increase Contrast, VoiceOver, minimum-size localized layout, actual AVPlayer playback/audio perception, Finder/Dock icon, signed sandbox run or independent review was obtained.
 - **Unverified:** real-world image/PDF/video fidelity and codec breadth, actual force-quit/relaunch recovery, same-user AVFoundation path race, signed clean-Mac runtime, native-speaker review, physical-device QA and independent review. G01–G15 remain unknown; no gate is promoted.
+
+## Telemetry
+
+2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.

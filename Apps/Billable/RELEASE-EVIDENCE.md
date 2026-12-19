@@ -83,3 +83,7 @@ Machine: Mac mini M4, macOS 27.2.1, Xcode 27.3. Details: [run log](../../docs/ma
 - Repo-root `swift test`: exit 0, 0 failures.
 - G05/G06/G11: unit-level evidence only (Find, Undo/Redo and Show in Finder commands; high-contrast ratios 4.3–11.4:1; undo recovery). Gate status unchanged: still **unknown**.
 - Not run: UI walkthrough, screenshots and the XCUITest accessibility audit (Mac in use, idle-guard BUSY); ⌘F routing and Edit-menu undo names in the real window; Show in Finder from the sandboxed build; live Increase Contrast; manual VoiceOver; physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12); native-speaker review of translations.
+
+## Telemetry
+
+2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.
