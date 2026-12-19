@@ -17,3 +17,12 @@ Entries below record only what was actually run.
 - `xcodebuild build -configuration Release … CODE_SIGNING_ALLOWED=NO`: BUILD SUCCEEDED (run by the implementing agent on the same tree; not re-run after the docs-only changes).
 - Repo guards: `python3 -m unittest discover -s scripts/tests` 22/22 OK (telemetry wiring included); `qa/tests` 10/10 OK after adding the rubric entry; `strategy/tests` 36/36 OK; `scripts/discovery.py` PASS (structure only).
 - **Not run:** CueSheetUITests and the accessibility audit (`idle-guard.sh 300` reported BUSY: Mac in use); visual review in light, dark and Increase Contrast; VoiceOver; drag and drop; save panel; opening the CSV in Numbers or Excel; signed sandboxed build; any check against a real DAW export or a recipient's cue-sheet template. No PRO or production-company acceptance is claimed.
+
+### 2026-12-20, slice 2 saved projects (branch `feat/next-mac-app-20261220-0439`, from `origin/main` b9bdca6)
+
+- `xcodegen generate && xcodebuild test … -derivedDataPath /Volumes/SSD/mac-foundry-build/improve/CueSheet/20261220-0439/dd -enableCodeCoverage YES -skip-testing:CueSheetUITests CODE_SIGNING_ALLOWED=NO` with 16 fixture-reading tests skipped: **101 tests, 0 failures, TEST SUCCEEDED**. New: CueSheetProjectTests 13, SheetStoreProjectTests 10.
+- **Not run: the 16 tests that read `Fixtures/` (12 in SheetStoreTests, 4 in MarkerImportTests).** The hosted test app hangs on the first fixture read. The same tests hang the same way on unchanged `b9bdca6`, so this is environmental, not caused by this change. It is consistent with a pending removable-volume access prompt that cannot be answered while the screen is locked (`CGSSessionScreenIsLocked = true`). The prompt was not clicked. These tests passed on 2026-12-19 (94/94).
+- Coverage (xccov), same 16 tests skipped on both trees: CueSheet.app **65.78 %** (1438/2186) vs `b9bdca6` **64.05 %** (1242/1939).
+- `xcodebuild build -configuration Release … CODE_SIGNING_ALLOWED=NO`: BUILD SUCCEEDED, no warnings from CueSheet sources.
+- Root `swift test`: exit 0 (run on the same base in the ScreenText worktree this run). `python3 -m unittest discover -s scripts/tests`: 22/22 OK.
+- **Not run:** CueSheetUITests and accessibility audit (screen locked); save/open panels, the replace confirmation, drop of a `.cuesheet` file and the title/subtitle on screen; a signed sandboxed build reopening a project after relaunch.

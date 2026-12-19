@@ -7,8 +7,17 @@ struct ContentView: View {
     let store: SheetStore
     @State private var showingImporter = false
     @State private var showingCredits = false
+    /// Set while the replace-changes confirmation is up. Holds the project to open once the user confirms.
+    @State private var pendingOpen: PendingOpen?
+    @State private var showingReplaceConfirmation = false
 
     private static let importTypes: [UTType] = [.commaSeparatedText, .tabSeparatedText, .plainText, .text]
+
+    /// What to do once unsaved changes are confirmed as replaceable: show the open panel, or open a dropped project.
+    private enum PendingOpen {
+        case panel
+        case url(URL)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -47,6 +56,18 @@ struct ContentView: View {
         } message: {
             Text(store.errorMessage ?? "")
         }
+        .confirmationDialog(
+            "Replace the current cue sheet?",
+            isPresented: $showingReplaceConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Open Another Project…", role: .destructive) { confirmPendingOpen() }
+            Button("Cancel", role: .cancel) { pendingOpen = nil }
+        } message: {
+            Text("Your changes since the last save will be lost.")
+        }
+        .navigationTitle(store.documentTitle)
+        .navigationSubtitle(store.hasUnsavedChanges ? String(localized: "Edited") : "")
         .focusedSceneValue(\.cueSheetActions, actions)
     }
 
@@ -112,9 +133,93 @@ struct ContentView: View {
             exportPDF: { beginExport(.pdf) },
             nextIssue: { store.selectNextIssue() },
             editCredits: { showingCredits = true },
+            openProject: { requestOpen(.panel) },
+            saveProject: { saveProject() },
+            saveProjectAs: { saveProjectAs() },
             canExport: !store.sheet.cues.isEmpty,
-            canSelectIssue: store.canSelectIssue
+            canSelectIssue: store.canSelectIssue,
+            canSave: store.canSave
         )
+    }
+
+    // MARK: - Projects
+
+    /// Opens the open panel, or the replace confirmation first when the sheet has unsaved changes.
+    private func requestOpen(_ action: PendingOpen) {
+        guard store.hasUnsavedChanges else {
+            performOpen(action)
+            return
+        }
+        pendingOpen = action
+        showingReplaceConfirmation = true
+    }
+
+    private func confirmPendingOpen() {
+        guard let action = pendingOpen else { return }
+        pendingOpen = nil
+        performOpen(action)
+    }
+
+    private func performOpen(_ action: PendingOpen) {
+        switch action {
+        case .panel:
+            presentOpenPanel()
+        case .url(let url):
+            Task { @MainActor in await store.openProjectFile(at: url) }
+        }
+    }
+
+    private func presentOpenPanel() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.cueSheetProject]
+        panel.allowsMultipleSelection = false
+        panel.canChooseDirectories = false
+        let store = store
+        panel.begin { response in
+            guard response == .OK, let url = panel.url else { return }
+            Task { @MainActor in await store.openProjectFile(at: url) }
+        }
+    }
+
+    /// Writes to the file the sheet was last saved to, or asks where to save when it has none yet.
+    private func saveProject() {
+        guard store.canSave else { return }
+        guard let url = store.projectURL else {
+            saveProjectAs()
+            return
+        }
+        do {
+            try SheetProjectWriter.write(try store.projectData(), to: url)
+            store.markSaved(to: url)
+        } catch {
+            store.reportSaveFailure()
+        }
+    }
+
+    /// Encodes the sheet first, so a failure is reported before the panel opens. Writes only the chosen file.
+    private func saveProjectAs() {
+        guard store.canSave else { return }
+        let data: Data
+        do {
+            data = try store.projectData()
+        } catch {
+            store.reportSaveFailure()
+            return
+        }
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.cueSheetProject]
+        panel.nameFieldStringValue = store.suggestedName(ext: CueSheetProjectCoder.fileExtension)
+        panel.canCreateDirectories = true
+        let store = store
+        panel.begin { response in
+            guard response == .OK, let url = panel.url else { return }
+            do {
+                try SheetProjectWriter.write(data, to: url)
+                Task { @MainActor in store.markSaved(to: url) }
+            } catch {
+                Task { @MainActor in store.reportSaveFailure() }
+            }
+        }
     }
 
     /// Asks where to save, then writes a new file there. The marker file and the sheet are never changed.
@@ -146,9 +251,14 @@ struct ContentView: View {
         }
     }
 
+    /// A dropped project file opens as a project. Any other file imports markers, as before.
     private func handleDrop(_ urls: [URL]) -> Bool {
         guard let url = urls.first else { return false }
-        Task { await store.importFile(at: url) }
+        if url.pathExtension.lowercased() == CueSheetProjectCoder.fileExtension {
+            requestOpen(.url(url))
+        } else {
+            Task { await store.importFile(at: url) }
+        }
         return true
     }
 }
