@@ -1,0 +1,233 @@
+import Foundation
+import Observation
+
+/// The open cue sheet and the state the window, menus and tests read and change.
+/// Every change assigns a new `CueSheet` value. The imported marker file is only read, never written.
+@MainActor
+@Observable
+final class SheetStore {
+    private(set) var sheet: CueSheet
+    /// Text of the last successful import. A frame-rate change re-reads it.
+    private(set) var sourceText: String?
+    /// Describes rows the last import skipped, or nil when none were skipped.
+    private(set) var importNote: String?
+    /// A plain sentence for the alert. Set on import or export failure, cleared by the alert.
+    var errorMessage: String?
+    var selection: Cue.ID?
+
+    init(sheet: CueSheet = CueSheet()) {
+        self.sheet = sheet
+    }
+
+    // MARK: - Derived state
+
+    var cueIssues: [CueIssue] { CueSheetValidator.cueIssues(sheet) }
+
+    var sheetIssues: [SheetIssue] { CueSheetValidator.sheetIssues(sheet) }
+
+    var issueCount: Int { cueIssues.count + sheetIssues.count }
+
+    func issues(for id: Cue.ID) -> [CueIssue] {
+        cueIssues.filter { $0.cueID == id }
+    }
+
+    var cueCountText: String {
+        let count = sheet.cues.count
+        return count == 1 ? String(localized: "1 cue") : String(localized: "\(count) cues")
+    }
+
+    var summaryText: String {
+        String(localized: "\(cueCountText) · \(Timecode.minutesAndSeconds(sheet.totalMusicSeconds)) of music")
+    }
+
+    /// One sentence for the status bar. An empty sheet asks for a file first; otherwise issues come before readiness.
+    var statusText: String {
+        guard !sheet.cues.isEmpty else {
+            return String(localized: "Import a marker file to start a cue sheet.")
+        }
+        let cueList = cueIssues
+        let sheetList = sheetIssues
+        let total = cueList.count + sheetList.count
+        if total > 0 {
+            let first = sheetList.first?.message ?? cueList.first?.message ?? ""
+            let countText = total == 1 ? String(localized: "1 issue") : String(localized: "\(total) issues")
+            return String(localized: "\(countText) · \(first)")
+        }
+        return String(localized: "Ready to export: \(cueCountText), \(Timecode.minutesAndSeconds(sheet.totalMusicSeconds)) of music.")
+    }
+
+    /// Basis points of the shares held by one role, summed across all parties of that role.
+    func shareTotal(for role: PartyRole) -> Int {
+        sheet.parties.filter { $0.role == role }.reduce(0) { $0 + $1.shareBasisPoints }
+    }
+
+    /// "Composers 90% of 100%" while shares are unsettled, "Publishers 100%" once they add up exactly.
+    func meterText(for role: PartyRole) -> String {
+        let label = Self.label(for: role)
+        let total = shareTotal(for: role)
+        if total == Party.fullShare {
+            return String(localized: "\(label) 100%")
+        }
+        return String(localized: "\(label) \(Party.formatPercent(total))% of 100%")
+    }
+
+    private static func label(for role: PartyRole) -> String {
+        switch role {
+        case .composer: String(localized: "Composers")
+        case .publisher: String(localized: "Publishers")
+        }
+    }
+
+    // MARK: - Importing
+
+    /// Parses marker text at the sheet's frame rate. On failure the sheet, its source text and its note stay as they were.
+    func importText(_ text: String) {
+        do {
+            let result = try MarkerImporter.importMarkers(text: text, rate: sheet.rate)
+            var updated = sheet
+            updated.cues = MarkerImporter.cues(from: result)
+            sheet = updated
+            sourceText = text
+            importNote = Self.skipNote(for: result.skippedLines)
+            selection = nil
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    /// Reads a marker file off the main actor, then applies it on the main actor unless the import was cancelled.
+    func importFile(at url: URL) async {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer {
+            if scoped { url.stopAccessingSecurityScopedResource() }
+        }
+        do {
+            let text = try await Task.detached(priority: .userInitiated) {
+                try SheetFileReader.readText(at: url)
+            }.value
+            guard !Task.isCancelled else { return }
+            importText(text)
+        } catch let error as MarkerImportError {
+            errorMessage = error.localizedDescription
+        } catch {
+            errorMessage = String(localized: "CueSheet could not read this file.")
+        }
+    }
+
+    /// Changes the frame rate. Re-imports the last file at the new rate. When the cue count is unchanged,
+    /// each cue keeps its number, title and usage by position.
+    func setRate(_ rate: FrameRate) {
+        guard rate != sheet.rate else { return }
+        guard let text = sourceText else {
+            edit { $0.rate = rate }
+            return
+        }
+        do {
+            let result = try MarkerImporter.importMarkers(text: text, rate: rate)
+            let fresh = MarkerImporter.cues(from: result)
+            var updated = sheet
+            updated.rate = rate
+            updated.cues = Self.reconciled(fresh, previous: sheet.cues)
+            sheet = updated
+            importNote = Self.skipNote(for: result.skippedLines)
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    static func reconciled(_ fresh: [Cue], previous: [Cue]) -> [Cue] {
+        guard fresh.count == previous.count else { return fresh }
+        return zip(fresh, previous).map { new, old in
+            Cue(id: old.id, number: old.number, title: old.title, start: new.start, end: new.end, usage: old.usage)
+        }
+    }
+
+    static func skipNote(for lines: [Int]) -> String? {
+        guard !lines.isEmpty else { return nil }
+        let list = lines.map(String.init).joined(separator: ", ")
+        if lines.count == 1 {
+            return String(localized: "Skipped 1 row that had no name or start time (line \(list)).")
+        }
+        return String(localized: "Skipped \(lines.count) rows that had no name or start time (lines \(list)).")
+    }
+
+    // MARK: - Selection
+
+    /// Moves selection to the next cue after the current one that has an issue, wrapping to the top.
+    /// Does nothing when no cue has an issue.
+    func selectNextIssue() {
+        let issueCueIDs = Set(cueIssues.map(\.cueID))
+        let cues = sheet.cues
+        guard !issueCueIDs.isEmpty, !cues.isEmpty else { return }
+        let current = selection.flatMap { id in cues.firstIndex { $0.id == id } } ?? -1
+        for step in 1...cues.count {
+            let index = (current + step) % cues.count
+            if issueCueIDs.contains(cues[index].id) {
+                selection = cues[index].id
+                return
+            }
+        }
+    }
+
+    var canSelectIssue: Bool { !cueIssues.isEmpty }
+
+    // MARK: - Editing
+
+    func setProduction(_ text: String) {
+        edit { $0.production = text }
+    }
+
+    func setEpisode(_ text: String) {
+        edit { $0.episode = text }
+    }
+
+    func setTitle(_ title: String, for id: Cue.ID) {
+        updateCue(id) { $0 = Cue(id: $0.id, number: $0.number, title: title, start: $0.start, end: $0.end, usage: $0.usage) }
+    }
+
+    func setUsage(_ usage: UsageCode, for id: Cue.ID) {
+        updateCue(id) { $0 = Cue(id: $0.id, number: $0.number, title: $0.title, start: $0.start, end: $0.end, usage: usage) }
+    }
+
+    /// Replaces every composer and publisher. The credits editor commits here when the user presses Done.
+    func replaceParties(_ parties: [Party]) {
+        edit { $0.parties = parties }
+    }
+
+    private func edit(_ change: (inout CueSheet) -> Void) {
+        var updated = sheet
+        change(&updated)
+        sheet = updated
+    }
+
+    private func updateCue(_ id: Cue.ID, _ change: (inout Cue) -> Void) {
+        edit { sheet in
+            sheet.cues = sheet.cues.map { cue in
+                guard cue.id == id else { return cue }
+                var copy = cue
+                change(&copy)
+                return copy
+            }
+        }
+    }
+
+    // MARK: - Export
+
+    func csvData() -> Data {
+        CueSheetCSV.data(for: sheet)
+    }
+
+    func pdfData() -> Data {
+        CueSheetPDF.data(for: sheet)
+    }
+
+    func suggestedName(ext: String) -> String {
+        CueSheetCSV.suggestedFileName(for: sheet, ext: ext)
+    }
+
+    func reportExportFailure() {
+        errorMessage = String(localized: "CueSheet could not save the file. Choose another location and try again.")
+    }
+}

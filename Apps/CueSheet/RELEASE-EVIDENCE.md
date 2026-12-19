@@ -1,0 +1,19 @@
+# CueSheet release evidence
+
+Status: engineering preview, not a release candidate. Not in the App Store pipeline (no app record, bundle registration, price or submission; queued for the founder). Built before the production gate by founder decision 0004.
+
+| Gate | Status | Evidence / limitation |
+|---|---|---|
+| G01–G15 | unknown | Not validated. Unit tests and builds pass no release gate on their own. |
+
+## Runs
+
+Entries below record only what was actually run.
+
+### 2026-12-19, slice 1 (branch `feat/next-mac-app-20261219-1639`, merged with `origin/main` 9865d39)
+
+- `xcodegen generate && xcodebuild test -project CueSheet.xcodeproj -scheme CueSheet -destination platform=macOS -derivedDataPath /Volumes/SSD/mac-foundry-build/improve/CueSheet/nma/dd -skip-testing:CueSheetUITests CODE_SIGNING_ALLOWED=NO -enableCodeCoverage YES`: **94 tests, 0 failures, TEST SUCCEEDED**.
+- Coverage (`xcrun xccov view --report --only-targets`): CueSheet.app 72.25 % (1401/1939, includes linked FoundryCore files the app does not exercise). Engine: Timecode, CueSheetExport and CueSheetValidation 100 %; CueSheetPDF 98.0 %; MarkerImport 94.0 %; CueSheetModel 84.4 %; SheetStore 95.1 %. Uncovered: LedgerView, LedgerCells and CreditsEditor (0 %, SwiftUI table and sheet bodies), ContentView 69.6 % (save-panel and drop closures).
+- `xcodebuild build -configuration Release … CODE_SIGNING_ALLOWED=NO`: BUILD SUCCEEDED (run by the implementing agent on the same tree; not re-run after the docs-only changes).
+- Repo guards: `python3 -m unittest discover -s scripts/tests` 22/22 OK (telemetry wiring included); `qa/tests` 10/10 OK after adding the rubric entry; `strategy/tests` 36/36 OK; `scripts/discovery.py` PASS (structure only).
+- **Not run:** CueSheetUITests and the accessibility audit (`idle-guard.sh 300` reported BUSY: Mac in use); visual review in light, dark and Increase Contrast; VoiceOver; drag and drop; save panel; opening the CSV in Numbers or Excel; signed sandboxed build; any check against a real DAW export or a recipient's cue-sheet template. No PRO or production-company acceptance is claimed.

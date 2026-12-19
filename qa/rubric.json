@@ -535,6 +535,16 @@
       },
       "cases": {}
     },
+    "CueSheet": {
+      "commercial": false,
+      "threshold": 90,
+      "smoke": {
+        "control": "Import Markers",
+        "disabled": [],
+        "picker": true
+      },
+      "cases": {}
+    },
     "IssueSheet": {
       "commercial": false,
       "threshold": 90,
