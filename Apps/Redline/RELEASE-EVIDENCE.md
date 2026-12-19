@@ -138,3 +138,16 @@ Changes: Go to Change (⌘L); Export Change List as CSV (⇧⌘E, formula-like c
 - Gate movement (unit-level evidence only, none marked passed): G02/G05 Go to Change and shown-change copy; G08 non-destructive CSV export with injection guard; G13 catalog completeness for 19 locales (not native-reviewed).
 - Not run: accessibility audit (UI test runner hung before establishing connection), UI walkthrough and screenshots, VoiceOver/Full Keyboard Access by hand, the CSV save panel and the slip menu on screen, physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12).
 
+## Candidate 1.0.4 (6) — 2026-12-19 (mac-improve release step)
+
+- Source: `origin/main` 4df2ec4 (PR #104) plus the bump feb2d17 (PR #105: MARKETING_VERSION 1.0.4, CURRENT_PROJECT_VERSION 6; highest uploaded build was 5).
+- Redline unit tests at the bump commit (DerivedData on the internal disk): **Executed 196 tests, 0 failures**. Repo `swift test` on the PR #104 content: exit 0, 111 passed, 0 failed (shared code unchanged by the bump).
+- `xcodebuild archive -configuration Release DEVELOPMENT_TEAM=7MBXZKYSY4`: ARCHIVE SUCCEEDED; archive reports 1.0.4 (6); 20 `.lproj` folders.
+- Signed with a run-local copy of `sign-mas.sh` whose profile folder symlinks the Xcode-managed "Mac Team Store Provisioning Profile: com.runlumi.redline" (expires 2027-12-07); `codesign --verify --strict --deep` passed; entitlements: app-sandbox and files.user-selected.read-write only; installer signature checked with pkgutil. `Redline.pkg` SHA-256 `a2642f186634538a69b4043f0798a981bba52683a9a0ebfe1263eca30e567d54`.
+- iTMSTransporter upload: "1 package was uploaded successfully"; build 6 VALID; usesNonExemptEncryption false (from Info.plist); attached to version 1.0.4, created 2026-12-19 via the API with release type **AFTER_APPROVAL**.
+- Listing: en-US description, promotional text, keywords and What's New 1.0.4 from APP-STORE.md; 15 existing localized listings updated (description bullets, language list, What's New 1.0.4); new version localizations da, fi, no, cs with support URL, and their app-info names/subtitles and privacy URL. Machine-drafted translations, not native-reviewed. Review notes updated with ⌘L and ⇧⌘E steps. Screenshot carried over from 1.0.1 (it shows nothing the build lacks, but not the new commands; recapture queued). `asc_ready.py`: all fields present.
+- App Privacy "Data Not Collected" unchanged: no network APIs, analytics or accounts in `Apps/Redline/Sources` or the shared modules it links (grep for URLSession/NWConnection/URLRequest/http: none).
+- Physical-device QA on other Macs and independent review: not run (founder waiver 2026-12-12). Accessibility audit: not run (UI test runner hung before establishing connection). Manual VoiceOver/keyboard check of the new sheet, CSV save panel and slip menu: not run.
+- Publication approval: founder's standing authorization of 2026-12-12 for the mac-improve cycle; release type AFTER_APPROVAL (founder instruction 2026-12-17), so an approved build goes on sale without a separate release step.
+- App Review: submitted 2026-12-19 11:04 +07, submission `f263c7d9-76ab-42f3-b393-defc3db1ee46`, state WAITING_FOR_REVIEW.
+
