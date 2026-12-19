@@ -27,6 +27,14 @@
       "status": "hypothesis"
     },
     {
+      "app": "CueSheet",
+      "track": "next-mac-app-preview",
+      "query": "music cue sheet",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
       "app": "CutFast",
       "track": "parked-lifetime",
       "query": "trim video without reencoding mac",
