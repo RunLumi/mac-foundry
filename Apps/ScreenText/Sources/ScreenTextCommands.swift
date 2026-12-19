@@ -8,15 +8,20 @@ struct ScreenTextCommandState: Equatable, Sendable {
     let canCopy: Bool
     let canSave: Bool
     let canCancel: Bool
+    let canJoinLines: Bool
+    let canRevert: Bool
 
-    static func make(busy: Bool, hasSource: Bool, hasText: Bool) -> ScreenTextCommandState {
+    /// `isEdited` is true when a result exists and the editor no longer matches the recognized text.
+    static func make(busy: Bool, hasSource: Bool, hasText: Bool, isEdited: Bool = false) -> ScreenTextCommandState {
         ScreenTextCommandState(
             canOpen: !busy,
             canPaste: !busy,
             canClear: !busy && hasSource,
             canCopy: !busy && hasText,
             canSave: !busy && hasText,
-            canCancel: busy)
+            canCancel: busy,
+            canJoinLines: !busy && hasText,
+            canRevert: !busy && isEdited)
     }
 }
 
@@ -28,6 +33,8 @@ struct ScreenTextActions {
     let copy: () -> Void
     let save: () -> Void
     let cancel: () -> Void
+    let joinLines: () -> Void
+    let revert: () -> Void
 }
 
 struct ScreenTextActionsKey: FocusedValueKey { typealias Value = ScreenTextActions }
@@ -62,6 +69,12 @@ struct ScreenTextMenu: View {
         Button("Save text…") { actions?.save() }
             .keyboardShortcut("s", modifiers: .command)
             .disabled(state?.canSave != true)
+        Divider()
+        Button("Join Lines") { actions?.joinLines() }
+            .keyboardShortcut("j", modifiers: [.command, .option])
+            .disabled(state?.canJoinLines != true)
+        Button("Revert to Recognized Text") { actions?.revert() }
+            .disabled(state?.canRevert != true)
         Divider()
         Button("Clear Workspace") { actions?.clear() }
             .keyboardShortcut(.delete, modifiers: [.command, .shift])

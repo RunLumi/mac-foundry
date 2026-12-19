@@ -27,6 +27,26 @@ enum ScreenTextLanguages {
         let supported = Set(supportedIdentifiers)
         return choices.filter { supported.contains($0.identifier) }
     }
+
+    /// The language name in the locale's language, such as "Japanisch" for German. The region is dropped
+    /// because Vision's Vietnamese identifier uses region code VT, which names Vanuatu.
+    static func displayTitle(for option: ScreenTextLanguageOption, locale: Locale) -> String {
+        let parts = option.identifier.split(separator: "-")
+        let language = String(parts.first ?? "")
+        let script = parts.dropFirst().first { $0.count == 4 }.map { "-" + $0 } ?? ""
+        for candidate in [language + script, language] {
+            if let name = locale.localizedString(forIdentifier: candidate), !name.isEmpty {
+                return name.capitalized(with: locale)
+            }
+        }
+        return option.title
+    }
+
+    /// Keeps a remembered language only while Vision still offers it; "" means Auto.
+    static func resolvedSelection(stored: String, available: [ScreenTextLanguageOption]) -> String {
+        guard !stored.isEmpty, available.contains(where: { $0.identifier == stored }) else { return "" }
+        return stored
+    }
 }
 
 enum ScreenTextRecognitionError: LocalizedError, Equatable {
@@ -150,7 +170,11 @@ struct OCRDesk: View {
     @State private var job = UtilityJob<OCRPayload>()
     @State private var filename = ""
     @State private var text = ""
-    @State private var language = ""
+    /// The text exactly as Vision returned it; Revert restores this.
+    @State private var recognizedText = ""
+    /// True when the current source is a pasted screenshot rather than a file.
+    @State private var sourceIsClipboard = false
+    @AppStorage("ScreenText.recognitionLanguage") private var language = ""
     @State private var languageOptions: [ScreenTextLanguageOption] = []
     @State private var languageOptionsLoaded = false
     @State private var sourcePreview: NSImage?
@@ -159,7 +183,11 @@ struct OCRDesk: View {
     @State private var hovering = false
 
     private var commandState: ScreenTextCommandState {
-        ScreenTextCommandState.make(busy: job.busy, hasSource: !filename.isEmpty, hasText: !text.isEmpty)
+        ScreenTextCommandState.make(
+            busy: job.busy,
+            hasSource: !filename.isEmpty,
+            hasText: !text.isEmpty,
+            isEdited: job.result != nil && text != recognizedText)
     }
 
     private var actions: ScreenTextActions {
@@ -170,7 +198,9 @@ struct OCRDesk: View {
             clear: { clearWorkspace() },
             copy: { copyText() },
             save: { saveText() },
-            cancel: { job.cancel() })
+            cancel: { job.cancel() },
+            joinLines: { joinLines() },
+            revert: { revertText() })
     }
 
     var body: some View {
@@ -191,7 +221,7 @@ struct OCRDesk: View {
             Picker("Recognition language", selection: $language) {
                 Text("Auto").tag("")
                 ForEach(languageOptions) { option in
-                    Text(option.title).tag(option.identifier)
+                    Text(ScreenTextLanguages.displayTitle(for: option, locale: .current)).tag(option.identifier)
                 }
             }.frame(maxWidth: 280).disabled(job.busy)
                 .accessibilityLabel(String(localized: "Recognition language"))
@@ -223,6 +253,7 @@ struct OCRDesk: View {
         .onChange(of: job.result) { _, value in
             if let value {
                 text = value.text
+                recognizedText = value.text
                 sourcePreview = NSImage(data: value.previewJPEG)
             } else {
                 sourcePreview = nil
@@ -235,6 +266,10 @@ struct OCRDesk: View {
                 (try? ScreenshotOCR.supportedRecognitionLanguages()) ?? []
             }.value
             languageOptions = ScreenTextLanguages.available(from: supported)
+            // Keep the remembered language only when the list loaded; an empty list means Vision was unavailable.
+            if !languageOptions.isEmpty {
+                language = ScreenTextLanguages.resolvedSelection(stored: language, available: languageOptions)
+            }
         }
         .onAppear { loadDemoIfRequested() }
         .onDisappear { clearWorkspace() }
@@ -260,7 +295,9 @@ struct OCRDesk: View {
             return
         }
         filename = String(localized: "Clipboard image")
+        sourceIsClipboard = true
         text = ""
+        recognizedText = ""
         sourcePreview = nil
         clipboardMessage = ""
         dropMessage = ""
@@ -273,7 +310,9 @@ struct OCRDesk: View {
 
     private func startRecognition(_ file: URL) {
         filename = file.lastPathComponent
+        sourceIsClipboard = false
         text = ""
+        recognizedText = ""
         sourcePreview = nil
         clipboardMessage = ""
         dropMessage = ""
@@ -292,10 +331,23 @@ struct OCRDesk: View {
     }
 
     private func saveText() {
-        guard commandState.canSave,
-              let url = UtilityPicker.destination("ScreenText.txt", type: .plainText) else { return }
+        guard commandState.canSave else { return }
+        let name = ScreenTextText.suggestedTextFileName(source: filename, isClipboard: sourceIsClipboard)
+        guard let url = UtilityPicker.destination(name, type: .plainText) else { return }
         do { try LocalFiles.exportNew(Data(text.utf8), to: url) }
         catch { job.error = error.localizedDescription }
+    }
+
+    private func joinLines() {
+        guard commandState.canJoinLines else { return }
+        text = OCRTextCleanup.joinedLines(text)
+        clipboardMessage = ""
+    }
+
+    private func revertText() {
+        guard commandState.canRevert else { return }
+        text = recognizedText
+        clipboardMessage = ""
     }
 
     private func acceptDrop(_ urls: [URL]) -> Bool {
@@ -322,7 +374,9 @@ struct OCRDesk: View {
     private func clearWorkspace() {
         job.cancel()
         filename = ""
+        sourceIsClipboard = false
         text = ""
+        recognizedText = ""
         sourcePreview = nil
         clipboardMessage = ""
         dropMessage = ""
@@ -369,6 +423,12 @@ struct OCRDesk: View {
                     .disabled(!commandState.canCopy)
                 Button("Save text…") { saveText() }
                     .disabled(!commandState.canSave)
+                Button("Join Lines", systemImage: "text.justify.left") { joinLines() }
+                    .help("Join wrapped lines into paragraphs")
+                    .disabled(!commandState.canJoinLines)
+                Button("Revert", systemImage: "arrow.uturn.backward") { revertText() }
+                    .help("Restore the text exactly as recognized")
+                    .disabled(!commandState.canRevert)
                 Spacer()
                 Text(ScreenTextText.statsSummary(OCRTextStats.make(text)))
                     .foregroundStyle(.foundrySecondary)
