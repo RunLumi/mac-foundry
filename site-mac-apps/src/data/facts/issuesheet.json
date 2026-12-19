@@ -1,0 +1,124 @@
+{
+  "slug": "issuesheet",
+  "name": "IssueSheet",
+  "storeName": "Issue Sheet: Drawing Register",
+  "subtitle": "Transmittals that catch changes",
+  "track": "professional-preview",
+  "primaryQuery": "drawing register transmittal mac",
+  "tagline": "Check a drawing set against the last issue, then issue it",
+  "job": "This issue's exported drawing files go in; an updated drawing issue sheet (PDF and CSV) and a transmittal PDF come out, after each file is checked against what was issued before.",
+  "summary": "Issue Sheet keeps a project's drawing issue sheet on the Mac. Drop the drawings you are about to send and it reads each sheet number and revision from the filename, fingerprints the file and compares it with everything issued before. It flags sheets that changed but kept their revision, revisions that go backwards and duplicate sheet numbers, then records the issue as a dated column and writes the transmittal.",
+  "audience": [
+    "Intended for principals, project architects and practice managers in small architecture and interior practices"
+  ],
+  "inputs": [
+    "Exported drawing files: PDF, DWG, DXF, IFC, RVT, PLN, VWX (one folder level, up to 2,000 files)",
+    "Issue date, purpose and recipients"
+  ],
+  "outputs": [
+    "Issue sheet PDF (latest 12 issues, A4 landscape)",
+    "Issue sheet CSV (all issues)",
+    "Transmittal PDF per issue",
+    "A .issuesheet register document"
+  ],
+  "steps": [
+    "Name the project and drop the drawings (or Add Drawings, ⇧⌘O)",
+    "Review the findings in the Next issue column",
+    "Fix blocking findings or accept review findings in the inspector",
+    "Set date, purpose and recipients, then Issue (⌘↩)",
+    "Export the transmittal (⇧⌘E) and issue sheet (⌘E PDF, ⌥⌘E CSV)"
+  ],
+  "features": [
+    "Reads sheet numbers and revisions from filenames, including ISO 19650 container names; unreadable names are not guessed",
+    "Compares file contents by SHA-256 with every earlier issue",
+    "Flags sheets changed without a new revision, identical files under a new revision and revision scheme changes for review",
+    "Blocks issue on backwards revisions, duplicate sheet numbers and missing numbers or revisions",
+    "Accepted findings are written into the register",
+    "Exported PDFs are re-opened and checked for every sheet number before saving",
+    "Undo for issuing and renaming; sample register under Help"
+  ],
+  "privacy": {
+    "processing": "File reading, fingerprinting and export run on this Mac. Drawings are only read, never moved or changed.",
+    "network": "None. The app has no network entitlement and its source contains no network calls.",
+    "account": "No account or sign-in.",
+    "permissions": [
+      "Files and folders you choose in the Open or Save panel (read and write)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English"
+    ]
+  },
+  "limits": [
+    "Compares file bytes, not drawings: exporters that stamp the export time into every file make unchanged sheets show as changed",
+    "Does not read title blocks, revision clouds or descriptions; sheet number and revision come from the filename",
+    "Reads one folder level only; no batch renaming, emailing, cloud sync or CAD plug-ins",
+    "The unissued draft is not saved: closing the window discards it (the register itself autosaves)",
+    "Filename parsing accuracy on real office conventions has not been measured"
+  ],
+  "alternatives": [
+    {
+      "name": "Excel issue sheet templates",
+      "what": "Spreadsheet registers updated by hand",
+      "gap": "Cannot tell whether a file changed but kept its revision",
+      "source": "Apps/IssueSheet/PRODUCT.md",
+      "checked": null
+    },
+    {
+      "name": "Archicad Transmittal Sets and other CAD schedules",
+      "what": "Issue tools inside a specific CAD application",
+      "gap": "Tied to one CAD tool rather than working from the exported files",
+      "source": "Apps/IssueSheet/PRODUCT.md",
+      "checked": null
+    },
+    {
+      "name": "Drawing Register Exporter",
+      "what": "Paid Revit add-in that exports a drawing register",
+      "gap": "Revit-only (Windows)",
+      "source": "docs/research/daily-ideas/2026-12-09-issue-sheet.md",
+      "checked": "2026-12-09"
+    },
+    {
+      "name": "Practice-management suites with register modules",
+      "what": "Subscription software with drawing register and transmittal modules",
+      "gap": "Part of a larger subscription",
+      "source": "Apps/IssueSheet/PRODUCT.md",
+      "checked": null
+    }
+  ],
+  "difference": "It works from the exported files of any CAD tool and compares their contents with earlier issues, so a sheet that changed without a new revision is caught before the set goes out.",
+  "faqs": [
+    {
+      "q": "Can I keep a drawing register on a Mac without Excel?",
+      "a": "Yes. Issue Sheet keeps the register as a document on your Mac and exports it as PDF or CSV for Excel or Numbers."
+    },
+    {
+      "q": "Does it work with Archicad, Vectorworks or Revit?",
+      "a": "It works from exported files (PDF, DWG, DXF, IFC, RVT, PLN, VWX) named with a sheet number and revision, so it is not tied to one CAD tool. It is not a CAD plug-in."
+    },
+    {
+      "q": "How does it know a sheet changed?",
+      "a": "It fingerprints each file with SHA-256 and compares it with earlier issues. Note that exporters that embed a timestamp make every re-export look changed."
+    },
+    {
+      "q": "Does it read the title block?",
+      "a": "No. Sheet number and revision come from the filename; title blocks, revision clouds and descriptions are not read."
+    },
+    {
+      "q": "Are my drawings uploaded or changed?",
+      "a": "No. Drawings are only read on your Mac. There is no account and no network access."
+    }
+  ],
+  "sources": [
+    "Apps/IssueSheet/PRODUCT.md",
+    "Apps/IssueSheet/DESIGN.md",
+    "Apps/IssueSheet/APP-STORE-SUBMISSION.md",
+    "Apps/IssueSheet/App.entitlements",
+    "Apps/IssueSheet/project.yml",
+    "docs/research/daily-ideas/2026-12-09-issue-sheet.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

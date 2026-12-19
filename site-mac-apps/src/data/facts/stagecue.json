@@ -1,0 +1,109 @@
+{
+  "slug": "stagecue",
+  "name": "StageCue",
+  "storeName": "Stage Cue for Mac",
+  "subtitle": "Time cues from a run of show",
+  "track": "professional-preview",
+  "primaryQuery": "live event cue software mac",
+  "tagline": "Run a timed cue list and a speaker confidence monitor on a Mac",
+  "job": "Import a run-of-show CSV and run a cue-by-cue countdown from an operator window, with a separate confidence-monitor window for the speaker.",
+  "summary": "Stage Cue loads a run of show from a CSV file with a title, speaker and duration for each cue. The operator starts, pauses and steps through cues, adjusts time in 30-second steps and can black out the monitor. A separate confidence-monitor window shows the current cue and the remaining or overtime seconds.",
+  "audience": [
+    "Intended for live event AV operators"
+  ],
+  "inputs": [
+    "A run-of-show CSV with title, speaker and seconds columns",
+    "Cues added or edited in the app"
+  ],
+  "outputs": [
+    "A countdown for each cue in the operator window",
+    "A separate confidence-monitor window showing the current cue and time",
+    "The run of show exported as CSV"
+  ],
+  "steps": [
+    "Import a run-of-show CSV with ⌘O, or add and edit cues in the app",
+    "Reorder cues with Move up and Move down while the timer is stopped",
+    "Open the confidence monitor with ⇧⌘M and move it to the display you want",
+    "Start or pause with ⌘↩ or Space, step with ⌘[ and ⌘], and adjust time by 30 seconds with ⌘- and ⌘=",
+    "Export the run of show as CSV with ⌘E"
+  ],
+  "features": [
+    "CSV import (up to 1 MB) and export of the run of show",
+    "Add and edit cues with title, speaker and duration",
+    "Countdown that uses a monotonic clock and shows overtime",
+    "Separate confidence-monitor window for the speaker",
+    "Blackout toggle (⌘B)",
+    "Cue reordering that is refused while the timer runs",
+    "Show menu shortcuts: Start/Pause ⌘↩, Previous ⌘[, Next ⌘], Reset ⇧⌘R, −30 s ⌘-, +30 s ⌘=, Blackout ⌘B, Monitor ⇧⌘M, Import ⌘O, Export ⌘E",
+    "VoiceOver sentences for cue rows and the timer"
+  ],
+  "privacy": {
+    "processing": "Everything runs on this Mac; cue files stay local.",
+    "network": "None. The app has no network entitlement and the source contains no network calls.",
+    "account": "No account.",
+    "permissions": [
+      "Files you choose (read/write, for importing and exporting CSV)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Vietnamese",
+      "Chinese (Simplified)",
+      "Interface localized in 9 languages besides English; not native-reviewed. CSV headers, sample cues and engine errors stay English."
+    ]
+  },
+  "limits": [
+    "The confidence monitor is an app window; external-display connection is not verified by the app",
+    "No NDI, OBS or other video output",
+    "Not tested on live-event hardware, through sleep and wake, or over two-hour runs",
+    "The run of show is saved only when you export the CSV",
+    "Test your display setup before a live event"
+  ],
+  "alternatives": [],
+  "difference": "It is a single local Mac app that times a CSV run of show and shows a separate speaker monitor, with no account, network or telemetry.",
+  "faqs": [
+    {
+      "q": "Can I run a show timer from a CSV on my Mac?",
+      "a": "Yes. Import a CSV with title, speaker and seconds columns (up to 1 MB), then step through the cues and run each countdown from the operator window."
+    },
+    {
+      "q": "Does Stage Cue show a timer to the speaker?",
+      "a": "Yes. A separate confidence-monitor window shows the current cue and remaining or overtime seconds. You place that window on a display yourself; the app does not verify the display connection."
+    },
+    {
+      "q": "Does Stage Cue output to NDI or OBS?",
+      "a": "No. The monitor is an ordinary app window, and there is no NDI or OBS output."
+    },
+    {
+      "q": "Can I adjust time during a cue?",
+      "a": "Yes. Use −30 s (⌘-) and +30 s (⌘=), and toggle blackout with ⌘B. Reordering cues is disabled while the timer is running."
+    },
+    {
+      "q": "Does it need an internet connection or an account?",
+      "a": "No. Stage Cue has no network access and no account; cue files stay on your Mac."
+    }
+  ],
+  "sources": [
+    "Apps/StageCue/PRODUCT.md",
+    "Apps/StageCue/DESIGN.md",
+    "Apps/StageCue/STORE-LISTING.md",
+    "Apps/StageCue/App.entitlements",
+    "Apps/StageCue/project.yml",
+    "Apps/StageCue/Sources/StageCuePresentation.swift",
+    "Apps/StageCue/Sources/ShowLogic.swift",
+    "Apps/StageCue/Fixtures/sample.csv",
+    "Apps/StageCue/Resources/Localizable.xcstrings",
+    "docs/PRODUCT-PREVIEW.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

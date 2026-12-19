@@ -1,0 +1,132 @@
+{
+  "slug": "parity",
+  "name": "Parity",
+  "storeName": "Parity: Translation QA",
+  "subtitle": "Check XLIFF before delivery",
+  "track": "professional-preview",
+  "primaryQuery": "xliff translation qa checker mac",
+  "tagline": "Check bilingual XLIFF files for number, tag and term errors",
+  "job": "Bilingual XLIFF files (and an optional glossary) go in; a list of segments with wrong numbers, lost tags, untranslated text and inconsistencies, plus a PDF QA report and CSV, come out.",
+  "summary": "Parity runs a translation QA pass on the Mac. It reads XLIFF 1.2 and 2.x files, including .sdlxliff and .mqxliff, runs ten checks and shows only the segments that need attention, source above target with the problem marked in both. False alarms can be marked \"Not an error\", and the marks survive a re-check after fixes are made in the CAT tool.",
+  "audience": [
+    "Intended for freelance translators, revisers and small translation agencies working on a Mac"
+  ],
+  "inputs": [
+    "Bilingual XLIFF files: .xlf, .xliff, .sdlxliff, .mqxliff (read-only)",
+    "Optional glossary as CSV or tab-separated file"
+  ],
+  "outputs": [
+    "On-screen findings grouped as Errors, Check and Style, with a delivery verdict",
+    "PDF QA report, verified by read-back",
+    "Findings as CSV"
+  ],
+  "steps": [
+    "Drop the XLIFF files or Add Files (⌘O); optionally choose a glossary (⇧⌘G)",
+    "Read the verdict and walk the findings with ⌘] and ⌘[",
+    "Mark false alarms \"Not an error\" (⌘K)",
+    "Fix the rest in your CAT tool and Check Again (⌘R)",
+    "Export the QA report (⌘E) or findings as CSV (⌥⌘E)"
+  ],
+  "features": [
+    "Numbers check in any grouping or decimal notation (1,250 = 1.250 = 1 250) and any Unicode digits",
+    "Inline tags checked by kind and id, in any order",
+    "Untranslated (missing or empty) targets, target same as source",
+    "Links and email addresses copied exactly",
+    "Required terminology from your glossary",
+    "Inconsistent target or source across all loaded files",
+    "End punctuation across scripts and spacing",
+    "\"Not an error\" marks that are undoable and survive a re-check",
+    "Skips units marked translate=\"no\""
+  ],
+  "privacy": {
+    "processing": "Parsing and checks run on this Mac; files are only read and never changed.",
+    "network": "None. The app has no network entitlement and its source contains no network calls.",
+    "account": "No account or sign-in.",
+    "permissions": [
+      "Files and folders you choose in the Open or Save panel (read and write)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English"
+    ]
+  },
+  "limits": [
+    "Checks the form of a translation, not its meaning: no grammar, spelling or style checks",
+    "Does not edit or write XLIFF; fixes are made in your CAT tool",
+    "No TMX, TBX or DOCX bilingual tables, regex custom checks or per-locale number-format rules",
+    "\"Not an error\" marks are kept only while the window is open; projects are not saved",
+    "No machine translation or AI"
+  ],
+  "alternatives": [
+    {
+      "name": "ApSIC Xbench",
+      "what": "Translation QA tool sold by annual subscription",
+      "gap": "Windows only",
+      "source": "docs/research/daily-ideas/2026-12-13-parity.md",
+      "checked": "2026-12-13"
+    },
+    {
+      "name": "Verifika",
+      "what": "Paid translation QA tool",
+      "gap": "Windows only",
+      "source": "docs/research/daily-ideas/2026-12-13-parity.md",
+      "checked": "2026-12-13"
+    },
+    {
+      "name": "QA Distiller",
+      "what": "Free translation QA tool",
+      "gap": "Windows only",
+      "source": "docs/research/daily-ideas/2026-12-13-parity.md",
+      "checked": "2026-12-13"
+    },
+    {
+      "name": "Okapi CheckMate",
+      "what": "Free, cross-platform QA checker for bilingual files",
+      "gap": "Requires Java",
+      "source": "docs/research/daily-ideas/2026-12-13-parity.md",
+      "checked": "2026-12-13"
+    },
+    {
+      "name": "QA built into the CAT tool",
+      "what": "Checks inside the translation editor",
+      "gap": "Described in the research as limited compared with a separate QA pass",
+      "source": "docs/research/daily-ideas/2026-12-13-parity.md",
+      "checked": "2026-12-13"
+    }
+  ],
+  "difference": "It runs a separate XLIFF QA pass natively on the Mac, across files from different CAT tools, without a Windows virtual machine or Java.",
+  "faqs": [
+    {
+      "q": "Is there an Xbench-style QA checker for Mac?",
+      "a": "Parity is a native Mac app that runs ten QA checks on bilingual XLIFF files, including numbers, tags, terminology and consistency."
+    },
+    {
+      "q": "Which file formats does Parity read?",
+      "a": "XLIFF 1.2 and 2.x, including the XLIFF-based .sdlxliff and .mqxliff files that CAT tools export. TMX, TBX and DOCX bilingual tables are not supported."
+    },
+    {
+      "q": "Does Parity change my files?",
+      "a": "No. It only reads them; fixes are made in your CAT tool, and ⌘R checks again."
+    },
+    {
+      "q": "Does it check grammar or spelling?",
+      "a": "No. It checks the form of a translation, such as numbers, tags and terms, not its meaning, grammar, spelling or style."
+    },
+    {
+      "q": "Are client files uploaded?",
+      "a": "No. Checks run on your Mac with no account and no network access."
+    }
+  ],
+  "sources": [
+    "Apps/Parity/PRODUCT.md",
+    "Apps/Parity/DESIGN.md",
+    "Apps/Parity/APP-STORE-SUBMISSION.md",
+    "Apps/Parity/App.entitlements",
+    "Apps/Parity/project.yml",
+    "docs/research/daily-ideas/2026-12-13-parity.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

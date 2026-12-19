@@ -1,0 +1,127 @@
+{
+  "slug": "privatescribe",
+  "name": "PrivateScribe",
+  "storeName": "Private Scribe for Mac",
+  "subtitle": "Audio to notes for review",
+  "track": "professional-preview",
+  "primaryQuery": "private meeting transcription and notes mac",
+  "tagline": "Turn consented session audio into reviewed notes on your Mac",
+  "job": "Record or import session audio with consent and turn it into an on-device transcript and an editable SOAP or DAP note you review before export.",
+  "summary": "Private Scribe records or imports audio after you confirm consent, transcribes it with on-device English speech recognition, and drafts a SOAP or DAP note for you to edit. Where Apple's on-device language model is available it drafts the note; otherwise it fills a manual template. A note cannot be exported until you confirm review and no template markers remain.",
+  "audience": [
+    "Intended for solo therapists",
+    "Intended for mediators"
+  ],
+  "inputs": [
+    "Microphone recording made in the app after consent",
+    "Imported audio files"
+  ],
+  "outputs": [
+    "An editable transcript",
+    "A reviewed SOAP or DAP note exported as a plain-text file"
+  ],
+  "steps": [
+    "Confirm participant consent",
+    "Start recording (⇧⌘R) or import an audio file (⌘O)",
+    "Transcribe the recording on this Mac (⌘T) and check the transcript",
+    "Draft a SOAP or DAP note locally (⇧⌘D) and edit it",
+    "Confirm review and export the note as plain text (⌘E)"
+  ],
+  "features": [
+    "Consent step before recording, with a visible recording indicator and elapsed time",
+    "On-device English speech recognition (on-device processing is required, with no server fallback)",
+    "Note draft in SOAP or DAP format using Apple's on-device language model where available, or a manual template otherwise",
+    "Review strip showing Consent, Transcript checked, Draft and Reviewed, plus the next required step",
+    "Export blocked while any template placeholder remains or before review is confirmed",
+    "App-created recordings kept in the app's sandboxed storage until you delete them, with an option to delete after export; imported audio is never deleted",
+    "A pending recording can be recovered after relaunch",
+    "Session menu shortcuts: Record ⇧⌘R, Import ⌘O, Transcribe ⌘T, Cancel ⌘., Draft ⇧⌘D, Export ⌘E, Clear Session ⇧⌘⌫"
+  ],
+  "privacy": {
+    "processing": "Speech recognition runs on this Mac with on-device recognition required; note drafting uses Apple's on-device language model when available, otherwise a manual template.",
+    "network": "None. The app has no network entitlement and the source contains no network calls.",
+    "account": "No account.",
+    "permissions": [
+      "Microphone (only after you confirm consent and start recording)",
+      "Speech recognition (asked when you transcribe)",
+      "Files you choose (read/write, for importing audio and exporting notes)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Vietnamese",
+      "Chinese (Simplified)",
+      "Interface (window chrome) localized in 9 languages besides English; not native-reviewed. Speech recognition, status messages and note templates are English only."
+    ]
+  },
+  "limits": [
+    "Speech recognition is English only",
+    "Transcripts and drafts can omit or mishear information; you must review against the source",
+    "Transcript and draft text are kept in memory only and are lost when the app quits; only a pending recording is recoverable",
+    "Does not diagnose or give treatment advice, and local processing alone does not establish HIPAA or legal compliance",
+    "No system-audio capture and no EHR integration",
+    "Drafting with the on-device language model needs a Mac where Apple's model is available; otherwise a manual template is used"
+  ],
+  "alternatives": [
+    {
+      "name": "Apple Notes / Voice Memos transcription",
+      "what": "Built-in macOS transcription",
+      "gap": null,
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "Otter.ai",
+      "what": "Transcription and meeting notes service",
+      "gap": "Cloud web and app service, sold by subscription",
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    }
+  ],
+  "difference": "Audio is recognized on the Mac with on-device processing required, and the app will not export a note until you confirm review and every template placeholder is filled.",
+  "faqs": [
+    {
+      "q": "Can I transcribe a therapy session on my Mac without uploading it?",
+      "a": "Private Scribe requests on-device speech recognition only and has no network access. Recognition is English only and depends on on-device recognition being available on your Mac."
+    },
+    {
+      "q": "Does Private Scribe write SOAP or DAP notes?",
+      "a": "It drafts a SOAP or DAP note for you to edit. Where Apple's on-device language model is available it fills the draft; otherwise it provides a manual template. You must review the note before it can be exported."
+    },
+    {
+      "q": "Is Private Scribe HIPAA compliant?",
+      "a": "No compliance is claimed. Local processing alone does not establish HIPAA or legal compliance."
+    },
+    {
+      "q": "What happens to the recording?",
+      "a": "Recordings made in the app stay in its sandboxed storage until you delete them or choose deletion after export. Imported audio is never deleted. Deletion is not secure erasure."
+    },
+    {
+      "q": "Is my transcript saved if the app quits?",
+      "a": "No. Transcript and draft text stay in memory only. A pending recording can be recovered after relaunch and transcribed again."
+    }
+  ],
+  "sources": [
+    "Apps/PrivateScribe/PRODUCT.md",
+    "Apps/PrivateScribe/DESIGN.md",
+    "Apps/PrivateScribe/STORE-LISTING.md",
+    "Apps/PrivateScribe/App.entitlements",
+    "Apps/PrivateScribe/project.yml",
+    "Apps/PrivateScribe/Sources/ScribeSeams.swift",
+    "Apps/PrivateScribe/Sources/App.swift",
+    "Apps/PrivateScribe/Resources/Localizable.xcstrings",
+    "docs/PRODUCT-PREVIEW.md",
+    "strategy/LEDGER.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

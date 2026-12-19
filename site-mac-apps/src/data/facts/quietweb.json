@@ -1,0 +1,137 @@
+{
+  "slug": "quietweb",
+  "name": "QuietWeb",
+  "storeName": "QuietWeb for Mac",
+  "subtitle": "Hide selected Safari feeds",
+  "track": "parked-lifetime",
+  "primaryQuery": "safari content blocker mac",
+  "tagline": "Hide YouTube recommendations and social feed links in Safari",
+  "job": "Enable one or both bundled Safari content blockers so selected recommendation and discovery links on YouTube, Instagram, X and Reddit are hidden.",
+  "summary": "QuietWeb contains two Safari content-blocker extensions with fixed CSS-hiding rules: one for YouTube recommendations, Shorts and the related-video panel, and one for Instagram Reels/Explore, X Explore/trending and Reddit Popular/All links. The app shows Safari's reported state for each extension and can ask Safari to reload the rules. Search, playback and ordinary navigation are not blocked.",
+  "audience": [
+    "Intended for Safari users who want fewer prompts into recommendation feeds while keeping search and intentional browsing"
+  ],
+  "inputs": [
+    "None: the rules are bundled; you choose which pack to enable in Safari"
+  ],
+  "outputs": [
+    "Selected page elements hidden in Safari on the listed sites"
+  ],
+  "steps": [
+    "Open QuietWeb and choose the YouTube (⌘1) or Social shortcuts (⌘2) pack",
+    "Enable that extension in Safari's settings",
+    "Check status (⌘R) to see Safari's reported state",
+    "Reload rules (⇧⌘R) if needed",
+    "Disable the extension in Safari at any time to undo"
+  ],
+  "features": [
+    "YouTube pack: hides the home recommendation grid, the Shorts shelf and navigation link, and the related-video panel on youtube.com, www.youtube.com and m.youtube.com",
+    "Social shortcuts pack: hides Instagram Reels and Explore links, X/Twitter Explore and trending links, and Reddit Popular and All links",
+    "Two separate Safari extensions that can be enabled independently",
+    "Shows Safari's reported enabled state for each pack, with a symbol and a word",
+    "Requests a rule reload from Safari",
+    "Rule Pack menu: YouTube ⌘1, Social shortcuts ⌘2, Check status ⌘R, Reload rules ⇧⌘R"
+  ],
+  "privacy": {
+    "processing": "The extensions only hand Safari a fixed, bundled list of CSS-hiding rules; Safari applies them. The extension code does not receive page content, the pages you visit or your browsing history, and the app does not read or store browsing history.",
+    "network": "No network access in the app or either extension: none has the outgoing-network entitlement, and the source contains no network calls. The rules hide page elements only and do not block network requests. No telemetry or analytics.",
+    "account": "No account needed.",
+    "permissions": [
+      "App Sandbox for the app and both extensions",
+      "Safari content-blocker extensions, each enabled by you in Safari"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Vietnamese",
+      "Simplified Chinese"
+    ]
+  },
+  "limits": [
+    "Not an ad blocker: it does not block ads, trackers, network requests, video playback or whole sites",
+    "Covers only the listed sites and elements; you cannot add your own rules",
+    "Site changes can stop a rule from matching; an extension shown as enabled does not prove the rules still work",
+    "Safari only; each extension must be enabled separately in Safari",
+    "Hiding on real pages has not yet been verified in a signed Safari test build",
+    "Interface strings for 9 languages besides English are machine-drafted and not native-reviewed; extension names and descriptions remain in English"
+  ],
+  "alternatives": [
+    {
+      "name": "Safari's built-in controls",
+      "what": "Safari's own settings, named in the product brief as the substitute to validate against",
+      "gap": null,
+      "source": "Apps/QuietWeb/PRODUCT.md",
+      "checked": null
+    },
+    {
+      "name": "Wipr",
+      "what": "Safari ad and privacy blocker listed in the project's paid-chart research",
+      "gap": null,
+      "source": "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "SocialFocus",
+      "what": "Social distraction blocker named in the project's research",
+      "gap": null,
+      "source": "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "UnTrap",
+      "what": "Social distraction blocker named in the project's research",
+      "gap": null,
+      "source": "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+      "checked": "2026-12-06"
+    }
+  ],
+  "difference": "QuietWeb hides only specific feed and discovery links with fixed CSS rules, leaving search, playback and the rest of each site untouched.",
+  "faqs": [
+    {
+      "q": "Can I hide YouTube recommendations and Shorts in Safari on a Mac?",
+      "a": "Yes. QuietWeb's YouTube pack hides the home recommendation grid, the Shorts shelf and link, and the related-video panel once you enable it in Safari."
+    },
+    {
+      "q": "Is QuietWeb an ad blocker?",
+      "a": "No. It does not block ads, trackers or network requests; it only hides selected page elements with CSS."
+    },
+    {
+      "q": "Can QuietWeb see the websites I visit?",
+      "a": "No. The extensions give Safari a fixed rule list and Safari applies it; the extension code does not receive page content or browsing history."
+    },
+    {
+      "q": "Does it block YouTube or Instagram entirely?",
+      "a": "No. Search, playback and ordinary navigation keep working; only the listed recommendation and discovery links are hidden."
+    },
+    {
+      "q": "What happens if a site changes its layout?",
+      "a": "A rule may stop matching and the element will reappear. Safari reporting the extension as enabled does not prove the rules still work."
+    }
+  ],
+  "sources": [
+    "Apps/QuietWeb/PRODUCT.md",
+    "Apps/QuietWeb/DESIGN.md",
+    "Apps/QuietWeb/FEATURE-REVISION.md",
+    "Apps/QuietWeb/STORE-LISTING.md",
+    "Apps/QuietWeb/App.entitlements",
+    "Apps/QuietWeb/Blocker/Blocker.entitlements",
+    "Apps/QuietWeb/SocialBlocker/Blocker.entitlements",
+    "Apps/QuietWeb/Blocker/Sources/RequestHandler.swift",
+    "Apps/QuietWeb/Blocker/Resources/blockerList.json",
+    "Apps/QuietWeb/SocialBlocker/Resources/blockerList.json",
+    "Apps/QuietWeb/project.yml",
+    "Apps/QuietWeb/Resources/Localizable.xcstrings",
+    "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

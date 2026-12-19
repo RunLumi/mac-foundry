@@ -1,0 +1,87 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { CATALOG } from '../data/catalog';
+import { BASE_PATH, CONTENT_UPDATED, HOME_URL, PUBLISHER, SITE_ORIGIN } from '../data/site';
+import { isOffline, longDate } from '../lib/format';
+import { ORG_ID, breadcrumbNode, graph, webPageNode } from '../lib/schema';
+
+export const prerender = true;
+
+const path = `${BASE_PATH}about/`;
+const url = new URL(path, SITE_ORIGIN).toString();
+const title = 'How RunLumi builds and tests its Mac apps';
+const description =
+  'Who makes RunLumi Mac apps, how each one is built and tested, what "works offline" means on this site, and where the facts on each app page come from.';
+const offlineCount = CATALOG.filter(isOffline).length;
+const crumbs = [
+  { name: 'Mac apps', url: HOME_URL },
+  { name: 'How we build', url },
+];
+const jsonLd = graph([
+  { ...webPageNode(url, title, description, ORG_ID), '@type': 'AboutPage' },
+  breadcrumbNode(crumbs),
+]);
+---
+
+<SiteLayout title={`${title} | RunLumi`} description={description} path={path} jsonLd={jsonLd} crumbs={crumbs}>
+  <main id="main" class="about">
+    <section class="intro" aria-labelledby="about-title">
+      <p class="kicker">How we build</p>
+      <h1 id="about-title">How RunLumi builds and tests its Mac apps</h1>
+      <p class="lede">
+        RunLumi makes small native Mac apps, each for one job people do with their own files. {CATALOG.length} apps are on this site; one is on sale and the rest are in development.
+      </p>
+    </section>
+
+    <section aria-labelledby="who-title">
+      <h2 id="who-title">Who makes and sells the apps</h2>
+      <dl class="privacy">
+        <dt>Maker</dt>
+        <dd>RunLumi, at <a href="https://runlumi.app/">runlumi.app</a>.</dd>
+        <dt>Publisher and seller</dt>
+        <dd>{PUBLISHER.name}, which publishes the apps on the Mac App Store and answers support requests.</dd>
+        <dt>Support</dt>
+        <dd><a href={PUBLISHER.supportUrl}>Mac app support</a></dd>
+        <dt>Privacy policy</dt>
+        <dd><a href={PUBLISHER.privacyUrl}>Mac app privacy policy</a></dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="choose-title">
+      <h2 id="choose-title">How we choose what to build</h2>
+      <p>
+        We start from a job that costs someone time or risk every week, such as checking what changed between two contract drafts, and from the tools they use for it today, including the free ones built into macOS. An app is worth building only if it does that job better for a specific person. Each app page names those other tools and where they fall short for the job.
+      </p>
+    </section>
+
+    <section aria-labelledby="build-title">
+      <h2 id="build-title">How the apps are built</h2>
+      <ul class="principles">
+        <li><strong>Native code.</strong> Swift and SwiftUI, using AppKit where macOS behaviour needs it. No web views wrapped as apps.</li>
+        <li><strong>Sandboxed where macOS allows.</strong> Apps on the Mac App Store run in the App Sandbox and can open only the files you choose. WorkspaceFlow is the exception: arranging other apps' windows needs Accessibility access, which the sandbox does not allow.</li>
+        <li><strong>Local processing.</strong> {offlineCount} of {CATALOG.length} apps make no network connections. VoiceLocal connects only if you ask it to download an optional speech model, and never uploads audio.</li>
+        <li><strong>No accounts, ads or tracking.</strong> None of the apps asks you to sign in, shows ads or includes analytics.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="test-title">
+      <h2 id="test-title">How the apps are tested</h2>
+      <p>
+        Each app's core logic, such as the comparison engine in Redline or the Bates numbering in LegalBinder, is covered by automated tests that run on every change. The tests use synthetic files made for testing, never customer documents. Screenshots on this site show real builds working on synthetic data; names such as "Northwind Cartography" in them are invented.
+      </p>
+      <p>
+        Every app page has a section on its limits. It lists what the app does not do and where its results need checking by hand, taken from the same test notes.
+      </p>
+    </section>
+
+    <section aria-labelledby="facts-title">
+      <h2 id="facts-title">Where the facts on this site come from</h2>
+      <p>
+        Each app page is generated from that app's product notes, its sandbox entitlements and the languages it ships with. Prices, versions and availability come only from the public Mac App Store listing; an app with no listing is marked in development, with no price. Comparisons with other products come from our own research and carry the date we last checked them.
+      </p>
+      <p>
+        These pages were last checked against the builds on <time datetime={CONTENT_UPDATED}>{longDate(CONTENT_UPDATED)}</time>. To report a mistake, use <a href={PUBLISHER.supportUrl}>Mac app support</a>.
+      </p>
+    </section>
+  </main>
+</SiteLayout>

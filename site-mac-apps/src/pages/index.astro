@@ -1,129 +1,147 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { APPS, SITE_ORIGIN, PAGE_DESCRIPTION, PAGE_PATH, PAGE_TITLE } from '../data/apps';
+import AppRow from '../components/AppRow.astro';
+import FaqList from '../components/FaqList.astro';
+import { AVAILABLE, CATALOG, EVERYDAY, PROFESSIONAL } from '../data/catalog';
+import { GUIDES } from '../data/guides';
+import { BASE_PATH, HOME_DESCRIPTION, HOME_TITLE, HOME_URL } from '../data/site';
+import type { Faq } from '../data/types';
+import { isOffline } from '../lib/format';
+import { faqNode, graph, itemListNode, webPageNode } from '../lib/schema';
 
 export const prerender = true;
 
-const pageUrl = new URL(PAGE_PATH, SITE_ORIGIN).toString();
-const collectionId = `${pageUrl}#collection`;
+const lead = AVAILABLE[0];
+const offlineCount = CATALOG.filter(isOffline).length;
+const onlineExceptions = CATALOG.filter((app) => !isOffline(app));
+const inDevelopment = CATALOG.length - AVAILABLE.length;
+const collectionId = `${HOME_URL}#apps`;
+const needsAccount = CATALOG.filter((app) => !/^no account/i.test(app.privacy.account));
+const macOSVersions = [...new Set(CATALOG.map((app) => app.requirements.macOS ?? 'unknown'))].sort();
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${SITE_ORIGIN}/#organization`,
-      name: 'RunLumi',
-      url: `${SITE_ORIGIN}/`,
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${pageUrl}#webpage`,
-      url: pageUrl,
-      name: PAGE_TITLE,
-      description: PAGE_DESCRIPTION,
-      inLanguage: 'en',
-      isPartOf: { '@id': `${SITE_ORIGIN}/#organization` },
-      about: { '@id': collectionId },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'RunLumi', item: `${SITE_ORIGIN}/` },
-        { '@type': 'ListItem', position: 2, name: 'Mac apps', item: pageUrl },
-      ],
-    },
-    {
-      '@type': 'ItemList',
-      '@id': collectionId,
-      name: 'RunLumi Mac apps in development',
-      numberOfItems: APPS.length,
-      itemListElement: APPS.map((app, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: app.name,
-        description: app.job,
-        url: `${pageUrl}#${app.slug}`,
-      })),
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Can I download these Mac apps now?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'No. All ten are in development and none is available to download yet. This page will say so when a release is ready.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Who makes these apps?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'RunLumi, at runlumi.app, builds them as small, single-purpose Mac utilities for ordinary Mac users.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Will these apps be free?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Pricing has not been announced. Nothing on this page is a price or an offer.',
-          },
-        },
-      ],
-    },
-  ],
-};
+const faqs: readonly Faq[] = [
+  {
+    q: 'Which RunLumi Mac apps can I buy now?',
+    a: AVAILABLE.length > 0
+      ? `${AVAILABLE.map((app) => `${app.name} (${app.release?.price} on the Mac App Store)`).join(', ')}. The other ${inDevelopment} apps on this page are in development and cannot be bought or downloaded yet.`
+      : 'None yet. Every app on this page is in development.',
+  },
+  {
+    q: 'Do these apps upload my files?',
+    a: `No. Each app works on files you choose, on your Mac. ${offlineCount} of the ${CATALOG.length} apps make no network connections at all.${onlineExceptions.length > 0 ? ` The exception is ${onlineExceptions.map((app) => app.name).join(' and ')}, which connects only for the purpose its page describes.` : ''}`,
+  },
+  {
+    q: 'Do I need an account or a subscription?',
+    a: [
+      needsAccount.length === 0 ? 'No account is needed for any of these apps.' : `Only ${needsAccount.map((app) => app.name).join(' and ')} asks for an account.`,
+      AVAILABLE.length > 0 ? `${AVAILABLE.map((app) => app.name).join(' and ')} ${AVAILABLE.length === 1 ? 'is a' : 'are'} one-time purchase${AVAILABLE.length === 1 ? '' : 's'} on the Mac App Store.` : '',
+      'Prices for the apps in development have not been announced.',
+    ].filter(Boolean).join(' '),
+  },
+  {
+    q: 'Which version of macOS do the apps need?',
+    a: macOSVersions.length === 1
+      ? `Every app on this page requires macOS ${macOSVersions[0]} or later.`
+      : `It depends on the app: ${macOSVersions.join(', ')} or later. Each app page lists its requirement.`,
+  },
+  {
+    q: 'Who makes these apps?',
+    a: 'RunLumi builds them. Cloudjet Solutions Pte. Ltd. publishes them on the Mac App Store and runs support.',
+  },
+];
+
+const jsonLd = graph([
+  webPageNode(HOME_URL, HOME_TITLE, HOME_DESCRIPTION, collectionId),
+  itemListNode(collectionId, 'RunLumi Mac apps', CATALOG),
+  faqNode(HOME_URL, faqs),
+]);
 ---
 
-<SiteLayout>
-  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+<SiteLayout jsonLd={jsonLd}>
   <main id="main">
     <section class="intro" aria-labelledby="title">
-      <p class="kicker">Mac apps · in development</p>
-      <h1 id="title">Ten small tools, each for one ordinary job on your Mac.</h1>
+      <p class="kicker">RunLumi · Mac apps</p>
+      <h1 id="title">Mac apps for contracts, PDFs and everyday files, offline</h1>
       <p class="lede">
-        RunLumi is building a set of focused utilities for everyday Mac tasks: finding duplicate photos, exporting one clip from a video, making a screenshot readable as text. Each one is meant to do a single job well.
+        Each app does one job on files you choose and keeps the work on your Mac: no account, no upload. {offlineCount} of {CATALOG.length} make no network connections at all.
       </p>
-      <p class="status-line">
-        <strong>None of these apps is available to download yet.</strong> Details are in <a href="#status">Status</a>.
-      </p>
+      {lead?.release && (
+        <p class="status-line">
+          <strong>{lead.name} is on the Mac App Store for {lead.release.price}.</strong> The other {inDevelopment} apps are in development.
+        </p>
+      )}
     </section>
+
+    {lead?.release && (
+      <section class="feature" aria-labelledby="feature-title">
+        <div class="feature-text">
+          <p class="kicker kicker-live">On the Mac App Store</p>
+          <h2 id="feature-title">
+            <img class="app-icon" src={lead.icon} width="48" height="48" alt="" />
+            {lead.name}
+          </h2>
+          <p class="feature-tagline">{lead.tagline}</p>
+          <p>{lead.difference}</p>
+          <p class="actions">
+            <a class="button" href={lead.release.appStoreUrl} rel="noopener">Buy on the Mac App Store, {lead.release.price}</a>
+            <a class="button button-quiet" href={lead.path}>See {lead.name} features</a>
+          </p>
+        </div>
+        {lead.screenshot && (
+          <a class="feature-shot" href={lead.path} tabindex="-1" aria-hidden="true">
+            <img
+              src={lead.screenshot.src}
+              width={lead.screenshot.width}
+              height={lead.screenshot.height}
+              alt=""
+              fetchpriority="high"
+              decoding="async"
+            />
+          </a>
+        )}
+      </section>
+    )}
 
     <section class="apps" id="apps" aria-labelledby="apps-title">
-      <h2 id="apps-title">The ten apps</h2>
-      <ol class="ledger">
-        {APPS.map((app, index) => (
-          <li id={app.slug}>
-            <span class="num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{app.name}</h3>
-            <p>{app.job}</p>
-            <span class="tag">In development</span>
-          </li>
-        ))}
-      </ol>
+      <h2 id="apps-title">All {CATALOG.length} apps</h2>
+      <p class="section-intro">Every app has its own page with what it does, what it does not do, its privacy details and how it compares with other tools.</p>
+
+      <h3 class="group-title" id="professional">Professional tools in development</h3>
+      <ul class="ledger" aria-labelledby="professional">
+        {PROFESSIONAL.map((app) => <AppRow app={app} headingLevel="h4" />)}
+      </ul>
+
+      <h3 class="group-title" id="everyday">Everyday utilities in development</h3>
+      <ul class="ledger" aria-labelledby="everyday">
+        {EVERYDAY.map((app) => <AppRow app={app} headingLevel="h4" />)}
+      </ul>
     </section>
 
-    <section class="status" id="status" aria-labelledby="status-title">
-      <h2 id="status-title">Status</h2>
-      <p>
-        Each app is in development. None has a release date, price, or download link yet. This page will be updated when a release is ready, and no app is offered for sale before then.
-      </p>
+    {GUIDES.length > 0 && (
+      <section aria-labelledby="guides-title">
+        <h2 id="guides-title">Guides</h2>
+        <ul class="guide-list">
+          {GUIDES.map((guide) => (
+            <li>
+              <a href={guide.path}>{guide.title}</a>
+              <p>{guide.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section aria-labelledby="principles-title">
+      <h2 id="principles-title">Rules every app follows</h2>
+      <ul class="principles">
+        <li><strong>Your files stay on your Mac.</strong> Work happens on the files you pick. Nothing is sent to a server for processing.</li>
+        <li><strong>No account.</strong> Open the app and start the job.</li>
+        <li><strong>Originals are not overwritten.</strong> An app that produces a file writes a new one. Nothing is deleted automatically; PhotoTidy moves one duplicate to the Trash only after you confirm.</li>
+        <li><strong>Limits are published.</strong> Each app page lists what the app does not do, taken from its test notes.</li>
+      </ul>
+      <p><a href={`${BASE_PATH}about/`}>Read how we build and test the apps</a></p>
     </section>
 
-    <section class="questions" id="questions" aria-labelledby="questions-title">
-      <h2 id="questions-title">Questions</h2>
-      <dl>
-        <dt>Can I download these Mac apps now?</dt>
-        <dd>No. All ten are in development and none is available to download yet.</dd>
-        <dt>Who makes these apps?</dt>
-        <dd>RunLumi, at <a href="https://runlumi.app/">runlumi.app</a>.</dd>
-        <dt>Will these apps be free?</dt>
-        <dd>Pricing has not been announced. Nothing on this page is a price or an offer.</dd>
-      </dl>
-    </section>
+    <FaqList faqs={faqs} />
   </main>
 </SiteLayout>

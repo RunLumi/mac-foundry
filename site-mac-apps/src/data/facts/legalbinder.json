@@ -1,0 +1,140 @@
+{
+  "slug": "legalbinder",
+  "name": "LegalBinder",
+  "storeName": "Legal Binder",
+  "subtitle": "Bates exhibit binders",
+  "track": "professional-demo",
+  "primaryQuery": "bates numbering exhibit binder mac",
+  "tagline": "Turn exhibit PDFs into one Bates-numbered, bookmarked binder",
+  "job": "A set of exhibit PDFs goes in; one Bates-numbered binder PDF with exhibit labels, an optional index page and bookmarks comes out, with the originals left unchanged.",
+  "summary": "Legal Binder assembles exhibit PDFs into a single binder on your Mac. It adds Bates numbers with your prefix and starting number, optional exhibit labels in an added margin, an optional index page listing each exhibit's Bates range, and a bookmark per exhibit. Before you build, a review ledger flags pages with possible identifiers or no text layer so you can check them.",
+  "audience": [
+    "Intended for solo litigators, small litigation firms and freelance paralegals"
+  ],
+  "inputs": [
+    "Exhibit PDFs (not password-locked)",
+    "Bates prefix and starting number"
+  ],
+  "outputs": [
+    "One binder PDF with Bates numbers on every page, exhibit labels, an optional index page and bookmarks",
+    "Review log CSV listing each flagged page and whether it was reviewed"
+  ],
+  "steps": [
+    "Add Exhibits (⌘O) and put them in order",
+    "Scan the exhibits (⌘R) to flag pages for review",
+    "Set the Bates prefix and start, and choose exhibit labels and the index page",
+    "Review each flag, tick the acknowledgement and build the exhibit PDF",
+    "Save; the app reads the saved file back and shows its page and bookmark counts"
+  ],
+  "features": [
+    "Bates numbers on every page with your prefix and starting number",
+    "Exhibit labels (A, B, C or 1, 2, 3) stamped in an added margin, never over page content",
+    "Optional index page with each exhibit's Bates range, and a bookmark per exhibit",
+    "Review ledger flagging pages with numbers shaped like Social Security or long account numbers, and pages with no text layer",
+    "Keyboard review: Mark Reviewed (⌘↩) and Mark Reviewed and Show Next (⇧⌘↩)",
+    "Find in exhibit (⌘F, ⌘G, ⇧⌘G) with highlighted matches",
+    "Go to Bates Number (⌘L), and the page's Bates number in the page footer",
+    "Export Review Log as CSV",
+    "Undo and Redo for reordering and removing exhibits"
+  ],
+  "privacy": {
+    "processing": "Scanning, numbering and binder assembly run on this Mac. Original PDFs are never modified.",
+    "network": "None. The app has no network entitlement and its source contains no network calls.",
+    "account": "No account or sign-in.",
+    "permissions": [
+      "Files and folders you choose in the Open or Save panel (read and write)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Vietnamese",
+      "Chinese (Simplified)",
+      "Chinese (Traditional)",
+      "Dutch",
+      "Polish",
+      "Turkish",
+      "Swedish",
+      "Indonesian"
+    ]
+  },
+  "limits": [
+    "Does not redact; review flags are a pattern-based aid, and a page without a flag is not assurance",
+    "Scanned pages need OCR before their text can be checked; the app does not do OCR",
+    "Pages are redrawn, so form fields, annotations, links and signatures are not kept",
+    "No court-rule compliance claim; check your court's rules for exhibit format",
+    "Interface translations are machine-drafted and not native-reviewed"
+  ],
+  "alternatives": [
+    {
+      "name": "Adobe Acrobat Pro",
+      "what": "Subscription PDF editor with Bates numbering",
+      "gap": "Batch exhibit labels need custom Actions",
+      "source": "strategy/validation/bates-exhibit-binder.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "Bundle Builder",
+      "what": "Mac App Store binder app for courts and tribunals, sold by subscription",
+      "gap": "Its listing did not mention Bates numbering at the time of research",
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "LIT SUITE (DocReviewPad)",
+      "what": "Legal exhibit apps for iPhone, iPad and Mac unlocked by a large in-app purchase",
+      "gap": "Sold as an auto-renewing all-apps purchase rather than a single binder tool",
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    }
+  ],
+  "difference": "It does one job end to end on the Mac: Bates numbers, margin exhibit labels, an index page and bookmarks in one binder, with a page-linked review step before building and a read-back of the saved file, without a subscription service or upload.",
+  "faqs": [
+    {
+      "q": "Can I Bates number exhibits offline on a Mac?",
+      "a": "Yes. Legal Binder numbers, labels, indexes and bookmarks the binder on your Mac with no network access and no account."
+    },
+    {
+      "q": "Does Legal Binder change my original PDFs?",
+      "a": "No. The originals are never modified; the binder is a new file saved where you choose."
+    },
+    {
+      "q": "Does it redact sensitive information?",
+      "a": "No. It flags pages that may contain identifiers so you can review them, but it does not redact, and a page without a flag is not a guarantee."
+    },
+    {
+      "q": "Will the exhibit label cover my page content?",
+      "a": "No. Labels are stamped in an added margin, never over the page content."
+    },
+    {
+      "q": "Are form fields and signatures kept?",
+      "a": "No. Pages are redrawn, so form fields, annotations, links and signatures are not kept."
+    },
+    {
+      "q": "Does it follow my court's exhibit rules?",
+      "a": "It makes no court-rule compliance claim. Check your court's rules for exhibit format."
+    }
+  ],
+  "sources": [
+    "Apps/LegalBinder/PRODUCT.md",
+    "Apps/LegalBinder/DESIGN.md",
+    "Apps/LegalBinder/APP-STORE.md",
+    "Apps/LegalBinder/STORE-LISTING.md",
+    "Apps/LegalBinder/App.entitlements",
+    "Apps/LegalBinder/project.yml",
+    "Apps/LegalBinder/Resources/Localizable.xcstrings",
+    "Sources/FoundryDocuments/ExhibitBinder.swift",
+    "strategy/validation/bates-exhibit-binder.md",
+    "strategy/LEDGER.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

@@ -1,0 +1,23 @@
+---
+import type { CatalogApp } from '../data/types';
+import { statusLabel } from '../lib/format';
+
+interface Props {
+  app: CatalogApp;
+  headingLevel?: 'h3' | 'h4';
+}
+
+const { app, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<li class="app-row" id={app.slug}>
+  <img class="app-icon" src={app.icon} width="56" height="56" alt="" loading="lazy" decoding="async" />
+  <div class="app-row-text">
+    <Heading class="app-row-name"><a href={app.path}>{app.name}</a></Heading>
+    <p>{app.tagline}</p>
+  </div>
+  <span class:list={['tag', { 'tag-live': app.release }]}>
+    {statusLabel(app)}{app.release && <span class="tag-price"> · {app.release.price}</span>}
+  </span>
+</li>

@@ -1,0 +1,127 @@
+{
+  "slug": "screentext",
+  "name": "ScreenText",
+  "storeName": "ScreenText for Mac",
+  "subtitle": "Extract text from images",
+  "track": "parked-lifetime",
+  "primaryQuery": "extract text from screenshot mac",
+  "tagline": "Extract editable text from a screenshot or image on your Mac",
+  "job": "Open, paste or drop a screenshot or still image and get editable text recognized on the Mac, ready to copy or save.",
+  "summary": "ScreenText recognizes text in a still image or pasted screenshot using Apple's Vision framework on the Mac. The oriented source image appears beside the editable text so you can check the result, then copy it or save a plain-text file. Nothing leaves the window unless you copy or save it.",
+  "audience": [
+    "Intended for Mac users who need text from screenshots or images"
+  ],
+  "inputs": [
+    "Still image files up to 64 MiB and 40 megapixels",
+    "A screenshot pasted from the clipboard (PNG or TIFF)",
+    "One image dropped onto the window"
+  ],
+  "outputs": [
+    "Editable recognized text",
+    "A plain-text file",
+    "Text copied to the clipboard"
+  ],
+  "steps": [
+    "Open an image (⌘O), paste a screenshot (⇧⌘V) or drop one image onto the window",
+    "Choose Auto or a specific recognition language",
+    "Review the source image beside the editable text",
+    "Copy the text (⇧⌘C) or save it as a text file (⌘S)"
+  ],
+  "features": [
+    "Local OCR with Apple Vision in accurate mode with language correction",
+    "Language picker offering Auto and the languages the installed Vision request supports",
+    "Paste a screenshot directly from the clipboard",
+    "Drag and drop of one still image, with plain reasons for refused items",
+    "Source preview beside the editable result",
+    "Character, word and line counter",
+    "Cancel recognition with ⌘.",
+    "ScreenText menu shortcuts: Open ⌘O, Paste ⇧⌘V, Cancel ⌘., Copy ⇧⌘C, Save ⌘S, Clear ⇧⌘⌫"
+  ],
+  "privacy": {
+    "processing": "Text recognition runs on this Mac with Apple's Vision framework. The preview and result stay in memory for the job and are cleared with it.",
+    "network": "None. The app has no network entitlement and the source contains no network calls.",
+    "account": "No account.",
+    "permissions": [
+      "Files you choose (read/write, for opening images and saving text)",
+      "Clipboard read only when you choose Paste Screenshot"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Vietnamese",
+      "Chinese (Simplified)",
+      "Interface localized in 9 languages besides English; not native-reviewed. Engine error details stay English. Recognition languages depend on what Vision supports on the Mac."
+    ]
+  },
+  "limits": [
+    "No screen recording, global hotkey or direct screen-region capture; you supply a screenshot or image",
+    "Reading order and accuracy vary, and accuracy has not been measured on real screenshots",
+    "Does not rebuild page layout or translate text",
+    "Inputs are limited to 64 MiB and 40 megapixels; large images are downsampled to 4,096 pixels on the long edge",
+    "One image at a time; no batch processing"
+  ],
+  "alternatives": [
+    {
+      "name": "macOS Live Text",
+      "what": "Built-in text selection in images",
+      "gap": null,
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "TextSniper",
+      "what": "Screen OCR app named as a category example",
+      "gap": null,
+      "source": "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+      "checked": null
+    }
+  ],
+  "difference": "It shows the source image beside fully editable text with a word and line count, and only explicit copy or save moves the text out of the window.",
+  "faqs": [
+    {
+      "q": "How do I copy text from a screenshot on a Mac?",
+      "a": "Paste the screenshot into ScreenText with ⇧⌘V (or open or drop the image), review the recognized text beside the source, then copy it with ⇧⌘C."
+    },
+    {
+      "q": "Does ScreenText upload my images?",
+      "a": "No. Recognition runs on the Mac with Apple's Vision framework, and the app has no network access."
+    },
+    {
+      "q": "Can ScreenText capture part of my screen?",
+      "a": "No. It does not record the screen or capture a region. Take the screenshot with macOS, then paste or open it in ScreenText."
+    },
+    {
+      "q": "Does it keep the layout or translate text?",
+      "a": "No. It returns plain editable text; reading order may vary, and it does not translate."
+    },
+    {
+      "q": "Which languages does it recognize?",
+      "a": "Auto, plus whichever languages Apple's Vision text recognition reports as supported on your Mac."
+    }
+  ],
+  "sources": [
+    "Apps/ScreenText/PRODUCT.md",
+    "Apps/ScreenText/DESIGN.md",
+    "Apps/ScreenText/FEATURE-REVISION.md",
+    "Apps/ScreenText/STORE-LISTING.md",
+    "Apps/ScreenText/App.entitlements",
+    "Apps/ScreenText/project.yml",
+    "Apps/ScreenText/Sources/App.swift",
+    "Apps/ScreenText/Sources/ScreenTextCommands.swift",
+    "Apps/ScreenText/Resources/Localizable.xcstrings",
+    "docs/LIFETIME-UTILITY-PORTFOLIO.md",
+    "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+    "strategy/LEDGER.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

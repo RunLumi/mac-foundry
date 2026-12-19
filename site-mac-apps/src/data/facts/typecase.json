@@ -1,0 +1,151 @@
+{
+  "slug": "typecase",
+  "name": "Typecase",
+  "storeName": "Typecase: Fonts & Licences",
+  "subtitle": "Project fonts, licence records",
+  "track": "professional-demo",
+  "primaryQuery": "font activation and licence management mac",
+  "tagline": "Activate fonts per project and record which licences cover each client",
+  "job": "Scan your font folders, group fonts into client projects, activate a project's fonts for the session and check each font against your licence records.",
+  "summary": "Typecase scans folders of OpenType, TrueType and collection fonts, flags conflicts, duplicates and clashes with installed fonts, and lets you group faces into projects with a client and intended use. Each project's fonts can be activated for the login session. Licence records feed a per-project coverage check (Covered, Not covered or Unknown) that you can export as a PDF and CSV handoff report.",
+  "audience": [
+    "Intended for designers",
+    "Intended for boutique design agencies"
+  ],
+  "inputs": [
+    "Folders or files of .otf, .ttf, .ttc, .otc and .dfont fonts",
+    "Licence details you enter (vendor, families, type, seats, licensee, covered clients, dates, order reference)",
+    "An optional link to a EULA or receipt file"
+  ],
+  "outputs": [
+    "Project fonts activated for the login session",
+    "A per-project coverage check",
+    "A client handoff report as PDF and CSV"
+  ],
+  "steps": [
+    "Add font files or folders with ⌘O; Typecase scans them and lists every face",
+    "Review problems: conflicts, duplicates, clashes with installed fonts and unreadable files",
+    "Create a project with ⌘N, set its client and intended use, and drag fonts onto it",
+    "Record licences and run the project's coverage check",
+    "Activate the project for your session and export the handoff report as PDF and CSV"
+  ],
+  "features": [
+    "Recursive font scan with progress and a Stop button (⌘.); finished files are kept",
+    "One row per face, including faces inside .ttc collections",
+    "Problem detection: same PostScript name with different bytes, identical duplicates, clashes with installed fonts, family gaps and unreadable files",
+    "Projects with a client and intended use; activation for the login session, keeping files another active project still uses",
+    "Check What Apps Get, showing which file answers to each PostScript name",
+    "Licence records with type (desktop, web, app, ePub, broadcast, other), seats, licensee, covered clients and a linked EULA or receipt",
+    "Coverage check per project font: Covered, Not covered or Unknown, with symbol, word and reason",
+    "Client handoff report exported as PDF and CSV with a disclaimer",
+    "Library search and filters by text, family, style, project and licence status"
+  ],
+  "privacy": {
+    "processing": "Everything runs on this Mac. Font files are only read; the library is saved as JSON in the app's Application Support folder.",
+    "network": "None. The app has no network entitlement, and the docs state no network, no account and no telemetry.",
+    "account": "No account.",
+    "permissions": [
+      "Files and folders you choose (read/write)",
+      "Remembers access to the font folders and licence files you add (app-scoped bookmarks)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Vietnamese",
+      "Chinese (Simplified)",
+      "Interface localized in 9 languages besides English; not native-reviewed. Engine labels and detailed licence editor fields stay English."
+    ]
+  },
+  "limits": [
+    "Licence tracking is record-keeping, not legal advice; Typecase does not read or interpret EULAs",
+    "No cloud or team sync and no shared libraries",
+    "No Adobe or other app plug-in and no auto-activation when a document opens",
+    "Does not install fonts into ~/Library/Fonts, edit or convert fonts",
+    "Large-library scans (2,000+ fonts) have been engine-tested on 120 files only"
+  ],
+  "alternatives": [
+    {
+      "name": "Font Book",
+      "what": "Free font manager built into macOS",
+      "gap": null,
+      "source": "Apps/Typecase/PRODUCT.md",
+      "checked": null
+    },
+    {
+      "name": "RightFont",
+      "what": "Mac font manager",
+      "gap": "App Store reviews from 2019–2022 reported slowness with large libraries and failed imports of 2,000+ fonts; FontBase's comparison page says it lacks licence management",
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "FontBase",
+      "what": "Cross-platform font manager with free and paid tiers",
+      "gap": null,
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "Extensis Connect Fonts / Monotype Connect",
+      "what": "Font management with licence-usage tracking",
+      "gap": "Subscription with cloud components",
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "Spreadsheets or Notion",
+      "what": "Manual licence logs",
+      "gap": "Cannot activate fonts",
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    }
+  ],
+  "difference": "Licence records are tied to projects and clients, so each project gets a Covered / Not covered / Unknown check and an exportable handoff report, alongside per-project activation, all locally with no account.",
+  "faqs": [
+    {
+      "q": "How do I track which font licences cover which client on a Mac?",
+      "a": "Record each licence in Typecase with its licensee and covered clients, group fonts into a project for that client, and the coverage check marks each font Covered, Not covered or Unknown with the reason."
+    },
+    {
+      "q": "Can Typecase activate fonts per project?",
+      "a": "Yes. Activating a project registers its font files for your login session, and deactivating keeps files that another active project still uses. It does not auto-activate fonts when a document opens."
+    },
+    {
+      "q": "Does Typecase move or copy my font files?",
+      "a": "No. Font files are only read. Linked EULAs or receipts are stored as a path and bookmark, never copied."
+    },
+    {
+      "q": "Is the coverage check legal advice?",
+      "a": "No. Licence tracking is record-keeping only, and Typecase does not read or interpret EULAs."
+    },
+    {
+      "q": "Does Typecase need an internet connection or account?",
+      "a": "No. It has no network access, no account and no telemetry; the library is stored locally."
+    },
+    {
+      "q": "Can it find duplicate or conflicting fonts?",
+      "a": "Yes. It flags identical duplicates, fonts with the same PostScript name but different bytes, and clashes with fonts already installed on the Mac."
+    }
+  ],
+  "sources": [
+    "Apps/Typecase/PRODUCT.md",
+    "Apps/Typecase/DESIGN.md",
+    "Apps/Typecase/APP-STORE.md",
+    "Apps/Typecase/App.entitlements",
+    "Apps/Typecase/project.yml",
+    "Apps/Typecase/Sources/TypecaseApp.swift",
+    "Apps/Typecase/Resources/Localizable.xcstrings",
+    "strategy/LEDGER.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}
