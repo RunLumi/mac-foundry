@@ -64,13 +64,19 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Scanning skips hidden items, package interiors, and symbolic links, and stops at its announced item limit. Allocated blocks can be unavailable or overlap for APFS clones; they are not an estimate of recoverable space. Reclaim never deletes files, does not read browsing history and never sends file names or paths. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
-- **What's New** (546/4000):
+- **What's New** (en-US, updated 2026-12-19):
 
   - Reclaim menu with shortcuts: Scan Folder (⌘O), Rescan Folder (⌘R), Cancel Scan (⌘.), Reveal in Finder (⇧⌘R), Export Filtered List (⌘E) and Clear Filters (⇧⌘K).
   - Drop a folder onto the window to scan it.
   - The largest file types show a proportional share bar and accessible labels.
   - Every file row has a VoiceOver sentence with logical size, reported allocation and notes.
-  - Interface available in German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Vietnamese and Simplified Chinese. Shared job status text stays English.
+  - Largest folders: see which top-level folder holds the most bytes, then click it to filter the list.
+  - Sort the file table by name, size, reported allocation, last modified or location.
+  - Quick Look the selected file with Space or ⌘Y; right-click for Quick Look, Reveal in Finder and Copy Path (⌥⌘C).
+  - New "Untouched for" filter (6 months, 1 year, 2 years) and a Last modified column; the CSV adds last_modified.
+  - Interface available in German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Vietnamese, Simplified Chinese, Dutch, Polish and Turkish. Shared job status text stays English.
+
+  (2026-12-19: the Largest folders, sorting, Quick Look and Untouched-for bullets are in English only; the other locales' What's New must be extended with them before upload.)
 
 ### de-DE
 
@@ -251,3 +257,60 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
   - 最大的文件类型显示比例条和无障碍标签。
   - 每个文件行都有包含逻辑大小、报告的已分配大小和备注的 VoiceOver 句子。
   - 界面支持德语、西班牙语、法语、意大利语、日语、韩语、葡萄牙语（巴西）、越南语和简体中文。共享任务状态文字保持英文。
+
+### nl-NL
+
+- **Name** (15/30): Reclaim for Mac
+- **Subtitle** (29/30): Zie wat schijfruimte gebruikt
+- **Promotional text** (157/170): Scan een map, rangschik bestanden op logische grootte en vergelijk de gemelde schijfgrootte. Filter, toon in Finder en exporteer een CSV wanneer je dat wilt.
+- **Keywords** (83/100 bytes): schijfruimte,grote bestanden,opslag scannen,mapgrootte,bestandsgrootte,harde schijf
+- **Description** (783/4000):
+
+  Scan een gekozen map en rangschik gewone bestanden op logische grootte. Wanneer het bestandssysteem toegewezen blokken meldt, toont Reclaim die waarde apart. Filter op naam, type of grootte en toon daarna een bestand in Finder of exporteer op verzoek een CSV.
+
+  De scan slaat verborgen items, pakketinhoud en symbolische koppelingen over en stopt bij de aangekondigde limiet voor items. Toegewezen blokken kunnen ontbreken of overlappen bij APFS-klonen; het is geen schatting van terugwinbare ruimte. Reclaim verwijdert nooit bestanden, leest geen browsegeschiedenis en verstuurt nooit bestandsnamen of paden. Stuurt anonieme gebruiksstatistieken (app-starts, sessieduur) naar onze eigen server. Niet gekoppeld aan jou en niet gebruikt voor tracking. Uit te schakelen in Instellingen.
+- **What's New** (599/4000):
+
+  - Reclaim-menu met sneltoetsen: Map scannen (⌘O), Map opnieuw scannen (⌘R), Scan annuleren (⌘.), Toon in Finder (⇧⌘R), Gefilterde lijst exporteren (⌘E) en Filters wissen (⇧⌘K).
+  - Zet een map op het venster om te scannen.
+  - De grootste bestandstypen tonen een evenredige balk en toegankelijke labels.
+  - Elke bestandsrij heeft een VoiceOver-zin met logische grootte, gemelde schijfgrootte en notities.
+  - Interface beschikbaar in Duits, Spaans, Frans, Italiaans, Japans, Koreaans, Portugees (Brazilië), Vietnamees, vereenvoudigd Chinees, Nederlands, Pools en Turks. Gedeelde taakstatustekst blijft in het Engels.
+
+### pl
+
+- **Name** (15/30): Reclaim for Mac
+- **Subtitle** (24/30): Sprawdź, co zajmuje dysk
+- **Promotional text** (144/170): Skanuj folder, sortuj pliki według rozmiaru logicznego i porównuj zgłaszaną zajętość. Filtruj, pokazuj w Finderze i eksportuj CSV, gdy zechcesz.
+- **Keywords** (87/100 bytes): miejsce na dysku,duże pliki,analiza pamięci,rozmiar folderu,rozmiar pliku,dysk twardy
+- **Description** (803/4000):
+
+  Przeskanuj wybrany folder i uszereguj zwykłe pliki według rozmiaru logicznego. Gdy system plików zgłasza zajęte bloki, Reclaim pokazuje tę wartość osobno. Filtruj według nazwy, typu lub rozmiaru, a następnie pokaż plik w Finderze albo eksportuj CSV, gdy zechcesz.
+
+  Skanowanie pomija ukryte elementy, zawartość pakietów i dowiązania symboliczne oraz zatrzymuje się na ogłoszonym limicie elementów. Zajęte bloki mogą być niedostępne lub nakładać się przy klonach APFS; nie są szacunkiem miejsca do odzyskania. Reclaim nigdy nie usuwa plików, nie czyta historii przeglądania i nie wysyła nazw plików ani ścieżek. Wysyła anonimowe statystyki użytkowania (uruchomienia aplikacji, długość sesji) na nasz własny serwer. Nie są powiązane z Tobą ani wykorzystywane do śledzenia. Można to wyłączyć w Ustawieniach.
+- **What's New** (653/4000):
+
+  - Menu Reclaim ze skrótami: Skanuj folder (⌘O), Skanuj folder ponownie (⌘R), Anuluj skanowanie (⌘.), Pokaż w Finderze (⇧⌘R), Eksportuj przefiltrowaną listę (⌘E) i Wyczyść filtry (⇧⌘K).
+  - Przeciągnij folder na okno, aby go przeskanować.
+  - Największe typy plików pokazują proporcjonalny pasek udziału i etykiety dostępne dla VoiceOver.
+  - Każdy wiersz pliku ma zdanie dla VoiceOver z rozmiarem logicznym, zgłaszaną zajętością i notatkami.
+  - Interfejs dostępny po niemiecku, hiszpańsku, francusku, włosku, japońsku, koreańsku, portugalsku (Brazylia), wietnamsku, chińsku uproszczonym, holendersku, polsku i turecku. Wspólny tekst stanu zadania pozostaje po angielsku.
+
+### tr
+
+- **Name** (15/30): Reclaim for Mac
+- **Subtitle** (27/30): Neyin yer kapladığını görün
+- **Promotional text** (162/170): Klasörü tarayın, dosyaları mantıksal boyuta göre sıralayın ve bildirilen ayrılmış boyutları karşılaştırın. Filtreleyin, Finder'da gösterin ya da CSV dışa aktarın.
+- **Keywords** (99/100 bytes): disk alanı,büyük dosyalar,depolama taraması,klasör boyutu,dosya boyutu,sabit disk,alan analizi
+- **Description** (773/4000):
+
+  Seçtiğiniz bir klasörü tarayın ve olağan dosyaları mantıksal boyuta göre sıralayın. Dosya sistemi ayrılmış blokları bildirdiğinde Reclaim bu değeri ayrıca gösterir. Ada, türe veya boyuta göre filtreleyin; ardından bir dosyayı Finder'da gösterin ya da isterseniz CSV dışa aktarın.
+
+  Tarama gizli öğeleri, paket içeriklerini ve sembolik bağlantıları atlar; duyurulan öğe sınırında durur. APFS klonlarında ayrılmış bloklar eksik olabilir ya da çakışabilir; bunlar geri kazanılabilir alanın tahmini değildir. Reclaim dosyaları asla silmez, tarayıcı geçmişini okumaz ve dosya adlarını ya da yolları göndermez. Anonim kullanım istatistiklerini (uygulama açılışları, oturum süresi) kendi sunucumuza gönderir. Size bağlanmaz ve izleme için kullanılmaz. Ayarlar'dan kapatabilirsiniz.
+- **What's New** (630/4000):
+
+  - Kısayollu Reclaim menüsü: Klasörü Tara (⌘O), Klasörü Yeniden Tara (⌘R), Taramayı İptal Et (⌘.), Finder'da Göster (⇧⌘R), Filtrelenmiş Listeyi Dışa Aktar (⌘E) ve Filtreleri Kaldır (⇧⌘K).
+  - Klasörü taramak için pencereye sürükleyin.
+  - En büyük dosya türleri orantılı bir pay çubuğu ve erişilebilir etiketler gösterir.
+  - Her dosya satırında mantıksal boyut, bildirilen ayrılmış boyut ve notları içeren bir VoiceOver cümlesi bulunur.
+  - Arayüz Almanca, İspanyolca, Fransızca, İtalyanca, Japonca, Korece, Portekizce (Brezilya), Vietnamca, Basitleştirilmiş Çince, Hollandaca, Lehçe ve Türkçe kullanılabilir. Ortak iş durumu metni İngilizce kalır.

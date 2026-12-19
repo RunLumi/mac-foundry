@@ -110,8 +110,10 @@ final class ReclaimFoldersTests: XCTestCase {
             ReclaimMeasurement.filtered(files, nameQuery: "final", folderKey: "Photos", root: root).map(\.url.lastPathComponent),
             ["final.mov"])
         XCTAssertEqual(
-            ReclaimMeasurement.filtered(files, typeCategory: "mov", folderKey: "Photos", root: root).map(\.url.path),
-            [root.appendingPathComponent("Photos/final.mov").path])
+            ReclaimMeasurement.filtered(files, typeCategory: "mov", folderKey: "Photos", root: root)
+                .map { $0.url.resolvingSymlinksInPath().path },
+            [root.appendingPathComponent("Photos/final.mov").resolvingSymlinksInPath().path],
+            "The scanner may report /private/var for a /var temporary root; compare resolved paths.")
         XCTAssertEqual(
             ReclaimMeasurement.filtered(files, folderKey: "", root: root).map(\.url.lastPathComponent),
             ["final.mov"],

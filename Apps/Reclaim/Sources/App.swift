@@ -151,18 +151,7 @@ struct StorageDesk: View {
                             }.frame(maxWidth: .infinity, alignment: .leading)
                         }
                     }
-                    Text("Largest folders · logical bytes").font(.caption).foregroundStyle(.foundrySecondary)
-                    HStack(alignment: .top, spacing: 16) {
-                        ForEach(Array(folders.prefix(4))) { item in
-                            VStack(alignment: .leading, spacing: 4) {
-                                Button(item.name) { selectedFolder = item }.buttonStyle(.link)
-                                    .accessibilityLabel(ReclaimText.typeSummary(name: item.name, bytes: item.bytes))
-                                Text(item.bytes, format: .byteCount(style: .file)).monospacedDigit()
-                                ProgressView(value: ReclaimFolders.barFraction(item, in: folders), total: 1)
-                                    .accessibilityHidden(true)
-                            }.frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                    }
+                    LargestFoldersSummary(folders: folders) { selectedFolder = $0 }
                 }
                 HStack {
                     TextField("Filter filenames", text: $query)
@@ -180,29 +169,12 @@ struct StorageDesk: View {
                     Toggle("Summary", isOn: $showSummary).toggleStyle(.switch)
                 }
                 .disabled(job.busy)
-                HStack(spacing: 12) {
-                    Picker("Untouched for", selection: $untouchedMonths) {
-                        Text("Any time").tag(0)
-                        Text("6 months").tag(6)
-                        Text("1 year").tag(12)
-                        Text("2 years").tag(24)
-                    }.fixedSize()
-                    if let selectedFolder {
-                        Button {
-                            self.selectedFolder = nil
-                        } label: {
-                            Label(ReclaimText.folderFilter(selectedFolder.name), systemImage: "xmark.circle.fill")
-                        }
-                        .buttonStyle(.bordered)
-                        .accessibilityLabel(ReclaimText.removeFolderFilter(selectedFolder.name))
+                Group {
+                    AgeAndFolderFilters(untouchedMonths: $untouchedMonths, selectedFolder: selectedFolder) {
+                        selectedFolder = nil
                     }
-                    Spacer()
                 }
                 .disabled(job.busy)
-                if untouchedMonths != 0 {
-                    Text("Files without a modification date are hidden by this filter.")
-                        .font(.caption).foregroundStyle(.foundrySecondary)
-                }
                 let visible = visibleFiles
                 Text(ReclaimText.matches(count: visible.count, logicalBytes: ReclaimSummary.logicalTotal(visible)))
                     .foregroundStyle(.foundrySecondary)

@@ -39,8 +39,10 @@ enum ReclaimFolders {
         return parts.count > 1 ? parts[0] : ""
     }
 
+    /// Width of a folder's bar relative to the largest folder: 0...1, and 0 when there is nothing to compare.
     static func barFraction(_ share: ReclaimFolderShare, in ranks: [ReclaimFolderShare]) -> Double {
-        Double(share.bytes) / Double(max(1, ranks.first?.bytes ?? 1))
+        guard let largest = ranks.first?.bytes, largest > 0 else { return 0 }
+        return min(1, max(0, Double(share.bytes) / Double(largest)))
     }
 
     static func displayName(for key: String) -> String {

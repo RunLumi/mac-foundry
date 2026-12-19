@@ -1507,3 +1507,9 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Branch `feat/mac-improve-Redline-20261219-1039` from `origin/main` `a1a122d`. Redline 1.0.3 (5) is the only store app READY_FOR_SALE (no rejections in the store check), so it was picked for a shippable 1.0.4.
 - Shipped: Go to Change (⌘L); Export Change List as CSV (⇧⌘E, formula-neutralised); Copy Shown Changes (⇧⌥⌘C); slip shortcut menu (Show in Finder, Open, Remove File); four more languages (da, fi, nb, cs; 132 keys × 19) and 20-locale 1.0.4 listing drafts.
 - Results: 196/196 app unit tests (was 146); app coverage 92.15% (base 91.97%); Release build succeeded; root swift test exit 0; accessibility audit not run (UI runner hung before connecting). Run log: `docs/mac-improve-runs/20261219-1039-Redline.md`.
+
+## 2026-12-19 22:45 +07 — mac-improve: CueSheet slice 1 and Reclaim
+- The 16:39 run stopped before committing; its lock was 6 h old. This run took over its worktrees, committed the work as found and merged `origin/main` 9865d39 (#114, default-on telemetry).
+- Next Mac app: CueSheet slice 1 (marker import, cue ledger, share meters, credits editor, Next Issue, CSV/PDF export) merged as #116. 94/94 unit tests, Release build, repo guards OK. TelemetryKit was wired per decision 0005, against the task's "no telemetry" line; this is flagged for the founder. Gate unchanged: 47/100, 0 of 3 commitments. Not submitted.
+- Reclaim (oldest store pass): largest folders, sortable columns, Quick Look and context menu, last modified and an "Untouched for" filter, plus nl/pl/tr. 67/67 unit tests (main 33); app coverage 64.65 % (main 61.31 %); Release build succeeded; root swift test exit 0. UI tests not run (Mac in use). Run log: `docs/mac-improve-runs/20261219-1639-Reclaim.md`.
+- No release: every store app is in review, and builds from main now carry telemetry that the "Data Not Collected" App Privacy answers do not cover (founder queue).

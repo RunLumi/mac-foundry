@@ -132,3 +132,13 @@ Source base: `f0d9ba5` (origin/main) plus the Reclaim improvement edits in this 
 ## Telemetry
 
 2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.
+
+2026-12-19: Dutch (nl), Polish (pl) and Turkish (tr) strings and STORE-LISTING drafts were machine-drafted and are not native-reviewed.
+
+## mac-improve 20261219-1639 (finished by the 22:45 run; source = this branch merged with `origin/main` 9865d39)
+
+- `xcodebuild test -project Reclaim.xcodeproj -scheme Reclaim -destination platform=macOS -derivedDataPath /Volumes/SSD/mac-foundry-build/improve/Reclaim/20261219-2200/dd -skip-testing:ReclaimUITests CODE_SIGNING_ALLOWED=NO -enableCodeCoverage YES`: **67 tests, 0 failures** (main: 33).
+- App source coverage (`xcrun xccov view --report`, Apps/Reclaim/Sources): **854/1321 (64.65 %)**; same measurement on `origin/main` 9865d39: 572/933 (61.31 %). ReclaimSort 100 %, ReclaimFolderDrop 100 %, ReclaimRefineViews 98.9 %, ReclaimPresentation 98.6 %, ReclaimFolders 97.6 %, ReclaimCommands 86.2 %, ReclaimMeasurement 82.3 %, App.swift 48.5 % (SwiftUI body, menu and context-menu closures).
+- `xcodebuild build -configuration Release … CODE_SIGNING_ALLOWED=NO`: BUILD SUCCEEDED; 12 `.lproj` folders.
+- `swift test --scratch-path …/improve/Reclaim/20261219-2200/spm` at the repo root: exit 0, no failures.
+- **Not run:** ReclaimUITests and the accessibility audit (idle-guard BUSY, Mac in use); Quick Look, context menu, sort indicators and the folder token on screen; Quick Look in a signed sandboxed build; physical-device QA and independent review (founder waiver 2026-12-12). No store upload: 0.1.0 (2) is still WAITING_FOR_REVIEW, and builds from main now carry telemetry that the "Data Not Collected" App Privacy answer does not cover.

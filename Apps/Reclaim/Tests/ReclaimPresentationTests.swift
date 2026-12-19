@@ -128,3 +128,34 @@ final class ReclaimPresentationTests: XCTestCase {
         XCTAssertNotEqual(ReclaimText.modifiedDate(date), String(localized: "Unknown"))
     }
 }
+
+final class ReclaimTextAdditionsTests: XCTestCase {
+    func testModifiedDateIsUnknownWithoutADate() {
+        XCTAssertEqual(ReclaimText.modifiedDate(nil), String(localized: "Unknown"))
+    }
+
+    func testModifiedDateFormatsAKnownDate() {
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        XCTAssertEqual(ReclaimText.modifiedDate(date), date.formatted(.dateTime.year().month().day()))
+    }
+
+    func testFolderFilterTokensNameTheFolder() {
+        XCTAssertTrue(ReclaimText.folderFilter("Photos").contains("Photos"))
+        XCTAssertTrue(ReclaimText.removeFolderFilter("Photos").contains("Photos"))
+        XCTAssertNotEqual(ReclaimText.folderFilter("Photos"), ReclaimText.removeFolderFilter("Photos"))
+    }
+
+    func testRowLabelMentionsTheModificationDateOnlyWhenKnown() throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("ReclaimTextAdditions-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        try Data(repeating: 1, count: 8).write(to: root.appendingPathComponent("a.bin"))
+        let scanned = try XCTUnwrap(UtilityFiles.scan(root).first)
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        let dated = ReclaimFileMeasurement(scanned: scanned, allocatedBytes: 4096, mayShareFileContent: false, isSparse: false, modified: date)
+        let undated = ReclaimFileMeasurement(scanned: scanned, allocatedBytes: 4096, mayShareFileContent: false, isSparse: false, modified: nil)
+        XCTAssertTrue(ReclaimText.rowLabel(for: dated).contains(ReclaimText.modifiedDate(date)))
+        XCTAssertFalse(ReclaimText.rowLabel(for: undated).contains(ReclaimText.modifiedDate(date)))
+    }
+}
