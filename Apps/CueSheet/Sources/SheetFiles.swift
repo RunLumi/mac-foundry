@@ -18,6 +18,26 @@ enum SheetFileReader {
         let body = data.starts(with: bom) ? Data(data.dropFirst(bom.count)) : data
         return String(data: body, encoding: .utf8) ?? String(data: body, encoding: .isoLatin1) ?? ""
     }
+
+    /// Reads a project file's bytes. The size is checked before the file is loaded.
+    nonisolated static func readProjectData(at url: URL) throws -> Data {
+        let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+        guard size <= CueSheetProjectCoder.maxBytes else { throw CueSheetProjectError.tooLarge }
+        let data = try Data(contentsOf: url)
+        guard data.count <= CueSheetProjectCoder.maxBytes else { throw CueSheetProjectError.tooLarge }
+        return data
+    }
+}
+
+/// Writes a project file atomically. Security-scoped access is held for the write, so a file chosen earlier can be saved again.
+enum SheetProjectWriter {
+    nonisolated static func write(_ data: Data, to url: URL) throws {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer {
+            if scoped { url.stopAccessingSecurityScopedResource() }
+        }
+        try data.write(to: url, options: .atomic)
+    }
 }
 
 enum SheetExportFormat: Sendable {

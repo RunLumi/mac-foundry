@@ -14,9 +14,33 @@ final class SheetStore {
     /// A plain sentence for the alert. Set on import or export failure, cleared by the alert.
     var errorMessage: String?
     var selection: Cue.ID?
+    /// The file the sheet was last saved to or opened from. Nil until the first save or open.
+    private(set) var projectURL: URL?
+    /// The sheet as it was at the last save or open. Compared with `sheet` to show unsaved changes.
+    private(set) var savedSheet: CueSheet
 
     init(sheet: CueSheet = CueSheet()) {
         self.sheet = sheet
+        self.savedSheet = sheet
+    }
+
+    // MARK: - Projects
+
+    /// Records that the sheet was written to `url`.
+    func markSaved(to url: URL) {
+        projectURL = url
+        savedSheet = sheet
+    }
+
+    /// Replaces the open sheet with a saved one. On success the marker text, selection and notes of the previous sheet are cleared.
+    func openProject(_ project: CueSheetProject, from url: URL) {
+        sheet = project.sheet
+        sourceText = project.sourceText
+        savedSheet = project.sheet
+        projectURL = url
+        importNote = nil
+        selection = nil
+        errorMessage = nil
     }
 
     // MARK: - Derived state

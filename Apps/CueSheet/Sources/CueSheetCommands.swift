@@ -7,8 +7,12 @@ struct CueSheetActions {
     let exportPDF: () -> Void
     let nextIssue: () -> Void
     let editCredits: () -> Void
+    let openProject: () -> Void
+    let saveProject: () -> Void
+    let saveProjectAs: () -> Void
     let canExport: Bool
     let canSelectIssue: Bool
+    let canSave: Bool
 }
 
 private struct CueSheetActionsKey: FocusedValueKey {
@@ -26,7 +30,18 @@ struct CueSheetCommands: Commands {
     @FocusedValue(\.cueSheetActions) private var actions: CueSheetActions?
 
     var body: some Commands {
+        CommandGroup(replacing: .saveItem) {
+            Button("Save Project") { actions?.saveProject() }
+                .keyboardShortcut("s", modifiers: .command)
+                .disabled(actions?.canSave != true)
+            Button("Save Project As…") { actions?.saveProjectAs() }
+                .keyboardShortcut("s", modifiers: [.command, .shift])
+                .disabled(actions?.canSave != true)
+        }
         CommandGroup(replacing: .importExport) {
+            Button("Open Project…") { actions?.openProject() }
+                .keyboardShortcut("o", modifiers: [.command, .shift])
+                .disabled(actions == nil)
             Button("Import Markers…") { actions?.importMarkers() }
                 .keyboardShortcut("o", modifiers: .command)
                 .disabled(actions == nil)

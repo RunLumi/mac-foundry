@@ -58,7 +58,7 @@ System font; 20 pt semibold production title; 13 pt rows; 11 pt column headings 
 
 ## Keyboard path
 
-⌘O Import Markers · ⌘E Export CSV · ⇧⌘E Export PDF · ⌥⌘↓ Next Issue · ⌘K Edit Credits · arrows move in the ledger · Return edits the selected title.
+⌘O Import Markers · ⇧⌘O Open Project · ⌘S Save Project · ⇧⌘S Save Project As · ⌘E Export CSV · ⇧⌘E Export PDF · ⌥⌘↓ Next Issue · ⌘K Edit Credits · arrows move in the ledger · Return edits the selected title.
 
 ## Implementation notes (slice 1, 2026-12-19)
 
@@ -67,3 +67,11 @@ System font; 20 pt semibold production title; 13 pt rows; 11 pt column headings 
 - The credits editor keeps an unparseable share as typed, names the expected format inline and disables Done until every share parses.
 - Settings has one pane: "Share anonymous usage statistics" (decision 0005).
 - None of this has been reviewed on screen yet; see RELEASE-EVIDENCE.md.
+
+## Implementation notes (slice 2, saved projects, 2026-12-20)
+
+- A project is a `.cuesheet` file: versioned JSON (`formatVersion` 1) holding the sheet and the imported marker text, so a frame-rate change after reopening still re-reads the markers. Decoding reads the version first; a newer version is refused with "Update CueSheet to open it", and a damaged file leaves the open sheet unchanged.
+- The window title is the project name ("Untitled Cue Sheet" before the first save) with an "Edited" subtitle while the sheet differs from the last save or open.
+- Open Project (menu, ⇧⌘O, or dropping a `.cuesheet` file) asks "Replace the current cue sheet?" when there are unsaved changes. Save writes atomically to the project's own file; Save As writes only the file chosen in the save panel. Marker files and exports are never overwritten.
+- The type is declared by extension only (no Info.plist type declaration), so Finder does not yet associate the file or show a document icon.
+- Not yet: a warning when quitting with unsaved changes, a confirmation before Import Markers replaces edited cues, Open Recent. Not reviewed on screen (screen locked).
