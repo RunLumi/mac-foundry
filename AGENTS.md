@@ -109,7 +109,7 @@ Read [The Long Tail of Professional Workflows](strategy/OFFLINE-DISCOVERY.md) be
 
 ## Usage telemetry (mandatory)
 
-Founder decision, 2026-12-19: [decision 0004](strategy/decisions/0004-default-on-telemetry.md). How it works and what is sent: [docs/TELEMETRY.md](docs/TELEMETRY.md).
+Founder decision, 2026-12-19: [decision 0004](strategy/decisions/0005-default-on-telemetry.md). How it works and what is sent: [docs/TELEMETRY.md](docs/TELEMETRY.md).
 
 - Every app includes TelemetryKit. `python3 scripts/foundry.py new` wires it automatically: the package product, `Sources/Telemetry.swift`, `Telemetry.xcconfig`, the Info.plist keys, `TelemetryRuntime.start()` in the App's `init()`, a `Settings` scene with the switch, `com.apple.security.network.client` and the privacy manifest entries. Never remove it from an app. `scripts/tests/test_telemetry_wiring.py` fails when an app lacks any of these.
 - On by default in a configured build, with no prompt. Every app's Settings has "Share anonymous usage statistics". Turning it off persists, stops sending and erases the unsent queue and install id. A build without configuration stores and sends nothing.

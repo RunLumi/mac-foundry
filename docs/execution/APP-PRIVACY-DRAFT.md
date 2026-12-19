@@ -4,7 +4,7 @@
 
 ## Candidate response
 
-On 2026-12-19 the owner decided every app ships first-party usage telemetry, on by default with an off switch in Settings ([decision 0004](../../strategy/decisions/0004-default-on-telemetry.md), [TELEMETRY.md](../TELEMETRY.md)). The earlier candidate, "No, we do not collect data from this app", is no longer true.
+On 2026-12-19 the owner decided every app ships first-party usage telemetry, on by default with an off switch in Settings ([decision 0004](../../strategy/decisions/0005-default-on-telemetry.md), [TELEMETRY.md](../TELEMETRY.md)). The earlier candidate, "No, we do not collect data from this app", is no longer true.
 
 For each app record, the candidate answer is: **"Yes, we collect data from this app."** Data types: **Usage Data > Product Interaction** and **Identifiers > Device ID**. For each: purpose Analytics, not linked to the user's identity, not used for tracking. The resulting label is "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID)", with nothing used to track. See [Apple's App Privacy details](https://developer.apple.com/app-store/app-privacy-details/).
 
