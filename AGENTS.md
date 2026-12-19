@@ -96,7 +96,7 @@ Choose recurring jobs where working locally removes a real obstacle such as an u
 
 - Keep launch, the core task, saving, reopening and applicable export or recovery usable without connectivity, a service account or a live license check after documented setup. Disclose any initial activation or asset download before users commit. Test first launch separately.
 - Prefer deterministic local code, then on-device inference where it improves outcomes. Document device limits, model size and recovery from interrupted downloads. Never silently switch to remote processing.
-- Keep network features optional and isolated. Document the destination, purpose, data sent and failure behavior. Require informed opt-in before sending content. Keep telemetry off and respect the sandbox. A timeout, revoked permission or unavailable service must leave local work intact.
+- Keep network features optional and isolated. Document the destination, purpose, data sent and failure behavior. Require informed opt-in before sending content. Usage telemetry follows the [usage telemetry rule](#usage-telemetry-mandatory); nothing else is sent by default. Respect the sandbox. A timeout, revoked permission or unavailable service must leave local work intact.
 - Before release, run the [offline checks](docs/EXCELLENCE-ROADMAP.md#offline-release-checks) on the shipping build. Record missing evidence as unverified. Block release for a broken core path, data loss or undisclosed transmission. Limit public claims to the tested scope.
 
 ## Idea intake registry
@@ -105,7 +105,19 @@ Use the shared [idea registry](ideas/README.md) for incoming concepts. Keep new 
 
 ## Offline-first long-tail SEO / GEO / ASO (2026-12-10)
 
-Read [The Long Tail of Professional Workflows](strategy/OFFLINE-DISCOVERY.md) before scope, naming, marketing or release. Register existing/new projects in strategy/discovery/portfolio.json and create app-owned DISCOVERY.json using the template before new scope. Exact query, market, language, evidence source, competitor gap, buyer outcome and falsifiable test precede code. Distinguish Mac demand from iOS or web proxies. Offline/local claims require actual signed-build tests and documented exceptions; do not imply compliance. Map reviewed local-language metadata, real screenshots and public product facts to the tested workflow. One primary intent owner per market/locale/channel; no duplicate apps or doorway sites. Run python3 scripts/discovery.py and strategy tests; commercial QA also checks the discovery record. Preserve score ≥70, three independent paid commitments, at most one active product, parked lifetime track, one-time Core and all founder approval/security gates. No new spend, outreach, payments, telemetry, store submission or public deployment.
+Read [The Long Tail of Professional Workflows](strategy/OFFLINE-DISCOVERY.md) before scope, naming, marketing or release. Register existing/new projects in strategy/discovery/portfolio.json and create app-owned DISCOVERY.json using the template before new scope. Exact query, market, language, evidence source, competitor gap, buyer outcome and falsifiable test precede code. Distinguish Mac demand from iOS or web proxies. Offline/local claims require actual signed-build tests and documented exceptions; do not imply compliance. Map reviewed local-language metadata, real screenshots and public product facts to the tested workflow. One primary intent owner per market/locale/channel; no duplicate apps or doorway sites. Run python3 scripts/discovery.py and strategy tests; commercial QA also checks the discovery record. Preserve score ≥70, three independent paid commitments, at most one active product, parked lifetime track, one-time Core and all founder approval/security gates. No new spend, outreach, payments, store submission or public deployment. Usage telemetry is mandatory, not optional: see [usage telemetry](#usage-telemetry-mandatory).
+
+## Usage telemetry (mandatory)
+
+Founder decision, 2026-12-19: [decision 0004](strategy/decisions/0004-default-on-telemetry.md). How it works and what is sent: [docs/TELEMETRY.md](docs/TELEMETRY.md).
+
+- Every app includes TelemetryKit. `python3 scripts/foundry.py new` wires it automatically: the package product, `Sources/Telemetry.swift`, `Telemetry.xcconfig`, the Info.plist keys, `TelemetryRuntime.start()` in the App's `init()`, a `Settings` scene with the switch, `com.apple.security.network.client` and the privacy manifest entries. Never remove it from an app. `scripts/tests/test_telemetry_wiring.py` fails when an app lacks any of these.
+- On by default in a configured build, with no prompt. Every app's Settings has "Share anonymous usage statistics". Turning it off persists, stops sending and erases the unsent queue and install id. A build without configuration stores and sends nothing.
+- Send only lifecycle events and the events and enumerated values in the app's `TelemetryPolicy` allowlist. Never content: no file names, paths, document text, titles, clipboard, audio, OCR, browsing data, hardware or advertising ids.
+- First-party only. No third-party analytics, crash-reporting or attribution SDKs.
+- The privacy manifest, the App Store privacy label ("Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID)"; nothing used to track), store listings, PRODUCT and DESIGN docs and in-app wording must match what the app sends. Change them in the same pull request as any new event.
+- Extensions (Safari content blockers and the like) never get network access or telemetry.
+- One stable app id per app (its bundle id). Release builds report `production`, Debug builds `development`. The endpoint, ingestion key and key id come from `scripts/telemetry_config.py` (release CI: secrets `TELEMETRY_ENDPOINT`, `TELEMETRY_KEY`, `TELEMETRY_KID`). Never commit or print them. Never put the admin token in an app.
 
 ## Required for every change
 
