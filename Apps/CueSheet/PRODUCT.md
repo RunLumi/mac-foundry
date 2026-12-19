@@ -24,7 +24,7 @@ Not in this slice: per-cue credits, source/library music, saved projects, other 
 
 ## Privacy
 
-Local only. No network, account, analytics or telemetry. Sandbox with user-selected file access only.
+Marker files, cue sheets and exports stay on the Mac; nothing is uploaded and there is no account. Like every Mac Foundry app (decision 0005), it includes first-party anonymous usage statistics (lifecycle events only: first open, session start and end, active day), on by default with a switch in Settings, so the app target carries `com.apple.security.network.client`. A build without telemetry configuration stores and sends nothing; no configured build of CueSheet has been made. Never sent: file names, cue titles, credits or any sheet content.
 
 ## Stop conditions
 

@@ -59,3 +59,11 @@ System font; 20 pt semibold production title; 13 pt rows; 11 pt column headings 
 ## Keyboard path
 
 ⌘O Import Markers · ⌘E Export CSV · ⇧⌘E Export PDF · ⌥⌘↓ Next Issue · ⌘K Edit Credits · arrows move in the ledger · Return edits the selected title.
+
+## Implementation notes (slice 1, 2026-12-19)
+
+- Column headings use the system table header style for now; the small-caps 11 pt treatment above is not applied yet.
+- Exports use `NSSavePanel` with the suggested name "<Production> <Episode> Cue Sheet"; a failed write shows a sentence and leaves the sheet unchanged.
+- The credits editor keeps an unparseable share as typed, names the expected format inline and disables Done until every share parses.
+- Settings has one pane: "Share anonymous usage statistics" (decision 0005).
+- None of this has been reviewed on screen yet; see RELEASE-EVIDENCE.md.

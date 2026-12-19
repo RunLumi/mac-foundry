@@ -1,0 +1,154 @@
+import AppKit
+import SwiftUI
+import UniformTypeIdentifiers
+
+/// The single cue-sheet window: toolbar, header, credits band, ledger or empty state, and status bar.
+struct ContentView: View {
+    let store: SheetStore
+    @State private var showingImporter = false
+    @State private var showingCredits = false
+
+    private static let importTypes: [UTType] = [.commaSeparatedText, .tabSeparatedText, .plainText, .text]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SheetHeader(store: store)
+            Divider()
+            CreditsBand(store: store) { showingCredits = true }
+            Divider()
+            if let note = store.importNote {
+                Label(note, systemImage: "info.circle")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 8)
+                    .accessibilityIdentifier("importNote")
+            }
+            content
+            Divider()
+            StatusBar(store: store)
+        }
+        .frame(minWidth: 880, minHeight: 560)
+        .toolbar { toolbarContent }
+        .fileImporter(
+            isPresented: $showingImporter,
+            allowedContentTypes: Self.importTypes,
+            allowsMultipleSelection: false,
+            onCompletion: handleImport
+        )
+        .dropDestination(for: URL.self) { urls, _ in
+            handleDrop(urls)
+        }
+        .sheet(isPresented: $showingCredits) {
+            CreditsEditor(store: store)
+        }
+        .alert("CueSheet", isPresented: alertPresented) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(store.errorMessage ?? "")
+        }
+        .focusedSceneValue(\.cueSheetActions, actions)
+    }
+
+    @ViewBuilder private var content: some View {
+        if store.sheet.cues.isEmpty {
+            EmptyState { showingImporter = true }
+        } else {
+            LedgerView(store: store)
+        }
+    }
+
+    @ToolbarContentBuilder private var toolbarContent: some ToolbarContent {
+        ToolbarItemGroup(placement: .primaryAction) {
+            Button { showingImporter = true } label: {
+                Label("Import Markers", systemImage: "square.and.arrow.down")
+            }
+            .help("Import a marker file")
+            .accessibilityIdentifier("importMarkers")
+
+            Picker("Frame rate", selection: frameRateBinding) {
+                ForEach(FrameRate.allCases, id: \.self) { rate in
+                    Text(rate.displayName).tag(rate)
+                }
+            }
+            .help("Frame rate for timecode")
+            .accessibilityIdentifier("frameRate")
+
+            Button { store.selectNextIssue() } label: {
+                Label("Next Issue", systemImage: "arrow.down.to.line")
+            }
+            .help("Select the next cue with a problem")
+            .disabled(!store.canSelectIssue)
+            .accessibilityIdentifier("nextIssue")
+
+            Button { beginExport(.csv) } label: {
+                Label("Export CSV", systemImage: "tablecells")
+            }
+            .help("Save the cue sheet as a spreadsheet")
+            .disabled(store.sheet.cues.isEmpty)
+            .accessibilityIdentifier("exportCSV")
+
+            Button { beginExport(.pdf) } label: {
+                Label("Export PDF", systemImage: "doc.richtext")
+            }
+            .help("Save the cue sheet as a PDF")
+            .disabled(store.sheet.cues.isEmpty)
+            .accessibilityIdentifier("exportPDF")
+        }
+    }
+
+    private var frameRateBinding: Binding<FrameRate> {
+        Binding(get: { store.sheet.rate }, set: { store.setRate($0) })
+    }
+
+    private var alertPresented: Binding<Bool> {
+        Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })
+    }
+
+    private var actions: CueSheetActions {
+        CueSheetActions(
+            importMarkers: { showingImporter = true },
+            exportCSV: { beginExport(.csv) },
+            exportPDF: { beginExport(.pdf) },
+            nextIssue: { store.selectNextIssue() },
+            editCredits: { showingCredits = true },
+            canExport: !store.sheet.cues.isEmpty,
+            canSelectIssue: store.canSelectIssue
+        )
+    }
+
+    /// Asks where to save, then writes a new file there. The marker file and the sheet are never changed.
+    private func beginExport(_ format: SheetExportFormat) {
+        guard !store.sheet.cues.isEmpty else { return }
+        let export = store.exportFile(format)
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [export.contentType]
+        panel.nameFieldStringValue = export.fileName
+        panel.canCreateDirectories = true
+        let store = store
+        panel.begin { response in
+            guard response == .OK, let url = panel.url else { return }
+            do {
+                try SheetExportWriter.write(export, to: url)
+            } catch {
+                Task { @MainActor in store.reportExportFailure() }
+            }
+        }
+    }
+
+    private func handleImport(_ result: Result<[URL], Error>) {
+        switch result {
+        case .success(let urls):
+            guard let url = urls.first else { return }
+            Task { await store.importFile(at: url) }
+        case .failure:
+            store.errorMessage = String(localized: "CueSheet could not open this file.")
+        }
+    }
+
+    private func handleDrop(_ urls: [URL]) -> Bool {
+        guard let url = urls.first else { return false }
+        Task { await store.importFile(at: url) }
+        return true
+    }
+}

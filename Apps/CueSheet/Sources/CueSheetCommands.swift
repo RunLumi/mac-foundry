@@ -1,0 +1,49 @@
+import SwiftUI
+
+/// Actions the focused window offers to the menu bar. ContentView publishes one value per window.
+struct CueSheetActions {
+    let importMarkers: () -> Void
+    let exportCSV: () -> Void
+    let exportPDF: () -> Void
+    let nextIssue: () -> Void
+    let editCredits: () -> Void
+    let canExport: Bool
+    let canSelectIssue: Bool
+}
+
+private struct CueSheetActionsKey: FocusedValueKey {
+    typealias Value = CueSheetActions
+}
+
+extension FocusedValues {
+    var cueSheetActions: CueSheetActions? {
+        get { self[CueSheetActionsKey.self] }
+        set { self[CueSheetActionsKey.self] = newValue }
+    }
+}
+
+struct CueSheetCommands: Commands {
+    @FocusedValue(\.cueSheetActions) private var actions: CueSheetActions?
+
+    var body: some Commands {
+        CommandGroup(replacing: .importExport) {
+            Button("Import Markers…") { actions?.importMarkers() }
+                .keyboardShortcut("o", modifiers: .command)
+                .disabled(actions == nil)
+            Button("Export CSV…") { actions?.exportCSV() }
+                .keyboardShortcut("e", modifiers: .command)
+                .disabled(actions?.canExport != true)
+            Button("Export PDF…") { actions?.exportPDF() }
+                .keyboardShortcut("e", modifiers: [.command, .shift])
+                .disabled(actions?.canExport != true)
+        }
+        CommandMenu("Cue Sheet") {
+            Button("Next Issue") { actions?.nextIssue() }
+                .keyboardShortcut(.downArrow, modifiers: [.command, .option])
+                .disabled(actions?.canSelectIssue != true)
+            Button("Edit Credits…") { actions?.editCredits() }
+                .keyboardShortcut("k", modifiers: .command)
+                .disabled(actions == nil)
+        }
+    }
+}
