@@ -1,0 +1,6 @@
+/* TelemetryKit consent disclosure. Keep in step with TelemetryConsentView.swift and docs/TELEMETRY.md. */
+"telemetry.title" = "Bagikan statistik penggunaan anonim";
+"telemetry.summary" = "Mengirim statistik penggunaan anonim ke server kami sendiri: pembukaan app, lama sesi, versi app dan macOS, bahasa Anda, dan ID instalasi acak. Tidak ditautkan ke Anda dan tidak digunakan untuk pelacakan. Tidak pernah mengirim file, nama file, atau teks Anda. Aktif secara default. Menonaktifkannya menghentikan pengiriman dan menghapus semua yang belum terkirim.";
+"telemetry.detail" = "Server menyimpan perkiraan negara yang diambil dari permintaan jaringan, bukan alamat IP Anda.";
+"telemetry.unavailable" = "Build ini tidak mengirim statistik penggunaan.";
+"telemetry.tab" = "Privasi";

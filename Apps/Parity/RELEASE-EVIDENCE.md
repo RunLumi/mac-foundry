@@ -52,3 +52,7 @@ BLOCKED pending applicable evidence and the strategy gate. Do not store customer
 - Critical/high defects and independent review: AI code review (1 CRITICAL: alt-trans text merged into segments; 4 HIGH: CSV line breaks, colliding ids, weak PDF verification, unsegmented targets) and AI security review (4 HIGH: unbounded link regex, quadratic consistency, quadratic text merge, glossary × segments and verification cost) on 2026-12-13, all fixed with regression tests (`ReviewRegressionTests` and additions to the report, glossary and session tests). No human review.
 
 Use scripts/qa.py and docs/QA-RUBRIC.md; preserve exact candidate evidence. No applicable gate is marked passed by this template.
+
+## Telemetry
+
+2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.

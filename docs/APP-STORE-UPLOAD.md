@@ -2,6 +2,17 @@
 
 The 14 commercial apps already have App Store Connect records. The Apps API does not create new records; Apple says to create them in App Store Connect. Apple documents the Build Uploads resources, while its upload guide also supports Transporter with App Store Connect API keys. This wrapper uses that API-keyed Transporter path for the binary; metadata/version updates and review submission remain separate API work. See [Apps API](https://developer.apple.com/documentation/appstoreconnectapi/apps), [Build Uploads](https://developer.apple.com/documentation/appstoreconnectapi/build-uploads), and [Apple's upload-builds guide](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds).
 
+## Telemetry configuration before archiving
+
+Before `python3 scripts/foundry.py archive <App> --team <TEAM>`, write the telemetry configuration with `TELEMETRY_ENDPOINT`, `TELEMETRY_KEY` and `TELEMETRY_KID` set in the environment:
+
+```sh
+python3 scripts/telemetry_config.py write
+python3 scripts/telemetry_config.py check <App>
+```
+
+`write` creates the Git-ignored `Telemetry.local.xcconfig` and never prints the values. `archive` refuses to run without this configuration unless you pass `--without-telemetry`; such a build stores and sends nothing. See [TELEMETRY.md](TELEMETRY.md).
+
 ## Guarded binary upload
 
 [`scripts/asc-upload-macos.sh`](../scripts/asc-upload-macos.sh) accepts one signed `.pkg` at a time. It requires an exact candidate QA JSON that passes `scripts/qa.py check`, a listing marked `Approved for submission`, and a verified package signature. It defaults to preflight-only. It never creates an app record or submits an app for review.

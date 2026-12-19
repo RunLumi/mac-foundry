@@ -6,6 +6,9 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import foundry_telemetry
+import telemetry_config
+
 ROOT = Path(__file__).resolve().parents[1]
 APPS = ROOT / "Apps"
 TEMPLATE = ROOT / "templates" / "App"
@@ -49,16 +52,24 @@ def new(name, bundle):
                 target = stage / source.relative_to(TEMPLATE)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(source.read_text().replace("__NAME__", name).replace("__BUNDLE__", bundle))
+        # Mandatory (AGENTS.md): TelemetryKit, the Settings switch, network.client and the privacy manifest.
+        foundry_telemetry.apply(stage, name)
         stage.rename(dest)
     print(f"Created {dest.relative_to(ROOT)}. Replace sample workflow and product/design docs.")
+    print("TelemetryKit is wired in, on by default with a Settings switch. Declare the app's events in "
+          "Sources/Telemetry.swift and keep its privacy text in step (docs/TELEMETRY.md).")
 
 def team_id(value):
     if not re.fullmatch(r"[A-Z0-9]{10}", value):
         raise argparse.ArgumentTypeError("Use the 10-character Apple Developer Team ID")
     return value
 
-def archive(name, team):
+def archive(name, team, without_telemetry=False):
     """Signed, sandboxed Release archive for App Store Connect. Debug-only hooks are compiled out."""
+    if not without_telemetry and not telemetry_config.is_configured(ROOT / "Apps" / name):
+        raise SystemExit("No telemetry configuration: this Release build would send no usage statistics. "
+                         "Run `python3 scripts/telemetry_config.py write` with TELEMETRY_ENDPOINT, TELEMETRY_KEY and "
+                         "TELEMETRY_KID set, or pass --without-telemetry on purpose (docs/TELEMETRY.md).")
     path = generate(name)
     dest = ROOT / "build" / "archives" / f"{name}.xcarchive"
     run(["xcodebuild", "-project", f"{name}.xcodeproj", "-scheme", name, "-configuration", "Release",
@@ -97,6 +108,9 @@ def main():
         p = subs.add_parser(command)
         p.add_argument("name", type=valid_name)
         p.add_argument("--team", required=True, type=team_id)
+        if command == "archive":
+            p.add_argument("--without-telemetry", action="store_true",
+                           help="archive without telemetry configuration; the build sends nothing")
     args = parser.parse_args()
     if args.command == "list":
         print("\n".join(sorted(p.parent.name for p in APPS.glob("*/project.yml"))))
@@ -107,7 +121,7 @@ def main():
     elif args.command == "generate":
         generate(args.name)
     elif args.command == "archive":
-        archive(args.name, args.team)
+        archive(args.name, args.team, args.without_telemetry)
     elif args.command == "export":
         export(args.name, args.team)
     elif args.command == "build":

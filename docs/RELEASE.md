@@ -9,9 +9,9 @@ For normal commercial releases, use [the discovery standard](../strategy/OFFLINE
 ## Mac App Store
 
 1. Register bundle ID and create App Store Connect record. Configure product-specific StoreKit products and StoreKit test configuration.
-2. Verify sandbox file picker and bookmarks on actual signed builds. Add accurate privacy manifests, purpose strings, support URL, privacy policy and screenshots. Audit required-reason API use including dependencies.
+2. Verify sandbox file picker and bookmarks on actual signed builds. Add accurate privacy manifests, purpose strings, support URL, privacy policy and screenshots. The privacy manifest, App Privacy label, listing and privacy policy must all disclose first-party usage telemetry ([TELEMETRY.md](TELEMETRY.md)). Audit required-reason API use including dependencies.
 3. Implement purchase, restore, verified transaction updates, expiration/revocation and offline behavior; test via StoreKit and sandbox. The shared module only reads current verified entitlements.
-4. Archive and sign with the correct team and Mac App Store provisioning. Validate, then upload with the App Store Connect Build Upload API or Xcode/Transporter only after human approval. TestFlight where applicable.
+4. Write the telemetry configuration (`python3 scripts/telemetry_config.py write`, see [APP-STORE-UPLOAD.md](APP-STORE-UPLOAD.md)), then archive and sign with the correct team and Mac App Store provisioning. Validate, then upload with the App Store Connect Build Upload API or Xcode/Transporter only after human approval. TestFlight where applicable.
 5. Submit after App Review readiness and product-specific acceptance tests. No automatic store submission.
 
 ## App Store Connect draft records — 2026-12-06

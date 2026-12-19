@@ -1,0 +1,6 @@
+/* TelemetryKit consent disclosure. Keep in step with TelemetryConsentView.swift and docs/TELEMETRY.md. */
+"telemetry.title" = "Chia sẻ thống kê sử dụng ẩn danh";
+"telemetry.summary" = "Gửi thống kê sử dụng ẩn danh đến máy chủ của chúng tôi: số lần mở ứng dụng, thời lượng phiên, phiên bản ứng dụng và macOS, ngôn ngữ của bạn và một ID cài đặt ngẫu nhiên. Không liên kết với bạn và không dùng để theo dõi. Không bao giờ gửi tệp, tên tệp hay văn bản của bạn. Bật theo mặc định. Khi tắt, việc gửi sẽ dừng và mọi dữ liệu chưa gửi sẽ bị xóa.";
+"telemetry.detail" = "Máy chủ chỉ lưu quốc gia gần đúng suy ra từ yêu cầu mạng, không lưu địa chỉ IP của bạn.";
+"telemetry.unavailable" = "Bản dựng này không gửi thống kê sử dụng.";
+"telemetry.tab" = "Quyền riêng tư";

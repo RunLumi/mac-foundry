@@ -11,7 +11,7 @@ All four are independently buildable targets by design. No production release, b
 
 ## Important privacy boundaries
 
-The preview has no network entitlement. Speech requests explicitly require on-device recognition and fail when unavailable. Foundation Models is conditional on SDK/runtime availability. Local processing is not a regulatory compliance certification. Audio created by the app is a temporary file; explicit deletion is available, not guaranteed secure erasure or crash cleanup. The user must not rely on automatic deletion. Test with synthetic material only until review.
+The previews use the network entitlement only for first-party usage telemetry (anonymous lifecycle events to our own server, on by default, off switch in Settings; see [TELEMETRY.md](TELEMETRY.md)). No content, audio or transcript leaves the Mac. Speech requests explicitly require on-device recognition and fail when unavailable. Foundation Models is conditional on SDK/runtime availability. Local processing is not a regulatory compliance certification. Audio created by the app is a temporary file; explicit deletion is available, not guaranteed secure erasure or crash cleanup. The user must not rely on automatic deletion. Test with synthetic material only until review.
 
 ## Build
 

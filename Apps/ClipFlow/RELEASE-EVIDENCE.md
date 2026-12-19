@@ -153,3 +153,7 @@ This action compiles the app and XCTest overlay only. **No test case ran.** It d
 - No network API or URL in `Apps/ClipFlow/Sources` (grep). Entitlements unchanged (app sandbox only).
 - Gates: unit-level evidence only for G02, G05 and G06 (see the run log). No gate is marked passed.
 - Not run: UI walkthrough, screenshots and accessibility audit (screen locked), live ⌘1–⌘9 in the menu-bar panel, manual VoiceOver and Full Keyboard Access, long-language layout, Dark Mode capture, physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12), native-speaker review of translations. No signed build, upload or submission: 0.1.0 (2) is WAITING_FOR_REVIEW.
+
+## Telemetry
+
+2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.

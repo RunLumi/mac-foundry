@@ -41,7 +41,7 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and [security contract](../../
 - Error: alert with the engine's plain-language message (locked, scanned/needs OCR, unsupported, empty, too large). An export refused because a draft changed or went missing after Compare offers Compare Again beside OK. Unsupported drops are refused with a message in the status line.
 - Stale: changing a file, swapping or toggling quote folding discards the result and selection. Export re-hashes both sources and refuses if either is missing or changed since Compare, and checks the rendered PDF opens with pages before the save panel.
 - Result: identical text says "No differences were found in the compared text" and never implies formatting was checked. The notice is always visible.
-- Ownership: files are read, hashed and released; nothing is written beside them. Export goes only where the user chooses. No network, no telemetry. Sandbox: user-selected read-write only.
+- Ownership: files are read, hashed and released; nothing is written beside them. Export goes only where the user chooses. Documents never leave the Mac. Anonymous usage statistics (lifecycle events only) go to our own server; on by default, off in Settings ([docs/TELEMETRY.md](../../docs/TELEMETRY.md)). Sandbox: user-selected read-write, plus outgoing network used only for those statistics.
 
 ## Accessibility and performance
 

@@ -40,7 +40,7 @@ Print Preflight is not a PDF/X validator. It does not verify color, resolution, 
 
 **Screenshots and previews:** Not captured. Use actual candidate-build screens after native QA; concept art is not a product screenshot.
 
-**Privacy labels and age rating:** Not completed against the exact candidate build.
+**Privacy labels and age rating:** Not completed against the exact candidate build. Privacy label answer since 2026-12-19 (TelemetryKit): Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID); not used to track. See [docs/TELEMETRY.md](../../docs/TELEMETRY.md).
 
 **App Review notes:** Not ready. Add verified, app-specific test steps and limitations before submission.
 
@@ -64,7 +64,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Export a review PDF that lists the criteria, the findings and what was not checked. Add files by dragging PDFs or folders from Finder into the window, or with Command-O.
 
-  Everything runs on this Mac. No account. No data leaves your Mac. Source PDFs are never changed.
+  Everything runs on this Mac. No account. Your PDFs never leave your Mac. Source PDFs are never changed. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
   Print Preflight is not a PDF/X validator. It does not check artwork, color (RGB or CMYK), ink coverage, spot colors, fonts, image resolution or overprint. It does not certify print readiness. A printer must still approve the job.
 
@@ -92,7 +92,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Exportieren Sie einen Prüfbericht als PDF mit den verwendeten Kriterien, den Befunden und den nicht geprüften Punkten. Dateien fügen Sie hinzu, indem Sie PDFs oder Ordner aus dem Finder in das Fenster ziehen, oder mit Befehl-O.
 
-  Alles läuft auf diesem Mac. Kein Konto. Keine Daten verlassen Ihren Mac. Quell-PDFs werden nie verändert.
+  Alles läuft auf diesem Mac. Kein Konto. Ihre PDFs verlassen Ihren Mac nie. Quell-PDFs werden nie verändert. Sendet anonyme Nutzungsstatistiken (App-Starts, Sitzungsdauer) an unseren eigenen Server. Nicht mit Ihnen verknüpft, nicht zum Tracking verwendet. In den Einstellungen abschaltbar.
 
   Print Preflight ist kein PDF/X-Validator. Es prüft weder Gestaltung noch Farbe (RGB oder CMYK), Farbdeckung, Schmuckfarben, Schriften, Bildauflösung oder Überdrucken. Es bestätigt keine Druckreife. Ihre Druckerei muss den Auftrag weiterhin freigeben.
 
@@ -120,7 +120,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Exporte un informe de revisión en PDF con los criterios usados, los hallazgos y lo que no se ha revisado. Añada archivos arrastrando PDF o carpetas desde el Finder a la ventana, o con ⌘O.
 
-  Todo se ejecuta en este Mac. Sin cuenta. Ningún dato sale de su Mac. Los PDF originales nunca se modifican.
+  Todo se ejecuta en este Mac. Sin cuenta. Sus PDF nunca salen de su Mac. Los PDF originales nunca se modifican. Envía estadísticas de uso anónimas (aperturas de la app, duración de la sesión) a nuestro propio servidor. No vinculadas a usted ni usadas para rastrearle. Puede desactivarlo en Ajustes.
 
   Print Preflight no es un validador PDF/X. No revisa el arte, el color (RGB o CMYK), la cobertura de tinta, los colores directos, las fuentes, la resolución de imagen ni la sobreimpresión. No certifica que el trabajo esté listo para imprimir. La imprenta debe aprobar el trabajo.
 
@@ -148,7 +148,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Exportez un rapport de contrôle en PDF qui indique les critères utilisés, les résultats et les points non vérifiés. Ajoutez des fichiers en faisant glisser des PDF ou des dossiers du Finder dans la fenêtre, ou avec ⌘O.
 
-  Tout fonctionne sur ce Mac. Aucun compte. Aucune donnée ne quitte votre Mac. Les PDF sources ne sont jamais modifiés.
+  Tout fonctionne sur ce Mac. Aucun compte. Vos PDF ne quittent jamais votre Mac. Les PDF sources ne sont jamais modifiés. Envoie des statistiques d’utilisation anonymes (ouvertures de l’app, durée des sessions) à notre propre serveur. Non associées à vous, non utilisées pour le suivi. Désactivable dans les Réglages.
 
   Print Preflight n’est pas un validateur PDF/X. Il ne contrôle ni les visuels, ni la couleur (RVB ou CMJN), ni la couverture d’encre, ni les tons directs, ni les polices, ni la résolution des images, ni la surimpression. Il ne certifie pas qu’un fichier est prêt pour l’impression. Votre imprimeur doit encore valider le travail.
 
@@ -176,7 +176,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Esporta un report di revisione in PDF con i criteri usati, i risultati e ciò che non è stato controllato. Aggiungi file trascinando PDF o cartelle dal Finder nella finestra, oppure con ⌘O.
 
-  Tutto viene eseguito su questo Mac. Nessun account. Nessun dato lascia il tuo Mac. I PDF originali non vengono mai modificati.
+  Tutto viene eseguito su questo Mac. Nessun account. I tuoi PDF non lasciano mai il tuo Mac. I PDF originali non vengono mai modificati. Invia statistiche di utilizzo anonime (aperture dell’app, durata delle sessioni) al nostro server. Non collegate a te, non usate per il tracciamento. Puoi disattivarle nelle Impostazioni.
 
   Print Preflight non è un validatore PDF/X. Non controlla grafica, colore (RGB o CMYK), copertura di inchiostro, colori speciali (spot), font, risoluzione delle immagini o sovrastampa. Non certifica che il file sia pronto per la stampa. Lo stampatore deve comunque approvare il lavoro.
 
@@ -204,7 +204,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   確認基準、結果、確認していない項目をまとめた確認レポートをPDFで書き出せます。PDFやフォルダはFinderからウインドウにドラッグして追加するか、⌘Oで追加します。
 
-  すべての処理はこのMacの中で行われます。アカウントは不要です。データがMacの外に送られることはありません。元のPDFは変更されません。
+  すべての処理はこのMacの中で行われます。アカウントは不要です。PDFがMacの外に送られることはありません。元のPDFは変更されません。匿名の使用状況統計（アプリの起動、セッションの長さ）を当社のサーバへ送信します。あなた個人とは結び付けられず、トラッキングには使用されません。設定でオフにできます。
 
   Print Preflight は PDF/X 検証ツールではありません。アートワーク、色（RGBまたはCMYK）、インク量、特色、フォント、画像解像度、オーバープリントは確認しません。印刷の準備が整っていることを認証するものではありません。最終的な承認は印刷会社が行います。
 
@@ -232,7 +232,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   확인 기준, 결과, 확인하지 않은 항목이 담긴 검토 보고서를 PDF로 내보낼 수 있습니다. Finder에서 PDF나 폴더를 창으로 끌어 놓거나 ⌘O로 파일을 추가하세요.
 
-  모든 작업은 이 Mac에서 실행됩니다. 계정이 필요 없습니다. 데이터는 Mac 밖으로 나가지 않습니다. 원본 PDF는 변경되지 않습니다.
+  모든 작업은 이 Mac에서 실행됩니다. 계정이 필요 없습니다. PDF는 Mac 밖으로 나가지 않습니다. 원본 PDF는 변경되지 않습니다. 익명 사용 통계(앱 실행, 세션 길이)를 자체 서버로 보냅니다. 사용자와 연결되지 않으며 추적에 사용되지 않습니다. 설정에서 끌 수 있습니다.
 
   Print Preflight는 PDF/X 검증 도구가 아닙니다. 아트워크, 색상(RGB 또는 CMYK), 잉크 커버리지, 별색, 글꼴, 이미지 해상도, 오버프린트는 확인하지 않습니다. 인쇄 준비 완료를 인증하지 않으며, 인쇄소의 승인이 여전히 필요합니다.
 
@@ -260,7 +260,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Exporte um relatório de revisão em PDF com os critérios usados, as constatações e o que não foi verificado. Adicione arquivos arrastando PDFs ou pastas do Finder para a janela, ou com ⌘O.
 
-  Tudo funciona neste Mac. Sem conta. Nenhum dado sai do seu Mac. Os PDFs originais nunca são alterados.
+  Tudo funciona neste Mac. Sem conta. Seus PDFs nunca saem do seu Mac. Os PDFs originais nunca são alterados. Envia estatísticas de uso anônimas (aberturas do app, duração das sessões) para o nosso próprio servidor. Não vinculadas a você, não usadas para rastreamento. Desative em Ajustes.
 
   O Print Preflight não é um validador PDF/X. Não verifica arte, cor (RGB ou CMYK), cobertura de tinta, cores especiais, fontes, resolução de imagens nem sobreimpressão. Não certifica que o material está pronto para impressão. A gráfica ainda precisa aprovar o trabalho.
 
@@ -288,7 +288,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Xuất báo cáo xem lại dạng PDF gồm tiêu chí đã dùng, kết quả và những mục chưa được kiểm tra. Thêm tệp bằng cách kéo PDF hoặc thư mục từ Finder vào cửa sổ, hoặc bấm ⌘O.
 
-  Mọi thao tác đều chạy trên Mac này. Không cần tài khoản. Không có dữ liệu nào rời khỏi Mac của bạn. Tệp PDF gốc không bao giờ bị thay đổi.
+  Mọi thao tác đều chạy trên Mac này. Không cần tài khoản. Tệp PDF của bạn không bao giờ rời khỏi Mac. Tệp PDF gốc không bao giờ bị thay đổi. Gửi thống kê sử dụng ẩn danh (số lần mở ứng dụng, thời lượng phiên) đến máy chủ của chúng tôi. Không liên kết với bạn, không dùng để theo dõi. Có thể tắt trong Cài đặt.
 
   Print Preflight không phải là công cụ xác thực PDF/X. Ứng dụng không kiểm tra bản vẽ, màu sắc (RGB hoặc CMYK), độ phủ mực, màu spot, phông chữ, độ phân giải ảnh hay overprint. Ứng dụng không xác nhận tệp đã sẵn sàng in. Nhà in vẫn phải duyệt công việc.
 
@@ -316,7 +316,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   可导出 PDF 审阅报告，列出所用条件、检查结果以及未检查的项目。您可以将 PDF 或文件夹从访达拖入窗口添加，也可以使用 ⌘O。
 
-  所有处理都在这台 Mac 上完成。无需账户。没有任何数据离开您的 Mac。源 PDF 文件从不会被修改。
+  所有处理都在这台 Mac 上完成。无需账户。您的 PDF 不会离开您的 Mac。源 PDF 文件从不会被修改。向我们自己的服务器发送匿名使用统计（应用打开次数、会话时长）。不与您关联，不用于跟踪。可在设置中关闭。
 
   Print Preflight 不是 PDF/X 验证工具。它不检查图稿、颜色（RGB 或 CMYK）、墨量、专色、字体、图像分辨率或叠印。它不对印刷就绪作出认证。印刷厂仍需确认作业。
 
@@ -345,7 +345,7 @@ The six locales below (zh-Hant, nl-NL, pl, tr, sv, id) are machine-drafted and n
 
   可匯出 PDF 審閱報告，列出所用條件、檢查結果以及未檢查的項目。您可以將 PDF 或資料夾從 Finder 拖入視窗，或使用 ⌘O 加入。
 
-  所有處理都在這台 Mac 上完成。無需帳號。沒有任何資料離開您的 Mac。原始 PDF 絕不會被更改。
+  所有處理都在這台 Mac 上完成。無需帳號。您的 PDF 不會離開您的 Mac。原始 PDF 絕不會被更改。向我們自己的伺服器傳送匿名使用統計（App 開啟次數、工作階段長度）。不會與您連結，也不用於追蹤。可在設定中關閉。
 
   Print Preflight 不是 PDF/X 驗證工具。它不檢查美術設計、色彩（RGB 或 CMYK）、墨量、專色、字型、影像解析度或疊印。它不認證印刷就緒狀態。印刷廠仍需確認作業。
 
@@ -372,7 +372,7 @@ The six locales below (zh-Hant, nl-NL, pl, tr, sv, id) are machine-drafted and n
 
   Exporteer een beoordelings-pdf met de gebruikte criteria, de bevindingen en de punten die niet zijn gecontroleerd. Voeg bestanden toe door pdf's of mappen vanuit de Finder in het venster te slepen, of met Command-O.
 
-  Alles draait op deze Mac. Geen account. Geen gegevens verlaten uw Mac. Bronbestanden worden nooit gewijzigd.
+  Alles draait op deze Mac. Geen account. Uw pdf's verlaten uw Mac nooit. Bronbestanden worden nooit gewijzigd. Stuurt anonieme gebruiksstatistieken (het openen van de app, sessieduur) naar onze eigen server. Niet aan u gekoppeld, niet gebruikt om u te volgen. Uit te zetten in Instellingen.
 
   Print Preflight is geen PDF/X-validator. Het controleert geen artwork, kleur (RGB of CMYK), inktdekking, steunkleuren, lettertypen, beeldresolutie of overdrukken. Het certificeert de drukgereedheid niet. Uw drukkerij moet de opdracht nog goedkeuren.
 
@@ -399,7 +399,7 @@ The six locales below (zh-Hant, nl-NL, pl, tr, sv, id) are machine-drafted and n
 
   Eksportuj PDF do przeglądu z kryteriami, wynikami i listą punktów, których nie sprawdzono. Dodaj pliki, przeciągając pliki PDF lub foldery z Findera do okna albo używając Command-O.
 
-  Wszystko działa na tym Macu. Bez konta. Żadne dane nie opuszczają Maca. Pliki źródłowe nigdy nie są zmieniane.
+  Wszystko działa na tym Macu. Bez konta. Pliki PDF nie opuszczają Maca. Pliki źródłowe nigdy nie są zmieniane. Wysyła anonimowe statystyki użycia (uruchomienia aplikacji, długość sesji) na nasz własny serwer. Niepowiązane z Tobą, nieużywane do śledzenia. Można to wyłączyć w Ustawieniach.
 
   Print Preflight nie jest walidatorem PDF/X. Nie sprawdza grafiki, koloru (RGB lub CMYK), pokrycia farbą, kolorów dodatkowych, fontów, rozdzielczości obrazów ani nadruku. Nie potwierdza gotowości do druku. Drukarnia musi nadal zatwierdzić zlecenie.
 
@@ -426,7 +426,7 @@ The six locales below (zh-Hant, nl-NL, pl, tr, sv, id) are machine-drafted and n
 
   Kullanılan ölçütleri, bulguları ve denetlenmeyen noktaları içeren bir PDF inceleme raporu dışa aktarın. Dosyaları veya klasörleri Finder'dan pencereye sürükleyerek ya da ⌘O ile ekleyin.
 
-  Her şey bu Mac'te çalışır. Hesap gerekmez. Hiçbir veri Mac'inizden çıkmaz. Kaynak PDF'ler hiçbir zaman değiştirilmez.
+  Her şey bu Mac'te çalışır. Hesap gerekmez. PDF'leriniz Mac'inizden çıkmaz. Kaynak PDF'ler hiçbir zaman değiştirilmez. Anonim kullanım istatistiklerini (uygulama açılışları, oturum süresi) kendi sunucumuza gönderir. Sizinle ilişkilendirilmez, izleme için kullanılmaz. Ayarlar’dan kapatabilirsiniz.
 
   Print Preflight bir PDF/X doğrulayıcı değildir. Çizimleri, rengi (RGB veya CMYK), mürekkep kapsamını, spot renkleri, yazı tiplerini, görüntü çözünürlüğünü veya overprint'i denetlemez. Baskıya hazır olduğunu onaylamaz. İşi basımevinin yine onaylaması gerekir.
 
@@ -453,7 +453,7 @@ The six locales below (zh-Hant, nl-NL, pl, tr, sv, id) are machine-drafted and n
 
   Exportera en gransknings-PDF som visar de kriterier som användes, resultaten och vad som inte kontrollerades. Lägg till filer genom att dra PDF-filer eller mappar från Finder till fönstret, eller med Kommando-O.
 
-  Allt körs på den här Mac:en. Inget konto. Inga data lämnar din Mac. Källfiler ändras aldrig.
+  Allt körs på den här Mac:en. Inget konto. Dina PDF-filer lämnar aldrig din Mac. Källfiler ändras aldrig. Skickar anonym användningsstatistik (appstarter, sessionslängd) till vår egen server. Inte kopplad till dig och används inte för spårning. Kan stängas av i Inställningar.
 
   Print Preflight är inte en PDF/X-validerare. Den kontrollerar inte grafik, färg (RGB eller CMYK), täckning av bläck, separationsfärger, teckensnitt, bildupplösning eller övertryck. Den intygar inte att filen är tryckklar. Tryckeriet måste fortfarande godkänna jobbet.
 
@@ -480,7 +480,7 @@ The six locales below (zh-Hant, nl-NL, pl, tr, sv, id) are machine-drafted and n
 
   Ekspor PDF tinjauan yang mencantumkan kriteria, temuan, dan hal yang tidak diperiksa. Tambahkan file dengan menyeret PDF atau folder dari Finder ke jendela, atau dengan Command-O.
 
-  Semua berjalan di Mac ini. Tanpa akun. Tidak ada data yang keluar dari Mac Anda. File PDF sumber tidak pernah diubah.
+  Semua berjalan di Mac ini. Tanpa akun. File PDF Anda tidak pernah keluar dari Mac Anda. File PDF sumber tidak pernah diubah. Mengirim statistik penggunaan anonim (pembukaan app, lama sesi) ke server kami sendiri. Tidak ditautkan ke Anda, tidak digunakan untuk pelacakan. Nonaktifkan di Pengaturan.
 
   Print Preflight bukan validator PDF/X. Aplikasi ini tidak memeriksa artwork, warna (RGB atau CMYK), cakupan tinta, warna spot, font, resolusi gambar, atau overprint. Aplikasi ini tidak memastikan kesiapan cetak. Percetakan tetap harus menyetujui pekerjaan.
 

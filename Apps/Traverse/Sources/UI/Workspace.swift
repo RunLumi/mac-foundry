@@ -88,7 +88,7 @@ struct Workspace: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Paste a legal description")
                 .font(.title3.weight(.semibold))
-            Text("Bearings and distances are found as you type, and the parcel is drawn to scale. Or import a text, RTF, Word or PDF file with ⇧⌘I, or drop one here. Nothing leaves this Mac.")
+            Text("Bearings and distances are found as you type, and the parcel is drawn to scale. Or import a text, RTF, Word or PDF file with ⇧⌘I, or drop one here. Your files never leave this Mac.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

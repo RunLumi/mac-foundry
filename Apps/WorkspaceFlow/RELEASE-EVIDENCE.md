@@ -152,3 +152,7 @@ Source base: `cbf3a3f` (origin/main) plus WorkspaceFlow improvement edits in thi
 - **Static check:** no network APIs in WorkspaceFlow sources; entitlements unchanged. Strategy/QA/discovery files unchanged.
 - **UI tests / visual review:** **not run** (screen locked). No new screenshots, dark mode, Increase Contrast, VoiceOver, minimum-size localized layout, real Accessibility permission flow, multi-display/unplug behavior, signed Developer ID notarization or independent review.
 - **Unverified:** real window capture/restore on a clean signed Mac, grant/revoke Accessibility, duplicate titles/unsupported apps, display geometry changes, cancellation leaving partial moves, notarization/stapling, native-speaker review and independent review. G01–G15 remain unknown; no gate promoted.
+
+## Telemetry
+
+2026-12-19: TelemetryKit added (on by default, Settings switch; WorkspaceFlow is not sandboxed, so there is no entitlement change). The evidence above predates it; the next build must re-run the G10 privacy gate.

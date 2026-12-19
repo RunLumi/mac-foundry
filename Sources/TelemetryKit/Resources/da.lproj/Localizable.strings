@@ -1,0 +1,6 @@
+/* TelemetryKit consent disclosure. Keep in step with TelemetryConsentView.swift and docs/TELEMETRY.md. */
+"telemetry.title" = "Del anonym brugsstatistik";
+"telemetry.summary" = "Sender anonym brugsstatistik til vores egen server: åbninger af appen, sessionslængde, app- og macOS-version, dit sprog og et tilfældigt installations-id. Ikke knyttet til dig og ikke brugt til sporing. Aldrig dine filer, filnavne eller tekst. Slået til som standard. Når du slår det fra, stopper afsendelsen, og alt, der endnu ikke er sendt, slettes.";
+"telemetry.detail" = "Serveren gemmer et omtrentligt land udledt af netværksanmodningen, ikke din IP-adresse.";
+"telemetry.unavailable" = "Denne build sender ingen brugsstatistik.";
+"telemetry.tab" = "Anonymitet";

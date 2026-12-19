@@ -104,7 +104,7 @@ struct LedgerDesk: View {
             } else if let message = model.message {
                 Text(message).foregroundStyle(.foundrySecondary).lineLimit(1).textSelection(.enabled)
             } else {
-                Text("Local only: files are read on this Mac; nothing is uploaded.").foregroundStyle(.foundrySecondary)
+                Text("Local only: files are read on this Mac and never uploaded.").foregroundStyle(.foundrySecondary)
             }
             Spacer()
             if model.reading {

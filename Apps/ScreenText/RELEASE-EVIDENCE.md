@@ -206,3 +206,7 @@ Source base: `200b421` (origin/main) plus the ScreenText improvement edits in th
 - **Static network check:** `grep -rnE "URLSession|NWConnection|https?://" Apps/ScreenText/Sources` found no matches. Entitlements unchanged (no screen recording, network or telemetry).
 - **UI tests / visual review:** **not run**. `CGSSessionScreenIsLocked = true`; the updated window-targeted ⌘S walkthrough and three accessibility audits exist in source for an unlocked run. No post-change screenshot, dark mode, Increase Contrast, VoiceOver, minimum-size localized layout, Finder/Dock icon, signed sandbox run or independent review was obtained.
 - **Unverified:** real-screenshot OCR accuracy beyond synthetic fixtures, mixed layouts/low contrast/small text, cancellation UI, signed clean-Mac runtime, native-speaker review, physical-device QA and independent review. G01–G15 remain unknown; no gate is promoted.
+
+## Telemetry
+
+2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.

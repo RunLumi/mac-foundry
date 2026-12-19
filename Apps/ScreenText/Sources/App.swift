@@ -127,6 +127,10 @@ enum ScreenshotOCR {
 }
 
 @main struct ScreenTextApp: App {
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         WindowGroup("ScreenText for Mac") {
             OCRDesk()
@@ -136,6 +140,9 @@ enum ScreenshotOCR {
         }
         .defaultSize(width: 860, height: 600)
         .commands { CommandMenu("ScreenText") { ScreenTextMenu() } }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 

@@ -163,7 +163,7 @@ struct WelcomeView: View {
             Image(systemName: "list.bullet.rectangle.portrait").font(.system(size: 44, weight: .light)).foregroundStyle(DrawStyle.accent)
                 .accessibilityHidden(true)
             Text("Start with the schedule of values").font(.title2.weight(.semibold))
-            Text("Bring the lines from your subcontract as a CSV exported from your spreadsheet. Draw carries every month's billing forward and checks the arithmetic before you send it. Nothing leaves this Mac.")
+            Text("Bring the lines from your subcontract as a CSV exported from your spreadsheet. Draw carries every month's billing forward and checks the arithmetic before you send it. Your files never leave this Mac.")
                 .multilineTextAlignment(.center).foregroundStyle(.secondary).frame(maxWidth: 440)
             HStack(spacing: 12) {
                 Button("Import Schedule…", action: importSchedule).buttonStyle(.borderedProminent).tint(DrawStyle.buttonFill)

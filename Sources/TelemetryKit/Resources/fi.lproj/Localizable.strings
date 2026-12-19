@@ -1,0 +1,6 @@
+/* TelemetryKit consent disclosure. Keep in step with TelemetryConsentView.swift and docs/TELEMETRY.md. */
+"telemetry.title" = "Jaa nimettömiä käyttötilastoja";
+"telemetry.summary" = "Lähettää nimettömiä käyttötilastoja omalle palvelimellemme: apin avaukset, istuntojen kesto, apin ja macOS:n versio, kielesi ja satunnainen asennustunnus. Ei yhdistetä sinuun eikä käytetä seurantaan. Ei koskaan tiedostojasi, tiedostonimiä tai tekstejä. Oletuksena päällä. Kun laitat sen pois, lähettäminen loppuu ja kaikki lähettämätön poistetaan.";
+"telemetry.detail" = "Palvelin tallentaa verkkopyynnöstä päätellyn likimääräisen maan, ei IP-osoitettasi.";
+"telemetry.unavailable" = "Tämä versio ei lähetä käyttötilastoja.";
+"telemetry.tab" = "Tietosuoja";

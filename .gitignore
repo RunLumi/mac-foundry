@@ -24,3 +24,6 @@ node_modules/
 
 # Cloudflare Wrangler local cache
 .wrangler/
+
+# Telemetry endpoint and ingestion key; never commit (docs/TELEMETRY.md)
+*.local.xcconfig

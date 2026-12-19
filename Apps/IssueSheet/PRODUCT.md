@@ -36,7 +36,7 @@ Title-block OCR, reading revision from inside PDFs, revision clouds/descriptions
 
 ## Data lifecycle
 
-Stored: the register document wherever the person saves it (project name, sheet numbers and titles, issue dates, purposes, recipients, filenames, sizes, SHA-256 fingerprints, accepted findings). Not stored: drawing contents, file paths or bookmarks. Exports are written only where the person chooses. No network, analytics, crash reporting or accounts. Temporary data: none written by the app; macOS may keep document versions and autosave copies.
+Stored: the register document wherever the person saves it (project name, sheet numbers and titles, issue dates, purposes, recipients, filenames, sizes, SHA-256 fingerprints, accepted findings). Not stored: drawing contents, file paths or bookmarks. Exports are written only where the person chooses. No third-party analytics, crash reporting or accounts. Anonymous usage statistics (lifecycle events only) go to our own server; on by default, off in Settings ([docs/TELEMETRY.md](../../docs/TELEMETRY.md)). Temporary data: none written by the app; macOS may keep document versions and autosave copies.
 
 ## Acceptance tests and stop conditions
 

@@ -2,6 +2,10 @@ import SwiftUI
 import FoundryUI
 
 @main struct QuietWebApp: App {
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         WindowGroup("QuietWeb for Mac") {
             QuietDesk()
@@ -11,6 +15,9 @@ import FoundryUI
         }
         .defaultSize(width: 600, height: 600)
         .commands { CommandMenu("Rule Pack") { RulePackMenu() } }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 

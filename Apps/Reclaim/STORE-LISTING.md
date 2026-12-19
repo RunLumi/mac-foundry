@@ -40,7 +40,7 @@ The scan skips hidden items, package interiors, and symbolic links, and stops at
 
 **Screenshots and previews:** Not captured. Use actual candidate-build screens after native QA; concept art is not a product screenshot.
 
-**Privacy labels and age rating:** Not completed against the exact candidate build.
+**Privacy labels and age rating:** Not completed against the exact candidate build. Privacy label answer since 2026-12-19 (TelemetryKit): Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID); not used to track. See [docs/TELEMETRY.md](../../docs/TELEMETRY.md).
 
 **App Review notes:** Not ready. Add verified, app-specific test steps and limitations before submission.
 
@@ -62,7 +62,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Scan a chosen folder and rank ordinary files by logical size. Where the file system reports allocated blocks, show that value separately. Filter by name, type, or size, then reveal a file in Finder or export a CSV when you choose.
 
-  Scanning skips hidden items, package interiors, and symbolic links, and stops at its announced item limit. Allocated blocks can be unavailable or overlap for APFS clones; they are not an estimate of recoverable space. Reclaim never deletes files and does not read browsing history or send data anywhere.
+  Scanning skips hidden items, package interiors, and symbolic links, and stops at its announced item limit. Allocated blocks can be unavailable or overlap for APFS clones; they are not an estimate of recoverable space. Reclaim never deletes files, does not read browsing history and never sends file names or paths. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
 - **What's New** (546/4000):
 
@@ -82,7 +82,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Einen ausgewählten Ordner scannen und gewöhnliche Dateien nach logischer Größe sortieren. Wenn das Dateisystem belegte Blöcke meldet, wird dieser Wert getrennt angezeigt. Nach Name, Typ oder Größe filtern und eine Datei im Finder zeigen oder auf Wunsch eine CSV exportieren.
 
-  Der Scan überspringt versteckte Objekte, Paketinhalt und symbolische Links und stoppt am angekündigten Limit. Belegte Blöcke können fehlen oder sich bei APFS-Klonen überschneiden; sie sind keine Schätzung des freigebbaren Speichers. Reclaim löscht niemals Dateien, liest keinen Browserverlauf und sendet keine Daten.
+  Der Scan überspringt versteckte Objekte, Paketinhalt und symbolische Links und stoppt am angekündigten Limit. Belegte Blöcke können fehlen oder sich bei APFS-Klonen überschneiden; sie sind keine Schätzung des freigebbaren Speichers. Reclaim löscht niemals Dateien, liest keinen Browserverlauf und sendet keine Dateinamen oder Pfade. Sendet anonyme Nutzungsstatistiken (App-Starts, Sitzungsdauer) an unseren eigenen Server. Nicht mit Ihnen verknüpft, nicht zum Tracking verwendet. In den Einstellungen abschaltbar.
 
 - **What's New** (652/4000):
 
@@ -102,7 +102,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Analice una carpeta elegida y ordene los archivos normales por tamaño lógico. Si el sistema de archivos informa bloques asignados, muestre ese valor por separado. Filtre por nombre, tipo o tamaño y muestre un archivo en Finder o exporte un CSV cuando quiera.
 
-  El análisis omite elementos ocultos, interiores de paquetes y enlaces simbólicos, y se detiene en su límite anunciado. Los bloques asignados pueden faltar o solaparse en clones APFS; no son una estimación de espacio recuperable. Reclaim nunca elimina archivos, no lee el historial de navegación ni envía datos.
+  El análisis omite elementos ocultos, interiores de paquetes y enlaces simbólicos, y se detiene en su límite anunciado. Los bloques asignados pueden faltar o solaparse en clones APFS; no son una estimación de espacio recuperable. Reclaim nunca elimina archivos, no lee el historial de navegación ni envía nombres de archivo ni rutas. Envía estadísticas de uso anónimas (aperturas de la app, duración de la sesión) a nuestro propio servidor. No vinculadas a usted ni usadas para rastrearle. Puede desactivarlo en Ajustes.
 
 - **What's New** (573/4000):
 
@@ -122,7 +122,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Analysez un dossier choisi et classez les fichiers ordinaires par taille logique. Lorsque le système de fichiers signale des blocs alloués, affichez cette valeur séparément. Filtrez par nom, type ou taille, puis affichez un fichier dans le Finder ou exportez un CSV au besoin.
 
-  L’analyse ignore les éléments masqués, l’intérieur des paquets et les liens symboliques, et s’arrête à sa limite annoncée. Les blocs alloués peuvent manquer ou se chevaucher pour les clones APFS ; ils ne constituent pas une estimation d’espace récupérable. Reclaim ne supprime jamais de fichiers, ne lit pas l’historique de navigation et n’envoie aucune donnée.
+  L’analyse ignore les éléments masqués, l’intérieur des paquets et les liens symboliques, et s’arrête à sa limite annoncée. Les blocs alloués peuvent manquer ou se chevaucher pour les clones APFS ; ils ne constituent pas une estimation d’espace récupérable. Reclaim ne supprime jamais de fichiers, ne lit pas l’historique de navigation et n’envoie aucun nom de fichier ni chemin. Envoie des statistiques d’utilisation anonymes (ouvertures de l’app, durée des sessions) à notre propre serveur. Non associées à vous, non utilisées pour le suivi. Désactivable dans les Réglages.
 
 - **What's New** (611/4000):
 
@@ -142,7 +142,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Analizza una cartella scelta e ordina i file normali per dimensione logica. Quando il file system segnala blocchi allocati, mostra quel valore separatamente. Filtra per nome, tipo o dimensione, poi mostra un file nel Finder o esporta un CSV quando vuoi.
 
-  L’analisi ignora elementi nascosti, contenuto dei pacchetti e collegamenti simbolici e si ferma al limite annunciato. I blocchi allocati possono mancare o sovrapporsi per i cloni APFS; non sono una stima dello spazio recuperabile. Reclaim non elimina mai file, non legge la cronologia di navigazione e non invia dati.
+  L’analisi ignora elementi nascosti, contenuto dei pacchetti e collegamenti simbolici e si ferma al limite annunciato. I blocchi allocati possono mancare o sovrapporsi per i cloni APFS; non sono una stima dello spazio recuperabile. Reclaim non elimina mai file, non legge la cronologia di navigazione e non invia nomi di file né percorsi. Invia statistiche di utilizzo anonime (aperture dell’app, durata delle sessioni) al nostro server. Non collegate a te, non usate per il tracciamento. Puoi disattivarle nelle Impostazioni.
 
 - **What's New** (588/4000):
 
@@ -162,7 +162,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   選んだフォルダをスキャンし、通常のファイルを論理サイズ順に並べます。ファイルシステムが割り当てブロックを報告する場合は、その値を別に表示します。名前、種類、サイズで絞り込み、Finder で表示したり必要なときだけ CSV を書き出したりできます。
 
-  スキャンは隠し項目、パッケージ内部、シンボリックリンクを除外し、表示された上限で停止します。割り当てブロックは不明な場合や APFS クローンで重複する場合があり、回収可能な容量の見積もりではありません。Reclaim はファイルを削除せず、閲覧履歴を読まず、データを送信しません。
+  スキャンは隠し項目、パッケージ内部、シンボリックリンクを除外し、表示された上限で停止します。割り当てブロックは不明な場合や APFS クローンで重複する場合があり、回収可能な容量の見積もりではありません。Reclaim はファイルを削除せず、閲覧履歴を読まず、ファイル名やパスを送信しません。匿名の使用状況統計（アプリの起動、セッションの長さ）を当社のサーバへ送信します。あなた個人とは結び付けられず、トラッキングには使用されません。設定でオフにできます。
 
 - **What's New** (299/4000):
 
@@ -182,7 +182,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   선택한 폴더를 검사하고 일반 파일을 논리 크기순으로 정렬합니다. 파일 시스템이 할당 블록을 보고하면 해당 값을 별도로 표시합니다. 이름, 유형 또는 크기로 필터링한 뒤 Finder에서 파일을 보거나 원할 때 CSV를 내보내세요.
 
-  검사는 숨김 항목, 패키지 내부, 심볼릭 링크를 건너뛰며 안내된 한도에서 멈춥니다. 할당 블록은 없을 수 있고 APFS 클론에서 겹칠 수 있으며, 확보 가능한 공간의 추정치가 아닙니다. Reclaim은 파일을 삭제하지 않고 방문 기록을 읽지 않으며 데이터를 전송하지 않습니다.
+  검사는 숨김 항목, 패키지 내부, 심볼릭 링크를 건너뛰며 안내된 한도에서 멈춥니다. 할당 블록은 없을 수 있고 APFS 클론에서 겹칠 수 있으며, 확보 가능한 공간의 추정치가 아닙니다. Reclaim은 파일을 삭제하지 않고 방문 기록을 읽지 않으며 파일 이름이나 경로를 전송하지 않습니다. 익명 사용 통계(앱 실행, 세션 길이)를 자체 서버로 보냅니다. 사용자와 연결되지 않으며 추적에 사용되지 않습니다. 설정에서 끌 수 있습니다.
 
 - **What's New** (314/4000):
 
@@ -202,7 +202,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Verifique uma pasta escolhida e ordene arquivos comuns por tamanho lógico. Quando o sistema de arquivos informa blocos alocados, mostre esse valor separadamente. Filtre por nome, tipo ou tamanho e mostre um arquivo no Finder ou exporte um CSV quando quiser.
 
-  A verificação ignora itens ocultos, conteúdo de pacotes e links simbólicos, e para no limite anunciado. Blocos alocados podem faltar ou se sobrepor em clones APFS; não são uma estimativa de espaço recuperável. O Reclaim nunca exclui arquivos, não lê o histórico de navegação e não envia dados.
+  A verificação ignora itens ocultos, conteúdo de pacotes e links simbólicos, e para no limite anunciado. Blocos alocados podem faltar ou se sobrepor em clones APFS; não são uma estimativa de espaço recuperável. O Reclaim nunca exclui arquivos, não lê o histórico de navegação e não envia nomes de arquivos nem caminhos. Envia estatísticas de uso anônimas (aberturas do app, duração das sessões) para o nosso próprio servidor. Não vinculadas a você, não usadas para rastreamento. Desative em Ajustes.
 
 - **What's New** (575/4000):
 
@@ -222,7 +222,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   Quét thư mục đã chọn và xếp hạng tệp thông thường theo kích thước logic. Khi hệ thống tệp báo cáo khối đã cấp phát, hiển thị giá trị đó riêng. Lọc theo tên, loại hoặc kích thước, sau đó hiện tệp trong Finder hoặc xuất CSV khi bạn muốn.
 
-  Quét bỏ qua mục ẩn, nội dung gói và liên kết tượng trưng, dừng ở giới hạn đã công bố. Khối đã cấp phát có thể thiếu hoặc chồng lấn với bản sao APFS; đây không phải ước tính dung lượng có thể thu hồi. Reclaim không bao giờ xóa tệp, không đọc lịch sử duyệt web và không gửi dữ liệu.
+  Quét bỏ qua mục ẩn, nội dung gói và liên kết tượng trưng, dừng ở giới hạn đã công bố. Khối đã cấp phát có thể thiếu hoặc chồng lấn với bản sao APFS; đây không phải ước tính dung lượng có thể thu hồi. Reclaim không bao giờ xóa tệp, không đọc lịch sử duyệt web và không gửi tên tệp hay đường dẫn. Gửi thống kê sử dụng ẩn danh (số lần mở ứng dụng, thời lượng phiên) đến máy chủ của chúng tôi. Không liên kết với bạn, không dùng để theo dõi. Có thể tắt trong Cài đặt.
 
 - **What's New** (498/4000):
 
@@ -242,7 +242,7 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 
   扫描所选文件夹并按逻辑大小排列普通文件。当文件系统报告已分配块时，单独显示该值。按名称、类型或大小筛选，然后在访达中显示文件或按需导出 CSV。
 
-  扫描会跳过隐藏项目、包内部内容和符号链接，并在公布的上限处停止。已分配块可能缺失，或在 APFS 克隆之间重叠；它们不代表可恢复空间。Reclaim 从不删除文件，不读取浏览历史记录，也不发送数据。
+  扫描会跳过隐藏项目、包内部内容和符号链接，并在公布的上限处停止。已分配块可能缺失，或在 APFS 克隆之间重叠；它们不代表可恢复空间。Reclaim 从不删除文件，不读取浏览历史记录，也不发送文件名或路径。向我们自己的服务器发送匿名使用统计（应用打开次数、会话时长）。不与你关联，不用于跟踪。可在设置中关闭。
 
 - **What's New** (225/4000):
 

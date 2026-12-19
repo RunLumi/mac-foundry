@@ -65,6 +65,10 @@ private enum ImageBudget {
 }
 @main struct ShareReadyApp: App {
     @State private var selectedTab: ShareReadyTab = .image
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         WindowGroup("ShareReady for Mac") {
             ShareReadyWorkspace(selectedTab: $selectedTab)
@@ -73,6 +77,9 @@ private enum ImageBudget {
         }
         .defaultSize(width: 880, height: 620)
         .commands { CommandMenu("ShareReady") { ShareReadyMenu(selectedTab: $selectedTab) } }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 

@@ -123,3 +123,7 @@ Source base: `588da52` (origin/main) plus the StageCue improvement edits in this
 - **Static network check:** `grep -rnE "URLSession|NWConnection|https?://" Apps/StageCue/Sources` found no matches. Entitlements unchanged; no network or telemetry.
 - **UI tests / visual review:** **not run**. `CGSSessionScreenIsLocked = true`; the updated window-targeted ⌘↩/⌘E walkthrough and three accessibility audits exist in source for an unlocked run. No new screenshot, light/dark, Increase Contrast, VoiceOver, minimum-size localized layout, external-display routing, AV output, signed sandbox run or independent review was obtained.
 - **Unverified:** external-display connection, NDI/OBS integration (not implemented), live event hardware, sleep/wake/two-hour timer behavior, actual full-screen monitor presentation, signed clean-Mac runtime, native-speaker review, physical-device QA and independent review. G01–G15 remain unknown; no gate is promoted.
+
+## Telemetry
+
+2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.

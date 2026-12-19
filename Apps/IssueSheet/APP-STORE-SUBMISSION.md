@@ -20,7 +20,7 @@ Nothing here has been entered in App Store Connect. No app record, bundle ID reg
 | Primary / secondary category | Business / Productivity |
 | Price | Free download; in-app purchase "Issue Sheet Pro" $29.99 (Tier to be chosen by owner) |
 | Age rating | 4+ |
-| App Privacy | Data Not Collected |
+| App Privacy | Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Not used to track. Since 2026-12-19 (TelemetryKit); see [docs/TELEMETRY.md](../../docs/TELEMETRY.md). |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` (SHA-256 used only for file comparison) |
 | Support / privacy URLs | Same as portfolio: https://cjs.vn/mac-app-support / https://cjs.vn/mac-app-privacy (owner to confirm) |
 | Copyright | 2026 Cloudjet Solutions Pte. Ltd. |
@@ -45,7 +45,7 @@ Works with Archicad, Vectorworks, Revit or any tool that exports files named lik
 
 Free: every check and export, up to 3 issues per register. Issue Sheet Pro ($29.99, one-time): unlimited issues.
 
-Your drawings are only read, never moved or changed. No account, no upload, no network access.
+Your drawings are only read, never moved, changed or uploaded. No account. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
 Issue Sheet compares file contents, not drawings: a tool that stamps the export time into every PDF will make unchanged sheets show as changed. It does not read title blocks, revision clouds or descriptions.
 
@@ -59,7 +59,7 @@ drawing register,transmittal,architect,revision,issue sheet,archicad,vectorworks
 - Review screenshot: the purchase sheet, once implemented.
 
 ## App Privacy answers (per the portfolio App Privacy draft)
-Data Not Collected. The app has no network code, analytics, crash reporting or accounts. Registers are saved only where the user saves them. Privacy manifest: no tracking, no collected data types, no required-reason APIs used (file size reads only).
+Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID); not used to track, purpose Analytics (since 2026-12-19, TelemetryKit; see [docs/TELEMETRY.md](../../docs/TELEMETRY.md)). The only network use is anonymous lifecycle events (first open, session start and end, active day) sent to our own server; on by default, off in Settings. No third-party analytics, crash reporting or accounts. Registers are saved only where the user saves them. Privacy manifest: no tracking; collected types Product Interaction and Device ID (not linked, not tracking, Analytics); recheck required-reason APIs with TelemetryKit linked (the app itself reads file sizes only).
 
 ## Review notes (pre-empting Guideline 2.1 "Information Needed")
 The five earlier portfolio submissions were returned under Guideline 2.1 asking for a screen recording on a physical device and seven details. Answer them up front:
@@ -67,7 +67,7 @@ The five earlier portfolio submissions were returned under Guideline 2.1 asking 
 - **Purpose and audience:** keeps an architecture practice's drawing issue sheet and produces transmittals; for architects and designers who issue drawing sets.
 - **Setup / sign-in:** none. No account.
 - **How to test:** Help ▸ Open Sample Register shows a populated three-issue register. To try an issue: File ▸ New, then Issue ▸ Add Drawings… and choose any PDFs named like `A-101_A_Plan.pdf` (we can attach a zip of synthetic test drawings — the `Fixtures/` folder). Findings appear in the Next issue column; fix or Accept them in the inspector, then press Issue (⌘↩) and File ▸ Export Latest Transmittal PDF.
-- **External services:** none; the app makes no network connections.
+- **External services:** only our own usage-statistics server (telemetry.runlumi.app): anonymous lifecycle events (first open, session start and end, active day), no document content. On by default; Settings (⌘,) turns it off. No other network connections.
 - **Regional differences:** none.
 - **Regulated or third-party material:** none; no content is bundled other than the synthetic sample.
 - **In-app purchase:** Issue Sheet Pro unlocks more than 3 issues per register; Restore Purchases in the app menu (once implemented).
@@ -82,7 +82,7 @@ The five earlier portfolio submissions were returned under Guideline 2.1 asking 
 - [ ] Decide: implement StoreKit Pro unlock (authorize capability) or switch to paid upfront.
 - [ ] Register bundle ID `com.runlumi.issuesheet` and create the macOS app record (name, SKU above).
 - [ ] Create the in-app purchase and set its price; accept any pending agreements yourself.
-- [ ] Confirm support and privacy URLs; complete App Privacy as "Data Not Collected".
+- [ ] Confirm support and privacy URLs; complete App Privacy as "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID)", not used to track.
 - [ ] Recapture screenshots on Retina; record the 2.1 review video on a physical Mac.
 - [ ] Archive and sign with your team: `python3 scripts/foundry.py archive IssueSheet --team <TEAM>`, then export/upload per docs/APP-STORE-UPLOAD.md.
 - [ ] Fill RELEASE-EVIDENCE.md hard gates on that exact build; human release approval.

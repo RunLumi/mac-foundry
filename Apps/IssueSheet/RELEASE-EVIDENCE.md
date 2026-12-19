@@ -43,3 +43,7 @@ BLOCKED pending applicable evidence and the StoreKit decision. Do not store cust
 - Master QA Q01–Q08 / product cases: unknown
 - Native XCUIAutomation tests / xcresult: none written for this app
 - Critical/high defects and independent review: AI code review and security review on 2026-12-09 found 0 critical, 4 high (PDF truncation of long ISO numbers, undo without redo, stale-register classification, unbounded/unvalidated register files); all four fixed with regression tests in `Tests/ReviewRegressionTests.swift`. No human review.
+
+## Telemetry
+
+2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.

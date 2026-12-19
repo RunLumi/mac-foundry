@@ -4,6 +4,10 @@ import FoundryUI
 @main struct ClipFlowApp: App {
     @StateObject private var history = ClipHistory()
 
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         WindowGroup("ClipFlow", id: "history") {
             ClipDesk(history: history)
@@ -26,5 +30,9 @@ import FoundryUI
             .accessibilityValue(history.isCapturing ? String(localized: "Capture on") : String(localized: "Capture off"))
         }
         .menuBarExtraStyle(.window)
+
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }

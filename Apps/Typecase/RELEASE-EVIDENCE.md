@@ -71,3 +71,7 @@ Source base: `c93d51f` (origin/main) plus the Typecase improvement edits in this
 - **Static network check:** `grep -rnE "URLSession|NWConnection|https?://" Apps/Typecase/Sources` found no matches. Entitlements unchanged; no network/telemetry. AppIcon assets were already present and unchanged.
 - **UI tests / visual review:** **not run**. `CGSSessionScreenIsLocked = true`; no accessibility audit, folder-reopen UI test, screenshot or manual UI review was obtained.
 - **Unverified:** 2,000+ library scan, real signed/sandboxed activation, folder reopen, dark mode, Increase Contrast, VoiceOver, minimum-size localized layouts, Finders/Dock/App Store icon surfaces, native-speaker review and independent/legal review. G01–G15 remain unknown; no gate is promoted.
+
+## Telemetry
+
+2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.

@@ -4,12 +4,19 @@ import FoundryUI
 
 @main
 struct ParityApp: App {
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         WindowGroup(id: "proof") {
             ProofWindow()
         }
         .defaultSize(width: 1120, height: 740)
         .commands { ParityCommands() }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 

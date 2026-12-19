@@ -5,6 +5,10 @@ import FoundryInvoice
 @main struct BillableApp: App {
     @State private var model = BillableModel()
 
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         Window("Billable", id: "ledger-desk") {
             LedgerDesk(model: model)

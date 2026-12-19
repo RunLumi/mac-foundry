@@ -1,0 +1,6 @@
+/* TelemetryKit consent disclosure. Keep in step with TelemetryConsentView.swift and docs/TELEMETRY.md. */
+"telemetry.title" = "Anonim kullanım istatistiklerini paylaş";
+"telemetry.summary" = "Anonim kullanım istatistiklerini kendi sunucumuza gönderir: uygulama açılışları, oturum süresi, uygulama ve macOS sürümü, diliniz ve rastgele bir kurulum kimliği. Sizinle ilişkilendirilmez ve izleme için kullanılmaz. Dosyalarınız, dosya adlarınız veya metinleriniz asla gönderilmez. Varsayılan olarak açıktır. Kapatıldığında gönderim durur ve henüz gönderilmemiş her şey silinir.";
+"telemetry.detail" = "Sunucu, IP adresinizi değil, ağ isteğinden çıkarılan yaklaşık ülkeyi saklar.";
+"telemetry.unavailable" = "Bu derleme kullanım istatistiği göndermez.";
+"telemetry.tab" = "Gizlilik";

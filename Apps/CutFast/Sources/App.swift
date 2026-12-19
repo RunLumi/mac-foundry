@@ -88,6 +88,7 @@ enum VideoTrim {
 }
 @main struct CutFastApp: App {
     init() {
+        TelemetryRuntime.start()
         Task.detached(priority: .utility) {
             CutFastTempRecovery.removeStale()
         }
@@ -97,6 +98,9 @@ enum VideoTrim {
         WindowGroup { TrimDesk().frame(minWidth: 720, minHeight: 620).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "scissors", red: 0.74, green: 0.31, blue: 0.113)) }
             .defaultSize(width: 900, height: 780)
             .commands { TrimCommands() }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 struct TrimDesk: View {

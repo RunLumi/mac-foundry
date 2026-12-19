@@ -1975,96 +1975,96 @@
         }
       }
     },
-    "Drop files here to add them, or drop one ZIP to inspect it. Nothing is uploaded.": {
+    "Drop files here to add them, or drop one ZIP to inspect it. Your files are not uploaded.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dateien hier ablegen, um sie hinzuzufügen, oder ein ZIP ablegen, um es zu prüfen. Nichts wird hochgeladen."
+            "value": "Dateien hier ablegen, um sie hinzuzufügen, oder ein ZIP ablegen, um es zu prüfen. Ihre Dateien werden nicht hochgeladen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suelta archivos aquí para añadirlos, o un ZIP para inspeccionarlo. No se sube nada."
+            "value": "Suelta archivos aquí para añadirlos, o un ZIP para inspeccionarlo. Tus archivos no se suben."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Déposez des fichiers ici pour les ajouter, ou un ZIP pour l'inspecter. Rien n'est envoyé."
+            "value": "Déposez des fichiers ici pour les ajouter, ou un ZIP pour l'inspecter. Vos fichiers ne sont pas envoyés."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jatuhkan file di sini untuk menambahkannya, atau jatuhkan satu ZIP untuk memeriksanya. Tidak ada yang diunggah."
+            "value": "Jatuhkan file di sini untuk menambahkannya, atau jatuhkan satu ZIP untuk memeriksanya. File Anda tidak diunggah."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trascina qui i file per aggiungerli o un ZIP per ispezionarlo. Nulla viene caricato."
+            "value": "Trascina qui i file per aggiungerli o un ZIP per ispezionarlo. I tuoi file non vengono caricati."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ここにファイルをドロップして追加するか、ZIP を 1 つドロップして確認します。アップロードは行われません。"
+            "value": "ここにファイルをドロップして追加するか、ZIP を 1 つドロップして確認します。ファイルはアップロードされません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "여기에 파일을 놓아 추가하거나 ZIP 하나를 놓아 검사하세요. 아무것도 업로드되지 않습니다."
+            "value": "여기에 파일을 놓아 추가하거나 ZIP 하나를 놓아 검사하세요. 파일은 업로드되지 않습니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zet bestanden hier neer om ze toe te voegen, of zet één ZIP neer om die te inspecteren. Er wordt niets geüpload."
+            "value": "Zet bestanden hier neer om ze toe te voegen, of zet één ZIP neer om die te inspecteren. Je bestanden worden niet geüpload."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upuść tutaj pliki, aby je dodać, lub jeden ZIP, aby go sprawdzić. Nic nie jest wysyłane."
+            "value": "Upuść tutaj pliki, aby je dodać, lub jeden ZIP, aby go sprawdzić. Twoje pliki nie są wysyłane."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solte arquivos aqui para adicioná-los, ou um ZIP para inspecioná-lo. Nada é enviado."
+            "value": "Solte arquivos aqui para adicioná-los, ou um ZIP para inspecioná-lo. Seus arquivos não são enviados."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Släpp filer här för att lägga till dem, eller släpp en ZIP-fil för att granska den. Inget laddas upp."
+            "value": "Släpp filer här för att lägga till dem, eller släpp en ZIP-fil för att granska den. Dina filer laddas inte upp."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eklemek için dosyaları buraya bırakın veya incelemek için tek bir ZIP bırakın. Hiçbir şey yüklenmez."
+            "value": "Eklemek için dosyaları buraya bırakın veya incelemek için tek bir ZIP bırakın. Dosyalarınız yüklenmez."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thả tệp vào đây để thêm, hoặc thả một tệp ZIP để kiểm tra. Không có gì được tải lên."
+            "value": "Thả tệp vào đây để thêm, hoặc thả một tệp ZIP để kiểm tra. Tệp của bạn không được tải lên."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将文件拖放到此处即可添加，或拖放一个 ZIP 进行检查。不会上传任何内容。"
+            "value": "将文件拖放到此处即可添加，或拖放一个 ZIP 进行检查。你的文件不会被上传。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "將檔案拖到這裡即可加入，或拖入一個 ZIP 以檢視內容。不會上傳任何內容。"
+            "value": "將檔案拖到這裡即可加入，或拖入一個 ZIP 以檢視內容。你的檔案不會被上傳。"
           }
         }
       }
