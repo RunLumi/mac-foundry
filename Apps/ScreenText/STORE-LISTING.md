@@ -58,11 +58,11 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
 - **Subtitle** (24/30): Extract text from images
 - **Promotional text** (154/170): Open or paste a screenshot, recognize its text locally on your Mac, review the source beside editable text, then copy or save a text file when you choose.
 - **Keywords** (70/100 bytes): image to text,OCR,screenshot text,copy text,local OCR,extract text,Mac
-- **Description** (474/4000):
+- **Description** (509/4000):
 
   Open a still image or paste a screenshot to extract editable text on your Mac. Review the oriented source image beside the OCR result, then copy or save a plain-text file explicitly.
 
-  Recognition runs locally and reading order and accuracy vary. ScreenText does not rebuild page layout or translate text. Inputs are limited to 64 MiB and 40 megapixels. The preview and OCR result stay in memory for the job. No screen recording, background capture, account or cloud service.
+  Recognition runs locally and reading order and accuracy vary. ScreenText does not rebuild page layout or translate text. Inputs are limited to 64 MiB and 40 megapixels. The preview and OCR result stay in memory for the job. No screen recording, background capture or account. Your images and recognized text stay on your Mac.
 
 - **What's New** (529/4000):
 
@@ -241,3 +241,109 @@ Counts: name and subtitle in characters (limit 30); promotional text in characte
   - 可将一张静态图像拖入窗口进行识别；不支持的项会显示明确原因。
   - 字符计数同时显示词数和行数，并为源图、编辑器和状态提供 VoiceOver 标签。
   - 界面支持德语、西班牙语、法语、意大利语、日语、韩语、葡萄牙语（巴西）、越南语和简体中文。引擎错误详情保持英文。
+
+## Next version — localized listing drafts for nl-NL, pl, tr, sv (not native-reviewed)
+
+Machine-drafted by mac-improve run 20261220-0439. A native speaker must check every locale below before upload. Not uploaded to App Store Connect, and this draft does not authorize publication.
+
+Counts use the same rules as 0.1.1: name and subtitle in characters (limit 30); promotional text in characters (limit 170); keywords in UTF-8 bytes (limit 100, comma-separated, no spaces after commas); description and What's New in characters (description limit 4000). The name stays "ScreenText for Mac" in every locale. Copy makes no "no network" or "no cloud" claim: it says there is no account and that images and recognized text stay on the Mac.
+
+### en-US
+
+- **Name** (18/30): ScreenText for Mac
+- **Subtitle** (24/30): Extract text from images
+- **Promotional text** (126/170): Open or paste a screenshot, recognize its text on your Mac, join wrapped lines, then copy or save a text file when you choose.
+- **Keywords** (70/100 bytes): image to text,OCR,screenshot text,copy text,local OCR,extract text,Mac
+- **Description** (505/4000):
+
+  Open a still image or paste a screenshot to extract editable text on your Mac. Review the oriented source image beside the OCR result, join wrapped lines into paragraphs, then copy or save a plain-text file explicitly.
+
+  Recognition runs locally and reading order and accuracy vary. ScreenText does not rebuild page layout or translate text. Inputs are limited to 64 MiB and 40 megapixels. The preview and OCR result stay in memory for the job. No account. Your images and recognized text stay on your Mac.
+
+- **What's New** (343/4000):
+
+  - Join Lines (⌥⌘J) turns wrapped OCR lines into paragraphs.
+  - Revert to Recognized Text restores the text exactly as recognized.
+  - The recognition language is remembered and shown in your language.
+  - Save text suggests a file name from the image.
+  - Interface now also in Dutch, Polish, Turkish and Swedish. Engine error details remain English.
+
+### nl-NL
+
+- **Name** (18/30): ScreenText for Mac
+- **Subtitle** (28/30): Tekst uit afbeeldingen halen
+- **Promotional text** (150/170): Open of plak een screenshot, herken de tekst lokaal op uw Mac, controleer de bron naast bewerkbare tekst en kopieer of bewaar daarna een tekstbestand.
+- **Keywords** (85/100 bytes): afbeelding naar tekst,OCR,screenshot tekst,tekst kopiëren,lokale OCR,tekst halen,Mac
+- **Description** (551/4000):
+
+  Open een stilstaande afbeelding of plak een screenshot om bewerkbare tekst op uw Mac te halen. Controleer de gedraaide bronafbeelding naast het OCR-resultaat en kopieer de tekst of bewaar die expliciet als platte tekstbestand.
+
+  Herkenning gebeurt lokaal; leesvolgorde en nauwkeurigheid kunnen verschillen. ScreenText reconstrueert geen paginaopmaak en vertaalt geen tekst. Invoer is beperkt tot 64 MiB en 40 megapixels. Voorbeeld en OCR-resultaat blijven voor de taak in het geheugen. Geen account. Uw afbeeldingen en herkende tekst blijven op uw Mac.
+
+- **What's New** (404/4000):
+
+  - Regels samenvoegen (⌥⌘J) maakt van omgebroken OCR-regels alinea's.
+  - Terugzetten naar herkende tekst herstelt de tekst precies zoals herkend.
+  - De herkenningstaal wordt onthouden en in uw taal getoond.
+  - Tekst bewaren stelt een bestandsnaam voor op basis van de afbeelding.
+  - De interface is nu ook beschikbaar in het Nederlands, Pools, Turks en Zweeds. Foutdetails van de engine blijven in het Engels.
+
+### pl
+
+- **Name** (18/30): ScreenText for Mac
+- **Subtitle** (27/30): Wyciąganie tekstu z obrazów
+- **Promotional text** (145/170): Otwórz lub wklej zrzut ekranu, rozpoznaj tekst lokalnie na Macu, porównaj źródło z edytowalnym tekstem, a potem skopiuj lub zapisz plik tekstowy.
+- **Keywords** (77/100 bytes): obraz na tekst,OCR,tekst zrzutu,kopiuj tekst,lokalny OCR,wyciągnij tekst,Mac
+- **Description** (524/4000):
+
+  Otwórz nieruchomy obraz lub wklej zrzut ekranu, aby wyciągnąć edytowalny tekst na Macu. Porównaj obrócony obraz źródłowy z wynikiem OCR, a następnie skopiuj tekst lub zapisz go jako zwykły plik tekstowy.
+
+  Rozpoznawanie działa lokalnie; kolejność czytania i dokładność mogą się różnić. ScreenText nie odtwarza układu strony i nie tłumaczy tekstu. Wejście jest ograniczone do 64 MiB i 40 megapikseli. Podgląd i wynik OCR są przechowywane w pamięci na czas zadania. Bez konta. Obrazy i rozpoznany tekst pozostają na Twoim Macu.
+
+- **What's New** (404/4000):
+
+  - Połącz wiersze (⌥⌘J) zamienia zawinięte wiersze OCR w akapity.
+  - Przywróć rozpoznany tekst przywraca tekst dokładnie w postaci rozpoznanej.
+  - Język rozpoznawania jest zapamiętywany i wyświetlany w Twoim języku.
+  - Zapisz tekst podpowiada nazwę pliku na podstawie obrazu.
+  - Interfejs jest teraz dostępny również po holendersku, polsku, turecku i szwedzku. Szczegóły błędów silnika pozostają po angielsku.
+
+### tr
+
+- **Name** (18/30): ScreenText for Mac
+- **Subtitle** (27/30): Görüntülerden metin çıkarın
+- **Promotional text** (146/170): Bir ekran görüntüsü açın veya yapıştırın, metnini Mac'te yerel olarak tanıyın, kaynağı metinle yan yana inceleyin, sonra kopyalayın veya kaydedin.
+- **Keywords** (91/100 bytes): görüntüden metne,OCR,ekran görüntüsü metin,metni kopyala,yerel OCR,metin çıkar,Mac
+- **Description** (547/4000):
+
+  Mac'inizde düzenlenebilir metin çıkarmak için sabit bir görüntü açın veya ekran görüntüsü yapıştırın. Yönü düzeltilmiş kaynak görüntüyü OCR sonucuyla yan yana inceleyin, ardından metni kopyalayın ya da düz metin dosyası olarak açıkça kaydedin.
+
+  Tanıma yerel olarak çalışır; okuma sırası ve doğruluk değişebilir. ScreenText sayfa düzenini yeniden oluşturmaz ve metin çevirmez. Girdiler 64 MiB ve 40 megapiksel ile sınırlıdır. Önizleme ve OCR sonucu iş süresince bellekte tutulur. Hesap gerekmez. Görüntüleriniz ve tanınan metniniz Mac'inizde kalır.
+
+- **What's New** (369/4000):
+
+  - Satırları birleştir (⌥⌘J), kaydırılmış OCR satırlarını paragraflara dönüştürür.
+  - Tanınan metne geri dön, metni tam tanındığı biçimiyle geri yükler.
+  - Tanıma dili hatırlanır ve kendi dilinizde gösterilir.
+  - Metni kaydet, görüntüye göre bir dosya adı önerir.
+  - Arayüz artık Hollandaca, Lehçe, Türkçe ve İsveççe de destekleniyor. Motor hata ayrıntıları İngilizce kalır.
+
+### sv
+
+- **Name** (18/30): ScreenText for Mac
+- **Subtitle** (22/30): Hämta text från bilder
+- **Promotional text** (154/170): Öppna eller klistra in en skärmbild, känn igen texten lokalt på din Mac, jämför källan med redigerbar text och kopiera eller spara en textfil när du vill.
+- **Keywords** (76/100 bytes): bild till text,OCR,skärmbild text,kopiera text,lokal OCR,extrahera text,Mac
+- **Description** (536/4000):
+
+  Öppna en stillbild eller klistra in en skärmbild för att extrahera redigerbar text på din Mac. Granska den rätt roterade källbilden bredvid OCR-resultatet och kopiera eller spara sedan texten som en ren textfil.
+
+  Igenkänningen körs lokalt; läsordning och träffsäkerhet kan variera. ScreenText återskapar inte sidlayout och översätter inte text. Indata begränsas till 64 MiB och 40 megapixlar. Förhandsgranskning och OCR-resultat finns i minnet under uppgiften. Inget konto krävs. Dina bilder och den igenkända texten stannar på din Mac.
+
+- **What's New** (354/4000):
+
+  - Sammanfoga rader (⌥⌘J) gör brutna OCR-rader till stycken.
+  - Återställ igenkänd text återställer texten exakt som den igenkändes.
+  - Igenkänningsspråket sparas och visas på ditt språk.
+  - Spara text föreslår ett filnamn utifrån bilden.
+  - Gränssnittet finns nu även på nederländska, polska, turkiska och svenska. Motorns felinformation förblir på engelska.

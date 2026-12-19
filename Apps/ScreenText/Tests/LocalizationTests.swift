@@ -3,7 +3,7 @@ import XCTest
 
 /// Checks that the built app ships every language and that every compiled language table is complete.
 final class LocalizationTests: XCTestCase {
-    private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi"]
+    private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi", "nl", "pl", "tr", "sv"]
     private let sampleKeys = [
         "Image → text",
         "Open image",
@@ -20,7 +20,7 @@ final class LocalizationTests: XCTestCase {
     /// A class from the app module, so this resolves to ScreenText.app even when the tests run hosted.
     private var appBundle: Bundle { Bundle(for: ScreenTextBundleToken.self) }
 
-    func testCatalogCoversAllNineLanguages() {
+    func testCatalogCoversAllThirteenLanguages() {
         let shipped = Set(appBundle.localizations.map { $0.lowercased() })
         for language in languages {
             XCTAssertTrue(
@@ -68,7 +68,7 @@ final class LocalizationTests: XCTestCase {
             }
         }
         let union = keySets.values.reduce(into: Set<String>()) { $0.formUnion($1) }
-        // 38 keys in the catalog; the floor leaves room for keys added or moved to a plural form.
+        // 44 keys in the catalog; the floor leaves room for keys added or moved to a plural form.
         XCTAssertGreaterThanOrEqual(union.count, 36, "the catalog lost strings")
         for (language, keys) in keySets {
             XCTAssertEqual(keys, union, "\(language) is missing \(union.subtracting(keys).sorted())")

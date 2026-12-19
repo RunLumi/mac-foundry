@@ -210,3 +210,15 @@ Source base: `200b421` (origin/main) plus the ScreenText improvement edits in th
 ## Telemetry
 
 2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.
+
+## mac-improve 20261220-0439 (source evidence, no build uploaded)
+
+Source base `b9bdca6` (origin/main) plus this PR. Mac mini, macOS 27.2.1, Xcode 27.3, Swift 6.4.4. Build output under `/Volumes/SSD/mac-foundry-build/improve/ScreenText/20261220-0439`.
+
+- **Unit tests:** `xcodebuild test -project ScreenText.xcodeproj -scheme ScreenText -destination platform=macOS -derivedDataPath …/dd -enableCodeCoverage YES -skip-testing:ScreenTextUITests CODE_SIGNING_ALLOWED=NO` — **53 executed, 0 failures**, TEST SUCCEEDED (main: 27). Includes the 8 Vision synthetic OCR tests and 4 localization tests over 13 languages.
+- **Coverage (xccov):** ScreenText.app **58.71% (445/758)**; same command on `b9bdca6`: 55.39% (334/603). Not lowered.
+- **Root `swift test`:** exit 0, 0 failures (111 XCTest + 322 Swift Testing cases across bundles).
+- **Release build:** `xcodebuild build … -configuration Release CODE_SIGNING_ALLOWED=NO` — BUILD SUCCEEDED; executable SHA-256 `45520ced6ae7b0e41ce72a6dfec55d41fd59d89be190f1055abaf0d64296d63a`; 13 `.lproj` folders ship.
+- **UI tests, accessibility audit, screenshots:** not run (screen locked: `CGSSessionScreenIsLocked = true`).
+- **Telemetry:** unchanged from 2026-12-19 (TelemetryKit on by default). This PR adds no network, event or entitlement. The App Store privacy answer for the next build must be "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID)" (founder declaration, queued).
+- **Not verified:** physical-device QA and independent review (not run, founder waiver 2026-12-12), native-speaker review of nl/pl/tr/sv, real-screenshot OCR beyond synthetic fixtures, signed sandboxed runtime. No gate promoted.
