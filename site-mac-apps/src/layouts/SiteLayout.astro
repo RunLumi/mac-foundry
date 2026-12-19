@@ -1,0 +1,123 @@
+---
+import '../styles/mac-apps.css';
+import { CATALOG } from '../data/catalog';
+import { BASE_PATH, BRAND, CONTENT_UPDATED, HOME_DESCRIPTION, HOME_TITLE, PUBLISHER, SITE_NAME, SITE_ORIGIN } from '../data/site';
+import type { Crumb } from '../lib/schema';
+import { longDate } from '../lib/format';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+  noIndex?: boolean;
+  jsonLd?: string;
+  ogImage?: string;
+  ogAlt?: string;
+  crumbs?: readonly Crumb[];
+  ogType?: 'website' | 'product' | 'article';
+}
+
+const {
+  title = HOME_TITLE,
+  description = HOME_DESCRIPTION,
+  path = BASE_PATH,
+  noIndex = false,
+  jsonLd,
+  ogImage = `${BASE_PATH}og/home.png`,
+  ogAlt = 'RunLumi Mac apps',
+  crumbs = [],
+  ogType = 'website',
+} = Astro.props;
+
+const canonical = new URL(path, SITE_ORIGIN).toString();
+const ogUrl = new URL(ogImage, SITE_ORIGIN).toString();
+const featured = CATALOG.filter((app) => app.status === 'available');
+const current = Astro.url.pathname;
+const isCurrent = (href: string): 'page' | undefined => (current === href ? 'page' : undefined);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    {!noIndex && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={`${BASE_PATH}favicon.svg`} type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" href={`${BASE_PATH}llms.txt`} title="Plain-text summary for language models" />
+    <link rel="sitemap" type="application/xml" href={`${BASE_PATH}sitemap.xml`} />
+    <meta name="theme-color" content="#f3efe6" />
+    <meta name="author" content={BRAND} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="home" href={BASE_PATH} aria-current={isCurrent(BASE_PATH)}>
+        <span class="home-brand">{BRAND}</span> <span class="home-sub">Mac apps</span>
+      </a>
+      <nav aria-label="Main">
+        <a href={`${BASE_PATH}#apps`}>All apps</a>
+        {featured.map((app) => (
+          <a href={app.path} aria-current={isCurrent(app.path)}>{app.name}</a>
+        ))}
+        <a href={`${BASE_PATH}about/`} aria-current={isCurrent(`${BASE_PATH}about/`)}>How we build</a>
+      </nav>
+    </header>
+    {crumbs.length > 1 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          {crumbs.map((crumb, index) => (
+            <li>
+              {index < crumbs.length - 1 ? (
+                <a href={crumb.url}>{crumb.name}</a>
+              ) : (
+                <span aria-current="page">{crumb.name}</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <slot />
+    <footer class="foot">
+      <nav class="foot-apps" aria-label="Every app">
+        <p class="foot-title">Every app</p>
+        <ul>
+          {CATALOG.map((app) => (
+            <li><a href={app.path}>{app.name}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="foot-meta">
+        <p>
+          Made by {BRAND}. Published on the Mac App Store by {PUBLISHER.name}.
+        </p>
+        <p>
+          <a href={PUBLISHER.supportUrl}>Support</a> · <a href={PUBLISHER.privacyUrl}>Privacy policy</a>{' · '}
+          <a href={`${BASE_PATH}about/`}>How we build</a> · <a href="https://runlumi.app/apps/">iPhone apps</a>{' · '}
+          <a href="https://runlumi.app/">runlumi.app</a>
+        </p>
+        <p>Facts on this site were last checked against the builds on <time datetime={CONTENT_UPDATED}>{longDate(CONTENT_UPDATED)}</time>.</p>
+      </div>
+    </footer>
+  </body>
+</html>

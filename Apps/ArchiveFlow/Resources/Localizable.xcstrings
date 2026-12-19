@@ -21,6 +21,12 @@
             "value": "%@, %@"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -39,7 +45,31 @@
             "value": "%@, %@"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        },
         "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "%@, %@"
@@ -55,6 +85,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@，%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@、%@"
           }
         }
       }
@@ -79,6 +115,12 @@
             "value": "%@, %@, %@ dans l'archive, %@ d'origine"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, %@ dalam arsip, %@ asli"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -97,10 +139,34 @@
             "value": "%@, %@, 아카이브 내 %@, 원본 %@"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, %@ in archief, %@ origineel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, %@ w archiwum, %@ oryginał"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "%@, %@, %@ no arquivo, %@ original"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, %@ i arkivet, %@ original"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, arşivde %@, orijinal %@"
           }
         },
         "vi": {
@@ -113,6 +179,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@，%@，归档后 %@，原始 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@、%@、封存檔中 %@、原始 %@"
           }
         }
       }
@@ -137,6 +209,12 @@
             "value": "%@, %@, %@ dans l'archive, %@ d'origine, %lld pour cent plus petit"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, %@ dalam arsip, %@ asli, %lld persen lebih kecil"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -155,10 +233,34 @@
             "value": "%@, %@, 아카이브 내 %@, 원본 %@, %lld퍼센트 작음"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, %@ in archief, %@ origineel, %lld procent kleiner"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, %@ w archiwum, %@ oryginał, o %lld procent mniej"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "%@, %@, %@ no arquivo, %@ original, %lld por cento menor"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, %@ i arkivet, %@ original, %lld procent mindre"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, arşivde %@, orijinal %@, %lld yüzde daha küçük"
           }
         },
         "vi": {
@@ -171,6 +273,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@，%@，归档后 %@，原始 %@，节省百分之 %lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@、%@、封存檔中 %@、原始 %@，節省百分之 %lld"
           }
         }
       }
@@ -195,6 +303,12 @@
             "value": "%lld entrées d'archive · répertoire seulement"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld entri arsip · hanya direktori"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -213,10 +327,34 @@
             "value": "아카이브 항목 %lld개 · 디렉터리 정보만"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld archiefitems · alleen map"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisy archiwum: %lld · tylko katalog"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld entradas do arquivo · somente diretório"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld poster i arkivet · endast katalog"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld arşiv girdisi · yalnızca dizin"
           }
         },
         "vi": {
@@ -229,6 +367,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 个归档条目 · 仅目录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個封存項目 · 僅目錄"
           }
         }
       }
@@ -253,6 +397,12 @@
             "value": "%lld entrées · %@ d'origine · %@ dans l'archive"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld entri · %@ asli · %@ dalam arsip"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -271,10 +421,34 @@
             "value": "항목 %lld개 · 원본 %@ · 아카이브 내 %@"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld items · %@ origineel · %@ in archief"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisy: %lld · %@ oryginał · %@ w archiwum"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld entradas · %@ original · %@ no arquivo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld poster · %@ original · %@ i arkivet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld girdi · orijinal %@ · arşivde %@"
           }
         },
         "vi": {
@@ -287,6 +461,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 个条目 · 原始 %@ · 归档后 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個項目 · 原始 %@ · 封存檔中 %@"
           }
         }
       }
@@ -311,6 +491,12 @@
             "value": "%lld fichiers ne peuvent pas être placés dans un ZIP. Retirez-les pour continuer."
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld file tidak dapat masuk ZIP. Hapus untuk melanjutkan."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -329,10 +515,34 @@
             "value": "파일 %lld개는 ZIP에 넣을 수 없습니다. 계속하려면 제거하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld bestanden kunnen niet in een ZIP. Verwijder ze om door te gaan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pliki (%lld) nie mogą trafić do ZIP. Usuń je, aby kontynuować."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld arquivos não podem ir para um ZIP. Remova-os para continuar."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld filer kan inte läggas i en ZIP-fil. Ta bort dem för att fortsätta."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dosya ZIP'e eklenemez. Devam etmek için kaldırın."
           }
         },
         "vi": {
@@ -345,6 +555,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "有 %lld 个文件不能放入 ZIP。请将它们移除后继续。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個檔案無法放入 ZIP。請移除後再繼續。"
           }
         }
       }
@@ -369,6 +585,12 @@
             "value": "%lld fichiers · %@"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld file · %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -387,10 +609,34 @@
             "value": "파일 %lld개 · %@"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld bestanden · %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pliki: %lld · %@"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld arquivos · %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld filer · %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dosya · %@"
           }
         },
         "vi": {
@@ -403,6 +649,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 个文件 · %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個檔案 · %@"
           }
         }
       }
@@ -427,6 +679,12 @@
             "value": "1 entrée · %@ d'origine · %@ dans l'archive"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 entri · %@ asli · %@ dalam arsip"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -445,10 +703,34 @@
             "value": "항목 1개 · 원본 %@ · 아카이브 내 %@"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 item · %@ origineel · %@ in archief"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 wpis · %@ oryginał · %@ w archiwum"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "1 entrada · %@ original · %@ no arquivo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 post · %@ original · %@ i arkivet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 girdi · orijinal %@ · arşivde %@"
           }
         },
         "vi": {
@@ -461,6 +743,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 个条目 · 原始 %@ · 归档后 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 個項目 · 原始 %@ · 封存檔中 %@"
           }
         }
       }
@@ -485,6 +773,12 @@
             "value": "1 fichier ne peut pas être placé dans un ZIP. Retirez-le pour continuer."
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 file tidak dapat masuk ZIP. Hapus untuk melanjutkan."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -503,10 +797,34 @@
             "value": "파일 1개는 ZIP에 넣을 수 없습니다. 계속하려면 제거하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 bestand kan niet in een ZIP. Verwijder het om door te gaan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden plik nie może trafić do ZIP. Usuń go, aby kontynuować."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "1 arquivo não pode ir para um ZIP. Remova-o para continuar."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 fil kan inte läggas i en ZIP-fil. Ta bort den för att fortsätta."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 dosya ZIP'e eklenemez. Devam etmek için kaldırın."
           }
         },
         "vi": {
@@ -519,6 +837,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "有 1 个文件不能放入 ZIP。请将其移除后继续。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有 1 個檔案無法放入 ZIP。請移除後再繼續。"
           }
         }
       }
@@ -543,6 +867,12 @@
             "value": "1 fichier · %@"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 file · %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -561,10 +891,34 @@
             "value": "파일 1개 · %@"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 bestand · %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 plik · %@"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "1 arquivo · %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 fil · %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 dosya · %@"
           }
         },
         "vi": {
@@ -577,6 +931,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 个文件 · %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 個檔案 · %@"
           }
         }
       }
@@ -601,6 +961,12 @@
             "value": "Ajouter des fichiers…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambahkan File…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -619,10 +985,34 @@
             "value": "파일 추가…"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestanden toevoegen…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj pliki…"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Adicionar arquivos…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägg till filer…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya Ekle…"
           }
         },
         "vi": {
@@ -635,6 +1025,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "添加文件…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入檔案…"
           }
         }
       }
@@ -659,6 +1055,12 @@
             "value": "Ajouter des fichiers"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambahkan file"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -677,10 +1079,34 @@
             "value": "파일 추가"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestanden toevoegen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj pliki"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Adicionar arquivos"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägg till filer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya ekle"
           }
         },
         "vi": {
@@ -693,6 +1119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "添加文件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入檔案"
           }
         }
       }
@@ -717,6 +1149,12 @@
             "value": "Ajoutez des fichiers pour créer un ZIP."
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambahkan file untuk membuat ZIP."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -735,10 +1173,34 @@
             "value": "ZIP을 만들려면 파일을 추가하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg bestanden toe om een ZIP te maken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj pliki, aby utworzyć ZIP."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Adicione arquivos para criar um ZIP."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägg till filer för att skapa en ZIP-fil."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP oluşturmak için dosya ekleyin."
           }
         },
         "vi": {
@@ -751,6 +1213,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "添加文件以创建 ZIP。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入檔案以建立 ZIP。"
           }
         }
       }
@@ -775,6 +1243,12 @@
             "value": "Atelier d'archives"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meja kerja arsip"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -793,10 +1267,34 @@
             "value": "아카이브 작업대"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archiefwerkbank"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stanowisko archiwum"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Bancada de arquivos"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkivarbetsyta"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arşiv çalışma alanı"
           }
         },
         "vi": {
@@ -809,6 +1307,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "归档工作台"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "封存工作台"
           }
         }
       }
@@ -833,6 +1337,12 @@
             "value": "Impossible de lire ce fichier"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak dapat membaca file ini"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -851,10 +1361,34 @@
             "value": "이 파일을 읽을 수 없습니다"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit bestand kan niet worden gelezen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie można odczytać tego pliku"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Não é possível ler este arquivo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det går inte att läsa den här filen"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya okunamıyor"
           }
         },
         "vi": {
@@ -867,6 +1401,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法读取此文件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法讀取此檔案"
           }
         }
       }
@@ -891,6 +1431,12 @@
             "value": "Vérification des chemins, extraction et validation des CRC…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memeriksa jalur, membuka, dan memvalidasi CRC…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -909,10 +1455,34 @@
             "value": "경로를 확인하고 압축을 풀어 CRC를 검증하는 중…"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paden controleren, uitvouwen en CRC's valideren…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzanie ścieżek, rozwijanie i weryfikacja CRC…"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Verificando caminhos, extraindo e validando CRCs…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollerar sökvägar, expanderar och validerar CRC:er…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yollar denetleniyor, açılıyor ve CRC'ler doğrulanıyor…"
           }
         },
         "vi": {
@@ -925,6 +1495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在检查路径、解压并验证 CRC…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在檢查路徑、展開並驗證 CRC…"
           }
         }
       }
@@ -949,6 +1525,12 @@
             "value": "Choisissez au plus %lld fichiers."
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih paling banyak %lld file."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -967,10 +1549,34 @@
             "value": "최대 %lld개의 파일을 선택하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies maximaal %lld bestanden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maksymalna liczba plików: %lld."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Escolha no máximo %lld arquivos."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj högst %lld filer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En fazla %lld dosya seçin."
           }
         },
         "vi": {
@@ -983,6 +1589,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "最多选择 %lld 个文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最多選擇 %lld 個檔案。"
           }
         }
       }
@@ -1007,6 +1619,12 @@
             "value": "Choisissez des fichiers ou un ZIP"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih file atau ZIP"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1025,10 +1643,34 @@
             "value": "파일 또는 ZIP 선택"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies bestanden of een ZIP"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz pliki lub ZIP"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Escolha arquivos ou um ZIP"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj filer eller en ZIP-fil"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya veya ZIP seçin"
           }
         },
         "vi": {
@@ -1041,6 +1683,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择文件或 ZIP"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇檔案或 ZIP"
           }
         }
       }
@@ -1065,6 +1713,12 @@
             "value": "Vider la liste"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus Daftar"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1083,10 +1737,34 @@
             "value": "목록 지우기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lijst wissen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść listę"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Limpar lista"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rensa lista"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listeyi temizle"
           }
         },
         "vi": {
@@ -1099,6 +1777,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "清除列表"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除清單"
           }
         }
       }
@@ -1123,6 +1807,12 @@
             "value": "Créer un ZIP"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buat ZIP"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1141,10 +1831,34 @@
             "value": "ZIP 만들기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP maken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utwórz ZIP"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Criar ZIP"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skapa ZIP"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP oluştur"
           }
         },
         "vi": {
@@ -1157,6 +1871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "创建 ZIP"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "建立 ZIP"
           }
         }
       }
@@ -1181,6 +1901,12 @@
             "value": "Compressé (Deflate)"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terkompresi (Deflated)"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1199,10 +1925,34 @@
             "value": "압축됨 (Deflate)"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gecomprimeerd (Deflated)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skompresowane (Deflated)"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Compactado (Deflate)"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komprimerad (Deflated)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıkıştırılmış (Deflated)"
           }
         },
         "vi": {
@@ -1215,6 +1965,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "已压缩 (Deflate)"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已壓縮（Deflated）"
           }
         }
       }
@@ -1239,6 +1995,12 @@
             "value": "Déposez des fichiers ici pour les ajouter, ou un ZIP pour l'inspecter. Rien n'est envoyé."
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jatuhkan file di sini untuk menambahkannya, atau jatuhkan satu ZIP untuk memeriksanya. Tidak ada yang diunggah."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1257,10 +2019,34 @@
             "value": "여기에 파일을 놓아 추가하거나 ZIP 하나를 놓아 검사하세요. 아무것도 업로드되지 않습니다."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet bestanden hier neer om ze toe te voegen, of zet één ZIP neer om die te inspecteren. Er wordt niets geüpload."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upuść tutaj pliki, aby je dodać, lub jeden ZIP, aby go sprawdzić. Nic nie jest wysyłane."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Solte arquivos aqui para adicioná-los, ou um ZIP para inspecioná-lo. Nada é enviado."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Släpp filer här för att lägga till dem, eller släpp en ZIP-fil för att granska den. Inget laddas upp."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eklemek için dosyaları buraya bırakın veya incelemek için tek bir ZIP bırakın. Hiçbir şey yüklenmez."
           }
         },
         "vi": {
@@ -1273,6 +2059,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "将文件拖放到此处即可添加，或拖放一个 ZIP 进行检查。不会上传任何内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將檔案拖到這裡即可加入，或拖入一個 ZIP 以檢視內容。不會上傳任何內容。"
           }
         }
       }
@@ -1297,6 +2089,12 @@
             "value": "Déposez des fichiers pour les ajouter, ou un ZIP pour l'inspecter"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jatuhkan file untuk menambahkan, atau satu ZIP untuk memeriksa"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1315,10 +2113,34 @@
             "value": "파일을 놓아 추가하거나 ZIP 하나를 놓아 검사"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet bestanden neer om toe te voegen, of één ZIP om te inspecteren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upuść pliki, aby dodać, lub jeden ZIP, aby sprawdzić"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Solte arquivos para adicionar, ou um ZIP para inspecionar"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Släpp filer för att lägga till, eller en ZIP-fil för att granska"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eklemek için dosya, incelemek için tek ZIP bırakın"
           }
         },
         "vi": {
@@ -1331,6 +2153,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "拖放文件以添加，或拖放一个 ZIP 以检查"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖放檔案以加入，或拖放一個 ZIP 以檢視"
           }
         }
       }
@@ -1355,6 +2183,12 @@
             "value": "Entrée"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entri"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1373,10 +2207,34 @@
             "value": "항목"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpis"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Entrada"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Post"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Girdi"
           }
         },
         "vi": {
@@ -1389,6 +2247,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "条目"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "項目"
           }
         }
       }
@@ -1413,6 +2277,12 @@
             "value": "Extraire les fichiers à plat…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekstrak File Datar…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1431,10 +2301,34 @@
             "value": "파일을 평면으로 추출…"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platte bestanden uitpakken…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyodrębnij pliki bez folderów…"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Extrair arquivos sem pastas…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extrahera platta filer…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düz dosyaları çıkar…"
           }
         },
         "vi": {
@@ -1447,6 +2341,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "平铺解压文件…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解壓縮單層檔案…"
           }
         }
       }
@@ -1471,6 +2371,12 @@
             "value": "Extraire les fichiers à plat…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekstrak file datar…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1489,10 +2395,34 @@
             "value": "파일을 평면으로 추출…"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platte bestanden uitpakken…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyodrębnij pliki bez folderów…"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Extrair arquivos sem pastas…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extrahera platta filer…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düz dosyaları çıkar…"
           }
         },
         "vi": {
@@ -1505,6 +2435,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "平铺解压文件…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解壓縮單層檔案…"
           }
         }
       }
@@ -1529,6 +2465,12 @@
             "value": "Extrait dans un nouveau dossier : %@"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diekstrak ke folder baru %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1547,10 +2489,34 @@
             "value": "새 폴더에 추출됨: %@"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitgepakt naar nieuwe map %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyodrębniono do nowego folderu %@"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Extraído para a nova pasta: %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extraherades till den nya mappen %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni klasöre çıkarıldı: %@"
           }
         },
         "vi": {
@@ -1563,6 +2529,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "已解压到新文件夹：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解壓縮到新資料夾 %@"
           }
         }
       }
@@ -1587,6 +2559,12 @@
             "value": "Fichiers à plat uniquement · nouveau dossier"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya file datar · folder baru"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1605,10 +2583,34 @@
             "value": "평면 파일만 · 새 폴더"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen platte bestanden · nieuwe map"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko pliki bez folderów · nowy folder"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Somente arquivos sem pastas · nova pasta"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endast platta filer · ny mapp"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca düz dosyalar · yeni klasör"
           }
         },
         "vi": {
@@ -1621,6 +2623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "仅平铺文件 · 新文件夹"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅限單層檔案 · 新資料夾"
           }
         }
       }
@@ -1645,6 +2653,12 @@
             "value": "Les dossiers et les liens ne peuvent pas être ajoutés"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder dan tautan tidak dapat ditambahkan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1663,10 +2677,34 @@
             "value": "폴더와 링크는 추가할 수 없습니다"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mappen en links kunnen niet worden toegevoegd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie można dodać folderów ani linków"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Pastas e links não podem ser adicionados"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mappar och länkar kan inte läggas till"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasörler ve bağlantılar eklenemez"
           }
         },
         "vi": {
@@ -1679,6 +2717,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法添加文件夹和链接"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法加入資料夾和連結"
           }
         }
       }
@@ -1703,6 +2747,12 @@
             "value": "Dans l'archive"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalam arsip"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1721,10 +2771,34 @@
             "value": "아카이브 내"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In archief"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W archiwum"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "No arquivo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I arkivet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arşivde"
           }
         },
         "vi": {
@@ -1737,6 +2811,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "压缩后"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "封存檔中"
           }
         }
       }
@@ -1761,6 +2841,12 @@
             "value": "Inspecter un ZIP"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa ZIP"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1779,10 +2865,34 @@
             "value": "ZIP 검사"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP inspecteren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź ZIP"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Inspecionar ZIP"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Granska ZIP-fil"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP'i incele"
           }
         },
         "vi": {
@@ -1795,6 +2905,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "检查 ZIP"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢視 ZIP"
           }
         }
       }
@@ -1819,6 +2935,12 @@
             "value": "Inspecter un ZIP…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa ZIP…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1837,10 +2959,34 @@
             "value": "ZIP 검사…"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP inspecteren…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź ZIP…"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Inspecionar ZIP…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Granska ZIP-fil…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP'i incele…"
           }
         },
         "vi": {
@@ -1853,6 +2999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "检查 ZIP…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢視 ZIP…"
           }
         }
       }
@@ -1877,6 +3029,12 @@
             "value": "Inspection de %@. Pour placer un ZIP dans une nouvelle archive, utilisez « Ajouter des fichiers »."
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memeriksa %@. Untuk memasukkan ZIP ke arsip baru, gunakan Tambahkan file."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1895,10 +3053,34 @@
             "value": "%@ 검사 중. ZIP을 새 아카이브에 넣으려면 “파일 추가”를 사용하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wordt geïnspecteerd. Gebruik Bestanden toevoegen om een ZIP in een nieuw archief te zetten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzanie: %@. Aby umieścić ZIP w nowym archiwum, użyj opcji Dodaj pliki."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Inspecionando %@. Para colocar um ZIP em um novo arquivo, use “Adicionar arquivos”."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Granskar %@. Om du vill lägga en ZIP-fil i ett nytt arkiv använder du Lägg till filer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ inceleniyor. Bir ZIP'i yeni bir arşivin içine koymak için Dosya ekle'yi kullanın."
           }
         },
         "vi": {
@@ -1911,6 +3093,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在检查 %@。要把 ZIP 放进新归档，请使用“添加文件”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在檢視 %@。若要將 ZIP 放入新封存檔，請使用「加入檔案」。"
           }
         }
       }
@@ -1935,6 +3123,12 @@
             "value": "Méthode"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metode"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1953,10 +3147,34 @@
             "value": "방식"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Methode"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metoda"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Método"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metod"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yöntem"
           }
         },
         "vi": {
@@ -1966,6 +3184,12 @@
           }
         },
         "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "方法"
+          }
+        },
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "方法"
@@ -1993,6 +3217,12 @@
             "value": "Méthode %lld"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metode %lld"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2011,10 +3241,34 @@
             "value": "방식 %lld"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Methode %lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metoda %lld"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Método %lld"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metod %lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yöntem %lld"
           }
         },
         "vi": {
@@ -2024,6 +3278,12 @@
           }
         },
         "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "方法 %lld"
+          }
+        },
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "方法 %lld"
@@ -2051,6 +3311,12 @@
             "value": "Nom"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2069,10 +3335,34 @@
             "value": "이름"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naam"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Nome"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namn"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad"
           }
         },
         "vi": {
@@ -2085,6 +3375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "名称"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名稱"
           }
         }
       }
@@ -2109,6 +3405,12 @@
             "value": "Ce nom ne peut pas être utilisé dans un ZIP (masqué, ou contient : / ou des caractères de contrôle)"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama tidak dapat digunakan dalam ZIP (tersembunyi, atau berisi : / atau karakter kontrol)"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2127,10 +3429,34 @@
             "value": "이 이름은 ZIP에서 사용할 수 없습니다(숨김 파일이거나 : / 또는 제어 문자를 포함함)"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naam kan niet in een ZIP worden gebruikt (verborgen, of bevat : / of besturingstekens)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwy nie można użyć w ZIP (ukryta lub zawiera : / albo znaki sterujące)"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "O nome não pode ser usado em um ZIP (oculto, ou contém : / ou caracteres de controle)"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namnet kan inte användas i en ZIP-fil (dolt, eller innehåller : / eller kontrolltecken)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ad ZIP'te kullanılamaz (gizli veya : / ya da denetim karakteri içeriyor)"
           }
         },
         "vi": {
@@ -2143,6 +3469,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "此名称不能在 ZIP 中使用（隐藏，或包含 : / 或控制字符）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此名稱無法用於 ZIP（隱藏，或含有 : / 或控制字元）"
           }
         }
       }
@@ -2167,6 +3499,12 @@
             "value": "Non ajouté : %@. Les dossiers et les liens ne peuvent pas être placés dans un ZIP."
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ditambahkan: %@. Folder dan tautan tidak dapat masuk ZIP."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2185,10 +3523,34 @@
             "value": "추가되지 않음: %@. 폴더와 링크는 ZIP에 넣을 수 없습니다."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet toegevoegd: %@. Mappen en links kunnen niet in een ZIP."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie dodano: %@. Folderów ani linków nie można umieścić w ZIP."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Não adicionado: %@. Pastas e links não podem ir para um ZIP."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inte tillagd: %@. Mappar och länkar kan inte ligga i en ZIP-fil."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eklenmedi: %@. Klasörler ve bağlantılar ZIP'e konamaz."
           }
         },
         "vi": {
@@ -2201,6 +3563,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "未添加：%@。文件夹和链接不能放入 ZIP。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未加入：%@。資料夾和連結無法放入 ZIP。"
           }
         }
       }
@@ -2225,6 +3593,12 @@
             "value": "Original"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asli"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2243,10 +3617,34 @@
             "value": "원본"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Origineel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginał"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Original"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orijinal"
           }
         },
         "vi": {
@@ -2256,6 +3654,12 @@
           }
         },
         "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始"
+          }
+        },
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "原始"
@@ -2283,6 +3687,12 @@
             "value": "Lecture du répertoire central…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membaca central directory…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2301,10 +3711,34 @@
             "value": "중앙 디렉터리를 읽는 중…"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centrale directory lezen…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytywanie katalogu centralnego…"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Lendo o diretório central…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läser centralkatalogen…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merkezi dizin okunuyor…"
           }
         },
         "vi": {
@@ -2317,6 +3751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在读取中央目录…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在讀取中央目錄…"
           }
         }
       }
@@ -2341,6 +3781,12 @@
             "value": "Retirer"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2359,10 +3805,34 @@
             "value": "제거"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Remover"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta bort"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldır"
           }
         },
         "vi": {
@@ -2372,6 +3842,12 @@
           }
         },
         "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除"
+          }
+        },
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "移除"
@@ -2399,6 +3875,12 @@
             "value": "Retirer de la liste"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus dari Daftar"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2417,10 +3899,34 @@
             "value": "목록에서 제거"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit lijst verwijderen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń z listy"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Remover da lista"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta bort från listan"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listeden kaldır"
           }
         },
         "vi": {
@@ -2433,6 +3939,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "从列表中移除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從清單移除"
           }
         }
       }
@@ -2457,6 +3969,12 @@
             "value": "Afficher le dossier extrait"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan folder hasil ekstrak"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2475,10 +3993,34 @@
             "value": "추출한 폴더 보기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitgepakte map tonen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż wyodrębniony folder"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar pasta extraída"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa den extraherade mappen"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkarılan klasörü göster"
           }
         },
         "vi": {
@@ -2491,6 +4033,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "显示解压的文件夹"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示已解壓縮的資料夾"
           }
         }
       }
@@ -2515,6 +4063,12 @@
             "value": "Afficher le ZIP enregistré"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan ZIP yang disimpan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2533,10 +4087,34 @@
             "value": "저장한 ZIP 보기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgeslagen ZIP tonen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż zapisany ZIP"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar ZIP salvo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa den sparade ZIP-filen"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilen ZIP'i göster"
           }
         },
         "vi": {
@@ -2549,6 +4127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "显示已存储的 ZIP"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示已儲存的 ZIP"
           }
         }
       }
@@ -2573,6 +4157,12 @@
             "value": "Même nom qu'un autre fichier de la liste"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama sama dengan file lain dalam daftar"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2591,10 +4181,34 @@
             "value": "목록의 다른 파일과 이름이 같습니다"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dezelfde naam als een ander bestand in de lijst"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta sama nazwa co inny plik na liście"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Mesmo nome de outro arquivo na lista"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samma namn som en annan fil i listan"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listedeki başka bir dosyayla aynı ad"
           }
         },
         "vi": {
@@ -2607,6 +4221,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "与列表中的另一个文件同名"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "與清單中另一個檔案同名"
           }
         }
       }
@@ -2631,6 +4251,12 @@
             "value": "Enregistrer un nouveau ZIP…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan ZIP Baru…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2649,10 +4275,34 @@
             "value": "새 ZIP 저장…"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe ZIP opslaan…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz nowy ZIP…"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Salvar novo ZIP…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spara ny ZIP-fil…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni ZIP'i kaydet…"
           }
         },
         "vi": {
@@ -2665,6 +4315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "存储新 ZIP…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存新 ZIP…"
           }
         }
       }
@@ -2689,6 +4345,12 @@
             "value": "Enregistrer un nouveau ZIP…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan ZIP baru…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2707,10 +4369,34 @@
             "value": "새 ZIP 저장…"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe ZIP opslaan…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz nowy ZIP…"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Salvar novo ZIP…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spara ny ZIP-fil…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni ZIP'i kaydet…"
           }
         },
         "vi": {
@@ -2723,6 +4409,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "存储新 ZIP…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存新 ZIP…"
           }
         }
       }
@@ -2747,6 +4439,12 @@
             "value": "Gain"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyimpan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2765,10 +4463,34 @@
             "value": "절감"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opslaan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisywanie"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Economia"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydediliyor"
           }
         },
         "vi": {
@@ -2781,6 +4503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "节省"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在儲存"
           }
         }
       }
@@ -2805,6 +4533,12 @@
             "value": "Taille"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukuran"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2823,10 +4557,34 @@
             "value": "크기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grootte"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozmiar"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Tamanho"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storlek"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boyut"
           }
         },
         "vi": {
@@ -2836,6 +4594,12 @@
           }
         },
         "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大小"
+          }
+        },
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "大小"
@@ -2863,6 +4627,12 @@
             "value": "Sans compression"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disimpan (tanpa kompresi)"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2881,10 +4651,34 @@
             "value": "비압축"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgeslagen (ongecomprimeerd)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisane (bez kompresji)"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Sem compressão"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagrad (okomprimerad)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depolanmış (sıkıştırılmamış)"
           }
         },
         "vi": {
@@ -2897,6 +4691,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "未压缩"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已儲存（未壓縮）"
           }
         }
       }
@@ -2921,6 +4721,12 @@
             "value": "Les fichiers totalisent plus de 64 Mo. Retirez-en certains pour continuer."
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total file melebihi 64 MB. Hapus beberapa untuk melanjutkan."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2939,10 +4745,34 @@
             "value": "파일 합계가 64MB를 넘습니다. 일부를 제거하고 계속하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De bestanden zijn samen groter dan 64 MB. Verwijder er enkele om door te gaan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pliki razem mają ponad 64 MB. Usuń część, aby kontynuować."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Os arquivos somam mais de 64 MB. Remova alguns para continuar."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filerna är tillsammans större än 64 MB. Ta bort några för att fortsätta."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyaların toplamı 64 MB'tan fazla. Devam etmek için bazılarını kaldırın."
           }
         },
         "vi": {
@@ -2955,6 +4785,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "文件总大小超过 64 MB。请移除部分文件后继续。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檔案總計超過 64 MB。請移除部分檔案後再繼續。"
           }
         }
       }
@@ -2979,6 +4815,12 @@
             "value": "Écriture de l'archive en mémoire…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menulis arsip di memori…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2997,10 +4839,34 @@
             "value": "메모리에 아카이브를 쓰는 중…"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archief in geheugen schrijven…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisywanie archiwum w pamięci…"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Gravando o arquivo na memória…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriver arkivet i minnet…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arşiv bellekte yazılıyor…"
           }
         },
         "vi": {
@@ -3013,6 +4879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在内存中写入归档…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在於記憶體中寫入封存檔…"
           }
         }
       }
@@ -3037,6 +4909,12 @@
             "value": "ZIP32 · archives compressées, inspection du répertoire et extraction à plat limitée. Les originaux restent inchangés."
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP32 · arsip terkompresi, pemeriksaan direktori, dan ekstraksi file datar terbatas. File asli tidak berubah."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3055,10 +4933,34 @@
             "value": "ZIP32 · 압축 아카이브, 디렉터리 검사, 제한된 평면 추출. 원본은 변경되지 않습니다."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP32 · gecomprimeerde archieven, mapinspectie en begrensde platte extractie. Originelen blijven ongewijzigd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP32 · archiwa skompresowane, sprawdzanie katalogów i ograniczone wyodrębnianie plików. Oryginały pozostają bez zmian."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "ZIP32 · arquivos compactados, inspeção de diretório e extração plana limitada. Os originais não mudam."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP32 · komprimerade arkiv, kataloggranskning och begränsad extrahering av platta filer. Originalen förblir oförändrade."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP32 · sıkıştırılmış arşivler, dizin incelemesi ve sınırlı düz dosya çıkarma. Orijinaller değişmez."
           }
         },
         "vi": {
@@ -3071,6 +4973,858 @@
           "stringUnit": {
             "state": "translated",
             "value": "ZIP32 · 压缩归档、目录检查和受限的平铺解压。原始文件保持不变。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP32 · 壓縮封存檔、目錄檢視與有範圍限制的單層解壓縮。原始檔案保持不變。"
+          }
+        }
+      }
+    },
+    "Saved and read back: 1 entry, checksums match": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeichert und zurückgelesen: 1 Eintrag, Prüfsummen stimmen überein"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado y leído de nuevo: 1 entrada, las sumas de comprobación coinciden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistré et relu : 1 entrée, les sommes de contrôle correspondent"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disimpan dan dibaca ulang: 1 entri, checksum cocok"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvato e riletto: 1 voce, i checksum corrispondono"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存して読み戻し: 1 件、チェックサムが一致"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장 후 다시 읽음: 항목 1개, 체크섬 일치"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgeslagen en teruggelezen: 1 item, controlesommen komen overeen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisano i odczytano: 1 wpis, sumy kontrolne zgodne"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvo e lido de volta: 1 entrada, somas de verificação conferem"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparad och läst tillbaka: 1 post, kontrollsummorna stämmer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedildi ve geri okundu: 1 girdi, sağlama değerleri eşleşiyor"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã lưu và đọc lại: 1 mục, checksum khớp"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存并回读：1 个条目，校验和一致"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已儲存並讀回：1 個項目，校驗碼相符"
+          }
+        }
+      }
+    },
+    "Saved and read back: %lld entries, checksums match": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeichert und zurückgelesen: %lld Einträge, Prüfsummen stimmen überein"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado y leído de nuevo: %lld entradas, las sumas de comprobación coinciden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistré et relu : %lld entrées, les sommes de contrôle correspondent"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disimpan dan dibaca ulang: %lld entri, checksum cocok"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvato e riletto: %lld voci, i checksum corrispondono"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存して読み戻し: %lld 件、チェックサムが一致"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장 후 다시 읽음: 항목 %lld개, 체크섬 일치"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgeslagen en teruggelezen: %lld items, controlesommen komen overeen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisano i odczytano wpisy: %lld, sumy kontrolne zgodne"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvo e lido de volta: %lld entradas, somas de verificação conferem"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparad och läst tillbaka: %lld poster, kontrollsummorna stämmer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedildi ve geri okundu: %lld girdi, sağlama değerleri eşleşiyor"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã lưu và đọc lại: %lld mục, checksum khớp"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存并回读：%lld 个条目，校验和一致"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已儲存並讀回：%lld 個項目，校驗碼相符"
+          }
+        }
+      }
+    },
+    "Saved, but reading it back failed: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeichert, aber das Zurücklesen ist fehlgeschlagen: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado, pero la relectura falló: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistré, mais la relecture a échoué : %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disimpan, tetapi membaca ulang gagal: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvato, ma la rilettura non è riuscita: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存しましたが、読み戻しに失敗しました: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장했지만 다시 읽기에 실패했습니다: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgeslagen, maar teruglezen is mislukt: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisano, ale ponowny odczyt się nie powiódł: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvo, mas a releitura falhou: %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparad, men det gick inte att läsa tillbaka: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedildi, ancak geri okuma başarısız oldu: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã lưu, nhưng đọc lại thất bại: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存，但回读失败：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已儲存，但回讀失敗：%@"
+          }
+        }
+      }
+    },
+    "The saved file doesn't match the archive that was built.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die gespeicherte Datei stimmt nicht mit dem erstellten Archiv überein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo guardado no coincide con el archivo que se creó."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier enregistré ne correspond pas à l’archive créée."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File yang disimpan tidak cocok dengan arsip yang dibuat."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file salvato non corrisponde all’archivio creato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存されたファイルは、作成されたアーカイブと一致しません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 파일이 만든 아카이브와 일치하지 않습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het opgeslagen bestand komt niet overeen met het gemaakte archief."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisany plik nie odpowiada utworzonemu archiwum."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O arquivo salvo não corresponde ao arquivo que foi criado."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den sparade filen stämmer inte överens med arkivet som skapades."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilen dosya, oluşturulan arşivle eşleşmiyor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp đã lưu không khớp với kho lưu trữ đã tạo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存的文件与已生成的归档不一致。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存的檔案與已建立的封存檔不一致。"
+          }
+        }
+      }
+    },
+    "Wait for the current job to finish.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warten Sie, bis der aktuelle Vorgang abgeschlossen ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espera a que termine la tarea actual."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attendez la fin de la tâche en cours."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunggu hingga tugas saat ini selesai."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attendi il completamento dell’operazione in corso."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の処理が完了するまでお待ちください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 작업이 끝날 때까지 기다리세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wacht tot de huidige taak is voltooid."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poczekaj na zakończenie bieżącego zadania."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aguarde a conclusão da tarefa atual."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vänta tills den aktuella åtgärden är klar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçerli işin bitmesini bekleyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vui lòng đợi tác vụ hiện tại hoàn tất."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请等待当前任务完成。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請等待目前的工作完成。"
+          }
+        }
+      }
+    },
+    "Create a ZIP from the file in the list.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP aus der Datei in der Liste erstellen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea un ZIP con el archivo de la lista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer un ZIP à partir du fichier de la liste."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buat ZIP dari file dalam daftar."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea uno ZIP dal file nell’elenco."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リストのファイルから ZIP を作成します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목록의 파일로 ZIP을 만듭니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak een ZIP van het bestand in de lijst."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utwórz ZIP z pliku na liście."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Criar um ZIP a partir do arquivo na lista."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skapa en ZIP-fil av filen i listan."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listedeki dosyadan bir ZIP oluşturun."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạo ZIP từ tệp trong danh sách."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从列表中的文件创建 ZIP。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從清單中的檔案建立 ZIP。"
+          }
+        }
+      }
+    },
+    "Create a ZIP from the %lld files in the list.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP aus den %lld Dateien in der Liste erstellen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea un ZIP con los %lld archivos de la lista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer un ZIP à partir des %lld fichiers de la liste."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buat ZIP dari %lld file dalam daftar."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea uno ZIP dai %lld file nell’elenco."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リストの %lld 個のファイルから ZIP を作成します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목록의 파일 %lld개로 ZIP을 만듭니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak een ZIP van de %lld bestanden in de lijst."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utwórz ZIP z plików na liście (%lld)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Criar um ZIP com os %lld arquivos da lista."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skapa en ZIP-fil av de %lld filerna i listan."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listedeki %lld dosyadan bir ZIP oluşturun."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạo ZIP từ %lld tệp trong danh sách."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从列表中的 %lld 个文件创建 ZIP。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從清單中的 %lld 個檔案建立 ZIP。"
+          }
+        }
+      }
+    },
+    "Quick Look": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schnellansicht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuickLook"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuickLook"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuickLook"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuickLook"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クイックルック"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "훑어보기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geef snel weer"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szybki przegląd"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visualização Rápida"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Överblicka"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Göz At"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem nhanh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速查看"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速查看"
+          }
+        }
+      }
+    },
+    "Show in Finder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Finder zeigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar en el Finder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher dans le Finder"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan di Finder"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra nel Finder"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finderで表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder에서 보기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toon in Finder"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż w Finderze"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar no Finder"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa i Finder"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder’da Göster"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện trong Finder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在访达中显示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Finder 中顯示"
           }
         }
       }

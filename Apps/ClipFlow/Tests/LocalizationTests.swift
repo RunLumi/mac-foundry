@@ -3,12 +3,17 @@ import XCTest
 
 /// Checks that the built app ships every language and that every compiled language table is complete.
 final class LocalizationTests: XCTestCase {
-    private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi"]
+    private let languages = [
+        "de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi",
+        "zh-Hant", "nl", "pl", "tr", "sv", "id",
+    ]
     private let sampleKeys = [
         "Copy Again",
         "Clear Unpinned",
         "Search history",
         "Capture paused after 15 minutes.",
+        "Copy Trimmed",
+        "Clear Search and Filter",
     ]
 
     /// A class from the app module, so this resolves to ClipFlow.app even when the tests run hosted.
@@ -50,7 +55,7 @@ final class LocalizationTests: XCTestCase {
             }
         }
         let union = keySets.values.reduce(into: Set<String>()) { $0.formUnion($1) }
-        XCTAssertGreaterThanOrEqual(union.count, 80, "the catalog lost strings")
+        XCTAssertGreaterThanOrEqual(union.count, 90, "the catalog lost strings")
         for (language, keys) in keySets {
             XCTAssertEqual(keys, union, "\(language) is missing \(union.subtracting(keys).sorted())")
         }

@@ -57,6 +57,12 @@ Release decision: BLOCKED until applicable hard gates pass. No customer data or 
 - New unit evidence: preflight/writer parity (accepted plans build, refused names/duplicates/folders/links throw), 500-file and 64 MiB limits, drop routing, append/remove/clear invalidating the manifest, menu availability flags, compiled-table completeness in nine languages.
 - Not run: UI walkthrough, manual VoiceOver / Full Keyboard Access, contrast and layout capture in the new languages, physical-device QA and independent review (not run, founder waiver 2026-12-12). No gate status changes; G01–G15 stay unknown.
 
+## mac-improve 20261216-1638 — source evidence (no store build)
+- Base `origin/main` 2ce76cb plus this run's branch; Mac mini M4, macOS 27.2.1, Xcode 27.2. Unsigned Debug/Release, `CODE_SIGNING_ALLOWED=NO`.
+- `swift test` (repo root): exit 0, 111 XCTest + 220 Swift Testing tests, 0 failures. App unit tests: 122 executed, 0 failures (`-skip-testing:ArchiveFlowUITests`). App coverage 86.18% (767/890), baseline 84.08% (634/754) on 2ce76cb. Release build: BUILD SUCCEEDED; 15 `.lproj` in the built app.
+- New unit evidence: suggested Save name rules; read-back of the saved file (match, changed bytes, CRC failure, missing file; file never changed by the app); Quick Look/Show in Finder intents in list order; Create help text in every state; 15-language compiled-table completeness.
+- Not run: UI walkthrough and accessibility audit (Mac in use: `idle-guard.sh` BUSY), manual VoiceOver / Full Keyboard Access, physical-device QA and independent review (not run, founder waiver 2026-12-12). No gate status changes; G01–G15 stay unknown.
+
 ## Current revision
 Local package and app-build evidence is recorded above. Release gates remain unknown; no exact-build gate is upgraded by these synthetic tests.
 

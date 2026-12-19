@@ -47,3 +47,219 @@ Source files are not overwritten. Temporary video previews are removed on normal
 **App Review notes:** Not ready. Add verified, app-specific test steps and limitations before submission.
 
 This draft records copy only. It does not authorize publication.
+
+## Next version (0.1.1) — localized listing drafts (not native-reviewed)
+
+Drafted by the mac-improve run 20261216-0140-ShareReady. Not pushed to App Store Connect; 0.1.0 is in review. Translations are machine-drafted and must be checked by a native speaker before upload.
+
+Counts: name and subtitle in characters (limit 30); promotional text in characters (limit 170); keywords in UTF-8 bytes (limit 100); description and What's New in characters (description limit 4000).
+
+### en-US
+
+- **Name** (18/30): ShareReady for Mac
+- **Subtitle** (24/30): Compress to a byte limit
+- **Promotional text** (155/170): Fit an image, image-only PDF, or video under a chosen byte limit, review the result and measured size, then save a separate file. Originals stay unchanged.
+- **Keywords** (86/100 bytes): compress image,compress PDF,compress video,file size limit,JPEG,resize photo,share,Mac
+- **Description** (601/4000):
+
+  Create a JPEG, image-only PDF, or compressed MP4 that attempts to fit a chosen byte limit.
+
+  Review the output's measured size before saving a separate file. JPEG and video encoding are lossy. PDF pages become images, so text, links, forms, signatures, metadata, and accessibility structure are not preserved. A preview helps you inspect the result but does not prove visual fidelity.
+
+  Source files are never overwritten. Temporary video previews are removed on normal close; interrupted-preview cleanup is tested with synthetic fixtures, not force-quit behavior. No network, account, or cloud service.
+
+- **What's New** (370/4000):
+
+  - ShareReady menu switches between Image (⌘1), PDF (⌘2) and Video (⌘3) stations.
+  - Localized host chrome, review explanations, recovery notices and readback summaries in nine languages.
+  - Accessible labels for compressed image/video previews and the read-only PDF page preview.
+  - The PDF review gate and video playback check remain explicit; no automated fidelity claim.
+
+### de-DE
+
+- **Name** (18/30): ShareReady for Mac
+- **Subtitle** (27/30): Auf Byte-Limit komprimieren
+- **Promotional text** (169/170): Bild, reines Bild-PDF oder Video an ein gewähltes Byte-Limit anpassen, Ergebnis und gemessene Größe prüfen und als separate Datei sichern. Originale bleiben unverändert.
+- **Keywords** (99/100 bytes): Bild komprimieren,PDF komprimieren,Video komprimieren,Dateigröße,JPEG,Foto verkleinern,teilen,Mac
+- **Description** (676/4000):
+
+  Erstellt ein JPEG, ein reines Bild-PDF oder ein komprimiertes MP4, das ein gewähltes Byte-Limit anstrebt.
+
+  Prüfen Sie die gemessene Größe der Ausgabe, bevor Sie eine separate Datei sichern. JPEG- und Videokodierung sind verlustbehaftet. PDF-Seiten werden Bilder; Text, Links, Formulare, Signaturen, Metadaten und Barrierefreiheitsstruktur bleiben nicht erhalten. Eine Vorschau hilft beim Prüfen, belegt aber keine Bildtreue.
+
+  Quelldateien werden nie überschrieben. Temporäre Videovorschauen werden beim normalen Schließen entfernt; die Bereinigung unterbrochener Vorschauen ist mit synthetischen Fixtures getestet, nicht mit Force-Quit. Kein Netzwerk, Konto oder Cloud-Dienst.
+
+- **What's New** (389/4000):
+
+  - ShareReady-Menü wechselt zwischen Bild (⌘1), PDF (⌘2) und Video (⌘3).
+  - Lokalisierte Oberfläche, Prüferklärungen, Wiederherstellungshinweise und Rücklese-Zusammenfassungen in neun Sprachen.
+  - Barrierefreie Beschriftungen für Bild-/Videovorschau und die schreibgeschützte PDF-Seitenvorschau.
+  - PDF-Prüfbestätigung und Videowiedergabe bleiben ausdrücklich; keine automatische Treue-Zusage.
+
+### es-ES
+
+- **Name** (18/30): ShareReady for Mac
+- **Subtitle** (29/30): Comprime a un límite de bytes
+- **Promotional text** (163/170): Ajuste una imagen, PDF solo de imágenes o vídeo a un límite de bytes, revise el resultado y el tamaño medido y guarde un archivo aparte. Los originales no cambian.
+- **Keywords** (98/100 bytes): comprimir imagen,comprimir PDF,comprimir vídeo,límite de tamaño,JPEG,reducir foto,compartir,Mac
+- **Description** (716/4000):
+
+  Crea un JPEG, un PDF solo de imágenes o un MP4 comprimido que intenta ajustarse a un límite de bytes elegido.
+
+  Revise el tamaño medido de la salida antes de guardar un archivo separado. La codificación JPEG y de vídeo es con pérdida. Las páginas del PDF se convierten en imágenes, por lo que no se conservan texto, enlaces, formularios, firmas, metadatos ni estructura de accesibilidad. La vista previa ayuda a inspeccionar, pero no demuestra fidelidad visual.
+
+  Los archivos originales nunca se sobrescriben. Las vistas previas temporales de vídeo se eliminan al cerrar normalmente; la limpieza de vistas interrumpidas se prueba con fixtures sintéticos, no con cierre forzado. Sin red, cuenta ni servicio en la nube.
+
+- **What's New** (399/4000):
+
+  - El menú ShareReady cambia entre Imagen (⌘1), PDF (⌘2) y Vídeo (⌘3).
+  - Interfaz, explicaciones de revisión, avisos de recuperación y lecturas localizadas en nueve idiomas.
+  - Etiquetas accesibles para la vista previa de imagen/vídeo y la vista de páginas PDF de solo lectura.
+  - La confirmación de revisión PDF y la reproducción de vídeo siguen siendo explícitas; sin promesa automática de fidelidad.
+
+### fr-FR
+
+- **Name** (18/30): ShareReady for Mac
+- **Subtitle** (23/30): Compresser à une limite
+- **Promotional text** (155/170): Adaptez image, PDF image uniquement ou vidéo à une limite d’octets, vérifiez résultat et taille, puis enregistrez un fichier distinct. Originaux inchangés.
+- **Keywords** (96/100 bytes): compresser image,compresser PDF,compresser vidéo,limite taille,JPEG,réduire photo,partager,Mac
+- **Description** (702/4000):
+
+  Crée un JPEG, un PDF composé uniquement d’images ou un MP4 compressé qui tente de respecter une limite d’octets choisie.
+
+  Vérifiez la taille mesurée de la sortie avant d’enregistrer un fichier séparé. L’encodage JPEG et vidéo est avec perte. Les pages PDF deviennent des images : texte, liens, formulaires, signatures, métadonnées et structure d’accessibilité ne sont pas conservés. Un aperçu aide à inspecter sans prouver la fidélité visuelle.
+
+  Les fichiers source ne sont jamais écrasés. Les aperçus vidéo temporaires sont supprimés à la fermeture normale ; le nettoyage des aperçus interrompus est testé avec des fixtures synthétiques, pas avec un arrêt forcé. Aucun réseau, compte ou service cloud.
+
+- **What's New** (389/4000):
+
+  - Le menu ShareReady passe entre Image (⌘1), PDF (⌘2) et Vidéo (⌘3).
+  - Interface, explications de vérification, avis de récupération et résumés de relecture localisés en neuf langues.
+  - Libellés accessibles pour les aperçus image/vidéo et l’aperçu PDF en lecture seule.
+  - La confirmation de vérification PDF et la lecture vidéo restent explicites ; aucune promesse automatique de fidélité.
+
+### it
+
+- **Name** (18/30): ShareReady for Mac
+- **Subtitle** (28/30): Comprimi a un limite di byte
+- **Promotional text** (167/170): Adatta immagine, PDF solo immagini o video a un limite di byte, controlla risultato e dimensione misurata, poi salva un file separato. Gli originali restano invariati.
+- **Keywords** (94/100 bytes): comprimi immagine,comprimi PDF,comprimi video,limite dimensione,JPEG,riduci foto,condividi,Mac
+- **Description** (674/4000):
+
+  Crea un JPEG, un PDF solo immagini o un MP4 compresso che tenta di rispettare un limite di byte scelto.
+
+  Controlla la dimensione misurata dell’output prima di salvare un file separato. La codifica JPEG e video è con perdita. Le pagine PDF diventano immagini, quindi testo, link, moduli, firme, metadati e struttura di accessibilità non vengono conservati. L’anteprima aiuta a ispezionare ma non prova la fedeltà visiva.
+
+  I file originali non vengono mai sovrascritti. Le anteprime video temporanee vengono rimosse alla chiusura normale; la pulizia delle anteprime interrotte è testata con fixture sintetiche, non con chiusura forzata. Nessuna rete, account o servizio cloud.
+
+- **What's New** (360/4000):
+
+  - Il menu ShareReady passa tra Immagine (⌘1), PDF (⌘2) e Video (⌘3).
+  - Interfaccia, spiegazioni di revisione, avvisi di recupero e riepiloghi localizzati in nove lingue.
+  - Etichette accessibili per anteprime immagine/video e anteprima PDF di sola lettura.
+  - Conferma revisione PDF e riproduzione video restano esplicite; nessuna promessa automatica di fedeltà.
+
+### ja
+
+- **Name** (18/30): ShareReady for Mac
+- **Subtitle** (12/30): バイト上限に合わせて圧縮
+- **Promotional text** (67/170): 画像、画像のみの PDF、動画を選んだバイト上限に収め、結果と計測サイズを確認して別ファイルとして保存。元のファイルは変更されません。
+- **Keywords** (90/100 bytes): 画像 圧縮,PDF 圧縮,動画 圧縮,ファイルサイズ,JPEG,写真 縮小,共有,Mac
+- **Description** (312/4000):
+
+  選択したバイト上限に収めるよう JPEG、画像のみの PDF、または圧縮 MP4 を作成します。
+
+  別ファイルとして保存する前に、出力の計測サイズを確認してください。JPEG と動画のエンコードは非可逆です。PDF のページは画像になるため、テキスト、リンク、フォーム、署名、メタデータ、アクセシビリティ構造は保持されません。プレビューは確認に役立ちますが、視覚的な忠実さを証明しません。
+
+  元のファイルは上書きされません。一時的な動画プレビューは通常終了時に削除されます。中断されたプレビューのクリーンアップは合成フィクスチャでテストされ、強制終了動作は未確認です。ネットワーク、アカウント、クラウドサービスはありません。
+
+- **What's New** (178/4000):
+
+  - ShareReady メニューで画像（⌘1）、PDF（⌘2）、動画（⌘3）を切り替え。
+  - ホスト UI、確認説明、復旧通知、読み戻し概要を 9 言語でローカライズ。
+  - 圧縮画像・動画プレビューと読み取り専用 PDF ページプレビューにアクセシブルなラベルを追加。
+  - PDF 確認ゲートと動画再生確認は明示的なまま。自動的な忠実度保証はありません。
+
+### ko
+
+- **Name** (18/30): ShareReady for Mac
+- **Subtitle** (13/30): 바이트 한도에 맞게 압축
+- **Promotional text** (85/170): 이미지, 이미지 전용 PDF 또는 동영상을 선택한 바이트 한도에 맞추고 결과와 측정 크기를 확인한 뒤 별도 파일로 저장하세요. 원본은 변경되지 않습니다.
+- **Keywords** (98/100 bytes): 이미지 압축,PDF 압축,동영상 압축,파일 크기 제한,JPEG,사진 줄이기,공유,Mac
+- **Description** (332/4000):
+
+  선택한 바이트 한도에 맞도록 JPEG, 이미지 전용 PDF 또는 압축 MP4를 만듭니다.
+
+  별도 파일로 저장하기 전에 출력의 측정 크기를 확인하세요. JPEG 및 동영상 인코딩은 손실입니다. PDF 페이지는 이미지가 되므로 텍스트, 링크, 양식, 서명, 메타데이터 및 접근성 구조는 보존되지 않습니다. 미리보기는 확인에 도움이 되지만 시각적 충실도를 증명하지 않습니다.
+
+  원본 파일은 덮어쓰지 않습니다. 임시 동영상 미리보기는 정상 종료 시 제거됩니다. 중단된 미리보기 정리는 합성 픽스처로 테스트되었으며 강제 종료 동작은 검증되지 않았습니다. 네트워크, 계정 또는 클라우드 서비스가 없습니다.
+
+- **What's New** (199/4000):
+
+  - ShareReady 메뉴에서 이미지(⌘1), PDF(⌘2), 동영상(⌘3) 전환.
+  - 호스트 UI, 검토 설명, 복구 알림 및 다시 읽기 요약을 9개 언어로 현지화.
+  - 압축 이미지/동영상 미리보기와 읽기 전용 PDF 페이지 미리보기에 접근성 레이블 추가.
+  - PDF 검토 확인 단계와 동영상 재생 확인은 그대로 명시적이며 자동 충실도 보증은 없습니다.
+
+### pt-BR
+
+- **Name** (18/30): ShareReady for Mac
+- **Subtitle** (29/30): Comprima a um limite de bytes
+- **Promotional text** (159/170): Ajuste imagem, PDF somente de imagens ou vídeo a um limite de bytes, revise o resultado e o tamanho medido e salve um arquivo separado. Os originais não mudam.
+- **Keywords** (100/100 bytes): comprimir imagem,comprimir PDF,comprimir vídeo,limite de tamanho,JPEG,reduzir foto,compartilhar,Mac
+- **Description** (710/4000):
+
+  Crie um JPEG, um PDF somente de imagens ou um MP4 comprimido que tenta caber em um limite de bytes escolhido.
+
+  Revise o tamanho medido da saída antes de salvar um arquivo separado. A codificação JPEG e de vídeo é com perdas. As páginas do PDF viram imagens, portanto texto, links, formulários, assinaturas, metadados e estrutura de acessibilidade não são preservados. A pré-visualização ajuda a inspecionar, mas não prova fidelidade visual.
+
+  Os arquivos originais nunca são sobrescritos. Pré-visualizações temporárias de vídeo são removidas ao fechar normalmente; a limpeza de pré-visualizações interrompidas é testada com fixtures sintéticas, não com encerramento forçado. Sem rede, conta ou serviço em nuvem.
+
+- **What's New** (408/4000):
+
+  - O menu ShareReady alterna entre Imagem (⌘1), PDF (⌘2) e Vídeo (⌘3).
+  - Interface, explicações de revisão, avisos de recuperação e resumos de leitura localizados em nove idiomas.
+  - Rótulos acessíveis para pré-visualizações de imagem/vídeo e visualização de páginas PDF somente leitura.
+  - A confirmação de revisão do PDF e a reprodução de vídeo continuam explícitas; nenhuma promessa automática de fidelidade.
+
+### vi
+
+- **Name** (18/30): ShareReady for Mac
+- **Subtitle** (21/30): Nén đến giới hạn byte
+- **Promotional text** (135/170): Đưa ảnh, PDF chỉ ảnh hoặc video vào giới hạn byte đã chọn, xem kết quả và kích thước đo được rồi lưu tệp riêng. Tệp gốc không thay đổi.
+- **Keywords** (90/100 bytes): nén ảnh,nén PDF,nén video,giới hạn kích thước,JPEG,giảm ảnh,chia sẻ,Mac
+- **Description** (583/4000):
+
+  Tạo JPEG, PDF chỉ ảnh hoặc MP4 đã nén cố gắng vừa giới hạn byte đã chọn.
+
+  Xem kích thước đo được của đầu ra trước khi lưu tệp riêng. Mã hóa JPEG và video có tổn hao. Các trang PDF trở thành ảnh nên văn bản, liên kết, biểu mẫu, chữ ký, siêu dữ liệu và cấu trúc trợ năng không được giữ lại. Bản xem trước giúp kiểm tra nhưng không chứng minh độ trung thực thị giác.
+
+  Tệp gốc không bao giờ bị ghi đè. Bản xem trước video tạm được xóa khi đóng bình thường; dọn bản xem trước bị gián đoạn được thử với dữ liệu tổng hợp, không phải buộc thoát. Không có mạng, tài khoản hay dịch vụ đám mây.
+
+- **What's New** (349/4000):
+
+  - Menu ShareReady chuyển giữa Ảnh (⌘1), PDF (⌘2) và Video (⌘3).
+  - Giao diện, giải thích xem lại, thông báo khôi phục và tóm tắt đọc lại được bản địa hóa bằng chín ngôn ngữ.
+  - Nhãn trợ năng cho xem trước ảnh/video và xem trước trang PDF chỉ đọc.
+  - Bước xác nhận xem lại PDF và kiểm tra phát video vẫn rõ ràng; không tuyên bố tự động về độ trung thực.
+
+### zh-Hans
+
+- **Name** (18/30): ShareReady for Mac
+- **Subtitle** (9/30): 压缩到指定字节上限
+- **Promotional text** (51/170): 将图像、纯图像 PDF 或视频压缩到所选字节上限，检查结果和测得大小，再存储单独文件。原文件保持不变。
+- **Keywords** (84/100 bytes): 压缩图片,压缩 PDF,压缩视频,文件大小限制,JPEG,缩小照片,分享,Mac
+- **Description** (194/4000):
+
+  创建尝试满足所选字节上限的 JPEG、纯图像 PDF 或压缩 MP4。
+
+  存储单独文件前，请检查输出的测得大小。JPEG 和视频编码是有损的。PDF 页面会变成图像，因此不保留文本、链接、表单、签名、元数据和无障碍结构。预览有助于检查，但不能证明视觉保真度。
+
+  源文件绝不会被覆盖。临时视频预览会在正常关闭时删除；中断预览清理使用合成夹具测试，未验证强制退出行为。没有网络、账户或云服务。
+
+- **What's New** (142/4000):
+
+  - ShareReady 菜单可在图像（⌘1）、PDF（⌘2）和视频（⌘3）之间切换。
+  - 界面、检查说明、恢复通知和回读摘要在九种语言中本地化。
+  - 为压缩图像/视频预览和只读 PDF 页面预览添加无障碍标签。
+  - PDF 检查确认和视频播放检查仍为显式步骤；不提供自动保真度保证。

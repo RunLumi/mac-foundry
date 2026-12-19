@@ -18,6 +18,9 @@ struct ClipCommands: Commands {
                 Button("Copy Again") { history.copySelection() }
                     .keyboardShortcut("c", modifiers: [.command, .shift])
                     .disabled(!history.hasSelection)
+                Button("Copy Trimmed") { history.copyTrimmedSelection() }
+                    .keyboardShortcut("c", modifiers: [.command, .option, .shift])
+                    .disabled(!history.canCopyTrimmedSelection)
                 Button(pinTitle) { history.togglePinSelection() }
                     .keyboardShortcut("d", modifiers: .command)
                     .disabled(!history.hasSelection)

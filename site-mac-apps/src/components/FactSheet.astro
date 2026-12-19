@@ -1,0 +1,45 @@
+---
+import type { CatalogApp } from '../data/types';
+import { longDate, statusLabel, worksOffline } from '../lib/format';
+
+interface Props {
+  app: CatalogApp;
+}
+
+const { app } = Astro.props;
+const languages = app.requirements.languages;
+---
+
+<dl class="facts">
+  <div>
+    <dt>Status</dt>
+    <dd>
+      {statusLabel(app)}
+      {app.release && (
+        <span class="facts-note">
+          Listed as “{app.release.storeName}”. Version {app.release.version}, first released {longDate(app.release.firstReleased)}, checked {longDate(app.release.checked)}.
+        </span>
+      )}
+    </dd>
+  </div>
+  <div>
+    <dt>Price</dt>
+    <dd>{app.release ? `${app.release.price}, one-time purchase` : 'Not announced'}</dd>
+  </div>
+  <div>
+    <dt>Requires</dt>
+    <dd>{app.requirements.macOS ? `macOS ${app.requirements.macOS} or later` : 'macOS'}</dd>
+  </div>
+  <div>
+    <dt>Works offline</dt>
+    <dd>{worksOffline(app)}</dd>
+  </div>
+  <div>
+    <dt>Account</dt>
+    <dd>{app.privacy.account}</dd>
+  </div>
+  <div>
+    <dt>Interface {languages.length === 1 ? 'language' : `languages (${languages.length})`}</dt>
+    <dd class="facts-languages">{languages.join(', ')}</dd>
+  </div>
+</dl>

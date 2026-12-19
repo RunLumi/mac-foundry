@@ -1,0 +1,30 @@
+name: Mac apps site
+on:
+  pull_request:
+    paths: ['site-mac-apps/**', '.github/workflows/site.yml']
+  push:
+    branches: [main]
+    paths: ['site-mac-apps/**', '.github/workflows/site.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: foundry-site-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site-mac-apps
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: site-mac-apps/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test

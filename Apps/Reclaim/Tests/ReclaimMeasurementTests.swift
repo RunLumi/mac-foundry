@@ -122,6 +122,37 @@ final class ReclaimMeasurementTests: XCTestCase {
         XCTAssertThrowsError(try ReclaimMeasurement.measure(scanned))
     }
 
+    func testFilteredPreservesRankedOrderAndAppliesNameTypeAndMinimumTogether() throws {
+        let root = try makeRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let sizes: [(String, Int)] = [
+            ("Rehearsal Final.MOV", 3_000), ("notes.txt", 200), ("final-title.txt", 2_000),
+            ("README", 5_000), ("final.mov", 500),
+        ]
+        for (name, bytes) in sizes {
+            try Data(repeating: 0x19, count: bytes).write(to: root.appendingPathComponent(name))
+        }
+        let scanned = try UtilityFiles.scan(root)
+        let files = sizes.map { name, _ in
+            let file = scanned.first { $0.url.lastPathComponent == name }!
+            return ReclaimFileMeasurement(scanned: file, allocatedBytes: nil, mayShareFileContent: nil, isSparse: nil)
+        }
+        XCTAssertEqual(
+            ReclaimMeasurement.filtered(files, nameQuery: "FINAL", typeCategory: "mov").map(\.url.lastPathComponent),
+            ["Rehearsal Final.MOV", "final.mov"])
+        XCTAssertEqual(
+            ReclaimMeasurement.filtered(files, typeCategory: "(no extension)").map(\.url.lastPathComponent),
+            ["README"])
+        XCTAssertEqual(
+            ReclaimMeasurement.filtered(files, nameQuery: "final", minimumLogicalBytes: 1_000).map(\.url.lastPathComponent),
+            ["Rehearsal Final.MOV", "final-title.txt"])
+        XCTAssertEqual(
+            ReclaimMeasurement.filtered(files, minimumLogicalBytes: -500).count,
+            files.count,
+            "A negative minimum behaves like no minimum.")
+        XCTAssertTrue(ReclaimMeasurement.filtered(files, nameQuery: "missing").isEmpty)
+    }
+
     private func makeRoot() throws -> URL {
         let root = FileManager.default.temporaryDirectory
             .appendingPathComponent("ReclaimMeasurementTests-\(UUID().uuidString)", isDirectory: true)

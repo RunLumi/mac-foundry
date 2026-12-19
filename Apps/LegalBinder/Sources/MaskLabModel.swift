@@ -24,8 +24,12 @@ import FoundryUI
     var currentMasks: [MaskRegion] { masks[index] ?? [] }
     var canGoBack: Bool { !(busy || index <= 0) }
     var canGoForward: Bool { !(busy || index + 1 >= pageCount) }
-    var pageLabel: String { pageCount == 0 ? "No document" : "Page \(index + 1) of \(pageCount)" }
-    var maskSummary: String { "\(counted(currentMasks.count, "mask")) on page • \(visited.count)/\(pageCount) pages viewed" }
+    var pageLabel: String {
+        pageCount == 0 ? String(localized: "No document") : String(localized: "Page \(index + 1) of \(pageCount)")
+    }
+    var maskSummary: String {
+        String(localized: "\(LocalizedCount.masks(currentMasks.count)) on page • \(visited.count)/\(pageCount) pages viewed")
+    }
     var canEditMasks: Bool { !(busy || currentMasks.isEmpty) }
     var canConfirmReview: Bool { !(busy || pageCount == 0 || visited.count != pageCount) }
     var canExport: Bool { !(busy || !reviewed || visited.count != pageCount || masks.values.allSatisfy(\.isEmpty)) }

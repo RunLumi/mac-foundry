@@ -1,0 +1,117 @@
+{
+  "slug": "reclaim",
+  "name": "Reclaim",
+  "storeName": "Reclaim for Mac",
+  "subtitle": "See what is using disk space",
+  "track": "parked-lifetime",
+  "primaryQuery": "find large files mac",
+  "tagline": "Rank the largest files in a folder you choose",
+  "job": "Choose a folder and get its ordinary files ranked by size, with type totals, filters and an optional CSV export.",
+  "summary": "Reclaim scans a folder you choose and ranks its ordinary files by logical size with proportional bars, plus totals by file type. Where the file system reports allocated blocks, it shows that value separately. You can filter by name, extension, type or size, reveal a file in Finder, and export the filtered list as CSV. Reclaim never deletes files.",
+  "audience": [
+    "Intended for Mac users trying to find which large files are filling a particular folder"
+  ],
+  "inputs": [
+    "One folder you choose with ⌘O or drop onto the window"
+  ],
+  "outputs": [
+    "A ranked table of files with logical size and, when available, reported allocated size",
+    "Totals by file type",
+    "A CSV of the filtered list (path, logical bytes, allocated bytes and status notes) when you export it"
+  ],
+  "steps": [
+    "Scan a folder (⌘O) or drop one folder onto the window",
+    "Review files ranked by logical size and the type totals",
+    "Filter by name, extension, type or size",
+    "Reveal a file in Finder (⇧⌘R) to decide what to do with it",
+    "Optionally export the filtered list as CSV (⌘E)"
+  ],
+  "features": [
+    "Files ranked by logical size with proportional bars",
+    "File-system-reported allocated size shown separately when available, with notes for sparse and shared (APFS clone) files",
+    "Totals by file type with proportional bars",
+    "Filters by name, extension, type and size; Clear Filters (⇧⌘K)",
+    "Reveal in Finder (⇧⌘R)",
+    "CSV export of the filtered list on request (⌘E), with quoting for unusual file names",
+    "Reclaim menu: Scan Folder ⌘O, Rescan ⌘R, Cancel Scan ⌘., Reveal ⇧⌘R, Export ⌘E, Clear Filters ⇧⌘K",
+    "Drop one folder to scan; files, packages, links and multiple items are refused with a reason"
+  ],
+  "privacy": {
+    "processing": "Scanning and measurement run on your Mac. Results are a snapshot held in memory; a CSV is written only when you export one.",
+    "network": "No network access: the app's sandbox does not include the outgoing-network entitlement and the source contains no network calls. No telemetry or analytics.",
+    "account": "No account needed.",
+    "permissions": [
+      "App Sandbox",
+      "Files and folders you choose (read/write)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Vietnamese",
+      "Simplified Chinese"
+    ]
+  },
+  "limits": [
+    "Scans one chosen folder, not the whole disk or system data, and does not use Full Disk Access",
+    "Stops at 20,000 items; hidden items, package contents and symbolic links are skipped",
+    "Allocated sizes can be missing or overlap for APFS clones, so they are not an estimate of space you would recover",
+    "Does not delete or clean anything; use Finder for that",
+    "Exported CSV files contain full file paths, which can be sensitive",
+    "Interface strings for 9 languages besides English are machine-drafted and not native-reviewed; some status and error text remains in English"
+  ],
+  "alternatives": [
+    {
+      "name": "DaisyDisk",
+      "what": "Storage recovery app listed in the project's paid-chart research",
+      "gap": null,
+      "source": "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+      "checked": "2026-12-06"
+    }
+  ],
+  "difference": "Reclaim shows logical size and reported allocated size side by side for a folder you choose and never deletes anything itself.",
+  "faqs": [
+    {
+      "q": "How do I find the largest files in a folder on my Mac?",
+      "a": "Choose or drop the folder in Reclaim. It ranks the ordinary files by logical size and lets you filter and reveal them in Finder."
+    },
+    {
+      "q": "Does Reclaim delete files or clean my Mac?",
+      "a": "No. It only measures and lists files. You decide what to do with them in Finder."
+    },
+    {
+      "q": "Can it scan my whole disk?",
+      "a": "It scans a folder you choose, up to 20,000 items, and does not analyse system data or use Full Disk Access."
+    },
+    {
+      "q": "Does the allocated size show how much space I will get back?",
+      "a": "No. Allocated sizes can be unavailable or shared between APFS clones, so they are not a recoverable-space estimate."
+    },
+    {
+      "q": "Can I export the list?",
+      "a": "Yes. Export the filtered list as a CSV (⌘E). It includes full paths, so treat it as sensitive."
+    }
+  ],
+  "sources": [
+    "Apps/Reclaim/PRODUCT.md",
+    "Apps/Reclaim/DESIGN.md",
+    "Apps/Reclaim/STORE-LISTING.md",
+    "Apps/Reclaim/App.entitlements",
+    "Apps/Reclaim/project.yml",
+    "Apps/Reclaim/Sources/ReclaimCommands.swift",
+    "Apps/Reclaim/Sources/ReclaimMeasurement.swift",
+    "Apps/Reclaim/Resources/Localizable.xcstrings",
+    "Sources/FoundryCore/UtilityFiles.swift",
+    "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

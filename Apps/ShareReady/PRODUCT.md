@@ -14,3 +14,5 @@ Image-to-JPEG, image-only PDF (1–30 pages) and lossy MP4 (up to 5 minutes; sou
 Verify image quality/orientation, PDF page appearance against the source and video playback/audio/duration independently; exact byte budget and unchanged source for each; test permission, disk and cancellation. The PDF preview and synthetic geometry test do not establish visual fidelity or accessibility.
 
 First launch gate: 100 organic paid purchases in 30 days is a provisional target, not an estimate. Test qualified demo traffic and paid intent before shipping; record refunds, conversion and support. No payment collection until approved.
+
+Implementation update (mac-improve 20261216-0140): added a ShareReady menu for switching Image/PDF/Video, localized the host chrome, recovery notice and readback summaries in nine languages, and added accessible labels for image/video previews and the read-only PDF page preview. Byte-limit, PDF consent/review gate, video preview and temporary-file lifecycle rules are unchanged; signed runtime, real-media fidelity and local-language review remain unverified.

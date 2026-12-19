@@ -1,0 +1,162 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { findApp } from '../../data/catalog';
+import { GUIDES } from '../../data/guides';
+import { BASE_PATH, HOME_URL } from '../../data/site';
+import { longDate } from '../../lib/format';
+import { ORG_ID, PUBLISHER_ID, appId, breadcrumbNode, graph, softwareNode, webPageNode } from '../../lib/schema';
+
+export const prerender = true;
+
+const guide = GUIDES.find((entry) => entry.slug === 'compare-pdf-and-word-documents-on-mac');
+const app = findApp('redline');
+if (!guide || !app || !app.release) {
+  throw new Error('The Redline guide needs the Redline facts file and its App Store release record.');
+}
+
+const crumbs = [
+  { name: 'Mac apps', url: HOME_URL },
+  { name: app.name, url: app.url },
+  { name: 'Compare a PDF with a Word document', url: guide.url },
+];
+
+const steps = [
+  {
+    name: 'Open both drafts',
+    text: 'Drag the older draft onto the Original slip and the newer one onto the Revised slip. To fill both at once, drop the two files together or choose Choose Both Versions… (⌥⌘O); Redline puts the older file in Original.',
+  },
+  {
+    name: 'Compare',
+    text: 'Click Compare or press ⌘R. Redline reads the text of each file, rebuilds paragraphs, and lists every insertion, deletion, replacement and moved paragraph with a number.',
+  },
+  {
+    name: 'Walk through the changes',
+    text: 'Press ⌘] for the next change and ⌘[ for the previous one. Each margin note gives the paragraph in both drafts and, for a PDF, the page.',
+  },
+  {
+    name: 'Narrow the list',
+    text: 'Show one kind of change at a time with ⌘1 to ⌘5, or press ⌘F to find the changes that contain a word such as "indemnity". Change numbers stay the same while you filter.',
+  },
+  {
+    name: 'Share the result',
+    text: 'Choose Export Redline PDF (⌘E) for a cover page with both file names, their SHA-256 fingerprints and the change counts, then the marked-up text and a numbered change list. To paste into an email, use Copy Change List (⇧⌘C) or Copy Selected Change (⌥⌘C).',
+  },
+] as const;
+
+const title = `${guide.title} | ${app.name}`;
+const jsonLd = graph([
+  webPageNode(guide.url, guide.title, guide.description, `${guide.url}#article`),
+  {
+    '@type': 'TechArticle',
+    '@id': `${guide.url}#article`,
+    headline: guide.title,
+    description: guide.description,
+    url: guide.url,
+    datePublished: guide.published,
+    dateModified: guide.updated,
+    inLanguage: 'en',
+    author: { '@id': ORG_ID },
+    publisher: { '@id': PUBLISHER_ID },
+    about: { '@id': appId(app) },
+    proficiencyLevel: 'Beginner',
+    image: new URL(`${BASE_PATH}og/redline.png`, HOME_URL).toString(),
+  },
+  softwareNode(app),
+  breadcrumbNode(crumbs),
+]);
+---
+
+<SiteLayout
+  title={title}
+  description={guide.description}
+  path={guide.path}
+  jsonLd={jsonLd}
+  crumbs={crumbs}
+  ogImage={`${BASE_PATH}og/redline.png`}
+  ogAlt={guide.title}
+  ogType="article"
+>
+  <main id="main" class="guide">
+    <article aria-labelledby="guide-title">
+      <header class="guide-head">
+        <p class="kicker">Guide · {app.name}</p>
+        <h1 id="guide-title">{guide.title}</h1>
+        <p class="lede">
+          The other side sends their mark-up as a PDF; your last version is a Word file. Here is how to see every wording change between the two without retyping, printing or uploading a confidential draft.
+        </p>
+        <p class="byline">
+          By RunLumi · Updated <time datetime={guide.updated}>{longDate(guide.updated)}</time> · Written for {app.name} {app.release.version}
+        </p>
+      </header>
+
+      <section aria-labelledby="short-title">
+        <h2 id="short-title">The short answer</h2>
+        <p>
+          Word's built-in Compare works on two Word documents, so a PDF draft has to be converted first, and the conversion can add differences of its own. A comparison tool that reads PDF text directly avoids that step. <a href={app.path}>{app.name}</a> compares PDF with PDF, PDF with Word, or Word with Word on your Mac and exports a numbered redline PDF. It costs {app.release.price} once on the Mac App Store.
+        </p>
+      </section>
+
+      <section aria-labelledby="before-title">
+        <h2 id="before-title">Before you start</h2>
+        <ul class="plain-list">
+          <li>The PDF needs a text layer. If you cannot select words in Preview, it is a scan and needs OCR first; Redline does not do OCR.</li>
+          <li>Remove the password from a protected PDF first. Redline refuses locked files.</li>
+          <li>Redline reads .pdf, .docx, .doc, .rtf, .txt and .md files of up to 2,000 pages, 2 million characters or 200 MB.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="steps-title">
+        <h2 id="steps-title">Compare the two drafts in five steps</h2>
+        <ol class="steps steps-named">
+          {steps.map((step) => (
+            <li>
+              <h3>{step.name}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {app.screenshot && (
+        <figure class="shot">
+          <img
+            src={app.screenshot.src}
+            srcset={app.screenshot.srcset}
+            sizes="(min-width: 1100px) 1024px, 100vw"
+            width={app.screenshot.width}
+            height={app.screenshot.height}
+            alt={app.screenshot.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      )}
+
+      <section aria-labelledby="noise-title">
+        <h2 id="noise-title">Why reflowed PDF text does not flood the list</h2>
+        <p>
+          A PDF stores lines, not paragraphs, so a naive comparison marks every line break as a change. Redline compares words and punctuation inside paragraphs and ignores line breaks and spacing. It also folds ligatures, soft hyphens and zero-width characters, and by default treats curly and straight quotes as equal. A paragraph that only moved shows as one move, not as a deletion and an insertion.
+        </p>
+      </section>
+
+      <section aria-labelledby="check-title">
+        <h2 id="check-title">What to check by hand</h2>
+        <ul class="limit-list">
+          {app.limits.map((item) => <li>{item}</li>)}
+        </ul>
+        <p>
+          Redline is built to over-report rather than miss a change: when a large region has nothing in common, it is shown as fully replaced. If it reports no differences, the words and punctuation matched once line breaks, spacing and the character variants above were set aside.
+        </p>
+      </section>
+
+      <section class="guide-close" aria-labelledby="get-title">
+        <h2 id="get-title">Get {app.name}</h2>
+        <p>{app.release.price}, one-time purchase. Requires macOS {app.release.minimumMacOS} or later. No account and no network access.</p>
+        <p class="actions">
+          <a class="button" href={app.release.appStoreUrl} rel="noopener">Buy on the Mac App Store, {app.release.price}</a>
+          <a class="button button-quiet" href={app.path}>See {app.name} features</a>
+        </p>
+      </section>
+    </article>
+  </main>
+</SiteLayout>

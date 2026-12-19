@@ -67,7 +67,7 @@ struct DrawerRow: View {
                 .foregroundStyle(CaseStyle.ink)
             VStack(alignment: .leading, spacing: 1) {
                 Text(project.name).lineLimit(1)
-                Text(project.clientName.flatMap { $0.isEmpty ? nil : $0 } ?? "In-house")
+                Text(project.clientName.flatMap { $0.isEmpty ? nil : $0 } ?? String(localized: "In-house"))
                     .font(.caption).foregroundStyle(.foundrySecondary).lineLimit(1)
             }
             Spacer()
@@ -80,7 +80,7 @@ struct DrawerRow: View {
                 }))
                 .toggleStyle(.switch).controlSize(.mini).labelsHidden()
                 .disabled(busy || project.faceIDs.isEmpty)
-                .accessibilityLabel("Activate \(project.name) for this login session")
+                .accessibilityLabel(String(format: String(localized: "Activate %@ for this login session"), project.name))
         }
         .padding(.vertical, 2)
         .background(RoundedRectangle(cornerRadius: 5).stroke(CaseStyle.ink, lineWidth: targeted ? 2 : 0))
@@ -90,7 +90,7 @@ struct DrawerRow: View {
             return !ids.isEmpty
         } isTargeted: { targeted = $0 }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Project \(project.name), \(counted(project.faceIDs.count, "font"))")
+        .accessibilityLabel(String(format: String(localized: "Project %@, %@"), project.name, counted(project.faceIDs.count, "font")))
         .contextMenu {
             Button("Delete Project", role: .destructive) { model.deleteProject(project.id) }
         }

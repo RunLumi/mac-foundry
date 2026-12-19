@@ -1,0 +1,120 @@
+{
+  "slug": "phototidy",
+  "name": "PhotoTidy",
+  "storeName": "PhotoTidy for Mac",
+  "subtitle": "Find exact and similar photos",
+  "track": "parked-lifetime",
+  "primaryQuery": "find exact duplicate photos mac",
+  "tagline": "Find byte-identical photos in a folder and review similar pairs",
+  "job": "Choose a folder of images and get groups of byte-identical copies plus a separate list of visually similar pairs to review.",
+  "summary": "PhotoTidy scans a folder you choose and groups images whose bytes are identical (matched by size and SHA-256). Separately, it lists visually similar candidate pairs using an image fingerprint, shown side by side with thumbnails and pixel sizes. It never deletes automatically: from an exact-duplicate group you can move one chosen file to the Trash after confirming.",
+  "audience": [
+    "Intended for Mac users with folders of photos that may contain repeated copies"
+  ],
+  "inputs": [
+    "A folder of image files (one folder at a time, chosen with ⌘O or dropped onto the window)"
+  ],
+  "outputs": [
+    "Groups of byte-identical image files with paths and estimated redundant size",
+    "Ranked visually similar candidate pairs with thumbnails, closeness label and fingerprint distance"
+  ],
+  "steps": [
+    "Choose a folder (⌘O) or drop one folder onto the window",
+    "Review Exact Duplicates (⌘1): each group lists identical files with their created date and an 'Oldest copy' label where one copy is clearly oldest",
+    "Review Similar Photos (⌘2): step through pairs with ⌘[ and ⌘] and compare thumbnails and pixel sizes",
+    "Optionally choose one exact duplicate and confirm moving it to the Trash; PhotoTidy rechecks its size and hash first",
+    "Rescan (⌘R) to refresh the results"
+  ],
+  "features": [
+    "Exact duplicates grouped by size and SHA-256 content hash",
+    "Similar-photo candidates using a 9×8 grayscale difference hash, with Strict, Normal and Broad sensitivity",
+    "Closeness labels (Very close, Close, Loose) with the fingerprint distance number",
+    "Side-by-side compare with pixel sizes, Previous/Next Pair (⌘[ / ⌘]) and Reveal Both in Finder (⇧⌘R)",
+    "Created date for each exact copy and an 'Oldest copy' label (a date fact, not a recommendation)",
+    "Move one chosen exact duplicate to the Trash after confirmation and a fresh size and hash check; the rest of the review stays in place",
+    "Review menu: Exact Duplicates ⌘1, Similar Photos ⌘2, Rescan ⌘R",
+    "Drop one folder on the window to scan it; files, multiple items and packages such as the Photos library are refused in words"
+  ],
+  "privacy": {
+    "processing": "Hashing, fingerprinting and thumbnails are computed on your Mac. Thumbnails, paths and file names stay in memory for the session.",
+    "network": "No network access: the app's sandbox does not include the outgoing-network entitlement and the source contains no network calls. No telemetry or analytics.",
+    "account": "No account needed.",
+    "permissions": [
+      "App Sandbox",
+      "Files and folders you choose (read/write)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Simplified Chinese",
+      "Traditional Chinese",
+      "Dutch",
+      "Polish",
+      "Turkish",
+      "Swedish",
+      "Indonesian",
+      "Vietnamese"
+    ]
+  },
+  "limits": [
+    "Works on folders, not the Photos library, and never changes the Photos library",
+    "Similarity is a heuristic, not proof of duplication: it can miss resized or rotated variants and can pair different images; its real-world accuracy has not been measured",
+    "Cleanup is only available for exact duplicates, one file at a time, and moves the file to the Trash; nothing is deleted automatically",
+    "Compares up to 1,000 images and shows up to 500 similar pairs; hidden files, package contents and symbolic links are skipped",
+    "Interface strings for 15 languages besides English are machine-drafted and not native-reviewed. Dates, pair stepping and six of the languages were added in source on 2026-12-18 and were not yet in a store build"
+  ],
+  "alternatives": [
+    {
+      "name": "PhotoSweeper",
+      "what": "Duplicate photo cleaner listed in the project's paid-chart research",
+      "gap": null,
+      "source": "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+      "checked": "2026-12-06"
+    }
+  ],
+  "difference": "PhotoTidy keeps byte-identical duplicates and similar-looking candidates in separate views and never selects or deletes a file for you.",
+  "faqs": [
+    {
+      "q": "How do I find exact duplicate photos in a folder on my Mac?",
+      "a": "Choose the folder in PhotoTidy. The Exact Duplicates view groups image files whose bytes are identical, matched by size and SHA-256 hash."
+    },
+    {
+      "q": "Does PhotoTidy delete photos automatically?",
+      "a": "No. It never selects or deletes files. From an exact-duplicate group you can choose one file and confirm moving it to the Trash."
+    },
+    {
+      "q": "Does it work with my Photos library?",
+      "a": "No. It scans ordinary folders and does not read or change the Photos library."
+    },
+    {
+      "q": "How reliable is the similar-photos view?",
+      "a": "It is a heuristic based on an image fingerprint. It can miss resized or rotated versions and can pair different images, so treat it as candidates to review."
+    },
+    {
+      "q": "Are my photos uploaded anywhere?",
+      "a": "No. PhotoTidy has no network access; all analysis happens on your Mac."
+    }
+  ],
+  "sources": [
+    "Apps/PhotoTidy/PRODUCT.md",
+    "Apps/PhotoTidy/DESIGN.md",
+    "Apps/PhotoTidy/STORE-LISTING.md",
+    "Apps/PhotoTidy/App.entitlements",
+    "Apps/PhotoTidy/project.yml",
+    "Apps/PhotoTidy/Sources/App.swift",
+    "Apps/PhotoTidy/Resources/Localizable.xcstrings",
+    "Sources/FoundryCore/UtilityFiles.swift",
+    "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

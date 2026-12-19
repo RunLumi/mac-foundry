@@ -67,6 +67,25 @@ final class ViewTests: XCTestCase {
 
         func has(_ part: String) -> Bool { texts.contains { $0.contains(part) } }
 
+        /// Presses the first accessibility element whose label or title is exactly `name`, as VoiceOver would.
+        @discardableResult func press(_ name: String) -> Bool {
+            func find(_ element: Any?, depth: Int) -> NSObject? {
+                guard depth < 40, let object = element as? NSObject else { return nil }
+                for key in ["accessibilityLabel", "accessibilityTitle"] where object.responds(to: NSSelectorFromString(key)) {
+                    if object.value(forKey: key) as? String == name { return object }
+                }
+                guard object.responds(to: NSSelectorFromString("accessibilityChildren")),
+                      let children = object.value(forKey: "accessibilityChildren") as? [Any] else { return nil }
+                for child in children { if let hit = find(child, depth: depth + 1) { return hit } }
+                return nil
+            }
+            guard let element = find(view, depth: 0) as? NSAccessibilityElementProtocol else { return false }
+            let pressed = (element as? NSAccessibilityButton)?.accessibilityPerformPress()
+                ?? ((element as AnyObject).accessibilityPerformPress?() ?? false)
+            pump()
+            return pressed
+        }
+
         func close() { window.contentView = nil; window.close() }
     }
 
@@ -149,6 +168,53 @@ final class ViewTests: XCTestCase {
         scanned.focusedPage = 7
         canvas.pump(0.6)
         XCTAssertTrue(canvas.has("Beta.pdf"), "found: \(canvas.texts)")
+    }
+
+    func testEvidenceCanvasFindBarStatesMatchesInWordsAndShowsBates() async throws {
+        let scanned = try await scannedModel()
+        scanned.selection = scanned.exhibits[0].id
+        let find = CanvasFindController()
+        let canvas = Host(EvidenceCanvas(model: scanned, find: find))
+        defer { canvas.close() }
+        canvas.pump(0.6)
+        XCTAssertTrue(canvas.has("EX-000001"), "footer shows the page's Bates number: \(canvas.texts)")
+        find.open()
+        canvas.pump()
+        XCTAssertTrue(canvas.has("Find in exhibit"), "found: \(canvas.texts)")
+        find.draft = "Ref"
+        find.submit(document: find.document(for: scanned.exhibits[0].url))
+        canvas.pump(0.6)
+        XCTAssertTrue(canvas.has("1 of 1 · page 2"), "found: \(canvas.texts)")
+        XCTAssertEqual(scanned.focusedPage, 1, "the canvas moves to the page of the current match")
+        XCTAssertTrue(canvas.has("EX-000002"), "found: \(canvas.texts)")
+        XCTAssertTrue(canvas.press("Next Match"), "found: \(canvas.texts)")
+        XCTAssertTrue(canvas.press("Previous Match"))
+        XCTAssertTrue(canvas.has("1 of 1 · page 2"), "one match wraps onto itself: \(canvas.texts)")
+        find.draft = "zzz-not-there"
+        find.submit(document: find.document(for: scanned.exhibits[0].url))
+        canvas.pump()
+        XCTAssertTrue(canvas.has("No matches"), "found: \(canvas.texts)")
+        XCTAssertTrue(canvas.press("Done"), "found: \(canvas.texts)")
+        XCTAssertFalse(canvas.has("Find in exhibit"), "Done closes the bar: \(canvas.texts)")
+    }
+
+    func testGoToBatesSheetShowsThePlannedSpan() async throws {
+        let scanned = try await scannedModel()
+        let sheet = Host(GoToBatesSheet(model: scanned), size: CGSize(width: 360, height: 200))
+        defer { sheet.close() }
+        XCTAssertTrue(sheet.has("Go to Bates Number"), "found: \(sheet.texts)")
+        XCTAssertTrue(sheet.has("EX-000001 – EX-000003"), "found: \(sheet.texts)")
+
+        let wrong = Host(GoToBatesSheet(model: scanned, typed: "abc"), size: CGSize(width: 360, height: 220))
+        defer { wrong.close() }
+        XCTAssertTrue(wrong.press("Go"), "found: \(wrong.texts)")
+        XCTAssertTrue(wrong.has("Enter a Bates number such as EX-000001."), "found: \(wrong.texts)")
+
+        let right = Host(GoToBatesSheet(model: scanned, typed: "ex-000003"), size: CGSize(width: 360, height: 220))
+        defer { right.close() }
+        XCTAssertTrue(right.press("Go"), "found: \(right.texts)")
+        XCTAssertEqual(scanned.selection, scanned.exhibits[1].id, "EX-000003 is Beta's first page")
+        XCTAssertTrue(right.press("Cancel"))
     }
 
     func testCaseDeskAndMaskWorkspaceRender() async throws {

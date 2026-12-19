@@ -19,6 +19,21 @@ enum LedgerAccessibility {
         return String(localized: "\(name), \(hours) hours unbilled, about \(amount), \(BillableCount.entries(billedEntries)) already billed")
     }
 
+    /// "Subtotal $1,000.00, discount $100.00, VAT 20% $180.00, total due $1,080.00". Discount and tax appear
+    /// only when given; each case is a whole sentence so translators keep the word order.
+    static func totalsSummary(subtotal: String, discount: String?, taxTitle: String?, tax: String?, total: String) -> String {
+        switch (discount, taxTitle, tax) {
+        case let (discount?, taxTitle?, tax?):
+            return String(localized: "Subtotal \(subtotal), discount \(discount), \(taxTitle) \(tax), total due \(total)")
+        case let (discount?, _, _):
+            return String(localized: "Subtotal \(subtotal), discount \(discount), total due \(total)")
+        case let (_, taxTitle?, tax?):
+            return String(localized: "Subtotal \(subtotal), \(taxTitle) \(tax), total due \(total)")
+        default:
+            return String(localized: "Subtotal \(subtotal), total due \(total)")
+        }
+    }
+
     static func announcement(for message: String) -> String {
         message.trimmingCharacters(in: .whitespacesAndNewlines)
     }

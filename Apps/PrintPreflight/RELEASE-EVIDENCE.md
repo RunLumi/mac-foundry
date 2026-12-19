@@ -113,3 +113,17 @@ Mac Foundry CI run [47682942404](https://github.com/RunLumi/mac-foundry/actions/
 `python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. The PrintPreflight overlay log and result bundle are under `/private/tmp/mac-foundry-native-ui-local-20261208-0429/PrintPreflight/` (`xcodebuild.log`, `Tests.xcresult`). Xcode used ad-hoc test signing (`CODE_SIGN_IDENTITY=-`); no production identity was used.
 
 This action compiles the app and XCTest overlay only. **No test case ran.** It does not validate the running UI, accessibility, permissions, recovery or any G01-G15 gate.
+
+### mac-improve 20261215-0439 — source on branch `feat/mac-improve-PrintPreflight-20261215-0439` (base `324d87a`)
+- Scope: Proof menu, Finder drop, trim presets and profile check, findings grouped by file, report count line, nine-language catalog (53 keys). Shared modules unchanged.
+- `xcodebuild test … -skip-testing:PrintPreflightUITests CODE_SIGNING_ALLOWED=NO`: **34 tests, 0 failures** (baseline 1). Repo-root `swift test`: exit 0. Release build (`CODE_SIGNING_ALLOWED=NO`): BUILD SUCCEEDED, no PrintPreflight warnings, nine `.lproj`.
+- Catalog: 53 extracted keys = 53 catalog keys; translations not native-reviewed.
+- UI tests: not run effectively. The screen was locked; all 4 UI tests failed with "Failed to activate application (Running Background)". No audit or screenshots.
+- Not a release candidate: no build number, archive, signature or upload for this source. Physical-device QA and independent review: not run (founder waiver 2026-12-12). Printer-domain review: not run. G01–G15 unchanged (unknown).
+
+### mac-improve 20261218-2238 — source on branch `feat/mac-improve-PrintPreflight-20261218-2238` (base `fc105b0`)
+- Scope: page-box inspector with per-edge bleed (app-side `PageGeometry`), warning stepping and copy, review PDF criteria/date/file name, 15-language catalog (75 keys). Shared modules unchanged.
+- `xcodebuild test … -skip-testing:PrintPreflightUITests -enableCodeCoverage YES CODE_SIGNING_ALLOWED=NO`: **96 tests, 0 failures** (base 34); app coverage 75.59% (base 68.15%). Repo-root `swift test`: exit 0. Release build (`CODE_SIGNING_ALLOWED=NO`): BUILD SUCCEEDED, 15 `.lproj`.
+- Catalog: 75 extracted keys = 75 catalog keys; translations not native-reviewed.
+- UI tests, audit and screenshots: not run (Mac in use; idle guard BUSY).
+- Not a release candidate: no build number, archive, signature or upload for this source. Physical-device QA and independent review: not run (founder waiver 2026-12-12). Printer-domain review: not run. G01–G15 unchanged (unknown).

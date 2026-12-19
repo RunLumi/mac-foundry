@@ -89,13 +89,20 @@ enum GalleyText {
 
     /// VoiceOver cannot hear strikethrough, so the marks are spoken as words.
     static func spoken(_ paragraph: RedlineParagraph) -> String {
-        paragraph.segments.map { segment in
-            switch segment.kind {
-            case .unchanged, .moved, .note: segment.text
-            case .deleted: " deleted: \(segment.text). "
-            case .inserted: " inserted: \(segment.text). "
-            case .marker: " change \(segment.changeID.map(String.init) ?? ""): "
-            }
-        }.joined()
+        paragraph.segments.map(spokenSegment).joined()
+    }
+
+    private static func spokenSegment(_ segment: RedlineSegment) -> String {
+        switch segment.kind {
+        case .unchanged, .moved, .note:
+            return segment.text
+        case .deleted:
+            return " " + String(localized: "deleted: \(segment.text).") + " "
+        case .inserted:
+            return " " + String(localized: "inserted: \(segment.text).") + " "
+        case .marker:
+            let number = segment.changeID.map(String.init) ?? ""
+            return " " + String(localized: "change \(number):") + " "
+        }
     }
 }

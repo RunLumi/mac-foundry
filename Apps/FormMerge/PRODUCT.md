@@ -31,6 +31,17 @@ Professional Core **$29.99 one-time** (test $39.99), per strategy §7. There is 
 - File names come from a pattern (`{Column}`, `{row}`) and are sanitised and made unique. An existing file is never overwritten: a clash gets ` (2)`. Files go into a folder the user picks.
 - Each output is reopened and checked before it is published.
 - Async run with progress, cancellation between rows, a per-row result, Reveal in Finder, and a CSV log export.
+- Added 2026-12-14 (mac-improve run, next version):
+  - drop a PDF and/or CSV on the window;
+  - keyboard commands for the trays and for jumping between rows with problems;
+  - a stale-input guard (merge refuses if an input changed or disappeared after it was read) and Reload Inputs;
+  - a readable, VoiceOver-labelled row slug in Dark Mode;
+  - the interface in nine more languages (machine-drafted).
+- Added 2026-12-17 (mac-improve run, next version):
+  - Copy Row Values (⇧⌘C) for the row on the proof, with its problems;
+  - find and filter in the Rows tray, which also follows the proof;
+  - Insert Column for the file name pattern;
+  - six more interface languages (zh-Hant, nl, pl, tr, sv, id; machine-drafted).
 
 ## Excluded scope
 - XFA / dynamic forms.

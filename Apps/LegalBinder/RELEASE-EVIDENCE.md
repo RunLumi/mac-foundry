@@ -56,6 +56,22 @@ Synthetic raster-mask text check, source commit `2b6d411ce0481113b59c5da2529bdf9
 - Runtime check: the Debug app was launched with `FOUNDRY_DEMO_INPUT` (the 12 synthetic exhibits) and `FOUNDRY_SNAPSHOT_DIR` (`DebugSnapshot` in FoundryUI, Debug builds only), then snapshotted at 1200 × 780 in light appearance. Observed: the scan ran and gave 25 pages; the ledger listed exactly one item ("No text layer · 04 Site photo (scanned) · page 1"); Build stayed disabled. Two layout defects were found and fixed: panels not filling the window height, and wrapped notices truncated.
 - Limits of that check: the snapshot draws the view hierarchy, not the screen. It does not render the sidebar's material or PDFView page content, so the navigator rows and page canvas are **not visually verified**. A hand walkthrough (reorder, review, build, export, open the result) is still **not done**. Keyboard-only use, VoiceOver and dark appearance are **not tested**.
 
+### mac-improve 20261214-1639 — keyboard review, undo, VoiceOver, read-back, nine languages (unsigned, not uploaded)
+- Source: branch `feat/mac-improve-LegalBinder-20261214-1639` from `origin/main` `9e95394`. Mac mini, macOS 27.2.1, Xcode 27.2. Run log: `docs/mac-improve-runs/20261214-1639-LegalBinder.md`.
+- Unit tests (`xcodebuild test … -skip-testing:LegalBinderUITests CODE_SIGNING_ALLOWED=NO`, DerivedData on the internal disk): 117 executed, 0 failures (72 before).
+- UI tests (`idle-guard.sh 300` passed, then `-only-testing:LegalBinderUITests`): 3 executed, 0 failures. These were the XCUITest accessibility audits for light with demo data, dark, and the empty state.
+- Release build (`CODE_SIGNING_ALLOWED=NO`): BUILD SUCCEEDED, with 10 `.lproj` folders. Repo-root `swift test`: exit 0.
+- Not run: manual VoiceOver and Full Keyboard Access, a keyboard-only walkthrough, a signed sandboxed run of Save, read-back and Show in Finder, and native translation review. Physical-device QA on other Macs and independent review: not run (founder waiver 2026-12-12). No build was uploaded: 1.0 (3) is in review, and submission of this high-consequence app needs founder approval.
+- Gates: G01, G02, G05, G06 and G13 gained unit or automated-audit evidence only. Every gate keeps its status above; none is marked passed.
+
+### mac-improve 20261218-0438 — find in exhibit, Go to Bates, open-flag counts, review log CSV, six more languages (unsigned, not uploaded)
+- Source: branch `feat/mac-improve-LegalBinder-20261218-0438` with `origin/main` `a41b1c2` merged in. Mac mini, macOS 27.2, Xcode 27.2. Run log: `docs/mac-improve-runs/20261218-0438-LegalBinder.md`.
+- Unit tests with coverage (`xcodebuild test … -skip-testing:LegalBinderUITests -enableCodeCoverage YES CODE_SIGNING_ALLOWED=NO`, DerivedData on the internal disk): 183 executed, 0 failures (117 on `origin/main`). App sources 93.28% (1875/2010); main 92.36%.
+- Release build (`CODE_SIGNING_ALLOWED=NO`): BUILD SUCCEEDED, 0 LegalBinder warnings, 16 `.lproj` folders. Repo-root `swift test`: exit 0 (111 XCTest, 220 Swift Testing, 0 failures).
+- UI tests (`idle-guard.sh 300` passed, screen unlocked): 3 accessibility audits, 0 failures. The light demo capture showed the empty window under a macOS "access files on a removable volume" prompt (not clicked), so the demo-state audit is unverified.
+- Not run: manual VoiceOver and Full Keyboard Access, a keyboard-only walkthrough, the minimum-window and German/Polish layout of the find bar, the signed sandboxed save of the review log, and native translation review. Physical-device QA on other Macs and independent review: not run (founder waiver 2026-12-12). No build was uploaded: 1.0 (3) is in review, and submission needs founder approval.
+- Gates: G02, G05, G06 and G13 gained unit or automated-audit evidence only. None is marked passed.
+
 ## User validation
 Sample, target segment, unassisted completion, baseline comparator, repeated jobs, paid conversion, retention, refunds/support (record actual observations only):
 

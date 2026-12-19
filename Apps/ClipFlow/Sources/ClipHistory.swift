@@ -125,6 +125,15 @@ import FoundryUI
         copyBack(selectedID)
     }
 
+    /// Selects and copies the clip at `index` in the visible list (search and Pinned only applied). Out of range does nothing.
+    func copyVisible(at index: Int) {
+        let visible = visibleClips
+        guard visible.indices.contains(index) else { return }
+        let clip = visible[index]
+        selectedID = clip.id
+        copyBack(clip.id)
+    }
+
     func togglePinSelection() {
         guard let selectedID else { return }
         togglePinned(selectedID)
@@ -137,6 +146,12 @@ import FoundryUI
 
     func requestSearchFocus() {
         searchFocusToken += 1
+    }
+
+    /// Clears the search text and the Pinned only filter so every clip is visible again.
+    func clearFilters() {
+        query = ""
+        pinnedOnly = false
     }
 
     /// Clears the selection when the current filter hides the selected clip.
@@ -188,14 +203,37 @@ import FoundryUI
         status = String(localized: "Restored the removed item.")
     }
 
-    func copyBack(_ id: UUID) {
+    /// True when the selected clip has leading or trailing whitespace that Copy Trimmed would remove.
+    var canCopyTrimmedSelection: Bool {
+        selectedClip.flatMap { ClipTrim.trimmed($0.text) } != nil
+    }
+
+    func copyTrimmedSelection() {
+        guard let selectedID else { return }
+        copyBack(selectedID, trimmed: true)
+    }
+
+    /// Writes the clip's text, or its trimmed text, to the pasteboard. The stored clip is never modified.
+    /// A trimmed copy with nothing to trim writes nothing.
+    func copyBack(_ id: UUID, trimmed: Bool = false) {
         guard let clip = clips.first(where: { $0.id == id }) else { return }
-        guard pasteboard.copy(clip.text) else {
+        let text: String
+        if trimmed {
+            guard let result = ClipTrim.trimmed(clip.text) else { return }
+            text = result
+        } else {
+            text = clip.text
+        }
+        guard pasteboard.copy(text) else {
             status = String(localized: "Could not copy this item back to the clipboard.")
+            announce(status)
             return
         }
         lastChange = pasteboard.changeCount
-        status = String(localized: "Copied selected text back to the clipboard.")
+        status = trimmed
+            ? ClipCount.copiedTrimmed(characters: text.count)
+            : ClipCount.copiedBack(characters: text.count)
+        announce(status)
     }
 
     /// One polling step is exposed so lifecycle and capture rules can be tested with a synthetic pasteboard.

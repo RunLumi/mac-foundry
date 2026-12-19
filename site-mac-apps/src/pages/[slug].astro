@@ -1,0 +1,191 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import FactSheet from '../components/FactSheet.astro';
+import FaqList from '../components/FaqList.astro';
+import AppRow from '../components/AppRow.astro';
+import { CATALOG, relatedApps } from '../data/catalog';
+import type { CatalogApp } from '../data/types';
+import { BASE_PATH, HOME_URL } from '../data/site';
+import { GUIDES } from '../data/guides';
+import { appDescription, appTitle, longDate, statusLabel } from '../lib/format';
+import { appId, breadcrumbNode, faqNode, graph, softwareNode, webPageNode } from '../lib/schema';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return CATALOG.map((app) => ({ params: { slug: app.slug }, props: { app } }));
+}
+
+interface Props {
+  app: CatalogApp;
+}
+
+const { app } = Astro.props;
+const title = appTitle(app);
+const description = appDescription(app);
+const crumbs = [
+  { name: 'Mac apps', url: HOME_URL },
+  { name: app.name, url: app.url },
+];
+const jsonLd = graph([
+  webPageNode(app.url, title, description, appId(app)),
+  softwareNode(app),
+  breadcrumbNode(crumbs),
+  faqNode(app.url, app.faqs),
+]);
+const related = relatedApps(app);
+const guides = GUIDES.filter((guide) => guide.app === app.slug);
+const datedAlternatives = app.alternatives.filter((alt) => alt.checked);
+const lastChecked = datedAlternatives.map((alt) => alt.checked as string).sort().at(-1);
+---
+
+<SiteLayout
+  title={title}
+  description={description}
+  path={app.path}
+  jsonLd={jsonLd}
+  crumbs={crumbs}
+  ogImage={`${BASE_PATH}og/${app.slug}.png`}
+  ogAlt={`${app.name}: ${app.tagline}`}
+  ogType={app.release ? 'product' : 'website'}
+>
+  <main id="main" class="app-page">
+    <section class="app-hero" aria-labelledby="app-title">
+      <div class="app-hero-text">
+      <img class="app-hero-icon" src={app.icon} width="96" height="96" alt={`${app.name} app icon`} fetchpriority="high" />
+      <p class:list={['kicker', { 'kicker-live': app.release }]}>{statusLabel(app)}</p>
+      <h1 id="app-title">
+        <span class="h1-name">{app.name}</span>
+        <span class="h1-job">{app.tagline}</span>
+      </h1>
+      <p class="lede">{app.summary}</p>
+      {app.release ? (
+        <p class="actions">
+          <a class="button" href={app.release.appStoreUrl} rel="noopener">
+            Buy on the Mac App Store, {app.release.price}
+          </a>
+          {guides.map((guide) => (
+            <a class="button button-quiet" href={guide.path}>Read the guide</a>
+          ))}
+        </p>
+      ) : (
+        <p class="status-line">
+          <strong>{app.name} is in development.</strong> It is not available to buy or download yet, and no price or release date has been announced.
+        </p>
+      )}
+      </div>
+      <FactSheet app={app} />
+    </section>
+
+    {app.screenshot && (
+      <figure class="shot">
+        <img
+          src={app.screenshot.src}
+          srcset={app.screenshot.srcset}
+          sizes="(min-width: 1100px) 1024px, 100vw"
+          width={app.screenshot.width}
+          height={app.screenshot.height}
+          alt={app.screenshot.alt}
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    )}
+
+    <section aria-labelledby="who-title">
+      <h2 id="who-title">Who {app.name} is for</h2>
+      <ul class="plain-list">
+        {app.audience.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="steps-title">
+      <h2 id="steps-title">How {app.name} works</h2>
+      <ol class="steps">
+        {app.steps.map((step) => <li>{step}</li>)}
+      </ol>
+      <div class="io">
+        <div>
+          <h3>You bring</h3>
+          <ul class="plain-list">{app.inputs.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div>
+          <h3>You get</h3>
+          <ul class="plain-list">{app.outputs.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="features-title">
+      <h2 id="features-title">Features in the {app.release ? `current version (${app.release.version})` : 'current build'}</h2>
+      <ul class="feature-list">
+        {app.features.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacy and offline use</h2>
+      <dl class="privacy">
+        <dt>Where the work happens</dt>
+        <dd>{app.privacy.processing}</dd>
+        <dt>Network</dt>
+        <dd>{app.privacy.network}</dd>
+        <dt>Account</dt>
+        <dd>{app.privacy.account}</dd>
+        <dt>Permissions it asks for</dt>
+        <dd>
+          <ul class="plain-list">{app.privacy.permissions.map((item) => <li>{item}</li>)}</ul>
+        </dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="limits-title">
+      <h2 id="limits-title">Limits of {app.name}</h2>
+      <p class="section-intro">Read these before you rely on it. They come from the product's own test notes.</p>
+      <ul class="limit-list">
+        {app.limits.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    {app.alternatives.length > 0 && (
+      <section aria-labelledby="compare-title">
+        <h2 id="compare-title">{app.name} compared with other tools</h2>
+        {app.difference && <p class="section-intro">{app.difference}</p>}
+        <div class="table-wrap">
+          <table class="compare" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Tool</th>
+                <th scope="col" role="columnheader">What it does</th>
+                <th scope="col" role="columnheader">Where it falls short for this job</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              {app.alternatives.map((alt) => (
+                <tr role="row">
+                  <th scope="row" role="rowheader">{alt.name}</th>
+                  <td role="cell" data-label="What it does">{alt.what}</td>
+                  <td role="cell" data-label="Where it falls short">{alt.gap ?? 'Not recorded in our research.'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">
+          Based on our product research{lastChecked && <>, last checked {longDate(lastChecked)}</>}. Other products change; check their current pages before you decide.
+        </p>
+      </section>
+    )}
+
+    <FaqList faqs={app.faqs} title={`Questions about ${app.name}`} />
+
+    {related.length > 0 && (
+      <section aria-labelledby="related-title">
+        <h2 id="related-title">Related Mac apps</h2>
+        <ul class="ledger">
+          {related.map((other) => <AppRow app={other} />)}
+        </ul>
+      </section>
+    )}
+  </main>
+</SiteLayout>

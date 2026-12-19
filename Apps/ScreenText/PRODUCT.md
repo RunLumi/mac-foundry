@@ -14,3 +14,5 @@ User-selected still images or a pasted screenshot; no screen recording, global h
 Recognize a synthetic screenshot with known text, compare character errors, test orientation, malformed and oversized images and cancellation. Verify only explicit copy/export leaves the window.
 
 First launch gate: 100 organic paid purchases in 30 days is a provisional target, not an estimate. Test qualified demo traffic and paid intent before shipping; record refunds, conversion and support. No payment collection until approved.
+
+Implementation update (mac-improve 20261216-0135): added the ScreenText menu/keyboard path, one-image drag-and-drop with explicit refusals, localized host chrome in nine languages, accessible status/preview/editor labels and a character/word/line counter. OCR accuracy, privacy and memory limits are unchanged; real-screenshot accuracy, signed runtime behavior and local-language review remain unverified.

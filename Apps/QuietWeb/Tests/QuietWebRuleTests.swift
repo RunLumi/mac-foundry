@@ -65,7 +65,7 @@ final class QuietWebRuleTests: XCTestCase {
 
     func testHostIdentifiersManifestsAndEntitlementsMatchTheTwoPacks() throws {
         let project = try String(contentsOf: appRoot.appendingPathComponent("project.yml"), encoding: .utf8)
-        let hostSource = try String(contentsOf: appRoot.appendingPathComponent("Sources/App.swift"), encoding: .utf8)
+        let hostSource = try String(contentsOf: appRoot.appendingPathComponent("Sources/RulePack.swift"), encoding: .utf8)
         let packs: [(identifier: String, infoPath: String, entitlementPath: String, resourcePath: String)] = [
             (
                 "com.runlumi.quietweb.blocker",

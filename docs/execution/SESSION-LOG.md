@@ -1299,3 +1299,211 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Store state 22:38: no rejections. Redline 1.0.1 READY_FOR_SALE, all other store apps WAITING_FOR_REVIEW. ClipFlow is the first never-improved app alphabetically.
 - Shipped: History menu and keyboard recall, undo of one removal and Clear Unpinned, reading-pane facts, minutes left and VoiceOver row sentences/announcements, nine-language String Catalog and ten-locale listing drafts. ClipFlow unit tests 69/69; Release build OK; `swift test` OK.
 - Release: ClipFlow 0.1.0 (2) is in review, so no build or submission. Queued in `docs/release-queue.md`. Next: [run log](../mac-improve-runs/20261213-2238-ClipFlow.md).
+
+### 2026-12-14 09:45 +07:00 — Daily niche app: Draw (subcontractor pay application)
+- Agent / owner: scheduled `daily-niche-app-foundry` run (Claude). Worktree `../mac-foundry-daily-20261214`, branch `claude/daily-app-20261214` from `origin/main` `cbf2d61`. The shared checkout and its uncommitted work were not touched.
+- Strategy gate: AGENTS.md forbids scaffolding a product with 0 paid commitments; the scheduled task asks for a daily build, as for Issue Sheet, Traverse and Parity. Built as a Stage C demonstration only (decision 0002 sense) and flagged for the founder; nothing here is demand evidence.
+- Idea: small subcontractors rebuild a monthly G702/G703-style pay application in a spreadsheet or pay $40–130 a month for a web tool. Research, five scored candidates (subtitle QC, court e-filing PDF check, bank-statement converter and notary journal rejected as saturated) and six sources: `docs/research/daily-ideas/2026-12-14-draw.md`. 0 interviews, 0 paid commitments; no forum thread with first-hand complaints was found. Pro unlock hypothesis $29.99, unlike the portfolio's $9.99.
+- Built: `Apps/Draw` (bundle `com.runlumi.draw`, 1.0.0 (1), sandbox + user-selected read-write, no network, no dependencies). Document-based `.drawjob`; CSV schedule import; per-line progress bar (drag, `60%` complete to date, `$` this period); carry-forward and per-application retainage in whole cents; eight checks; PDF (blocked while a problem is open, verified by whole-word read-back) and CSV export; undo; sent applications read-only. Icon added to `scripts/make_app_icons.swift` (other icons not changed). Registered in `qa/rubric.json` (smoke-only) and `strategy/discovery/portfolio.json`; `Apps/Draw/DISCOVERY.json` added.
+- Tests (local, macOS 27.2.1, Xcode 27.2, Mac mini M4): Draw XCTest 77 executed, 0 failures (1 skipped without the snapshot env var); coverage Draw.app 75.65% lines, engine files 94.4–99.3%, Editors.swift 8.4% (not unit tested). `swift test` passed; `python3 scripts/foundry.py build Draw` BUILD SUCCEEDED; `scripts/discovery.py`, `qa.py catalog`, strategy and QA unittest suites OK. Other apps were not rebuilt locally (no source they compile changed); CI builds all.
+- Reviews: AI code review (3 HIGH: retainage change rewrote sent applications, PDF totals row clipped, wrong CSV value column) and AI security review (3 HIGH: Int64 and Int.min traps on open, quadratic work and recursion on a hostile file, weak PDF verification) — all fixed with regression tests. Unfixed notes are in RELEASE-EVIDENCE.md.
+- Not run locally: the app was never launched, and no UI automation ran, because the owner was at the Mac (input idle about 1 s) and the keystroke-injection rule applies. `DrawUITests` is a launch smoke test for CI. Unverified: running-app screenshots, VoiceOver, Full Keyboard Access, contrast, signed/sandboxed run, real job histories, StoreKit (not implemented).
+- Screenshots: `Apps/Draw/DesignAssets/` are offscreen renders of the real SwiftUI view (no title bar or toolbar, inactive window), synthetic data, light and dark, default and minimum size. App Store: `Apps/Draw/APP-STORE-SUBMISSION.md` staged only; nothing entered in App Store Connect.
+- Next action: founder decides whether Draw (and daily builds) proceed under the strategy gate; if yes, run 5 real subcontractor job histories through Draw and compare amount due and retainage, ask which GCs accept a non-AIA layout, then decide StoreKit vs paid upfront.
+
+### 2026-12-14 04:46 +07:00 — mac-improve: CutFast (and ClipFlow PR #53 fix)
+- Scheduled `mac-foundry-app-improve` run (Opus reviewing, Haiku implementing). Worktree `/Volumes/SSD/mac-foundry-build/wt-improve-20261214-0446`, branch `feat/mac-improve-CutFast-20261214-0446` from `origin/main` `8fa3879`. The shared checkout was not touched.
+- Store state 04:38: no rejections. Redline 1.0.1 READY_FOR_SALE, all other store apps WAITING_FOR_REVIEW.
+- ClipFlow PR #53: the accessibility audit rejected the "Clear" SwiftUI `Menu`. Replaced it with two plain buttons (`1b5e016`), unit tests 69/69, merged as #53 (cbf2d61) after CI passed.
+- CutFast shipped: Trim menu with bracket shortcuts, drag and drop to open, timecode range track and entry, derivative names with length readback, nine-language catalog and ten-locale listing drafts. Unit tests 54/54; Release build OK; `swift test` OK.
+- Release: CutFast 0.1.0 (2) is in review, so no build or submission was made. Next build must be ≥ 4 (build 3 already uploaded). Queued in `docs/release-queue.md`. Run log: `docs/mac-improve-runs/20261214-0446-CutFast.md`.
+
+## 2026-12-14 10:39 +07 — mac-improve FormMerge
+- Scheduled `mac-foundry-app-improve` run (Opus reviewing, Haiku implementing).
+  - Worktree `/Volumes/SSD/mac-foundry-build/wt-improve-20261214-1039`, branch `feat/mac-improve-FormMerge-20261214-1039` from `origin/main` `73a63c3`.
+  - The shared checkout was not touched.
+  - The lock file from 04:37 was stale (more than 5 h old) and was taken over.
+- CutFast PR #54: reviewed; checks green and merge state clean; squash-merged as `73a63c3`.
+- Store state 10:38: no rejections. Redline 1.0.1 READY_FOR_SALE; all other store apps WAITING_FOR_REVIEW.
+- FormMerge shipped:
+  - drop a PDF/CSV on the window;
+  - View ▸ trays (⌘1–⌘4, ⌥⌘I) and Merge ▸ next/previous row with a problem (⌥⌘] / ⌥⌘[);
+  - Dark Mode slug contrast and a VoiceOver slug summary;
+  - a stale-input guard with Reload Inputs (⌘R);
+  - a nine-language catalog (144 keys) and ten-locale listing drafts.
+- Results: unit tests 102/102 (51 before); `swift test` exit 0; Release build OK. The UI runner hung before connecting (environmental), so there is no audit or screenshots.
+- Release: FormMerge 1.0 (2) is in review, so no build or submission was made. Queued in `docs/release-queue.md`. Run log: `docs/mac-improve-runs/20261214-1039-FormMerge.md`.
+- Disk: `/Volumes/SANDISK-Data` had 889 MB free (100%). Queued for the founder; nothing was deleted.
+
+## 2026-12-14 16:39 +07 — mac-improve LegalBinder
+- Scheduled `mac-foundry-app-improve` run (Opus reviewing, Haiku implementing).
+  - Worktree `/Volumes/SSD/mac-foundry-build/wt-improve-20261214-1639`, branch `feat/mac-improve-LegalBinder-20261214-1639` from `origin/main` `9e95394`.
+  - The shared checkout was not touched.
+- Store state 16:38: no rejections. Redline 1.0.1 READY_FOR_SALE; all other store apps WAITING_FOR_REVIEW. No open mac-improve PRs.
+- LegalBinder shipped: keyboard review (⌘↩ / ⇧⌘↩), undo for reorder/remove, VoiceOver row sentences and actions, saved-binder read-back status, a nine-language catalog (95 keys) and ten-locale listing drafts.
+- Results: unit tests 117/117 (72 before); XCUITest accessibility audits 3/3 (light, dark, empty; the runner connected this time); `swift test` exit 0; Release build OK.
+- Release: 1.0 (3) is in review, and LegalBinder submissions need founder approval. Queued in `docs/release-queue.md`. Run log: `docs/mac-improve-runs/20261214-1639-LegalBinder.md`.
+
+## 2026-12-14 22:37 +07 — mac-improve PhotoTidy
+- Scheduled `mac-foundry-app-improve` run (Opus reviewing, Haiku implementing).
+  - Worktree `/Volumes/SSD/mac-foundry-build/wt-improve-20261214-2237`, branch `feat/mac-improve-PhotoTidy-20261214-2237` from `origin/main` `b9c2108`.
+  - The shared checkout was not touched.
+- Store state 22:37: no rejections. Redline 1.0.1 READY_FOR_SALE; all other store apps WAITING_FOR_REVIEW. No open mac-improve PRs.
+- PhotoTidy shipped:
+  - a Review menu (⌘1/⌘2) and Rescan (⌘R);
+  - drop a folder to scan;
+  - closeness words and pixel sizes on the Similar bench;
+  - VoiceOver sentences;
+  - a nine-language catalog (63 keys) and ten-locale listing drafts.
+- Results: unit tests 40/40 (11 before); Release build OK.
+  - `swift test`: one flaky FoundryFonts failure, which passed on rerun; fixed in #60.
+  - UI tests not run (Mac in use).
+- Release: 0.1.0 (3) is in review, so no build or submission was made. Queued in `docs/release-queue.md`. Run log: `docs/mac-improve-runs/20261214-2237-PhotoTidy.md`.
+## 2026-12-12 19:58 CutFast build 3 uploaded; not attached (version already in review)
+
+- Built from wt-store-grey with the single-status-line fix: CutFast 0.1.0 (3), archive `/Volumes/SSD/mac-foundry-build/upload-2026-12-12/r5/CutFast.xcarchive` (ARCHIVE SUCCEEDED), re-signed with the 3rd Party Mac Developer identities (`sign-r5.sh`), package `r5/CutFast.pkg` 448 KB, signature check passed.
+- Transporter: "1 package was uploaded successfully" (log `r5/CutFast-transporter.log`). App Store Connect build d193977a… processingState VALID; usesNonExemptEncryption set to false.
+- Attaching build 3 to version 0.1.0 was refused (409 INVALID_STATE): the version is WAITING_FOR_REVIEW with build 2. Review submission 16a7e198… was submitted 2026-12-12T10:46:36Z (17:46 ICT) by API key 2HR347AH8Q, not by this session. The other 11 utilities are also WAITING_FOR_REVIEW (PrintPreflight and PrivateScribe on build 3, PhotoTidy build 3, the rest build 2); Redline 1.0 is READY_FOR_SALE.
+- Not done: build 3 attach, export screenshot replacement (screenshots are locked while in review). Both need the CutFast submission cancelled and resubmitted, which needs owner approval. Build 2 in review still shows the duplicate "Finished" line after export.
+- Next action: owner decides to (a) leave build 2 in review and ship build 3 as the first update, or (b) cancel the CutFast submission, attach build 3, replace screenshot 2, and resubmit.
+- 2026-12-12 owner decision: leave CutFast 0.1.0 build 2 in review. Build 3 (d193977a…, VALID) is held for the first update; its export screenshot is to be recaptured then.
+
+
+## 2026-12-15 04:39 +07 — mac-improve PrintPreflight
+- Scheduled `mac-foundry-app-improve` run (Opus reviewing, Haiku implementing).
+  - Worktree `/Volumes/SSD/mac-foundry-build/wt-improve-20261215-0439`, branch `feat/mac-improve-PrintPreflight-20261215-0439` from `origin/main` `324d87a`.
+  - The shared checkout was not touched.
+- Store state 04:38: no rejections. Redline 1.0.1 READY_FOR_SALE; all other store apps WAITING_FOR_REVIEW. No open mac-improve PRs.
+- PrintPreflight shipped: a Proof menu with shortcuts, Finder drop that adds to the batch, trim presets with an inline profile check, findings grouped by file with status words and VoiceOver sentences, a report count line, a nine-language catalog (53 keys) and ten-locale listing drafts.
+- Results: unit tests 34/34 (1 before); `swift test` exit 0; Release build OK. UI tests not run effectively: the screen was locked, so every UI test failed to activate the app.
+- Release: 0.1.0 (3) is in review, and Print Preflight submissions need founder approval. Queued in `docs/release-queue.md`. Run log: `docs/mac-improve-runs/20261215-0439-PrintPreflight.md`.
+
+## 2026-12-16 00:30 +07 — mac-improve QuietWeb
+- Local branch `feat/mac-improve-QuietWeb-20261215` from `origin/main` `9a0942c`. QuietWeb was the next store app alphabetically without an improve pass; 0.1.0 (2) remains in review, so improvements are merged only and queued in `docs/release-queue.md`.
+- Shipped: Rule Pack menu with ⌘1/⌘2/⌘R/⇧⌘R sharing one tested enablement state; RulePack/ExtensionReport model; symbol-plus-word Safari state with VoiceOver labels and explicit window title; enable instructions naming the selected extension; 31-key nine-language host String Catalog; ten-locale store listing drafts.
+- Results: QuietWeb unit tests 21/21; shared `swift test` passed; coverage 460/507 app lines (90.7%); Release build succeeded; accessibility audits 3/3 (light, dark, empty; flagged contrast measured 12.49:1 light / 5.15:1 dark title); walkthrough 1/1 (37.5 s) with keyboard shortcuts via window-targeted key events. No Safari enforcement, signed runtime, manual VoiceOver or native-speaker review claimed. Run log: `docs/mac-improve-runs/20261215-2330-QuietWeb.md`.
+
+## 2026-12-16 01:15 +07 — mac-improve Reclaim
+- Local branch `feat/mac-improve-Reclaim-20261216` from `origin/main` `f0d9ba5`. Reclaim was next store app alphabetically without an improve pass; 0.1.0 (2) stays in review, improvements merged only.
+- Shipped: Reclaim menu with ⌘O/⌘R/⌘./⇧⌘R/⌘E/⇧⌘K sharing one tested state; folder drag-and-drop with explicit refusals; ReclaimPresentation type shares, bars and VoiceOver row sentences; 52-key nine-language catalog; ten-locale listing drafts; scrollable layout with 240 pt table floor and 940×680 default; explicit test host settings.
+- Results: 33/33 XCTest cases pass (executed against built host via direct Xcode test-injection environment; `xcodebuild test` host stalled in dyld open while screen locked), app source coverage 560/918 lines (61.0%), Release build succeeded, compiled catalog nine languages/52 keys. UI accessibility audits/walkthrough not run: screen locked (CGSSessionScreenIsLocked = true); pre-fix snapshot reviewed and layout adjusted. Run log: `docs/mac-improve-runs/20261216-0035-Reclaim.md`. QuietWeb signed clean-Mac Safari validation remains queued in release-queue.
+
+## 2026-12-16 01:35 +07 — mac-improve ScreenText
+- Local branch `feat/mac-improve-ScreenText-20261216` from `origin/main` `200b421`. ScreenText was next store app alphabetically without an improve pass; 0.1.0 (2) stays in review, improvements merged only.
+- Shipped: ScreenText menu with ⌘O/⇧⌘V/⌘./⇧⌘C/⌘S/⇧⌘⌫ sharing one tested state; one-image drag-and-drop with named refusals; OCRTextStats characters/words/lines; localized Vision error/status copy and VoiceOver labels; 38-key nine-language catalog; ten-locale listing drafts; explicit test host + Debug demo hook.
+- Results: 27/27 XCTest passed (including 8 Vision synthetic OCR tests) via direct XCTest-host invocation because screen locked; coverage 322/588 app lines (54.8%); Release build succeeded; nine lproj/38 catalog keys compiled. UI audits/walkthrough not run (CGSSessionScreenIsLocked = true). Run log: `docs/mac-improve-runs/20261216-0135-ScreenText.md`.
+
+## 2026-12-16 01:45 +07 — mac-improve ShareReady
+- Local branch `feat/mac-improve-ShareReady-20261216` from `origin/main` `65a939a`. ShareReady was next store app alphabetically without an improve pass; 0.1.0 (2) stays in review, improvements merged only.
+- Shipped: ShareReady menu (⌘1 Image, ⌘2 PDF, ⌘3 Video); ShareReadyText readback helpers; localized all three stations + recovery notice + review/export copy in nine languages (63 keys); accessible preview labels; ten-locale listing drafts; window-targeted ⌘2 walkthrough.
+- Results: 27/27 XCTest passed (Localization 4, PDFBudget 3, PreviewLink 1, ShareReadyPresentation 3, VideoBudget 1, VideoPreviewLifecycle 15) via direct XCTest-host invocation because screen locked; coverage 1009/1496 app lines (67.4%); Release build succeeded; nine lproj/63 catalog keys compiled. UI audits/walkthrough not run (CGSSessionScreenIsLocked = true). Run log: `docs/mac-improve-runs/20261216-0140-ShareReady.md`.
+
+## 2026-12-16 01:55 +07 — mac-improve StageCue
+- Local branch `feat/mac-improve-StageCue-20261216` from `origin/main` `588da52`. StageCue was next store app alphabetically without an improve pass; 0.1.0 (2) stays in review, improvements merged only.
+- Shipped: Show menu with transport/blackout/monitor/CSV shortcuts via focused OperatorCommandState; ShowText helpers; VoiceOver cue-row/timer sentences; 46-key nine-language catalog; ten-locale listing drafts; walkthrough ⌘↩/⌘E.
+- Results: 32/32 XCTest passed (Localization 4, ShowLogic 21, ShowState 3, StageCuePresentation 4) via direct XCTest-host invocation because screen locked; coverage 721/794 app lines (90.8%); Release build succeeded; nine lproj/46 catalog keys compiled. UI audits/walkthrough not run (CGSSessionScreenIsLocked = true). Run log: `docs/mac-improve-runs/20261216-0150-StageCue.md`.
+
+## 2026-12-16 02:00 +07 — mac-improve Typecase
+- Local branch `feat/mac-improve-Typecase-20261216` from `origin/main` `c93d51f`. Typecase was next app alphabetically without an improve pass; 1.0 in review, improvements merged only.
+- Shipped: 81-key nine-language localization of type-case shell/filter/table/project drawer/licence ledger/inspector basics; TypecaseText accessibility strings; localized sidebar titles/activation labels; ten-locale listing drafts. AppIcon verified already present/unchanged.
+- Results: 62/62 XCTest passed via direct XCTest-host invocation because screen locked; coverage 788/1955 app lines (40.3%, models 100%); Release build succeeded; nine lproj/81 catalog keys compiled. UI audits/FolderReopenTests/walkthrough not run (CGSSessionScreenIsLocked = true). Run log: `docs/mac-improve-runs/20261216-0200-Typecase.md`.
+
+## 2026-12-16 02:30 +07 — mac-improve VoiceLocal
+- Local branch `feat/mac-improve-VoiceLocal-20261216` from `origin/main` `5ea39b0`; VoiceLocal was next app without an improve pass.
+- Shipped: Transcription menu (⌘O/⇧⌘C/⌘S/⌘E/⇧⌘⌫) sharing tested command state; 54-key nine-language host UI catalog; VoiceLocalPresentation helpers; ten-locale listing drafts.
+- Results: 23/23 XCTest passed via direct XCTest-host invocation because screen locked; coverage 841/1902 app lines (44.2%); Release build succeeded; nine lproj/54 catalog keys compiled. UI audits/walkthrough not run (CGSSessionScreenIsLocked = true). Run log: `docs/mac-improve-runs/20261216-0230-VoiceLocal.md`.
+
+## 2026-12-16 02:40 +07 — mac-improve WorkspaceFlow
+- Local branch `feat/mac-improve-WorkspaceFlow-20261216` from `origin/main` `cbf3a3f`; last app without an improve pass.
+- Shipped: Layout menu (⇧⌘P/⇧⌘C/⇧⌘R/⌘O/⌘S/⇧⌘⌫) with shared tested state; 25-key nine-language host UI catalog; presentation tests; ten-locale direct-distribution listing drafts.
+- Results: 10/10 XCTest passed via direct XCTest-host invocation because screen locked; coverage 257/550 app lines (46.7%); Release build succeeded; nine lproj/25 catalog keys compiled. UI audits/walkthrough not run (CGSSessionScreenIsLocked = true). Run log: `docs/mac-improve-runs/20261216-0240-WorkspaceFlow.md`.
+
+## 2026-12-16 07:42 +07 — mac-improve PrivateScribe
+- Branch `feat/mac-improve-PrivateScribe-20261216-0742` from `origin/main` `c1f420b`. PrivateScribe was the only store app without an improve pass; 0.1.0 (3) is in review, and its submission is queued for founder approval (high-consequence app).
+- Shipped: a Session menu with gated, tested dispatch (⇧⌘R/⌘O/⌘T/⌘./⇧⌘D/⌘E/⇧⌘⌫); a review path strip with the next step (status shown with text, not colour alone); a recording elapsed-time indicator; an unfilled-template export guard; a 53-key nine-language catalog; nine-locale listing drafts (not native-reviewed).
+- Results: 94/94 unit tests passed; app coverage 91.65% (baseline 88.40%); Release build succeeded; shared swift test passed. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261216-0742-PrivateScribe.md`.
+
+## 2026-12-16 10:38 +07 — mac-improve Redline
+- Branch `feat/mac-improve-Redline-20261216-1038` from `origin/main` `c79b7bd`. Redline had the oldest improve pass and is READY_FOR_SALE (1.0.1).
+- Shipped: change-kind filter (⌘1–⌘5) with stable numbers; same-file guard; contrast-safe inks (computed ≥ 4.5:1, Increase Contrast ≥ 7:1); 100-key nine-language catalog; 1.0.2 What's New and nine localized listings (not native-reviewed).
+- Results: 111/111 Redline unit tests; Release build succeeded; root swift test 111 passed. UI automation not run (Mac in use). Run log: `docs/mac-improve-runs/20261216-1038-Redline.md`.
+
+## 2026-12-16 16:38 +07 — mac-improve ArchiveFlow
+- Branch `feat/mac-improve-ArchiveFlow-20261216-1638` from `origin/main` `2ce76cb`. Every store app has had a pass; ArchiveFlow's (2026-12-13) was the oldest. 0.1.0 (2) is in review, so improvements are merged only.
+- Shipped: Quick Look (Space/⌘Y) and Show in Finder (⌥⌘R) on list rows; suggested Save name; read-back of the saved ZIP (bytes compared, CRCs checked); Create help/VoiceOver hint and announced notices; six more languages (62-key catalog in 15 languages) and 16-locale listing drafts (not native-reviewed).
+- Results: 122/122 app unit tests; app coverage 86.18% (baseline 84.08%); Release build succeeded; root swift test 111 + 220 passed. UI automation not run (Mac in use). Run log: `docs/mac-improve-runs/20261216-1638-ArchiveFlow.md`.
+
+## 2026-12-16 22:38 +07 — mac-improve Billable
+- Branch `feat/mac-improve-Billable-20261216-2238` from `origin/main` `7caa22f`. Billable's pass (2026-12-13) was the oldest; 1.0 (2) is in review, so improvements are merged only.
+- Shipped: journal search with Find Entries (⌘F); Undo/Redo for include/exclude; Show in Finder / Open PDF for the saved invoice (⌥⌘R); Increase Contrast ledger colours, VoiceOver headings and spoken totals; six more languages (201-key catalog in 15 languages) and 16-locale listing drafts (not native-reviewed).
+- Results: 196/196 app unit tests (was 145); app coverage 94.63% (base 94.61%); Release build succeeded; root swift test exit 0. UI automation not run (Mac in use). Run log: `docs/mac-improve-runs/20261216-2238-Billable.md`.
+
+## 2026-12-16 — daily niche app (no build)
+- Branch `claude/daily-app-20261216` from `origin/main` `c1f420b`. Researched seven candidates (card offload, NEC load calc, stage plot, ACX check, body-art consent, interpreter invoices, home inspection reports). All were crowded or had free equivalents, and no first-hand pain threads were found.
+- Shipped: research note only, `docs/research/daily-ideas/2026-12-16-no-build.md`. No app scaffolded; no code, tests or builds run because nothing changed.
+- Unverified: all market claims come from standard web search listings, not buyer contact. Next action: founder confirms whether daily builds continue under the gate and supplies a niche with first-hand evidence.
+
+## 2026-12-17 04:38 +07 — mac-improve ClipFlow
+- Branch `feat/mac-improve-ClipFlow-20261217-0438` from `origin/main` `befe2fa`. ClipFlow's pass (2026-12-13) was the oldest; 0.1.0 (2) is in review, so improvements are merged only.
+- Shipped: ⌘1–⌘9 quick recall with row badges; Copy Trimmed (⌥⇧⌘C); copy-back status with character count, announced; state-aware empty states with one next action; six more languages (95-key catalog in 15 languages) and 16-locale listing drafts (not native-reviewed).
+- Results: 102/102 app unit tests (was 69); app coverage 68.83% (base 64.94%); Release build succeeded; root swift test exit 0. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261217-0438-ClipFlow.md`.
+
+## 2026-12-17 — daily niche app (lead found, no build)
+- Branch `claude/daily-app-20261217` from `origin/main` `e54fe4a`, worktree under `/Volumes/SSD/mac-foundry-build`. The shared checkout was not touched.
+- Researched three candidates: music cue sheets from DAW markers, locksmith master key charts, ADR cue sheets. Cue sheets lead with five first-hand forum threads (Gearspace, VI-Control x2, Steinberg, MOTUnation) and paid alternatives at $99–$349 one-time or about $180 a year; no one-time, offline, every-DAW Mac tool was found.
+- Shipped: research note only, `docs/research/daily-ideas/2026-12-17-cue-sheet-lead.md`. No app scaffolded: 0 paid commitments, the AGENTS.md gate, and the founder question on daily builds is still open. No code, tests or builds run because no code changed.
+- Unverified: threads are 2016–2020; no composer interviewed; Mac share and the current PRO template not checked. Next action: founder answers the daily-build question; if pursuing, add the niche to `strategy/opportunities.json` and run 10 composer conversations.
+
+## 2026-12-17 10:38 +07 — mac-improve CutFast
+- Branch `feat/mac-improve-CutFast-20261217-1038` from `origin/main` `b0474b4`. CutFast's pass (2026-12-14) was the oldest among store apps; 0.1.0 (2) is in review, so improvements are merged only.
+- Shipped: Play Range (⌘↩) that pauses at the end bracket; 1 s / 0.1 s bracket nudges (⌥⌘ / ⌥⇧⌘ arrows) and VoiceOver adjust; free-space check before export; scrolling workspace for the minimum window; six more languages (63 keys × 15) and 16-locale 0.1.1 listing drafts.
+- Results: 79/79 app unit tests (was 54); app coverage 61.91% (base 55.32%); Release build succeeded; root swift test exit 0. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261217-1038-CutFast.md`.
+
+
+## 2026-12-17 16:38 +07 — mac-improve FormMerge
+- Branch `feat/mac-improve-FormMerge-20261217-1638` from `origin/main` `d1975de`. Form Merge's pass (2026-12-14) was the oldest among store apps; 1.0 (2) is in review, so improvements are merged only.
+- Shipped: Copy Row Values (⇧⌘C); Rows tray find and All/Problems/Excluded filter; the row stack follows the proof with a non-colour current-row marker and combined VoiceOver labels; Insert Column for the file name pattern; six more languages (158 keys × 15) and 16-locale listing drafts.
+- Results: 156/156 app unit tests (was 102); app coverage 94.78% (base 93.98%); Release build succeeded; root swift test exit 0. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261217-1638-FormMerge.md`.
+
+## 2026-12-17 22:38 +07 — mac-improve Redline
+- Branch `feat/mac-improve-Redline-20261217-2238` from `origin/main` `8ed5871`. Redline 1.0.2 (4) is READY_FOR_SALE and every other store app is in review, so Redline is the only app this run can release.
+- Shipped: Find in changes (⌘F); Copy Selected Change (⌥⌘C); slip size/date with an order warning and Swap; Compare Again after a refused export; six more languages (110 keys × 15) and 16-locale 1.0.3 listings.
+- Results: 146/146 app unit tests (was 111); app coverage 91.97 % (base 90.94 %); Release build succeeded; root swift test exit 0. UI automation not run (screen locked). Run log: `docs/mac-improve-runs/20261217-2238-Redline.md`.
+
+## 2026-12-18 — daily niche app (no build)
+- Branch `claude/daily-app-20261218` from `origin/main` `265f499`, worktree under `/Volumes/SSD/mac-foundry-build`. The shared checkout was not touched.
+- Researched four candidates: translator word count and quotes, embroidery file viewer, UCS sound-effects renaming, and well-plate maps. All four were rejected for differentiation: a Mac-native tool (Wordledger $19.99, StitchBuddy $49.99) or free tools already do the narrow job.
+- Shipped: research note only, `docs/research/daily-ideas/2026-12-18-no-build.md`. No app scaffolded: no candidate passed, there are 0 paid commitments, and the founder question on daily builds is still open. No code, tests or builds were run because no code changed.
+- Unverified: all market claims come from web search, not buyer contact. Competitors' counting accuracy was not tested. Next action: founder decides whether the daily job keeps searching for niches or turns to validating the shortlist and the 12-17 cue-sheet lead.
+
+## 2026-12-18 04:38 → 10:37 +07 — mac-improve LegalBinder
+- Branch `feat/mac-improve-LegalBinder-20261218-0438`. The 04:38 session implemented the five ideas but stopped before committing, on a test that hangs when DerivedData is on the external SSD. The 10:37 run took over the stale lock and the same worktree, merged `origin/main` `a41b1c2`, reviewed the work and finished it. 1.0 (3) is in review, and this is a high-consequence app, so the improvements are merged only.
+- Shipped: Find in exhibit (⌘F/⌘G/⇧⌘G); Go to Bates Number (⌘L); Bates number in the canvas footer and open-flag counts per exhibit row; Export Review Log CSV (formula-neutralised, review aid wording); six more languages (116 keys × 15) and 16-locale listing drafts.
+- Results: 183/183 app unit tests (was 117); app source coverage 93.28% (base 92.36%); Release build succeeded; root swift test exit 0; 3/3 accessibility audits (the demo-state capture showed a removable-volume permission prompt, not clicked). Run log: `docs/mac-improve-runs/20261218-0438-LegalBinder.md`.
+
+
+## 2026-12-18 16:38 +07 — mac-improve PhotoTidy
+- Branch `feat/mac-improve-PhotoTidy-20261218-1638` from `origin/main` `b7510d0`. PhotoTidy's pass (2026-12-14) was the oldest among store apps; 0.1.0 (3) is in review, so improvements are merged only.
+- Shipped: plural-correct summaries; creation date and "Oldest copy" date label on exact copies; results kept after a Trash move; pair stepping (⌘[ / ⌘]) and Reveal Both in Finder; six more languages (76 keys × 15) and 16-locale listing drafts.
+- Results: 96/96 app unit tests (was 40); app coverage 60.32% (base 54.55%); Release build succeeded; root swift test exit 0; 3/3 accessibility audits (empty state only). Run log: `docs/mac-improve-runs/20261218-1638-PhotoTidy.md`.
+
+## 2026-12-18 22:38 +07 — mac-improve PrintPreflight
+- Branch `feat/mac-improve-PrintPreflight-20261218-2238` from `origin/main` `fc105b0`. PrintPreflight's pass (2026-12-15) was the oldest among store apps; 0.1.0 (3) is in review and the app is high-consequence, so improvements are merged only.
+- Shipped: page-box inspector with measured bleed per edge (issue-to-geometry, first cut); Next/Previous Warning (⌘] / ⌘[) and copy finding; review PDF criteria line, date and job-named file; six more languages (75 keys × 15) and 16-locale listing drafts.
+- Results: 96/96 app unit tests (was 34); app coverage 75.59% (base 68.15%); Release build succeeded; root swift test exit 0; UI tests not run (Mac in use). Run log: `docs/mac-improve-runs/20261218-2238-PrintPreflight.md`.
+
+## 2026-12-19 04:38 +07 — mac-improve QuietWeb
+- Branch `feat/mac-improve-QuietWeb-20261219-0438` from `origin/main` `ab6dc82`. QuietWeb's pass (2026-12-15) was the oldest among store apps. 0.1.0 (2) is in review, so the improvements are merged only. Store check: no rejections. Redline 1.0.3 is now READY_FOR_SALE.
+- Shipped: Open in Safari Settings (⌥⌘,); a Packs in Safari summary; re-check on return with a Checked time; localized extension descriptions; 15 host languages (37 keys) and 16-locale listing drafts. Safari state moved into a testable `QuietDeskModel` with an injected `SafariClient`.
+- Results: 46/46 app unit tests (was 21); app coverage 97.49% (base 90.77%); Release build succeeded; root swift test exit 0; UI tests not run (screen locked). Run log: `docs/mac-improve-runs/20261219-0438-QuietWeb.md`.
+
+## 2026-12-19 — daily niche app (no build)
+- Branch `claude/daily-app-20261219` from `origin/main` `719f24e`, worktree under `/Volumes/SSD/mac-foundry-build`. The shared checkout was not touched.
+- Researched six candidates: drawing issue register, appraisal report writer, FF&E schedules, PDF imposition, survey CSV to DXF, and piano technician records. All six were rejected. The drawing register duplicates IssueSheet, and its Graphisoft complaint threads are recorded as IssueSheet interview leads. The rest fail on differentiation (SpecSchedule, Octavo/BookletMaker, Gazelle), scope or Mac demand.
+- Shipped: research note only, `docs/research/daily-ideas/2026-12-19-no-build.md`. No app scaffolded: no candidate passed, there are 0 paid commitments, and the founder question on daily builds is still open. No code changed, so no tests or builds were run.
+- Unverified: all market claims come from web search, not buyer contact. Next action: founder decides whether the daily job keeps searching or turns to validating IssueSheet, the cue-sheet lead and the shortlist.
+
+## 2026-12-19 10:39 +07 — mac-improve Redline
+- Branch `feat/mac-improve-Redline-20261219-1039` from `origin/main` `a1a122d`. Redline 1.0.3 (5) is the only store app READY_FOR_SALE (no rejections in the store check), so it was picked for a shippable 1.0.4.
+- Shipped: Go to Change (⌘L); Export Change List as CSV (⇧⌘E, formula-neutralised); Copy Shown Changes (⇧⌥⌘C); slip shortcut menu (Show in Finder, Open, Remove File); four more languages (da, fi, nb, cs; 132 keys × 19) and 20-locale 1.0.4 listing drafts.
+- Results: 196/196 app unit tests (was 146); app coverage 92.15% (base 91.97%); Release build succeeded; root swift test exit 0; accessibility audit not run (UI runner hung before connecting). Run log: `docs/mac-improve-runs/20261219-1039-Redline.md`.

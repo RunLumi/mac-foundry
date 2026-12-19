@@ -39,13 +39,22 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and the [security contract](..
   5. Set the naming pattern (live preview of the first 3 names), Keep editable / Flatten, Separate / Combined, and the folder (⌥⌘O).
   6. Merge (⌘↩), with progress and Cancel (⌘.).
   7. Results: Reveal in Finder, Export Log.
-- **Commands:** File menu (open template, open CSV, choose folder). Merge menu (previous/next row, exclude rows with problems, include all rows, merge, cancel). Every toolbar or tray action is also a button; nothing depends on dragging.
+- **Commands:**
+  - File menu: open template, open CSV, choose folder, Reload Inputs (⌘R).
+  - View menu: Show/Hide Trays (⌥⌘I), and Mapping, Rows, Check and Results (⌘1–⌘4).
+  - Merge menu: previous/next row, previous/next row with a problem (⌥⌘[ / ⌥⌘], wraps around), Copy Row Values (⇧⌘C: the proof row as `Column: value` lines plus its problems, plain text on the clipboard, added 2026-12-17), exclude rows with problems, include all rows, merge, cancel.
+  - Output settings: an Insert Column menu picker beside the file name pattern appends `{Column}` or `{row}` (2026-12-17). Columns with braces, empty names or the name "row" are not offered, because they cannot round-trip through the pattern.
+  - Rows tray (2026-12-17): a find field matches any cell (case- and diacritic-insensitive) or a row number; a segmented filter shows All, Problems or Excluded. "No matching rows" is a designed empty state with Show All Rows. The stack scrolls (without animation) to the row on the proof whenever the proof row changes, never while typing a query.
+  - Every toolbar or tray action is also a button.
+  - Dropping a PDF and/or a CSV on the window is a shortcut only (added 2026-12-14). Nothing depends on dragging.
 - **Cancellation:** stops between rows. Separate files already written remain and are listed. A cancelled combined PDF is discarded, and no staged file is left behind.
 
 ## States and trust
 - **First launch:** an empty proof with one action (Choose Template PDF).
 - **Rejected template:** a plain-language alert (locked, encrypted, no fillable fields, XFA-only, XFA hybrid, over the limits).
 - **Template only:** a blank proof; the field list is visible.
+- **Stale input (2026-12-14):** if the template or the CSV changed (size or modification date) or went missing after it was read, Merge writes nothing. A warning on the job ticket and an alert name the file. Reload Inputs keeps the manual mapping choices that still apply and clears exclusions, with a sentence saying why.
+- **Drop:** while a file hovers, a dashed separator-colour outline appears with "Drop a fillable PDF or a CSV". Wrong drops are refused in an alert, and the current inputs are kept.
 - **Checking:** "Checking rows…". Validation runs off the main actor, and stale results are discarded.
 - **Problems:** Merge is disabled, with the reason. The Check tray lists setting problems and per-row problems; each row has Show.
 - **Busy:** a determinate progress bar with real counts ("3 of 20 done"), and Cancel.
@@ -63,7 +72,13 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and the [security contract](..
 
 ## Accessibility and performance
 - Controls are native. Icon-only row-stepper buttons have labels. Status pairs a symbol with text. The proof has an accessibility label, and result and issue rows are combined VoiceOver elements.
-- **Not yet tested:** VoiceOver walkthrough, Full Keyboard Access, contrast of the accent slug text (white on ink), and timing on a 5,000-row / 200-page workload.
+- **Row slug:**
+  - The text on the ink is white in light mode (6.3:1) and near-black in dark mode (about 10:1). The old white-on-peach was about 2.1:1. These are WCAG ratios computed in unit tests, not measured on screen.
+  - The slug is one VoiceOver element ("Row 12 of 40, will be saved as …, ready").
+  - It is announced only when a person steps or picks a row.
+- **Row stack (2026-12-17):** the row on the proof carries an ink triangle marker as well as the tint, so the current row is not colour-only. Each row's button reads "Row 12, included, has problems, on the proof"; the include checkbox stays a separate control.
+- **Languages:** English plus de, es, fr, it, ja, ko, pt-BR, vi, zh-Hans and (2026-12-17) zh-Hant, nl, pl, tr, sv, id (String Catalog, machine-drafted, not native-reviewed). Messages from the shared engine stay English.
+- **Not yet tested:** VoiceOver walkthrough, Full Keyboard Access, German/French layout at the minimum window size, and timing on a 5,000-row / 200-page workload.
 - **Memory:** bounded by processing one row at a time inside an autorelease pool. The combined PDF is streamed to disk. Not measured.
 
 ## Acceptance and validation

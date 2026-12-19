@@ -115,3 +115,11 @@ This is local engineering evidence only. The Xcode test host's empty Application
 `python3 scripts/qa.py native all --action build-for-testing --out /private/tmp/mac-foundry-native-ui-local-20261208-0429` passed for all 15 app targets on Apple Silicon, macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2. The PrivateScribe overlay log and result bundle are under `/private/tmp/mac-foundry-native-ui-local-20261208-0429/PrivateScribe/` (`xcodebuild.log`, `Tests.xcresult`). Xcode used ad-hoc test signing (`CODE_SIGN_IDENTITY=-`); no production identity was used.
 
 This action compiles the app and XCTest overlay only. **No test case ran.** It does not validate the running UI, accessibility, permissions, recovery or any G01-G15 gate.
+
+## mac-improve 20261216-0742: Session menu, review strip, template guard, localization (source on branch `feat/mac-improve-PrivateScribe-20261216-0742`)
+
+- Unit tests: `xcodebuild test … -skip-testing:PrivateScribeUITests -enableCodeCoverage YES CODE_SIGNING_ALLOWED=NO`: **94 tests, 0 failures**. App-target line coverage was **91.70% (795/867)**, up from 88.40% (526/595) on `origin/main` `c1f420b`, measured the same way in the same run.
+- Shared `swift test`: exit 0, all suites passed.
+- Release build (unsigned): succeeded, with nine `.lproj` folders. Executable SHA-256 `c2b7597b48bcb9cb1ee04f29b485e67bd6b81ca0506fcdc3f91677defa55041d`. This is not the signed store candidate.
+- **Not run:** XCUITest walkthrough and accessibility audit (the screen was locked), screenshots, VoiceOver, contrast measurement, native review of translations, clinical/domain review, physical-device QA and independent review ("not run (founder waiver 2026-12-12)"). No build was uploaded or submitted. PrivateScribe submission requires founder approval (high-consequence workflow).
+- **No G01–G15 hard gate is passed by this evidence.**

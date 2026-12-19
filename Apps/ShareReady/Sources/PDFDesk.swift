@@ -102,15 +102,15 @@ struct PDFDesk: View {
 
     private var heading: some View {
         VStack(alignment: .leading, spacing: 8) {
-            WorkspaceTitle("Fit a PDF to a byte limit")
-            ProductNotice("Creates a lossy image-only PDF. Text, links, forms, signatures, annotations, metadata and accessibility structure are not preserved. Not redaction or a fidelity copy. Inspect every page before saving.")
+            WorkspaceTitle(String(localized: "Fit a PDF to a byte limit"))
+            ProductNotice(String(localized: "Creates a lossy image-only PDF. Text, links, forms, signatures, annotations, metadata and accessibility structure are not preserved. Not redaction or a fidelity copy. Inspect every page before saving."))
         }
     }
 
     private var fileAndBudgetControls: some View {
         HStack {
             Button("Choose PDF", systemImage: "doc", action: choosePDF).disabled(job.busy)
-            Text(input?.lastPathComponent ?? "No PDF selected").textSelection(.enabled)
+            Text(input?.lastPathComponent ?? String(localized: "No PDF selected")).textSelection(.enabled)
             Spacer()
             budgetPicker
         }
@@ -158,7 +158,7 @@ struct PDFDesk: View {
         let selectedBudget = budget
         saved = nil
         reviewedOutput = false
-        job.run("Rendering and encoding each page…") {
+        job.run(String(localized: "Rendering and encoding each page…")) {
             try PDFBudget.compress(input, limit: selectedBudget)
         }
     }
@@ -190,7 +190,7 @@ private struct PDFReadback: View {
     let onReveal: () -> Void
 
     var body: some View {
-        GroupBox("Output readback and page review") {
+        GroupBox(String(localized: "Output readback and page review")) {
             HStack(alignment: .top, spacing: 14) {
                 outputDetails
                 Divider()
@@ -205,11 +205,11 @@ private struct PDFReadback: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(Int64(result.data.count), format: .byteCount(style: .file))
                 .font(.largeTitle).monospacedDigit()
-            Text("\(result.pages) pages · render target \(result.dpi) dpi")
-            Text("Original: \(result.originalBytes.formatted(.byteCount(style: .file))) · within selected byte limit")
+            Text(ShareReadyText.pdfReadback(pages: result.pages, dpi: result.dpi))
+            Text(ShareReadyText.pdfOriginal(bytes: result.originalBytes))
             Toggle("I reviewed every page.", isOn: $reviewed)
                 .disabled(!canSave)
-                .help("Scroll through the full preview before saving.")
+                .help(String(localized: "Scroll through the full preview before saving."))
             Button("Save image-only PDF…", action: onSave)
                 .buttonStyle(.borderedProminent)
                 .disabled(!canSave || !reviewed)
@@ -224,6 +224,7 @@ private struct PDFReadback: View {
             Text("Scroll through all pages. Visual review does not verify text, accessibility, or original fidelity.")
                 .font(.callout).foregroundStyle(.foundrySecondary)
             PDFOutputPreview(data: result.data)
+                .accessibilityLabel(String(localized: "Read-only page preview"))
                 .frame(minWidth: 280, minHeight: 180, maxHeight: .infinity)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

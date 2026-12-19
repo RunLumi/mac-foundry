@@ -27,8 +27,8 @@ struct Trays: View {
     }
 
     private func title(_ tab: InspectorTab) -> String {
-        guard tab == .check, let report = model.report, report.errorCount > 0 else { return tab.rawValue }
-        return "Check (\(report.errorCount))"
+        guard tab == .check, let report = model.report, report.errorCount > 0 else { return tab.title }
+        return String(localized: "Check (\(report.errorCount))")
     }
 }
 
@@ -78,8 +78,9 @@ struct MappingTray: View {
     }
 
     private func detail(_ field: FormField) -> String {
-        var parts = [field.kind.label, "p. " + field.pages.map(String.init).joined(separator: ", ")]
-        if let max = field.maxLength { parts.append("max \(max)") }
+        let pages = field.pages.map(String.init).joined(separator: ", ")
+        var parts = [field.kind.label, String(localized: "p. \(pages)")]
+        if let max = field.maxLength { parts.append(String(localized: "max \(max)")) }
         if !field.options.isEmpty { parts.append(field.options.prefix(4).joined(separator: " / ")) }
         return parts.joined(separator: " · ")
     }
@@ -87,39 +88,114 @@ struct MappingTray: View {
 
 struct RowsTray: View {
     @Bindable var model: WorkspaceModel
+    @State private var query: String
+    @State private var scope: RowScope
+
+    init(model: WorkspaceModel, query: String = "", scope: RowScope = .all) {
+        self.model = model
+        _query = State(initialValue: query)
+        _scope = State(initialValue: scope)
+    }
 
     var body: some View {
         if let table = model.table {
-            List(model.rowItems) { item in
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Toggle("Include row \(item.id)", isOn: Binding(
-                        get: { !model.excludedRows.contains(item.id) },
-                        set: { model.setIncluded($0, row: item.id) }))
-                    .labelsHidden().toggleStyle(.checkbox).disabled(model.isRunning)
-                    Button { model.showRow(item.id) } label: {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Row \(item.id)").font(.callout.monospacedDigit().weight(.semibold))
-                            Text(summary(item, headers: table.headers)).font(.caption).foregroundStyle(.foundrySecondary).lineLimit(2)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityHint("Shows this row in the preview")
-                    if model.report?.rowsWithErrors.contains(item.id) == true {
-                        StatusLabel(text: "Problem", kind: .problem).labelStyle(.iconOnly)
-                            .accessibilityLabel("Has problems")
-                    }
-                }
-                .listRowBackground(item.id == model.previewRow ? Ink.accent.opacity(0.12) : Color.clear)
+            VStack(spacing: 0) {
+                RowFilterBar(query: $query, scope: $scope)
+                Divider()
+                rowList(headers: table.headers)
             }
         } else {
             ContentUnavailableView("No rows", systemImage: "tablecells", description: Text("Choose a CSV to see its rows."))
         }
     }
 
+    private var visibleRows: [RowItem] {
+        RowFilter.matching(model.rowItems, query: query, scope: scope,
+                           problemRows: Set(model.report?.rowsWithErrors ?? []),
+                           excludedRows: model.excludedRows)
+    }
+
+    @ViewBuilder private func rowList(headers: [String]) -> some View {
+        let rows = visibleRows
+        if rows.isEmpty, !model.rowItems.isEmpty {
+            ContentUnavailableView {
+                Label("No matching rows", systemImage: "magnifyingglass")
+            } description: {
+                Text("Try another value, or show all rows.")
+            } actions: {
+                Button("Show All Rows") {
+                    query = ""
+                    scope = .all
+                }
+            }
+        } else {
+            ScrollViewReader { proxy in
+                List(rows) { item in
+                    rowLine(item, headers: headers)
+                        .id(item.id)
+                        .listRowBackground(item.id == model.previewRow ? Ink.accent.opacity(0.12) : Color.clear)
+                }
+                // No animation: scrolling follows the preview only, and Reduce Motion is honoured.
+                .onChange(of: model.previewRow) { _, row in proxy.scrollTo(row) }
+            }
+        }
+    }
+
+    private func rowLine(_ item: RowItem, headers: [String]) -> some View {
+        let isIncluded = !model.excludedRows.contains(item.id)
+        let hasProblems = model.report?.rowsWithErrors.contains(item.id) == true
+        let isOnProof = item.id == model.previewRow
+        return HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Image(systemName: "arrowtriangle.right.fill")
+                .font(.caption)
+                .foregroundStyle(Ink.accent)
+                .opacity(isOnProof ? 1 : 0)
+                .accessibilityHidden(true)
+            Toggle("Include row \(item.id)", isOn: Binding(
+                get: { isIncluded },
+                set: { model.setIncluded($0, row: item.id) }))
+            .labelsHidden().toggleStyle(.checkbox).disabled(model.isRunning)
+            Button { model.showRow(item.id, announce: true) } label: {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Row \(item.id)").font(.callout.monospacedDigit().weight(.semibold))
+                    Text(summary(item, headers: headers)).font(.caption).foregroundStyle(.foundrySecondary).lineLimit(2)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(RowFilter.accessibilitySummary(row: item.id, isIncluded: isIncluded,
+                                                               hasProblems: hasProblems, isOnProof: isOnProof))
+            .accessibilityHint("Shows this row in the preview")
+            if hasProblems {
+                StatusLabel(text: String(localized: "Problem"), kind: .problem).labelStyle(.iconOnly)
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+
     private func summary(_ item: RowItem, headers: [String]) -> String {
         zip(headers, item.values).prefix(4).map { "\($0): \($1)" }.joined(separator: " · ")
+    }
+}
+
+/// The find field and scope picker above the row stack.
+private struct RowFilterBar: View {
+    @Binding var query: String
+    @Binding var scope: RowScope
+
+    var body: some View {
+        VStack(spacing: 8) {
+            TextField("Find row", text: $query, prompt: Text("Find a row or value"))
+                .textFieldStyle(.roundedBorder)
+            Picker("Show", selection: $scope) {
+                ForEach(RowScope.allCases) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 8)
     }
 }
 
@@ -140,14 +216,14 @@ struct CheckTray: View {
                         HStack {
                             Text("Row \(row)")
                             Spacer()
-                            Button("Show") { model.showRow(row) }.buttonStyle(.link)
+                            Button("Show") { model.showRow(row, announce: true) }.buttonStyle(.link)
                         }
                     }
                 }
                 if !report.unmappedFields.isEmpty || !report.unusedColumns.isEmpty {
                     Section("For information") {
-                        if !report.unmappedFields.isEmpty { Text("Left blank: " + report.unmappedFields.joined(separator: ", ")) }
-                        if !report.unusedColumns.isEmpty { Text("Columns not used: " + report.unusedColumns.joined(separator: ", ")) }
+                        if !report.unmappedFields.isEmpty { Text("Left blank: \(report.unmappedFields.joined(separator: ", "))") }
+                        if !report.unusedColumns.isEmpty { Text("Columns not used: \(report.unusedColumns.joined(separator: ", "))") }
                     }
                     .foregroundStyle(.foundrySecondary)
                 }
@@ -161,14 +237,19 @@ struct CheckTray: View {
     @ViewBuilder private func overview(_ report: ValidationReport) -> some View {
         let bad = report.rowsWithErrors.count
         if report.canMerge {
-            StatusLabel(text: report.includedRows.count == 1 ? "The included row passes the checks" : "All \(report.includedRows.count) included rows pass the checks", kind: .ready)
+            let included = report.includedRows.count
+            StatusLabel(text: included == 1
+                        ? String(localized: "The included row passes the checks")
+                        : String(localized: "All \(included) included rows pass the checks"), kind: .ready)
         } else {
-            StatusLabel(text: "\(counted(bad, "row")) with problems · \(counted(report.planErrors.count, "setting problem"))", kind: .problem)
+            let rowsText = String(localized: "\(bad) rows with problems")
+            let settingsText = String(localized: "\(report.planErrors.count) setting problems")
+            StatusLabel(text: "\(rowsText) · \(settingsText)", kind: .problem)
         }
         Text("Checked: column mapping, checkbox words, choice and radio options, text length. Not checked: calculated fields, scripts, how text fits the box.")
             .font(.caption).foregroundStyle(.foundrySecondary)
         if bad > 0 {
-            Button(bad == 1 ? "Exclude 1 Row With Problems" : "Exclude \(bad) Rows With Problems") { model.excludeRowsWithProblems() }.disabled(model.isRunning)
+            Button("Exclude \(bad) Rows With Problems") { model.excludeRowsWithProblems() }.disabled(model.isRunning)
         }
     }
 
@@ -185,6 +266,10 @@ struct CheckTray: View {
                 .accessibilityHidden(true)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(issue.severity == .error ? "Problem" : "Warning"): \(issue.field ?? "") \(issue.message)")
+        .accessibilityLabel("\(severityName(issue.severity)): \(issue.field ?? "") \(issue.message)")
+    }
+
+    private func severityName(_ severity: MergeIssue.Severity) -> String {
+        severity == .error ? String(localized: "Problem") : String(localized: "Warning")
     }
 }

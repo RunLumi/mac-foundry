@@ -5,6 +5,7 @@ Mac Foundry builds professional Mac tools for the one-person economy. The doctri
 | File | What it is |
 |---|---|
 | [STRATEGY.md](STRATEGY.md) | Operating doctrine: ICP, rubric, pricing, acquisition economics, 90-day plan |
+| [Idea intake registry](../ideas/README.md) | Shared-format imported hypotheses; does not alter the scored research ledger or paid-evidence gate |
 | [opportunities.json](opportunities.json) | Stage A research ledger: 30 niches with sourced competitors, prices, complaints and rubric scores |
 | [evidence.json](evidence.json) | What actually happened: paid commitments and experiments. Only real events. |
 | [LEDGER.md](LEDGER.md) | Generated report: ranking, shortlist and production gate per niche |

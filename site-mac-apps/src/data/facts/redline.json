@@ -1,0 +1,140 @@
+{
+  "slug": "redline",
+  "name": "Redline",
+  "storeName": "Redline: Compare Documents",
+  "subtitle": "PDF and Word redlines, offline",
+  "track": "professional-demo",
+  "primaryQuery": "compare two contracts offline mac",
+  "tagline": "Compare two contract drafts, PDF or Word, and export a redline PDF",
+  "job": "Two versions of a document (PDF, Word, RTF, text or Markdown) go in; a numbered list of every insertion, deletion, replacement and moved paragraph, and a redline PDF, come out.",
+  "summary": "Redline compares two versions of a document on your Mac and shows each change as a numbered proof mark in the text and a numbered note in the margin. It compares PDF with PDF, PDF with Word, or any mix of the supported formats, and ignores reflowed lines, soft hyphens, ligatures and (optionally) quote styles so they do not show up as changes. The redline PDF export carries a cover page with both files' SHA-256 fingerprints, the marked-up text and a numbered change list.",
+  "audience": [
+    "Intended for solo lawyers, contract managers and consultants who negotiate contracts on their own Mac"
+  ],
+  "inputs": [
+    "PDF with a text layer (.pdf)",
+    "Word (.docx, .doc)",
+    "Rich text (.rtf)",
+    "Plain text (.txt)",
+    "Markdown (.md)"
+  ],
+  "outputs": [
+    "In-app redline with strikethrough deletions, underlined insertions and numbered margin notes",
+    "Redline PDF: cover page (file names, SHA-256, date, counts, legend), marked-up text, numbered change list, page numbers",
+    "Plain-text change list copied to the clipboard"
+  ],
+  "steps": [
+    "Drop the Original and Revised drafts on the window, or drop both at once (the older file becomes the Original)",
+    "Choose Compare (⌘R)",
+    "Step through the numbered changes with ⌘] and ⌘[, or filter to one kind of change",
+    "Export Redline PDF (⌘E); Redline first checks both files are unchanged since the comparison"
+  ],
+  "features": [
+    "Word-level, paragraph-aware comparison; an exactly moved paragraph is shown as one move",
+    "Insertions, deletions, replacements and moves, each numbered, with paragraph and (for PDFs) page",
+    "Show one kind of change at a time (⌘1–⌘5) with stable change numbers",
+    "Find in changes (⌘F) to list only changes containing a word",
+    "Copy the whole change list (⇧⌘C) or one change (⌥⌘C) as plain text",
+    "Choose both versions at once (⌥⌘O); warns when the Original is newer than the Revised",
+    "Refuses to compare a file with itself, and refuses export if either draft changed or went missing after Compare",
+    "Clear errors for locked PDFs, PDFs without a text layer, empty, unsupported and over-limit files"
+  ],
+  "privacy": {
+    "processing": "All reading, comparison and PDF export run on this Mac.",
+    "network": "None. The app has no network entitlement and its source contains no network calls.",
+    "account": "No account or sign-in.",
+    "permissions": [
+      "Files and folders you choose in the Open or Save panel (read and write)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Vietnamese",
+      "Chinese (Simplified)",
+      "Chinese (Traditional)",
+      "Dutch",
+      "Polish",
+      "Turkish",
+      "Swedish",
+      "Indonesian"
+    ]
+  },
+  "limits": [
+    "Compares text only: not formatting, images, tables as tables, headers and footers as structure, footnotes, comments or tracked changes inside the files",
+    "PDFs without a text layer need OCR first; Redline does not do OCR",
+    "A paragraph that was moved and also edited, or a moved sentence, is shown as a deletion plus an insertion",
+    "No Word (.docx) redline output and no batch or folder comparison",
+    "Files are limited to 2,000 pages, 2 million characters or 200 MB",
+    "The redline PDF export is in English; interface translations are machine-drafted and not native-reviewed"
+  ],
+  "alternatives": [
+    {
+      "name": "Microsoft Word Compare",
+      "what": "Built-in document comparison in Word",
+      "gap": "Compares Word documents with Word documents only; no PDF to PDF or PDF to Word comparison",
+      "source": "strategy/validation/document-compare.md",
+      "checked": null
+    },
+    {
+      "name": "Draftable",
+      "what": "Document comparison and redlining sold as an annual subscription",
+      "gap": "Its pricing page listed Mac support as coming later, not available",
+      "source": "strategy/validation/document-compare.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "DocCompare",
+      "what": "Mac document comparison app",
+      "gap": "Few App Store ratings (5, averaging 3.4) at the time of research",
+      "source": "strategy/validation/document-compare.md",
+      "checked": "2026-12-07"
+    }
+  ],
+  "difference": "It compares a PDF with a PDF or a Word file on the Mac without uploading either draft, which Word's built-in Compare (Word to Word only) does not do, and exports a numbered redline PDF whose change numbers match the in-app list.",
+  "faqs": [
+    {
+      "q": "Can I compare a PDF with a Word document on a Mac?",
+      "a": "Yes. Redline compares any mix of PDF, Word (.docx, .doc), RTF, plain text and Markdown. PDFs need a text layer; scanned PDFs need OCR first."
+    },
+    {
+      "q": "Does Redline upload my contracts?",
+      "a": "No. Comparison and export run on your Mac, there is no account, and the app has no network access."
+    },
+    {
+      "q": "Will reflowed PDF lines show up as changes?",
+      "a": "No. Paragraph breaks and whitespace are not compared, and ligatures, soft hyphens and zero-width characters are normalised. Curly and straight quotes are treated as equal by default, with a toggle."
+    },
+    {
+      "q": "Does it compare formatting or tracked changes?",
+      "a": "No. Redline compares text. It does not compare formatting, images, tables as tables, comments or tracked changes inside the files."
+    },
+    {
+      "q": "What does the exported redline PDF contain?",
+      "a": "A cover page with both file names, their SHA-256 fingerprints, the date, change counts and a legend; the marked-up text; and a numbered list of changes, with page numbers."
+    },
+    {
+      "q": "Is Redline legal advice?",
+      "a": "No. It shows what text changed between two drafts. It does no clause-level or AI legal analysis."
+    }
+  ],
+  "sources": [
+    "Apps/Redline/PRODUCT.md",
+    "Apps/Redline/DESIGN.md",
+    "Apps/Redline/APP-STORE.md",
+    "Apps/Redline/App.entitlements",
+    "Apps/Redline/project.yml",
+    "Apps/Redline/Resources/Localizable.xcstrings",
+    "strategy/validation/document-compare.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

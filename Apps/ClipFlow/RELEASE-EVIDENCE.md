@@ -143,3 +143,13 @@ This action compiles the app and XCTest overlay only. **No test case ran.** It d
 - No network API or URL in `Apps/ClipFlow/Sources` (grep). Entitlements unchanged (app sandbox only).
 - Gates: unit-level evidence only for G02 (kind and warnings with symbol and words), G05 (History menu and keys exist; keyboard-only walkthrough not run), G06 (row labels, named actions and announcements in code; no manual VoiceOver). No gate is marked passed.
 - Not run: UI walkthrough and screenshots (it writes the system clipboard; not needed because 0.1.0 is in review), manual VoiceOver and Full Keyboard Access, German/French layout at minimum sizes, Dark Mode capture, physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12), native-speaker review of translations.
+
+## mac-improve 2026-12-17 04:38 — source changes for the next version (no build uploaded)
+- Source: branch `feat/mac-improve-ClipFlow-20261217-0438` from `origin/main` `befe2fa`. Mac mini M4, macOS 27.2.1, Xcode 27.2.
+- `xcodebuild test -project ClipFlow.xcodeproj -scheme ClipFlow -destination platform=macOS -derivedDataPath $TMPDIR/clipflow-dd-r -skip-testing:ClipFlowUITests CODE_SIGNING_ALLOWED=NO`: Executed 102 tests, 0 failures, TEST SUCCEEDED (69 before this run).
+- App coverage (`-enableCodeCoverage YES`, `xccov`): base 64.94% (878/1352), branch 68.83% (1062/1543). `ClipMenuBarView` 0% (view body; UI automation not run).
+- Unsigned Release build (`CODE_SIGNING_ALLOWED=NO`): BUILD SUCCEEDED; 15 `.lproj` (de, es, fr, it, ja, ko, pt-BR, vi, zh-Hans, zh-Hant, nl, pl, tr, sv, id).
+- Repo-root `swift test`: exit 0, 111 XCTests, 0 failures.
+- No network API or URL in `Apps/ClipFlow/Sources` (grep). Entitlements unchanged (app sandbox only).
+- Gates: unit-level evidence only for G02, G05 and G06 (see the run log). No gate is marked passed.
+- Not run: UI walkthrough, screenshots and accessibility audit (screen locked), live ⌘1–⌘9 in the menu-bar panel, manual VoiceOver and Full Keyboard Access, long-language layout, Dark Mode capture, physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12), native-speaker review of translations. No signed build, upload or submission: 0.1.0 (2) is WAITING_FOR_REVIEW.

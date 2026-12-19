@@ -1,0 +1,115 @@
+{
+  "slug": "workspaceflow",
+  "name": "WorkspaceFlow",
+  "storeName": "WorkspaceFlow",
+  "subtitle": "Save and restore layouts",
+  "track": "parked-lifetime",
+  "primaryQuery": "restore window layout mac",
+  "tagline": "Save where your app windows are and put them back later",
+  "job": "Capture the positions and sizes of windows from running apps, then restore matched windows to those positions, with a result for each window.",
+  "summary": "WorkspaceFlow captures a snapshot of eligible windows from running apps, lets you review the matches, and moves those windows back to their saved positions and sizes after you confirm. You can save a layout as a JSON file and open it later. It uses macOS Accessibility permission to move other apps' windows and reports which windows were restored or skipped.",
+  "audience": [
+    "Intended for Mac users who rearrange the same set of app windows repeatedly"
+  ],
+  "inputs": [
+    "Windows of apps that are currently running",
+    "A previously saved layout JSON file (optional)"
+  ],
+  "outputs": [
+    "Windows moved and resized to the saved layout, with a per-window outcome",
+    "A layout JSON file containing app identifiers, window titles and geometry, when you save one"
+  ],
+  "steps": [
+    "Grant Accessibility permission when asked (Check permission ⇧⌘P)",
+    "Capture windows (⇧⌘C) and review the eligible windows",
+    "Optionally save the layout as a file (⌘S) or open one later (⌘O)",
+    "Restore the snapshot (⇧⌘R) and confirm",
+    "Read the per-window results"
+  ],
+  "features": [
+    "Snapshot of up to 20 apps and 60 windows from running apps",
+    "Restore after explicit confirmation, with a per-window outcome",
+    "Matches windows by app and unique window title, including apps that were restarted",
+    "Save and open layouts as JSON files you control; the app itself keeps no layouts",
+    "Saved positions are checked against the visible displays; fully off-screen windows are skipped",
+    "Layout menu: Check permission ⇧⌘P, Capture windows ⇧⌘C, Restore snapshot ⇧⌘R, Open layout ⌘O, Save layout ⌘S, Clear ⇧⌘⌫"
+  ],
+  "privacy": {
+    "processing": "Window positions and titles are read and set on your Mac through macOS Accessibility. Layouts are kept only in the session unless you save a file.",
+    "network": "None. WorkspaceFlow makes no network connections: its source contains no network calls. It is not sandboxed, because moving other apps' windows needs Accessibility access. No telemetry or analytics.",
+    "account": "No account needed.",
+    "permissions": [
+      "Accessibility permission (to read and move other apps' windows)",
+      "Not sandboxed: macOS does not allow sandboxed apps to control other apps' windows through Accessibility",
+      "Layout files you choose to open or save"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Vietnamese",
+      "Simplified Chinese"
+    ]
+  },
+  "limits": [
+    "Requires Accessibility permission",
+    "Only titled, uniquely matched, non-minimized windows of apps that are already running; it does not launch apps",
+    "Does not move windows between Spaces or restore full-screen windows; some apps reject window moves",
+    "Restores only on displays with the same geometry as when captured",
+    "Saved layout files include app identifiers and window titles, which can be sensitive",
+    "Distributed outside the Mac App Store (Developer ID) because it is not sandboxed. Restoring on a signed Mac has not yet been verified, and interface strings for 9 languages besides English are machine-drafted and not native-reviewed"
+  ],
+  "alternatives": [
+    {
+      "name": "Magnet",
+      "what": "Workspace manager listed in the project's paid-chart research",
+      "gap": null,
+      "source": "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+      "checked": "2026-12-06"
+    }
+  ],
+  "difference": "WorkspaceFlow restores a saved arrangement of specific app windows and reports the result for each window instead of claiming everything was restored.",
+  "faqs": [
+    {
+      "q": "Can I save and restore my window layout on a Mac?",
+      "a": "Yes. WorkspaceFlow captures the positions and sizes of eligible windows from running apps and restores them after you confirm."
+    },
+    {
+      "q": "Why does WorkspaceFlow need Accessibility permission?",
+      "a": "macOS only lets an app read and move other apps' windows through the Accessibility system, which you must allow in System Settings."
+    },
+    {
+      "q": "Will it open my apps for me?",
+      "a": "No. Apps must already be running; it does not launch apps, switch Spaces or restore full-screen windows."
+    },
+    {
+      "q": "Does it work with multiple monitors?",
+      "a": "It restores on displays with the same geometry as when the layout was captured; windows that would be fully off-screen are skipped."
+    },
+    {
+      "q": "Where are my layouts stored?",
+      "a": "Only in the current session, or in a JSON file you choose to save. The file includes window titles, so treat it as sensitive."
+    }
+  ],
+  "sources": [
+    "Apps/WorkspaceFlow/PRODUCT.md",
+    "Apps/WorkspaceFlow/DESIGN.md",
+    "Apps/WorkspaceFlow/FEATURE-REVISION.md",
+    "Apps/WorkspaceFlow/STORE-LISTING.md",
+    "Apps/WorkspaceFlow/project.yml",
+    "Apps/WorkspaceFlow/Sources/App.swift",
+    "Apps/WorkspaceFlow/Sources/WorkspaceFlowPresentation.swift",
+    "Apps/WorkspaceFlow/Resources/Localizable.xcstrings",
+    "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

@@ -1,5 +1,6 @@
 name: ScreenText
 options:
+  developmentLanguage: en
   deploymentTarget:
     macOS: "15.0"
 packages:
@@ -44,6 +45,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.screentext.tests
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ScreenText.app/Contents/MacOS/ScreenText"
+        BUNDLE_LOADER: "$(TEST_HOST)"
   ScreenTextUITests:
     type: bundle.ui-testing
     platform: macOS

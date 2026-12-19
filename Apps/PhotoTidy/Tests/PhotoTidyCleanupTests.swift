@@ -95,6 +95,7 @@ final class PhotoTidyCleanupTests: XCTestCase {
         )
 
         XCTAssertEqual(result?.fileName, candidate.url.lastPathComponent)
+        XCTAssertEqual(result?.url, candidate.url)
         XCTAssertEqual(mover.movedURLs, [candidate.url.standardizedFileURL])
         XCTAssertTrue(FileManager.default.fileExists(atPath: candidate.url.path))
         XCTAssertEqual(SHA256.hash(data: try Data(contentsOf: candidate.url)), originalHash)

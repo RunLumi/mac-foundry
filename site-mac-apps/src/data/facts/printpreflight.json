@@ -1,0 +1,143 @@
+{
+  "slug": "printpreflight",
+  "name": "PrintPreflight",
+  "storeName": "Print Preflight",
+  "subtitle": "Check PDF page geometry",
+  "track": "professional-preview",
+  "primaryQuery": "print pdf preflight mac",
+  "tagline": "Check trim, bleed and media boxes across a batch of PDFs",
+  "job": "Add a batch of PDFs or job folders and get per-file page-geometry findings plus a review PDF to send with the job.",
+  "summary": "Print Preflight reads the trim box, bleed box and media box of every page in a batch of PDFs and compares them with a minimum bleed and an optional target trim size. Findings are grouped by file, and you can export a review PDF that lists the criteria used, the findings and what was not checked. Source PDFs are only read, never changed.",
+  "audience": [
+    "Intended for small print shops",
+    "Intended for packaging and prepress designers"
+  ],
+  "inputs": [
+    "PDF files",
+    "Folders of PDFs (job folders)",
+    "A minimum bleed (0–30 mm) and an optional target trim size"
+  ],
+  "outputs": [
+    "Findings grouped by file, each with a status symbol and word",
+    "A review PDF listing the criteria, findings, a summary line and what was not checked"
+  ],
+  "steps": [
+    "Add PDFs or job folders with ⌘O or by dragging them from Finder into the window",
+    "Set the minimum bleed and, optionally, a trim size preset or a custom size",
+    "Inspect the batch with ⌘R",
+    "Read the findings grouped by file (Warnings and To review counts)",
+    "Export the review PDF with ⌘E"
+  ],
+  "features": [
+    "Batch inspection of trim, bleed and media boxes on every page",
+    "Minimum bleed check between 0 and 30 mm, with an inline message when a setting is out of range",
+    "Trim size presets: A4, A5, A6, US Letter, US Legal and business card, plus custom sizes",
+    "Findings grouped by file, each status shown with a symbol and a word and read by VoiceOver as one sentence",
+    "Review PDF export that lists the settings used, the findings and the checks not performed",
+    "Finder drag and drop of PDFs or folders, naming any item that was refused",
+    "Proof menu shortcuts: Add files ⌘O, Inspect ⌘R, Cancel ⌘., Export review PDF ⌘E, Clear ⇧⌘⌫",
+    "Changing the files or geometry settings clears stale findings"
+  ],
+  "privacy": {
+    "processing": "All inspection runs on this Mac; source PDFs are opened read-only and never modified.",
+    "network": "None. The app has no network entitlement and the source contains no network calls.",
+    "account": "No account.",
+    "permissions": [
+      "Files and folders you choose (read/write, for adding PDFs and saving the review PDF)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Vietnamese",
+      "Chinese (Simplified)",
+      "Interface localized in 9 languages besides English; translations are machine-drafted and not yet native-reviewed. Findings and the review PDF are in English."
+    ]
+  },
+  "limits": [
+    "Not a PDF/X validator and does not certify that a file is ready for press",
+    "Does not check artwork, colour (RGB or CMYK), ink coverage, spot colours, fonts, image resolution or overprint",
+    "Checks the page boxes only; it does not confirm that artwork actually reaches the bleed",
+    "Does not fix PDFs; source files are never altered",
+    "Findings and the review PDF are in English only",
+    "A page canvas with drawn guides is planned but not built in this version"
+  ],
+  "alternatives": [
+    {
+      "name": "Enfocus PitStop Pro",
+      "what": "Preflight and editing plug-in for Adobe Acrobat",
+      "gap": "Subscription priced (vendor page) and requires Acrobat Standard or Pro",
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "PDF Checkpoint 2 (Zevrix)",
+      "what": "Mac-native PDF preflight covering fonts, colour and resolution",
+      "gap": "Its product page did not mention bleed or ink coverage checks",
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "Adobe Acrobat Pro Preflight",
+      "what": "Built-in preflight in Acrobat Pro",
+      "gap": null,
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "macOS Preview / ColorSync Utility",
+      "what": "Built-in macOS tools",
+      "gap": "Show some PDF information only; no batch geometry check",
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    }
+  ],
+  "difference": "It checks page-box geometry across a whole batch of PDFs on the Mac without Acrobat, and the review PDF states exactly which settings were used and which checks were not performed.",
+  "faqs": [
+    {
+      "q": "Can I check PDF bleed on a Mac without Acrobat?",
+      "a": "Yes. Print Preflight reads each page's bleed box and compares it with a minimum bleed you set, from 0 to 30 mm. It checks the box geometry, not whether the artwork actually extends into the bleed."
+    },
+    {
+      "q": "Is Print Preflight a PDF/X validator?",
+      "a": "No. It does not validate PDF/X and does not check colour, ink coverage, spot colours, fonts, image resolution or overprint. Your printer still needs to approve the job."
+    },
+    {
+      "q": "Does it change my PDF files?",
+      "a": "No. Source PDFs are only read. The only file it writes is the review PDF you choose to export."
+    },
+    {
+      "q": "Can it check a whole job folder at once?",
+      "a": "Yes. Add several PDFs or folders with ⌘O or by dragging them from Finder, then inspect the batch with ⌘R. Findings are grouped by file."
+    },
+    {
+      "q": "Do my files leave my Mac?",
+      "a": "No. The app has no network access and needs no account; inspection runs locally."
+    },
+    {
+      "q": "Which trim sizes are built in?",
+      "a": "A4, A5, A6, US Letter, US Legal and business card presets, or you can enter a custom width and height."
+    }
+  ],
+  "sources": [
+    "Apps/PrintPreflight/PRODUCT.md",
+    "Apps/PrintPreflight/DESIGN.md",
+    "Apps/PrintPreflight/STORE-LISTING.md",
+    "Apps/PrintPreflight/App.entitlements",
+    "Apps/PrintPreflight/project.yml",
+    "Apps/PrintPreflight/Sources/TrimProfile.swift",
+    "Apps/PrintPreflight/Resources/Localizable.xcstrings",
+    "docs/PRODUCT-PREVIEW.md",
+    "strategy/LEDGER.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

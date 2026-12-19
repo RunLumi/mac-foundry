@@ -14,6 +14,16 @@ struct ClipDesk: View {
         Binding(get: { history.isCapturing }, set: { $0 ? history.startCapture() : history.pauseCapture() })
     }
 
+    /// Shown in the reading pane when no clip is selected. Falls back to the selection prompt, which is what applies here.
+    private var emptyState: ClipEmptyState {
+        ClipEmptyState.resolve(
+            clipCount: history.clips.count,
+            visibleCount: history.visibleClips.count,
+            isCapturing: history.isCapturing,
+            hasSelection: history.hasSelection
+        ) ?? .nothingSelected
+    }
+
     private func factsRow(for clip: Clip) -> some View {
         let facts = ClipFacts(text: clip.text)
         return VStack(alignment: .leading, spacing: 2) {
@@ -98,6 +108,12 @@ struct ClipDesk: View {
                                 history.copyBack(clip.id)
                             }
                             .buttonStyle(.borderedProminent)
+                            if ClipTrim.trimmed(clip.text) != nil {
+                                Button("Copy Trimmed", systemImage: "scissors") {
+                                    history.copyBack(clip.id, trimmed: true)
+                                }
+                                .help("Copy without leading or trailing spaces and line breaks. The saved item is not changed.")
+                            }
                             Button(clip.pinned ? String(localized: "Unpin") : String(localized: "Pin")) { history.togglePinned(clip.id) }
                             Button("Remove from history", role: .destructive) { history.remove(clip.id) }
                         }
@@ -105,11 +121,8 @@ struct ClipDesk: View {
                     .padding(12)
                     .frame(minWidth: 280)
                 } else {
-                    WorkspaceEmptyState(
-                        String(localized: "Select a recent copy"),
-                        systemImage: "clipboard",
-                        detail: String(localized: "Enable capture, then copy text in any app.")
-                    )
+                    ClipEmptyStateView(state: emptyState, history: history)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
             HStack {
@@ -122,6 +135,7 @@ struct ClipDesk: View {
                 Spacer()
             }
         }
+        .clipQuickCopyKeys(history)
         .foundryWorkspace()
         .onChange(of: history.searchFocusToken) { _, _ in searchFocused = true }
         .onDisappear { history.mainWindowDidClose() }
