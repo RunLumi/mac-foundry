@@ -127,3 +127,14 @@ Changes: Find in changes (⌘F); Copy Selected Change (⌥⌘C) and note shortcu
 - Physical-device QA on other Macs and independent review: not run (founder waiver 2026-12-12). UI walkthrough, accessibility audit, manual VoiceOver/keyboard: not run (screen locked).
 - Publication approval: founder's standing authorization of 2026-12-12 for the mac-improve cycle; release type AFTER_APPROVAL, so an approved build goes on sale without a separate release step.
 - App Review: submitted 2026-12-17 23:13 +07, submission `92def247-5dce-48bc-aa65-70b2296e055a`, state WAITING_FOR_REVIEW.
+
+## mac-improve run 2026-12-19 10:39 (branch `feat/mac-improve-Redline-20261219-1039`)
+
+Changes: Go to Change (⌘L); Export Change List as CSV (⇧⌘E, formula-like cells neutralised); Copy Shown Changes (⇧⌥⌘C); slip shortcut menu (Show in Finder, Open in Default App, Remove File); four more languages (da, fi, nb, cs; 132 keys × 19) and 1.0.4 listings for 20 locales. See [ideas](docs/improvements/ideas-20261219-1039.md) and [run log](../../docs/mac-improve-runs/20261219-1039-Redline.md).
+
+- `swift test` (repo root, own scratch path): exit 0, 111 test cases passed, 0 failed.
+- `xcodebuild test … -skip-testing:RedlineUITests CODE_SIGNING_ALLOWED=NO -enableCodeCoverage YES` (DerivedData on the internal disk): **Executed 196 tests, 0 failures, TEST SUCCEEDED** (50 new). Redline.app line coverage 91.97 % → 92.15 %.
+- Release build (unsigned): BUILD SUCCEEDED; 20 `.lproj` folders.
+- Gate movement (unit-level evidence only, none marked passed): G02/G05 Go to Change and shown-change copy; G08 non-destructive CSV export with injection guard; G13 catalog completeness for 19 locales (not native-reviewed).
+- Not run: accessibility audit (UI test runner hung before establishing connection), UI walkthrough and screenshots, VoiceOver/Full Keyboard Access by hand, the CSV save panel and the slip menu on screen, physical-device QA on other Macs and independent review (not run, founder waiver 2026-12-12).
+

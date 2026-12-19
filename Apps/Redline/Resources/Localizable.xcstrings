@@ -3,6 +3,18 @@
   "strings": {
     "%@ file slip": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lístek souboru %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-filslip"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -13,6 +25,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ficha de archivo de %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-tiedostolappu"
           }
         },
         "fr": {
@@ -43,6 +61,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 파일 슬립"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-filslip"
           }
         },
         "nl": {
@@ -97,6 +121,18 @@
     },
     "%@: %@, %@, %@, %@": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@, %@, %@, %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@, %@, %@, %@"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -104,6 +140,12 @@
           }
         },
         "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@, %@, %@, %@"
+          }
+        },
+        "fi": {
           "stringUnit": {
             "state": "translated",
             "value": "%@: %@, %@, %@, %@"
@@ -134,6 +176,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@, %@, %@, %@"
+          }
+        },
+        "nb": {
           "stringUnit": {
             "state": "translated",
             "value": "%@: %@, %@, %@, %@"
@@ -191,6 +239,18 @@
     },
     "%lld changes": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld změn"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ændringer"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -201,6 +261,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld cambios"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld muutosta"
           }
         },
         "fr": {
@@ -231,6 +297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 사항 %lld개"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld endringer"
           }
         },
         "nl": {
@@ -285,6 +357,18 @@
     },
     "%lld deletions": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld odstranění"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sletninger"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -295,6 +379,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld eliminaciones"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld poistoa"
           }
         },
         "fr": {
@@ -325,6 +415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삭제 %lld개"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld slettinger"
           }
         },
         "nl": {
@@ -379,6 +475,18 @@
     },
     "%lld insertions": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld vložení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld indsættelser"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -389,6 +497,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld inserciones"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld lisäystä"
           }
         },
         "fr": {
@@ -419,6 +533,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삽입 %lld개"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld innsettinger"
           }
         },
         "nl": {
@@ -473,6 +593,18 @@
     },
     "%lld moves": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld přesunů"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld flytninger"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -483,6 +615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld movimientos"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld siirtoa"
           }
         },
         "fr": {
@@ -513,6 +651,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이동 %lld개"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld flyttinger"
           }
         },
         "nl": {
@@ -567,6 +711,18 @@
     },
     "%lld of %@ shown": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zobrazeno %lld z %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld af %@ vises"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -577,6 +733,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld de %@ mostrados"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %@ näkyvissä"
           }
         },
         "fr": {
@@ -607,6 +769,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%2$@ 중 %1$lld개 표시됨"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld av %@ vises"
           }
         },
         "nl": {
@@ -659,8 +827,139 @@
         }
       }
     },
+    "%lld of %lld changes shown": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazeno %1$lld z %2$lld změn"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viser %1$lld af %2$lld ændringer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld von %2$lld Änderungen angezeigt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se muestran %1$lld de %2$lld cambios"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytetään %1$lld / %2$lld muutosta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld sur %2$lld modifications affichées"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menampilkan %1$lld dari %2$lld perubahan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrate %1$lld di %2$lld modifiche"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld 件中 %1$lld 件の変更を表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전체 %2$lld개 변경 중 %1$lld개 표시"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viser %1$lld av %2$lld endringer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld van %2$lld wijzigingen getoond"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokazano %1$lld z %2$lld zmian"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrando %1$lld de %2$lld alterações"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld av %2$lld ändringar visas"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld değişiklikten %1$lld tanesi gösteriliyor"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang hiển thị %1$lld trên %2$lld thay đổi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示 %2$lld 处修改中的 %1$lld 处"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示 %2$lld 處修改中的 %1$lld 處"
+          }
+        }
+      }
+    },
     "%lld replacements": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld nahrazení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld erstatninger"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -671,6 +970,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld sustituciones"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld korvausta"
           }
         },
         "fr": {
@@ -701,6 +1006,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "대체 %lld개"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld erstatninger"
           }
         },
         "nl": {
@@ -755,6 +1066,18 @@
     },
     "%lld words added, %lld words removed": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "přidáno %lld slov, odebráno %lld slov"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ord tilføjet, %lld ord fjernet"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -765,6 +1088,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld palabras añadidas, %lld palabras eliminadas"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sanaa lisätty, %lld sanaa poistettu"
           }
         },
         "fr": {
@@ -795,6 +1124,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "단어 %lld개 추가, 단어 %lld개 삭제"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ord lagt til, %lld ord fjernet"
           }
         },
         "nl": {
@@ -849,6 +1184,18 @@
     },
     "+%lld / −%lld words": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld / −%lld slov"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld / −%lld ord"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -859,6 +1206,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "+%lld / −%lld palabras"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld / −%lld sanaa"
           }
         },
         "fr": {
@@ -889,6 +1242,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "+%lld / −%lld 단어"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld / −%lld ord"
           }
         },
         "nl": {
@@ -943,6 +1302,18 @@
     },
     ", ": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", "
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", "
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -950,6 +1321,12 @@
           }
         },
         "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", "
+          }
+        },
+        "fi": {
           "stringUnit": {
             "state": "translated",
             "value": ", "
@@ -980,6 +1357,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", "
+          }
+        },
+        "nb": {
           "stringUnit": {
             "state": "translated",
             "value": ", "
@@ -1037,6 +1420,18 @@
     },
     "1 change": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 změna"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 ændring"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1047,6 +1442,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 cambio"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 muutos"
           }
         },
         "fr": {
@@ -1077,6 +1478,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 사항 1개"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 endring"
           }
         },
         "nl": {
@@ -1131,6 +1538,18 @@
     },
     "1 deletion": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 odstranění"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 sletning"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1141,6 +1560,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 eliminación"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 poisto"
           }
         },
         "fr": {
@@ -1171,6 +1596,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삭제 1개"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 sletting"
           }
         },
         "nl": {
@@ -1225,6 +1656,18 @@
     },
     "1 insertion": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 vložení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 indsættelse"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1235,6 +1678,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 inserción"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 lisäys"
           }
         },
         "fr": {
@@ -1265,6 +1714,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삽입 1개"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 innsetting"
           }
         },
         "nl": {
@@ -1319,6 +1774,18 @@
     },
     "1 move": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 přesun"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 flytning"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1329,6 +1796,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 movimiento"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 siirto"
           }
         },
         "fr": {
@@ -1359,6 +1832,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이동 1개"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 flytting"
           }
         },
         "nl": {
@@ -1413,6 +1892,18 @@
     },
     "1 replacement": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 nahrazení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 erstatning"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1423,6 +1914,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 sustitución"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 korvaus"
           }
         },
         "fr": {
@@ -1453,6 +1950,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "대체 1개"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 erstatning"
           }
         },
         "nl": {
@@ -1507,6 +2010,18 @@
     },
     "All Changes": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Všechny změny"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle ændringer"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1517,6 +2032,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todos los cambios"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaikki muutokset"
           }
         },
         "fr": {
@@ -1547,6 +2068,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "모든 변경 사항"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle endringer"
           }
         },
         "nl": {
@@ -1601,6 +2128,18 @@
     },
     "Both slips hold the same file. Choose the other version for one of them.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oba lístky obsahují stejný soubor. Pro jeden z nich vyberte jinou verzi."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begge slips indeholder den samme fil. Vælg den anden version for et af dem."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1611,6 +2150,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ambas fichas contienen el mismo archivo. Elija otra versión para una de ellas."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Molemmissa lapuissa on sama tiedosto. Valitse toiselle niistä toinen versio."
           }
         },
         "fr": {
@@ -1641,6 +2186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "두 슬립에 같은 파일이 있습니다. 한쪽에는 다른 버전을 선택하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begge slipsene inneholder den samme filen. Velg den andre versjonen for en av dem."
           }
         },
         "nl": {
@@ -1695,6 +2246,18 @@
     },
     "Cancel": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrušit"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuller"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1705,6 +2268,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peru"
           }
         },
         "fr": {
@@ -1735,6 +2304,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "취소"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avbryt"
           }
         },
         "nl": {
@@ -1787,8 +2362,139 @@
         }
       }
     },
+    "Change": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Změna"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ændring"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambio"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muutos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modification"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perubahan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifica"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "변경"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endring"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wijziging"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmiana"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alteração"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändring"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklik"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thay đổi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改"
+          }
+        }
+      }
+    },
     "Change %lld": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Změna %lld"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ændring %lld"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1799,6 +2505,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cambio %lld"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muutos %lld"
           }
         },
         "fr": {
@@ -1829,6 +2541,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 %lld"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endring %lld"
           }
         },
         "nl": {
@@ -1883,6 +2601,18 @@
     },
     "Change %lld of %lld": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Změna %lld z %lld"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ændring %lld af %lld"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1893,6 +2623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cambio %lld de %lld"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muutos %lld / %lld"
           }
         },
         "fr": {
@@ -1923,6 +2659,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 %lld / %lld"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endring %lld av %lld"
           }
         },
         "nl": {
@@ -1977,6 +2719,18 @@
     },
     "Change %lld of %lld, %@": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Změna %lld z %lld, %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ændring %lld af %lld, %@"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -1987,6 +2741,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cambio %lld de %lld, %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muutos %lld / %lld, %@"
           }
         },
         "fr": {
@@ -2017,6 +2777,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 %lld / %lld, %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endring %lld av %lld, %@"
           }
         },
         "nl": {
@@ -2071,6 +2837,18 @@
     },
     "Change %lld of %lld, %@, %@": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Změna %lld z %lld, %@, %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ændring %lld af %lld, %@, %@"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2081,6 +2859,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cambio %lld de %lld, %@, %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muutos %lld / %lld, %@, %@"
           }
         },
         "fr": {
@@ -2111,6 +2895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 %lld / %lld, %@, %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endring %lld av %lld, %@, %@"
           }
         },
         "nl": {
@@ -2165,6 +2955,18 @@
     },
     "Change %lld · %lld of %lld shown": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Změna %lld · zobrazeno %lld z %lld"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ændring %lld · %lld af %lld vist"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2175,6 +2977,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cambio %lld · %lld de %lld mostrados"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muutos %lld · %lld / %lld näkyvissä"
           }
         },
         "fr": {
@@ -2205,6 +3013,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 %lld · %lld/%lld 표시됨"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endring %lld · %lld av %lld vist"
           }
         },
         "nl": {
@@ -2257,8 +3071,258 @@
         }
       }
     },
+    "Change number": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Číslo změny"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ændringsnummer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderungsnummer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número de cambio"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muutosnumero"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numéro de modification"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nomor Perubahan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numero della modifica"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更番号"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "변경 번호"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endringsnummer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wijzigingsnummer"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numer zmiany"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número da alteração"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändringsnummer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklik numarası"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số thay đổi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改编号"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改編號"
+          }
+        }
+      }
+    },
+    "Changes 1–%lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Změny 1–%lld"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ændringer 1–%lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderungen 1–%lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambios 1–%lld"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muutokset 1–%lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifications 1–%lld"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perubahan 1–%lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifiche 1–%lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更 1–%lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "변경 1–%lld"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endringer 1–%lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wijzigingen 1–%lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmiany 1–%lld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alterações 1–%lld"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändringar 1–%lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklikler 1–%lld"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thay đổi 1–%lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改 1–%lld"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改 1–%lld"
+          }
+        }
+      }
+    },
     "Checking both drafts, then rendering redline PDF…": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrola obou návrhů a vykreslení redline PDF…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollerer begge udkast og gengiver redline-PDF…"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2269,6 +3333,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comprobando ambos borradores y luego generando el PDF de redline…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkistetaan molemmat luonnokset ja luodaan redline-PDF…"
           }
         },
         "fr": {
@@ -2299,6 +3369,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "두 초안을 확인한 뒤 Redline PDF를 렌더링하는 중…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollerer begge utkastene og lager redline-PDF…"
           }
         },
         "nl": {
@@ -2353,6 +3429,18 @@
     },
     "Choose %@ file": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte soubor %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg %@-fil"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2363,6 +3451,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elegir archivo de %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse %@-tiedosto"
           }
         },
         "fr": {
@@ -2393,6 +3487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 파일 선택"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velg %@-fil"
           }
         },
         "nl": {
@@ -2447,6 +3547,18 @@
     },
     "Choose Both Versions…": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vybrat obě verze…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg begge versioner…"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2457,6 +3569,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elegir ambas versiones…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse molemmat versiot…"
           }
         },
         "fr": {
@@ -2487,6 +3605,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "두 버전 모두 선택…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velg begge versjoner…"
           }
         },
         "nl": {
@@ -2541,6 +3665,18 @@
     },
     "Choose Original…": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vybrat původní…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg original…"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2551,6 +3687,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elegir original…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse alkuperäinen…"
           }
         },
         "fr": {
@@ -2581,6 +3723,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "원본 선택…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velg original…"
           }
         },
         "nl": {
@@ -2635,6 +3783,18 @@
     },
     "Choose Revised…": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vybrat revidovaný…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg revideret…"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2645,6 +3805,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elegir versión revisada…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse tarkistettu…"
           }
         },
         "fr": {
@@ -2675,6 +3841,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "수정본 선택…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velg revidert…"
           }
         },
         "nl": {
@@ -2729,6 +3901,18 @@
     },
     "Choose…": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vybrat…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg…"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2739,6 +3923,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elegir…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse…"
           }
         },
         "fr": {
@@ -2769,6 +3959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "선택…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velg…"
           }
         },
         "nl": {
@@ -2823,6 +4019,18 @@
     },
     "Clear Search": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vymazat hledání"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ryd søgning"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2833,6 +4041,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Borrar búsqueda"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyhjennä haku"
           }
         },
         "fr": {
@@ -2863,6 +4077,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "검색 지우기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tøm søk"
           }
         },
         "nl": {
@@ -2917,6 +4137,18 @@
     },
     "Compare": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porovnat"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -2927,6 +4159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparar"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertaa"
           }
         },
         "fr": {
@@ -2957,6 +4195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비교"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign"
           }
         },
         "nl": {
@@ -3011,6 +4255,18 @@
     },
     "Compare Again": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porovnat znovu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign igen"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3021,6 +4277,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Volver a comparar"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertaa uudelleen"
           }
         },
         "fr": {
@@ -3051,6 +4313,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다시 비교"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign igjen"
           }
         },
         "nl": {
@@ -3105,6 +4373,18 @@
     },
     "Compare the two versions (⌘R)": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porovnat obě verze (⌘R)"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign de to versioner (⌘R)"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3115,6 +4395,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparar las dos versiones (⌘R)"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertaa kahta versiota (⌘R)"
           }
         },
         "fr": {
@@ -3145,6 +4431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "두 버전 비교 (⌘R)"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlign de to versjonene (⌘R)"
           }
         },
         "nl": {
@@ -3199,6 +4491,18 @@
     },
     "Compared text, %lld paragraphs": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porovnaný text, %lld odstavců"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlignet tekst, %lld afsnit"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3209,6 +4513,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Texto comparado, %lld párrafos"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertailtu teksti, %lld kappaletta"
           }
         },
         "fr": {
@@ -3239,6 +4549,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비교한 텍스트, 단락 %lld개"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenlignet tekst, %lld avsnitt"
           }
         },
         "nl": {
@@ -3293,6 +4609,18 @@
     },
     "Comparing locally on this Mac…": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porovnání probíhá lokálně na tomto Macu…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenligner lokalt på denne Mac…"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3303,6 +4631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparando localmente en este Mac…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertaillaan paikallisesti tällä Macilla…"
           }
         },
         "fr": {
@@ -3333,6 +4667,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 Mac에서 로컬로 비교하는 중…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenligner lokalt på denne Macen…"
           }
         },
         "nl": {
@@ -3387,6 +4727,18 @@
     },
     "Comparison finished. %@": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porovnání dokončeno. %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenligningen er færdig. %@"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3397,6 +4749,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparación terminada. %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertailu valmis. %@"
           }
         },
         "fr": {
@@ -3427,6 +4785,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비교가 완료되었습니다. %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenligningen er ferdig. %@"
           }
         },
         "nl": {
@@ -3481,6 +4845,18 @@
     },
     "Comparison finished. No differences were found in the compared text.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porovnání dokončeno. V porovnávaném textu nebyly nalezeny žádné rozdíly."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenligningen er færdig. Der blev ikke fundet forskelle i den sammenlignede tekst."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3491,6 +4867,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparación terminada. No se encontraron diferencias en el texto comparado."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertailu valmis. Vertailluista teksteistä ei löytynyt eroja."
           }
         },
         "fr": {
@@ -3521,6 +4903,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비교가 완료되었습니다. 비교한 텍스트에서 차이를 찾지 못했습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammenligningen er ferdig. Det ble ikke funnet forskjeller i den sammenlignede teksten."
           }
         },
         "nl": {
@@ -3573,8 +4961,139 @@
         }
       }
     },
+    "Containing: “%@”": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obsahující: „%@“"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indeholder: „%@“"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enthält: „%@“"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con el texto: “%@”"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sisältää: ”%@”"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contenant : « %@ »"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berisi: “%@”"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contiene: “%@”"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "含む: 「%@」"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "포함: “%@”"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inneholder: «%@»"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bevat: “%@”"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zawierające: „%@”"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contendo: “%@”"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Innehåller: ”%@”"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçeren: “%@”"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chứa: “%@”"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "包含：“%@”"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "包含：「%@」"
+          }
+        }
+      }
+    },
     "Copy Change": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopírovat změnu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér ændring"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3585,6 +5104,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copiar cambio"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi muutos"
           }
         },
         "fr": {
@@ -3615,6 +5140,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 사항 복사"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier endring"
           }
         },
         "nl": {
@@ -3669,6 +5200,18 @@
     },
     "Copy Change List": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopírovat seznam změn"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér ændringsliste"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3679,6 +5222,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copiar lista de cambios"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi muutosluettelo"
           }
         },
         "fr": {
@@ -3709,6 +5258,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 목록 복사"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier endringsliste"
           }
         },
         "nl": {
@@ -3763,6 +5318,18 @@
     },
     "Copy Selected Change": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopírovat vybranou změnu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér valgt ændring"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3773,6 +5340,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copiar cambio seleccionado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi valittu muutos"
           }
         },
         "fr": {
@@ -3803,6 +5376,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "선택한 변경 사항 복사"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier valgt endring"
           }
         },
         "nl": {
@@ -3855,8 +5434,258 @@
         }
       }
     },
+    "Copy Shown Changes": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopírovat zobrazené změny"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér viste ændringer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angezeigte Änderungen kopieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar cambios mostrados"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi näytetyt muutokset"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier les modifications affichées"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin Perubahan yang Ditampilkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia le modifiche visualizzate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示中の変更をコピー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "표시된 변경 사항 복사"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier viste endringer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weergegeven wijzigingen kopiëren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiuj wyświetlone zmiany"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar alterações exibidas"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera visade ändringar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gösterilen Değişiklikleri Kopyala"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép thay đổi đang hiển thị"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝所显示的修改"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷貝所顯示的修改"
+          }
+        }
+      }
+    },
+    "Deleted text": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odstraněný text"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slettet tekst"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelöschter Text"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto eliminado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poistettu teksti"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte supprimé"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teks yang Dihapus"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testo eliminato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除されたテキスト"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제된 텍스트"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slettet tekst"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijderde tekst"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usunięty tekst"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto excluído"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borttagen text"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silinen metin"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Văn bản đã xóa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除的文本"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刪除的文字"
+          }
+        }
+      }
+    },
     "Deletion": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odstranění"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sletning"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3867,6 +5696,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eliminación"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poisto"
           }
         },
         "fr": {
@@ -3897,6 +5732,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삭제"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sletting"
           }
         },
         "nl": {
@@ -3951,6 +5792,18 @@
     },
     "Deletions": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odstranění"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sletninger"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -3961,6 +5814,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eliminaciones"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poistot"
           }
         },
         "fr": {
@@ -3991,6 +5850,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삭제"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slettinger"
           }
         },
         "nl": {
@@ -4045,6 +5910,18 @@
     },
     "Drop a file here": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem přetáhněte soubor"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slip en fil her"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4055,6 +5932,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Suelte un archivo aquí"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pudota tiedosto tähän"
           }
         },
         "fr": {
@@ -4085,6 +5968,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "여기에 파일 놓기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slipp en fil her"
           }
         },
         "nl": {
@@ -4139,6 +6028,18 @@
     },
     "Drop one file on a slip, or two files to fill both.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přetáhněte jeden soubor na lístek, nebo dva soubory pro vyplnění obou."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slip én fil på et slip, eller to filer for at udfylde begge."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4149,6 +6050,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Suelte un archivo en una ficha, o dos archivos para llenar ambas."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pudota yksi tiedosto lappuun tai kaksi tiedostoa molempiin."
           }
         },
         "fr": {
@@ -4179,6 +6086,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "파일 하나는 슬립에, 두 파일은 둘 다 채우도록 놓으세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slipp én fil på et slip, eller to filer for å fylle begge."
           }
         },
         "nl": {
@@ -4233,6 +6146,18 @@
     },
     "Drop the original contract on the left slip and the revised one on the right, then Compare (⌘R). You can also drop both drafts on this desk at once; the older one becomes the original. Redline reads PDF, Word (.docx, .doc), RTF and plain text, marks every inserted, deleted and moved passage, and exports a redline PDF. Files are read on this Mac and never changed.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přetáhněte původní smlouvu na levý lístek a revidovanou na pravý, potom zvolte Porovnat (⌘R). Oba návrhy můžete přetáhnout na tuto plochu najednou; starší se stane původním. Redline čte PDF, Word (.docx, .doc), RTF a prostý text, označí každý vložený, odstraněný a přesunutý úsek a exportuje redline PDF. Soubory se čtou na tomto Macu a nikdy se nemění."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Træk den oprindelige kontrakt til det venstre slip og den reviderede til det højre, og vælg derefter Sammenlign (⌘R). Du kan også trække begge udkast til skrivebordet på én gang; den ældste bliver originalen. Redline læser PDF, Word (.docx, .doc), RTF og almindelig tekst, markerer alle indsatte, slettede og flyttede passager og eksporterer en redline-PDF. Filerne læses på denne Mac og ændres aldrig."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4243,6 +6168,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arrastre el contrato original a la ficha de la izquierda y la versión revisada a la de la derecha, y luego pulse Comparar (⌘R). También puede arrastrar ambos borradores a esta mesa a la vez; el más antiguo será el original. Redline lee archivos PDF, Word (.docx, .doc), RTF y texto sin formato, marca cada pasaje insertado, eliminado o movido y exporta un PDF de redline. Los archivos se leen en este Mac y nunca se modifican."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pudota alkuperäinen sopimus vasemmanpuoleiseen lappuun ja tarkistettu oikeanpuoleiseen, ja valitse sitten Vertaa (⌘R). Voit myös pudottaa molemmat luonnokset tähän pöytään kerralla; vanhemmasta tulee alkuperäinen. Redline lukee PDF-, Word- (.docx, .doc), RTF- ja pelkkää tekstiä, merkitsee kaikki lisätyt, poistetut ja siirretyt kohdat ja vie redline-PDF-tiedoston. Tiedostot luetaan tällä Macilla, eikä niitä muuteta."
           }
         },
         "fr": {
@@ -4273,6 +6204,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "왼쪽 슬립에 원본 계약서를, 오른쪽 슬립에 수정본을 놓은 다음 비교 (⌘R)를 누르세요. 두 초안을 한 번에 이 책상에 놓을 수도 있습니다. 더 오래된 파일이 원본이 됩니다. Redline은 PDF, Word(.docx, .doc), RTF, 일반 텍스트를 읽고 삽입·삭제·이동된 모든 부분을 표시하며 Redline PDF를 내보냅니다. 파일은 이 Mac에서 읽히며 절대 변경되지 않습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slipp den opprinnelige kontrakten på det venstre slipset og den reviderte på det høyre, og velg deretter Sammenlign (⌘R). Du kan også slippe begge utkastene på dette skrivebordet samtidig; den eldste blir originalen. Redline leser PDF, Word (.docx, .doc), RTF og ren tekst, markerer alle innsatte, slettede og flyttede avsnitt og eksporterer en redline-PDF. Filene leses på denne Macen og endres aldri."
           }
         },
         "nl": {
@@ -4325,8 +6262,258 @@
         }
       }
     },
+    "Enter a change number from 1 to %lld.": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadejte číslo změny od 1 do %lld."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angiv et ændringsnummer fra 1 til %lld."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib eine Änderungsnummer von 1 bis %lld ein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce un número de cambio del 1 al %lld."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anna muutosnumero väliltä 1–%lld."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez un numéro de modification de 1 à %lld."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan nomor perubahan dari 1 sampai %lld."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci un numero di modifica da 1 a %lld."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 から %lld までの変更番号を入力してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1부터 %lld 사이의 변경 번호를 입력하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv inn et endringsnummer fra 1 til %lld."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voer een wijzigingsnummer in van 1 tot %lld."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisz numer zmiany od 1 do %lld."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digite um número de alteração de 1 a %lld."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ange ett ändringsnummer från 1 till %lld."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 ile %lld arasında bir değişiklik numarası girin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập số thay đổi từ 1 đến %lld."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入 1 到 %lld 之间的修改编号。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請輸入 1 到 %lld 之間的修改編號。"
+          }
+        }
+      }
+    },
+    "Export Change List as CSV…": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportovat seznam změn jako CSV…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportér ændringsliste som CSV…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderungsliste als CSV exportieren…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar lista de cambios como CSV…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vie muutosluettelo CSV-tiedostona…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter la liste des modifications en CSV…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor Daftar Perubahan sebagai CSV…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esporta elenco delle modifiche come CSV…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更リストを CSV として書き出す…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "변경 목록을 CSV로 내보내기…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksporter endringsliste som CSV…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wijzigingenlijst exporteren als CSV…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportuj listę zmian jako CSV…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar lista de alterações como CSV…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportera ändringslista som CSV…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklik Listesini CSV Olarak Dışa Aktar…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất danh sách thay đổi dưới dạng CSV…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出修改列表为 CSV…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯出修改清單為 CSV…"
+          }
+        }
+      }
+    },
     "Export Redline PDF": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportovat redline PDF"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportér redline-PDF"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4337,6 +6524,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exportar PDF de Redline"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vie redline-PDF"
           }
         },
         "fr": {
@@ -4367,6 +6560,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Redline PDF 내보내기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksporter redline-PDF"
           }
         },
         "nl": {
@@ -4421,6 +6620,18 @@
     },
     "Export Redline PDF…": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportovat redline PDF…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportér redline-PDF…"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4431,6 +6642,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exportar PDF de Redline…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vie redline-PDF…"
           }
         },
         "fr": {
@@ -4461,6 +6678,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Redline PDF 내보내기…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksporter redline-PDF…"
           }
         },
         "nl": {
@@ -4515,6 +6738,18 @@
     },
     "Export the redline as PDF (⌘E)": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportovat redline jako PDF (⌘E)"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportér redline som PDF (⌘E)"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4525,6 +6760,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exportar el redline como PDF (⌘E)"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vie redline PDF-tiedostona (⌘E)"
           }
         },
         "fr": {
@@ -4555,6 +6796,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Redline을 PDF로 내보내기 (⌘E)"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksporter redline som PDF (⌘E)"
           }
         },
         "nl": {
@@ -4609,6 +6856,18 @@
     },
     "Find in Changes": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najít ve změnách"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find i ændringer"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4619,6 +6878,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscar en cambios"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etsi muutoksista"
           }
         },
         "fr": {
@@ -4649,6 +6914,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 사항에서 찾기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finn i endringer"
           }
         },
         "nl": {
@@ -4703,6 +6974,18 @@
     },
     "Find in changes": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najít ve změnách"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find i ændringer"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4713,6 +6996,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscar en cambios"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etsi muutoksista"
           }
         },
         "fr": {
@@ -4743,6 +7032,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 사항에서 찾기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finn i endringer"
           }
         },
         "nl": {
@@ -4795,8 +7090,496 @@
         }
       }
     },
+    "Go": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přejít"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gå"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siirry"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aller"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vai"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移動"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이동"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gå"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ga"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejdź"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gå"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Git"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "转到"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前往"
+          }
+        }
+      }
+    },
+    "Go to Change": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přejít na změnu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gå til ændring"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu Änderung wechseln"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir al cambio"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siirry muutokseen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aller à la modification"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Perubahan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vai alla modifica"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更へ移動"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "변경으로 이동"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gå til endring"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ga naar wijziging"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejdź do zmiany"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir para alteração"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gå till ändring"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişikliğe Git"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đi tới thay đổi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "转到修改"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前往修改"
+          }
+        }
+      }
+    },
+    "Go to Change…": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přejít na změnu…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gå til ændring…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu Änderung wechseln…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir al cambio…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siirry muutokseen…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aller à la modification…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Perubahan…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vai alla modifica…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更へ移動…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "변경으로 이동…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gå til endring…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ga naar wijziging…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejdź do zmiany…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir para alteração…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gå till ändring…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişikliğe Git…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đi tới thay đổi…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "转到修改…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前往修改…"
+          }
+        }
+      }
+    },
+    "Inserted text": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vložený text"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indsat tekst"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eingefügter Text"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto insertado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisätty teksti"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte inséré"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teks yang Disisipkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testo inserito"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "挿入されたテキスト"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삽입된 텍스트"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Innsatt tekst"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingevoegde tekst"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wstawiony tekst"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto inserido"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Infogad text"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eklenen metin"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Văn bản đã chèn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "插入的文本"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "插入的文字"
+          }
+        }
+      }
+    },
     "Insertion": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vložení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indsættelse"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4807,6 +7590,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inserción"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisäys"
           }
         },
         "fr": {
@@ -4837,6 +7626,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삽입"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Innsetting"
           }
         },
         "nl": {
@@ -4891,6 +7686,18 @@
     },
     "Insertions": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vložení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indsættelser"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4901,6 +7708,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inserciones"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisäykset"
           }
         },
         "fr": {
@@ -4931,6 +7744,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삽입"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Innsettinger"
           }
         },
         "nl": {
@@ -4983,8 +7802,139 @@
         }
       }
     },
+    "Kind": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Druh"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Art"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laji"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jenis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "種類"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "종류"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soort"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rodzaj"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tür"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loại"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "类型"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類型"
+          }
+        }
+      }
+    },
     "Lay two versions on the desk": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Položte dvě verze na stůl"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læg to versioner på skrivebordet"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -4995,6 +7945,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Coloque dos versiones sobre la mesa"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aseta kaksi versiota pöydälle"
           }
         },
         "fr": {
@@ -5025,6 +7981,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "두 버전을 책상에 올려 두세요"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legg to versjoner på skrivebordet"
           }
         },
         "nl": {
@@ -5079,6 +8041,18 @@
     },
     "Margin notes": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poznámky na okraji"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marginnoter"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5089,6 +8063,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notas al margen"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marginaalimerkinnät"
           }
         },
         "fr": {
@@ -5119,6 +8099,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "여백 메모"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marginnotater"
           }
         },
         "nl": {
@@ -5173,6 +8159,18 @@
     },
     "Modified %@": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upraveno %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ændret %@"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5183,6 +8181,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modificado %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muokattu %@"
           }
         },
         "fr": {
@@ -5213,6 +8217,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "수정됨 %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endret %@"
           }
         },
         "nl": {
@@ -5267,6 +8277,18 @@
     },
     "Moved paragraph": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přesunutý odstavec"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flyttet afsnit"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5277,6 +8299,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Párrafo movido"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siirretty kappale"
           }
         },
         "fr": {
@@ -5307,6 +8335,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이동된 단락"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flyttet avsnitt"
           }
         },
         "nl": {
@@ -5359,8 +8393,139 @@
         }
       }
     },
+    "Moved text": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přesunutý text"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flyttet tekst"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschobener Text"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto movido"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siirretty teksti"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte déplacé"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teks yang Dipindahkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testo spostato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移動されたテキスト"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이동된 텍스트"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flyttet tekst"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verplaatste tekst"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przeniesiony tekst"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto movido"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flyttad text"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taşınan metin"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Văn bản được di chuyển"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移动的文本"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移動的文字"
+          }
+        }
+      }
+    },
     "Moves": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přesuny"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flytninger"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5371,6 +8536,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Movimientos"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siirrot"
           }
         },
         "fr": {
@@ -5401,6 +8572,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이동"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flyttinger"
           }
         },
         "nl": {
@@ -5455,6 +8632,18 @@
     },
     "Next Change": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Další změna"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Næste ændring"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5465,6 +8654,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cambio siguiente"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuraava muutos"
           }
         },
         "fr": {
@@ -5495,6 +8690,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 변경"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neste endring"
           }
         },
         "nl": {
@@ -5549,6 +8750,18 @@
     },
     "Next change (⌘])": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Další změna (⌘])"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Næste ændring (⌘])"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5559,6 +8772,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cambio siguiente (⌘])"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuraava muutos (⌘])"
           }
         },
         "fr": {
@@ -5589,6 +8808,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 변경 (⌘])"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neste endring (⌘])"
           }
         },
         "nl": {
@@ -5643,6 +8868,18 @@
     },
     "No changes": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Žádné změny"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen ændringer"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5653,6 +8890,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sin cambios"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ei muutoksia"
           }
         },
         "fr": {
@@ -5683,6 +8926,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 사항 없음"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen endringer"
           }
         },
         "nl": {
@@ -5737,6 +8986,18 @@
     },
     "No changes contain “%@”.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Žádná změna neobsahuje “%@”."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen ændringer indeholder “%@”."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5747,6 +9008,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ningún cambio contiene “%@”."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yksikään muutos ei sisällä kohtaa “%@”."
           }
         },
         "fr": {
@@ -5777,6 +9044,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@”이(가) 포함된 변경 사항이 없습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen endringer inneholder “%@”."
           }
         },
         "nl": {
@@ -5831,6 +9104,18 @@
     },
     "No deletions in this comparison.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V tomto porovnání nejsou žádná odstranění."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen sletninger i denne sammenligning."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5841,6 +9126,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No hay eliminaciones en esta comparación."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tässä vertailussa ei ole poistoja."
           }
         },
         "fr": {
@@ -5871,6 +9162,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 비교에는 삭제가 없습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen slettinger i denne sammenligningen."
           }
         },
         "nl": {
@@ -5925,6 +9222,18 @@
     },
     "No differences were found in the compared text.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V porovnávaném textu nebyly nalezeny žádné rozdíly."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der blev ikke fundet forskelle i den sammenlignede tekst."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -5935,6 +9244,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se encontraron diferencias en el texto comparado."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertailluista teksteistä ei löytynyt eroja."
           }
         },
         "fr": {
@@ -5965,6 +9280,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비교한 텍스트에서 차이를 찾지 못했습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det ble ikke funnet forskjeller i den sammenlignede teksten."
           }
         },
         "nl": {
@@ -6019,6 +9340,18 @@
     },
     "No insertions in this comparison.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V tomto porovnání nejsou žádná vložení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen indsættelser i denne sammenligning."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6029,6 +9362,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No hay inserciones en esta comparación."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tässä vertailussa ei ole lisäyksiä."
           }
         },
         "fr": {
@@ -6059,6 +9398,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 비교에는 삽입이 없습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen innsettinger i denne sammenligningen."
           }
         },
         "nl": {
@@ -6113,6 +9458,18 @@
     },
     "No moved paragraphs in this comparison.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V tomto porovnání nejsou žádné přesunuté odstavce."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen flyttede afsnit i denne sammenligning."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6123,6 +9480,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No hay párrafos movidos en esta comparación."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tässä vertailussa ei ole siirrettyjä kappaleita."
           }
         },
         "fr": {
@@ -6153,6 +9516,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 비교에는 이동된 단락이 없습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen flyttede avsnitt i denne sammenligningen."
           }
         },
         "nl": {
@@ -6207,6 +9576,18 @@
     },
     "No replacements in this comparison.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V tomto porovnání nejsou žádná nahrazení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen erstatninger i denne sammenligning."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6217,6 +9598,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No hay sustituciones en esta comparación."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tässä vertailussa ei ole korvauksia."
           }
         },
         "fr": {
@@ -6247,6 +9634,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 비교에는 대체가 없습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen erstatninger i denne sammenligningen."
           }
         },
         "nl": {
@@ -6301,6 +9694,18 @@
     },
     "Not compared yet": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatím neporovnáno"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endnu ikke sammenlignet"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6311,6 +9716,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aún no comparado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ei vielä verrattu"
           }
         },
         "fr": {
@@ -6341,6 +9752,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "아직 비교하지 않음"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke sammenlignet ennå"
           }
         },
         "nl": {
@@ -6395,6 +9812,18 @@
     },
     "OK": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6402,6 +9831,12 @@
           }
         },
         "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "fi": {
           "stringUnit": {
             "state": "translated",
             "value": "OK"
@@ -6435,6 +9870,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "확인"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
           }
         },
         "nl": {
@@ -6487,8 +9928,139 @@
         }
       }
     },
+    "Open in Default App": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otevřít ve výchozí aplikaci"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åbn i standardapp"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Standard-App öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir en la app predeterminada"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaa oletussovelluksessa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir dans l’app par défaut"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka di Aplikasi Default"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri nell’app predefinita"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デフォルトのAppで開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 앱에서 열기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åpne i standardapp"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Openen in standaardapp"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz w domyślnej aplikacji"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir no app padrão"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öppna i standardapp"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsayılan Uygulamada Aç"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở bằng ứng dụng mặc định"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用默认 App 打开"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以預設 App 開啟"
+          }
+        }
+      }
+    },
     "Ordered by modification date. Swap if that’s wrong.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seřazeno podle data změny. Pokud je to špatně, vyměňte je."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorteret efter ændringsdato. Byt om, hvis det er forkert."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6499,6 +10071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ordenados por fecha de modificación. Intercambie si no es correcto."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Järjestetty muokkauspäivän mukaan. Vaihda, jos se on väärin."
           }
         },
         "fr": {
@@ -6529,6 +10107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "수정 날짜순으로 정렬했습니다. 잘못되었으면 바꾸세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sortert etter endringsdato. Bytt hvis det er feil."
           }
         },
         "nl": {
@@ -6583,6 +10167,18 @@
     },
     "Original": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Původní"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6593,6 +10189,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Original"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alkuperäinen"
           }
         },
         "fr": {
@@ -6623,6 +10225,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "원본"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original"
           }
         },
         "nl": {
@@ -6675,8 +10283,139 @@
         }
       }
     },
+    "Original location": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umístění v originálu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placering i original"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position im Original"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubicación en el original"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sijainti alkuperäisessä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emplacement dans l’original"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokasi di Asli"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posizione nell’originale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原本の位置"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원본 위치"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plassering i original"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locatie in origineel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Położenie w oryginale"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local no original"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plats i original"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orijinaldeki konum"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vị trí trong bản gốc"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原稿位置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原稿位置"
+          }
+        }
+      }
+    },
     "PDF, Word, RTF or text": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, Word, RTF nebo text"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, Word, RTF eller tekst"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6687,6 +10426,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "PDF, Word, RTF o texto"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, Word, RTF tai teksti"
           }
         },
         "fr": {
@@ -6717,6 +10462,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "PDF, Word, RTF 또는 텍스트"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, Word, RTF eller tekst"
           }
         },
         "nl": {
@@ -6771,6 +10522,18 @@
     },
     "Previous Change": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Předchozí změna"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forrige ændring"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6781,6 +10544,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cambio anterior"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edellinen muutos"
           }
         },
         "fr": {
@@ -6811,6 +10580,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이전 변경"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forrige endring"
           }
         },
         "nl": {
@@ -6865,6 +10640,18 @@
     },
     "Previous change (⌘[)": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Předchozí změna (⌘[)"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forrige ændring (⌘[)"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6875,6 +10662,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cambio anterior (⌘[)"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edellinen muutos (⌘[)"
           }
         },
         "fr": {
@@ -6905,6 +10698,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이전 변경 (⌘[)"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forrige endring (⌘[)"
           }
         },
         "nl": {
@@ -6959,6 +10758,18 @@
     },
     "Redline could not finish": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redline se nepodařilo dokončit"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redline kunne ikke afslutte"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -6969,6 +10780,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Redline no pudo terminar"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redlinea ei voitu viimeistellä"
           }
         },
         "fr": {
@@ -6999,6 +10816,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Redline 작업을 완료할 수 없습니다"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redline kunne ikke fullføres"
           }
         },
         "nl": {
@@ -7053,6 +10876,18 @@
     },
     "Redline: %@ → %@": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redline: %@ → %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redline: %@ → %@"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7060,6 +10895,12 @@
           }
         },
         "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redline: %@ → %@"
+          }
+        },
+        "fi": {
           "stringUnit": {
             "state": "translated",
             "value": "Redline: %@ → %@"
@@ -7090,6 +10931,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redline: %@ → %@"
+          }
+        },
+        "nb": {
           "stringUnit": {
             "state": "translated",
             "value": "Redline: %@ → %@"
@@ -7147,6 +10994,18 @@
     },
     "Remove %@": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odebrat %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjern %@"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7157,6 +11016,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quitar %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poista %@"
           }
         },
         "fr": {
@@ -7187,6 +11052,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 제거"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjern %@"
           }
         },
         "nl": {
@@ -7239,8 +11110,139 @@
         }
       }
     },
+    "Remove File": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odebrat soubor"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjern fil"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datei entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar archivo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poista tiedosto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer le fichier"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus File"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi file"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルを取り除く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일 제거"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjern fil"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestand verwijderen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń plik"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover arquivo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta bort fil"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyayı Kaldır"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa tệp"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除文件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除檔案"
+          }
+        }
+      }
+    },
     "Replacement": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahrazení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstatning"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7251,6 +11253,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sustitución"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korvaus"
           }
         },
         "fr": {
@@ -7281,6 +11289,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "대체"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstatning"
           }
         },
         "nl": {
@@ -7335,6 +11349,18 @@
     },
     "Replacements": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahrazení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstatninger"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7345,6 +11371,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sustituciones"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korvaukset"
           }
         },
         "fr": {
@@ -7375,6 +11407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "대체"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstatninger"
           }
         },
         "nl": {
@@ -7429,6 +11467,18 @@
     },
     "Revised": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revidovaný"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revideret"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7439,6 +11489,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revisado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkistettu"
           }
         },
         "fr": {
@@ -7469,6 +11525,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "수정본"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revidert"
           }
         },
         "nl": {
@@ -7521,8 +11583,139 @@
         }
       }
     },
+    "Revised location": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umístění v revidované verzi"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placering i revideret version"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position in der Überarbeitung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubicación en la revisión"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sijainti muokatussa versiossa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emplacement dans la version révisée"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokasi di Revisi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posizione nella revisione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修正版の位置"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수정본 위치"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plassering i revidert versjon"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locatie in herziene versie"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Położenie w poprawionej wersji"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local na revisão"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plats i reviderad version"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzeltilmiş metindeki konum"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vị trí trong bản sửa đổi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修订稿位置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修訂稿位置"
+          }
+        }
+      }
+    },
     "Show All Changes": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit všechny změny"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis alle ændringer"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7533,6 +11726,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar todos los cambios"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä kaikki muutokset"
           }
         },
         "fr": {
@@ -7563,6 +11762,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "모든 변경 사항 표시"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis alle endringer"
           }
         },
         "nl": {
@@ -7617,6 +11822,18 @@
     },
     "Show Deletions": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit odstranění"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis sletninger"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7627,6 +11844,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar eliminaciones"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä poistot"
           }
         },
         "fr": {
@@ -7657,6 +11880,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삭제만 표시"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis slettinger"
           }
         },
         "nl": {
@@ -7711,6 +11940,18 @@
     },
     "Show Insertions": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit vložení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis indsættelser"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7721,6 +11962,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar inserciones"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä lisäykset"
           }
         },
         "fr": {
@@ -7751,6 +11998,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삽입만 표시"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis innsettinger"
           }
         },
         "nl": {
@@ -7805,6 +12058,18 @@
     },
     "Show Moves": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit přesuny"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis flytninger"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7815,6 +12080,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar movimientos"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä siirrot"
           }
         },
         "fr": {
@@ -7845,6 +12116,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이동만 표시"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis flyttinger"
           }
         },
         "nl": {
@@ -7899,6 +12176,18 @@
     },
     "Show Replacements": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit nahrazení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis erstatninger"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -7909,6 +12198,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar sustituciones"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä korvaukset"
           }
         },
         "fr": {
@@ -7939,6 +12234,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "대체만 표시"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis erstatninger"
           }
         },
         "nl": {
@@ -7993,6 +12294,18 @@
     },
     "Show changes": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit změny"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis ændringer"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8003,6 +12316,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar cambios"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä muutokset"
           }
         },
         "fr": {
@@ -8033,6 +12352,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "표시할 변경 사항"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis endringer"
           }
         },
         "nl": {
@@ -8085,8 +12410,139 @@
         }
       }
     },
+    "Show in Finder": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit ve Finderu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis i Finder"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Finder zeigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar en el Finder"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä Finderissa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher dans le Finder"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan di Finder"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra nel Finder"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finderに表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder에서 보기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis i Finder"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonen in Finder"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż w Finderze"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar no Finder"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa i Finder"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder'da Göster"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện trong Finder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在访达中显示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Finder 中顯示"
+          }
+        }
+      }
+    },
     "Show one kind of change. Numbers, Copy Change List and the PDF always include every change.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazí jeden typ změn. Počty, Kopírovat seznam změn a PDF vždy obsahují všechny změny."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis én type ændring. Tal, Kopiér ændringsliste og PDF’en medtager altid alle ændringer."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8097,6 +12553,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Muestra un tipo de cambio. Los números, Copiar lista de cambios y el PDF incluyen siempre todos los cambios."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä yksi muutostyyppi. Luvut, Kopioi muutosluettelo ja PDF sisältävät aina kaikki muutokset."
           }
         },
         "fr": {
@@ -8127,6 +12589,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 유형 하나만 표시합니다. 번호, 변경 목록 복사, PDF에는 항상 모든 변경 사항이 포함됩니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis én type endring. Tall, Kopier endringsliste og PDF-filen inkluderer alltid alle endringer."
           }
         },
         "nl": {
@@ -8179,8 +12647,139 @@
         }
       }
     },
+    "Showing: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazeno: %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viser: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzeige: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrando: %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytetään: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affichage : %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menampilkan: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "표시: %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viser: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weergave: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokazuje: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exibindo: %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visar: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gösterilen: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang hiện: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示：%@"
+          }
+        }
+      }
+    },
     "Swap": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyměnit"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Byt"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8191,6 +12790,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Intercambiar"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaihda"
           }
         },
         "fr": {
@@ -8221,6 +12826,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "바꾸기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bytt"
           }
         },
         "nl": {
@@ -8275,6 +12886,18 @@
     },
     "Swap Original and Revised": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyměnit původní a revidovaný"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Byt original og revideret"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8285,6 +12908,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Intercambiar original y revisado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaihda alkuperäinen ja tarkistettu"
           }
         },
         "fr": {
@@ -8315,6 +12944,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "원본과 수정본 바꾸기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bytt original og revidert"
           }
         },
         "nl": {
@@ -8369,6 +13004,18 @@
     },
     "Text comparison only. Formatting, tables, images and tracked changes inside the files are not compared. Review before relying on it.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pouze porovnání textu. Formátování, tabulky, obrázky a sledované změny uvnitř souborů se neporovnávají. Před použitím výsledek zkontrolujte."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kun tekstsammenligning. Formatering, tabeller, billeder og sporede ændringer i filerne sammenlignes ikke. Gennemgå resultatet, før du stoler på det."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8379,6 +13026,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solo comparación de texto. No se comparan el formato, las tablas, las imágenes ni los cambios registrados dentro de los archivos. Revise el resultado antes de confiar en él."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vain tekstivertailu. Muotoilua, taulukoita, kuvia ja tiedostojen jäljitettyjä muutoksia ei verrata. Tarkista tulos ennen kuin luotat siihen."
           }
         },
         "fr": {
@@ -8409,6 +13062,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "텍스트 비교만 합니다. 파일 안의 서식, 표, 이미지, 변경 내용 추적은 비교하지 않습니다. 결과를 사용하기 전에 검토하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kun tekstsammenligning. Formatering, tabeller, bilder og sporede endringer i filene sammenlignes ikke. Gå gjennom resultatet før du stoler på det."
           }
         },
         "nl": {
@@ -8463,6 +13122,18 @@
     },
     "Text comparison only; formatting, tables and images were not compared.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pouze porovnání textu; formátování, tabulky a obrázky se neporovnávaly."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kun tekstsammenligning; formatering, tabeller og billeder blev ikke sammenlignet."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8473,6 +13144,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solo comparación de texto; no se compararon el formato, las tablas ni las imágenes."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vain tekstivertailu; muotoilua, taulukoita ja kuvia ei verrattu."
           }
         },
         "fr": {
@@ -8503,6 +13180,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "텍스트 비교만 수행합니다. 서식, 표, 이미지는 비교하지 않았습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kun tekstsammenligning; formatering, tabeller og bilder ble ikke sammenlignet."
           }
         },
         "nl": {
@@ -8557,6 +13240,18 @@
     },
     "The Original was modified after the Revised. Swap if that’s wrong.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Původní soubor byl upraven po revidovaném. Pokud je to špatně, vyměňte je."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Originalen blev ændret, efter at den reviderede var oprettet. Byt, hvis det er forkert."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8567,6 +13262,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "El original se modificó después del revisado. Intercambie si no es correcto."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alkuperäistä muokattiin tarkistetun jälkeen. Vaihda, jos se on väärin."
           }
         },
         "fr": {
@@ -8597,6 +13298,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "원본이 수정본보다 나중에 변경되었습니다. 잘못되었으면 바꾸세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Originalen ble endret etter den reviderte. Bytt hvis det er feil."
           }
         },
         "nl": {
@@ -8651,6 +13358,18 @@
     },
     "The compared text is the same. Formatting, tables and images were not compared.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porovnaný text je stejný. Formátování, tabulky a obrázky se neporovnávaly."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den sammenlignede tekst er den samme. Formatering, tabeller og billeder blev ikke sammenlignet."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8661,6 +13380,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "El texto comparado es el mismo. No se compararon el formato, las tablas ni las imágenes."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertailtu teksti on sama. Muotoilua, taulukoita ja kuvia ei verrattu."
           }
         },
         "fr": {
@@ -8691,6 +13416,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비교한 텍스트가 같습니다. 서식, 표, 이미지는 비교하지 않았습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den sammenlignede teksten er den samme. Formatering, tabeller og bilder ble ikke sammenlignet."
           }
         },
         "nl": {
@@ -8745,6 +13476,18 @@
     },
     "The redline PDF could not be checked after rendering. Nothing was saved.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redline PDF nebylo možné po vykreslení zkontrolovat. Nic nebylo uloženo."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redline-PDF’en kunne ikke kontrolleres efter gengivelsen. Intet blev gemt."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8755,6 +13498,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo verificar el PDF de redline después de generarlo. No se guardó nada."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redline-PDF-tiedostoa ei voitu tarkistaa renderöinnin jälkeen. Mitään ei tallennettu."
           }
         },
         "fr": {
@@ -8785,6 +13534,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "렌더링 후 Redline PDF를 확인할 수 없습니다. 아무것도 저장되지 않았습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redline-PDF-filen kunne ikke kontrolleres etter gjengivelsen. Ingenting ble lagret."
           }
         },
         "nl": {
@@ -8837,8 +13592,139 @@
         }
       }
     },
+    "There are no changes to go to.": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Není žádná změna, na kterou by bylo možné přejít."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der er ingen ændringer at gå til."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es gibt keine Änderungen, zu denen gewechselt werden kann."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay cambios a los que ir."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ei ole muutoksia, joihin siirtyä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n’y a aucune modification vers laquelle aller."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada perubahan untuk dituju."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non ci sono modifiche a cui passare."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移動先の変更はありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이동할 변경 사항이 없습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det finnes ingen endringer å gå til."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er zijn geen wijzigingen om naar toe te gaan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak zmian, do których można przejść."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não há alterações para ir."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det finns inga ändringar att gå till."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gidilecek değişiklik yok."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có thay đổi nào để chuyển tới."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有可转到的修改。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有可前往的修改。"
+          }
+        }
+      }
+    },
     "Treat curly and straight quotes as equal": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Považovat typografické a rovné uvozovky za shodné"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behandl typografiske og lige anførselstegn som ens"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8849,6 +13735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tratar las comillas curvas y rectas como iguales"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käsittele kaarevia ja suoria lainausmerkkejä samoina"
           }
         },
         "fr": {
@@ -8879,6 +13771,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "곡선 따옴표와 직선 따옴표를 같게 취급"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behandle buede og rette anførselstegn som like"
           }
         },
         "nl": {
@@ -8933,6 +13831,18 @@
     },
     "Unsupported": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepodporováno"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke understøttet"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -8943,6 +13853,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No compatible"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ei tuettu"
           }
         },
         "fr": {
@@ -8973,6 +13889,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "지원되지 않음"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke støttet"
           }
         },
         "nl": {
@@ -9027,6 +13949,18 @@
     },
     "change %@:": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "změna %@:"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ændring %@:"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9037,6 +13971,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "cambio %@:"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "muutos %@:"
           }
         },
         "fr": {
@@ -9067,6 +14007,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 %@:"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "endring %@:"
           }
         },
         "nl": {
@@ -9121,6 +14067,18 @@
     },
     "deleted: %@": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "odstraněno: %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "slettet: %@"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9131,6 +14089,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "eliminado: %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "poistettu: %@"
           }
         },
         "fr": {
@@ -9161,6 +14125,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삭제됨: %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "slettet: %@"
           }
         },
         "nl": {
@@ -9215,6 +14185,18 @@
     },
     "deleted: %@.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "odstraněno: %@."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "slettet: %@."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9225,6 +14207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "eliminado: %@."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "poistettu: %@."
           }
         },
         "fr": {
@@ -9255,6 +14243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삭제됨: %@."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "slettet: %@."
           }
         },
         "nl": {
@@ -9309,6 +14303,18 @@
     },
     "inserted: %@": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vloženo: %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "indsat: %@"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9319,6 +14325,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "insertado: %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lisätty: %@"
           }
         },
         "fr": {
@@ -9349,6 +14361,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삽입됨: %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "innsatt: %@"
           }
         },
         "nl": {
@@ -9403,6 +14421,18 @@
     },
     "inserted: %@.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vloženo: %@."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "indsat: %@."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9413,6 +14443,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "insertado: %@."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lisätty: %@."
           }
         },
         "fr": {
@@ -9443,6 +14479,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삽입됨: %@."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "innsatt: %@."
           }
         },
         "nl": {
@@ -9497,6 +14539,18 @@
     },
     "moved: %@": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "přesunuto: %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "flyttet: %@"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9507,6 +14561,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "movido: %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "siirretty: %@"
           }
         },
         "fr": {
@@ -9537,6 +14597,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이동됨: %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "flyttet: %@"
           }
         },
         "nl": {
@@ -9591,6 +14657,18 @@
     },
     "original %@": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "původní %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "original %@"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9601,6 +14679,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "original %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alkuperäinen %@"
           }
         },
         "fr": {
@@ -9631,6 +14715,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "원본 %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "original %@"
           }
         },
         "nl": {
@@ -9685,6 +14775,18 @@
     },
     "original %@ → revised %@": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "původní %@ → revidovaný %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "original %@ → revideret %@"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9695,6 +14797,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "original %@ → revisado %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alkuperäinen %@ → tarkistettu %@"
           }
         },
         "fr": {
@@ -9725,6 +14833,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "원본 %@ → 수정본 %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "original %@ → revidert %@"
           }
         },
         "nl": {
@@ -9779,6 +14893,18 @@
     },
     "revised %@": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "revidovaný %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "revideret %@"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9789,6 +14915,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "revisado %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tarkistettu %@"
           }
         },
         "fr": {
@@ -9819,6 +14951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "수정본 %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "revidert %@"
           }
         },
         "nl": {
@@ -9873,6 +15011,18 @@
     },
     "¶%lld": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¶%lld"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¶%lld"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9880,6 +15030,12 @@
           }
         },
         "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¶%lld"
+          }
+        },
+        "fi": {
           "stringUnit": {
             "state": "translated",
             "value": "¶%lld"
@@ -9910,6 +15066,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¶%lld"
+          }
+        },
+        "nb": {
           "stringUnit": {
             "state": "translated",
             "value": "¶%lld"
@@ -9967,6 +15129,18 @@
     },
     "¶%lld, p. %lld": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¶%lld, s. %lld"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¶%lld, s. %lld"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -9977,6 +15151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "¶%lld, p. %lld"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¶%lld, s. %lld"
           }
         },
         "fr": {
@@ -10007,6 +15187,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "¶%lld, %lld쪽"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¶%lld, s. %lld"
           }
         },
         "nl": {
@@ -10061,6 +15247,18 @@
     },
     "“%@” can no longer be read. Compare again before exporting.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soubor “%@” již nelze přečíst. Před exportem porovnejte znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” kan ikke længere læses. Sammenlign igen, før du eksporterer."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10071,6 +15269,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se puede leer “%@”. Vuelva a comparar antes de exportar."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiedostoa “%@” ei voi enää lukea. Vertaa uudelleen ennen vientiä."
           }
         },
         "fr": {
@@ -10101,6 +15305,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@”을(를) 더 이상 읽을 수 없습니다. 내보내기 전에 다시 비교하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” kan ikke lenger leses. Sammenlign igjen før du eksporterer."
           }
         },
         "nl": {
@@ -10155,6 +15365,18 @@
     },
     "“%@” changed after it was compared. Compare again before exporting.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soubor “%@” se po porovnání změnil. Před exportem porovnejte znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” blev ændret, efter at den blev sammenlignet. Sammenlign igen, før du eksporterer."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10165,6 +15387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@” cambió después de compararlo. Vuelva a comparar antes de exportar."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiedosto “%@” muuttui vertailun jälkeen. Vertaa uudelleen ennen vientiä."
           }
         },
         "fr": {
@@ -10195,6 +15423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@”은(는) 비교한 뒤 변경되었습니다. 내보내기 전에 다시 비교하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” ble endret etter at den ble sammenlignet. Sammenlign igjen før du eksporterer."
           }
         },
         "nl": {
@@ -10249,6 +15483,18 @@
     },
     "“%@” is not a PDF, Word, RTF or text file.": {
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” není soubor PDF, Word, RTF ani text."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” er ikke en PDF-, Word-, RTF- eller tekstfil."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "translated",
@@ -10259,6 +15505,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@” no es un archivo PDF, Word, RTF ni de texto."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” ei ole PDF-, Word-, RTF- eikä tekstitiedosto."
           }
         },
         "fr": {
@@ -10289,6 +15541,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@”은(는) PDF, Word, RTF 또는 텍스트 파일이 아닙니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” er ikke en PDF-, Word-, RTF- eller tekstfil."
           }
         },
         "nl": {

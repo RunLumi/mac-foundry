@@ -56,6 +56,9 @@ struct CompareCommands: Commands {
             Button("Next Change") { model?.step(1) }
                 .keyboardShortcut("]", modifiers: .command)
                 .disabled(!(model?.hasChanges ?? false))
+            Button("Go to Change…") { model?.goToMessage = nil; model?.goingToChange = true }
+                .keyboardShortcut("l", modifiers: .command)
+                .disabled(!(model?.canGoToChange ?? false))
             Divider()
             Button("Swap Original and Revised") { model?.swap() }
                 .disabled(model?.isBusy ?? true)
@@ -63,12 +66,22 @@ struct CompareCommands: Commands {
             Button("Export Redline PDF…") { model?.export() }
                 .keyboardShortcut("e", modifiers: .command)
                 .disabled(!(model?.canExport ?? false))
+            Button("Export Change List as CSV…") { model?.exportCSV() }
+                .keyboardShortcut("e", modifiers: [.command, .shift])
+                .disabled(!(model?.canExport ?? false))
             Button("Copy Change List") { if let result = model?.result { ChangeListText.copy(result) } }
                 .keyboardShortcut("c", modifiers: [.command, .shift])
                 .disabled(model?.result == nil || (model?.isBusy ?? true))
             Button("Copy Selected Change") { if let change = model?.selectedChange { ChangeListText.copy(change: change) } }
                 .keyboardShortcut("c", modifiers: [.command, .option])
                 .disabled(model?.selectedChange == nil || (model?.isBusy ?? true))
+            Button("Copy Shown Changes") {
+                if let model, let result = model.result {
+                    ChangeListText.copy(result, shown: model.visibleChanges, filter: model.filter, query: model.searchText)
+                }
+            }
+            .keyboardShortcut("c", modifiers: [.command, .option, .shift])
+            .disabled(!(model?.canCopyShownChanges ?? false))
         }
     }
 

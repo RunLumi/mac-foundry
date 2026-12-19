@@ -27,10 +27,12 @@ Redline compares two versions of a document and shows every change.
 • Show only insertions, deletions, replacements or moves (⌘1–⌘5), with the same change numbers
 • Find in changes (⌘F): type a word such as "liability" to list only the changes that contain it
 • Copy one change (⌥⌘C) or the whole numbered change list (⇧⌘C) as plain text for email or chat
+• Go to Change (⌘L): type the number someone mentions on a call and Redline jumps straight to it
+• Export the change list as CSV (⇧⌘E) for a negotiation log in Numbers or Excel
 • Each slip shows the file's size and modification date, and Redline warns if the Original looks newer than the Revised
 • Export a redline PDF with a cover page (file names, SHA-256 fingerprints, date and counts), the marked-up text and a numbered list of changes. Before exporting, Redline checks that both files are still the ones it compared
 
-Available in English, German, Spanish, French, Italian, Dutch, Swedish, Polish, Turkish, Indonesian, Vietnamese, Japanese, Korean, Brazilian Portuguese, and Simplified and Traditional Chinese; exported PDFs are in English.
+Available in English, German, Spanish, French, Italian, Dutch, Swedish, Danish, Norwegian, Finnish, Polish, Czech, Turkish, Indonesian, Vietnamese, Japanese, Korean, Brazilian Portuguese, and Simplified and Traditional Chinese; exported PDFs are in English.
 
 Everything runs on your Mac: no account, no upload, no network access.
 
@@ -39,7 +41,15 @@ Redline compares text. It does not compare formatting, images, tables as tables,
 ## Keywords (≤100)
 compare,diff,redline,contract,pdf,word,docx,changes,lawyer,legal,blackline,versions,review
 
-## What's New (1.0.3)
+## What's New (1.0.4)
+
+• Go to Change (⌘L): type a change number, for example the one a colleague mentions on a call, and Redline selects it, even if a filter or search was hiding it.
+• Export Change List as CSV (⇧⌘E): one row per change with its number, kind, location and text, ready for Numbers or Excel.
+• Copy Shown Changes (⇧⌥⌘C): after filtering or searching, copy just the changes you see.
+• Right-click a slip to show the file in Finder or open it in its default app.
+• Now also in Danish, Finnish, Norwegian and Czech.
+
+## What's New (1.0.3, shipped)
 
 • Find in changes (⌘F): type a word such as "indemnity" to list only the changes that contain it. ⌘] and ⌘[ step through the matches; change numbers stay the same.
 • Copy one change: Compare › Copy Selected Change (⌥⌘C), or Copy Change from a margin note's shortcut menu.
@@ -62,7 +72,7 @@ compare,diff,redline,contract,pdf,word,docx,changes,lawyer,legal,blackline,versi
 • Export checks that both files are unchanged since you compared them.
 
 ## Review notes
-No sign-in, no network. Create two short text files (for example "The fee is 10. Payment within thirty days." and "The fee is 12. Payment within forty-five days."), drag both onto the window at once (or File › Choose Both Versions…), then Compare (⌘R). Step with ⌘] / ⌘[, choose Compare › Copy Change List, then Export Redline PDF… (⌘E). Press ⌘3 to show only deletions, then ⌘1 to show all. Press ⌘F and type "forty" to list only matching changes; Escape clears it. Select a margin note and press ⌥⌘C to copy that one change.
+No sign-in, no network. Create two short text files (for example "The fee is 10. Payment within thirty days." and "The fee is 12. Payment within forty-five days."), drag both onto the window at once (or File › Choose Both Versions…), then Compare (⌘R). Step with ⌘] / ⌘[, choose Compare › Copy Change List, then Export Redline PDF… (⌘E). Press ⌘3 to show only deletions, then ⌘1 to show all. Press ⌘F and type "forty" to list only matching changes; Escape clears it. Select a margin note and press ⌥⌘C to copy that one change. Press ⌘L, type 2 and Return to go to change 2. Choose Compare › Export Change List as CSV… (⇧⌘E) to save a CSV.
 
 ## Screenshots
 `screenshots/1.png` (1440×900): the real window with synthetic data, made with the Debug snapshot hook and `scripts/compose_screenshot.swift`.
@@ -71,6 +81,7 @@ No sign-in, no network. Create two short text files (for example "The fee is 10.
 
 Pushed to App Store Connect with 1.0.2 (4) on 2026-12-16. Translations are machine-drafted and not yet checked by a native speaker. Limits: name and subtitle 30 characters, promotional text 170 characters, keywords 100 UTF-8 bytes. "PDF", "RTF", "SHA-256", "⌘" and file extensions stay untranslated, and every language keeps the not-legal-advice disclaimer.
 1.0.3 adds zh-Hant, nl-NL, pl, tr, sv and id (machine-drafted, not native-reviewed).
+1.0.4 adds da, fi, no and cs (machine-drafted, not native-reviewed); every locale gets What's New (1.0.4).
 
 ### de-DE
 
@@ -92,10 +103,12 @@ Redline vergleicht zwei Fassungen eines Dokuments und zeigt jede Änderung.
 • Zeigen Sie nur Einfügungen, Löschungen, Ersetzungen oder Verschiebungen an (⌘1–⌘5), mit denselben Änderungsnummern
 • In Änderungen suchen (⌘F): Geben Sie ein Wort wie „Haftung“ ein, um nur die Änderungen aufzulisten, die es enthalten
 • Kopieren Sie eine Änderung (⌥⌘C) oder die ganze nummerierte Änderungsliste (⇧⌘C) als Klartext für E-Mail oder Chat
+• Gehen Sie zu Änderung (⌘L): Geben Sie die Nummer ein, die jemand im Telefonat nennt, und Redline springt direkt dorthin
+• Exportieren Sie die Änderungsliste als CSV (⇧⌘E) für ein Verhandlungsprotokoll in Numbers oder Excel
 • Jede Dateikarte zeigt Dateigröße und Änderungsdatum, und Redline warnt, wenn das Original neuer aussieht als die überarbeitete Fassung
 • Exportieren Sie eine Redline-PDF mit Deckblatt (Dateinamen, SHA-256-Fingerabdrücke, Datum und Anzahl), dem markierten Text und einer nummerierten Liste der Änderungen. Vor dem Export prüft Redline, ob beide Dateien noch die sind, die verglichen wurden
 
-Verfügbar auf Englisch, Deutsch, Spanisch, Französisch, Italienisch, Niederländisch, Schwedisch, Polnisch, Türkisch, Indonesisch, Vietnamesisch, Japanisch, Koreanisch, brasilianischem Portugiesisch, vereinfachtem und traditionellem Chinesisch; exportierte PDFs sind auf Englisch.
+Verfügbar auf Englisch, Deutsch, Spanisch, Französisch, Italienisch, Niederländisch, Schwedisch, Dänisch, Norwegisch, Finnisch, Polnisch, Tschechisch, Türkisch, Indonesisch, Vietnamesisch, Japanisch, Koreanisch, brasilianischem Portugiesisch, vereinfachtem und traditionellem Chinesisch; exportierte PDFs sind auf Englisch.
 
 Alles läuft auf Ihrem Mac: kein Konto, kein Upload, kein Netzwerkzugriff.
 
@@ -103,13 +116,13 @@ Redline vergleicht Text. Formatierung, Bilder, Tabellen als Tabellen, Kommentare
 
 **Keywords:** Vertrag,Änderungen,Synopse,Versionen,Anwalt,Revision,Diff,Entwurf,PDF,DOCX
 
-**What's New (1.0.3):**
+**What's New (1.0.4):**
 
-• In Änderungen suchen (⌘F): Geben Sie ein Wort wie „Freistellung“ ein, um nur die Änderungen aufzulisten, die es enthalten. ⌘] und ⌘[ springen durch die Treffer; die Änderungsnummern bleiben gleich.
-• Eine Änderung kopieren: Vergleichen › Ausgewählte Änderung kopieren (⌥⌘C), oder „Änderung kopieren“ im Kontextmenü einer Randnotiz.
-• Jede Dateikarte zeigt jetzt Dateigröße und Änderungsdatum. Wurde das Original nach der überarbeiteten Fassung geändert, weist Redline darauf hin und bietet Tauschen an.
-• Wenn sich ein Entwurf nach dem Vergleich ändert, bietet die Exportwarnung jetzt „Erneut vergleichen“ an.
-• Jetzt auch auf Traditionellem Chinesisch, Niederländisch, Polnisch, Türkisch, Schwedisch und Indonesisch verfügbar.
+• Gehen Sie zu Änderung (⌘L): Geben Sie eine Änderungsnummer ein, etwa die, die ein Kollege im Telefonat nennt, und Redline wählt sie aus, auch wenn ein Filter oder eine Suche sie verborgen hat.
+• Änderungsliste als CSV exportieren (⇧⌘E): eine Zeile pro Änderung mit Nummer, Art, Fundstelle und Text, bereit für Numbers oder Excel.
+• Angezeigte Änderungen kopieren (⇧⌥⌘C): Kopieren Sie nach dem Filtern oder Suchen nur die Änderungen, die Sie sehen.
+• Klicken Sie eine Dateikarte mit der rechten Maustaste an, um die Datei im Finder zu zeigen oder in der Standard-App zu öffnen.
+• Jetzt auch auf Dänisch, Finnisch, Norwegisch und Tschechisch verfügbar.
 
 **What's New (1.0.2, shipped):**
 
@@ -138,10 +151,12 @@ Redline compara dos versiones de un documento y muestra cada cambio.
 • Muestre solo inserciones, eliminaciones, sustituciones o movimientos (⌘1–⌘5), con los mismos números de cambio
 • Buscar en los cambios (⌘F): escriba una palabra como «responsabilidad» para listar solo los cambios que la contienen
 • Copie un cambio (⌥⌘C) o la lista numerada completa de cambios (⇧⌘C) como texto sin formato para el correo o el chat
+• Vaya a un cambio (⌘L): escriba el número que alguien menciona en una llamada y Redline lo lleva directamente a él
+• Exporte la lista de cambios como CSV (⇧⌘E) para un registro de negociación en Numbers o Excel
 • Cada ficha de archivo muestra el tamaño y la fecha de modificación, y Redline avisa si el original parece más reciente que la versión revisada
 • Exporte un PDF de redline con portada (nombres de archivo, huellas SHA-256, fecha y recuentos), el texto marcado y una lista numerada de cambios. Antes de exportar, Redline comprueba que ambos archivos siguen siendo los que comparó
 
-Disponible en inglés, alemán, español, francés, italiano, neerlandés, sueco, polaco, turco, indonesio, vietnamita, japonés, coreano, portugués de Brasil, chino simplificado y chino tradicional; los PDF exportados están en inglés.
+Disponible en inglés, alemán, español, francés, italiano, neerlandés, sueco, danés, noruego, finés, polaco, checo, turco, indonesio, vietnamita, japonés, coreano, portugués de Brasil, chino simplificado y chino tradicional; los PDF exportados están en inglés.
 
 Todo se ejecuta en su Mac: sin cuenta, sin subida de archivos y sin acceso a la red.
 
@@ -149,13 +164,13 @@ Redline compara texto. No compara formato, imágenes, tablas como tablas, coment
 
 **Keywords:** contrato,cambios,versiones,abogado,legal,revisión,borrador,diferencias,PDF,DOCX
 
-**What's New (1.0.3):**
+**What's New (1.0.4):**
 
-• Buscar en los cambios (⌘F): escriba una palabra como «indemnización» para listar solo los cambios que la contienen. ⌘] y ⌘[ recorren las coincidencias; los números de cambio no cambian.
-• Copiar un cambio: Comparar › Copiar cambio seleccionado (⌥⌘C), o Copiar cambio desde el menú contextual de una nota al margen.
-• Cada ficha de archivo muestra ahora el tamaño y la fecha de modificación. Si el original se modificó después de la versión revisada, Redline lo indica y ofrece Intercambiar.
-• Si un borrador cambia después de comparar, el aviso de exportación ahora ofrece Comparar de nuevo.
-• Ahora también en chino tradicional, neerlandés, polaco, turco, sueco e indonesio.
+• Ir a un cambio (⌘L): escriba el número de un cambio, por ejemplo el que un colega menciona en una llamada, y Redline lo seleccionará, incluso si un filtro o una búsqueda lo ocultaba.
+• Exportar la lista de cambios como CSV (⇧⌘E): una fila por cambio con su número, tipo, ubicación y texto, lista para Numbers o Excel.
+• Copiar los cambios mostrados (⇧⌥⌘C): después de filtrar o buscar, copie solo los cambios que ve.
+• Haga clic derecho en una ficha de archivo para mostrar el archivo en el Finder o abrirlo en su app predeterminada.
+• Ahora también disponible en danés, finés, noruego y checo.
 
 **What's New (1.0.2, shipped):**
 
@@ -184,10 +199,12 @@ Redline compare deux versions d'un document et affiche chaque modification.
 • N'affichez que les insertions, suppressions, remplacements ou déplacements (⌘1–⌘5), avec les mêmes numéros de modification
 • Rechercher dans les modifications (⌘F) : saisissez un mot comme « responsabilité » pour ne lister que les modifications qui le contiennent
 • Copiez une modification (⌥⌘C) ou la liste numérotée complète (⇧⌘C) en texte brut pour un e-mail ou une messagerie
+• Aller à une modification (⌘L) : saisissez le numéro mentionné par un collègue pendant un appel, et Redline la sélectionne directement
+• Exportez la liste des modifications en CSV (⇧⌘E) pour un journal de négociation dans Numbers ou Excel
 • Chaque fiche de fichier affiche la taille et la date de modification du fichier, et Redline vous avertit si l'original semble plus récent que la version révisée
 • Exportez un PDF redline avec une page de garde (noms de fichiers, empreintes SHA-256, date et totaux), le texte annoté et une liste numérotée des modifications. Avant l'export, Redline vérifie que les deux fichiers sont toujours ceux qu'il a comparés
 
-Disponible en anglais, allemand, espagnol, français, italien, néerlandais, suédois, polonais, turc, indonésien, vietnamien, japonais, coréen, portugais (Brésil), chinois simplifié et chinois traditionnel ; les PDF exportés sont en anglais.
+Disponible en anglais, allemand, espagnol, français, italien, néerlandais, suédois, danois, norvégien, finnois, polonais, tchèque, turc, indonésien, vietnamien, japonais, coréen, portugais (Brésil), chinois simplifié et chinois traditionnel ; les PDF exportés sont en anglais.
 
 Tout fonctionne sur votre Mac : pas de compte, pas d'envoi de fichiers, pas d'accès au réseau.
 
@@ -195,13 +212,13 @@ Redline compare le texte. Il ne compare ni la mise en forme, ni les images, ni l
 
 **Keywords:** modifications,versions,juridique,avocat,révision,différences,brouillon,accord,PDF,DOCX
 
-**What's New (1.0.3):**
+**What's New (1.0.4):**
 
-• Rechercher dans les modifications (⌘F) : saisissez un mot comme « indemnisation » pour ne lister que les modifications qui le contiennent. ⌘] et ⌘[ parcourent les résultats ; les numéros de modification restent les mêmes.
-• Copier une modification : Comparer › Copier la modification sélectionnée (⌥⌘C), ou Copier la modification depuis le menu contextuel d'une note en marge.
-• Chaque fiche de fichier affiche désormais la taille et la date de modification. Si l'original a été modifié après la version révisée, Redline le signale et propose Permuter.
-• Si un brouillon change après la comparaison, l'alerte d'export propose désormais Comparer à nouveau.
-• Désormais aussi en chinois traditionnel, néerlandais, polonais, turc, suédois et indonésien.
+• Aller à une modification (⌘L) : saisissez le numéro d'une modification, par exemple celui qu'un collègue mentionne pendant un appel, et Redline la sélectionne, même si un filtre ou une recherche la masquait.
+• Exporter la liste des modifications en CSV (⇧⌘E) : une ligne par modification avec son numéro, sa nature, son emplacement et son texte, prête pour Numbers ou Excel.
+• Copier les modifications affichées (⇧⌥⌘C) : après un filtre ou une recherche, copiez uniquement les modifications que vous voyez.
+• Cliquez avec le bouton droit sur une fiche de fichier pour afficher le fichier dans le Finder ou l'ouvrir dans son application par défaut.
+• Désormais aussi disponible en danois, finnois, norvégien et tchèque.
 
 **What's New (1.0.2, shipped):**
 
@@ -230,10 +247,12 @@ Redline confronta due versioni di un documento e mostra ogni modifica.
 • Mostra solo inserimenti, eliminazioni, sostituzioni o spostamenti (⌘1–⌘5), con gli stessi numeri di modifica
 • Cerca nelle modifiche (⌘F): digita una parola come «responsabilità» per elencare solo le modifiche che la contengono
 • Copia una modifica (⌥⌘C) o l'elenco numerato completo (⇧⌘C) come testo semplice per email o chat
+• Vai a una modifica (⌘L): digita il numero che qualcuno cita durante una chiamata e Redline lo seleziona direttamente
+• Esporta l'elenco delle modifiche come CSV (⇧⌘E) per un registro della negoziazione in Numbers o Excel
 • Ogni scheda file mostra la dimensione e la data di modifica del file, e Redline avvisa se l'Originale sembra più recente della versione revisionata
 • Esporta un PDF redline con copertina (nomi dei file, impronte SHA-256, data e conteggi), il testo con le modifiche evidenziate e un elenco numerato delle modifiche. Prima dell'esportazione, Redline verifica che entrambi i file siano ancora quelli confrontati
 
-Disponibile in inglese, tedesco, spagnolo, francese, italiano, olandese, svedese, polacco, turco, indonesiano, vietnamita, giapponese, coreano, portoghese brasiliano, cinese semplificato e cinese tradizionale; i PDF esportati sono in inglese.
+Disponibile in inglese, tedesco, spagnolo, francese, italiano, olandese, svedese, danese, norvegese, finlandese, polacco, ceco, turco, indonesiano, vietnamita, giapponese, coreano, portoghese brasiliano, cinese semplificato e cinese tradizionale; i PDF esportati sono in inglese.
 
 Tutto funziona sul tuo Mac: nessun account, nessun caricamento, nessun accesso alla rete.
 
@@ -241,13 +260,13 @@ Redline confronta il testo. Non confronta formattazione, immagini, tabelle come 
 
 **Keywords:** contratto,modifiche,versioni,legale,avvocato,revisione,differenze,bozza,PDF,DOCX
 
-**What's New (1.0.3):**
+**What's New (1.0.4):**
 
-• Cerca nelle modifiche (⌘F): digita una parola come «indennizzo» per elencare solo le modifiche che la contengono. ⌘] e ⌘[ scorrono le corrispondenze; i numeri delle modifiche restano gli stessi.
-• Copia una modifica: Confronta › Copia modifica selezionata (⌥⌘C), oppure Copia modifica dal menu contestuale di una nota a margine.
-• Ogni scheda file mostra ora dimensione e data di modifica. Se l'Originale è stato modificato dopo la versione revisionata, Redline lo segnala e offre Scambia.
-• Se una bozza cambia dopo il confronto, l'avviso di esportazione ora offre Confronta di nuovo.
-• Ora disponibile anche in cinese tradizionale, olandese, polacco, turco, svedese e indonesiano.
+• Vai a una modifica (⌘L): digita il numero di una modifica, ad esempio quello che un collega cita durante una chiamata, e Redline la seleziona, anche se un filtro o una ricerca la nascondeva.
+• Esporta l'elenco delle modifiche come CSV (⇧⌘E): una riga per modifica con numero, tipo, posizione e testo, pronta per Numbers o Excel.
+• Copia le modifiche visualizzate (⇧⌥⌘C): dopo aver filtrato o cercato, copia solo le modifiche che vedi.
+• Fai clic destro su una scheda file per mostrare il file nel Finder o aprirlo nell'app predefinita.
+• Ora disponibile anche in danese, finlandese, norvegese e ceco.
 
 **What's New (1.0.2, shipped):**
 
@@ -276,10 +295,12 @@ Redline は文書の 2 つのバージョンを比較し、すべての変更を
 • 挿入、削除、置換、移動のいずれかだけを表示（⌘1〜⌘5）。変更番号は変わりません
 • 変更内容を検索（⌘F）：「責任」などの語を入力すると、その語を含む変更だけを一覧表示します
 • 1 件の変更（⌥⌘C）、または番号付きの変更一覧全体（⇧⌘C）を、メールやチャット用にプレーンテキストでコピー
+• 変更へ移動（⌘L）：通話で同僚が挙げた変更番号を入力すると、Redline がその変更へ直接移動します
+• 変更一覧を CSV で書き出し（⇧⌘E）：交渉のログとして Numbers や Excel で開けます
 • 各ファイルカードにファイルサイズと更新日を表示します。原本が修正版より新しい場合は、Redline が警告します
 • 表紙（ファイル名、SHA-256 フィンガープリント、日付と件数）、赤入れされた本文、番号付きの変更一覧を含む赤入れ PDF を書き出せます。書き出す前に、Redline は比較した 2 つのファイルが変わっていないことを確認します
 
-英語、ドイツ語、スペイン語、フランス語、イタリア語、オランダ語、スウェーデン語、ポーランド語、トルコ語、インドネシア語、ベトナム語、日本語、韓国語、ポルトガル語（ブラジル）、簡体字中国語、繁体字中国語に対応しています。書き出した PDF は英語です。
+英語、ドイツ語、スペイン語、フランス語、イタリア語、オランダ語、スウェーデン語、デンマーク語、ノルウェー語、フィンランド語、ポーランド語、チェコ語、トルコ語、インドネシア語、ベトナム語、日本語、韓国語、ポルトガル語（ブラジル）、簡体字中国語、繁体字中国語に対応しています。書き出した PDF は英語です。
 
 すべて Mac の中で処理されます。アカウント、アップロード、ネットワークアクセスはありません。
 
@@ -287,13 +308,13 @@ Redline はテキストを比較します。書式、画像、表としての表
 
 **Keywords:** 法務,弁護士,版,変更履歴,改訂,草稿,文書,法律,PDF,DOCX
 
-**What's New (1.0.3):**
+**What's New (1.0.4):**
 
-• 変更内容を検索（⌘F）：「補償」などの語を入力すると、その語を含む変更だけを一覧表示します。⌘] と ⌘[ で一致箇所を移動でき、変更番号は変わりません。
-• 1 件の変更をコピー：比較 › 選択した変更をコピー（⌥⌘C）、または余白メモのショートカットメニューから「変更をコピー」。
-• 各ファイルカードにファイルサイズと更新日を表示するようになりました。原本が修正版より後に更新されている場合は Redline が知らせ、入れ替えを提案します。
-• 比較後に草稿が変わった場合、書き出し時の警告に「再比較」が表示されるようになりました。
-• 繁体字中国語、オランダ語、ポーランド語、トルコ語、スウェーデン語、インドネシア語にも対応しました。
+• 変更へ移動（⌘L）：通話で同僚が挙げた変更番号を入力すると、フィルタや検索で隠れていても、その変更を選択します。
+• 変更一覧を CSV で書き出し（⇧⌘E）：変更ごとに番号、種類、場所、テキストを 1 行ずつ書き出し、Numbers や Excel でそのまま使えます。
+• 表示中の変更をコピー（⇧⌥⌘C）：フィルタや検索の後に、表示されている変更だけをコピーします。
+• ファイルカードを右クリックして、Finder でファイルを表示するか、既定のアプリで開けます。
+• デンマーク語、フィンランド語、ノルウェー語、チェコ語にも対応しました。
 
 **What's New (1.0.2, shipped):**
 
@@ -322,10 +343,12 @@ Redline은 문서의 두 버전을 비교하고 모든 변경 사항을 보여 �
 • 삽입, 삭제, 대체 또는 이동만 표시(⌘1–⌘5), 변경 번호는 그대로 유지됩니다
 • 변경 내용에서 검색(⌘F): '책임'과 같은 단어를 입력하면 그 단어가 포함된 변경만 나열합니다
 • 변경 하나(⌥⌘C) 또는 번호가 매겨진 전체 변경 목록(⇧⌘C)을 이메일이나 채팅에 붙여 넣을 수 있도록 일반 텍스트로 복사합니다
+• ⌘L로 변경으로 이동: 통화 중 동료가 말한 번호를 입력하면 Redline이 해당 변경으로 바로 이동합니다
+• 변경 목록을 CSV로 내보내기(⇧⌘E): Numbers나 Excel에서 협상 기록으로 사용할 수 있습니다
 • 각 파일 카드에 파일 크기와 수정 날짜가 표시되며, 원본이 수정본보다 최신으로 보이면 Redline이 경고합니다
 • 표지(파일 이름, SHA-256 지문, 날짜와 개수), 표시된 본문, 번호가 매겨진 변경 목록을 포함한 레드라인 PDF를 내보냅니다. 내보내기 전에 Redline은 두 파일이 비교했던 그대로인지 확인합니다
 
-영어, 독일어, 스페인어, 프랑스어, 이탈리아어, 네덜란드어, 스웨덴어, 폴란드어, 터키어, 인도네시아어, 베트남어, 일본어, 한국어, 포르투갈어(브라질), 중국어 간체, 중국어 번체로 제공됩니다. 내보낸 PDF는 영어입니다.
+영어, 독일어, 스페인어, 프랑스어, 이탈리아어, 네덜란드어, 스웨덴어, 덴마크어, 노르웨이어, 핀란드어, 폴란드어, 체코어, 터키어, 인도네시아어, 베트남어, 일본어, 한국어, 포르투갈어(브라질), 중국어 간체, 중국어 번체로 제공됩니다. 내보낸 PDF는 영어입니다.
 
 모든 작업은 Mac에서 이루어집니다. 계정, 업로드, 네트워크 접근이 없습니다.
 
@@ -333,13 +356,13 @@ Redline은 텍스트를 비교합니다. 서식, 이미지, 표 구조, 댓글, 
 
 **Keywords:** 법무,변호사,변경,버전,검토,차이,초안,개정,PDF,DOCX
 
-**What's New (1.0.3):**
+**What's New (1.0.4):**
 
-• 변경 내용에서 검색(⌘F): '면책'과 같은 단어를 입력하면 그 단어가 포함된 변경만 나열합니다. ⌘]와 ⌘[로 일치 항목을 이동하며, 변경 번호는 그대로 유지됩니다.
-• 변경 하나 복사: 비교 › 선택한 변경 복사(⌥⌘C), 또는 여백 메모의 바로 가기 메뉴에서 변경 복사.
-• 각 파일 카드에 이제 파일 크기와 수정 날짜가 표시됩니다. 원본이 수정본보다 나중에 수정되었으면 Redline이 알려 주고 교체를 제안합니다.
-• 비교한 뒤 초안이 바뀌면 내보내기 경고에서 다시 비교를 제안합니다.
-• 이제 중국어 번체, 네덜란드어, 폴란드어, 터키어, 스웨덴어, 인도네시아어도 지원합니다.
+• ⌘L로 변경으로 이동: 통화 중 동료가 언급한 변경 번호를 입력하면, 필터나 검색으로 가려져 있더라도 Redline이 해당 변경을 선택합니다.
+• 변경 목록을 CSV로 내보내기(⇧⌘E): 변경마다 번호, 종류, 위치, 텍스트를 한 행으로 담아 Numbers나 Excel에서 바로 사용할 수 있습니다.
+• 표시된 변경 복사(⇧⌥⌘C): 필터나 검색 후 화면에 보이는 변경만 복사합니다.
+• 파일 카드를 우클릭하여 Finder에서 파일을 보거나 기본 앱에서 열 수 있습니다.
+• 이제 덴마크어, 핀란드어, 노르웨이어, 체코어로도 제공됩니다.
 
 **What's New (1.0.2, shipped):**
 
@@ -368,10 +391,12 @@ O Redline compara duas versões de um documento e mostra cada alteração.
 • Mostre apenas inserções, exclusões, substituições ou movimentos (⌘1–⌘5), com os mesmos números de alteração
 • Pesquise nas alterações (⌘F): digite uma palavra como "responsabilidade" para listar apenas as alterações que a contêm
 • Copie uma alteração (⌥⌘C) ou a lista numerada completa de alterações (⇧⌘C) como texto simples para e-mail ou chat
+• Vá para uma alteração (⌘L): digite o número que alguém menciona em uma chamada e o Redline leva você direto a ela
+• Exporte a lista de alterações como CSV (⇧⌘E) para um registro de negociação no Numbers ou no Excel
 • Cada ficha de arquivo mostra o tamanho e a data de modificação do arquivo, e o Redline avisa se o Original parece mais recente que o Revisado
 • Exporte um PDF de redline com capa (nomes dos arquivos, impressões SHA-256, data e totais), o texto marcado e uma lista numerada de alterações. Antes de exportar, o Redline verifica se os dois arquivos ainda são os que foram comparados
 
-Disponível em inglês, alemão, espanhol, francês, italiano, holandês, sueco, polonês, turco, indonésio, vietnamita, japonês, coreano, português (Brasil), chinês simplificado e chinês tradicional; os PDFs exportados ficam em inglês.
+Disponível em inglês, alemão, espanhol, francês, italiano, holandês, sueco, dinamarquês, norueguês, finlandês, polonês, tcheco, turco, indonésio, vietnamita, japonês, coreano, português (Brasil), chinês simplificado e chinês tradicional; os PDFs exportados ficam em inglês.
 
 Tudo roda no seu Mac: sem conta, sem envio de arquivos e sem acesso à rede.
 
@@ -379,13 +404,13 @@ O Redline compara texto. Ele não compara formatação, imagens, tabelas como ta
 
 **Keywords:** contrato,versões,jurídico,advogado,alterações,revisão,minuta,diferenças,DOCX,PDF
 
-**What's New (1.0.3):**
+**What's New (1.0.4):**
 
-• Pesquise nas alterações (⌘F): digite uma palavra como "indenização" para listar apenas as alterações que a contêm. ⌘] e ⌘[ percorrem as ocorrências; os números das alterações continuam os mesmos.
-• Copie uma alteração: Comparar › Copiar alteração selecionada (⌥⌘C), ou Copiar alteração pelo menu de atalho de uma nota na margem.
-• Cada ficha de arquivo agora mostra o tamanho e a data de modificação. Se o Original foi modificado depois do Revisado, o Redline avisa e oferece Trocar.
-• Se uma minuta mudar depois da comparação, o alerta de exportação agora oferece Comparar novamente.
-• Agora também em chinês tradicional, holandês, polonês, turco, sueco e indonésio.
+• Vá para uma alteração (⌘L): digite o número de uma alteração, por exemplo aquele que um colega menciona em uma chamada, e o Redline a seleciona, mesmo que um filtro ou uma pesquisa a estivesse ocultando.
+• Exporte a lista de alterações como CSV (⇧⌘E): uma linha por alteração, com número, tipo, local e texto, pronta para o Numbers ou o Excel.
+• Copie as alterações exibidas (⇧⌥⌘C): depois de filtrar ou pesquisar, copie só as alterações que você vê.
+• Clique com o botão direito em uma ficha de arquivo para mostrar o arquivo no Finder ou abri-lo no app padrão.
+• Agora também em dinamarquês, finlandês, norueguês e tcheco.
 
 **What's New (1.0.2, shipped):**
 
@@ -414,10 +439,12 @@ Redline 对比文档的两个版本，并显示每一处修改。
 • 仅显示插入、删除、替换或移动（⌘1–⌘5），修改编号保持不变
 • 搜索修改（⌘F）：输入“责任”等词语，即可只列出包含该词的修改
 • 复制单条修改（⌥⌘C）或整个编号修改列表（⇧⌘C），以纯文本形式用于邮件或聊天
+• 前往修改（⌘L）：输入通话中有人提到的修改编号，Redline 会直接跳转到该处
+• 将修改列表导出为 CSV（⇧⌘E），用于在 Numbers 或 Excel 中记录谈判过程
 • 每个文件卡片显示文件大小和修改日期；如果原件看起来比修订版更新，Redline 会提示
 • 导出带封面的修订 PDF，封面包含文件名、SHA-256 指纹、日期和数量统计，并附带标注文本和带编号的修改列表。导出前，Redline 会检查两个文件是否仍是对比时的文件
 
-支持英语、德语、西班牙语、法语、意大利语、荷兰语、瑞典语、波兰语、土耳其语、印度尼西亚语、越南语、日语、韩语、葡萄牙语（巴西）、简体中文和繁体中文。导出的 PDF 为英文。
+支持英语、德语、西班牙语、法语、意大利语、荷兰语、瑞典语、丹麦语、挪威语、芬兰语、波兰语、捷克语、土耳其语、印度尼西亚语、越南语、日语、韩语、葡萄牙语（巴西）、简体中文和繁体中文。导出的 PDF 为英文。
 
 所有处理都在您的 Mac 上完成：无需账户，不上传，不访问网络。
 
@@ -425,13 +452,13 @@ Redline 只对比文本。它不对比格式、图片、表格结构、批注或
 
 **Keywords:** 法务,律师,修订,版本,变更,差异,草稿,修改,PDF,DOCX
 
-**What's New (1.0.3):**
+**What's New (1.0.4):**
 
-• 搜索修改（⌘F）：输入“赔偿”等词语，即可只列出包含该词的修改。使用 ⌘] 和 ⌘[ 逐个查看匹配项，修改编号保持不变。
-• 复制一条修改：比较 › 复制所选修改（⌥⌘C），或从批注的快捷菜单中复制修改。
-• 每个文件卡片现在显示文件大小和修改日期。如果原件的修改时间晚于修订版，Redline 会提示并提供“交换”选项。
-• 对比后如果草稿发生变化，导出提示现在提供“重新对比”。
-• 现已支持繁体中文、荷兰语、波兰语、土耳其语、瑞典语和印度尼西亚语。
+• 前往修改（⌘L）：输入修改编号，例如同事在通话中提到的编号，即使修改被筛选或搜索隐藏，Redline 也会选中它。
+• 将修改列表导出为 CSV（⇧⌘E）：每处修改一行，包含编号、类型、位置和文本，可直接用于 Numbers 或 Excel。
+• 复制显示的修改（⇧⌥⌘C）：筛选或搜索后，仅复制您看到的修改。
+• 右键点击文件卡片，可在访达中显示文件，或用默认应用打开。
+• 现已支持丹麦语、芬兰语、挪威语和捷克语。
 
 **What's New (1.0.2, shipped):**
 
@@ -460,10 +487,12 @@ Redline so sánh hai phiên bản của một tài liệu và hiển thị mọi
 • Chỉ hiển thị phần chèn thêm, xóa, thay thế hoặc di chuyển (⌘1–⌘5), với cùng số thay đổi
 • Tìm trong thay đổi (⌘F): nhập một từ như "trách nhiệm" để chỉ liệt kê các thay đổi có chứa từ đó
 • Sao chép một thay đổi (⌥⌘C) hoặc toàn bộ danh sách thay đổi đã đánh số (⇧⌘C) dưới dạng văn bản thuần túy để gửi qua email hoặc chat
+• Chuyển đến thay đổi (⌘L): nhập số thay đổi mà ai đó nhắc đến trong cuộc gọi, Redline sẽ chọn ngay thay đổi đó
+• Xuất danh sách thay đổi ra CSV (⇧⌘E) để làm nhật ký đàm phán trong Numbers hoặc Excel
 • Mỗi thẻ tệp hiển thị kích thước và ngày sửa đổi của tệp; Redline cảnh báo nếu Bản gốc có vẻ mới hơn Bản đã chỉnh sửa
 • Xuất PDF redline với trang bìa (tên tệp, dấu vân tay SHA-256, ngày và số lượng), văn bản đã đánh dấu và danh sách thay đổi có đánh số. Trước khi xuất, Redline kiểm tra xem hai tệp vẫn là các tệp đã được so sánh
 
-Có sẵn bằng tiếng Anh, Đức, Tây Ban Nha, Pháp, Ý, Hà Lan, Thụy Điển, Ba Lan, Thổ Nhĩ Kỳ, Indonesia, tiếng Việt, Nhật, Hàn, Bồ Đào Nha (Brazil), tiếng Trung giản thể và tiếng Trung phồn thể; các PDF đã xuất bằng tiếng Anh.
+Có sẵn bằng tiếng Anh, Đức, Tây Ban Nha, Pháp, Ý, Hà Lan, Thụy Điển, Đan Mạch, Na Uy, Phần Lan, Ba Lan, Séc, Thổ Nhĩ Kỳ, Indonesia, tiếng Việt, Nhật, Hàn, Bồ Đào Nha (Brazil), tiếng Trung giản thể và tiếng Trung phồn thể; các PDF đã xuất bằng tiếng Anh.
 
 Mọi thứ chạy trên Mac của bạn: không cần tài khoản, không tải lên, không truy cập mạng.
 
@@ -471,13 +500,13 @@ Redline so sánh văn bản. Không so sánh định dạng, hình ảnh, bảng
 
 **Keywords:** hợp đồng,pháp lý,luật sư,phiên bản,thay đổi,bản nháp,đối chiếu,PDF,DOCX
 
-**What's New (1.0.3):**
+**What's New (1.0.4):**
 
-• Tìm trong thay đổi (⌘F): nhập một từ như "bồi thường" để chỉ liệt kê các thay đổi có chứa từ đó. ⌘] và ⌘[ để chuyển qua các kết quả; số thay đổi giữ nguyên.
-• Sao chép một thay đổi: So sánh › Sao chép thay đổi đang chọn (⌥⌘C), hoặc Sao chép thay đổi từ menu tắt của ghi chú lề.
-• Mỗi thẻ tệp giờ hiển thị kích thước và ngày sửa đổi. Nếu Bản gốc được sửa sau Bản đã chỉnh sửa, Redline sẽ báo và đề nghị Hoán đổi.
-• Nếu bản nháp thay đổi sau khi so sánh, cảnh báo xuất tệp giờ đề nghị So sánh lại.
-• Giờ cũng có tiếng Trung phồn thể, Hà Lan, Ba Lan, Thổ Nhĩ Kỳ, Thụy Điển và Indonesia.
+• Chuyển đến thay đổi (⌘L): nhập số của một thay đổi, chẳng hạn số mà đồng nghiệp nhắc đến trong cuộc gọi, và Redline sẽ chọn thay đổi đó, ngay cả khi bộ lọc hoặc tìm kiếm đang ẩn nó.
+• Xuất danh sách thay đổi ra CSV (⇧⌘E): mỗi thay đổi một dòng gồm số, loại, vị trí và nội dung, sẵn sàng dùng trong Numbers hoặc Excel.
+• Sao chép các thay đổi đang hiển thị (⇧⌥⌘C): sau khi lọc hoặc tìm kiếm, chỉ sao chép những thay đổi bạn đang thấy.
+• Bấm chuột phải vào thẻ tệp để hiện tệp trong Finder hoặc mở bằng ứng dụng mặc định.
+• Giờ cũng có tiếng Đan Mạch, Phần Lan, Na Uy và Séc.
 
 **What's New (1.0.2, shipped):**
 
@@ -506,10 +535,12 @@ Redline 比對文件的兩個版本，並顯示每一處修改。
 • 僅顯示插入、刪除、取代或移動（⌘1–⌘5），修改編號保持不變
 • 搜尋修改（⌘F）：輸入「責任」等字詞，即可只列出包含該字詞的修改
 • 以純文字複製單一修改（⌥⌘C）或整份編號修改清單（⇧⌘C），便於郵件或聊天傳送
+• 前往修改（⌘L）：輸入通話中有人提到的修改編號，Redline 會直接跳到該處
+• 將修改清單匯出為 CSV（⇧⌘E），以便在 Numbers 或 Excel 中記錄協商過程
 • 每個檔案卡片顯示檔案大小與修改日期；若原件的修改時間晚於修訂版，Redline 會提示
 • 匯出帶封面的修訂 PDF，封面包含檔案名稱、SHA-256 指紋、日期與數量統計，並附帶標註文字和帶編號的修改清單。匯出前，Redline 會檢查兩個檔案是否仍是比對時的檔案
 
-支援英文、德文、西班牙文、法文、義大利文、荷蘭文、瑞典文、波蘭文、土耳其文、印尼文、越南文、日文、韓文、葡萄牙文（巴西）、簡體中文和繁體中文。匯出的 PDF 為英文。
+支援英文、德文、西班牙文、法文、義大利文、荷蘭文、瑞典文、丹麥文、挪威文、芬蘭文、波蘭文、捷克文、土耳其文、印尼文、越南文、日文、韓文、葡萄牙文（巴西）、簡體中文和繁體中文。匯出的 PDF 為英文。
 
 所有處理都在您的 Mac 上完成：無需帳戶、不上傳、不連線網路。
 
@@ -517,13 +548,13 @@ Redline 只比對文字。它不比對格式、圖片、表格結構、註解或
 
 **Keywords:** 合約,法務,律師,修訂,版本,變更,差異,草稿,PDF,DOCX
 
-**What's New (1.0.3):**
+**What's New (1.0.4):**
 
-• 搜尋修改（⌘F）：輸入「賠償」等字詞，即可只列出包含該字詞的修改。使用 ⌘] 和 ⌘[ 逐一查看符合項目，修改編號保持不變。
-• 複製單一修改：比較 › 拷貝所選修改（⌥⌘C），或從註解的快捷選單選擇「拷貝修改」。
-• 每個檔案卡片現在顯示檔案大小與修改日期。若原件的修改時間晚於修訂版，Redline 會提示並提供「交換」。
-• 若草稿在比對後有變動，匯出提示現在提供「重新比較」。
-• 現已另支援荷蘭文、波蘭文、土耳其文、瑞典文與印尼文，以及繁體中文介面。
+• 前往修改（⌘L）：輸入修改編號，例如同事在通話中提到的編號，即使修改被篩選或搜尋隱藏，Redline 也會選取它。
+• 將修改清單匯出為 CSV（⇧⌘E）：每處修改一列，包含編號、類型、位置與文字，可直接用於 Numbers 或 Excel。
+• 拷貝顯示的修改（⇧⌥⌘C）：篩選或搜尋後，只拷貝您看到的修改。
+• 在檔案卡片上按右鍵，可在 Finder 中顯示檔案，或以預設 App 開啟。
+• 現已支援丹麥文、芬蘭文、挪威文與捷克文。
 
 ### nl-NL
 
@@ -545,10 +576,12 @@ Redline vergelijkt twee versies van een document en toont elke wijziging.
 • Toon alleen invoegingen, verwijderingen, vervangingen of verplaatsingen (⌘1–⌘5), met dezelfde wijzigingsnummers
 • Zoek in wijzigingen (⌘F): typ een woord zoals "aansprakelijkheid" om alleen de wijzigingen met dat woord te tonen
 • Kopieer één wijziging (⌥⌘C) of de hele genummerde lijst met wijzigingen (⇧⌘C) als platte tekst voor e-mail of chat
+• Ga naar een wijziging (⌘L): typ het nummer dat iemand tijdens een gesprek noemt, en Redline springt er meteen naartoe
+• Exporteer de lijst met wijzigingen als CSV (⇧⌘E) voor een onderhandelingslogboek in Numbers of Excel
 • Elke bestandskaart toont de bestandsgrootte en wijzigingsdatum, en Redline waarschuwt als het Origineel nieuwer lijkt dan de Herziene versie
 • Exporteer een redline-PDF met voorblad (bestandsnamen, SHA-256-vingerafdrukken, datum en aantallen), de gemarkeerde tekst en een genummerde lijst met wijzigingen. Voor het exporteren controleert Redline of beide bestanden nog dezelfde zijn als die zijn vergeleken
 
-Beschikbaar in het Engels, Duits, Spaans, Frans, Italiaans, Nederlands, Zweeds, Pools, Turks, Indonesisch, Vietnamees, Japans, Koreaans, Braziliaans Portugees, en vereenvoudigd en traditioneel Chinees; geëxporteerde PDF's zijn in het Engels.
+Beschikbaar in het Engels, Duits, Spaans, Frans, Italiaans, Nederlands, Zweeds, Deens, Noors, Fins, Pools, Tsjechisch, Turks, Indonesisch, Vietnamees, Japans, Koreaans, Braziliaans Portugees, en vereenvoudigd en traditioneel Chinees; geëxporteerde PDF's zijn in het Engels.
 
 Alles draait op uw Mac: geen account, geen upload, geen netwerktoegang.
 
@@ -556,13 +589,13 @@ Redline vergelijkt tekst. Het vergelijkt geen opmaak, afbeeldingen, tabellen als
 
 **Keywords:** contract,wijzigingen,versies,advocaat,juridisch,herziening,concept,verschillen,PDF,DOCX
 
-**What's New (1.0.3):**
+**What's New (1.0.4):**
 
-• Zoek in wijzigingen (⌘F): typ een woord zoals "vrijwaring" om alleen de wijzigingen met dat woord te tonen. ⌘] en ⌘[ lopen door de treffers; de wijzigingsnummers blijven gelijk.
-• Kopieer één wijziging: Vergelijken › Geselecteerde wijziging kopiëren (⌥⌘C), of Wijziging kopiëren via het snelmenu van een kantnotitie.
-• Elke bestandskaart toont nu de bestandsgrootte en wijzigingsdatum. Als het Origineel na de Herziene versie is gewijzigd, zegt Redline dat en biedt Wisselen aan.
-• Als een concept verandert nadat u hebt vergeleken, biedt de exportwaarschuwing nu Opnieuw vergelijken aan.
-• Nu ook in traditioneel Chinees, Nederlands, Pools, Turks, Zweeds en Indonesisch.
+• Ga naar een wijziging (⌘L): typ het nummer van een wijziging, bijvoorbeeld het nummer dat een collega tijdens een gesprek noemt, en Redline selecteert die, ook als een filter of zoekopdracht die verborgen hield.
+• Exporteer de lijst met wijzigingen als CSV (⇧⌘E): één rij per wijziging met nummer, soort, locatie en tekst, klaar voor Numbers of Excel.
+• Zichtbare wijzigingen kopiëren (⇧⌥⌘C): kopieer na filteren of zoeken alleen de wijzigingen die u ziet.
+• Klik met de rechtermuisknop op een bestandskaart om het bestand in de Finder te tonen of het in de standaard-app te openen.
+• Nu ook beschikbaar in het Deens, Fins, Noors en Tsjechisch.
 
 ### pl
 
@@ -584,10 +617,12 @@ Redline porównuje dwie wersje dokumentu i pokazuje każdą zmianę.
 • Pokaż tylko wstawienia, usunięcia, zamiany lub przeniesienia (⌘1–⌘5), z tymi samymi numerami zmian
 • Szukaj w zmianach (⌘F): wpisz słowo, np. „odpowiedzialność”, aby pokazać tylko zmiany, które je zawierają
 • Skopiuj jedną zmianę (⌥⌘C) lub całą ponumerowaną listę zmian (⇧⌘C) jako zwykły tekst do e-maila lub czatu
+• Przejdź do zmiany (⌘L): wpisz numer, o którym ktoś wspomni podczas rozmowy, a Redline od razu przeniesie cię do niej
+• Eksportuj listę zmian jako CSV (⇧⌘E) jako dziennik negocjacji w Numbers lub Excelu
 • Każda karta pliku pokazuje rozmiar i datę modyfikacji pliku, a Redline ostrzega, jeśli Oryginał wygląda na nowszy niż Wersja poprawiona
 • Wyeksportuj PDF redline z okładką (nazwy plików, odciski SHA-256, data i liczby), oznaczonym tekstem i ponumerowaną listą zmian. Przed eksportem Redline sprawdza, czy oba pliki to nadal te, które porównano
 
-Dostępne w językach: angielskim, niemieckim, hiszpańskim, francuskim, włoskim, niderlandzkim, szwedzkim, polskim, tureckim, indonezyjskim, wietnamskim, japońskim, koreańskim, portugalskim (brazylijskim) oraz chińskim uproszczonym i tradycyjnym; eksportowane PDF-y są po angielsku.
+Dostępne w językach: angielskim, niemieckim, hiszpańskim, francuskim, włoskim, niderlandzkim, szwedzkim, duńskim, norweskim, fińskim, polskim, czeskim, tureckim, indonezyjskim, wietnamskim, japońskim, koreańskim, portugalskim (brazylijskim) oraz chińskim uproszczonym i tradycyjnym; eksportowane PDF-y są po angielsku.
 
 Wszystko działa na Twoim Macu: bez konta, bez wysyłania plików i bez dostępu do sieci.
 
@@ -595,13 +630,13 @@ Redline porównuje tekst. Nie porównuje formatowania, obrazów, tabel jako tabe
 
 **Keywords:** umowa,zmiany,wersje,prawnik,prawny,redakcja,projekt,różnice,DOCX,PDF
 
-**What's New (1.0.3):**
+**What's New (1.0.4):**
 
-• Szukaj w zmianach (⌘F): wpisz słowo, np. „odszkodowanie”, aby pokazać tylko zmiany, które je zawierają. ⌘] i ⌘[ przechodzą między trafieniami; numery zmian pozostają bez zmian.
-• Kopiuj jedną zmianę: Porównaj › Kopiuj wybraną zmianę (⌥⌘C) lub Kopiuj zmianę z menu skrótów notatki na marginesie.
-• Każda karta pliku pokazuje teraz rozmiar i datę modyfikacji. Jeśli Oryginał został zmodyfikowany po Wersji poprawionej, Redline o tym informuje i proponuje Zamień.
-• Jeśli projekt zmieni się po porównaniu, alert eksportu proponuje teraz Porównaj ponownie.
-• Teraz także w chińskim tradycyjnym, niderlandzkim, tureckim, szwedzkim i indonezyjskim.
+• Przejdź do zmiany (⌘L): wpisz numer zmiany, na przykład ten, o którym kolega wspomniał podczas rozmowy, a Redline ją zaznaczy, nawet jeśli była ukryta przez filtr lub wyszukiwanie.
+• Eksportuj listę zmian jako CSV (⇧⌘E): jeden wiersz na zmianę z numerem, rodzajem, lokalizacją i tekstem, gotowy do Numbers lub Excela.
+• Kopiuj widoczne zmiany (⇧⌥⌘C): po filtrowaniu lub wyszukiwaniu skopiuj tylko zmiany, które widzisz.
+• Kliknij prawym przyciskiem kartę pliku, aby pokazać plik w Finderze lub otworzyć go w domyślnej aplikacji.
+• Teraz także po duńsku, fińsku, norwesku i czesku.
 
 ### tr
 
@@ -623,10 +658,12 @@ Redline, bir belgenin iki sürümünü karşılaştırır ve her değişikliği 
 • Yalnızca eklemeleri, silmeleri, değiştirmeleri veya taşımaları gösterin (⌘1–⌘5); değişiklik numaraları aynı kalır
 • Değişikliklerde arayın (⌘F): yalnızca bu kelimeyi içeren değişiklikleri listelemek için "sorumluluk" gibi bir kelime yazın
 • Tek bir değişikliği (⌥⌘C) veya numaralı değişiklik listesinin tamamını (⇧⌘C) e-posta veya sohbet için düz metin olarak kopyalayın
+• Değişikliğe git (⌘L): bir görüşmede birinin söylediği numarayı yazın, Redline sizi doğrudan o değişikliğe götürsün
+• Değişiklik listesini CSV olarak dışa aktarın (⇧⌘E): Numbers veya Excel'de müzakere kaydı tutmak için
 • Her dosya kartı dosyanın boyutunu ve değiştirilme tarihini gösterir; Orijinal, Revize edilmiş sürümden daha yeni görünüyorsa Redline uyarır
 • Kapak sayfası (dosya adları, SHA-256 parmak izleri, tarih ve sayılar), işaretlenmiş metin ve numaralı değişiklik listesi içeren bir redline PDF dışa aktarın. Dışa aktarmadan önce Redline, iki dosyanın karşılaştırılanlarla aynı olduğunu denetler
 
-Şu dillerde kullanılabilir: İngilizce, Almanca, İspanyolca, Fransızca, İtalyanca, Hollandaca, İsveççe, Lehçe, Türkçe, Endonezyaca, Vietnamca, Japonca, Korece, Brezilya Portekizcesi ile basitleştirilmiş ve geleneksel Çince; dışa aktarılan PDF'ler İngilizcedir.
+Şu dillerde kullanılabilir: İngilizce, Almanca, İspanyolca, Fransızca, İtalyanca, Hollandaca, İsveççe, Danca, Norveççe, Fince, Lehçe, Çekçe, Türkçe, Endonezyaca, Vietnamca, Japonca, Korece, Brezilya Portekizcesi ile basitleştirilmiş ve geleneksel Çince; dışa aktarılan PDF'ler İngilizcedir.
 
 Her şey Mac'inizde çalışır: hesap yok, yükleme yok, ağ erişimi yok.
 
@@ -634,13 +671,13 @@ Redline metni karşılaştırır. Biçimlendirmeyi, görselleri, tabloları tabl
 
 **Keywords:** sözleşme,değişiklik,sürüm,avukat,hukuki,revizyon,taslak,fark,PDF,DOCX
 
-**What's New (1.0.3):**
+**What's New (1.0.4):**
 
-• Değişikliklerde arayın (⌘F): yalnızca bu kelimeyi içeren değişiklikleri listelemek için "tazminat" gibi bir kelime yazın. ⌘] ve ⌘[ ile eşleşmeler arasında gezinin; değişiklik numaraları aynı kalır.
-• Tek bir değişiklik kopyalayın: Karşılaştır › Seçili Değişikliği Kopyala (⌥⌘C) veya kenar notunun kısayol menüsünden Değişikliği Kopyala.
-• Her dosya kartı artık boyutunu ve değiştirilme tarihini gösterir. Orijinal, Revize edilmiş sürümden sonra değiştirildiyse Redline bunu belirtir ve Yer Değiştir seçeneğini sunar.
-• Karşılaştırmadan sonra bir taslak değişirse dışa aktarma uyarısı artık Yeniden Karşılaştır seçeneğini sunar.
-• Artık geleneksel Çince, Hollandaca, Lehçe, Türkçe, İsveççe ve Endonezyaca da desteklenir.
+• Değişikliğe git (⌘L): bir görüşmede bir meslektaşınızın andığı gibi değişiklik numarasını yazın; bir filtre veya arama onu gizliyor olsa bile Redline o değişikliği seçer.
+• Değişiklik listesini CSV olarak dışa aktarın (⇧⌘E): her değişiklik için numara, tür, konum ve metin içeren bir satır; Numbers veya Excel'de hazır.
+• Gösterilen değişiklikleri kopyalayın (⇧⌥⌘C): filtreleme veya aramadan sonra yalnızca gördüğünüz değişiklikleri kopyalayın.
+• Bir dosya kartına sağ tıklayarak dosyayı Finder'da gösterin veya varsayılan uygulamasında açın.
+• Artık Danca, Fince, Norveççe ve Çekçe de destekleniyor.
 
 ### sv
 
@@ -662,10 +699,12 @@ Redline jämför två versioner av ett dokument och visar varje ändring.
 • Visa bara infogningar, borttagningar, ersättningar eller flyttningar (⌘1–⌘5), med samma ändringsnummer
 • Sök i ändringar (⌘F): skriv ett ord som "ansvar" för att bara lista ändringar som innehåller det
 • Kopiera en ändring (⌥⌘C) eller hela den numrerade ändringslistan (⇧⌘C) som ren text till e-post eller chatt
+• Gå till en ändring (⌘L): skriv numret som någon nämner i ett samtal, så hoppar Redline direkt dit
+• Exportera ändringslistan som CSV (⇧⌘E) för en förhandlingslogg i Numbers eller Excel
 • Varje filkort visar filens storlek och ändringsdatum, och Redline varnar om originalet verkar nyare än den reviderade versionen
 • Exportera en redline-PDF med omslagssida (filnamn, SHA-256-fingeravtryck, datum och antal), den markerade texten och en numrerad lista över ändringar. Innan export kontrollerar Redline att båda filerna fortfarande är de som jämfördes
 
-Tillgänglig på engelska, tyska, spanska, franska, italienska, nederländska, svenska, polska, turkiska, indonesiska, vietnamesiska, japanska, koreanska, brasiliansk portugisiska samt förenklad och traditionell kinesiska; exporterade PDF-filer är på engelska.
+Tillgänglig på engelska, tyska, spanska, franska, italienska, nederländska, svenska, danska, norska, finska, polska, tjeckiska, turkiska, indonesiska, vietnamesiska, japanska, koreanska, brasiliansk portugisiska samt förenklad och traditionell kinesiska; exporterade PDF-filer är på engelska.
 
 Allt körs på din Mac: inget konto, ingen uppladdning, ingen nätverksåtkomst.
 
@@ -673,13 +712,13 @@ Redline jämför text. Det jämför inte formatering, bilder, tabeller som tabel
 
 **Keywords:** avtal,ändringar,versioner,advokat,juridik,granskning,utkast,skillnader,PDF,DOCX
 
-**What's New (1.0.3):**
+**What's New (1.0.4):**
 
-• Sök i ändringar (⌘F): skriv ett ord som "skadeslöshet" för att bara lista ändringar som innehåller det. ⌘] och ⌘[ bläddrar bland träffarna; ändringsnumren är oförändrade.
-• Kopiera en ändring: Jämför › Kopiera vald ändring (⌥⌘C), eller Kopiera ändring från en marginalanteckningens snabbmeny.
-• Varje filkort visar nu filstorlek och ändringsdatum. Om originalet ändrades efter den reviderade versionen säger Redline till och erbjuder Byt.
-• Om ett utkast ändras efter jämförelsen erbjuder exportvarningen nu Jämför igen.
-• Nu även på traditionell kinesiska, nederländska, polska, turkiska, svenska och indonesiska.
+• Gå till ändring (⌘L): skriv ett ändringsnummer, till exempel det en kollega nämner i ett samtal, så väljer Redline den, även om ett filter eller en sökning dolde den.
+• Exportera ändringslistan som CSV (⇧⌘E): en rad per ändring med nummer, typ, plats och text, redo för Numbers eller Excel.
+• Kopiera visade ändringar (⇧⌥⌘C): efter filtrering eller sökning kopierar du bara de ändringar du ser.
+• Högerklicka på ett filkort för att visa filen i Finder eller öppna den i standardappen.
+• Nu även på danska, finska, norska och tjeckiska.
 
 ### id
 
@@ -701,10 +740,12 @@ Redline membandingkan dua versi dokumen dan menampilkan setiap perubahan.
 • Tampilkan hanya penyisipan, penghapusan, penggantian, atau pemindahan (⌘1–⌘5), dengan nomor perubahan yang sama
 • Cari dalam perubahan (⌘F): ketik kata seperti "tanggung jawab" untuk hanya menampilkan perubahan yang memuatnya
 • Salin satu perubahan (⌥⌘C) atau seluruh daftar perubahan bernomor (⇧⌘C) sebagai teks biasa untuk email atau chat
+• Buka perubahan (⌘L): ketik nomor yang disebut seseorang dalam panggilan, dan Redline langsung membuka perubahan itu
+• Ekspor daftar perubahan sebagai CSV (⇧⌘E) untuk catatan negosiasi di Numbers atau Excel
 • Setiap kartu file menampilkan ukuran dan tanggal modifikasi file, dan Redline memperingatkan jika Asli tampak lebih baru daripada Revisi
 • Ekspor PDF redline dengan halaman sampul (nama file, sidik jari SHA-256, tanggal, dan jumlah), teks yang ditandai, dan daftar perubahan bernomor. Sebelum mengekspor, Redline memeriksa bahwa kedua file masih sama dengan yang dibandingkan
 
-Tersedia dalam bahasa Inggris, Jerman, Spanyol, Prancis, Italia, Belanda, Swedia, Polandia, Turki, Indonesia, Vietnam, Jepang, Korea, Portugis Brasil, serta Mandarin sederhana dan tradisional; PDF yang diekspor berbahasa Inggris.
+Tersedia dalam bahasa Inggris, Jerman, Spanyol, Prancis, Italia, Belanda, Swedia, Denmark, Norwegia, Finlandia, Polandia, Ceko, Turki, Indonesia, Vietnam, Jepang, Korea, Portugis Brasil, serta Mandarin sederhana dan tradisional; PDF yang diekspor berbahasa Inggris.
 
 Semuanya berjalan di Mac Anda: tanpa akun, tanpa unggah, tanpa akses jaringan.
 
@@ -712,10 +753,174 @@ Redline membandingkan teks. Redline tidak membandingkan format, gambar, tabel se
 
 **Keywords:** kontrak,perubahan,versi,pengacara,hukum,revisi,draf,perbedaan,PDF,DOCX
 
-**What's New (1.0.3):**
+**What's New (1.0.4):**
 
-• Cari dalam perubahan (⌘F): ketik kata seperti "ganti rugi" untuk hanya menampilkan perubahan yang memuatnya. ⌘] dan ⌘[ melangkah melalui hasil; nomor perubahan tetap sama.
-• Salin satu perubahan: Bandingkan › Salin Perubahan yang Dipilih (⌥⌘C), atau Salin Perubahan dari menu pintas catatan margin.
-• Setiap kartu file kini menampilkan ukuran dan tanggal modifikasi. Jika Asli diubah setelah Revisi, Redline memberi tahu dan menawarkan Tukar.
-• Jika draf berubah setelah Anda membandingkannya, peringatan ekspor kini menawarkan Bandingkan Lagi.
-• Kini juga tersedia dalam Mandarin tradisional, Belanda, Polandia, Turki, Swedia, dan Indonesia.
+• Buka perubahan (⌘L): ketik nomor perubahan, misalnya yang disebut rekan dalam panggilan, dan Redline akan memilihnya, meskipun filter atau pencarian menyembunyikannya.
+• Ekspor daftar perubahan sebagai CSV (⇧⌘E): satu baris per perubahan dengan nomor, jenis, lokasi, dan teks, siap untuk Numbers atau Excel.
+• Salin perubahan yang ditampilkan (⇧⌥⌘C): setelah memfilter atau mencari, salin hanya perubahan yang Anda lihat.
+• Klik kanan kartu file untuk menampilkan file di Finder atau membukanya di aplikasi default.
+• Kini juga tersedia dalam bahasa Denmark, Finlandia, Norwegia, dan Ceko.
+
+### da
+
+**Name:** Redline: Sammenlign dokumenter
+
+**Subtitle:** PDF og Word, offline
+
+**Promotional text:** Se præcis, hvad der er ændret mellem to udkast, fra PDF til PDF eller fra PDF til Word, og eksportér en nummereret redline-PDF. Fortrolige udkast bliver på din Mac.
+
+**Description:**
+
+Redline sammenligner to versioner af et dokument og viser hver ændring.
+
+• Sammenlign PDF, Word (.docx, .doc), RTF, almindelig tekst eller Markdown i enhver kombination
+• Indsættelser, sletninger, erstatninger og flyttede afsnit, hver med nummer
+• Linjeskift, bløde bindestreger, ligaturer og anførselstegn skaber ikke falske ændringer
+• Læg begge udkast samtidig: den ældste fil bliver originalen
+• Hop mellem ændringer med ⌘] og ⌘[, med "Ændring 3 af 12" i statuslinjen
+• Vis kun indsættelser, sletninger, erstatninger eller flytninger (⌘1–⌘5), med de samme ændringsnumre
+• Søg i ændringer (⌘F): skriv et ord som "ansvar" for kun at vise de ændringer, der indeholder det
+• Kopiér én ændring (⌥⌘C) eller hele den nummererede ændringsliste (⇧⌘C) som almindelig tekst til e-mail eller chat
+• Gå til ændring (⌘L): skriv det nummer, nogen nævner i et opkald, og Redline springer direkte til den
+• Eksportér ændringslisten som CSV (⇧⌘E) til en forhandlingslog i Numbers eller Excel
+• Hvert filkort viser filens størrelse og ændringsdato, og Redline advarer, hvis originalen ser nyere ud end den reviderede version
+• Eksportér en redline-PDF med forside (filnavne, SHA-256-fingeraftryk, dato og antal), den markerede tekst og en nummereret liste over ændringer. Før eksport kontrollerer Redline, at begge filer stadig er dem, der blev sammenlignet
+
+Tilgængelig på engelsk, tysk, spansk, fransk, italiensk, hollandsk, svensk, dansk, norsk, finsk, polsk, tjekkisk, tyrkisk, indonesisk, vietnamesisk, japansk, koreansk, brasiliansk portugisisk samt forenklet og traditionel kinesisk; eksporterede PDF'er er på engelsk.
+
+Alt kører på din Mac: ingen konto, ingen upload, ingen netværksadgang.
+
+Redline sammenligner tekst. Den sammenligner ikke formatering, billeder, tabeller som tabeller, kommentarer eller sporede ændringer inde i filerne, og PDF'er uden et tekstlag skal først igennem OCR. Det er en læsehjælp, ikke juridisk rådgivning.
+
+**Keywords:** kontrakt,ændringer,versioner,advokat,juridisk,revision,udkast,forskelle,PDF,DOCX
+
+**What's New (1.0.4):**
+
+• Gå til ændring (⌘L): Skriv et ændringsnummer, for eksempel det en kollega nævner i et opkald, og Redline vælger den, selv hvis et filter eller en søgning skjulte den.
+• Eksportér ændringslisten som CSV (⇧⌘E): én række pr. ændring med nummer, type, placering og tekst, klar til Numbers eller Excel.
+• Kopiér viste ændringer (⇧⌥⌘C): Efter filtrering eller søgning kopieres kun de ændringer, du ser.
+• Højreklik på et filkort for at vise filen i Finder eller åbne den i standardappen.
+• Nu også på dansk, finsk, norsk og tjekkisk.
+
+### fi
+
+**Name:** Redline: Vertaa asiakirjoja
+
+**Subtitle:** PDF ja Word, offline
+
+**Promotional text:** Näe tarkalleen, mitä kahden luonnoksen välillä muuttui, PDF:stä PDF:ään tai PDF:stä Wordiin, ja vie numeroitu redline-PDF. Luottamukselliset luonnokset pysyvät Macillasi.
+
+**Description:**
+
+Redline vertaa asiakirjan kahta versiota ja näyttää jokaisen muutoksen.
+
+• Vertaa PDF-, Word- (.docx, .doc), RTF-, pelkkää tekstiä tai Markdown-tiedostoja keskenään missä tahansa yhdistelmässä
+• Lisäykset, poistot, korvaukset ja siirretyt kappaleet, kaikki numeroituina
+• Rivinvaihdot, pehmeät tavuviivat, ligatuurit ja lainausmerkkityylit eivät luo vääriä muutoksia
+• Pudota molemmat luonnokset kerralla: vanhempi tiedosto on alkuperäinen
+• Siirry muutoksiin näppäimillä ⌘] ja ⌘[, ja tilarivillä näkyy "Muutos 3/12"
+• Näytä vain lisäykset, poistot, korvaukset tai siirrot (⌘1–⌘5) samoilla muutosnumeroilla
+• Hae muutoksista (⌘F): kirjoita sana, esimerkiksi "vastuu", niin näet vain sen sisältävät muutokset
+• Kopioi yksi muutos (⌥⌘C) tai koko numeroitu muutoslista (⇧⌘C) pelkkänä tekstinä sähköpostiin tai chattiin
+• Siirry muutokseen (⌘L): kirjoita numero, jonka joku mainitsee puhelussa, ja Redline hyppää suoraan siihen
+• Vie muutoslista CSV-tiedostona (⇧⌘E) neuvottelulokiksi Numbersiin tai Exceliin
+• Jokainen tiedostokortti näyttää tiedoston koon ja muokkauspäivän, ja Redline varoittaa, jos alkuperäinen näyttää uudemmalta kuin tarkistettu versio
+• Vie redline-PDF, jossa on kansisivu (tiedostonimet, SHA-256-sormenjäljet, päivämäärä ja määrät), merkitty teksti ja numeroitu luettelo muutoksista. Ennen vientiä Redline tarkistaa, että molemmat tiedostot ovat yhä ne, jotka verrattiin
+
+Saatavilla englanniksi, saksaksi, espanjaksi, ranskaksi, italiaksi, hollanniksi, ruotsiksi, tanskaksi, norjaksi, suomeksi, puolaksi, tšekiksi, turkiksi, indonesiaksi, vietnamiksi, japaniksi, koreaksi, brasilianportugaliksi sekä yksinkertaistetuksi ja perinteiseksi kiinaksi; viedyt PDF-tiedostot ovat englanniksi.
+
+Kaikki toimii Macillasi: ei tiliä, ei lähetyksiä, ei verkkoyhteyttä.
+
+Redline vertaa tekstiä. Se ei vertaa muotoilua, kuvia, taulukoita taulukkona, kommentteja tai tiedostojen sisäisiä jäljitettyjä muutoksia, ja PDF-tiedostot ilman tekstikerrosta tarvitsevat ensin OCR:n. Se on lukuapu, ei oikeudellista neuvontaa.
+
+**Keywords:** sopimus,muutokset,versiot,asianajaja,lakimies,tarkistus,luonnos,erot,PDF,DOCX
+
+**What's New (1.0.4):**
+
+• Siirry muutokseen (⌘L): kirjoita muutoksen numero, esimerkiksi se, jonka kollega mainitsee puhelussa, ja Redline valitsee sen, vaikka suodatin tai haku olisi piilottanut sen.
+• Vie muutoslista CSV-tiedostona (⇧⌘E): yksi rivi per muutos, sisältäen numeron, tyypin, sijainnin ja tekstin, valmis Numbersiin tai Exceliin.
+• Kopioi näkyvät muutokset (⇧⌥⌘C): suodatuksen tai haun jälkeen kopioi vain näkemäsi muutokset.
+• Napsauta tiedostokorttia hiiren oikealla painikkeella, niin näet tiedoston Finderissa tai avaat sen oletussovelluksessa.
+• Nyt myös tanskaksi, suomeksi, norjaksi ja tšekiksi.
+
+### no
+
+**Name:** Redline: Sammenlign dokumenter
+
+**Subtitle:** PDF og Word, offline
+
+**Promotional text:** Se nøyaktig hva som er endret mellom to utkast, fra PDF til PDF eller fra PDF til Word, og eksporter en nummerert redline-PDF. Konfidensielle utkast blir på Macen din.
+
+**Description:**
+
+Redline sammenligner to versjoner av et dokument og viser hver endring.
+
+• Sammenlign PDF, Word (.docx, .doc), RTF, ren tekst eller Markdown i alle kombinasjoner
+• Innsettinger, slettinger, erstatninger og flyttede avsnitt, hver med nummer
+• Linjebryting, myke bindestreker, ligaturer og anførselstegn gir ikke falske endringer
+• Slipp begge utkastene samtidig: den eldste filen blir originalen
+• Hopp mellom endringer med ⌘] og ⌘[, med «Endring 3 av 12» i statuslinjen
+• Vis bare innsettinger, slettinger, erstatninger eller flyttinger (⌘1–⌘5), med de samme endringsnumrene
+• Søk i endringer (⌘F): skriv et ord som «ansvar» for bare å vise endringene som inneholder det
+• Kopier én endring (⌥⌘C) eller hele den nummererte endringslisten (⇧⌘C) som ren tekst til e-post eller chat
+• Gå til endring (⌘L): skriv nummeret noen nevner i en samtale, og Redline hopper rett dit
+• Eksporter endringslisten som CSV (⇧⌘E) til en forhandlingslogg i Numbers eller Excel
+• Hvert filkort viser filens størrelse og endringsdato, og Redline varsler hvis originalen ser nyere ut enn den reviderte versjonen
+• Eksporter en redline-PDF med forside (filnavn, SHA-256-fingeravtrykk, dato og antall), den markerte teksten og en nummerert liste over endringer. Før eksport sjekker Redline at begge filene fortsatt er de som ble sammenlignet
+
+Tilgjengelig på engelsk, tysk, spansk, fransk, italiensk, nederlandsk, svensk, dansk, norsk, finsk, polsk, tsjekkisk, tyrkisk, indonesisk, vietnamesisk, japansk, koreansk, brasiliansk portugisisk, forenklet og tradisjonell kinesisk; eksporterte PDF-er er på engelsk.
+
+Alt kjører på Macen din: ingen konto, ingen opplasting, ingen nettverkstilgang.
+
+Redline sammenligner tekst. Det sammenligner ikke formatering, bilder, tabeller som tabeller, kommentarer eller sporede endringer i filene, og PDF-er uten tekstlag må gjennom OCR først. Det er et lesehjelpemiddel, ikke juridisk rådgivning.
+
+**Keywords:** kontrakt,endringer,versjoner,advokat,juridisk,revisjon,utkast,forskjeller,PDF,DOCX
+
+**What's New (1.0.4):**
+
+• Gå til endring (⌘L): Skriv et endringsnummer, for eksempel det en kollega nevner i en samtale, og Redline velger den, selv om et filter eller et søk skjulte den.
+• Eksporter endringslisten som CSV (⇧⌘E): én rad per endring med nummer, type, plassering og tekst, klar for Numbers eller Excel.
+• Kopier viste endringer (⇧⌥⌘C): Etter filtrering eller søk kopierer du bare endringene du ser.
+• Høyreklikk et filkort for å vise filen i Finder eller åpne den i standardappen.
+• Nå også tilgjengelig på dansk, finsk, norsk og tsjekkisk.
+
+### cs
+
+**Name:** Redline: Porovnat dokumenty
+
+**Subtitle:** PDF a Word, offline
+
+**Promotional text:** Zobrazte přesně, co se změnilo mezi dvěma koncepty, z PDF do PDF nebo z PDF do Wordu, a exportujte očíslovaný redline PDF. Důvěrné koncepty zůstanou na vašem Macu.
+
+**Description:**
+
+Redline porovná dvě verze dokumentu a zobrazí každou změnu.
+
+• Porovnávejte PDF, Word (.docx, .doc), RTF, prostý text nebo Markdown v libovolné kombinaci
+• Vložení, smazání, nahrazení a přesunuté odstavce, každé očíslované
+• Zalamování řádků, měkké spojovníky, ligatury a styly uvozovek nevytvoří falešné změny
+• Přetáhněte oba koncepty najednou: starší soubor se stane originálem
+• Přeskakujte mezi změnami pomocí ⌘] a ⌘[, s "Změna 3 z 12" ve stavovém řádku
+• Zobrazte jen vložení, smazání, nahrazení nebo přesuny (⌘1–⌘5), se stejnými čísly změn
+• Hledejte ve změnách (⌘F): zadejte slovo, například "odpovědnost", a zobrazí se jen změny, které ho obsahují
+• Zkopírujte jednu změnu (⌥⌘C) nebo celý očíslovaný seznam změn (⇧⌘C) jako prostý text do e-mailu nebo chatu
+• Přejděte na změnu (⌘L): zadejte číslo, které někdo zmíní při hovoru, a Redline vás tam přesune
+• Exportujte seznam změn jako CSV (⇧⌘E) pro záznam z jednání v Numbers nebo Excelu
+• Každá karta souboru zobrazuje velikost a datum změny a Redline upozorní, pokud se originál zdá novější než revidovaná verze
+• Exportujte redline PDF s titulní stránkou (názvy souborů, otisky SHA-256, datum a počty), označeným textem a očíslovaným seznamem změn. Před exportem Redline ověří, že jsou oba soubory stále ty, které porovnal
+
+Dostupné v angličtině, němčině, španělštině, francouzštině, italštině, nizozemštině, švédštině, dánštině, norštině, finštině, polštině, češtině, turečtině, indonéštině, vietnamštině, japonštině, korejštině, brazilské portugalštině a zjednodušené i tradiční čínštině; exportovaná PDF jsou v angličtině.
+
+Vše běží na vašem Macu: bez účtu, bez nahrávání a bez přístupu k síti.
+
+Redline porovnává text. Neporovnává formátování, obrázky, tabulky jako tabulky, komentáře ani sledované změny uvnitř souborů a PDF bez textové vrstvy nejdříve potřebují OCR. Je to pomůcka pro čtení, nikoli právní poradenství.
+
+**Keywords:** smlouva,změny,verze,advokát,právní,revize,koncept,rozdíly,PDF,DOCX
+
+**What's New (1.0.4):**
+
+• Přejít na změnu (⌘L): zadejte číslo změny, například to, které kolega zmíní při hovoru, a Redline ji vybere, i když ji skrýval filtr nebo hledání.
+• Exportovat seznam změn jako CSV (⇧⌘E): jeden řádek na změnu s číslem, typem, umístěním a textem, připravený pro Numbers nebo Excel.
+• Kopírovat zobrazené změny (⇧⌥⌘C): po filtrování nebo hledání zkopírujte jen změny, které vidíte.
+• Kliknutím pravým tlačítkem na kartu souboru zobrazíte soubor ve Finderu nebo jej otevřete ve výchozí aplikaci.
+• Nyní také v dánštině, finštině, norštině a češtině.
