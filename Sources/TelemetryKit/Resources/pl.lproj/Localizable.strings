@@ -1,0 +1,6 @@
+/* TelemetryKit consent disclosure. Keep in step with TelemetryConsentView.swift and docs/TELEMETRY.md. */
+"telemetry.title" = "Udostępniaj anonimowe statystyki użycia";
+"telemetry.summary" = "Wysyła anonimowe statystyki użycia na nasz własny serwer: uruchomienia aplikacji, długość sesji, wersję aplikacji i systemu macOS, Twój język oraz losowy identyfikator instalacji. Nie są powiązane z Tobą i nie służą do śledzenia. Nigdy Twoje pliki, nazwy plików ani teksty. Domyślnie włączone. Wyłączenie zatrzymuje wysyłanie i usuwa wszystko, czego jeszcze nie wysłano.";
+"telemetry.detail" = "Serwer przechowuje przybliżony kraj ustalony na podstawie żądania sieciowego, a nie Twój adres IP.";
+"telemetry.unavailable" = "Ta wersja nie wysyła statystyk użycia.";
+"telemetry.tab" = "Prywatność";

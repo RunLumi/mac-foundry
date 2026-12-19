@@ -1,0 +1,6 @@
+/* TelemetryKit consent disclosure. Keep in step with TelemetryConsentView.swift and docs/TELEMETRY.md. */
+"telemetry.title" = "익명 사용 통계 공유";
+"telemetry.summary" = "익명 사용 통계를 자체 서버로 보냅니다: 앱 실행, 세션 길이, 앱 및 macOS 버전, 언어, 임의의 설치 ID. 사용자와 연결되지 않으며 추적에 사용되지 않습니다. 파일, 파일 이름, 텍스트는 절대 보내지 않습니다. 기본적으로 켜져 있습니다. 끄면 전송이 중단되고 아직 보내지 않은 데이터가 삭제됩니다.";
+"telemetry.detail" = "서버는 IP 주소가 아니라 네트워크 요청에서 추정한 대략적인 국가만 보관합니다.";
+"telemetry.unavailable" = "이 빌드는 사용 통계를 보내지 않습니다.";
+"telemetry.tab" = "개인정보 보호";

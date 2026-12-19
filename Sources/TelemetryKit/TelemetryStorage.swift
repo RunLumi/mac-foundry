@@ -50,9 +50,11 @@ struct FileTelemetryStorage: TelemetryStorage {
     }
 }
 
-/// The user's explicit choice. `.notAsked` is treated as off.
+/// The user's choice. `.notAsked` means the default, which is on: only an explicit `.denied` stops collection.
 enum ConsentDecision: String, Sendable {
     case notAsked, granted, denied
+
+    var allowsCollection: Bool { self != .denied }
 }
 
 protocol TelemetryConsentStore: Sendable {

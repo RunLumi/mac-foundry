@@ -1,0 +1,6 @@
+/* TelemetryKit consent disclosure. Keep in step with TelemetryConsentView.swift and docs/TELEMETRY.md. */
+"telemetry.title" = "Sdílet anonymní statistiky používání";
+"telemetry.summary" = "Odesílá anonymní statistiky používání na náš vlastní server: spuštění aplikace, délku relace, verzi aplikace a systému macOS, váš jazyk a náhodné ID instalace. Nejsou propojeny s vámi a nepoužívají se ke sledování. Nikdy vaše soubory, názvy souborů ani texty. Ve výchozím stavu zapnuto. Vypnutím se odesílání zastaví a vše, co ještě nebylo odesláno, se smaže.";
+"telemetry.detail" = "Server uchovává přibližnou zemi odvozenou ze síťového požadavku, nikoli vaši IP adresu.";
+"telemetry.unavailable" = "Toto sestavení neodesílá statistiky používání.";
+"telemetry.tab" = "Soukromí";

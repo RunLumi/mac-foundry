@@ -2,18 +2,18 @@ import AppKit
 import Foundation
 import Observation
 
-/// The one object an app touches. Build it once at launch, call `start()`, and optionally mount
-/// `TelemetryConsentToggle` somewhere the user can find it.
+/// The one object an app touches. Build it once at launch, call `start()`, and mount
+/// `TelemetryConsentSettings` in the app's Settings scene so the user can turn it off.
 ///
 /// A build that has no endpoint and key gets an inert controller: `isAvailable` is false, nothing is
-/// stored, nothing is sent, and the consent toggle renders nothing. A configured build still sends
-/// nothing until the user turns the toggle on. Consent is read before the client is touched.
+/// stored and nothing is sent. A configured build is on by default (owner decision 2026-12-19,
+/// strategy/decisions/0004) until the user turns the switch off. Consent is read before the client is touched.
 @MainActor
 @Observable
 public final class TelemetryController {
     /// True only when this build carries a valid endpoint and ingestion key.
     public let isAvailable: Bool
-    /// True only after the user explicitly opted in.
+    /// True in a configured build unless the user turned it off.
     public private(set) var isEnabled: Bool
 
     let appIdentifier: String?
@@ -37,17 +37,22 @@ public final class TelemetryController {
         self.appIdentifier = appIdentifier
         self.isApplicationActive = isApplicationActive
         isAvailable = client != nil && lifecycle != nil
-        isEnabled = client != nil && consent.decision == .granted
+        isEnabled = client != nil && consent.decision.allowsCollection
     }
 
     /// Reads the build configuration from the app's Info.plist (and `FOUNDRY_TELEMETRY_*` variables).
-    /// Returns an inert controller when the build has none.
+    /// Returns an inert controller when the build has none, and when XCTest is injected into the process
+    /// (unit tests hosted by the app), so those runs never send or store anything.
     public static func live(
         policy: TelemetryPolicy,
         bundle: Bundle = .main,
         environment: [String: String] = ProcessInfo.processInfo.environment
     ) -> TelemetryController {
-        make(
+        if isHostingTests(environment) {
+            let app = bundle.bundleIdentifier?.lowercased() ?? "unknown"
+            return unavailable(consent: UserDefaultsConsentStore(key: UserDefaultsConsentStore.key(app: app)))
+        }
+        return make(
             info: bundle.infoDictionary, environment: environment,
             bundleIdentifier: bundle.bundleIdentifier, policy: policy
         )
@@ -86,11 +91,17 @@ public final class TelemetryController {
         )
     }
 
+    /// XCTest sets these in a host app it injects unit tests into.
+    static func isHostingTests(_ environment: [String: String]) -> Bool {
+        environment["XCTestConfigurationFilePath"] != nil || environment["XCTestBundlePath"] != nil
+    }
+
     static func unavailable(consent: any TelemetryConsentStore) -> TelemetryController {
         TelemetryController(client: nil, consent: consent, lifecycle: nil, isApplicationActive: { false })
     }
 
-    /// Applies the saved consent. Idempotent. With no consent on file the client is told to stay off and wipe its storage.
+    /// Applies the saved choice. Idempotent. No choice on file means on; an earlier opt-out means the client stays
+    /// off and wipes anything left in storage.
     public func start() {
         guard !started, let client, let lifecycle else { return }
         started = true
@@ -101,7 +112,8 @@ public final class TelemetryController {
         }
     }
 
-    /// The user's choice. Opting out is applied at once: events stop, the queue is erased, in-flight sends are cancelled.
+    /// The user's choice. Turning it off is applied at once and persists: events stop, the queue and install id
+    /// are erased, in-flight sends are cancelled. Turning it back on starts a new install.
     public func setEnabled(_ value: Bool) {
         guard let client, let lifecycle, value != isEnabled else { return }
         isEnabled = value

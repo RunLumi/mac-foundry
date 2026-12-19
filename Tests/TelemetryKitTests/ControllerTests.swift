@@ -59,24 +59,57 @@ struct ControllerTests {
         #expect(consent.writeCount == 0)
     }
 
-    @Test("nothing is collected until the user opts in")
-    func offByDefault() async throws {
-        let rig = Rig()
+    @Test("a configured build collects from first launch with no prompt, because the owner chose on by default")
+    func onByDefault() async throws {
+        let rig = Rig(appIsActive: true)
         #expect(rig.controller.isAvailable)
-        #expect(rig.controller.isEnabled == false)
+        #expect(rig.controller.isEnabled)
         rig.controller.start()
         await rig.controller.settle()
-        rig.post(NSApplication.didBecomeActiveNotification)
-        rig.post(NSApplication.didResignActiveNotification)
-        rig.post(NSApplication.willTerminateNotification)
-        rig.controller.track("feature_used", properties: ["feature": "export"])
-        await rig.controller.settle()
-        #expect(await rig.names().isEmpty)
-        #expect(rig.lifecycle.isRunning == false)
-        #expect(await rig.harness.client.isEnabled == false)
-        #expect(await rig.harness.transport.bodies.isEmpty)
+        let client = rig.harness.client
+        #expect(await waitUntil { await client.queuedEvents().map(\.name) == ["first_open", "session_start"] })
+        #expect(rig.lifecycle.isRunning)
+        #expect(await client.isEnabled)
+        // No choice is written on the user's behalf: the default stays the default until they flip the switch.
         #expect(rig.consent.decision == .notAsked)
+        #expect(rig.consent.writeCount == 0)
+    }
+
+    @Test("turning the default off persists, wipes the queue and install id, and survives a relaunch")
+    func defaultTurnedOffPersists() async throws {
+        let rig = Rig(appIsActive: true)
+        rig.controller.start()
+        await rig.controller.settle()
+        let client = rig.harness.client
+        #expect(await waitUntil { await client.queuedEvents().count == 2 })
+        rig.controller.setEnabled(false)
+        await rig.controller.settle()
+        #expect(rig.consent.decision == .denied)
+        #expect(await client.queuedEvents().isEmpty)
+        #expect(await client.installationIDForPrivacy() == nil)
         #expect(rig.harness.storage.stored == TelemetryState())
+
+        let relaunched = TelemetryController(
+            client: rig.harness.client, consent: rig.consent, lifecycle: rig.lifecycle, isApplicationActive: { true }
+        )
+        #expect(relaunched.isEnabled == false)
+    }
+
+    @Test("a process hosting XCTest gets an inert controller even with a valid configuration")
+    func inertUnderTests() {
+        #expect(TelemetryController.isHostingTests(["XCTestConfigurationFilePath": "/tmp/x.xctestconfiguration"]))
+        #expect(TelemetryController.isHostingTests(["XCTestBundlePath": "/tmp/x.xctest"]))
+        #expect(TelemetryController.isHostingTests([:]) == false)
+        let controller = TelemetryController.live(
+            policy: TelemetryPolicy(events: []),
+            environment: [
+                "XCTestConfigurationFilePath": "/tmp/x.xctestconfiguration",
+                "FOUNDRY_TELEMETRY_ENDPOINT": "telemetry.example.com",
+                "FOUNDRY_TELEMETRY_KEY": String(repeating: "A", count: 43),
+            ]
+        )
+        #expect(controller.isAvailable == false)
+        #expect(controller.isEnabled == false)
     }
 
     @Test("an explicit earlier opt-out stays off and wipes leftovers")
@@ -119,10 +152,11 @@ struct ControllerTests {
         #expect(await waitUntil { await client.queuedEvents().map(\.name).filter { $0 == "session_end" }.count == 2 })
     }
 
-    @Test("opting in starts collecting, persists consent and begins a session if frontmost")
+    @Test("turning it back on after an opt-out starts collecting, persists the choice and begins a session if frontmost")
     func optIn() async throws {
-        let rig = Rig(appIsActive: true)
+        let rig = Rig(consent: .denied, appIsActive: true)
         rig.controller.start()
+        #expect(rig.controller.isEnabled == false)
         rig.controller.setEnabled(true)
         #expect(rig.controller.isEnabled)
         #expect(rig.consent.decision == .granted)
@@ -250,7 +284,7 @@ struct ControllerFactoryTests {
         #expect(badBundle.isAvailable == false)
     }
 
-    @Test("a configured build is available, off, and uses the lowercase bundle identifier")
+    @Test("a configured build is available, on by default, and uses the lowercase bundle identifier")
     func configured() {
         let consent = MemoryConsent()
         let controller = TelemetryController.make(
@@ -258,7 +292,7 @@ struct ControllerFactoryTests {
             consent: consent, storage: MemoryStorage(), transport: FakeTransport()
         )
         #expect(controller.isAvailable)
-        #expect(controller.isEnabled == false)
+        #expect(controller.isEnabled)
         #expect(controller.appIdentifier == "com.runlumi.example")
         #expect(consent.writeCount == 0)
     }
@@ -338,37 +372,62 @@ struct MetadataTests {
 @MainActor
 @Suite("Consent view")
 struct ConsentViewTests {
-    @Test("the disclosure states what is sent, what is not, and that it is off by default")
+    @Test("the disclosure states what is sent, what is not, that it is on by default and how to stop it")
     func disclosureText() {
         let text = TelemetryDisclosure.summary
-        for phrase in ["app version", "macOS version", "language", "random install ID", "Never your files, file names or text", "Off unless you turn it on"] {
+        for phrase in [
+            "our own server", "app opens", "session length", "macOS version", "language", "random install ID",
+            "Not linked to you", "not used for tracking", "Never your files, file names or text", "On by default",
+            "Turning it off stops sending and erases anything not yet sent",
+        ] {
             #expect(text.contains(phrase), "\(phrase)")
         }
-        #expect(TelemetryDisclosure.title == "Share usage statistics")
+        #expect(TelemetryDisclosure.title == "Share anonymous usage statistics")
         #expect(TelemetryDisclosure.detail.contains("IP address"))
+        #expect(TelemetryDisclosure.unavailable.contains("does not send"))
+    }
+
+    @Test("every shipped translation has every disclosure string, so no locale falls back mid-sentence")
+    func translationsComplete() throws {
+        let bundle = Bundle.module
+        let keys = ["telemetry.title", "telemetry.summary", "telemetry.detail", "telemetry.unavailable", "telemetry.tab"]
+        let locales = bundle.localizations.filter { $0 != "Base" }
+        #expect(locales.count >= 20, "\(locales)")
+        for locale in locales {
+            let path = try #require(bundle.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: locale))
+            let table = try #require(NSDictionary(contentsOfFile: path) as? [String: String], "\(locale)")
+            for key in keys {
+                #expect(!(table[key] ?? "").isEmpty, "\(locale) \(key)")
+            }
+        }
     }
 
     @Test("the toggle reads and writes the controller")
     func binding() async throws {
         let rig = Rig(appIsActive: false)
         let binding = TelemetryConsentToggle.binding(for: rig.controller)
-        #expect(binding.wrappedValue == false)
-        binding.wrappedValue = true
-        #expect(rig.controller.isEnabled)
         #expect(binding.wrappedValue)
-        await rig.controller.settle()
         binding.wrappedValue = false
+        #expect(rig.controller.isEnabled == false)
+        #expect(binding.wrappedValue == false)
         await rig.controller.settle()
         #expect(rig.consent.decision == .denied)
+        binding.wrappedValue = true
+        await rig.controller.settle()
+        #expect(rig.consent.decision == .granted)
     }
 
-    @Test("the view renders for a configured build and nothing for an inert one")
+    @Test("the view renders for a configured build, and for an inert one says this build sends nothing")
     func rendering() {
         let rig = Rig()
         let shown = NSHostingView(rootView: TelemetryConsentToggle(controller: rig.controller))
         #expect(shown.fittingSize.height > 0)
-        let hidden = NSHostingView(rootView: TelemetryConsentToggle(controller: .unavailable(consent: MemoryConsent())))
-        #expect(hidden.fittingSize.height == 0)
+        let inert = TelemetryController.unavailable(consent: MemoryConsent())
+        let explained = NSHostingView(rootView: TelemetryConsentToggle(controller: inert))
+        #expect(explained.fittingSize.height > 0)
+        let binding = TelemetryConsentToggle.binding(for: inert)
+        binding.wrappedValue = true
+        #expect(inert.isEnabled == false)
         _ = TelemetryConsentSettings(controller: rig.controller).body
     }
 }

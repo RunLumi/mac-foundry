@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "MacFoundry",
+    defaultLocalization: "en",
     platforms: [.macOS(.v15)],
     products: [
         .library(name: "FoundryCore", targets: ["FoundryCore"]),
@@ -14,7 +15,7 @@ let package = Package(
         .library(name: "FoundryMerge", targets: ["FoundryMerge"]),
         .library(name: "FoundryInvoice", targets: ["FoundryInvoice"]),
         .library(name: "FoundryFonts", targets: ["FoundryFonts"]),
-        // Opt-in usage telemetry. No app links this by default; see docs/TELEMETRY.md.
+        // First-party usage telemetry, on by default with a Settings switch. Every app links it; see docs/TELEMETRY.md.
         .library(name: "TelemetryKit", targets: ["TelemetryKit"])
     ],
     targets: [
@@ -27,7 +28,7 @@ let package = Package(
         .target(name: "FoundryMerge", dependencies: ["FoundryCore"]),
         .target(name: "FoundryInvoice", dependencies: ["FoundryCore"]),
         .target(name: "FoundryFonts", dependencies: ["FoundryCore"]),
-        .target(name: "TelemetryKit"),
+        .target(name: "TelemetryKit", resources: [.process("Resources")]),
         .testTarget(name: "FoundryCoreTests", dependencies: ["FoundryCore"]),
         .testTarget(name: "FoundryDocumentsTests", dependencies: ["FoundryDocuments"]),
         .testTarget(name: "FoundryUITests", dependencies: ["FoundryUI"]),
