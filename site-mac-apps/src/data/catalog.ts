@@ -25,6 +25,7 @@ const toCatalogApp = (facts: AppFacts): CatalogApp => {
     release,
     group: groupFor(facts.track),
     icon: `${BASE_PATH}icons/${facts.slug}.png`,
+    iconSmall: `${BASE_PATH}icons/${facts.slug}-112.png`,
     screenshot,
     path,
     url: new URL(path, SITE_ORIGIN).toString(),

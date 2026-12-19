@@ -121,6 +121,8 @@ const jsonLd = graph([
         <figure class="shot">
           <img
             src={app.screenshot.src}
+            srcset={app.screenshot.srcset}
+            sizes="(min-width: 1100px) 1024px, 100vw"
             width={app.screenshot.width}
             height={app.screenshot.height}
             alt={app.screenshot.alt}

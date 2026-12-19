@@ -153,6 +153,32 @@ test('images carry dimensions and alt text', () => {
   }
 });
 
+test('images are served near their display size', () => {
+  const missing = [];
+  let srcsets = 0;
+  for (const { file, html } of pages) {
+    for (const tag of all(html, /(<img\b[^>]*>)/g)) {
+      if (/class="app-icon"/.test(tag)) {
+        assert.match(tag, /src="\/mac-apps\/icons\/[a-z]+-112\.png"/, `${file}: list icon should use the 112 px file: ${tag}`);
+      }
+      if (/src="\/mac-apps\/shots\//.test(tag)) {
+        assert.match(tag, /\bsrcset="/, `${file}: screenshot needs srcset: ${tag}`);
+        assert.match(tag, /\bsizes="/, `${file}: screenshot needs sizes: ${tag}`);
+        assert.doesNotMatch(tag, /fetchpriority="high"/, `${file}: screenshots are not the LCP element`);
+      }
+      const srcset = one(tag, /\bsrcset="([^"]+)"/);
+      if (!srcset) continue;
+      srcsets += 1;
+      for (const candidate of srcset.split(',')) {
+        const url = candidate.trim().split(/\s+/)[0];
+        if (!existsSync(join(site, url.replace(/^\/mac-apps\//, '')))) missing.push(`${file} -> ${url}`);
+      }
+    }
+  }
+  assert.ok(srcsets > 0, 'expected screenshots with srcset');
+  assert.deepEqual(missing, []);
+});
+
 test('sitemap lists every indexable page and nothing else', () => {
   const sitemap = readFileSync(join(site, 'sitemap.xml'), 'utf8');
   const locs = new Set(all(sitemap, /<loc>([^<]+)<\/loc>/g));
