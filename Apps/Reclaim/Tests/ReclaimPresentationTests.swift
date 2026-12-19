@@ -40,7 +40,7 @@ final class ReclaimPresentationTests: XCTestCase {
             ("README", 30), ("d.txt", 20), ("other.bin", 120),
         ])
         let files = scannedFiles.map {
-            ReclaimFileMeasurement(scanned: $0, allocatedBytes: nil, mayShareFileContent: nil, isSparse: nil)
+            ReclaimFileMeasurement(scanned: $0, allocatedBytes: nil, mayShareFileContent: nil, isSparse: nil, modified: nil)
         }
         let ranks = ReclaimSummary.typeRanks(files)
         XCTAssertEqual(ranks, [
@@ -56,7 +56,7 @@ final class ReclaimPresentationTests: XCTestCase {
     func testTypeRanksHaveDeterministicNameTieBreak() throws {
         let root = try makeRoot()
         let files = try scan(root, [("a.zz", 10), ("b.aa", 10)]).map {
-            ReclaimFileMeasurement(scanned: $0, allocatedBytes: nil, mayShareFileContent: nil, isSparse: nil)
+            ReclaimFileMeasurement(scanned: $0, allocatedBytes: nil, mayShareFileContent: nil, isSparse: nil, modified: nil)
         }
         XCTAssertEqual(ReclaimSummary.typeRanks(files).map(\.name), ["aa", "zz"])
     }
@@ -93,7 +93,8 @@ final class ReclaimPresentationTests: XCTestCase {
             scanned: listed,
             allocatedBytes: 256,
             mayShareFileContent: true,
-            isSparse: true)
+            isSparse: true,
+            modified: Date(timeIntervalSince1970: 1_797_670_800))
         let label = ReclaimText.rowLabel(for: file)
         XCTAssertTrue(label.contains("Rehearsal Final.mov"))
         XCTAssertTrue(label.contains("logical"))
@@ -101,6 +102,7 @@ final class ReclaimPresentationTests: XCTestCase {
         XCTAssertTrue(label.contains("sparse file"))
         XCTAssertTrue(label.contains("may share blocks"))
         XCTAssertTrue(label.contains(root.appendingPathComponent("Studio").path))
+        XCTAssertTrue(label.contains(String(format: String(localized: "modified %@"), ReclaimText.modifiedDate(file.modified))))
     }
 
     func testRowLabelSaysUnknownWhenAllocationIsMissing() throws {
@@ -110,10 +112,19 @@ final class ReclaimPresentationTests: XCTestCase {
             scanned: listed,
             allocatedBytes: nil,
             mayShareFileContent: nil,
-            isSparse: nil)
+            isSparse: nil,
+            modified: nil)
         let label = ReclaimText.rowLabel(for: file)
         XCTAssertTrue(label.contains("allocated unknown"))
         XCTAssertFalse(label.contains("sparse file"))
         XCTAssertFalse(label.contains("may share blocks"))
+        XCTAssertFalse(label.contains("modified"), "An unknown modification date is not announced.")
+    }
+
+    func testModifiedDateShowsUnknownForNilAndACalendarDateOtherwise() {
+        XCTAssertEqual(ReclaimText.modifiedDate(nil), String(localized: "Unknown"))
+        let date = Date(timeIntervalSince1970: 1_797_670_800)
+        XCTAssertEqual(ReclaimText.modifiedDate(date), date.formatted(.dateTime.year().month().day()))
+        XCTAssertNotEqual(ReclaimText.modifiedDate(date), String(localized: "Unknown"))
     }
 }

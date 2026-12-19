@@ -16,7 +16,55 @@ final class ReclaimCommandsTests: XCTestCase {
             canCancel: false,
             canReveal: true,
             canExport: true,
-            canClearFilters: true))
+            canClearFilters: true,
+            canQuickLook: true,
+            canCopyPath: true))
+    }
+
+    func testQuickLookAndCopyPathFollowTheSameSelectionRuleAsReveal() {
+        let withSelection = ReclaimCommandState.make(
+            busy: false,
+            hasFolder: true,
+            hasResult: true,
+            visibleCount: 2,
+            selectedVisible: true,
+            filtersActive: false)
+        XCTAssertTrue(withSelection.canQuickLook)
+        XCTAssertTrue(withSelection.canCopyPath)
+
+        let hiddenSelection = ReclaimCommandState.make(
+            busy: false,
+            hasFolder: true,
+            hasResult: true,
+            visibleCount: 2,
+            selectedVisible: false,
+            filtersActive: false)
+        XCTAssertFalse(hiddenSelection.canQuickLook)
+        XCTAssertFalse(hiddenSelection.canCopyPath)
+    }
+
+    func testBusyDisablesQuickLookAndCopyPath() {
+        let state = ReclaimCommandState.make(
+            busy: true,
+            hasFolder: true,
+            hasResult: true,
+            visibleCount: 2,
+            selectedVisible: true,
+            filtersActive: false)
+        XCTAssertFalse(state.canQuickLook)
+        XCTAssertFalse(state.canCopyPath)
+    }
+
+    func testWithoutResultQuickLookAndCopyPathStayDisabled() {
+        let state = ReclaimCommandState.make(
+            busy: false,
+            hasFolder: false,
+            hasResult: false,
+            visibleCount: 0,
+            selectedVisible: true,
+            filtersActive: false)
+        XCTAssertFalse(state.canQuickLook)
+        XCTAssertFalse(state.canCopyPath)
     }
 
     func testIdleWithoutFolderCannotRescan() {

@@ -8,6 +8,8 @@ struct ReclaimCommandState: Equatable, Sendable {
     let canReveal: Bool
     let canExport: Bool
     let canClearFilters: Bool
+    let canQuickLook: Bool
+    let canCopyPath: Bool
 
     static func make(
         busy: Bool,
@@ -17,13 +19,16 @@ struct ReclaimCommandState: Equatable, Sendable {
         selectedVisible: Bool,
         filtersActive: Bool
     ) -> ReclaimCommandState {
-        ReclaimCommandState(
+        let canReveal = !busy && hasResult && selectedVisible
+        return ReclaimCommandState(
             canScan: !busy,
             canRescan: !busy && hasFolder,
             canCancel: busy,
-            canReveal: !busy && hasResult && selectedVisible,
+            canReveal: canReveal,
             canExport: !busy && hasResult && visibleCount > 0,
-            canClearFilters: !busy && hasResult && filtersActive)
+            canClearFilters: !busy && hasResult && filtersActive,
+            canQuickLook: canReveal,
+            canCopyPath: canReveal)
     }
 }
 
@@ -35,6 +40,8 @@ struct ReclaimActions {
     let reveal: () -> Void
     let export: () -> Void
     let clearFilters: () -> Void
+    let quickLook: () -> Void
+    let copyPath: () -> Void
 }
 
 struct ReclaimActionsKey: FocusedValueKey { typealias Value = ReclaimActions }
@@ -63,9 +70,15 @@ struct ReclaimMenu: View {
             .keyboardShortcut(".", modifiers: .command)
             .disabled(state?.canCancel != true)
         Divider()
+        Button("Quick Look") { actions?.quickLook() }
+            .keyboardShortcut("y", modifiers: .command)
+            .disabled(state?.canQuickLook != true)
         Button("Reveal in Finder") { actions?.reveal() }
             .keyboardShortcut("r", modifiers: [.command, .shift])
             .disabled(state?.canReveal != true)
+        Button("Copy Path") { actions?.copyPath() }
+            .keyboardShortcut("c", modifiers: [.option, .command])
+            .disabled(state?.canCopyPath != true)
         Button("Export Filtered List…") { actions?.export() }
             .keyboardShortcut("e", modifiers: .command)
             .disabled(state?.canExport != true)

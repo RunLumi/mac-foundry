@@ -54,6 +54,19 @@ enum ReclaimText {
         String(format: String(localized: "%@: %@ logical bytes"), name, bytes(value))
     }
 
+    /// Short calendar date for the table, or "Unknown" when the file system did not report one.
+    static func modifiedDate(_ date: Date?) -> String {
+        date.map { $0.formatted(.dateTime.year().month().day()) } ?? String(localized: "Unknown")
+    }
+
+    static func folderFilter(_ name: String) -> String {
+        String(format: String(localized: "Folder: %@"), name)
+    }
+
+    static func removeFolderFilter(_ name: String) -> String {
+        String(format: String(localized: "Remove folder filter: %@"), name)
+    }
+
     static func rowLabel(for file: ReclaimFileMeasurement) -> String {
         var parts = [
             String(format: String(localized: "%@, %@ logical"), file.url.lastPathComponent, bytes(file.logicalBytes))
@@ -62,6 +75,9 @@ enum ReclaimText {
             parts.append(String(format: String(localized: "%@ allocated"), bytes(allocated)))
         } else {
             parts.append(String(localized: "allocated unknown"))
+        }
+        if let modified = file.modified {
+            parts.append(String(format: String(localized: "modified %@"), modifiedDate(modified)))
         }
         if file.isSparse == true { parts.append(String(localized: "sparse file")) }
         if file.mayShareFileContent == true { parts.append(String(localized: "may share blocks")) }
