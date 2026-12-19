@@ -103,7 +103,9 @@ final class QuietWebRuleTests: XCTestCase {
 
         let hostEntitlements = try propertyList(at: "App.entitlements")
         XCTAssertEqual(hostEntitlements["com.apple.security.app-sandbox"] as? Bool, true)
-        XCTAssertNil(hostEntitlements["com.apple.security.network.client"])
+        // The host app sends anonymous usage statistics (TelemetryKit, ADR 0005), so it needs network.client.
+        // The two content-blocker extensions above must stay without any network entitlement.
+        XCTAssertEqual(hostEntitlements["com.apple.security.network.client"] as? Bool, true)
         XCTAssertNil(hostEntitlements["com.apple.security.network.server"])
         XCTAssertNil(hostEntitlements["com.apple.security.application-groups"])
     }
