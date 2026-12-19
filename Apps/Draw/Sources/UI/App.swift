@@ -2,6 +2,10 @@ import SwiftUI
 
 @main
 struct DrawApp: App {
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         DocumentGroup(newDocument: { DrawDocument() }) { file in
             JobWindow(document: file.document)
@@ -9,6 +13,9 @@ struct DrawApp: App {
         }
         .defaultSize(width: 1240, height: 740)
         .commands { DrawCommands() }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 

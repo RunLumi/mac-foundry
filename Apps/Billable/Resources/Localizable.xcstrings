@@ -10247,96 +10247,96 @@
         }
       }
     },
-    "Local only: files are read on this Mac; nothing is uploaded." : {
+    "Local only: files are read on this Mac and never uploaded." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nur lokal: Dateien werden auf diesem Mac gelesen; nichts wird hochgeladen."
+            "value" : "Nur lokal: Dateien werden auf diesem Mac gelesen und nie hochgeladen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo local: los archivos se leen en este Mac; no se sube nada."
+            "value" : "Solo local: los archivos se leen en este Mac y nunca se suben."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Traitement local uniquement : les fichiers sont lus sur ce Mac ; rien n'est envoyé."
+            "value" : "Traitement local uniquement : les fichiers sont lus sur ce Mac et ne sont jamais envoyés."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hanya lokal: file dibaca di Mac ini; tidak ada yang diunggah."
+            "value" : "Hanya lokal: file dibaca di Mac ini dan tidak pernah diunggah."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo locale: i file vengono letti su questo Mac; nulla viene caricato."
+            "value" : "Solo locale: i file vengono letti su questo Mac e non vengono mai caricati."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ローカル専用：ファイルはこの Mac 内で読み込まれ、アップロードされません。"
+            "value" : "ローカル専用：ファイルはこの Mac 内で読み込まれ、アップロードされることはありません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "로컬 전용: 파일은 이 Mac에서만 읽으며 아무것도 업로드하지 않습니다."
+            "value" : "로컬 전용: 파일은 이 Mac에서만 읽으며 업로드되지 않습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alleen lokaal: bestanden worden op deze Mac gelezen; er wordt niets geüpload."
+            "value" : "Alleen lokaal: bestanden worden op deze Mac gelezen en nooit geüpload."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tylko lokalnie: pliki są odczytywane na tym Macu; nic nie jest przesyłane."
+            "value" : "Tylko lokalnie: pliki są odczytywane na tym Macu i nigdy nie są przesyłane."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Somente local: os arquivos são lidos neste Mac; nada é enviado."
+            "value" : "Somente local: os arquivos são lidos neste Mac e nunca são enviados."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Endast lokalt: filer läses på den här Mac:en; inget laddas upp."
+            "value" : "Endast lokalt: filer läses på den här Mac:en och laddas aldrig upp."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yalnızca yerel: dosyalar bu Mac'te okunur; hiçbir şey yüklenmez."
+            "value" : "Yalnızca yerel: dosyalar bu Mac'te okunur ve asla yüklenmez."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chỉ xử lý cục bộ: tệp được đọc trên Mac này; không tải lên gì cả."
+            "value" : "Chỉ xử lý cục bộ: tệp được đọc trên Mac này và không bao giờ được tải lên."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "仅本地处理：文件在这台 Mac 上读取，不会上传任何内容。"
+            "value" : "仅本地处理：文件在这台 Mac 上读取，绝不会上传。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "僅限本機：檔案在這台 Mac 上讀取；不會上傳任何內容。"
+            "value" : "僅限本機：檔案在這台 Mac 上讀取，絕不會上傳。"
           }
         }
       }

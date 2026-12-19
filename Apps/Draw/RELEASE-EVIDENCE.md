@@ -58,3 +58,7 @@ BLOCKED pending applicable evidence and the strategy gate. Do not store customer
 - Critical/high defects and independent review: AI code review 2026-12-14 (HIGH: retainage change rewrote sent applications and the next application's previous certificates; HIGH: continuation-page rows overflowed into the footer and clipped the totals row; HIGH: CSV import could choose "Unit Price" as the value column) and AI security review (HIGH: `Int64` overflow and `Int.min` retainage traps on open; HIGH: quadratic work and deep recursion on a hostile job file; MEDIUM: weak and quadratic PDF verification). All fixed with regression tests (`SentApplicationTests`, `PDFLayoutTests`, `ImportColumnTests`, `HostileFileTests`). Remaining review notes, not fixed: ⌘Z while viewing a sent application undoes the newest application's last edit; CSV export is not blocked by open problems; `@unchecked Sendable` on the document. No human review.
 
 Use scripts/qa.py and docs/QA-RUBRIC.md; preserve exact candidate evidence. No applicable gate is marked passed by this template.
+
+## Telemetry
+
+2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.

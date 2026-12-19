@@ -24,8 +24,14 @@ targets:
         product: FoundryUI
       - package: WhisperRuntime
         product: whisper
+      - package: MacFoundry
+        product: TelemetryKit
+    configFiles:
+      Debug: Telemetry.xcconfig
+      Release: Telemetry.xcconfig
     settings:
       base:
+        INFOPLIST_FILE: Telemetry-Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.voicelocal
         INFOPLIST_KEY_CFBundleDisplayName: "Offline Voice Transcriber"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

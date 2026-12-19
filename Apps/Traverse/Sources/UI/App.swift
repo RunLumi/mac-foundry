@@ -7,12 +7,19 @@ struct TraverseApp: App {
     @NSApplicationDelegateAdaptor(DemoLauncher.self) private var demo
     #endif
 
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         DocumentGroup(newDocument: TraverseDocument()) { file in
             Workspace(document: file.$document, fileURL: file.fileURL)
         }
         .defaultSize(width: 1180, height: 760)
         .commands { TraverseCommands() }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 

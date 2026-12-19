@@ -2,6 +2,10 @@ name: Draw
 options:
   deploymentTarget:
     macOS: "15.0"
+packages:
+  MacFoundry:
+    path: ../..
+
 targets:
   Draw:
     type: application
@@ -12,6 +16,10 @@ targets:
     info:
       path: Info.plist
       properties:
+        FoundryTelemetryEndpoint: "$(FOUNDRY_TELEMETRY_ENDPOINT)"
+        FoundryTelemetryKey: "$(FOUNDRY_TELEMETRY_KEY)"
+        FoundryTelemetryKeyID: "$(FOUNDRY_TELEMETRY_KEY_ID)"
+        FoundryTelemetryEnvironment: "$(FOUNDRY_TELEMETRY_ENVIRONMENT)"
         CFBundleDocumentTypes:
           - CFBundleTypeName: Draw Job
             CFBundleTypeRole: Editor
@@ -23,6 +31,12 @@ targets:
             UTTypeConformsTo: [public.json, public.data]
             UTTypeTagSpecification:
               public.filename-extension: [drawjob]
+    dependencies:
+      - package: MacFoundry
+        product: TelemetryKit
+    configFiles:
+      Debug: Telemetry.xcconfig
+      Release: Telemetry.xcconfig
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.draw

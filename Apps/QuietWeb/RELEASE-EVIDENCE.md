@@ -140,3 +140,7 @@ Source base: `ab6dc82` (origin/main) plus this PR's QuietWeb edits. Environment:
 - **Root `swift test`:** exit 0.
 - **Static privacy:** no `URLSession|NWConnection|https?://` in `Apps/QuietWeb/Sources`. Entitlements are unchanged.
 - **Not run:** UI audits and screenshots (screen locked), signed Safari enable/reload/disable, `showPreferencesForExtension` behaviour for content blockers, manual VoiceOver and Full Keyboard Access, native-speaker review, physical-device QA and independent review (founder waiver 2026-12-12 for this cycle). G01–G15 are unchanged; no gate is promoted. No build was uploaded, because 0.1.0 (2) is still WAITING_FOR_REVIEW.
+
+## Telemetry
+
+2026-12-19: TelemetryKit added to the host app (on by default, Settings switch, network.client entitlement on the host app only; the two content-blocker extensions still have no network access). The evidence above predates it; the next build must re-run the G10 privacy gate.

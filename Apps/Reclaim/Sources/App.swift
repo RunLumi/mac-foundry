@@ -6,6 +6,10 @@ import FoundryCore
 import FoundryUI
 
 @main struct ReclaimApp: App {
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         WindowGroup("Reclaim for Mac") {
             StorageDesk()
@@ -15,6 +19,9 @@ import FoundryUI
         }
         .defaultSize(width: 940, height: 680)
         .commands { CommandMenu("Reclaim") { ReclaimMenu() } }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 

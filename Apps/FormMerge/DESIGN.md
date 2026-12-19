@@ -67,7 +67,7 @@ Inherits [Mac Foundry DESIGN.md](../../DESIGN.md) and the [security contract](..
   - The template is read once into memory and never written (a SHA-256 test confirms it).
   - Outputs are staged and then moved without replacement.
   - The log holds file names and reasons, never field values.
-- **Sandbox:** user-selected read-write only. The output folder's security scope is held for the run. No network.
+- **Sandbox:** user-selected read-write, plus outgoing network used only for anonymous usage statistics (lifecycle events only; on by default, off in Settings; [docs/TELEMETRY.md](../../docs/TELEMETRY.md)). The output folder's security scope is held for the run. Files and field values are never sent.
 - **Temporary data:** a hidden `.formmerge-*.partial` file in the chosen folder while a combined PDF is written. It is removed on cancel or failure; a crash could leave it behind (not tested).
 
 ## Accessibility and performance

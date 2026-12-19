@@ -151,3 +151,7 @@ Changes: Go to Change (⌘L); Export Change List as CSV (⇧⌘E, formula-like c
 - Publication approval: founder's standing authorization of 2026-12-12 for the mac-improve cycle; release type AFTER_APPROVAL (founder instruction 2026-12-17), so an approved build goes on sale without a separate release step.
 - App Review: submitted 2026-12-19 11:04 +07, submission `f263c7d9-76ab-42f3-b393-defc3db1ee46`, state WAITING_FOR_REVIEW.
 
+
+## Telemetry
+
+2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.

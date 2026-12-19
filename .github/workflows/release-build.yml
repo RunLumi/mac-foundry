@@ -1,0 +1,66 @@
+name: Release build (telemetry config)
+# Builds unsigned Release apps with the telemetry endpoint, ingestion key and key id injected from
+# GitHub Actions secrets, and checks every built Info.plist carries them. Manual only, so pull requests
+# (including forks) never see the secrets. Signing, archiving and upload stay local (docs/APP-STORE-UPLOAD.md):
+# run `python3 scripts/telemetry_config.py write` there with the same three values before `foundry.py archive`.
+#
+# Secrets (repository settings > Secrets and variables > Actions):
+#   TELEMETRY_ENDPOINT  base URL, https://telemetry.runlumi.app (bare host or .../v1/ingest also accepted)
+#   TELEMETRY_KEY       32-byte AES-256 ingestion key, base64url (43 characters). Never the admin token.
+#   TELEMETRY_KID       key id the service maps to that key, for example v1
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: App name or all
+        required: false
+        default: all
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: foundry-release-build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  release-build:
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install project generator
+        run: |
+          brew install xcodegen
+          xcodegen --version
+      - name: Write telemetry configuration
+        env:
+          TELEMETRY_ENDPOINT: ${{ secrets.TELEMETRY_ENDPOINT }}
+          TELEMETRY_KEY: ${{ secrets.TELEMETRY_KEY }}
+          TELEMETRY_KID: ${{ secrets.TELEMETRY_KID }}
+        run: python3 scripts/telemetry_config.py write
+      - name: Build Release apps and verify the injected keys
+        shell: bash
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          if [ "$TARGET" = "all" ]; then
+            names="$(python3 scripts/foundry.py list)"
+          else
+            names="$TARGET"
+          fi
+          for name in $names; do
+            [ -f "Apps/$name/project.yml" ] || { echo "Unknown app: $name" >&2; exit 2; }
+            echo "Release build: $name"
+            (
+              cd "Apps/$name"
+              xcodegen generate
+              xcodebuild -project "$name.xcodeproj" -scheme "$name" -configuration Release \
+                -destination 'generic/platform=macOS' \
+                -derivedDataPath "$RUNNER_TEMP/release-$name" \
+                CODE_SIGNING_ALLOWED=NO build -quiet
+            )
+            python3 scripts/telemetry_config.py verify "$RUNNER_TEMP/release-$name/Build/Products/Release/$name.app"
+          done
+      - name: Remove telemetry configuration
+        if: always()
+        run: rm -f Telemetry.local.xcconfig

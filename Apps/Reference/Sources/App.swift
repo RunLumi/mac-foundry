@@ -5,10 +5,17 @@ import FoundryDocuments
 
 @main
 struct ReferenceApp: App {
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         WindowGroup {
             Workspace()
                 .frame(minWidth: 640, minHeight: 420).foundryDebugHooks().foundryIdentity(FoundryIdentity(symbol: "doc.text.magnifyingglass", red: 0.33, green: 0.4, blue: 0.47))
+        }
+        Settings {
+            TelemetrySettingsPane()
         }
     }
 }
@@ -36,7 +43,7 @@ struct Workspace: View {
                 }.foundryWorkspace()
             } else {
                 WorkspacePlaceholder(title: "Open a PDF",
-                    detail: "Inspect and recognize text on this Mac. No uploads.",
+                    detail: "Inspect and recognize text on this Mac. Your files are not uploaded.",
                     actionTitle: "Choose PDF") { importing = true }
             }
         }

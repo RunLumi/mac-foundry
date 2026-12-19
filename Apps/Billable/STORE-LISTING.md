@@ -30,7 +30,7 @@ Billable turns tracked hours into an invoice. It doesn't track time; it works wi
 • After saving, show the invoice PDF in Finder or open it in one click
 • Interface in English, German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Simplified Chinese, Traditional Chinese, Vietnamese, Dutch, Polish, Turkish, Swedish and Indonesian. Invoice PDFs are in English.
 
-Your data stays on your Mac: no account, no cloud, no network access.
+Your time data and invoices stay on your Mac: no account, no cloud. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings › Privacy.
 
 Billable is not tax or legal advice; check the invoice requirements where you work. It does not send invoices, take payments or convert currencies.
 
@@ -69,7 +69,7 @@ Billable macht erfasste Stunden zu einer Rechnung. Die App erfasst keine Zeit; s
 • Nach dem Speichern die Rechnungs-PDF im Finder zeigen oder mit einem Klick öffnen
 • Oberfläche auf Englisch, Deutsch, Spanisch, Französisch, Italienisch, Japanisch, Koreanisch, Portugiesisch (Brasilien), vereinfachtem Chinesisch, traditionellem Chinesisch, Vietnamesisch, Niederländisch, Polnisch, Türkisch, Schwedisch und Indonesisch. Rechnungs-PDFs sind auf Englisch.
 
-Ihre Daten bleiben auf Ihrem Mac: kein Konto, keine Cloud, kein Netzwerkzugriff.
+Ihre Daten bleiben auf Ihrem Mac: kein Konto, keine Cloud. Sendet anonyme Nutzungsstatistiken (App-Starts, Sitzungsdauer) an unseren eigenen Server. Nicht mit Ihnen verknüpft, nicht zum Tracking verwendet. In den Einstellungen abschaltbar.
 
 Billable ist keine Steuer- oder Rechtsberatung; prüfen Sie die Rechnungsanforderungen an Ihrem Standort. Die App versendet keine Rechnungen, nimmt keine Zahlungen entgegen und rechnet keine Währungen um.
 
@@ -108,7 +108,7 @@ Billable convierte las horas registradas en una factura. No registra tiempo: tra
 • Tras guardar, muestra el PDF de la factura en el Finder o ábrelo con un clic
 • Interfaz en inglés, alemán, español, francés, italiano, japonés, coreano, portugués (Brasil), chino simplificado, chino tradicional, vietnamita, neerlandés, polaco, turco, sueco e indonesio. Los PDF de factura están en inglés.
 
-Tus datos se quedan en tu Mac: sin cuenta, sin nube y sin acceso a la red.
+Tus datos se quedan en tu Mac: sin cuenta y sin nube. Envía estadísticas de uso anónimas (aperturas de la app, duración de la sesión) a nuestro propio servidor. No vinculadas a ti ni usadas para rastrearte. Puedes desactivarlo en Ajustes.
 
 Billable no es asesoramiento fiscal ni legal; consulta los requisitos de facturación de tu lugar de trabajo. No envía facturas, no cobra pagos ni convierte divisas.
 
@@ -147,7 +147,7 @@ Billable transforme les heures suivies en facture. L'application ne suit pas le 
 • Après l'enregistrement, affichez le PDF de la facture dans le Finder ou ouvrez-le en un clic
 • Interface en anglais, allemand, espagnol, français, italien, japonais, coréen, portugais (Brésil), chinois simplifié, chinois traditionnel, vietnamien, néerlandais, polonais, turc, suédois et indonésien. Les PDF de facture sont en anglais.
 
-Vos données restent sur votre Mac : pas de compte, pas de cloud, pas d'accès réseau.
+Vos données restent sur votre Mac : pas de compte, pas de cloud. Envoie des statistiques d’utilisation anonymes (ouvertures de l’app, durée des sessions) à notre propre serveur. Non associées à vous, non utilisées pour le suivi. Désactivable dans les Réglages.
 
 Billable n'est pas un conseil fiscal ou juridique ; vérifiez les exigences de facturation de votre pays. L'application n'envoie pas de factures, n'encaisse pas de paiements et ne convertit pas de devises.
 
@@ -186,7 +186,7 @@ Billable trasforma le ore registrate in una fattura. Non registra il tempo: lavo
 • Dopo il salvataggio, mostra il PDF della fattura nel Finder o aprilo con un clic
 • Interfaccia in inglese, tedesco, spagnolo, francese, italiano, giapponese, coreano, portoghese (Brasile), cinese semplificato, cinese tradizionale, vietnamita, olandese, polacco, turco, svedese e indonesiano. I PDF delle fatture sono in inglese.
 
-I tuoi dati restano sul tuo Mac: nessun account, nessun cloud, nessun accesso alla rete.
+I tuoi dati restano sul tuo Mac: nessun account, nessun cloud. Invia statistiche di utilizzo anonime (aperture dell’app, durata delle sessioni) al nostro server. Non collegate a te, non usate per il tracciamento. Puoi disattivarle nelle Impostazioni.
 
 Billable non è consulenza fiscale o legale; verifica i requisiti di fatturazione dove lavori. Non invia fatture, non accetta pagamenti e non converte valute.
 
@@ -225,7 +225,7 @@ Billableは記録された時間を請求書に変えるアプリです。時間
 • 保存後、請求書PDFをFinderで表示するか、ワンクリックで開く
 • 表示言語は英語、ドイツ語、スペイン語、フランス語、イタリア語、日本語、韓国語、ポルトガル語（ブラジル）、簡体字中国語、繁体字中国語、ベトナム語、オランダ語、ポーランド語、トルコ語、スウェーデン語、インドネシア語。請求書PDFは英語です。
 
-データはお使いのMacに残ります。アカウント、クラウド、ネットワーク通信はありません。
+データはお使いのMacに残ります。アカウントやクラウドはありません。匿名の使用状況統計（アプリの起動、セッションの長さ）を当社のサーバへ送信します。あなた個人とは結び付けられず、トラッキングには使用されません。設定でオフにできます。
 
 Billableは税務や法律の助言ではありません。お住まいの地域の請求要件を確認してください。請求書の送信、支払いの受け付け、通貨換算は行いません。
 
@@ -264,7 +264,7 @@ Billable는 기록된 시간을 청구서로 바꿉니다. 시간을 추적하�
 • 저장 후 청구서 PDF를 Finder에서 보거나 한 번의 클릭으로 엽니다
 • 인터페이스는 영어, 독일어, 스페인어, 프랑스어, 이탈리아어, 일본어, 한국어, 포르투갈어(브라질), 중국어 간체, 중국어 번체, 베트남어, 네덜란드어, 폴란드어, 터키어, 스웨덴어, 인도네시아어를 지원합니다. 청구서 PDF는 영어입니다.
 
-데이터는 Mac에 남습니다. 계정, 클라우드, 네트워크 접근이 없습니다.
+데이터는 Mac에 남습니다. 계정이나 클라우드가 없습니다. 익명 사용 통계(앱 실행, 세션 길이)를 자체 서버로 보냅니다. 사용자와 연결되지 않으며 추적에 사용되지 않습니다. 설정에서 끌 수 있습니다.
 
 Billable은 세무 또는 법률 자문이 아닙니다. 사용하는 지역의 청구서 요건을 확인하세요. 청구서를 보내거나, 결제를 받거나, 통화를 환전하지 않습니다.
 
@@ -303,7 +303,7 @@ O Billable transforma horas registradas em uma fatura. Ele não registra tempo: 
 • Depois de salvar, mostre o PDF da fatura no Finder ou abra-o com um clique
 • Interface em inglês, alemão, espanhol, francês, italiano, japonês, coreano, português (Brasil), chinês simplificado, chinês tradicional, vietnamita, holandês, polonês, turco, sueco e indonésio. Os PDFs de fatura estão em inglês.
 
-Seus dados ficam no seu Mac: sem conta, sem nuvem e sem acesso à rede.
+Seus dados ficam no seu Mac: sem conta e sem nuvem. Envia estatísticas de uso anônimas (aberturas do app, duração das sessões) para o nosso próprio servidor. Não vinculadas a você, não usadas para rastreamento. Desative em Ajustes.
 
 O Billable não é consultoria tributária ou jurídica; confira os requisitos de fatura onde você atua. Ele não envia faturas, não recebe pagamentos nem converte moedas.
 
@@ -342,7 +342,7 @@ Billable 将记录的工时转为发票。它不记录时间，只处理您已�
 • 保存后，可在 Finder 中显示发票 PDF，或一键打开
 • 界面支持英语、德语、西班牙语、法语、意大利语、日语、韩语、葡萄牙语（巴西）、简体中文、繁体中文、越南语、荷兰语、波兰语、土耳其语、瑞典语和印尼语。发票 PDF 为英文。
 
-数据保留在您的 Mac 上：无需账户，不使用云端，不访问网络。
+数据保留在您的 Mac 上：无需账户，不使用云端。向我们自己的服务器发送匿名使用统计（应用打开次数、会话时长）。不与您关联，不用于跟踪。可在设置中关闭。
 
 Billable 不提供税务或法律建议；请核实您所在地的发票要求。它不发送发票、不收取付款，也不进行货币换算。
 
@@ -381,7 +381,7 @@ Billable chuyển thời gian đã ghi thành hóa đơn. Ứng dụng không th
 • Sau khi lưu, hiển thị PDF hóa đơn trong Finder hoặc mở bằng một cú nhấp
 • Giao diện bằng tiếng Anh, Đức, Tây Ban Nha, Pháp, Ý, Nhật, Hàn, Bồ Đào Nha (Brazil), Trung Quốc giản thể, Trung Quốc phồn thể, tiếng Việt, Hà Lan, Ba Lan, Thổ Nhĩ Kỳ, Thụy Điển và Indonesia. PDF hóa đơn bằng tiếng Anh.
 
-Dữ liệu của bạn ở lại trên Mac: không tài khoản, không đám mây, không truy cập mạng.
+Dữ liệu của bạn ở lại trên Mac: không tài khoản, không đám mây. Gửi thống kê sử dụng ẩn danh (số lần mở ứng dụng, thời lượng phiên) đến máy chủ của chúng tôi. Không liên kết với bạn, không dùng để theo dõi. Có thể tắt trong Cài đặt.
 
 Billable không phải tư vấn thuế hoặc pháp lý; hãy kiểm tra yêu cầu hóa đơn tại nơi bạn làm việc. Ứng dụng không gửi hóa đơn, không thu thanh toán và không quy đổi tiền tệ.
 
@@ -420,7 +420,7 @@ Billable 將記錄的工時轉為發票。它不記錄時間，只處理您已�
 • 儲存後，可在 Finder 中顯示發票 PDF，或一鍵開啟
 • 介面支援英文、德文、西班牙文、法文、義大利文、日文、韓文、葡萄牙文（巴西）、簡體中文、繁體中文、越南文、荷蘭文、波蘭文、土耳其文、瑞典文與印尼文。發票 PDF 為英文。
 
-您的資料留在您的 Mac 上：沒有帳戶、沒有雲端，也不存取網路。
+您的資料留在您的 Mac 上：沒有帳戶，也沒有雲端。向我們自己的伺服器傳送匿名使用統計（App 開啟次數、工作階段長度）。不會與您連結，也不用於追蹤。可在設定中關閉。
 
 Billable 不提供稅務或法律建議；請確認您所在地的發票要求。它不寄送發票、不收款，也不進行貨幣換算。
 
@@ -459,7 +459,7 @@ Billable zet geregistreerde uren om in een factuur. De app registreert geen tijd
 • Toon de factuur na het opslaan in Finder of open de pdf met één klik
 • Interface in Engels, Duits, Spaans, Frans, Italiaans, Japans, Koreaans, Portugees (Brazilië), vereenvoudigd Chinees, traditioneel Chinees, Vietnamees, Nederlands, Pools, Turks, Zweeds en Indonesisch. Factuur-pdf's zijn in het Engels.
 
-Je gegevens blijven op je Mac: geen account, geen cloud, geen netwerktoegang.
+Je gegevens blijven op je Mac: geen account, geen cloud. Stuurt anonieme gebruiksstatistieken (het openen van de app, sessieduur) naar onze eigen server. Niet aan jou gekoppeld, niet gebruikt om je te volgen. Uit te zetten in Instellingen.
 
 Billable is geen fiscaal of juridisch advies; controleer de factuurvereisten waar jij werkt. De app verstuurt geen facturen, neemt geen betalingen aan en rekent geen valuta om.
 
@@ -498,7 +498,7 @@ Billable zamienia zarejestrowane godziny w fakturę. Nie śledzi czasu; pracuje 
 • Po zapisaniu pokaż PDF faktury w Finderze lub otwórz go jednym kliknięciem
 • Interfejs po angielsku, niemiecku, hiszpańsku, francusku, włosku, japońsku, koreańsku, portugalsku (brazylijskim), chińskim uproszczonym, chińskim tradycyjnym, wietnamsku, holendersku, polsku, turecku, szwedzku i indonezyjsku. Pliki PDF faktur są po angielsku.
 
-Twoje dane zostają na Macu: bez konta, bez chmury, bez dostępu do sieci.
+Twoje dane zostają na Macu: bez konta, bez chmury. Wysyła anonimowe statystyki użycia (uruchomienia aplikacji, długość sesji) na nasz własny serwer. Niepowiązane z Tobą, nieużywane do śledzenia. Można to wyłączyć w Ustawieniach.
 
 Billable nie jest doradztwem podatkowym ani prawnym; sprawdź wymogi dotyczące faktur obowiązujące w Twoim kraju. Aplikacja nie wysyła faktur, nie przyjmuje płatności i nie przelicza walut.
 
@@ -537,7 +537,7 @@ Billable, kaydedilen saatleri faturaya dönüştürür. Zaman takibi yapmaz; zat
 • Fatura kaydedildikten sonra PDF'i Finder'da gösterin veya tek tıklamayla açın
 • Arayüz: İngilizce, Almanca, İspanyolca, Fransızca, İtalyanca, Japonca, Korece, Portekizce (Brezilya), Basitleştirilmiş Çince, Geleneksel Çince, Vietnamca, Hollandaca, Lehçe, Türkçe, İsveççe ve Endonezyaca. Fatura PDF'leri İngilizcedir.
 
-Verileriniz Mac'inizde kalır: hesap yok, bulut yok, ağ erişimi yok.
+Verileriniz Mac'inizde kalır: hesap yok, bulut yok. Anonim kullanım istatistiklerini (uygulama açılışları, oturum süresi) kendi sunucumuza gönderir. Sizinle ilişkilendirilmez, izleme için kullanılmaz. Ayarlar’dan kapatabilirsiniz.
 
 Billable vergi veya hukuki danışmanlık değildir; çalıştığınız yerdeki fatura gerekliliklerini kontrol edin. Faturaları göndermez, ödeme almaz ve para birimi çevirmez.
 
@@ -576,7 +576,7 @@ Billable omvandlar registrerade timmar till en faktura. Appen registrerar inte t
 • Visa faktura-PDF:en i Finder eller öppna den med ett klick när den har sparats
 • Gränssnitt på engelska, tyska, spanska, franska, italienska, japanska, koreanska, portugisiska (Brasilien), förenklad kinesiska, traditionell kinesiska, vietnamesiska, nederländska, polska, turkiska, svenska och indonesiska. Faktura-PDF:erna är på engelska.
 
-Dina data stannar på din Mac: inget konto, ingen molntjänst, ingen nätverksåtkomst.
+Dina data stannar på din Mac: inget konto, ingen molntjänst. Skickar anonym användningsstatistik (appstarter, sessionslängd) till vår egen server. Inte kopplad till dig och används inte för spårning. Kan stängas av i Inställningar.
 
 Billable är inte skatte- eller juridisk rådgivning; kontrollera faktureringskraven där du arbetar. Appen skickar inte fakturor, tar inte emot betalningar och växlar inte valutor.
 
@@ -615,7 +615,7 @@ Billable mengubah jam yang tercatat menjadi faktur. Aplikasi ini tidak melacak w
 • Setelah disimpan, tampilkan PDF faktur di Finder atau buka dengan satu klik
 • Antarmuka dalam bahasa Inggris, Jerman, Spanyol, Prancis, Italia, Jepang, Korea, Portugis (Brasil), Tionghoa Sederhana, Tionghoa Tradisional, Vietnam, Belanda, Polandia, Turki, Swedia, dan Indonesia. PDF faktur dalam bahasa Inggris.
 
-Data Anda tetap di Mac Anda: tanpa akun, tanpa cloud, tanpa akses jaringan.
+Data Anda tetap di Mac Anda: tanpa akun, tanpa cloud. Mengirim statistik penggunaan anonim (pembukaan app, lama sesi) ke server kami sendiri. Tidak ditautkan ke Anda, tidak digunakan untuk pelacakan. Nonaktifkan di Pengaturan.
 
 Billable bukan nasihat pajak atau hukum; periksa persyaratan faktur di tempat Anda bekerja. Aplikasi ini tidak mengirim faktur, menerima pembayaran, atau mengonversi mata uang.
 

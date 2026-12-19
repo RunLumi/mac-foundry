@@ -54,9 +54,13 @@ Follow [the discovery contract](../strategy/OFFLINE-DISCOVERY.md). An app-owned 
 
 These drafts are based on current product/design documentation. ASC metadata is editable draft data, not product approval or release authorization.
 
-## Privacy declaration preflight — 2026-12-08
+## Privacy declaration — current (2026-12-19)
 
-A static source scan found no `URLSession`, `URLRequest`, `NWConnection`, third-party analytics SDK, or network-client entitlement references in the app sources. All 17 app/extension privacy manifests declare tracking false, zero collected data types, zero tracking domains and zero required-reason API types. These checks are source evidence only; they do not verify runtime network behavior or complete App Store Connect privacy answers. No privacy declaration was changed. Apple defines collection in terms of transmitting data off device and says on-device-only processing is not collection; the exact app behavior still requires runtime review before using that declaration. See [Apple's App Privacy Details](https://developer.apple.com/app-store/app-privacy-details/).
+Every app now sends first-party usage telemetry through `Sources/TelemetryKit`, the only shared module that uses `URLSession`; every app links it. Every sandboxed app has `com.apple.security.network.client` for telemetry only (VoiceLocal also uses it for its optional model download). QuietWeb's Safari content-blocker extensions have no network access and no telemetry. Each privacy manifest declares tracking false and two collected types, Product Interaction and Device ID, both not linked, not tracking, purpose Analytics. The App Privacy answer is "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID)", with nothing used to track. Suggested listing line: "Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings." See [TELEMETRY.md](TELEMETRY.md). The privacy policy page linked below must say the same before any listing uses this answer.
+
+## Privacy declaration preflight — 2026-12-08 (superseded)
+
+Superseded by the section above. At the time, a static source scan found no `URLSession`, `URLRequest`, `NWConnection`, third-party analytics SDK, or network-client entitlement references in the app sources. All 17 app/extension privacy manifests declare tracking false, zero collected data types, zero tracking domains and zero required-reason API types. These checks are source evidence only; they do not verify runtime network behavior or complete App Store Connect privacy answers. No privacy declaration was changed. Apple defines collection in terms of transmitting data off device and says on-device-only processing is not collection; the exact app behavior still requires runtime review before using that declaration. See [Apple's App Privacy Details](https://developer.apple.com/app-store/app-privacy-details/).
 
 ## Common support and privacy URLs
 

@@ -15,7 +15,8 @@ Before submitting any app, run `python3 scripts/discovery.py --release <App>` an
 | Icon | Generated placeholder art (`scripts/make_app_icons.swift`); replace with designed icons when available |
 | Category | Legal Binder and Billable: Business. Redline and Form Merge: Productivity. Typecase: Graphics & Design |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` (no encryption beyond the OS) |
-| Privacy manifest | `PrivacyInfo.xcprivacy`: no tracking, no data collected, no required-reason APIs |
+| Privacy manifest | `PrivacyInfo.xcprivacy`: no tracking; collected types Product Interaction and Device ID, not linked, not tracking, purpose Analytics (first-party telemetry, see [TELEMETRY.md](TELEMETRY.md)); no required-reason APIs |
+| Network | `com.apple.security.network.client` for first-party telemetry only; off switch in Settings |
 | Debug-only demo hooks | Compiled out of Release (no `FOUNDRY_` strings in the archived binaries) |
 | Release archive | `scripts/foundry.py archive <App> --team <TEAM>` archived all five on 2026-12-08 |
 | Listing text | `Apps/<App>/APP-STORE.md` (name, subtitle, description, keywords, review notes) |
@@ -26,7 +27,7 @@ Before submitting any app, run `python3 scripts/discovery.py --release <App>` an
 2. **Sign Xcode in** to that team: Xcode > Settings > Accounts. Without this, export fails with `No Accounts` (seen 2026-12-08).
 3. **Create certificates** if they don't exist yet: "Apple Distribution" (or "3rd Party Mac Developer Application") and **"Mac Installer Distribution"**. The installer certificate is missing on this Mac, and the upload package needs it. Xcode > Settings > Accounts > Manage Certificates can create both.
 4. **Create five app records** in App Store Connect (My Apps > + > New App, platform macOS) with bundle IDs `com.runlumi.legalbinder`, `.redline`, `.formmerge`, `.billable`, `.typecase`. The archive step already registered the IDs under team 7MBXZKYSY4.
-5. **Fill in each listing** from `Apps/<App>/APP-STORE.md`. Supply a support URL, a privacy policy URL and the copyright line. Set the price (the hypotheses are in each file). App Privacy: "Data Not Collected".
+5. **Fill in each listing** from `Apps/<App>/APP-STORE.md`. Supply a support URL, a privacy policy URL and the copyright line. Set the price (the hypotheses are in each file). App Privacy: "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID)"; nothing used to track. Before archiving, write the telemetry configuration (see [APP-STORE-UPLOAD.md](APP-STORE-UPLOAD.md)).
 6. **Screenshots** (see below): at least one per app.
 7. **Check the remaining release gates** in each `Apps/<App>/RELEASE.md`. Hand walkthroughs, keyboard and VoiceOver use, and checking output in Acrobat are not done yet. Typecase session activation passed in a signed sandboxed build on 2026-12-08, and so did reopening a folder from its saved bookmark after relaunch (see below).
 8. **Archive and upload:** `python3 scripts/foundry.py archive <App> --team <TEAM>`, then open the archive in Xcode's Organizer and choose Distribute App > App Store Connect. Or run `python3 scripts/foundry.py export <App> --team <TEAM>` and upload the `.pkg` with Transporter.

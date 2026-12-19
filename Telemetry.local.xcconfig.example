@@ -1,0 +1,15 @@
+// Prefer `python3 scripts/telemetry_config.py write`, which reads TELEMETRY_ENDPOINT, TELEMETRY_KEY and
+// TELEMETRY_KID from the environment and writes the repository-wide Telemetry.local.xcconfig.
+// To configure one app by hand instead, copy this file to Telemetry.local.xcconfig (gitignored) next to it.
+//
+// Use a bare host. A value that starts with https:// is cut at the // by xcconfig, which treats it as a comment.
+FOUNDRY_TELEMETRY_ENDPOINT = telemetry.runlumi.app
+
+// The ingestion key: 32 random bytes, base64url, supplied by whoever runs the telemetry service.
+// It is not the operator or admin token. Do not paste a real key into this example file.
+FOUNDRY_TELEMETRY_KEY = REPLACE_WITH_INGESTION_KEY
+
+FOUNDRY_TELEMETRY_KEY_ID = v1
+
+// Leave empty: Debug builds report development and Release builds report production.
+FOUNDRY_TELEMETRY_ENVIRONMENT =

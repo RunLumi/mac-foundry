@@ -54,5 +54,13 @@
 			</dict>
 		</dict>
 	</array>
+	<key>FoundryTelemetryEndpoint</key>
+	<string>$(FOUNDRY_TELEMETRY_ENDPOINT)</string>
+	<key>FoundryTelemetryKey</key>
+	<string>$(FOUNDRY_TELEMETRY_KEY)</string>
+	<key>FoundryTelemetryKeyID</key>
+	<string>$(FOUNDRY_TELEMETRY_KEY_ID)</string>
+	<key>FoundryTelemetryEnvironment</key>
+	<string>$(FOUNDRY_TELEMETRY_ENVIRONMENT)</string>
 </dict>
 </plist>

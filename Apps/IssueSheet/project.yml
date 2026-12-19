@@ -15,6 +15,11 @@ targets:
     dependencies:
       - package: MacFoundry
         product: FoundryUI
+      - package: MacFoundry
+        product: TelemetryKit
+    configFiles:
+      Debug: Telemetry.xcconfig
+      Release: Telemetry.xcconfig
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.issuesheet

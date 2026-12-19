@@ -22,8 +22,14 @@ targets:
         embed: true
       - target: QuietWebSocialBlocker
         embed: true
+      - package: MacFoundry
+        product: TelemetryKit
+    configFiles:
+      Debug: Telemetry.xcconfig
+      Release: Telemetry.xcconfig
     settings:
       base:
+        INFOPLIST_FILE: Telemetry-Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.quietweb
         INFOPLIST_KEY_CFBundleDisplayName: "QuietWeb for Mac"
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity

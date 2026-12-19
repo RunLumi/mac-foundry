@@ -20,6 +20,7 @@ Status: engineering preview (daily niche-app run, 2026-12-13). A Stage C demonst
 | Glossary CSV/TSV | Read once per check | Unchanged |
 | "Not an error" marks, selection, filter | Memory, for the life of the window | When the window closes (not saved) |
 | Exported PDF reports and CSV | Where the person saves them | Under the person's control |
-| Caches, temporary files, logs | None written by Parity. No analytics, telemetry, network or account | — |
+| Caches, temporary files, logs | None written by Parity. No third-party analytics, no account | — |
+| Anonymous usage statistics (TelemetryKit) | Lifecycle events (first open, session start and end, active day) with a random install ID, queued locally and sent to our own server. No file names, paths or content | On by default; turning it off in Settings erases anything not yet sent |
 
-Nothing leaves the Mac. The sandbox grants only user-selected file read/write (write is for saving reports).
+Files and their content never leave the Mac. The sandbox grants user-selected file read/write (write is for saving reports) and outgoing network access, used only for the usage statistics above ([docs/TELEMETRY.md](../../docs/TELEMETRY.md)).

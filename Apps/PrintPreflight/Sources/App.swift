@@ -5,6 +5,10 @@ import FoundryUI
 import FoundryDocuments
 
 @main struct PrintPreflightApp: App {
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         WindowGroup {
             PreflightWorkspace()
@@ -14,6 +18,9 @@ import FoundryDocuments
         }
         .defaultSize(width: 1000, height: 680)
         .commands { CommandMenu("Proof") { ProofMenu() } }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 

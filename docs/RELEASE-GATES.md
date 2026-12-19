@@ -13,7 +13,7 @@ All are initially **unknown** unless evidence is recorded for the exact build an
 | G07 | Window resilience | Minimum/default size, light/dark, multiple windows/displays as relevant |
 | G08 | File resilience | Missing/changed/locked/malformed/large files, permission, low disk, volume loss |
 | G09 | Performance | Hardware/OS/fixture-specific trace; latency and memory budget |
-| G10 | Privacy truth | Signed sandbox/entitlement and network/filesystem checks; retention and model boundary |
+| G10 | Privacy truth | Signed sandbox/entitlement and network/filesystem checks; retention and model boundary. Telemetry: listing and in-app text disclose it; Settings > "Share anonymous usage statistics" is on by default and turning it off stops sending and erases the queue and install ID; `network.client` is used only for telemetry (or a documented product need); observed traffic goes only to the telemetry endpoint and carries no content; `PrivacyInfo.xcprivacy` (tracking false; Product Interaction and Device ID, not linked, Analytics) matches the App Store label; Safari extensions have no network entitlement. See [TELEMETRY.md](TELEMETRY.md) |
 | G11 | Export verification | Independent parser/application and domain render/content checks |
 | G12 | Upgrade safety | Migration from prior production data; justified N/A for first release only |
 | G13 | Supportability | Actionable errors and content-free diagnostics; recovery documentation |

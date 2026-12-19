@@ -7,6 +7,10 @@ import FoundryDocuments
 @main struct LegalBinderApp: App {
     @State private var model = BinderModel()
 
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         Window("Legal Binder", id: "case-desk") {
             CaseDesk(model: model).frame(minWidth: 800, minHeight: 560)
@@ -14,6 +18,9 @@ import FoundryDocuments
         .defaultSize(width: 1200, height: 780)
         .commands { BinderCommands(model: model) }
         Window("Visual Masking Lab", id: "mask-lab") { MaskWorkspace().frame(minWidth: 800, minHeight: 650) }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 

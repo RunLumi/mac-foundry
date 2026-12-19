@@ -20,8 +20,14 @@ targets:
     dependencies:
       - package: MacFoundry
         product: FoundryUI
+      - package: MacFoundry
+        product: TelemetryKit
+    configFiles:
+      Debug: Telemetry.xcconfig
+      Release: Telemetry.xcconfig
     settings:
       base:
+        INFOPLIST_FILE: Telemetry-Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.runlumi.parity
         INFOPLIST_KEY_CFBundleDisplayName: "Parity"
         SWIFT_VERSION: "6.0"

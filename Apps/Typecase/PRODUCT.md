@@ -18,7 +18,7 @@ Status: Stage C demonstration build ([decision 0002](../../strategy/decisions/00
 - Licence records: vendor, families, type (desktop, web, app, ePub, broadcast, other), seats, licensee (studio or a client), covered clients, a "studio licence allows client work" flag, purchase date, order reference, a linked EULA or receipt (path and bookmark only, never a copy), and notes.
 - Coverage check: each project font is Covered, Not covered or Unknown, with a symbol, a word and a reason. Export a client handoff report as a PDF (multi-page) and CSV, with a disclaimer.
 - Library search and filters by text, family, style, project and licence status.
-- Local only: no network, no account, no telemetry. The library is saved as JSON in Application Support.
+- Local only: no account; fonts and the library never leave the Mac. The library is saved as JSON in Application Support. Anonymous usage statistics (lifecycle events only) go to our own server; on by default, off in Settings ([docs/TELEMETRY.md](../../docs/TELEMETRY.md)).
 
 ## Excluded scope
 

@@ -8,12 +8,19 @@ struct IssueSheetApp: App {
     @NSApplicationDelegateAdaptor(DemoLauncher.self) private var demo
     #endif
 
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         DocumentGroup(newDocument: RegisterDocument()) { file in
             RegisterWindow(document: file.$document)
         }
         .defaultSize(width: 1180, height: 740)
         .commands { IssueCommands() }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 

@@ -6,6 +6,10 @@ import FoundryUI
 @main struct TypecaseApp: App {
     @State private var model = LibraryModel()
 
+    init() {
+        TelemetryRuntime.start()
+    }
+
     var body: some Scene {
         // One library window: a second window would share and fight over the same session activations.
         Window("Typecase", id: "library") {
@@ -30,6 +34,9 @@ import FoundryUI
         }
         .defaultSize(width: 1240, height: 780)
         .commands { TypecaseCommands(model: model) }
+        Settings {
+            TelemetrySettingsPane()
+        }
     }
 }
 
