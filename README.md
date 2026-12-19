@@ -55,7 +55,7 @@ The reference app imports a PDF, reads its page count and runs local OCR on its 
 - `scripts/foundry.py`: new, list, generate, build, test.
 - `docs/`: architecture, security, distribution, and product validation.
 
-No shared backend, account, telemetry, network entitlement or customer document upload by default. Add dependencies or permissions only when a product needs them. Never claim regulatory compliance merely because processing is local.
+No account, ads, third-party analytics or customer document upload. Every app sends anonymous usage statistics (app opens, session length) to our own server, on by default with an off switch in Settings; see [telemetry](docs/TELEMETRY.md). The `network.client` entitlement exists for that only (VoiceLocal also uses it for its optional model download), and the apps work fully offline. Add dependencies or permissions only when a product needs them. Never claim regulatory compliance merely because processing is local.
 
 Read the [Mac Foundry design standard](DESIGN.md) before designing or changing any app. Each product has its own design contract, signature workflow and release evidence.
 

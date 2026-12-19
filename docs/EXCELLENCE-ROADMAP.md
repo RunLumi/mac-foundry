@@ -51,7 +51,7 @@ The [strategy](../strategy/STRATEGY.md) and [discovery plan](../strategy/OFFLINE
 
 - [ ] Use a signed, sandboxed build with a fresh user profile. Disconnect networking, relaunch after setup and exercise the primary task with local inputs. Revoke file access and verify safe reselection.
 - [ ] Interrupt a save or processing job. Verify a recoverable project, unchanged source files and independently readable output where applicable. Test missing models or cloud-only files without automatic uploads.
-- [ ] Reconnect with optional services disabled. Inspect outbound requests during launch, use and recovery. Check for delayed uploads and unexpected endpoints. Record build, OS, hardware, setup, fixture, expected and observed results, network evidence and blockers in RELEASE-EVIDENCE.md. Retest failures before release.
+- [ ] Reconnect with optional services disabled. Inspect outbound requests during launch, use and recovery. Check for delayed uploads and unexpected endpoints. Usage telemetry to the first-party telemetry endpoint is expected; verify it carries only the documented fields ([TELEMETRY.md](TELEMETRY.md)) and stops when the Settings switch is off. Record build, OS, hardware, setup, fixture, expected and observed results, network evidence and blockers in RELEASE-EVIDENCE.md. Retest failures before release.
 
 ## Scope and priority
 

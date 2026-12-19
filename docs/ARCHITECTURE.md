@@ -8,7 +8,7 @@ SwiftUI for app shell, commands, settings, navigation, accessibility; AppKit for
 
 ## Dependency direction
 
-Apps -> FoundryUI, FoundryDocuments, FoundryCommerce, FoundryAI -> FoundryCore where needed. Modules must not depend on app targets or each other unnecessarily. Do not turn this into a mega-framework. Each app owns its model and storage schema. Use SwiftData only for appropriate local structured records; SQLite when migrations or large indexed datasets require explicit control. File-based documents remain files; use scoped access and bookmarks where warranted.
+Apps -> FoundryUI, FoundryDocuments, FoundryCommerce, FoundryAI -> FoundryCore where needed. Every app also links TelemetryKit, a standalone module with no Foundry dependency; it is the only shared module that uses `URLSession` (see [TELEMETRY.md](TELEMETRY.md)). Modules must not depend on app targets or each other unnecessarily. Do not turn this into a mega-framework. Each app owns its model and storage schema. Use SwiftData only for appropriate local structured records; SQLite when migrations or large indexed datasets require explicit control. File-based documents remain files; use scoped access and bookmarks where warranted.
 
 | Capability | Native framework / policy | State |
 |---|---|---|
@@ -21,6 +21,7 @@ Apps -> FoundryUI, FoundryDocuments, FoundryCommerce, FoundryAI -> FoundryCore w
 | Local generation | Foundation Models on supported devices/OS; opt-in MLX Swift alternative | interface only |
 | Billing | StoreKit 2; direct vendor adapter only if required | entitlement query only |
 | Logging | OSLog, redact all sensitive data | policy |
+| Usage telemetry | TelemetryKit, URLSession to our own server; allowlisted lifecycle events, off switch in Settings | all apps |
 | Credentials | Keychain; no shared secrets | policy |
 | Distribution | Xcode archive, App Store or Developer ID notarization | manual gate |
 
