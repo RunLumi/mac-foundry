@@ -96,7 +96,7 @@ Choose recurring jobs where working locally removes a real obstacle such as an u
 
 - Keep launch, the core task, saving, reopening and applicable export or recovery usable without connectivity, a service account or a live license check after documented setup. Disclose any initial activation or asset download before users commit. Test first launch separately.
 - Prefer deterministic local code, then on-device inference where it improves outcomes. Document device limits, model size and recovery from interrupted downloads. Never silently switch to remote processing.
-- Keep network features optional and isolated. Document the destination, purpose, data sent and failure behavior. Require informed opt-in before sending content. Usage telemetry follows the [usage telemetry rule](#usage-telemetry-mandatory); nothing else is sent by default. Respect the sandbox. A timeout, revoked permission or unavailable service must leave local work intact.
+- Keep network features optional and isolated. Document the destination, purpose, data sent and failure behavior. Require informed opt-in before sending content. Usage telemetry follows the [usage telemetry rule](#telemetry-how-to-set-it-up-the-right-way); nothing else is sent by default. Respect the sandbox. A timeout, revoked permission or unavailable service must leave local work intact.
 - Before release, run the [offline checks](docs/EXCELLENCE-ROADMAP.md#offline-release-checks) on the shipping build. Record missing evidence as unverified. Block release for a broken core path, data loss or undisclosed transmission. Limit public claims to the tested scope.
 
 ## Idea intake registry
@@ -105,19 +105,62 @@ Use the shared [idea registry](ideas/README.md) for incoming concepts. Keep new 
 
 ## Offline-first long-tail SEO / GEO / ASO (2026-12-10)
 
-Read [The Long Tail of Professional Workflows](strategy/OFFLINE-DISCOVERY.md) before scope, naming, marketing or release. Register existing/new projects in strategy/discovery/portfolio.json and create app-owned DISCOVERY.json using the template before new scope. Exact query, market, language, evidence source, competitor gap, buyer outcome and falsifiable test precede code. Distinguish Mac demand from iOS or web proxies. Offline/local claims require actual signed-build tests and documented exceptions; do not imply compliance. Map reviewed local-language metadata, real screenshots and public product facts to the tested workflow. One primary intent owner per market/locale/channel; no duplicate apps or doorway sites. Run python3 scripts/discovery.py and strategy tests; commercial QA also checks the discovery record. Preserve score ≥70, three independent paid commitments, at most one active product, parked lifetime track, one-time Core and all founder approval/security gates. No new spend, outreach, payments, store submission or public deployment. Usage telemetry is mandatory, not optional: see [usage telemetry](#usage-telemetry-mandatory).
+Read [The Long Tail of Professional Workflows](strategy/OFFLINE-DISCOVERY.md) before scope, naming, marketing or release. Register existing/new projects in strategy/discovery/portfolio.json and create app-owned DISCOVERY.json using the template before new scope. Exact query, market, language, evidence source, competitor gap, buyer outcome and falsifiable test precede code. Distinguish Mac demand from iOS or web proxies. Offline/local claims require actual signed-build tests and documented exceptions; do not imply compliance. Map reviewed local-language metadata, real screenshots and public product facts to the tested workflow. One primary intent owner per market/locale/channel; no duplicate apps or doorway sites. Run python3 scripts/discovery.py and strategy tests; commercial QA also checks the discovery record. Preserve score ≥70, three independent paid commitments, at most one active product, parked lifetime track, one-time Core and all founder approval/security gates. No new spend, outreach, payments, store submission or public deployment. Usage telemetry is mandatory, not optional: see [usage telemetry](#telemetry-how-to-set-it-up-the-right-way).
 
-## Usage telemetry (mandatory)
+## Telemetry: how to set it up the right way
 
-Founder decision, 2026-12-19: [decision 0004](strategy/decisions/0005-default-on-telemetry.md). How it works and what is sent: [docs/TELEMETRY.md](docs/TELEMETRY.md).
+Founder decision, 2026-12-19: [decision 0004](strategy/decisions/0005-default-on-telemetry.md) (the file is numbered 0005). What is sent and how the client behaves: [docs/TELEMETRY.md](docs/TELEMETRY.md). Cross-repo checklist: https://github.com/RunLumi/telemetry/blob/main/docs/ADOPTING.md.
 
-- Every app includes TelemetryKit. `python3 scripts/foundry.py new` wires it automatically: the package product, `Sources/Telemetry.swift`, `Telemetry.xcconfig`, the Info.plist keys, `TelemetryRuntime.start()` in the App's `init()`, a `Settings` scene with the switch, `com.apple.security.network.client` and the privacy manifest entries. Never remove it from an app. `scripts/tests/test_telemetry_wiring.py` fails when an app lacks any of these.
-- On by default in a configured build, with no prompt. Every app's Settings has "Share anonymous usage statistics". Turning it off persists, stops sending and erases the unsent queue and install id. A build without configuration stores and sends nothing.
-- Send only lifecycle events and the events and enumerated values in the app's `TelemetryPolicy` allowlist. Never content: no file names, paths, document text, titles, clipboard, audio, OCR, browsing data, hardware or advertising ids.
-- First-party only. No third-party analytics, crash-reporting or attribution SDKs.
-- The privacy manifest, the App Store privacy label ("Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID)"; nothing used to track), store listings, PRODUCT and DESIGN docs and in-app wording must match what the app sends. Change them in the same pull request as any new event.
-- Extensions (Safari content blockers and the like) never get network access or telemetry.
-- One stable app id per app (its bundle id). Release builds report `production`, Debug builds `development`. The endpoint, ingestion key and key id come from `scripts/telemetry_config.py` (release CI: secrets `TELEMETRY_ENDPOINT`, `TELEMETRY_KEY`, `TELEMETRY_KID`). Never commit or print them. Never put the admin token in an app.
+**Policy**
+- Mandatory in every app. On by default with no prompt in a configured build. Settings has "Share anonymous usage statistics"; turning it off persists and erases the unsent queue and install id. A build without configuration stores and sends nothing and the switch says so.
+- Anonymous, first-party only, no content (file names, paths, text, titles, clipboard, audio, OCR, browsing data, hardware or advertising ids). No third-party analytics, crash or attribution SDK. Never remove TelemetryKit from an app.
+
+**Wire a new app**
+- `python3 scripts/foundry.py new <Name> --bundle-id com.runlumi.<name>` wires it. There is no skip flag. It generates:
+  - in `project.yml`: the `TelemetryKit` package product and `configFiles: Telemetry.xcconfig`;
+  - `Telemetry-Info.plist` (the four `FoundryTelemetry*` keys) and `Sources/Telemetry.swift` (`TelemetryPolicy`, `TelemetryRuntime`, `TelemetrySettingsPane`);
+  - `TelemetryRuntime.start()` in `App.init()` and `Settings { TelemetrySettingsPane() }`;
+  - `com.apple.security.network.client` in `App.entitlements`, and the collected-data entries in `Resources/PrivacyInfo.xcprivacy`.
+- By hand:
+  - Add the app to the `network-entitlement` list in `docs/TELEMETRY.md`. A test compares it with the real entitlements.
+  - Declare any extra event and its enumerated string values in `Telemetry.swift`, call `TelemetryRuntime.controller.track(...)`, and update listing, privacy and in-app text in the same PR.
+  - Replace "no network" and "no analytics" claims. Keep "no account", "no ads", "your files stay on your Mac".
+- An existing app: `python3 scripts/foundry_telemetry.py wire <App>` does the project files. Add `start()` and the Settings pane to its App by hand.
+- A sandboxed app needs `network.client`. An unsandboxed app (`ENABLE_APP_SANDBOX: NO`, like WorkspaceFlow) needs none.
+- Extensions (Safari content blockers) get no network entitlement, no TelemetryKit link, no telemetry code and an empty `NSPrivacyCollectedDataTypes`. Only the host app sends (QuietWeb).
+
+**Configuration**
+- Three variables: `TELEMETRY_ENDPOINT` (base URL, `https://telemetry.runlumi.app`), `TELEMETRY_KEY` (shared ingestion key, base64url, 43 characters), `TELEMETRY_KID` (key id, currently `v1`). `scripts/telemetry_config.py` validates them and never prints them.
+- Local release: with the three exported in the shell, `python3 scripts/telemetry_config.py write` creates the gitignored `Telemetry.local.xcconfig` at the repo root (mode 0600). Every app's `Telemetry.xcconfig` includes it with `#include?`.
+  - The file holds a bare host, because `//` starts a comment in xcconfig. The script normalizes the URL.
+  - `telemetry_config.py check [App]` exits 1 when unconfigured. `verify <App.app>` checks a built bundle without showing values.
+- `python3 scripts/foundry.py archive <App> --team <ID>` stops with "No telemetry configuration" when the endpoint or key is missing. The only opt-out is `--without-telemetry`. Use it only when the owner says so: that build sends nothing.
+- Release CI: `.github/workflows/release-build.yml`, manual dispatch only.
+  - It reads the repository secrets `TELEMETRY_ENDPOINT`, `TELEMETRY_KEY`, `TELEMETRY_KID` in its "Write telemetry configuration" step, builds unsigned Release apps, runs `verify`, then deletes the file.
+  - No other workflow may read `secrets.TELEMETRY_*`. A test enforces it.
+- Release builds report `production`, Debug builds `development`; the config files never set the environment. CI, previews and tests get no real key. Unit tests hosted by the app get an inert controller.
+
+**Guard tests**
+- `python3 -m unittest discover -s scripts/tests -v` runs `scripts/tests/test_telemetry_wiring.py` (22 tests, under a second).
+  - It checks every app and a fresh scaffold for wiring, entitlements, extensions, the docs list, translations of the switch and the privacy manifest. It also checks for no analytics SDK, secrets read only by the release workflow, and config validation.
+  - No CI workflow runs it. Run it before every PR that touches an app, an entitlement, a workflow or `docs/TELEMETRY.md`.
+- `swift test` covers `TelemetryKitTests` (CI step "Shared package tests").
+- The `smoke` job in `.github/workflows/ci.yml` builds every app and runs every app's `bundle.unit-test` target. An app test that still pins the old "no network" claim fails it. QuietWebRuleTests did, fixed in #115: the host expects `network.client`, the two extensions expect none. Search `Apps/*/Tests` for entitlement and network assertions when you add the entitlement.
+
+**Identity and disclosure**
+- App id is `PRODUCT_BUNDLE_IDENTIFIER` in `project.yml`, lowercased by TelemetryKit. One per app; a new id is a new app on the service. Existing apps use `com.runlumi.<name>`.
+- `Apps/<App>/Resources/PrivacyInfo.xcprivacy`: tracking false; Product Interaction and Device ID, not linked, purpose Analytics.
+- Mac App Store "App Privacy" answer: "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID)", not used to track.
+  - Record it in the app's listing file (`STORE-LISTING.md`, `APP-STORE.md` or `APP-STORE-SUBMISSION.md`, whichever the app has) and in its `RELEASE-EVIDENCE.md`.
+  - Portfolio notes: `docs/APP-STORE-LISTINGS.md`, `docs/APP-STORE-SUBMISSION.md`, `docs/execution/APP-PRIVACY-DRAFT.md`.
+  - Re-run G10 in `docs/RELEASE-GATES.md` on the signed build. The owner enters App Store Connect forms by hand.
+
+**Do not**
+- Print, log, echo, paste or commit the endpoint, key or key id, or `Telemetry.local.xcconfig`. Tests use made-up values. Never put the admin token in an app, a script argument or a log. If a real value is missing, stop and ask the owner.
+- Read the owner's key backup.
+- Send an event, property key or string value outside the app's `TelemetryPolicy` allowlist, or add one, without the owner's approval. Expose no general `track(anything)`.
+- Bypass the package age guard (the owner's machine blocks packages published in the last 7 days); ask the owner. Add no dependency, entitlement or network destination silently.
+- Call telemetry done without saying what was not checked: a real send to the live service, signed or sandboxed builds, real devices, store form entry, native review of translations.
 
 ## Required for every change
 

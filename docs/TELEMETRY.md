@@ -1,6 +1,6 @@
 # Usage telemetry (TelemetryKit)
 
-Every Mac Foundry app sends anonymous usage statistics to our own server, on by default, with a switch in Settings to turn it off. Founder decision: [0004](../strategy/decisions/0005-default-on-telemetry.md), 2026-12-19. The agent rule is in [AGENTS.md](../AGENTS.md#usage-telemetry-mandatory).
+Every Mac Foundry app sends anonymous usage statistics to our own server, on by default, with a switch in Settings to turn it off. Founder decision: [0004](../strategy/decisions/0005-default-on-telemetry.md), 2026-12-19. The agent rule is in [AGENTS.md](../AGENTS.md#telemetry-how-to-set-it-up-the-right-way).
 
 The backend is the first-party "factory" telemetry service at `https://telemetry.runlumi.app` (telemetry repository: `docs/FACTORY.md`, `sdk/NATIVE.md`). Its own docs call the native clients preview-grade.
 
