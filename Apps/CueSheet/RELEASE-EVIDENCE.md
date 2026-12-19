@@ -26,3 +26,8 @@ Entries below record only what was actually run.
 - `xcodebuild build -configuration Release … CODE_SIGNING_ALLOWED=NO`: BUILD SUCCEEDED, no warnings from CueSheet sources.
 - Root `swift test`: exit 0 (run on the same base in the ScreenText worktree this run). `python3 -m unittest discover -s scripts/tests`: 22/22 OK.
 - **Not run:** CueSheetUITests and accessibility audit (screen locked); save/open panels, the replace confirmation, drop of a `.cuesheet` file and the title/subtitle on screen; a signed sandboxed build reopening a project after relaunch.
+
+### 2026-12-20, accessibility audit fix (branch `fix/cuesheet-a11y-20261220-0439`)
+
+- Main CI smoke (run 50512207173, commit b9bdca6) failed CueSheet's accessibility audit in all three states with the same 3 issues: the two share meters had no valid role, and the toolbar frame-rate pop-up had no title. Fix: the meters expose a native progress indicator through `accessibilityRepresentation`, keeping their label, value and identifier; the picker gets an explicit accessibility label.
+- Local: 101/101 unit tests (same 16 fixture tests not run, as above), build-for-testing and Release build succeeded. The audit itself was **not run locally** (screen locked); the CI smoke run on the merge commit is the check.

@@ -39,9 +39,11 @@ struct ShareMeter: View {
             .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: fraction)
         }
         .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(label)
-        .accessibilityValue(text)
+        // A native progress indicator gives VoiceOver and the accessibility audit a real role.
+        .accessibilityRepresentation {
+            ProgressView(value: fraction) { Text(label) }
+                .accessibilityValue(text)
+        }
         .accessibilityIdentifier(identifier)
     }
 }

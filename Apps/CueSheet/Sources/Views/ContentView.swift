@@ -93,6 +93,7 @@ struct ContentView: View {
                 }
             }
             .help("Frame rate for timecode")
+            .accessibilityLabel(String(localized: "Frame rate"))
             .accessibilityIdentifier("frameRate")
 
             Button { store.selectNextIssue() } label: {
