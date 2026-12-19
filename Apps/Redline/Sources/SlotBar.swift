@@ -104,9 +104,42 @@ struct SlotSlip: View {
         } isTargeted: { targeted = $0 }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("\(slot.title) file slip")
+        .contextMenu {
+            if let url = model.url(for: slot) { SlipMenuItems(slot: slot, url: url, model: model) }
+        }
+        .accessibilityActions {
+            if let url = model.url(for: slot) {
+                Button(SlipAction.showInFinder.title) { SlipActions.perform(.showInFinder, url: url) }
+            }
+        }
     }
 
     private func format(_ url: URL) -> String {
         SourceFormat.detect(pathExtension: url.pathExtension)?.displayName ?? String(localized: "Unsupported")
+    }
+}
+
+/// A filled slip's shortcut menu: Show in Finder, Open in Default App and Remove File. None changes the file.
+struct SlipMenuItems: View {
+    let slot: Slot
+    let url: URL
+    let model: CompareModel
+
+    var body: some View {
+        ForEach(SlipActions.available(hasFile: true), id: \.self) { action in
+            Button { Self.run(action, slot: slot, url: url, model: model) } label: {
+                Label(action.title, systemImage: action.systemImage)
+            }
+            .disabled(!SlipActions.isEnabled(action, busy: model.isBusy,
+                                             fileExists: FileManager.default.fileExists(atPath: url.path)))
+        }
+    }
+
+    /// Runs a shortcut-menu action: Remove empties the slot, the others go to `SlipActions`.
+    static func run(_ action: SlipAction, slot: Slot, url: URL, model: CompareModel) {
+        switch action {
+        case .remove: model.clear(slot)
+        case .showInFinder, .open: SlipActions.perform(action, url: url)
+        }
     }
 }

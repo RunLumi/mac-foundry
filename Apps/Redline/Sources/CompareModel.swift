@@ -32,9 +32,16 @@ final class CompareModel {
     var searchText: String = "" { didSet { dropHiddenSelection() } }
     /// Incremented by Find in Changes (⌘F) so the margin notes move keyboard focus to the search field.
     var searchFocusRequest = 0
+    /// Presents the Go to Change sheet while true.
+    var goingToChange = false
+    /// Why the last Go to Change request was refused; nil when there is nothing to say.
+    var goToMessage: String?
     var slotMessage: String?
     var exportDocument: ExportDocument?
     var exporting = false
+    /// The change list as CSV, handed to its own save panel while `exportingCSV` is true.
+    var csvDocument: ExportDocument?
+    var exportingCSV = false
     /// Presents the two-file importer while true; the view forwards its answer to `finishPairImport`.
     var importingPair = false
     let job = UtilityJob<CompareResult>()
@@ -56,6 +63,11 @@ final class CompareModel {
     /// The selected change itself, for copying a single block.
     var selectedChange: Change? { result?.changes.first { $0.id == selected } }
     var hasChanges: Bool { !visibleChanges.isEmpty && !isBusy }
+    /// True when the kind filter or Find in changes narrows the list below every change.
+    var isNarrowed: Bool { filter != .all || !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    /// Copy Shown Changes is offered only while a narrowed list has something to copy.
+    var canCopyShownChanges: Bool { result != nil && isNarrowed && !visibleChanges.isEmpty && !isBusy }
+    var canGoToChange: Bool { !(result?.changes.isEmpty ?? true) && !isBusy }
     var canExport: Bool { result != nil && !isBusy }
     var errorMessage: String? { job.error ?? exportJob.error }
 
@@ -210,6 +222,29 @@ final class CompareModel {
         self.selected = visible[target].id
     }
 
+    /// Selects the change whose number the user typed. A change hidden by the kind filter or the search is
+    /// revealed first by resetting both. A refused number leaves the selection, filter and search as they were.
+    @discardableResult
+    func goToChange(_ input: String) -> Bool {
+        let changes = result?.changes ?? []
+        guard !changes.isEmpty else {
+            goToMessage = String(localized: "There are no changes to go to.")
+            return false
+        }
+        let number = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let id = Int(number), let change = changes.first(where: { $0.id == id }) else {
+            goToMessage = String(localized: "Enter a change number from 1 to \(changes.count).")
+            return false
+        }
+        if !visibleChanges.contains(where: { $0.id == change.id }) {
+            filter = .all
+            searchText = ""
+        }
+        selected = change.id
+        goToMessage = nil
+        return true
+    }
+
     /// Re-checks both sources against the compared bytes before rendering; a changed or missing file
     /// refuses the export. The rendered PDF must open with at least one page before it is offered.
     func export() {
@@ -225,6 +260,19 @@ final class CompareModel {
             }
             return data
         }
+    }
+
+    /// Offers the change list as CSV in a save panel: every change in number order, whatever the filter or search.
+    /// Nothing is read from the source files; only the location the user picks is written.
+    func exportCSV() {
+        guard canExport, let result else { return }
+        csvDocument = ExportDocument(data: ChangeListCSV.data(for: result))
+        exportingCSV = true
+    }
+
+    var csvExportName: String {
+        let names = [original, revised].map { $0?.deletingPathExtension().lastPathComponent ?? "" }
+        return ChangeListCSV.exportName(original: names[0], revised: names[1])
     }
 
     /// Called when the export job publishes; hands the bytes to the save panel.
@@ -271,7 +319,11 @@ final class CompareModel {
         selected = nil
         filter = .all
         searchText = ""
+        goToMessage = nil
+        goingToChange = false
         exportDocument = nil
+        csvDocument = nil
+        exportingCSV = false
         if job.busy { job.cancel() } else { job.reset() }
         exportJob.reset()
     }

@@ -16,6 +16,12 @@ struct BenchView: View {
                               allowsMultipleSelection: true) { outcome in
                     model.finishPairImport(outcome)
                 }
+                // A second exporter lives on this inner view; two exporters on one view conflict.
+                .fileExporter(isPresented: $model.exportingCSV, document: model.csvDocument,
+                              contentType: .commaSeparatedText, defaultFilename: model.csvExportName) { outcome in
+                    if case .failure(let failure) = outcome { model.slotMessage = failure.localizedDescription }
+                    model.csvDocument = nil
+                }
             Divider()
             StatusLine(model: model)
         }
@@ -42,6 +48,7 @@ struct BenchView: View {
             }
             Button("OK") { model.dismissError() }
         } message: { Text(model.errorMessage ?? "") }
+        .sheet(isPresented: $model.goingToChange) { GoToChangeSheet(model: model) }
         .onDisappear { model.cancel() }
         #if DEBUG
         .task { loadDemoIfRequested() }

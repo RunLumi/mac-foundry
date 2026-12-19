@@ -17,9 +17,9 @@ Job: compare two versions of a contract (PDF, Word or text) and produce a clean 
 - Normalises ligatures, soft hyphens, zero-width characters, odd spaces and line endings; curly vs straight quotes fold by default (toggle).
 - Word-level, paragraph-aware comparison: unchanged paragraphs are anchors; exact moved paragraphs are one "move"; everything else is a word and punctuation diff. Paragraph breaks and whitespace are not compared, so reflowed PDF text creates no noise.
 - Numbered changes (insertion, deletion, replacement, move) with original/revised paragraph and, for PDFs, page.
-- In-app redline with strikethrough and underline, numbered margin notes, click to scroll, ⌘] / ⌘[, "Change n of N" status; show one kind of change at a time (⌘1–⌘5) with stable numbers; Find in changes (⌘F) by text; Copy Change List (⇧⌘C) or one change (⌥⌘C) as plain text.
+- In-app redline with strikethrough and underline, numbered margin notes, click to scroll, ⌘] / ⌘[, "Change n of N" status; show one kind of change at a time (⌘1–⌘5) with stable numbers; Find in changes (⌘F) by text; Copy Change List (⇧⌘C), one change (⌥⌘C) or only the shown changes (⇧⌥⌘C) as plain text; Go to Change (⌘L) by number; Export Change List as CSV (⇧⌘E), one row per change, formula-like cells neutralised; a slip's shortcut menu shows the file in Finder or opens it.
 - Slips show size and modification date and warn (without blocking) when the Original is newer than the Revised. A refused export (draft changed or missing) offers Compare Again.
-- Refuses to compare a file with itself. Interface in English plus de, es, fr, it, ja, ko, pt-BR, vi, zh-Hans, zh-Hant, nl, pl, tr, sv, id (not native-reviewed); the PDF export stays English.
+- Refuses to compare a file with itself. Interface in English plus de, es, fr, it, ja, ko, pt-BR, vi, zh-Hans, zh-Hant, nl, pl, tr, sv, id, da, fi, nb, cs (not native-reviewed); the PDF export stays English.
 - Redline PDF export (refused if either source changed or went missing after Compare): cover with file names, SHA-256, date, counts and legend; the redlined body; a numbered change list; page numbers.
 - Rejects locked PDFs, PDFs without a text layer ("needs OCR"), empty, unsupported and over-limit files (2,000 pages, 2M characters, 200 MB).
 

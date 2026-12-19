@@ -1502,3 +1502,8 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Researched six candidates: drawing issue register, appraisal report writer, FF&E schedules, PDF imposition, survey CSV to DXF, and piano technician records. All six were rejected. The drawing register duplicates IssueSheet, and its Graphisoft complaint threads are recorded as IssueSheet interview leads. The rest fail on differentiation (SpecSchedule, Octavo/BookletMaker, Gazelle), scope or Mac demand.
 - Shipped: research note only, `docs/research/daily-ideas/2026-12-19-no-build.md`. No app scaffolded: no candidate passed, there are 0 paid commitments, and the founder question on daily builds is still open. No code changed, so no tests or builds were run.
 - Unverified: all market claims come from web search, not buyer contact. Next action: founder decides whether the daily job keeps searching or turns to validating IssueSheet, the cue-sheet lead and the shortlist.
+
+## 2026-12-19 10:39 +07 — mac-improve Redline
+- Branch `feat/mac-improve-Redline-20261219-1039` from `origin/main` `a1a122d`. Redline 1.0.3 (5) is the only store app READY_FOR_SALE (no rejections in the store check), so it was picked for a shippable 1.0.4.
+- Shipped: Go to Change (⌘L); Export Change List as CSV (⇧⌘E, formula-neutralised); Copy Shown Changes (⇧⌥⌘C); slip shortcut menu (Show in Finder, Open, Remove File); four more languages (da, fi, nb, cs; 132 keys × 19) and 20-locale 1.0.4 listing drafts.
+- Results: 196/196 app unit tests (was 146); app coverage 92.15% (base 91.97%); Release build succeeded; root swift test exit 0; accessibility audit not run (UI runner hung before connecting). Run log: `docs/mac-improve-runs/20261219-1039-Redline.md`.
