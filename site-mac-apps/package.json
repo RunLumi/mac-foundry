@@ -11,7 +11,8 @@
     "check:store": "node scripts/check-store.mjs",
     "og": "node scripts/render-og.mjs",
     "images": "sh scripts/resize-images.sh",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "deploy": "npm run build && npm test && npm run check:store && npx --no-install wrangler deploy && npm run indexnow"
   },
   "dependencies": {
     "astro": "7.4.14"

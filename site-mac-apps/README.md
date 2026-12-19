@@ -33,7 +33,7 @@ npm test               # facts rules and built-page checks (run after build)
 npm run check:store    # compares releases.json with the public Mac App Store; run before every deploy
 CHROME_BIN=/path/to/chrome npm run og   # re-render public/og/*.png after facts, releases or icons change
 npm run images                          # write the -112.png icons and -800.jpg screenshots (macOS sips)
-npm run indexnow                        # after a deploy: tell Bing and other IndexNow engines what changed
+npm run indexnow                        # resubmit to Bing and other IndexNow engines (npm run deploy already does)
 ```
 
 ## When an app goes on sale
@@ -41,6 +41,6 @@ npm run indexnow                        # after a deploy: tell Bing and other In
 1. Add it to `src/data/releases.json` from the App Store lookup (`https://itunes.apple.com/lookup?id=<id>&country=us`).
 2. Check its facts file lists only features in the released version.
 3. `npm run og && npm run build && npm test && npm run check:store`.
-4. Deploy (founder-approved): `npx wrangler deploy` from this folder.
+4. Deploy (founder-approved): `npm run deploy` from this folder. It builds, tests and checks the store, deploys with the locally installed wrangler (it will not download one), then submits the sitemap to IndexNow once the key file is live, retrying for about 25 seconds.
 
 `npm run check:store` fails when an app in `bundleIds` is on sale but missing from `releases.json`, or when a listed price, version or name changed.
