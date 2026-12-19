@@ -1,0 +1,131 @@
+{
+  "slug": "clipflow",
+  "name": "ClipFlow",
+  "storeName": "ClipFlow for Mac",
+  "subtitle": "Recall recent copied text",
+  "track": "parked-lifetime",
+  "primaryQuery": "local clipboard history mac",
+  "tagline": "Find and copy back text you copied recently, kept only in memory",
+  "job": "Turn on a capture session, then find a recent plain-text copy in the menu bar or main window and put it back on the clipboard.",
+  "summary": "ClipFlow records new plain-text copies only after you start a capture session, holds up to 100 items and 20 pins in memory, and pauses automatically after 15 minutes. You search, pin and copy items back from a menu-bar window or the main window. History is never written to disk and is gone when you clear it or quit.",
+  "audience": [
+    "Intended for Mac users who need to get back text they copied a few minutes ago without keeping a permanent clipboard log"
+  ],
+  "inputs": [
+    "Plain text you copy in any app while a capture session is running"
+  ],
+  "outputs": [
+    "The selected item placed back on the clipboard (optionally trimmed of leading and trailing spaces and line breaks)"
+  ],
+  "steps": [
+    "Start Capture (⇧⌘R) from the menu bar or main window",
+    "Copy text in other apps as usual; new plain-text copies appear in ClipFlow",
+    "Search (⌘F) or browse the list and pin items you want to keep (⌘D)",
+    "Press Return, Copy Again (⇧⌘C) or ⌘1–⌘9 to put an item back on the clipboard",
+    "Pause, Clear Unpinned or Clear All when done; capture also pauses after 15 minutes"
+  ],
+  "features": [
+    "Opt-in capture that runs only after you start it and auto-pauses after 15 minutes, with minutes left shown",
+    "Menu-bar window with search, pin filter, copy-back, pause and clear; capture state shown by the menu-bar icon",
+    "Main window with searchable list and a reading pane showing kind (link, email address, number, multi-line text, text), characters, words, lines, last copy time and copy count",
+    "Up to 100 items of up to 32,768 characters each, with up to 20 pins",
+    "⌘1–⌘9 copy one of the first nine visible items back",
+    "Copy Trimmed (⌥⇧⌘C) copies without edge spaces and line breaks, leaving the stored item unchanged",
+    "Undo a single removal (⌥⌘Z) until the next capture, pause or clear; Clear Unpinned keeps pins",
+    "History menu with shortcuts, including Next/Previous Item (⌘↓/⌘↑)",
+    "Known concealed and transient clipboard types are skipped"
+  ],
+  "privacy": {
+    "processing": "Clipboard text is held in the app's memory on your Mac only while ClipFlow runs. It is not written to disk and is discarded when you clear it or quit.",
+    "network": "No network access: the app's sandbox does not include the outgoing-network entitlement and the source contains no network calls. No cloud sync, telemetry or analytics.",
+    "account": "No account needed.",
+    "permissions": [
+      "App Sandbox",
+      "Reads the general clipboard only during a capture session you start"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Simplified Chinese",
+      "Traditional Chinese",
+      "Dutch",
+      "Polish",
+      "Turkish",
+      "Swedish",
+      "Indonesian",
+      "Vietnamese"
+    ]
+  },
+  "limits": [
+    "Plain text only: no images, files or rich-text formats",
+    "History is not saved: it is lost when you clear it or quit ClipFlow",
+    "Cannot reliably detect passwords; only known concealed or transient clipboard types are skipped, so other secrets may be captured during a session",
+    "No global keyboard shortcut and no launch at login",
+    "Capture pauses after 15 minutes and must be restarted",
+    "Interface strings for 15 languages besides English are machine-drafted and not native-reviewed. The History menu, ⌘1–⌘9, Copy Trimmed, undo and the added languages are in the current source and were not yet in a store build when last documented (2026-12-17)"
+  ],
+  "alternatives": [
+    {
+      "name": "Maccy",
+      "what": "Clipboard manager named in the project's research for the clipboard manager category",
+      "gap": null,
+      "source": "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "Alfred clipboard history",
+      "what": "Clipboard history feature of Alfred, cited in the project's research as having explicit controls and privacy choices",
+      "gap": null,
+      "source": "docs/research/MAC-APP-EXCELLENCE-2026-12-06.md",
+      "checked": "2026-12-06"
+    }
+  ],
+  "difference": "ClipFlow captures only during a session you start, pauses itself after 15 minutes and never writes clipboard history to disk.",
+  "faqs": [
+    {
+      "q": "Does ClipFlow save my clipboard history to disk?",
+      "a": "No. History is held in memory only and is discarded when you clear it or quit the app."
+    },
+    {
+      "q": "Does ClipFlow record everything I copy all the time?",
+      "a": "No. It records new plain-text copies only after you start a capture session, and the session pauses automatically after 15 minutes."
+    },
+    {
+      "q": "Will it capture my passwords?",
+      "a": "It skips known concealed and transient clipboard types, but it cannot detect every password or secret. Pause or clear history at any time."
+    },
+    {
+      "q": "Does ClipFlow sync clipboard history to the cloud?",
+      "a": "No. It has no network access and no account."
+    },
+    {
+      "q": "Can I copy an item back with the keyboard?",
+      "a": "Yes. Press Return on the selected item, use Copy Again (⇧⌘C), or press ⌘1–⌘9 for the first nine visible items."
+    }
+  ],
+  "sources": [
+    "Apps/ClipFlow/PRODUCT.md",
+    "Apps/ClipFlow/DESIGN.md",
+    "Apps/ClipFlow/FEATURE-REVISION.md",
+    "Apps/ClipFlow/STORE-LISTING.md",
+    "Apps/ClipFlow/App.entitlements",
+    "Apps/ClipFlow/project.yml",
+    "Apps/ClipFlow/Sources/ClipCommands.swift",
+    "Apps/ClipFlow/Sources/App.swift",
+    "Apps/ClipFlow/Resources/Localizable.xcstrings",
+    "Apps/ClipFlow/Resources/PrivacyInfo.xcprivacy",
+    "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+    "docs/research/MAC-APP-EXCELLENCE-2026-12-06.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

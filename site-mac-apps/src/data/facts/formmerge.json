@@ -1,0 +1,143 @@
+{
+  "slug": "formmerge",
+  "name": "FormMerge",
+  "storeName": "Form Merge: PDF Mail Merge",
+  "subtitle": "Fill PDF forms from a CSV",
+  "track": "professional-demo",
+  "primaryQuery": "fill pdf from csv mac",
+  "tagline": "Fill a fillable PDF from a CSV: one checked PDF per row",
+  "job": "An existing fillable PDF form and a CSV spreadsheet go in; one filled PDF per row (or one combined PDF) comes out, after every row has been checked.",
+  "summary": "Form Merge fills a standard AcroForm PDF with the rows of a CSV file on your Mac. Columns are matched to form fields by name and every row is validated before any file is written, so unaccepted checkbox or choice values and over-long text are caught first. Output is one PDF per row, editable or flattened, or one combined flattened PDF, with file names built from your columns.",
+  "audience": [
+    "Intended for small businesses, HR and admin staff, schools, bookkeepers and freelancers who produce certificates, onboarding packs and client forms from a list"
+  ],
+  "inputs": [
+    "A fillable AcroForm PDF template",
+    "A CSV file (export Numbers or Excel sheets as CSV first)"
+  ],
+  "outputs": [
+    "One PDF per row, editable or flattened",
+    "Or one combined, flattened PDF",
+    "A CSV log of what was written"
+  ],
+  "steps": [
+    "Choose or drop the fillable PDF template and the CSV",
+    "Check the automatic column-to-field mapping and change any match",
+    "Review the validation report and exclude rows with problems if needed",
+    "Preview any row in the proof view",
+    "Choose an output folder and Merge"
+  ],
+  "features": [
+    "Lists each form field with its type, pages, options and maximum length",
+    "Auto-maps columns to fields by name, with a manual picker per field",
+    "Validates every row before writing: missing columns, checkbox and choice values the form does not accept, text longer than the field allows",
+    "File names from a pattern such as {Last name}; existing files are never overwritten",
+    "Each output is reopened and checked before it is kept",
+    "Progress, cancel between rows, per-row results and a CSV log",
+    "Search and filter the Rows tray; jump between rows with problems (⌥⌘] and ⌥⌘[)",
+    "Copy Row Values (⇧⌘C) for the row on the proof",
+    "Refuses to merge if the template or CSV changed after it was read; Reload Inputs (⌘R)"
+  ],
+  "privacy": {
+    "processing": "Form inspection, validation and PDF writing run on this Mac.",
+    "network": "None. The app has no network entitlement and its source contains no network calls.",
+    "account": "No account or sign-in.",
+    "permissions": [
+      "Files and folders you choose in the Open or Save panel (read and write)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Vietnamese",
+      "Chinese (Simplified)",
+      "Chinese (Traditional)",
+      "Dutch",
+      "Polish",
+      "Turkish",
+      "Swedish",
+      "Indonesian"
+    ]
+  },
+  "limits": [
+    "XFA (dynamic) forms are not supported",
+    "Does not run form JavaScript, recalculate calculated fields or apply signatures",
+    "Reads CSV only, not Numbers or Excel files directly; no email delivery",
+    "Editable output is blocked for radio buttons and checkboxes whose on-state is not \"Yes\", because PDFKit reopens them unticked; use Flatten for those",
+    "Up to 5,000 rows and 200-page templates",
+    "Validation messages from the shared engine are in English; interface translations are machine-drafted and not native-reviewed"
+  ],
+  "alternatives": [
+    {
+      "name": "Adobe Acrobat",
+      "what": "PDF editor and form filler",
+      "gap": "No PDF mail merge for individual users on the Mac; a community thread requesting it has been open since 2017",
+      "source": "strategy/validation/pdf-mail-merge.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "Mergeform",
+      "what": "Mac mail merge app",
+      "gap": "Fills DOCX templates, not existing fillable PDFs",
+      "source": "strategy/validation/pdf-mail-merge.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "Converting the form to DOCX and using a Word-based merge",
+      "what": "Workaround via a word processor",
+      "gap": "Loses the official form layout",
+      "source": "Apps/FormMerge/PRODUCT.md",
+      "checked": null
+    },
+    {
+      "name": "Retyping each form by hand",
+      "what": "Manual workaround",
+      "gap": "Slow and error-prone for many rows",
+      "source": "Apps/FormMerge/PRODUCT.md",
+      "checked": null
+    }
+  ],
+  "difference": "It fills the existing fillable PDF itself, keeping the official form layout, and checks every row against the form's fields before writing anything, on the Mac.",
+  "faqs": [
+    {
+      "q": "Can I fill a PDF form from a spreadsheet on a Mac?",
+      "a": "Yes. Form Merge fills a fillable AcroForm PDF from a CSV file, one PDF per row or one combined PDF. Export Numbers or Excel sheets as CSV first."
+    },
+    {
+      "q": "Does Form Merge work with XFA forms?",
+      "a": "No. It rejects XFA-only and XFA hybrid PDFs and works with standard AcroForm PDFs."
+    },
+    {
+      "q": "Will it overwrite files that already exist?",
+      "a": "No. If a file name already exists, the new file gets \" (2)\" added. Files go into a folder you choose."
+    },
+    {
+      "q": "What happens if a row has a bad value?",
+      "a": "Validation lists it before anything is written, for example a checkbox word or choice the form does not accept, or text longer than the field allows. You can fix the CSV or exclude the row."
+    },
+    {
+      "q": "Are my forms and data uploaded?",
+      "a": "No. Everything runs on your Mac, with no account and no network access."
+    }
+  ],
+  "sources": [
+    "Apps/FormMerge/PRODUCT.md",
+    "Apps/FormMerge/DESIGN.md",
+    "Apps/FormMerge/APP-STORE.md",
+    "Apps/FormMerge/STORE-LISTING.md",
+    "Apps/FormMerge/App.entitlements",
+    "Apps/FormMerge/project.yml",
+    "Apps/FormMerge/Resources/Localizable.xcstrings",
+    "strategy/validation/pdf-mail-merge.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

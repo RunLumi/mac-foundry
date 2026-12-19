@@ -1,0 +1,149 @@
+{
+  "slug": "voicelocal",
+  "name": "VoiceLocal",
+  "storeName": "VoiceLocal",
+  "subtitle": "Local audio transcription",
+  "track": "parked-lifetime",
+  "primaryQuery": "offline audio file transcription mac",
+  "tagline": "Transcribe audio files on your Mac with local Whisper models",
+  "job": "Import an audio file of up to two hours and get an editable transcript, saved as text or as timed SRT subtitles, recognized on the Mac.",
+  "summary": "VoiceLocal transcribes imported audio with whisper.cpp models that run on the Mac. Tiny, Base and Small models are packaged with the app, and an optional larger Turbo model can be downloaded on request. You review the transcript against the source audio, then copy it, save it as text or save timed SRT subtitles.",
+  "audience": [
+    "Intended for professionals, students and interviewers transcribing audio they have permission to process"
+  ],
+  "inputs": [
+    "Audio files up to 512 MiB and two hours"
+  ],
+  "outputs": [
+    "An editable transcript",
+    "A plain-text file",
+    "A timed SRT subtitle file (only while the transcript is unedited)"
+  ],
+  "steps": [
+    "Choose an audio file with ⌘O and confirm you have permission to process it",
+    "Pick a language (Automatic, English US, English UK or Vietnamese) and a model tier, or leave both on Automatic",
+    "Transcribe; recognition runs in 55-second segments, with pause and resume",
+    "Play the source audio and review the editable transcript",
+    "Copy (⇧⌘C), save text (⌘S) or save timed SRT (⌘E)"
+  ],
+  "features": [
+    "Local Whisper (whisper.cpp) transcription with Tiny, Base and Small models packaged in the app",
+    "Automatic model choice based on the Mac's memory (Base below 11 GiB, Small at 11 GiB or more)",
+    "Optional Turbo model download for Macs with 15 GiB or more, verified by SHA-256 before use and removable later",
+    "Language choice: Automatic, English (US), English (UK) or Vietnamese",
+    "55-second segment processing with pause and resume in the open session",
+    "Source audio playback beside the transcript",
+    "Export as plain text or timed SRT; SRT is disabled after edits so timings stay aligned",
+    "Transcription menu shortcuts: Choose audio ⌘O, Copy ⇧⌘C, Save transcript ⌘S, Save SRT ⌘E, Clear ⇧⌘⌫"
+  ],
+  "privacy": {
+    "processing": "Speech recognition runs on this Mac with whisper.cpp; there is no cloud inference and no remote fallback.",
+    "network": "Used only if you choose to download the optional Turbo model: an HTTPS download of model weights from Hugging Face, checked against a pinned SHA-256. Audio is never uploaded. The app holds the outgoing-network entitlement for this download.",
+    "account": "No account.",
+    "permissions": [
+      "Files you choose (read/write, for importing audio and saving transcripts)",
+      "Outgoing network connections (optional model download only)"
+    ],
+    "offlineSummary": "Transcription runs on your Mac. It connects only if you ask it to download the optional Turbo model.",
+    "makesNetworkConnections": true
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Vietnamese",
+      "Chinese (Simplified)",
+      "Interface localized in 9 languages besides English; not native-reviewed. Session status, errors and model labels stay English."
+    ]
+  },
+  "limits": [
+    "Input is capped at 512 MiB and two hours; source playback is limited to 64 MiB",
+    "Transcripts stay in memory only until the app closes; export to keep them",
+    "No speaker labels (diarization) and no microphone recording",
+    "Timestamps are approximate segment timings, not word-level alignment",
+    "Packaging of the bundled models in a signed build and an offline first launch have not yet been verified",
+    "Recognition accuracy, speed and memory use have not been benchmarked"
+  ],
+  "alternatives": [
+    {
+      "name": "MacWhisper",
+      "what": "Mac transcription app with free and Pro tiers",
+      "gap": "Sold as two products with overlapping names and different prices, which a reviewer found confusing",
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "Aiko",
+      "what": "Local transcription app for Mac and iOS",
+      "gap": "No speaker diarization (as listed in research)",
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "Apple Notes / Voice Memos transcription",
+      "what": "Built-in macOS transcription",
+      "gap": null,
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "Otter.ai",
+      "what": "Transcription service",
+      "gap": "Cloud web and app service, sold by subscription",
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    }
+  ],
+  "difference": "Whisper models are packaged with the app so transcription needs no download, audio is never uploaded, and timed SRT export is blocked after edits so subtitle timings cannot drift from the recognized audio.",
+  "faqs": [
+    {
+      "q": "Can I transcribe an audio file offline on a Mac?",
+      "a": "Yes, that is what VoiceLocal is built for: Tiny, Base and Small Whisper models are packaged with the app and run locally. An offline first launch of the signed build has not yet been verified."
+    },
+    {
+      "q": "Is my audio uploaded anywhere?",
+      "a": "No. Audio is never uploaded. The only network use is an optional, confirmed download of the larger Turbo model's weights."
+    },
+    {
+      "q": "Can VoiceLocal make SRT subtitles?",
+      "a": "Yes. It can save a timed SRT file from the unedited transcript. Timings are approximate segment timings, and SRT export is disabled once you edit the text."
+    },
+    {
+      "q": "How long can the recording be?",
+      "a": "Up to two hours and 512 MiB per file. Audio is processed in 55-second segments, and you can pause and resume within the open session."
+    },
+    {
+      "q": "Does it label different speakers?",
+      "a": "No. Speaker diarization is not supported."
+    },
+    {
+      "q": "Which languages can it transcribe?",
+      "a": "The language menu offers Automatic, English (US), English (UK) and Vietnamese. Accuracy has not been benchmarked per language."
+    }
+  ],
+  "sources": [
+    "Apps/VoiceLocal/PRODUCT.md",
+    "Apps/VoiceLocal/DESIGN.md",
+    "Apps/VoiceLocal/FEATURE-REVISION.md",
+    "Apps/VoiceLocal/STORE-LISTING.md",
+    "Apps/VoiceLocal/RELEASE-EVIDENCE.md",
+    "Apps/VoiceLocal/App.entitlements",
+    "Apps/VoiceLocal/project.yml",
+    "Apps/VoiceLocal/Resources/speech-models.json",
+    "Apps/VoiceLocal/BundledModels/README.md",
+    "Apps/VoiceLocal/Sources/SpeechModels.swift",
+    "Apps/VoiceLocal/Sources/App.swift",
+    "Apps/VoiceLocal/Sources/VoiceLocalPresentation.swift",
+    "Apps/VoiceLocal/Sources/AudioRecognitionChunks.swift",
+    "Apps/VoiceLocal/Resources/Localizable.xcstrings",
+    "strategy/LEDGER.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

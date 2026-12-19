@@ -1,0 +1,128 @@
+{
+  "slug": "shareready",
+  "name": "ShareReady",
+  "storeName": "ShareReady for Mac",
+  "subtitle": "Compress to a byte limit",
+  "track": "parked-lifetime",
+  "primaryQuery": "compress image to file size mac",
+  "tagline": "Fit an image, PDF or video under a chosen file-size limit",
+  "job": "Pick an image, PDF or video and a size limit, and get a separate JPEG, image-only PDF or MP4 that is checked against that limit before you save it.",
+  "summary": "ShareReady makes a new JPEG, image-only PDF or MP4 that attempts to fit a byte limit you choose. Each result is read back and its measured size shown before you save a separate file, and the original is never overwritten. PDFs and videos get a preview so you can inspect pages, picture and sound first.",
+  "audience": [
+    "Intended for Mac users who need to meet an upload or attachment size limit"
+  ],
+  "inputs": [
+    "Image files",
+    "PDF files of 1–30 pages",
+    "Video files up to 5 minutes and 512 MiB"
+  ],
+  "outputs": [
+    "A JPEG under the chosen limit",
+    "An image-only PDF under the chosen limit",
+    "An MP4 under the chosen limit"
+  ],
+  "steps": [
+    "Choose the Image (⌘1), PDF (⌘2) or Video (⌘3) station",
+    "Open a source file with ⌘O",
+    "Pick a maximum size (for example 500 KB to 10 MB for images, 5 MB to 50 MB for video)",
+    "Review the result, its measured size and the preview",
+    "Save the result as a separate file"
+  ],
+  "features": [
+    "Image to JPEG within 500 KB, 1 MB, 2 MB or 10 MB, decoded again after encoding to check it",
+    "PDF to image-only PDF within 500 KB, 2 MB, 5 MB or 10 MB, with a read-only continuous page preview",
+    "PDF saving requires consent to image-only output and confirmation that every page was reviewed",
+    "Video to MP4 within 5, 10, 25 or 50 MB, with an in-app player to check picture and sound",
+    "Readback of each result: byte size, and for video duration, video track and any source audio track",
+    "Source files are never overwritten",
+    "Temporary previews are removed on reset or window close, and leftover previews are cleaned up on next launch",
+    "Station shortcuts: Image ⌘1, PDF ⌘2, Video ⌘3"
+  ],
+  "privacy": {
+    "processing": "All compression runs on this Mac with Apple's ImageIO, PDFKit and AVFoundation frameworks.",
+    "network": "None. The app has no network entitlement and the source contains no network calls.",
+    "account": "No account.",
+    "permissions": [
+      "Files you choose (read/write, for opening sources and saving results)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Vietnamese",
+      "Chinese (Simplified)",
+      "Interface localized in 9 languages besides English; not native-reviewed. Shared job status and engine errors stay English."
+    ]
+  },
+  "limits": [
+    "JPEG and video encoding are lossy; a result may not fit very small limits",
+    "PDF pages become images, so text, links, forms, signatures, metadata and accessibility structure are not kept",
+    "Previews help inspection but do not prove visual fidelity",
+    "No batch processing; one file at a time",
+    "PDFs are limited to 30 pages and video to 5 minutes and 512 MiB",
+    "Cleanup after a force quit has not been tested"
+  ],
+  "alternatives": [
+    {
+      "name": "macOS Preview (Tools > Adjust Size)",
+      "what": "Built-in image resizing and export",
+      "gap": null,
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "name": "ImageOptim",
+      "what": "Free image optimizer",
+      "gap": null,
+      "source": "strategy/LEDGER.md",
+      "checked": "2026-12-07"
+    }
+  ],
+  "difference": "You set the byte limit first, and the app reads back each result and shows its measured size before saving a separate file, for images, PDFs and video in one app.",
+  "faqs": [
+    {
+      "q": "How do I compress a photo to under 1 MB on a Mac?",
+      "a": "Open the image in ShareReady's Image station, choose 1 MB as the maximum size and select Fit to budget. The new JPEG is checked against the limit and shown with its measured size before you save it."
+    },
+    {
+      "q": "Can ShareReady compress a PDF to a size limit?",
+      "a": "Yes, by turning each page into an image. Text, links, forms, signatures and metadata are not kept, so you must agree to image-only output and confirm you reviewed every page before saving."
+    },
+    {
+      "q": "Does it overwrite my original file?",
+      "a": "No. Results are always saved as separate files, and the source is unchanged."
+    },
+    {
+      "q": "Can it shrink a video for email or upload?",
+      "a": "Yes, for videos up to 5 minutes and 512 MiB, with limits from 5 MB to 50 MB. You can play the result, including its sound, before saving."
+    },
+    {
+      "q": "Are my files uploaded?",
+      "a": "No. Compression runs on the Mac and the app has no network access or account."
+    }
+  ],
+  "sources": [
+    "Apps/ShareReady/PRODUCT.md",
+    "Apps/ShareReady/DESIGN.md",
+    "Apps/ShareReady/STORE-LISTING.md",
+    "Apps/ShareReady/App.entitlements",
+    "Apps/ShareReady/project.yml",
+    "Apps/ShareReady/Sources/App.swift",
+    "Apps/ShareReady/Sources/PDFDesk.swift",
+    "Apps/ShareReady/Sources/VideoBudgetDesk.swift",
+    "Apps/ShareReady/Sources/ShareReadyCommands.swift",
+    "Apps/ShareReady/Resources/Localizable.xcstrings",
+    "docs/LIFETIME-UTILITY-PORTFOLIO.md",
+    "strategy/LEDGER.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

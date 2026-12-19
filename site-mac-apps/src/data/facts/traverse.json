@@ -1,0 +1,135 @@
+{
+  "slug": "traverse",
+  "name": "Traverse",
+  "storeName": "Traverse: Deed Closure Check",
+  "subtitle": "Plot legal descriptions",
+  "track": "professional-preview",
+  "primaryQuery": "metes and bounds deed closure mac",
+  "tagline": "Check whether a metes-and-bounds description closes",
+  "job": "A metes-and-bounds legal description (pasted or imported) goes in; a scaled plat, closure error, precision ratio and area, plus a PDF closure report and CSV, come out.",
+  "summary": "Traverse reads the calls in a metes-and-bounds description on the Mac and draws the parcel to scale as you type. It reports closure error, precision against a threshold you choose, perimeter and area. When a description does not close, it tries common single-call typos and shows each change that would close it, applied only when you choose and undoable.",
+  "audience": [
+    "Intended for title examiners and abstractors, real-estate attorneys and paralegals, landmen and right-of-way agents"
+  ],
+  "inputs": [
+    "Pasted description text",
+    "Imported text, RTF, Word (.docx) or PDF with a text layer"
+  ],
+  "outputs": [
+    "Plat drawn to scale",
+    "Closure error, precision ratio, perimeter and area in acres and square feet",
+    "PDF closure report (read back and checked before saving)",
+    "CSV of calls and coordinates",
+    "A .traverse document"
+  ],
+  "steps": [
+    "Paste or import the description",
+    "Check the calls Traverse underlines and the plat it draws",
+    "Read the closure verdict against your chosen precision",
+    "If it does not close, review the suggested single-call fixes and Apply one if correct",
+    "Export the closure report (PDF) or calls as CSV"
+  ],
+  "features": [
+    "Reads quadrant bearings in several notations (N 45°30'15\" E, North 45 degrees 30 minutes East, N45-30-15E) and \"due\" cardinal calls",
+    "Distances in feet, meters, chains, rods or varas",
+    "Commencement (tie) calls drawn dashed and left out of closure and area",
+    "Precision threshold from 1:2,500 to 1:20,000",
+    "Typo search: north/south or east/west swapped, transposed digits, minutes and seconds swapped; explicit, undoable Apply",
+    "Walk the boundary call by call with ⌘] and ⌘[",
+    "Verdict blocked when a course is unread or a second tract is found"
+  ],
+  "privacy": {
+    "processing": "Parsing, plotting and closure calculations run on this Mac. Imported files are only read.",
+    "network": "None. The app has no network entitlement and its source contains no network calls.",
+    "account": "No account or sign-in.",
+    "permissions": [
+      "Files and folders you choose in the Open or Save panel (read and write)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English"
+    ]
+  },
+  "limits": [
+    "Curves plot only as chords; a curve without a chord bearing and distance is reported and blocks the verdict",
+    "Azimuth-only calls and \"northeasterly\"-style courses are reported, not plotted",
+    "One tract per document; no PLSS/aliquot descriptions, OCR of scans, georeferencing, DXF or KML",
+    "Checks the arithmetic of the calls as written, not monuments, the ground, adjoiners or record title; it is not a survey and makes no claim of legal sufficiency"
+  ],
+  "alternatives": [
+    {
+      "name": "Net Deed Plotter",
+      "what": "Deed plotting software with a perpetual licence",
+      "gap": "Windows only",
+      "source": "docs/research/daily-ideas/2026-12-10-traverse.md",
+      "checked": "2026-12-10"
+    },
+    {
+      "name": "DeedMapper",
+      "what": "Deed mapping software",
+      "gap": "Written for PCs; Mac users need Boot Camp, Parallels or CrossOver, without vendor support",
+      "source": "docs/research/daily-ideas/2026-12-10-traverse.md",
+      "checked": "2026-12-10"
+    },
+    {
+      "name": "Deed Reader Pro",
+      "what": "Deed plotting tool sold by monthly subscription",
+      "gap": "Windows only",
+      "source": "docs/research/daily-ideas/2026-12-10-traverse.md",
+      "checked": "2026-12-10"
+    },
+    {
+      "name": "Sandy Knoll Metes and Bounds",
+      "what": "Cross-platform deed plotter (Windows, macOS, iOS)",
+      "gap": "Closure analysis only in the Pro edition",
+      "source": "docs/research/daily-ideas/2026-12-10-traverse.md",
+      "checked": "2026-12-10"
+    },
+    {
+      "name": "Free cloud plotters",
+      "what": "Web-based plotting tools",
+      "gap": "Require uploading the description",
+      "source": "Apps/Traverse/PRODUCT.md",
+      "checked": null
+    }
+  ],
+  "difference": "It is a native Mac app that keeps the description text and the plat in step, checks closure locally and points to the single call most likely to be a typo.",
+  "faqs": [
+    {
+      "q": "How do I check if a deed description closes on a Mac?",
+      "a": "Paste or import the description into Traverse. It plots the calls, reports the closure error and precision ratio, and says whether it closes within the threshold you choose."
+    },
+    {
+      "q": "Can Traverse find a typo in a legal description?",
+      "a": "When a description does not close, it tries common single-call typos (north/south or east/west swapped, transposed digits, minutes and seconds swapped) and shows each change that would close it. Nothing changes until you choose Apply, and Undo reverts it."
+    },
+    {
+      "q": "Does it handle curves?",
+      "a": "Only as chords. A curve is plotted using its chord bearing and distance and flagged; a curve without a chord is reported and blocks the verdict."
+    },
+    {
+      "q": "Can it read a scanned deed?",
+      "a": "No. It imports PDFs with a text layer, Word, RTF and text files; scanned PDFs without a text layer cannot be read."
+    },
+    {
+      "q": "Is the description uploaded anywhere?",
+      "a": "No. Everything runs on your Mac with no account and no network access."
+    },
+    {
+      "q": "Is Traverse a survey?",
+      "a": "No. It checks the arithmetic of the calls as written, not monuments, the ground or record title, and gives no legal or surveying advice."
+    }
+  ],
+  "sources": [
+    "Apps/Traverse/PRODUCT.md",
+    "Apps/Traverse/DESIGN.md",
+    "Apps/Traverse/APP-STORE-SUBMISSION.md",
+    "Apps/Traverse/App.entitlements",
+    "Apps/Traverse/project.yml",
+    "docs/research/daily-ideas/2026-12-10-traverse.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

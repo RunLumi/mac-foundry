@@ -1,0 +1,126 @@
+{
+  "slug": "cutfast",
+  "name": "CutFast",
+  "storeName": "CutFast",
+  "subtitle": "Trim supported MOV clips",
+  "track": "parked-lifetime",
+  "primaryQuery": "trim video without reencoding mac",
+  "tagline": "Cut one section out of a video without re-encoding it",
+  "job": "Open a video, set a start and end point, and export that interval to a new MOV or MP4 file using passthrough (no re-encoding).",
+  "summary": "CutFast exports a single time range from a compatible video into a new file using AVFoundation passthrough, so the video and audio are copied rather than re-encoded. You set the range with brackets, timecode fields or keyboard shortcuts, preview it, and CutFast compares the exported length with what you asked for. The original file is not overwritten.",
+  "audience": [
+    "Intended for Mac users who need to keep one part of a video quickly without a full editor or a re-encode"
+  ],
+  "inputs": [
+    "A video file that macOS can read (up to 2 GiB and 4 hours), chosen with File > Open Video (⌘O) or dropped onto the window"
+  ],
+  "outputs": [
+    "A new MOV or MP4 file containing the chosen interval, named after the source and the range",
+    "A read-back line comparing the exported length with the requested length"
+  ],
+  "steps": [
+    "Open a video (⌘O) or drop one video file onto the window",
+    "Mark the start and end at the playhead (⌘[ and ⌘]) or type timecode or seconds",
+    "Play the range (⌘↩) to check the cut",
+    "Choose MOV or MP4 and export (⌘E); the Save panel proposes a name such as 'clip (0m04s–0m12s).mov'",
+    "Read the result line, which compares the exported length with your request"
+  ],
+  "features": [
+    "Passthrough export with no re-encoding; incompatible files are refused rather than re-encoded",
+    "Range track with start and end brackets and timecode labels; start and end fields accept timecode or seconds",
+    "Trim menu: mark start/end at playhead (⌘[ / ⌘]), go to start/end (⇧⌘[ / ⇧⌘]), reset range (⌘R), export (⌘E)",
+    "Play Range (⌘↩) plays from the start bracket and pauses at the end bracket",
+    "Nudge brackets by 1 second (⌥⌘← / ⌥⌘→ for start, ⌥⇧⌘← / ⌥⇧⌘→ for end) or by 0.1 second from the Trim menu",
+    "Free-space check before export, with a refusal that states how much space is needed and available",
+    "Read-back that compares the exported length with the requested length (within 0.1 s, or states the difference)",
+    "Temporary export files are kept in a private app folder and removed after a normal finish or failure"
+  ],
+  "privacy": {
+    "processing": "Video is read and exported on your Mac using Apple's AVFoundation.",
+    "network": "No network access: the app's sandbox does not include the outgoing-network entitlement and the source contains no network calls. No telemetry or analytics.",
+    "account": "No account needed.",
+    "permissions": [
+      "App Sandbox",
+      "Files and folders you choose (read/write)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Simplified Chinese",
+      "Traditional Chinese",
+      "Dutch",
+      "Polish",
+      "Turkish",
+      "Swedish",
+      "Indonesian",
+      "Vietnamese"
+    ]
+  },
+  "limits": [
+    "Not frame-accurate: cut points follow codec and keyframe boundaries, so the output may start or end away from the exact frame chosen",
+    "One interval per export: no multiple cuts, joining or editing",
+    "No re-encoding fallback: videos that cannot be exported with passthrough in the chosen container are refused",
+    "Source files are limited to 2 GiB and 4 hours",
+    "If the app quits abruptly, a temporary clip can remain until a later launch removes it; cleanup is not secure deletion",
+    "Interface strings for 15 languages besides English are machine-drafted and not native-reviewed. Play Range, nudges, the free-space check and six of the languages were added in source on 2026-12-17, after the 0.1.0 build was submitted"
+  ],
+  "alternatives": [
+    {
+      "name": "LosslessCut",
+      "what": "Lossless video editor named in the project's research for the lossless video trimming category",
+      "gap": null,
+      "source": "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+      "checked": "2026-12-06"
+    }
+  ],
+  "difference": "CutFast does one job: export a single interval by passthrough, then tell you how close the exported length is to what you asked for.",
+  "faqs": [
+    {
+      "q": "Can I trim a video on a Mac without re-encoding?",
+      "a": "Yes, for compatible files. CutFast exports the chosen interval with AVFoundation passthrough and refuses files that would need re-encoding."
+    },
+    {
+      "q": "Is the cut frame-accurate?",
+      "a": "No. Because passthrough follows codec and keyframe boundaries, the result may start or end away from the exact frame you chose. CutFast reports the exported length against your request."
+    },
+    {
+      "q": "Does CutFast change my original video?",
+      "a": "No. It writes a new file and does not overwrite the original."
+    },
+    {
+      "q": "Which formats can it export?",
+      "a": "It exports to MOV or MP4 when the source can be passed through into that container; otherwise it refuses."
+    },
+    {
+      "q": "Can I make several cuts or join clips?",
+      "a": "No. CutFast exports one interval at a time and has no joining or editing."
+    },
+    {
+      "q": "Does it upload my video?",
+      "a": "No. CutFast has no network access; everything happens on your Mac."
+    }
+  ],
+  "sources": [
+    "Apps/CutFast/PRODUCT.md",
+    "Apps/CutFast/DESIGN.md",
+    "Apps/CutFast/FEATURE-REVISION.md",
+    "Apps/CutFast/STORE-LISTING.md",
+    "Apps/CutFast/App.entitlements",
+    "Apps/CutFast/project.yml",
+    "Apps/CutFast/Sources/App.swift",
+    "Apps/CutFast/Sources/TrimCommands.swift",
+    "Apps/CutFast/Resources/Localizable.xcstrings",
+    "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

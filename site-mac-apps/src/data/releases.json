@@ -1,0 +1,42 @@
+{
+  "$comment": "Only apps on sale go in releases, copied from https://itunes.apple.com/lookup?id=<id>&country=us on the checked date. Run `npm run check:store` before every deploy. bundleIds lets that check spot an app that went on sale.",
+  "releases": {
+    "redline": {
+      "status": "available",
+      "appStoreId": "6844360424",
+      "appStoreUrl": "https://apps.apple.com/us/app/redline-compare-documents/id6844360424?mt=12",
+      "storeName": "Redline: Compare Documents",
+      "price": "$49.99",
+      "priceValue": "49.99",
+      "priceCurrency": "USD",
+      "version": "1.0.3",
+      "minimumMacOS": "15.0",
+      "firstReleased": "2026-12-10",
+      "checked": "2026-12-19"
+    }
+  },
+  "bundleIds": {
+    "archiveflow": "com.runlumi.archiveflow",
+    "billable": "com.runlumi.billable",
+    "clipflow": "com.runlumi.clipflow",
+    "cutfast": "com.runlumi.cutfast",
+    "draw": "com.runlumi.draw",
+    "formmerge": "com.runlumi.formmerge",
+    "issuesheet": "com.runlumi.issuesheet",
+    "legalbinder": "com.runlumi.legalbinder",
+    "parity": "com.runlumi.parity",
+    "phototidy": "com.runlumi.phototidy",
+    "printpreflight": "com.runlumi.printpreflight",
+    "privatescribe": "com.runlumi.privatescribe",
+    "quietweb": "com.runlumi.quietweb",
+    "reclaim": "com.runlumi.reclaim",
+    "redline": "com.runlumi.redline",
+    "screentext": "com.runlumi.screentext",
+    "shareready": "com.runlumi.shareready",
+    "stagecue": "com.runlumi.stagecue",
+    "traverse": "com.runlumi.traverse",
+    "typecase": "com.runlumi.typecase",
+    "voicelocal": "com.runlumi.voicelocal",
+    "workspaceflow": "com.runlumi.workspaceflow"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "slug": "archiveflow",
+  "name": "ArchiveFlow",
+  "storeName": "ArchiveFlow for Mac",
+  "subtitle": "Create and inspect ZIPs",
+  "track": "parked-lifetime",
+  "primaryQuery": "create zip archive offline mac",
+  "tagline": "Make a ZIP from chosen files, or read a ZIP's file list first",
+  "job": "Choose files and get a new ZIP archive with a per-entry manifest, or open an existing ZIP to see its file list before extracting anything.",
+  "summary": "ArchiveFlow builds ZIP archives from files you choose and shows a manifest with the compression method, saving and sizes for every entry. It can also list the contents of an existing ZIP and extract its flat regular files into a new folder after checking each file's CRC. Everything runs on your Mac; original files are never changed.",
+  "audience": [
+    "Intended for Mac users who occasionally need to send or receive a ZIP and want to see exactly what is inside it"
+  ],
+  "inputs": [
+    "Regular files you choose or drag onto the window (1 to 500 files, up to 64 MiB in total)",
+    "An existing ZIP file to inspect or extract"
+  ],
+  "outputs": [
+    "A new ZIP file (stored or Deflate-compressed per entry)",
+    "A manifest listing each entry's method, saving, size in the archive and original size",
+    "Extracted flat regular files in a new folder"
+  ],
+  "steps": [
+    "Add files with File > Add Files (⌘O) or drag them onto the window",
+    "Review the list: files that cannot go into a ZIP are flagged with the reason, and you can remove them",
+    "Create the ZIP (⌘↩) and review the manifest",
+    "Save the new ZIP (⌘S); ArchiveFlow reads it back from disk and checks every entry's CRC",
+    "Or inspect an existing ZIP (⇧⌘O) and extract its flat files into a new folder (⌥⌘E)"
+  ],
+  "features": [
+    "Each file is compressed with Deflate when that makes it smaller and stored as is when it does not",
+    "Pre-check before Create: unusable names, duplicate names, folders and links are flagged in words, and Create says why it is disabled",
+    "Manifest with method (Stored or Deflated), saving, size in archive and original size for every entry",
+    "Read-back after saving: the written file is compared byte for byte with what was built and every CRC is checked",
+    "CRC-checked extraction of flat regular files into a new folder; path traversal, nested paths, special files, duplicate names and encrypted or unsupported entries are refused",
+    "Drag and drop: dropped files join the list; a single dropped ZIP is inspected instead",
+    "Quick Look (Space or ⌘Y) and Show in Finder (⌥⌘R) on list rows",
+    "Suggested Save name based on your files",
+    "Menu commands for every action, with shortcuts: ⌘O, ⇧⌘O, ⌘↩, ⌥⌘E, ⌘S, ⌘⌫"
+  ],
+  "privacy": {
+    "processing": "Archives are built, inspected and extracted on your Mac. Results stay in memory until you save or extract them.",
+    "network": "No network access: the app's sandbox does not include the outgoing-network entitlement and the source contains no network calls. No telemetry or analytics.",
+    "account": "No account needed.",
+    "permissions": [
+      "App Sandbox",
+      "Files and folders you choose (read/write)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English",
+      "German",
+      "Spanish",
+      "French",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Portuguese (Brazil)",
+      "Simplified Chinese",
+      "Traditional Chinese",
+      "Dutch",
+      "Polish",
+      "Turkish",
+      "Swedish",
+      "Indonesian",
+      "Vietnamese"
+    ]
+  },
+  "limits": [
+    "ZIP only: no RAR, 7z, ZIP64, encrypted archives or folders inside archives",
+    "Creates archives from 1 to 500 regular files totalling at most 64 MiB",
+    "Extraction writes flat regular files only; nested paths and special entries are refused",
+    "The file list is not a complete inspection of every ZIP feature or a guarantee against every malicious archive",
+    "Drag and drop, Quick Look, the pre-check, read-back and the additional languages are in the current source and were not yet in a store build when last documented (2026-12-16)",
+    "Interface strings for 15 languages besides English are machine-drafted and not reviewed by native speakers. Some shared status lines remain in English."
+  ],
+  "alternatives": [
+    {
+      "name": "Keka",
+      "what": "Archive manager listed in the project's paid-chart research for the universal archive manager category",
+      "gap": null,
+      "source": "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+      "checked": "2026-12-06"
+    },
+    {
+      "name": "Finder Compress (built into macOS)",
+      "what": "Built-in macOS command that compresses selected items into a ZIP; ArchiveFlow's suggested Save name follows its naming",
+      "gap": null,
+      "source": "Apps/ArchiveFlow/docs/improvements/ideas-20261216-1638.md",
+      "checked": null
+    }
+  ],
+  "difference": "ArchiveFlow shows a per-entry manifest and the reason any file would be refused before you create the ZIP, then reads the saved archive back and checks every CRC.",
+  "faqs": [
+    {
+      "q": "Can I create a ZIP file offline on a Mac with ArchiveFlow?",
+      "a": "Yes. ArchiveFlow has no network access; archives are built on your Mac from files you choose."
+    },
+    {
+      "q": "Can I see what is inside a ZIP before extracting it?",
+      "a": "Yes. Inspect ZIP (⇧⌘O) lists the archive's entries from its central directory without extracting anything. This list is not a full inspection of every ZIP feature."
+    },
+    {
+      "q": "Does ArchiveFlow open RAR or 7z files?",
+      "a": "No. It supports ZIP only, and not ZIP64, encrypted ZIPs or archives with nested folders."
+    },
+    {
+      "q": "Will it change or overwrite my original files?",
+      "a": "No. Your originals are never changed, and extraction writes into a new folder rather than overwriting."
+    },
+    {
+      "q": "How do I know the saved ZIP is intact?",
+      "a": "After saving, ArchiveFlow reads the file back from disk, compares it with what was built and checks every entry's CRC, then states the result. A failed read-back is reported and the file is left as written."
+    }
+  ],
+  "sources": [
+    "Apps/ArchiveFlow/PRODUCT.md",
+    "Apps/ArchiveFlow/DESIGN.md",
+    "Apps/ArchiveFlow/STORE-LISTING.md",
+    "Apps/ArchiveFlow/App.entitlements",
+    "Apps/ArchiveFlow/project.yml",
+    "Apps/ArchiveFlow/Sources/ArchiveCommands.swift",
+    "Apps/ArchiveFlow/Resources/Localizable.xcstrings",
+    "Sources/FoundryCore/StoredZIP.swift",
+    "Apps/ArchiveFlow/docs/improvements/ideas-20261216-1638.md",
+    "docs/research/LIFETIME-UTILITY-OPPORTUNITIES-2026-12-06.md",
+    "docs/execution/APP-PRIVACY-DRAFT.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}

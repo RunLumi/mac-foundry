@@ -1,0 +1,125 @@
+{
+  "slug": "draw",
+  "name": "Draw",
+  "storeName": "Draw: Pay Applications",
+  "subtitle": "Monthly progress billing",
+  "track": "professional-demo",
+  "primaryQuery": "subcontractor pay application software mac",
+  "tagline": "Build this month's pay application from last month's numbers",
+  "job": "A schedule of values (CSV) and each month's progress go in; a checked continuation sheet and summary PDF, and a CSV, come out, with earlier months carried forward.",
+  "summary": "Draw prepares a subcontractor's monthly pay application on the Mac. It carries every figure forward from earlier applications, applies retainage and change orders, and shows the current payment due on a running tape beside the sheet. Checks stop a line billed past its scheduled value, a change order billed before approval and a schedule that does not add up to the contract before the PDF can be exported.",
+  "audience": [
+    "Intended for small specialty subcontractors and the owner-operator or office manager who bills for them"
+  ],
+  "inputs": [
+    "Schedule of values as CSV (comma, tab or semicolon separated)",
+    "Contract sum, retainage rate and change orders",
+    "Work this period per line, as dollars, percent complete to date or by dragging the line's progress bar"
+  ],
+  "outputs": [
+    "PDF with a continuation sheet and a summary page, verified by read-back before saving",
+    "CSV of the same application",
+    "One .drawjob document per job holding every application"
+  ],
+  "steps": [
+    "Create a job and import the schedule of values (⌘I)",
+    "Enter Job Details (⌘J): contract sum and retainage",
+    "Fill in this period for each line and watch the running tape",
+    "Fix any line marked as a problem (⌘G jumps to the next)",
+    "Export the PDF (⌘E); next month, start a new application (⇧⌘N)"
+  ],
+  "features": [
+    "Carry-forward from earlier applications; earlier applications stay read-only",
+    "Per-line progress bar showing work before this month, this month and stored materials",
+    "Retainage at one job-wide rate, change orders with an approved flag, summary lines 1–9",
+    "Blocking checks: line billed past 100%, change order billed before approval, schedule not adding up to the contract, retainage out of range",
+    "Running tape with the current payment due, updated as you type or drag",
+    "PDF re-read and checked for every key amount before it is offered for saving",
+    "Undo for every edit, including drags",
+    "Sample job to try (Help ▸ Open Sample Job)"
+  ],
+  "privacy": {
+    "processing": "All calculation, checking and export run on this Mac. Job files are JSON saved where you choose.",
+    "network": "None. The app has no network entitlement and its source contains no network calls.",
+    "account": "No account or sign-in.",
+    "permissions": [
+      "Files and folders you choose in the Open or Save panel (read and write)"
+    ],
+    "makesNetworkConnections": false
+  },
+  "requirements": {
+    "macOS": "15.0",
+    "languages": [
+      "English"
+    ]
+  },
+  "limits": [
+    "Prints its own layout; it does not reproduce AIA G702/G703 forms and is not affiliated with the AIA",
+    "Checks arithmetic and internal consistency only; it does not know the contract, lien or prompt-payment law, and a clean result does not mean the application will be paid",
+    "No lien waivers, e-signature, GC portal submission, retainage release or per-application retainage changes",
+    "Amounts are in US dollars only; no tax or other currencies",
+    "No QuickBooks export, sync or multi-user use"
+  ],
+  "alternatives": [
+    {
+      "name": "Excel templates (for example Levelset's free template)",
+      "what": "Spreadsheet pay application templates",
+      "gap": "Rebuilt by hand each month, with no carry-forward checks",
+      "source": "docs/research/daily-ideas/2026-12-14-draw.md",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "PayAppHub",
+      "what": "Web-based pay application service sold by monthly subscription",
+      "gap": "Web-only and subscription-priced",
+      "source": "docs/research/daily-ideas/2026-12-14-draw.md",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "PayAppPro",
+      "what": "Pay application service with monthly plans",
+      "gap": "Subscription-priced; whether it runs natively on a Mac was not stated",
+      "source": "docs/research/daily-ideas/2026-12-14-draw.md",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Free web pay application generator",
+      "what": "Browser-based generator",
+      "gap": "Holds the data in a browser rather than a local job file",
+      "source": "docs/research/daily-ideas/2026-12-14-draw.md",
+      "checked": "2026-12-14"
+    }
+  ],
+  "difference": "It keeps every application for a job in one local document and stops an over-billed line, an unapproved change order or a schedule that does not match the contract before the PDF goes out.",
+  "faqs": [
+    {
+      "q": "Can I make a subcontractor pay application offline on a Mac?",
+      "a": "Yes. Draw runs on your Mac with no account and no network access; each job is a document you save where you choose."
+    },
+    {
+      "q": "Does Draw produce AIA G702 and G703 forms?",
+      "a": "No. Draw prints its own continuation sheet and summary layout and is not an AIA document or affiliated with the AIA."
+    },
+    {
+      "q": "How does Draw carry last month's numbers forward?",
+      "a": "Each job document holds every application. Previous billing, stored materials and retainage carry forward automatically, and earlier applications are read-only."
+    },
+    {
+      "q": "What stops an over-billed line?",
+      "a": "A line billed past its scheduled value, a change order billed before it is approved, or a schedule that does not add up to the contract blocks PDF export until it is fixed."
+    },
+    {
+      "q": "Can I export to a spreadsheet?",
+      "a": "Yes. Each application can be exported as CSV as well as PDF."
+    }
+  ],
+  "sources": [
+    "Apps/Draw/PRODUCT.md",
+    "Apps/Draw/DESIGN.md",
+    "Apps/Draw/APP-STORE-SUBMISSION.md",
+    "Apps/Draw/App.entitlements",
+    "Apps/Draw/project.yml",
+    "docs/research/daily-ideas/2026-12-14-draw.md",
+    "strategy/discovery/portfolio.json"
+  ]
+}
