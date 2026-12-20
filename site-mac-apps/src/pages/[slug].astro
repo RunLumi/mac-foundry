@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import AnalyticsDisclosure from '../components/AnalyticsDisclosure.astro';
 import FactSheet from '../components/FactSheet.astro';
 import FaqList from '../components/FaqList.astro';
 import AppRow from '../components/AppRow.astro';
@@ -187,5 +188,6 @@ const lastChecked = datedAlternatives.map((alt) => alt.checked as string).sort()
         </ul>
       </section>
     )}
+    <AnalyticsDisclosure />
   </main>
 </SiteLayout>
