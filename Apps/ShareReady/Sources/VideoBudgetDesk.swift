@@ -167,7 +167,7 @@ struct VideoBudgetDesk: View {
                         Text(ShareReadyText.videoReadback(duration: result.duration, preset: result.preset))
                         Text(ShareReadyText.videoOriginal(bytes: result.originalBytes))
                         Button("Save new MP4…") {
-                            guard let destination = UtilityPicker.destination("ShareReady.mp4", type: .mpeg4Movie) else { return }
+                            guard let destination = UtilityPicker.destination(ShareReadyNaming.outputName(for: input, ext: "mp4"), type: .mpeg4Movie) else { return }
                             do { try LocalFiles.exportNew(result.data, to: destination); saved = destination }
                             catch { job.error = error.localizedDescription }
                         }.disabled(previewPlayer == nil || previewCleanupBlocked)

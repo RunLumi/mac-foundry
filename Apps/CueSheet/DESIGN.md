@@ -74,4 +74,6 @@ System font; 20 pt semibold production title; 13 pt rows; 11 pt column headings 
 - The window title is the project name ("Untitled Cue Sheet" before the first save) with an "Edited" subtitle while the sheet differs from the last save or open.
 - Open Project (menu, ⇧⌘O, or dropping a `.cuesheet` file) asks "Replace the current cue sheet?" when there are unsaved changes. Save writes atomically to the project's own file; Save As writes only the file chosen in the save panel. Marker files and exports are never overwritten.
 - The type is declared by extension only (no Info.plist type declaration), so Finder does not yet associate the file or show a document icon.
-- Not yet: a warning when quitting with unsaved changes, a confirmation before Import Markers replaces edited cues, Open Recent. Not reviewed on screen (screen locked).
+- Import Markers (toolbar, ⌘O, empty state or a dropped marker file) asks "Replace the edited cues?" when the cues differ from the last save or open; credits and header edits survive an import, so they alone never ask. Destructive button "Import and Replace", Cancel is the default.
+- Quitting with unsaved changes asks "Save changes to “<project>” before quitting?" with Save (Save… for an untitled sheet, which opens the save panel), Don’t Save (⌘D) and Cancel (Esc). Quitting continues only after a successful save; a cancelled panel or a failed write keeps the app open with the sheet intact.
+- Not yet: Open Recent, a Finder document icon. The two prompts have not been reviewed on screen (screen locked).

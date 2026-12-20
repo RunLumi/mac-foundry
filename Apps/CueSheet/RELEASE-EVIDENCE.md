@@ -38,3 +38,11 @@ Entries below record only what was actually run.
 - [Mac Foundry CI run 50547719384](https://github.com/RunLumi/mac-foundry/actions/runs/50547719384) completed successfully on `macos-15` at 2026-12-19 23:35:10 UTC. Its shared package tests, scaffold build, all committed app builds, and all app-specific unit-test targets passed.
 - [Foundry Release QA run 50547719261](https://github.com/RunLumi/mac-foundry/actions/runs/50547719261) and [Strategy ledger run 50547719300](https://github.com/RunLumi/mac-foundry/actions/runs/50547719300) also passed.
 - PR #121's `native-ui` and `maestro-web` checks were skipped. The hosted unit-test/build pass does not establish on-screen interaction quality, signed-build behavior, telemetry configuration, recipient acceptance, or any release gate. The local UI suite and accessibility review remain unverified; G01–G15 remain unknown.
+
+### 2026-12-20, slice 3 data safety (branch `feat/next-mac-app-20261220-1039`, from `origin/main` 381b5b5)
+
+- `xcodegen generate && xcodebuild test … -derivedDataPath /Volumes/SSD/mac-foundry-build/improve/CueSheet/20261220-1039/dd -enableCodeCoverage YES -skip-testing:CueSheetUITests CODE_SIGNING_ALLOWED=NO` with the same 16 fixture-reading tests skipped: **119 tests, 0 failures, TEST SUCCEEDED** (was 101). New: QuitGuardTests 11, SheetStoreProjectTests +7.
+- Coverage (xccov), same skips: CueSheet.app **65.78 %** (1517/2306), level with the last recorded figure. `QuitGuard.swift` 59 %: the remaining lines are the NSAlert and NSSavePanel glue; every quit branch runs through `QuitFlow` with injected answers. `SheetStore+Project.swift` 100 %.
+- `xcodebuild build -configuration Release … CODE_SIGNING_ALLOWED=NO`: BUILD SUCCEEDED, no warnings from CueSheet sources.
+- Root `swift test`: exit 0 (same base, run in the ShareReady worktree this run).
+- **Not run:** the 16 fixture tests (hosted app hangs reading `/Volumes/SSD`; screen locked, `CGSSessionScreenIsLocked = true`); CueSheetUITests and the accessibility audit; the quit alert, save panel and import confirmation on screen; ⌘Q in a signed sandboxed build.

@@ -8,6 +8,10 @@ extension SheetStore {
     /// Save is offered once the sheet has something to save: at least one cue or one credited party.
     var canSave: Bool { !sheet.cues.isEmpty || !sheet.parties.isEmpty }
 
+    /// True when importing markers would discard cues changed since the last save or open.
+    /// Credits and header edits survive an import, so they alone never ask.
+    var importWouldDiscardEdits: Bool { !sheet.cues.isEmpty && sheet.cues != savedSheet.cues }
+
     /// The saved file's name without its extension, or "Untitled Cue Sheet" before the first save or open.
     var documentTitle: String {
         guard let projectURL else { return String(localized: "Untitled Cue Sheet") }
@@ -24,6 +28,21 @@ extension SheetStore {
 
     func reportSaveFailure() {
         errorMessage = String(localized: "CueSheet could not save the project. Choose another location and try again.")
+    }
+
+    /// Writes the sheet to the open project's file without asking. A sheet with no unsaved changes is not written again.
+    /// Returns `.needsLocation` when the sheet has never been saved or opened, so the caller can ask where to save.
+    func saveToExistingProject() -> QuitSaveOutcome {
+        guard hasUnsavedChanges else { return .saved }
+        guard let url = projectURL else { return .needsLocation }
+        do {
+            try SheetProjectWriter.write(try projectData(), to: url)
+            markSaved(to: url)
+            return .saved
+        } catch {
+            reportSaveFailure()
+            return .failed
+        }
     }
 
     // MARK: - Opening

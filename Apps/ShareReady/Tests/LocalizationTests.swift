@@ -3,7 +3,7 @@ import XCTest
 
 /// Checks that the built app ships every language and that every compiled language table is complete.
 final class LocalizationTests: XCTestCase {
-    private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi"]
+    private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans", "vi", "nl", "pl", "sv", "tr"]
     private let sampleKeys = [
         "Make it fit",
         "Fit a PDF to a byte limit",
@@ -11,6 +11,8 @@ final class LocalizationTests: XCTestCase {
         "Save new MP4…",
         "Meets selected %lld byte limit.",
         "Output readback and page review",
+        "Drop to choose this image",
+        "%lld%% smaller",
         "ShareReady could not remove its temporary video preview. The next compression is paused until cleanup succeeds.",
     ]
     private let identicalAllowed: Set<String> = []
@@ -18,7 +20,7 @@ final class LocalizationTests: XCTestCase {
     /// A class from the app module, so this resolves to ShareReady.app even when the tests run hosted.
     private var appBundle: Bundle { Bundle(for: ShareReadyBundleToken.self) }
 
-    func testCatalogCoversAllNineLanguages() {
+    func testCatalogCoversAllLanguages() {
         let shipped = Set(appBundle.localizations.map { $0.lowercased() })
         for language in languages {
             XCTAssertTrue(
@@ -62,7 +64,7 @@ final class LocalizationTests: XCTestCase {
             }
         }
         let union = keySets.values.reduce(into: Set<String>()) { $0.formUnion($1) }
-        // 63 keys in the catalog; the floor leaves room for keys added or moved to a plural form.
+        // 72 keys in the catalog; the floor leaves room for keys added or moved to a plural form.
         XCTAssertGreaterThanOrEqual(union.count, 61, "the catalog lost strings")
         for (language, keys) in keySets {
             XCTAssertEqual(keys, union, "\(language) is missing \(union.subtracting(keys).sorted())")
