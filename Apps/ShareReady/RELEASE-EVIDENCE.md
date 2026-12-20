@@ -268,3 +268,14 @@ Source base: `65a939a` (origin/main) plus the ShareReady improvement edits in th
 ## Telemetry
 
 2026-12-19: TelemetryKit added (on by default, Settings switch, network.client entitlement). The evidence above predates it; the next build must re-run the G10 privacy gate.
+
+## mac-improve 20261220-1039 (branch `feat/mac-improve-ShareReady-20261220-1039`, from `origin/main` 381b5b5)
+
+Mac mini, macOS 27.2, Xcode 27.3. Build output under `/Volumes/SSD/mac-foundry-build/improve/ShareReady/20261220-1039`.
+
+- **Unit tests:** `xcodegen generate && xcodebuild test -project ShareReady.xcodeproj -scheme ShareReady -destination platform=macOS -derivedDataPath …/dd -enableCodeCoverage YES -skip-testing:ShareReadyUITests CODE_SIGNING_ALLOWED=NO` → **60 tests, 0 failures, TEST SUCCEEDED** (main: 27). New: ShareReadyInputTests 19, ImageStationPartsTests 9, ShareReadyPresentationTests +5. LocalizationTests now check 13 languages.
+- **Coverage (xccov, same command on both trees):** ShareReady.app **70.66 %** (1233/1745) vs `origin/main` 381b5b5 **67.64 %** (1024/1514). `ShareReadyInput.swift` and `ImageStationParts.swift` 100 %, `ShareReadyPresentation.swift` 100 %, `App.swift` 73.72 %.
+- **Release build:** `xcodebuild build … -configuration Release CODE_SIGNING_ALLOWED=NO` → BUILD SUCCEEDED, no warnings from ShareReady sources; 13 `.lproj` folders ship.
+- **Root `swift test`:** exit 0 (61 XCTest + 62 Swift Testing in the main bundle, 0 failures).
+- **Catalog:** 72 keys × 13 languages; format specifiers (`%lld`, `%@`, `%%`) match English for every key and language (script check). nl, pl, sv, tr and the 9 new keys are machine-drafted, not native-reviewed.
+- **Not run:** ShareReadyUITests, walkthrough and accessibility audits (`CGSSessionScreenIsLocked = true`); drag and drop, the custom-size field and the keyboard shortcuts on screen; light/dark/Increase Contrast and VoiceOver; minimum-size layouts in the longer languages; a signed sandboxed build. The telemetry/App Privacy gate (G10) is still open for any build from main.

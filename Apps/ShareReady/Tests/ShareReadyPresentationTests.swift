@@ -26,6 +26,37 @@ final class ShareReadyPresentationTests: XCTestCase {
         XCTAssertTrue(ShareReadyText.videoOriginal(bytes: 2_000_000).hasPrefix("Original: "))
     }
 
+    func testSavingsReportsWholePercentRoundedDown() {
+        XCTAssertEqual(ShareReadyText.savings(sourceBytes: 1_000_000, outputBytes: 380_000), "62% smaller")
+        XCTAssertEqual(ShareReadyText.savings(sourceBytes: 1_000_000, outputBytes: 0), "100% smaller")
+        // 1/3 saved is 33.33…%, which must read as 33% rather than rounding up to 34%.
+        XCTAssertEqual(ShareReadyText.savings(sourceBytes: 3_000, outputBytes: 2_000), "33% smaller")
+    }
+
+    func testSavingsBelowOnePercentIsNotReportedAsZero() {
+        XCTAssertEqual(ShareReadyText.savings(sourceBytes: 1000, outputBytes: 999), "Less than 1% smaller")
+    }
+
+    func testSavingsNoSmallerWhenOutputIsEqualOrLarger() {
+        XCTAssertEqual(ShareReadyText.savings(sourceBytes: 1000, outputBytes: 1000), "No smaller than the original")
+        XCTAssertEqual(ShareReadyText.savings(sourceBytes: 1000, outputBytes: 1500), "No smaller than the original")
+    }
+
+    func testSavingsIsNilWithoutAPositiveSource() {
+        XCTAssertNil(ShareReadyText.savings(sourceBytes: 0, outputBytes: 0))
+        XCTAssertNil(ShareReadyText.savings(sourceBytes: 0, outputBytes: 500))
+        XCTAssertNil(ShareReadyText.savings(sourceBytes: 1000, outputBytes: -1))
+    }
+
+    func testSizeChangeReadsAsOneSentenceWithAndWithoutSavings() {
+        XCTAssertEqual(
+            ShareReadyText.sizeChange(source: "1.2 MB", output: "450 KB", savings: "62% smaller"),
+            "From 1.2 MB to 450 KB, 62% smaller")
+        XCTAssertEqual(
+            ShareReadyText.sizeChange(source: "1.2 MB", output: "450 KB", savings: nil),
+            "From 1.2 MB to 450 KB")
+    }
+
     func testRecoveryNoticeKeepsSingularAndPluralWording() {
         XCTAssertNil(ShareReadyRecoveryNotice.message(for: 0))
         XCTAssertEqual(
