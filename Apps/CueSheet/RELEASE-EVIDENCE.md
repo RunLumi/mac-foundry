@@ -46,3 +46,10 @@ Entries below record only what was actually run.
 - `xcodebuild build -configuration Release … CODE_SIGNING_ALLOWED=NO`: BUILD SUCCEEDED, no warnings from CueSheet sources.
 - Root `swift test`: exit 0 (same base, run in the ShareReady worktree this run).
 - **Not run:** the 16 fixture tests (hosted app hangs reading `/Volumes/SSD`; screen locked, `CGSSessionScreenIsLocked = true`); CueSheetUITests and the accessibility audit; the quit alert, save panel and import confirmation on screen; ⌘Q in a signed sandboxed build.
+
+### 2026-12-20, CI after PR #124
+
+- Exact merged main commit: `a6197960149fbc433bec9bbf3fa56c1dc2567529` (PR [#124](https://github.com/RunLumi/mac-foundry/pull/124)).
+- [Mac Foundry CI run 50579348763](https://github.com/RunLumi/mac-foundry/actions/runs/50579348763) completed successfully; its smoke job succeeded. [Strategy ledger run 50579348926](https://github.com/RunLumi/mac-foundry/actions/runs/50579348926) and [Foundry Release QA run 50579348880](https://github.com/RunLumi/mac-foundry/actions/runs/50579348880) completed successfully. The Release QA run's evidence-validator passed; `native-ui` and `maestro-web` were skipped.
+- The delayed PR #124 smoke check also passed: [run 50579233441](https://github.com/RunLumi/mac-foundry/actions/runs/50579233441). PR #124 changed documentation only; no CueSheet app test or build ran for that PR.
+- This hosted CI status does not establish a signed CueSheet candidate or pass any release gate. G01–G15 remain unknown. CueSheet UI tests, accessibility audit, visual review, and signed-build recovery remain unverified.
