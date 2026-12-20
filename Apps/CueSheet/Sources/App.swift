@@ -2,6 +2,7 @@ import SwiftUI
 
 @main struct CueSheetApp: App {
     @State private var store = SheetStore()
+    @NSApplicationDelegateAdaptor(CueSheetAppDelegate.self) private var appDelegate
 
     init() {
         TelemetryRuntime.start()
@@ -10,6 +11,7 @@ import SwiftUI
     var body: some Scene {
         Window("CueSheet", id: "main") {
             ContentView(store: store)
+                .onAppear { appDelegate.store = store }
         }
         .defaultSize(width: 1180, height: 760)
         .commands { CueSheetCommands() }

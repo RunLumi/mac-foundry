@@ -10,11 +10,20 @@ struct ContentView: View {
     /// Set while the replace-changes confirmation is up. Holds the project to open once the user confirms.
     @State private var pendingOpen: PendingOpen?
     @State private var showingReplaceConfirmation = false
+    /// Set while the replace-cues confirmation is up. Holds the markers to import once the user confirms.
+    @State private var pendingImport: PendingImport?
+    @State private var showingImportConfirmation = false
 
     private static let importTypes: [UTType] = [.commaSeparatedText, .tabSeparatedText, .plainText, .text]
 
     /// What to do once unsaved changes are confirmed as replaceable: show the open panel, or open a dropped project.
     private enum PendingOpen {
+        case panel
+        case url(URL)
+    }
+
+    /// What to do once discarding edited cues is confirmed: show the import panel, or import a dropped marker file.
+    private enum PendingImport {
         case panel
         case url(URL)
     }
@@ -66,6 +75,16 @@ struct ContentView: View {
         } message: {
             Text("Your changes since the last save will be lost.")
         }
+        .confirmationDialog(
+            "Replace the edited cues?",
+            isPresented: $showingImportConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Import and Replace", role: .destructive) { confirmPendingImport() }
+            Button("Cancel", role: .cancel) { pendingImport = nil }
+        } message: {
+            Text("Imported markers replace every cue. Titles and usage you changed since the last save will be lost.")
+        }
         .navigationTitle(store.documentTitle)
         .navigationSubtitle(store.hasUnsavedChanges ? String(localized: "Edited") : "")
         .focusedSceneValue(\.cueSheetActions, actions)
@@ -73,7 +92,7 @@ struct ContentView: View {
 
     @ViewBuilder private var content: some View {
         if store.sheet.cues.isEmpty {
-            EmptyState { showingImporter = true }
+            EmptyState { requestImport(.panel) }
         } else {
             LedgerView(store: store)
         }
@@ -81,7 +100,7 @@ struct ContentView: View {
 
     @ToolbarContentBuilder private var toolbarContent: some ToolbarContent {
         ToolbarItemGroup(placement: .primaryAction) {
-            Button { showingImporter = true } label: {
+            Button { requestImport(.panel) } label: {
                 Label("Import Markers", systemImage: "square.and.arrow.down")
             }
             .help("Import a marker file")
@@ -129,7 +148,7 @@ struct ContentView: View {
 
     private var actions: CueSheetActions {
         CueSheetActions(
-            importMarkers: { showingImporter = true },
+            importMarkers: { requestImport(.panel) },
             exportCSV: { beginExport(.csv) },
             exportPDF: { beginExport(.pdf) },
             nextIssue: { store.selectNextIssue() },
@@ -170,6 +189,31 @@ struct ContentView: View {
         }
     }
 
+    /// Shows the import panel, or the replace confirmation first when edited cues would be discarded.
+    private func requestImport(_ action: PendingImport) {
+        guard store.importWouldDiscardEdits else {
+            performImport(action)
+            return
+        }
+        pendingImport = action
+        showingImportConfirmation = true
+    }
+
+    private func confirmPendingImport() {
+        guard let action = pendingImport else { return }
+        pendingImport = nil
+        performImport(action)
+    }
+
+    private func performImport(_ action: PendingImport) {
+        switch action {
+        case .panel:
+            showingImporter = true
+        case .url(let url):
+            Task { await store.importFile(at: url) }
+        }
+    }
+
     private func presentOpenPanel() {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.cueSheetProject]
@@ -185,15 +229,8 @@ struct ContentView: View {
     /// Writes to the file the sheet was last saved to, or asks where to save when it has none yet.
     private func saveProject() {
         guard store.canSave else { return }
-        guard let url = store.projectURL else {
+        if store.saveToExistingProject() == .needsLocation {
             saveProjectAs()
-            return
-        }
-        do {
-            try SheetProjectWriter.write(try store.projectData(), to: url)
-            store.markSaved(to: url)
-        } catch {
-            store.reportSaveFailure()
         }
     }
 
@@ -258,7 +295,7 @@ struct ContentView: View {
         if url.pathExtension.lowercased() == CueSheetProjectCoder.fileExtension {
             requestOpen(.url(url))
         } else {
-            Task { await store.importFile(at: url) }
+            requestImport(.url(url))
         }
         return true
     }
