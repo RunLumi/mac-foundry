@@ -56,6 +56,30 @@
             "state": "translated",
             "value": "ShareReady"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ShareReady"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ShareReady"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ShareReady"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ShareReady"
+          }
         }
       }
     },
@@ -114,6 +138,30 @@
             "state": "translated",
             "value": "图像"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afbeelding"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obraz"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bild"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüntü"
+          }
         }
       }
     },
@@ -168,6 +216,30 @@
           }
         },
         "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "PDF"
@@ -230,6 +302,30 @@
             "state": "translated",
             "value": "视频"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wideo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
         }
       }
     },
@@ -287,6 +383,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "关闭"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sluit"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamknij"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stäng"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
           }
         }
       }
@@ -346,6 +466,30 @@
             "state": "translated",
             "value": "关闭中断预览通知。"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melding over onderbroken voorvertoning sluiten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamknij komunikat o przerwanym podglądzie."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stäng meddelandet om den avbrutna förhandsvisningen."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kesilen önizleme bildirimini kapat."
+          }
         }
       }
     },
@@ -403,6 +547,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "已移除之前会话中的临时视频预览。原始视频未更改；请重新压缩以创建新的预览。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een tijdelijke videovoorvertoning uit een vorige sessie is verwijderd. Je originele video is ongewijzigd; comprimeer opnieuw om een nieuwe voorvertoning te maken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tymczasowy podgląd wideo z poprzedniej sesji został usunięty. Oryginalny film nie został zmieniony; skompresuj go ponownie, aby utworzyć nowy podgląd."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En tillfällig videoförhandsvisning från en tidigare session har tagits bort. Din originalvideo är oförändrad; komprimera igen för att skapa en ny förhandsvisning."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki bir oturumdan kalan geçici video önizlemesi kaldırıldı. Orijinal videonuz değişmedi; yeni bir önizleme oluşturmak için yeniden sıkıştırın."
           }
         }
       }
@@ -462,6 +630,30 @@
             "state": "translated",
             "value": "已移除之前会话中的 %lld 个临时视频预览。原始文件未更改；请重新压缩以创建新的预览。"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tijdelijke videovoorvertoningen uit vorige sessies zijn verwijderd. Je originelen zijn ongewijzigd; comprimeer opnieuw om nieuwe voorvertoningen te maken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usunięto %lld tymczasowych podglądów wideo z poprzednich sesji. Oryginały nie zostały zmienione; skompresuj je ponownie, aby utworzyć nowe podglądy."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tillfälliga videoförhandsvisningar från tidigare sessioner har tagits bort. Originalen är oförändrade; komprimera igen för att skapa nya förhandsvisningar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki oturumlardan kalan %lld geçici video önizlemesi kaldırıldı. Orijinalleriniz değişmedi; yeni önizlemeler oluşturmak için yeniden sıkıştırın."
+          }
         }
       }
     },
@@ -519,6 +711,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "让它放得下"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laat passen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopasuj rozmiar"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anpassa storleken"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sığdır"
           }
         }
       }
@@ -578,6 +794,30 @@
             "state": "translated",
             "value": "将图像压缩到字节上限"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afbeelding naar een bytelimiet"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obraz do limitu bajtów"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bild till en bytegräns"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüntüyü bayt sınırına getir"
+          }
         }
       }
     },
@@ -635,6 +875,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "创建有损 JPEG。透明区域变为白色。原文件不变。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maakt een verliesgevende JPEG. Transparantie wordt wit. Het origineel blijft ongewijzigd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tworzy stratny plik JPEG. Przezroczystość zostaje zamieniona na biel. Oryginał pozostaje bez zmian."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skapar en förlustbehäftad JPEG. Transparens blir vitt. Originalet är oförändrat."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıplı bir JPEG oluşturur. Şeffaflık beyaza dönüşür. Orijinal değişmez."
           }
         }
       }
@@ -694,6 +958,30 @@
             "state": "translated",
             "value": "选择图像"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies afbeelding"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz obraz"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj bild"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüntü seç"
+          }
         }
       }
     },
@@ -751,6 +1039,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "未选择图像"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen afbeelding geselecteerd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie wybrano obrazu"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen bild vald"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüntü seçilmedi"
           }
         }
       }
@@ -810,6 +1122,30 @@
             "state": "translated",
             "value": "最大文件大小"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximale bestandsgrootte"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maksymalny rozmiar pliku"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximal filstorlek"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En büyük dosya boyutu"
+          }
         }
       }
     },
@@ -864,6 +1200,30 @@
           }
         },
         "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 KB"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 KB"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 KB"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 KB"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "500 KB"
@@ -926,6 +1286,30 @@
             "state": "translated",
             "value": "1 MB"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 MB"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 MB"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 MB"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 MB"
+          }
         }
       }
     },
@@ -980,6 +1364,30 @@
           }
         },
         "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 MB"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 MB"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 MB"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 MB"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "2 MB"
@@ -1042,6 +1450,30 @@
             "state": "translated",
             "value": "5 MB"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 MB"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 MB"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 MB"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 MB"
+          }
         }
       }
     },
@@ -1096,6 +1528,30 @@
           }
         },
         "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 MB"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 MB"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 MB"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 MB"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "10 MB"
@@ -1158,6 +1614,30 @@
             "state": "translated",
             "value": "25 MB"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25 MB"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25 MB"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25 MB"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25 MB"
+          }
         }
       }
     },
@@ -1212,6 +1692,30 @@
           }
         },
         "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 MB"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 MB"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 MB"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 MB"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "50 MB"
@@ -1274,6 +1778,30 @@
             "state": "translated",
             "value": "压缩到上限"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas aan aan budget"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopasuj do limitu"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anpassa till gräns"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bütçeye sığdır"
+          }
         }
       }
     },
@@ -1331,6 +1859,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在编码并检查 JPEG…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG wordt gecodeerd en gecontroleerd…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kodowanie i sprawdzanie pliku JPEG…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG kodas och kontrolleras…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG kodlanıyor ve denetleniyor…"
           }
         }
       }
@@ -1390,6 +1942,30 @@
             "state": "translated",
             "value": "压缩图像预览"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorbeeld van gecomprimeerde afbeelding"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podgląd skompresowanego obrazu"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Förhandsvisning av komprimerad bild"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıkıştırılmış görüntü önizlemesi"
+          }
         }
       }
     },
@@ -1447,6 +2023,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld × %lld 像素"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld × %lld pixels"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld × %lld pikseli"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld × %lld pixlar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld × %lld piksel"
           }
         }
       }
@@ -1506,6 +2106,30 @@
             "state": "translated",
             "value": "满足所选 %lld 字节上限。"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voldoet aan de gekozen limiet van %lld bytes."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mieści się w wybranym limicie %lld bajtów."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uppfyller den valda gränsen på %lld byte."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçilen %lld baytlık sınırı karşılar."
+          }
         }
       }
     },
@@ -1563,6 +2187,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "存储新 JPEG…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw JPEG opslaan…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz nowy JPEG…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spara ny JPEG…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni JPEG'i kaydet…"
           }
         }
       }
@@ -1622,6 +2270,30 @@
             "state": "translated",
             "value": "在访达中显示已存图像"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgeslagen afbeelding tonen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż zapisany obraz"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa sparad bild"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilen görüntüyü göster"
+          }
         }
       }
     },
@@ -1679,6 +2351,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "输出预览"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorbeeld van uitvoer"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podgląd wyniku"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Förhandsvisning av utdata"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıktı önizlemesi"
           }
         }
       }
@@ -1738,6 +2434,30 @@
             "state": "translated",
             "value": "选择图像和目标大小。"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies een afbeelding en een doelgrootte."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz obraz i docelowy rozmiar."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj en bild och en målstorlek."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir görüntü ve hedef boyut seçin."
+          }
         }
       }
     },
@@ -1795,6 +2515,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "将 PDF 压缩到字节上限"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas een pdf aan een bytelimiet aan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopasuj PDF do limitu bajtów"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anpassa en PDF till en bytegräns"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir PDF'i bayt sınırına getir"
           }
         }
       }
@@ -1854,6 +2598,30 @@
             "state": "translated",
             "value": "创建有损的纯图像 PDF。不保留文本、链接、表单、签名、批注、元数据和无障碍结构。这不是涂黑遮盖或保真副本。存储前请检查每一页。"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maakt een verliesgevende pdf die alleen uit afbeeldingen bestaat. Tekst, links, formulieren, handtekeningen, aantekeningen, metadata en de structuur voor toegankelijkheid blijven niet behouden. Geen redactie en geen getrouwe kopie. Controleer elke pagina voordat je opslaat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tworzy stratny plik PDF zawierający tylko obrazy. Tekst, linki, formularze, podpisy, adnotacje, metadane i struktura dostępności nie są zachowane. To nie jest redakcja ani wierna kopia. Sprawdź każdą stronę przed zapisaniem."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skapar en förlustbehäftad PDF med enbart bilder. Text, länkar, formulär, signaturer, kommentarer, metadata och tillgänglighetsstruktur bevaras inte. Det är varken en redigering eller en trogen kopia. Granska varje sida innan du sparar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca görüntü içeren kayıplı bir PDF oluşturur. Metin, bağlantılar, formlar, imzalar, açıklamalar, meta veriler ve erişilebilirlik yapısı korunmaz. Bu bir karartma ya da birebir kopya değildir. Kaydetmeden önce her sayfayı inceleyin."
+          }
         }
       }
     },
@@ -1911,6 +2679,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择 PDF"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies pdf"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz PDF"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj PDF"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF seç"
           }
         }
       }
@@ -1970,6 +2762,30 @@
             "state": "translated",
             "value": "未选择 PDF"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen pdf geselecteerd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie wybrano pliku PDF"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen PDF vald"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF seçilmedi"
+          }
         }
       }
     },
@@ -2027,6 +2843,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "上限"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limiet"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gräns"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınır"
           }
         }
       }
@@ -2086,6 +2926,30 @@
             "state": "translated",
             "value": "我接受仅含图像的结果，并会检查每一页。"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik accepteer een afgeleide versie met alleen afbeeldingen en controleer elke pagina."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akceptuję wersję pochodną zawierającą tylko obrazy i sprawdzę każdą stronę."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jag godkänner en härledd version med enbart bilder och kontrollerar varje sida."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca görüntü içeren türetilmiş bir sürümü kabul ediyorum ve her sayfayı denetleyeceğim."
+          }
         }
       }
     },
@@ -2143,6 +3007,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "压缩 PDF"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprimeer pdf"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kompresuj PDF"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komprimera PDF"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF'i sıkıştır"
           }
         }
       }
@@ -2202,6 +3090,30 @@
             "state": "translated",
             "value": "正在渲染并编码每一页…"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke pagina wordt gerenderd en gecodeerd…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renderowanie i kodowanie każdej strony…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varje sida renderas och kodas…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her sayfa işleniyor ve kodlanıyor…"
+          }
         }
       }
     },
@@ -2259,6 +3171,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "输出回读与页面检查"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controle van uitvoer en paginavoorbeeld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzenie wyniku i przegląd stron"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontroll av utdata och sidgranskning"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıktı doğrulama ve sayfa incelemesi"
           }
         }
       }
@@ -2318,6 +3254,30 @@
             "state": "translated",
             "value": "%lld 页 · 渲染目标 %lld dpi"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pagina's · renderdoel %lld dpi"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld stron · docelowa rozdzielczość %lld dpi"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sidor · renderingmål %lld dpi"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sayfa · işleme hedefi %lld dpi"
+          }
         }
       }
     },
@@ -2375,6 +3335,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "原始文件：%@ · 在所选字节上限内"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Origineel: %@ · binnen de gekozen bytelimiet"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginał: %@ · w ramach wybranego limitu bajtów"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original: %@ · inom vald bytegräns"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orijinal: %@ · seçilen bayt sınırı içinde"
           }
         }
       }
@@ -2434,6 +3418,30 @@
             "state": "translated",
             "value": "我检查了每一页。"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik heb elke pagina gecontroleerd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdziłem każdą stronę."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jag har granskat varje sida."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her sayfayı inceledim."
+          }
         }
       }
     },
@@ -2491,6 +3499,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "存储前请滚动查看完整预览。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scroll door het hele voorbeeld voordat je opslaat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przewiń cały podgląd przed zapisaniem."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bläddra igenom hela förhandsvisningen innan du sparar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydetmeden önce tüm önizlemeyi kaydırarak inceleyin."
           }
         }
       }
@@ -2550,6 +3582,30 @@
             "state": "translated",
             "value": "存储纯图像 PDF…"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pdf met alleen afbeeldingen opslaan…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz PDF tylko z obrazami…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spara PDF med enbart bilder…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca görüntü içeren PDF'i kaydet…"
+          }
         }
       }
     },
@@ -2607,6 +3663,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "在访达中显示已存 PDF"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgeslagen pdf tonen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż zapisany PDF"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa sparad PDF"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilen PDF'i göster"
           }
         }
       }
@@ -2666,6 +3746,30 @@
             "state": "translated",
             "value": "只读页面预览"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen-lezen paginavoorbeeld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podgląd stron tylko do odczytu"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skrivskyddad sidförhandsvisning"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salt okunur sayfa önizlemesi"
+          }
         }
       }
     },
@@ -2723,6 +3827,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "滚动查看所有页面。目视检查不会验证文本、无障碍或原始保真度。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scroll door alle pagina's. Visuele controle bevestigt geen tekst, toegankelijkheid of getrouwheid aan het origineel."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przewiń wszystkie strony. Przegląd wizualny nie sprawdza tekstu, dostępności ani wierności oryginałowi."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bläddra igenom alla sidor. Visuell granskning verifierar inte text, tillgänglighet eller trohet mot originalet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm sayfaları kaydırarak inceleyin. Görsel inceleme metni, erişilebilirliği veya orijinale uygunluğu doğrulamaz."
           }
         }
       }
@@ -2782,6 +3910,30 @@
             "state": "translated",
             "value": "压缩视频附件"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas een videobijlage aan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopasuj załącznik wideo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anpassa en videobilaga"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video eki boyutunu sığdır"
+          }
         }
       }
     },
@@ -2839,6 +3991,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "有损 MP4 导出；最长五分钟，输入上限 512 MiB。尝试支持的预设，并拒绝超出字节预算或时长明显缩短的输出。回读会检查字节上限、时长、视频轨道以及是否保留任何源音频轨道。保存前请使用播放控件检查画面和声音；自动检查不认证保真度。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verliesgevende mp4-export; tot vijf minuten en 512 MiB invoer. Probeert ondersteunde voorinstellingen en weigert uitvoer buiten het bytebudget of met een merkbaar kortere duur. De controle achteraf controleert de bytelimiet, de duur, een videospoor en het behoud van elk bronaudiospoor. Gebruik de afspeelbediening om beeld en geluid te controleren voordat je opslaat; geen automatische controle garandeert de kwaliteit."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stratny eksport MP4; do pięciu minut i 512 MiB danych wejściowych. Próbuje obsługiwanych ustawień wstępnych i odrzuca wyniki spoza budżetu bajtów lub o znacznie krótszym czasie trwania. Weryfikacja po zapisie sprawdza limit bajtów, czas trwania, ścieżkę wideo i zachowanie każdej źródłowej ścieżki audio. Przed zapisaniem sprawdź obraz i dźwięk odtwarzaczem; żadna automatyczna kontrola nie potwierdza jakości."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Förlustbehäftad MP4-export; upp till fem minuter och 512 MiB indata. Försöker stödda förinställningar och avvisar utdata utanför bytebudgeten eller med väsentligt kortare längd. Kontrollen efteråt verifierar bytegränsen, längden, ett videospår och att eventuella källjudspår finns kvar. Granska bild och ljud med uppspelningsreglagen innan du sparar; ingen automatisk kontroll intygar kvaliteten."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıplı MP4 dışa aktarma; beş dakikaya ve 512 MiB girişe kadar. Desteklenen ön ayarları dener; bayt bütçesi dışındaki ya da belirgin şekilde kısa süreli çıktıları reddeder. Sonradan doğrulama bayt sınırını, süreyi, bir video izini ve kaynak ses izinin korunmasını denetler. Kaydetmeden önce görüntü ve sesi oynatma denetimleriyle inceleyin; hiçbir otomatik denetim kaliteyi onaylamaz."
           }
         }
       }
@@ -2898,6 +4074,30 @@
             "state": "translated",
             "value": "选择视频"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies video"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz wideo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj video"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video seç"
+          }
         }
       }
     },
@@ -2955,6 +4155,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "未选择视频"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen video geselecteerd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie wybrano wideo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen video vald"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video seçilmedi"
           }
         }
       }
@@ -3014,6 +4238,30 @@
             "state": "translated",
             "value": "压缩视频"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprimeer video"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kompresuj wideo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komprimera video"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videoyu sıkıştır"
+          }
         }
       }
     },
@@ -3071,6 +4319,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在尝试兼容的导出预设…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compatibele exportvoorinstellingen worden geprobeerd…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próbowanie zgodnych ustawień eksportu…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testar kompatibla exportförinställningar…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyumlu dışa aktarma ön ayarları deneniyor…"
           }
         }
       }
@@ -3130,6 +4402,30 @@
             "state": "translated",
             "value": "检查输出"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitvoer controleren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przegląd wyniku"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Granska utdata"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıktıyı incele"
+          }
         }
       }
     },
@@ -3187,6 +4483,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "压缩视频预览"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorbeeld van gecomprimeerde video"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podgląd skompresowanego wideo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Förhandsvisning av komprimerad video"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıkıştırılmış video önizlemesi"
           }
         }
       }
@@ -3246,6 +4566,30 @@
             "state": "translated",
             "value": "分享前请播放预览以检查画面和声音。"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speel het voorbeeld af om beeld en geluid te controleren voordat je deelt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odtwórz podgląd, aby sprawdzić obraz i dźwięk przed udostępnieniem."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spela upp förhandsvisningen för att kontrollera bild och ljud innan du delar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaşmadan önce görüntü ve sesi kontrol etmek için önizlemeyi oynatın."
+          }
         }
       }
     },
@@ -3303,6 +4647,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "分享前请播放预览以检查画面。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speel het voorbeeld af om het beeld te controleren voordat je deelt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odtwórz podgląd, aby sprawdzić obraz przed udostępnieniem."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spela upp förhandsvisningen för att kontrollera bilden innan du delar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaşmadan önce görüntüyü kontrol etmek için önizlemeyi oynatın."
           }
         }
       }
@@ -3362,6 +4730,30 @@
             "state": "translated",
             "value": "已保留源音频轨道 · 分享前请试听。"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bronaudiospoor behouden · beluister het voor het delen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Źródłowa ścieżka audio zachowana · posłuchaj przed udostępnieniem."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Källans ljudspår bevarat · lyssna innan du delar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynak ses izi korundu · paylaşmadan önce dinleyin."
+          }
         }
       }
     },
@@ -3419,6 +4811,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 秒 · %@ 预设"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ seconden · voorinstelling %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ s · ustawienie %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sekunder · förinställning %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ saniye · %@ ön ayarı"
           }
         }
       }
@@ -3478,6 +4894,30 @@
             "state": "translated",
             "value": "原始文件：%@"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Origineel: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oryginał: %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orijinal: %@"
+          }
         }
       }
     },
@@ -3535,6 +4975,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "存储新 MP4…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe MP4 opslaan…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz nowy MP4…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spara ny MP4…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni MP4'ü kaydet…"
           }
         }
       }
@@ -3594,6 +5058,30 @@
             "state": "translated",
             "value": "在访达中显示已存视频"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgeslagen video tonen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż zapisany film"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa sparad video"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilen videoyu göster"
+          }
         }
       }
     },
@@ -3651,6 +5139,768 @@
           "stringUnit": {
             "state": "translated",
             "value": "ShareReady 无法移除临时视频预览。在清理成功之前，下一次压缩会暂停。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ShareReady kon de tijdelijke videovoorvertoning niet verwijderen. De volgende compressie is gepauzeerd totdat het opruimen lukt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ShareReady nie mógł usunąć tymczasowego podglądu wideo. Kolejna kompresja jest wstrzymana, dopóki czyszczenie się nie powiedzie."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ShareReady kunde inte ta bort sin tillfälliga videoförhandsvisning. Nästa komprimering pausas tills rensningen lyckas."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ShareReady geçici video önizlemesini kaldıramadı. Temizlik başarılı olana kadar bir sonraki sıkıştırma duraklatıldı."
+          }
+        }
+      }
+    },
+    "Custom…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benutzerdefiniert…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personalizado…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personnalisé…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personalizzato…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カスタム…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용자 지정…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personalizado…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tùy chỉnh…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aangepast…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niestandardowy…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anpassad…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özel…"
+          }
+        }
+      }
+    },
+    "Custom size": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigene Größe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño personalizado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taille personnalisée"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimensione personalizzata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カスタムサイズ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용자 지정 크기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamanho personalizado"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kích thước tùy chỉnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义大小"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aangepaste grootte"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niestandardowy rozmiar"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anpassad storlek"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özel boyut"
+          }
+        }
+      }
+    },
+    "Custom size unit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einheit für eigene Größe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unidad del tamaño personalizado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unité de la taille personnalisée"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unità della dimensione personalizzata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カスタムサイズの単位"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용자 지정 크기 단위"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unidade do tamanho personalizado"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đơn vị kích thước tùy chỉnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义大小单位"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eenheid van aangepaste grootte"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jednostka niestandardowego rozmiaru"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enhet för anpassad storlek"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özel boyut birimi"
+          }
+        }
+      }
+    },
+    "Drop to choose this image": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Auswählen dieses Bildes ablegen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suelta para elegir esta imagen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déposez pour choisir cette image"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trascina qui per scegliere questa immagine"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この画像を選ぶにはドロップ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 이미지를 선택하려면 놓으세요"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solte para escolher esta imagem"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thả để chọn ảnh này"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖放此图像以选择"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet neer om deze afbeelding te kiezen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upuść, aby wybrać ten obraz"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Släpp för att välja den här bilden"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu görüntüyü seçmek için bırakın"
+          }
+        }
+      }
+    },
+    "Enter a size from 20 KB to 100 MB.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geben Sie eine Größe von 20 KB bis 100 MB ein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce un tamaño de 20 KB a 100 MB."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez une taille comprise entre 20 Ko et 100 Mo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci una dimensione da 20 KB a 100 MB."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 KB から 100 MB までのサイズを入力してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20KB에서 100MB 사이의 크기를 입력하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insira um tamanho de 20 KB a 100 MB."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập kích thước từ 20 KB đến 100 MB."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入 20 KB 到 100 MB 之间的大小。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voer een grootte in van 20 KB tot 100 MB."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podaj rozmiar od 20 KB do 100 MB."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ange en storlek mellan 20 KB och 100 MB."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 KB ile 100 MB arasında bir boyut girin."
+          }
+        }
+      }
+    },
+    "No smaller than the original": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht kleiner als das Original"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No más pequeño que el original"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas plus petit que l'original"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non più piccolo dell'originale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元のファイルより小さくなりません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원본보다 작지 않음"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não menor que o original"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không nhỏ hơn bản gốc"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不小于原始文件"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet kleiner dan het origineel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie mniejszy niż oryginał"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inte mindre än originalet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orijinalden daha küçük değil"
+          }
+        }
+      }
+    },
+    "Less than 1% smaller": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weniger als 1 % kleiner"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menos de un 1 % más pequeño"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moins de 1 % plus petit"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meno dell'1% più piccolo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1% 未満の削減"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1% 미만 감소"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menos de 1% menor"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhỏ hơn 1%"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缩小不到 1%"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minder dan 1% kleiner"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mniej niż 1% mniejszy"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mindre än 1 % mindre"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüzde 1'den az küçük"
+          }
+        }
+      }
+    },
+    "%lld%% smaller": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %% kleiner"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %% más pequeño"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %% plus petit"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% più piccolo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% 削減"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% 감소"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% menor"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhỏ hơn %lld%%"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缩小 %lld%%"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% kleiner"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% mniejszy"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %% mindre"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%%%lld daha küçük"
+          }
+        }
+      }
+    },
+    "From %@ to %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von %@ auf %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De %@ a %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De %@ à %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da %@ a %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ から %@ へ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@에서 %@(으)로"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De %@ para %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Từ %@ đến %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 %@ 到 %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Van %@ naar %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z %@ do %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Från %@ till %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ boyutundan %@ boyutuna"
           }
         }
       }

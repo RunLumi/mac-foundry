@@ -170,7 +170,7 @@ struct PDFDesk: View {
     }
 
     private func save(_ result: PDFBudgetResult) {
-        guard let destination = UtilityPicker.destination("ShareReady-raster.pdf", type: .pdf) else { return }
+        guard let destination = UtilityPicker.destination(ShareReadyNaming.outputName(for: input, ext: "pdf"), type: .pdf) else { return }
         do { try LocalFiles.exportNew(result.data, to: destination); saved = destination }
         catch { job.error = error.localizedDescription }
     }

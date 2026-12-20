@@ -152,8 +152,12 @@ enum ShareReadyRecoveryNotice {
 struct CompressionDesk: View {
     @State private var job = UtilityJob<CompressedImage>()
     @State private var input: URL?
-    @State private var budget = 500_000
+    @State private var choice = ImageBudgetChoice()
     @State private var output: URL?
+    @State private var dropTargeted = false
+
+    private var effectiveLimit: Int? { choice.effectiveLimit }
+
     var body: some View {
         HSplitView {
             VStack(alignment: .leading, spacing: 16) {
@@ -163,34 +167,51 @@ struct CompressionDesk: View {
                     if let file = UtilityPicker.files([.image]).first { input = file; job.reset(); output = nil }
                 }.keyboardShortcut("o", modifiers: .command).disabled(job.busy)
                 Text(input?.lastPathComponent ?? String(localized: "No image selected")).textSelection(.enabled)
-                Picker("Maximum file size", selection: $budget) {
+                Picker("Maximum file size", selection: sizeSelection) {
                     Text("500 KB").tag(500_000); Text("1 MB").tag(1_000_000)
                     Text("2 MB").tag(2_000_000); Text("10 MB").tag(10_000_000)
-                }.disabled(job.busy).onChange(of: budget) { _, _ in job.reset(); output = nil }
+                    Text(String(localized: "Custom…")).tag(ImageBudgetChoice.customTag)
+                }.disabled(job.busy)
+                if choice.useCustom {
+                    CustomSizeControls(value: $choice.customValue, unit: $choice.customUnit, isValid: effectiveLimit != nil)
+                        .disabled(job.busy)
+                        .onChange(of: choice) { _, _ in job.reset(); output = nil }
+                }
                 Button("Fit to budget") {
-                    guard let input else { return }
-                    let limit = budget; output = nil
+                    guard let input, let limit = effectiveLimit else { return }
+                    output = nil
                     job.run(String(localized: "Encoding and checking JPEG…")) { try ImageBudget.compress(input, limit: limit) }
-                }.buttonStyle(.borderedProminent).disabled(input == nil || job.busy)
+                }
+                .buttonStyle(.borderedProminent)
+                .keyboardShortcut(.return, modifiers: .command)
+                .disabled(input == nil || job.busy || effectiveLimit == nil)
                 Spacer()
                 UtilityJobStatus(job)
-            }.padding(20).frame(minWidth: 260, idealWidth: 300)
+            }
+            .padding(20)
+            .frame(minWidth: 260, idealWidth: 300)
+            .overlay {
+                if dropTargeted && !job.busy { ImageDropHighlight() }
+            }
+            .dropDestination(for: URL.self) { urls, _ in
+                guard !job.busy, let file = ShareReadyInput.droppedImage(from: urls) else { return false }
+                input = file; job.reset(); output = nil
+                return true
+            } isTargeted: { dropTargeted = $0 }
             VStack(alignment: .leading, spacing: 12) {
                 if let result = job.result, let image = NSImage(data: result.data) {
                     Image(nsImage: image).resizable().scaledToFit().accessibilityLabel(String(localized: "Compressed image preview"))
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                     Text(ShareReadyText.imageDimensions(width: result.width, height: result.height)).foregroundStyle(.foundrySecondary)
-                    HStack {
-                        Text(Int64(result.sourceBytes), format: .byteCount(style: .file))
-                        Image(systemName: "arrow.right")
-                        Text(Int64(result.data.count), format: .byteCount(style: .file)).fontWeight(.semibold)
-                    }.font(.title3).monospacedDigit()
+                    ByteChangeRow(sourceBytes: result.sourceBytes, outputBytes: result.data.count)
                     Text(ShareReadyText.meetsLimit(bytes: result.budget))
                     Button("Save new JPEG…") {
-                        guard let url = UtilityPicker.destination("ShareReady.jpg", type: .jpeg) else { return }
+                        guard let url = UtilityPicker.destination(ShareReadyNaming.outputName(for: input, ext: "jpg"), type: .jpeg) else { return }
                         do { try LocalFiles.exportNew(result.data, to: url); output = url }
                         catch { job.error = error.localizedDescription }
-                    }.buttonStyle(.borderedProminent)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .keyboardShortcut("s", modifiers: .command)
                     if let output { Button("Reveal saved image") { UtilityPicker.reveal(output) } }
                 } else {
                     WorkspaceEmptyState(
@@ -200,5 +221,15 @@ struct CompressionDesk: View {
                 }
             }.padding(20).frame(minWidth: 320)
         }.onDisappear { job.cancel() }
+    }
+
+    /// Presets and "Custom…" share one picker; choosing either resets the result, as changing a preset always has.
+    private var sizeSelection: Binding<Int> {
+        Binding(
+            get: { choice.tag },
+            set: { newValue in
+                choice = choice.selecting(newValue)
+                job.reset(); output = nil
+            })
     }
 }
