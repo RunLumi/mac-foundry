@@ -31,3 +31,10 @@ Entries below record only what was actually run.
 
 - Main CI smoke (run 50512207173, commit b9bdca6) failed CueSheet's accessibility audit in all three states with the same 3 issues: the two share meters had no valid role, and the toolbar frame-rate pop-up had no title. Fix: the meters expose a native progress indicator through `accessibilityRepresentation`, keeping their label, value and identifier; the picker gets an explicit accessibility label.
 - Local: 101/101 unit tests (same 16 fixture tests not run, as above), build-for-testing and Release build succeeded. The audit itself was **not run locally** (screen locked); the CI smoke run on the merge commit is the check.
+
+### 2026-12-20, main CI after accessibility fix
+
+- Exact merged commit: `381b5b564fafbc490f95c3912165670062822a34` (PR [#121](https://github.com/RunLumi/mac-foundry/pull/121), merged 2026-12-19 22:26:07 UTC).
+- [Mac Foundry CI run 50547719384](https://github.com/RunLumi/mac-foundry/actions/runs/50547719384) completed successfully on `macos-15` at 2026-12-19 23:35:10 UTC. Its shared package tests, scaffold build, all committed app builds, and all app-specific unit-test targets passed.
+- [Foundry Release QA run 50547719261](https://github.com/RunLumi/mac-foundry/actions/runs/50547719261) and [Strategy ledger run 50547719300](https://github.com/RunLumi/mac-foundry/actions/runs/50547719300) also passed.
+- PR #121's `native-ui` and `maestro-web` checks were skipped. The hosted unit-test/build pass does not establish on-screen interaction quality, signed-build behavior, telemetry configuration, recipient acceptance, or any release gate. The local UI suite and accessibility review remain unverified; G01–G15 remain unknown.
