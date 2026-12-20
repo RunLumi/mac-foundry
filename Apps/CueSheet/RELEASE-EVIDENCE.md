@@ -31,3 +31,11 @@ Entries below record only what was actually run.
 
 - Main CI smoke (run 50512207173, commit b9bdca6) failed CueSheet's accessibility audit in all three states with the same 3 issues: the two share meters had no valid role, and the toolbar frame-rate pop-up had no title. Fix: the meters expose a native progress indicator through `accessibilityRepresentation`, keeping their label, value and identifier; the picker gets an explicit accessibility label.
 - Local: 101/101 unit tests (same 16 fixture tests not run, as above), build-for-testing and Release build succeeded. The audit itself was **not run locally** (screen locked); the CI smoke run on the merge commit is the check.
+
+### 2026-12-20, slice 3 data safety (branch `feat/next-mac-app-20261220-1039`, from `origin/main` 381b5b5)
+
+- `xcodegen generate && xcodebuild test … -derivedDataPath /Volumes/SSD/mac-foundry-build/improve/CueSheet/20261220-1039/dd -enableCodeCoverage YES -skip-testing:CueSheetUITests CODE_SIGNING_ALLOWED=NO` with the same 16 fixture-reading tests skipped: **119 tests, 0 failures, TEST SUCCEEDED** (was 101). New: QuitGuardTests 11, SheetStoreProjectTests +7.
+- Coverage (xccov), same skips: CueSheet.app **65.78 %** (1517/2306), level with the last recorded figure. `QuitGuard.swift` 59 %: the remaining lines are the NSAlert and NSSavePanel glue; every quit branch runs through `QuitFlow` with injected answers. `SheetStore+Project.swift` 100 %.
+- `xcodebuild build -configuration Release … CODE_SIGNING_ALLOWED=NO`: BUILD SUCCEEDED, no warnings from CueSheet sources.
+- Root `swift test`: exit 0 (same base, run in the ShareReady worktree this run).
+- **Not run:** the 16 fixture tests (hosted app hangs reading `/Volumes/SSD`; screen locked, `CGSSessionScreenIsLocked = true`); CueSheetUITests and the accessibility audit; the quit alert, save panel and import confirmation on screen; ⌘Q in a signed sandboxed build.

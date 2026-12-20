@@ -172,4 +172,93 @@ final class SheetStoreProjectTests: XCTestCase {
         XCTAssertNil(store.projectURL)
         XCTAssertEqual(store.errorMessage, "CueSheet could not save the project. Choose another location and try again.")
     }
+
+    // MARK: - Replacing edited cues on import
+
+    func testImportWouldDiscardEditsFollowsUnsavedCues() throws {
+        let store = SheetStore()
+        XCTAssertFalse(store.importWouldDiscardEdits)
+
+        store.importText(markers)
+        XCTAssertTrue(store.importWouldDiscardEdits)
+
+        store.markSaved(to: tempProjectURL())
+        XCTAssertFalse(store.importWouldDiscardEdits)
+
+        let cue = try XCTUnwrap(store.sheet.cues.first)
+        store.setTitle("Opening", for: cue.id)
+        XCTAssertTrue(store.importWouldDiscardEdits)
+    }
+
+    func testCreditsOrHeaderEditsAloneDoNotAskBeforeImport() {
+        let store = storeWithMarkers()
+        store.markSaved(to: tempProjectURL())
+        store.setProduction("Harbor Lights II")
+        store.replaceParties([Party(name: "A. Composer", role: .composer, shareBasisPoints: Party.fullShare)])
+        XCTAssertTrue(store.hasUnsavedChanges)
+        XCTAssertFalse(store.importWouldDiscardEdits)
+    }
+
+    func testImportWouldDiscardEditsIsFalseAfterOpeningProject() async throws {
+        let url = tempProjectURL()
+        defer { try? FileManager.default.removeItem(at: url) }
+        try SheetProjectWriter.write(try storeWithMarkers().projectData(), to: url)
+
+        let store = storeWithMarkers()
+        XCTAssertTrue(store.importWouldDiscardEdits)
+        await store.openProjectFile(at: url)
+        XCTAssertFalse(store.importWouldDiscardEdits)
+    }
+
+    // MARK: - Save before quitting
+
+    func testSaveToExistingProjectWithoutLocationAsksForOne() {
+        let store = storeWithMarkers()
+        XCTAssertEqual(store.saveToExistingProject(), .needsLocation)
+        XCTAssertTrue(store.hasUnsavedChanges)
+        XCTAssertNil(store.projectURL)
+    }
+
+    func testSaveToExistingProjectWritesChangesAndClearsThem() throws {
+        let url = tempProjectURL()
+        defer { try? FileManager.default.removeItem(at: url) }
+        let store = storeWithMarkers()
+        try SheetProjectWriter.write(try store.projectData(), to: url)
+        store.markSaved(to: url)
+
+        let cue = try XCTUnwrap(store.sheet.cues.first)
+        store.setTitle("Opening", for: cue.id)
+        XCTAssertEqual(store.saveToExistingProject(), .saved)
+        XCTAssertFalse(store.hasUnsavedChanges)
+        XCTAssertEqual(store.projectURL, url)
+
+        let project = try CueSheetProjectCoder.decode(Data(contentsOf: url))
+        XCTAssertEqual(project.sheet, store.sheet)
+        XCTAssertEqual(project.sheet.cues.first?.title, "Opening")
+    }
+
+    func testSaveToExistingProjectReportsFailureAndKeepsChanges() throws {
+        let missing = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString)
+            .appendingPathComponent("missing")
+            .appendingPathComponent("x.cuesheet")
+        let store = storeWithMarkers()
+        store.markSaved(to: missing)
+        let cue = try XCTUnwrap(store.sheet.cues.first)
+        store.setTitle("Opening", for: cue.id)
+
+        XCTAssertEqual(store.saveToExistingProject(), .failed)
+        XCTAssertEqual(store.errorMessage, "CueSheet could not save the project. Choose another location and try again.")
+        XCTAssertTrue(store.hasUnsavedChanges)
+    }
+
+    func testSaveToExistingProjectWithoutChangesDoesNotWrite() {
+        let url = tempProjectURL()
+        defer { try? FileManager.default.removeItem(at: url) }
+        let store = storeWithMarkers()
+        store.markSaved(to: url)
+
+        XCTAssertEqual(store.saveToExistingProject(), .saved)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: url.path))
+    }
 }
