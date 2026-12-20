@@ -101,7 +101,6 @@ const isCurrent = (href: string): 'page' | undefined => (current === href ? 'pag
       </nav>
     )}
     <slot />
-    {path === BASE_PATH && !noIndex && <p>This landing page uses Google Analytics to measure visits. Google may use cookies and process device and usage data. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>}
     <footer class="foot">
       <nav class="foot-apps" aria-label="Every app">
         <p class="foot-title">Every app</p>
