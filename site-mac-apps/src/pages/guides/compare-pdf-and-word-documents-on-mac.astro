@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import AnalyticsDisclosure from '../../components/AnalyticsDisclosure.astro';
 import { findApp } from '../../data/catalog';
 import { GUIDES } from '../../data/guides';
 import { BASE_PATH, HOME_URL } from '../../data/site';
@@ -158,5 +159,6 @@ const jsonLd = graph([
         </p>
       </section>
     </article>
+    <AnalyticsDisclosure />
   </main>
 </SiteLayout>
