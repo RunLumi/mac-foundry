@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import AnalyticsDisclosure from '../components/AnalyticsDisclosure.astro';
 import AppRow from '../components/AppRow.astro';
 import FaqList from '../components/FaqList.astro';
 import { AVAILABLE, CATALOG, EVERYDAY, PROFESSIONAL } from '../data/catalog';
@@ -144,6 +145,6 @@ const jsonLd = graph([
     </section>
 
     <FaqList faqs={faqs} />
-    <p class="analytics-disclosure">This landing page uses Google Analytics to measure visits. Google may use cookies and process device and usage data. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>
+    <AnalyticsDisclosure />
   </main>
 </SiteLayout>

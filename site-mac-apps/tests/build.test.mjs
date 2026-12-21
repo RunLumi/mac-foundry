@@ -21,12 +21,24 @@ const htmlFiles = walk(site).filter((file) => file.endsWith('.html'));
 const pages = htmlFiles
   .filter((file) => !file.endsWith('404.html'))
   .map((file) => ({ file: relative(site, file), html: readFileSync(file, 'utf8') }));
+const notFound = readFileSync(join(site, '404.html'), 'utf8');
 
 const all = (html, pattern) => [...html.matchAll(pattern)].map((match) => match[1]);
 const one = (html, pattern) => pattern.exec(html)?.[1];
 const jsonLd = (html) => all(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g).map((text) => JSON.parse(text));
 const nodes = (html) => jsonLd(html).flatMap((doc) => doc['@graph'] ?? [doc]);
 const urlFor = (file) => `${ORIGIN}/mac-apps/${file.replace(/index\.html$/, '')}`;
+
+test('every page loads Google Analytics and shows its disclosure inside main', () => {
+  const analytics = readFileSync(join(site, 'landing-analytics.js'), 'utf8');
+  assert.match(analytics, /G-V8Y0WNBFML/);
+  assert.match(analytics, /location\.pathname/);
+  assert.doesNotMatch(analytics, /location\.search/);
+  for (const { file, html } of [...pages, { file: '404.html', html: notFound }]) {
+    assert.match(html, /<script[^>]+src="\/mac-apps\/landing-analytics\.js"><\/script>/, `${file}: analytics script`);
+    assert.match(html, /<main[\s\S]*class="analytics-disclosure"[\s\S]*<\/main>/, `${file}: disclosure inside main`);
+  }
+});
 
 test('every page has one h1, a unique title and description, and a self canonical', () => {
   const titles = new Set();

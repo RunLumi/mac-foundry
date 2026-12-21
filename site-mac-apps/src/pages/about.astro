@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import AnalyticsDisclosure from '../components/AnalyticsDisclosure.astro';
 import { CATALOG } from '../data/catalog';
 import { BASE_PATH, CONTENT_UPDATED, HOME_URL, PUBLISHER, SITE_ORIGIN } from '../data/site';
 import { isOffline, longDate } from '../lib/format';
@@ -60,7 +61,7 @@ const jsonLd = graph([
         <li><strong>Native code.</strong> Swift and SwiftUI, using AppKit where macOS behaviour needs it. No web views wrapped as apps.</li>
         <li><strong>Sandboxed where macOS allows.</strong> Apps on the Mac App Store run in the App Sandbox and can open only the files you choose. WorkspaceFlow is the exception: arranging other apps' windows needs Accessibility access, which the sandbox does not allow.</li>
         <li><strong>Local processing.</strong> {offlineCount} of {CATALOG.length} apps make no network connections. VoiceLocal connects only if you ask it to download an optional speech model, and never uploads audio.</li>
-        <li><strong>No accounts, ads or tracking.</strong> None of the apps asks you to sign in, shows ads or includes analytics.</li>
+        <li><strong>No accounts, ads or third-party analytics in the apps.</strong> Each app page describes its network activity, including whether that release sends first-party anonymous usage statistics and how to turn them off. No app sends document content.</li>
       </ul>
     </section>
 
@@ -83,5 +84,10 @@ const jsonLd = graph([
         These pages were last checked against the builds on <time datetime={CONTENT_UPDATED}>{longDate(CONTENT_UPDATED)}</time>. To report a mistake, use <a href={PUBLISHER.supportUrl}>Mac app support</a>.
       </p>
     </section>
+    <section aria-labelledby="website-analytics-title">
+      <h2 id="website-analytics-title">This website</h2>
+      <p>Google Analytics runs on every public Mac apps page to count visits. Page URLs sent to Google omit query and fragment values. Google may use cookies and process device and usage data. See the <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>
+    </section>
+    <AnalyticsDisclosure />
   </main>
 </SiteLayout>
