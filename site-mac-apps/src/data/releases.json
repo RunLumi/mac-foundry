@@ -9,10 +9,10 @@
       "price": "$49.99",
       "priceValue": "49.99",
       "priceCurrency": "USD",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "minimumMacOS": "15.0",
       "firstReleased": "2026-12-10",
-      "checked": "2026-12-19"
+      "checked": "2026-12-21"
     }
   },
   "bundleIds": {
