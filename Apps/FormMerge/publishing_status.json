@@ -1,0 +1,24 @@
+{
+  "product": "Form Merge: PDF Mail Merge",
+  "type": "mac-app",
+  "bundle_id": "com.runlumi.formmerge",
+  "version": "1.0",
+  "build": "2",
+  "commit": null,
+  "stage": "live",
+  "demand_validated": false,
+  "updated_at": "2026-12-24T01:50:00+07:00",
+  "stores": {
+    "mac_app_store": {
+      "status": "live",
+      "published": true,
+      "store_id": "6844360696",
+      "reason_code": null,
+      "reason": "On sale: the App Store Connect API shows READY_FOR_SALE and the public App Store lookup returns 1.0 in the US and Vietnam. The source commit of the submitted build is not recorded.",
+      "next_action": "Hold the next version until the owner answers the spam rejection of Billable (see docs/release-queue.md).",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2026-12-24T01:32:48+07:00"
+    }
+  }
+}
