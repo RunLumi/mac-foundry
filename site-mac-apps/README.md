@@ -20,6 +20,7 @@ Each page carries a self canonical, Open Graph and Twitter tags with a PNG share
 - **`src/data/facts/<slug>.json`**: what each app does, drawn from `Apps/<App>/PRODUCT.md`, its entitlements, `project.yml` and shipped localizations. Each file lists its `sources`. Features must be in the build; anything planned goes in `limits` or nowhere.
 - **`src/data/releases.json`**: the only place a price, store link or version may appear. An app without an entry is shown as in development, with no price, offer or store link (the tests enforce this).
 - **`src/data/media.ts`**, **`public/shots/`**, **`public/icons/`**: captures of real builds on synthetic data and icons from each `AppIcon.appiconset`.
+- **`src/data/sections.ts`**: links to the other runlumi.app sections, shown in every footer and in `llms.txt` (a test checks both).
 - **`src/data/site.ts`**: publisher, support links and `CONTENT_UPDATED`. Bump the date when facts change.
 
 Never add ratings, reviews, user counts, compliance claims or features that are not shipped.

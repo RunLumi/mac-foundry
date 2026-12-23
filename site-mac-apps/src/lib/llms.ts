@@ -2,6 +2,7 @@ import { CATALOG } from '../data/catalog';
 import { GUIDES } from '../data/guides';
 import type { CatalogApp } from '../data/types';
 import { CONTENT_UPDATED, HOME_DESCRIPTION, HOME_URL, PUBLISHER, SITE_ORIGIN } from '../data/site';
+import { SECTIONS } from '../data/sections';
 import { statusLabel } from './format';
 
 // Plain-text summaries for language-model crawlers (llms.txt convention). They
@@ -38,6 +39,10 @@ export const llmsSummary = (): string =>
     '',
     `- [How we build and test the apps](${HOME_URL}about/)`,
     `- [Full facts for every app](${HOME_URL}llms-full.txt)`,
+    '',
+    '## Other RunLumi sections',
+    '',
+    ...SECTIONS.map((section) => `- [${section.name}](${section.url})`),
     '',
   ].join('\n');
 

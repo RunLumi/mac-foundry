@@ -208,3 +208,22 @@ test('llms.txt links every app page', () => {
   const llms = readFileSync(join(site, 'llms.txt'), 'utf8');
   for (const slug of factSlugs) assert.ok(llms.includes(urlFor(`${slug}/index.html`)), `llms.txt misses ${slug}`);
 });
+
+test('every page and llms.txt link the other RunLumi sections', () => {
+  const sections = [
+    ['Browser games', 'https://runlumi.app/webgames'],
+    ['Mobile games', 'https://runlumi.app/games/'],
+    ['iPhone and Android apps', 'https://runlumi.app/apps/'],
+    ['Windows apps', 'https://runlumi.app/windows/'],
+    ['Developer tools', 'https://runlumi.app/dev-tools/'],
+    ['Agent skills', 'https://runlumi.app/skills/'],
+  ];
+  for (const { file, html } of [...pages, { file: '404.html', html: notFound }]) {
+    const nav = one(html, /<nav class="foot-sections"[^>]*>([\s\S]*?)<\/nav>/);
+    assert.ok(nav, `${file}: section links missing from the footer`);
+    const links = [...nav.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((match) => [match[2], match[1]]);
+    assert.deepEqual(links, sections, `${file}: section links`);
+  }
+  const llms = readFileSync(join(site, 'llms.txt'), 'utf8');
+  for (const [name, url] of sections) assert.ok(llms.includes(`- [${name}](${url})`), `llms.txt misses ${url}`);
+});
