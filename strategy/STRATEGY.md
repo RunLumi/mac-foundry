@@ -4,7 +4,25 @@
 **Status:** Strategic hypothesis, subject to paid market validation  
 **Horizon:** 2027–2029  
 **First decision gate:** Day 90  
-**Repository path:** `strategy/STRATEGY.md` (imported unchanged from `RunLumi/lumi-hq` `mac_foundry_strategy.md`, commit 5196daf)
+**Repository path:** `strategy/STRATEGY.md`. The original v1.1 came from `RunLumi/lumi-hq` at 5196daf. The operating model below is a local supplement.
+
+## Operating model for the next 250 opportunities
+
+**Study [Rogue Amoeba](https://rogueamoeba.com/company/) first.** The company reports serving millions of Mac users since 2002. Its audio products solve different parts of the same professional routine, including recording, routing, editing and playback. We can learn how to serve adjacent needs without assuming comparable reach, margins or development costs.
+
+Start with the file a professional receives and the deliverable another person accepts. Demonstrate the transformation on a representative local project. Measure corrections and elapsed time against the buyer’s current method. A feature that saves a minute but creates a risk of rejected work loses the comparison.
+
+### Current decision
+
+[CueSheet](validation/next-mac-app/README.md) remains the single next-app experiment. A U.S. composer imports markers from a digital audio workstation, resolves missing credits and prepares a cue sheet. Compare the exported rows with an independently prepared reference. Check revised cuts, repeated cues and timing errors. A revision comparison belongs in CueSheet if it serves the same composer and project.
+
+The strongest objection is that composers may delegate this paperwork or already get it from another tool. [Decision 0004](decisions/0004-build-cuesheet-before-gate.md) permits engineering early. The [ledger](LEDGER.md) still records 47/100 and zero paid commitments. During the next seven days, use existing permissioned material to compare one revised cut with the current alternative and record missing evidence. Preserve the passive research limits. For an authorized buyer test, stop or reframe if fewer than four of ten qualified composers do the work themselves, fewer than three independent buyers pay the proposed $29.99, or an equivalent local workflow costs the same or less.
+
+### Where to invest next
+
+Use the [250-app research queue](../ideas/top-250.md) or [CSV](../ideas/top-250.csv) to find the next comparison. The existing 50-experience allocation concerns maintained products. Preserve the [top-five exception](decisions/0002-build-top-five-before-gate.md) and the normal production criteria in §5. A queue entry changes neither. If CueSheet stalls, revisit LegalBinder first on the strength of the ledger. A separate legal customer base raises distribution and support costs, so do not build both lines in parallel.
+
+For each candidate, test one exact job query and show a before-and-after deliverable using synthetic data. Compare qualified trials, accepted outputs, purchases, refunds and support hours. Price the local core once under §7. Review subscription scope only for recurring service under §9. Measure contribution after platform costs, support and macOS compatibility work before expanding.
 
 > **Professional Mac tools for the one-person economy.**
 >

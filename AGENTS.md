@@ -2,6 +2,8 @@
 
 ## Strategy first
 
+Use the [Rogue Amoeba operating model](strategy/STRATEGY.md#operating-model-for-the-next-250-opportunities) and [250-app research queue](ideas/top-250.md) for portfolio decisions. Keep [CueSheet](strategy/decisions/0004-build-cuesheet-before-gate.md) as the sole next-app validation candidate until a recorded decision changes it. Queue rank confers no approval.
+
 Read [strategy/STRATEGY.md](strategy/STRATEGY.md) and [strategy/README.md](strategy/README.md) before choosing what to build. Where any other document disagrees on product, price, segment or scope, the strategy wins ([decision 0001](strategy/decisions/0001-adopt-strategy-v1-1.md)).
 
 - Demand before invention. Do not scaffold a new app or start new feature scope for an unvalidated product. A niche earns engineering only by passing the production gate in [strategy/LEDGER.md](strategy/LEDGER.md): score ≥ 70 and ≥ 3 independent paid commitments. Demo work for a shortlisted niche is allowed when it is limited to what its [validation brief](strategy/validation/) needs.

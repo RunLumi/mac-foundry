@@ -1,0 +1,101 @@
+rank,reference,candidate,disposition,user,task,query_hypothesis,project_or_comparison
+1,music-cue-sheet,Music cue sheets from DAW markers,Active validation,Independent U.S. film or television composer or music editor on Mac who personally prepares a cue sheet,"Turn DAW markers into a cue sheet with titles, timecodes, durations, usage codes, writers, publishers, and shares.",music cue sheet,Apps/CueSheet
+2,bates-exhibit-binder,Bates numbering and exhibit binders,Review existing,Solo/small-firm lawyers and paralegals,"Turn a folder of exhibits into one Bates-numbered, stamped, bookmarked and indexed PDF binder.",bates numbering software mac,Apps/LegalBinder
+3,document-compare,Contract compare and redline,Review existing,"Lawyers, contract managers, consultants",Compare two versions of a contract (PDF or Word) and produce a clean redline locally.,compare two word documents redline mac,Apps/Redline
+4,font-management,Font management and licence tracking,Review existing,Designers and boutique agencies,Activate the right fonts per project and know which licences cover which client.,font manager mac,Apps/Typecase
+5,pdf-mail-merge,PDF form mail merge,Review existing,"Small businesses, HR, schools, freelancers",Fill a fillable PDF from a spreadsheet: one finished PDF per row.,fill pdf form from csv,Apps/FormMerge
+6,time-to-invoice,Time tracking to invoice,Review existing,"Consultants, freelancers, agency principals",Turn tracked client hours into accurate invoices.,time tracking and invoicing app mac,Apps/Billable
+7,pdf-redaction,Batch true PDF redaction,Ledger research,"Consultants, HR, legal staff and solo professionals","Remove (not cover) names, numbers and patterns across many PDFs and prove nothing recoverable remains.",redact pdf mac,
+8,pdf-metadata-scrub,Hidden-data scrub before sending,Ledger research,"Consultants, lawyers, accountants individually","Strip metadata, comments and hidden content from PDFs and Office files before they go to a client.",remove metadata from pdf mac,
+9,interview-transcription,Interview transcription with speakers,Review existing,"Journalists, researchers, consultants, podcasters",Transcribe interviews and calls locally with speaker labels and timestamps.,transcribe interview mac offline,Apps/PrivateScribe
+10,bank-statement-converter,Bank statement PDF to CSV,Ledger research,"Bookkeepers, small accounting firms, small businesses",Convert bank and card statement PDFs into clean CSV/Excel for bookkeeping.,convert bank statement pdf to csv,
+11,ocr-searchable-pdf,Batch OCR to searchable PDF,Review existing,"Lawyers, accountants, consultants, researchers","Make folders of scanned documents searchable and selectable, locally.",ocr pdf mac batch,Apps/ScreenText
+12,subtitles-srt,Local captions and subtitles,Review existing,"Video creators, small agencies, social managers","Generate, correct and export SRT/VTT captions for client videos without uploading them.",generate srt subtitles mac,Apps/VoiceLocal
+13,deliverable-spec-qa,Deliverable spec QA,Ledger research,"Production managers, freelance designers/photographers, agency producers","Check a folder of deliverables against the client's spec (dimensions, profile, size, naming, duration) before handoff.",check image dimensions folder mac,
+14,batch-image-export,Batch image export presets,Review existing,"Freelance designers/social managers, small agencies","Resize, convert and export image sets to repeatable web/social presets.",batch resize images mac,Apps/ShareReady
+15,print-preflight,Affordable print PDF preflight,Review existing,Small print shop owner or packaging/prepress designer,"Catch fonts, colour space, bleed, resolution and ink problems before a job goes to press.",pdf preflight mac,Apps/PrintPreflight
+16,email-to-pdf-archive,Email to PDF archive,Ledger research,"Solicitors, accountants, consultants, compliance-minded freelancers","Archive email threads with attachments as PDF records for matters, audits and disputes.",save emails as pdf mac in bulk,
+17,deliverable-packaging,Client deliverable packaging,Review existing,Consultants and agencies,"Merge, cover, bookmark, number and compress a deliverable PDF under a portal's upload limit.",merge pdfs with bookmarks mac,Apps/ShareReady
+18,proof-contact-sheet,Proof contact sheets,Ledger research,Wedding/event/portrait photographers,Produce branded contact-sheet PDFs for client photo selection.,contact sheet pdf mac,
+19,website-screenshot-qa,Website screenshot QA,Ledger research,Freelance web designers/developers and boutique agency leads or QA/PMs,Capture full-page screenshots of a site at every breakpoint for QA and client sign-off.,full page screenshot multiple screen sizes mac,
+20,barcode-labels,Barcode and price labels,Ledger research,"Small retailers, makers, warehouses, small-brand owners","Design and print barcode, price and product labels from a product list.",barcode label maker mac,
+21,batch-rename,Rule-based batch rename,Ledger research,"Photographers, video editors, agency producers",Rename deliverables and assets to a naming convention in one reviewed pass.,batch rename files mac,
+22,receipt-invoice-extraction,Receipt and invoice extraction,Ledger research,"Freelancers, small business owners, bookkeepers","Pull vendor, date, amount and tax from receipts and supplier invoices into CSV.",receipt scanner to csv mac,
+23,catalog-csv-mapping,Catalogue CSV mapping,Ledger research,Small merchants and freelance e-commerce VAs/migrators,"Move product catalogues between Shopify, Etsy, WooCommerce and Amazon CSV formats.",convert etsy csv to shopify,
+24,batch-pdf-stamp,Batch PDF stamping and watermarking,Ledger research,"Consultants, agencies, small publishers",Stamp DRAFT/CONFIDENTIAL or per-recipient names on many PDFs at once.,watermark pdf mac batch,
+25,video-transcode-proxy,Batch transcode and proxies,Review existing,"Freelance editors, small post houses",Batch-convert footage to proxy or delivery formats.,batch video converter mac,Apps/CutFast
+26,background-removal-batch,Batch background removal,Ledger research,"E-commerce merchants, product photographers, small agencies",Cut out backgrounds on many product photos locally.,batch remove background mac,
+27,app-store-screenshots,App Store screenshots and metadata,Ledger research,Indie iOS/Mac developers,Produce localized App Store screenshots and metadata for each release.,app store screenshot generator,
+28,freelancer-reconciliation,Freelancer bank reconciliation,Ledger research,"Freelancers, micro-business owners, their bookkeepers",Match bank/card CSV lines to issued invoices without full accounting software.,match bank transactions to invoices csv,
+29,shipping-label-batch,Batch shipping labels,Ledger research,Small Etsy/Shopify/eBay sellers,Print a day's shipping labels to a thermal printer in one batch.,print etsy shipping labels rollo mac,
+30,marketplace-image-prep,Marketplace image preparation,Review existing,"Solo Etsy/Amazon/Shopify sellers, small brands, product photographers","Make product photos meet marketplace size, background and file rules.",resize images for amazon listing batch mac,Apps/ShareReady
+31,MQ-001,Cue revision comparison,Check overlap,Music editors,Match shifted cues between cuts and show missing credits,cue revision comparison mac,Apps/CueSheet
+32,MQ-002,Stem delivery check,Check overlap,Film composers,Find length and naming mismatches before sending stems,stem delivery check mac,Apps/CueSheet
+33,MQ-003,Chapter marker converter,Explore,Podcast editors,Translate editing markers into podcast chapter files,chapter marker converter mac,
+34,MQ-004,Sound library index,Explore,Sound designers,Audition local effects by embedded descriptions,sound library index mac,
+35,MQ-005,Audio take report,Explore,Production mixers,Read scene and take tags into a daily sound report,audio take report mac,
+36,MQ-006,Timecode drift check,Explore,Video editors,Compare two timecode lists and locate the first divergence,timecode drift check mac,
+37,MQ-007,Caption overlap checker,Check overlap,Subtitle editors,Locate reading speed and timing violations by cue,caption overlap checker mac,Apps/VoiceLocal
+38,MQ-008,Music clearance register,Explore,Music supervisors,Link each placed track to its license and renewal terms,music clearance register mac,
+39,MQ-009,Media relink planner,Explore,Video editors,Find candidate source files for missing timeline references,media relink planner mac,
+40,MQ-010,Shot version review,Explore,Colorists,Compare exported stills against approved grades side by side,shot version review mac,
+41,MQ-011,Rehearsal notes tracker,Explore,Stage managers,Connect script changes to affected cues and departments,rehearsal notes tracker mac,
+42,MQ-012,Audio patch sheet,Explore,Live technicians,Reconcile stage inputs against mixer channel lists,audio patch sheet mac,
+43,MQ-013,Audiobook pickup list,Check overlap,Narrators,Turn marked script corrections into recording sessions,audiobook pickup list mac,Apps/VoiceLocal
+44,MQ-014,Session archive check,Explore,Recording studios,Identify missing audio references before retiring a drive,session archive check mac,
+45,MQ-015,Release form matcher,Explore,Video producers,Pair appearance releases with shoot IDs before delivery,release form matcher mac,
+46,MQ-016,Exhibit citation check,Check overlap,Legal assistants,Locate references without matching exhibits in a filing,exhibit citation check mac,Apps/LegalBinder
+47,MQ-017,Deposition excerpt builder,Check overlap,Paralegals,Collect cited page and line ranges into a review packet,deposition excerpt builder mac,Apps/LegalBinder
+48,MQ-018,Privilege log builder,Check overlap,Law firms,Organize manually withheld items into a disclosure table,privilege log builder mac,Apps/LegalBinder
+49,MQ-019,PDF bookmark repair,Check overlap,Editors,Rebuild missing navigation from verified heading pages,pdf bookmark repair mac,Apps/LegalBinder
+50,MQ-020,Page proof comparison,Check overlap,Publishers,Spot reflow and moved illustrations between editions,page proof comparison mac,Apps/Redline
+51,MQ-021,Book spine planner,Explore,Book designers,Compare cover dimensions against printer templates,book spine planner mac,
+52,MQ-022,Bilingual proof viewer,Explore,Translators,Align source and translated paragraphs for omissions,bilingual proof viewer mac,
+53,MQ-023,Submission checklist,Check overlap,Grant writers,Map required attachments to final PDFs and flag missing files,submission checklist mac,Apps/Redline
+54,MQ-024,Citation reconciliation,Explore,Researchers,Find mismatches between citations and bibliography entries,citation reconciliation mac,
+55,MQ-025,Scan sequence check,Explore,Archivists,Detect skipped folio numbers and repeated scans,scan sequence check mac,
+56,MQ-026,Statement balance check,Explore,Accountants,Trace discrepancies to imported transactions by page,statement balance check mac,
+57,MQ-027,Retainer reconciliation,Check overlap,Freelancers,Map time records to prepaid hours and flag overages,retainer reconciliation mac,Apps/Billable
+58,MQ-028,Expense evidence pack,Check overlap,Agencies,Pair client expenses with supporting receipts for approval,expense evidence pack mac,Apps/Billable
+59,MQ-029,Payout reconciliation,Explore,Bookkeepers,Match marketplace settlement rows to deposits and fees,payout reconciliation mac,
+60,MQ-030,Project margin review,Check overlap,Consultants,Compare planned hours with invoiced and actual work,project margin review mac,Apps/Billable
+61,MQ-031,RAW sidecar pairing,Explore,Photo studios,List orphaned edits before moving photo libraries,raw sidecar pairing mac,
+62,MQ-032,Client select recovery,Explore,Photographers,Translate proof numbers into the original RAW selection,client select recovery mac,
+63,MQ-033,Camera clock alignment,Explore,Photo assistants,Preview offset corrections across multiple camera cards,camera clock alignment mac,
+64,MQ-034,Photo license register,Explore,Photographers,Track approved uses and expiration by delivered asset,photo license register mac,
+65,MQ-035,Linked asset collector,Explore,Designers,Collect missing artwork references before handoff,linked asset collector mac,
+66,MQ-036,Color palette audit,Explore,Brand studios,Flag colors outside a client palette in SVG exports,color palette audit mac,
+67,MQ-037,Vector export check,Explore,Illustrators,Find clipped paths and stray artboard content,vector export check mac,
+68,MQ-038,Icon family review,Explore,Designers,Compare optical alignment across sizes in a contact sheet,icon family review mac,
+69,MQ-039,Image resolution check,Check overlap,Layout artists,Identify low effective resolution at final print size,image resolution check mac,Apps/PrintPreflight
+70,MQ-040,Spot ink inventory,Check overlap,Print shops,List separation names and unexpected extra plates,spot ink inventory mac,Apps/PrintPreflight
+71,MQ-041,Imposition preview,Check overlap,Print shops,Verify fold and page order on a booklet mockup,imposition preview mac,Apps/PrintPreflight
+72,MQ-042,Dieline overlay,Check overlap,Packaging designers,Inspect artwork clearance against a supplied cutting outline,dieline overlay mac,Apps/PrintPreflight
+73,MQ-043,Album spread approval,Explore,Event photographers,Record comments and revision state for each spread,album spread approval mac,
+74,MQ-044,Drawing issue index,Explore,Architects,Extract sheet revisions into a transmittal for manual review,drawing issue index mac,
+75,MQ-045,Finish schedule maker,Explore,Interior studios,Combine material choices and supplier references by room,finish schedule maker mac,
+76,MQ-046,Localization image review,Explore,Mac developers,Pair translated screenshots by screen and flag clipping,localization image review mac,
+77,MQ-047,String catalog audit,Explore,Mac developers,Locate missing placeholders and plural forms across locales,string catalog audit mac,
+78,MQ-048,Release archive inspector,Explore,Release engineers,Compare bundle metadata and architectures across releases,release archive inspector mac,
+79,MQ-049,Crash report grouper,Explore,App support teams,Group supplied reports by matching stack frames,crash report grouper mac,
+80,MQ-050,Static link inspector,Explore,Web studios,Trace broken internal references in an exported site,static link inspector mac,
+81,MQ-051,Markdown publishing check,Explore,Technical writers,Preview missing assets and duplicate anchors before export,markdown publishing check mac,
+82,MQ-052,Documentation snippet index,Explore,Developers,Find outdated examples after local API renames,documentation snippet index mac,
+83,MQ-053,Accessibility snapshot diff,Explore,QA engineers,Review changed labels and focus order from saved snapshots,accessibility snapshot diff mac,
+84,MQ-054,CSV dialect inspector,Explore,Data analysts,Preview delimiter and encoding errors before import,csv dialect inspector mac,
+85,MQ-055,Interview codebook,Explore,Researchers,Tag deidentified excerpts and export a traceable quote table,interview codebook mac,
+86,MQ-056,Research attachment finder,Explore,Academics,Identify broken links in exported citation libraries,research attachment finder mac,
+87,MQ-057,Glossary consistency check,Explore,Translators,Flag conflicting terms across translation files,glossary consistency check mac,
+88,MQ-058,Manuscript continuity index,Explore,Writers,Compare character and place spellings across chapters,manuscript continuity index mac,
+89,MQ-059,Reading packet builder,Check overlap,Educators,Assemble licensed excerpts with source pages and navigation,reading packet builder mac,Apps/LegalBinder
+90,MQ-060,Worksheet variant maker,Explore,Tutors,Shuffle supplied exercises and preserve answer keys,worksheet variant maker mac,
+91,MQ-061,SKU collision checker,Explore,Shops,Find variant codes that collapse during spreadsheet import,sku collision checker mac,
+92,MQ-062,Listing image coverage,Explore,Sellers,Match product variants to required image angles,listing image coverage mac,
+93,MQ-063,Price card layout,Explore,Retailers,Generate shelf cards from approved product tables,price card layout mac,
+94,MQ-064,Consignment statement,Explore,Art dealers,Match sold works to artist shares and unsold inventory,consignment statement mac,
+95,MQ-065,Exhibition wall planner,Explore,Galleries,Arrange scaled works against measured gallery walls,exhibition wall planner mac,
+96,MQ-066,Seating conflict checker,Explore,Event planners,Check guest constraints against table assignments,seating conflict checker mac,
+97,MQ-067,Project archive manifest,Check overlap,Freelancers,Record file inventory and compare a restored client folder,project archive manifest mac,Apps/ShareReady
+98,MQ-068,Client folder handover,Check overlap,Consultants,Locate internal drafts before exporting a client copy,client folder handover mac,Apps/ShareReady
+99,MQ-069,Local archive timeline,Explore,Researchers,Order mixed notes and files by verified source dates,local archive timeline mac,
+100,MQ-070,Storage migration review,Explore,Mac support teams,Compare source and destination trees for skipped packages,storage migration review mac,
