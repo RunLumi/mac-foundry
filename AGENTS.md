@@ -1,8 +1,19 @@
 # Mac Foundry agent contract
 
+## First priority: complete the 250-app queue
+
+Founder direction, 2026-12-23: working through the [250-app research queue](ideas/top-250.md) ([CSV](ideas/top-250.csv), [comparison research](ideas/research-250.md)) is the studio's first priority. It takes precedence over other portfolio work, new utility scope and site polish when choosing what to do next.
+
+- **Work in rank order.** Start at the lowest-ranked entry that is not yet resolved. Rank 1 is [CueSheet](strategy/decisions/0004-build-cuesheet-before-gate.md), which stays the active validation candidate until a recorded decision moves it on.
+- **Resolve every entry.** Each of the 250 ends in exactly one recorded disposition: shipped as a standalone app, folded into an existing app or suite as a mode or activity, parked with the reason, or rejected with the evidence. Update `disposition` in `ideas/top-250.csv` and the matching row in `ideas/top-250.md` in the same PR as the work.
+- **Use the existing path for each entry:** overlap check against the [idea registry](ideas/README.md) and `Apps/*/PRODUCT.md`, DISCOVERY.json and validation brief, competitor comparison, then the production gate, then build and release under the gates below.
+- **Batch the research, not the builds.** Agents may run discovery, competitor research and validation briefs for several upcoming entries in parallel so the queue keeps moving while one product is in launch development.
+- **Track progress** at the top of `ideas/top-250.md`: counts per disposition, the current entry and the next three.
+- Queue rank confers no approval and no measured demand. The rules below (production gate, one active launch product, founder-only offers and payments, release gates) still apply to every entry.
+
 ## Strategy first
 
-Use the [Rogue Amoeba operating model](strategy/STRATEGY.md#operating-model-for-the-next-250-opportunities) and [250-app research queue](ideas/top-250.md) for portfolio decisions. Keep [CueSheet](strategy/decisions/0004-build-cuesheet-before-gate.md) as the sole next-app validation candidate until a recorded decision changes it. Queue rank confers no approval.
+Use the [Rogue Amoeba operating model](strategy/STRATEGY.md#operating-model-for-the-next-250-opportunities) and the 250-app queue above for portfolio decisions. Keep [CueSheet](strategy/decisions/0004-build-cuesheet-before-gate.md) as the sole next-app validation candidate until a recorded decision changes it.
 
 Read [strategy/STRATEGY.md](strategy/STRATEGY.md) and [strategy/README.md](strategy/README.md) before choosing what to build. Where any other document disagrees on product, price, segment or scope, the strategy wins ([decision 0001](strategy/decisions/0001-adopt-strategy-v1-1.md)).
 
