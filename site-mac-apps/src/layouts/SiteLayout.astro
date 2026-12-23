@@ -2,6 +2,7 @@
 import '../styles/mac-apps.css';
 import { CATALOG } from '../data/catalog';
 import { BASE_PATH, BRAND, CONTENT_UPDATED, HOME_DESCRIPTION, HOME_TITLE, PUBLISHER, SITE_NAME, SITE_ORIGIN } from '../data/site';
+import { SECTIONS } from '../data/sections';
 import type { Crumb } from '../lib/schema';
 import { longDate } from '../lib/format';
 
@@ -108,13 +109,21 @@ const isCurrent = (href: string): 'page' | undefined => (current === href ? 'pag
           ))}
         </ul>
       </nav>
+      <nav class="foot-sections" aria-label="More from RunLumi">
+        <p class="foot-title">More from {BRAND}</p>
+        <ul>
+          {SECTIONS.map((section) => (
+            <li><a href={section.url}>{section.name}</a></li>
+          ))}
+        </ul>
+      </nav>
       <div class="foot-meta">
         <p>
-          Made by {BRAND}. Published on the Mac App Store by {PUBLISHER.name}.
+          Made by {BRAND}. Published on the Mac App Store by {PUBLISHER.name}
         </p>
         <p>
           <a href={PUBLISHER.supportUrl}>Support</a> · <a href={PUBLISHER.privacyUrl}>Privacy policy</a>{' · '}
-          <a href={`${BASE_PATH}about/`}>How we build</a> · <a href="https://runlumi.app/apps/">iPhone apps</a>{' · '}
+          <a href={`${BASE_PATH}about/`}>How we build</a>{' · '}
           <a href="https://runlumi.app/">runlumi.app</a>
         </p>
         <p>Facts on this site were last checked against the builds on <time datetime={CONTENT_UPDATED}>{longDate(CONTENT_UPDATED)}</time>.</p>
