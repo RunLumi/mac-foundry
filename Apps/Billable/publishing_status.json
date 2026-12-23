@@ -1,0 +1,24 @@
+{
+  "product": "Billable: Time to Invoice",
+  "type": "mac-app",
+  "bundle_id": "com.runlumi.billable",
+  "version": "1.0",
+  "build": "2",
+  "commit": null,
+  "stage": "submitted",
+  "demand_validated": false,
+  "updated_at": "2026-12-24T01:50:00+07:00",
+  "stores": {
+    "mac_app_store": {
+      "status": "rejected",
+      "published": false,
+      "store_id": "6844361039",
+      "reason_code": "rejected",
+      "reason": "Apple, message of 2026-12-23 23:03 (+07), guideline 4.3(a) Design - Spam: \"the app shares a similar binary, metadata, and/or concept as apps submitted to the App Store by other developers, with only minor differences.\" The message also warns that accounts that repeatedly submit such apps face removal from the Apple Developer Program. First 4.3 citation for this app; the message of 2026-12-09 only asked for information (2.1). The source commit of the submitted build is not recorded.",
+      "next_action": "Owner decides: appeal or reply to Apple, rework the app so that it is clearly different, or retire it. Do not resubmit or reply before that.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": "2026-12-24T01:32:48+07:00"
+    }
+  }
+}
