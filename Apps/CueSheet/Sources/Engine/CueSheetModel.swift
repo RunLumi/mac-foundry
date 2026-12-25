@@ -93,14 +93,25 @@ struct Cue: Sendable, Hashable, Codable, Identifiable {
     var start: Timecode
     var end: Timecode?
     var usage: UsageCode
+    /// Credits for this cue only. Nil means the cue uses the sheet-level `CueSheet.parties`.
+    var partiesOverride: [Party]?
 
-    init(id: UUID = UUID(), number: String = "", title: String, start: Timecode, end: Timecode? = nil, usage: UsageCode = .bi) {
+    init(
+        id: UUID = UUID(),
+        number: String = "",
+        title: String,
+        start: Timecode,
+        end: Timecode? = nil,
+        usage: UsageCode = .bi,
+        partiesOverride: [Party]? = nil
+    ) {
         self.id = id
         self.number = number
         self.title = title
         self.start = start
         self.end = end
         self.usage = usage
+        self.partiesOverride = partiesOverride
     }
 
     var duration: Timecode? {
@@ -127,6 +138,19 @@ struct CueSheet: Sendable, Equatable, Codable {
     var composers: [Party] { parties.filter { $0.role == .composer } }
 
     var publishers: [Party] { parties.filter { $0.role == .publisher } }
+
+    /// The credits that apply to one cue: its override when it has one, otherwise the sheet-level parties.
+    func effectiveParties(for cue: Cue) -> [Party] {
+        cue.partiesOverride ?? parties
+    }
+
+    func composers(for cue: Cue) -> [Party] {
+        effectiveParties(for: cue).filter { $0.role == .composer }
+    }
+
+    func publishers(for cue: Cue) -> [Party] {
+        effectiveParties(for: cue).filter { $0.role == .publisher }
+    }
 
     /// Sum of each cue's rounded-up duration. Cues without an out point are excluded.
     var totalMusicSeconds: Int {
