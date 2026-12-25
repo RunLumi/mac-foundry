@@ -88,7 +88,8 @@ final class CueSheetProjectTests: XCTestCase {
         }
         """#
         let project = try CueSheetProjectCoder.decode(Data(json.utf8))
-        XCTAssertEqual(project.formatVersion, 1)
+        XCTAssertEqual(project.formatVersion, CueSheetProject.currentVersion, "Decoding upgrades a version 1 file to the current version")
+        XCTAssertNil(project.sheet.cues.first?.partiesOverride, "A version 1 cue has no credit override")
         XCTAssertEqual(project.sheet.production, "Harbor Lights")
         XCTAssertEqual(project.sheet.rate, .fps24)
         XCTAssertEqual(project.sheet.cues.first?.usage, .mt)
@@ -99,11 +100,18 @@ final class CueSheetProjectTests: XCTestCase {
 
     // MARK: - Version and damage
 
-    func testVersionTwoIsReportedAsNewer() throws {
-        let data = try editedJSON { $0["formatVersion"] = 2 }
+    func testVersionThreeIsReportedAsNewer() throws {
+        let data = try editedJSON { $0["formatVersion"] = 3 }
         XCTAssertThrowsError(try CueSheetProjectCoder.decode(data)) { error in
-            XCTAssertEqual(error as? CueSheetProjectError, .newerVersion(2))
+            XCTAssertEqual(error as? CueSheetProjectError, .newerVersion(3))
         }
+    }
+
+    func testVersionTwoWithOverrideDecodes() throws {
+        let data = try editedJSON { $0["formatVersion"] = 2 }
+        let project = try CueSheetProjectCoder.decode(data)
+        XCTAssertEqual(project.formatVersion, 2)
+        XCTAssertEqual(project.sheet.cues.count, 2)
     }
 
     func testVersionZeroIsUnreadable() throws {
@@ -173,8 +181,8 @@ final class CueSheetProjectTests: XCTestCase {
     func testEncodedHeaderCarriesCurrentVersion() throws {
         let data = try CueSheetProjectCoder.encode(sampleProject())
         let object = try XCTUnwrap(try JSONSerialization.jsonObject(with: data) as? [String: Any])
-        XCTAssertEqual(object["formatVersion"] as? Int, 1)
-        XCTAssertEqual(CueSheetProject.currentVersion, 1)
+        XCTAssertEqual(object["formatVersion"] as? Int, 2)
+        XCTAssertEqual(CueSheetProject.currentVersion, 2)
         XCTAssertEqual(CueSheetProjectCoder.fileExtension, "cuesheet")
     }
 }

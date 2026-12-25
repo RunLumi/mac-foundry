@@ -124,7 +124,7 @@ final class SheetStoreProjectTests: XCTestCase {
     func testOpenProjectFileNewerVersionShowsUpdateMessage() async throws {
         let url = tempProjectURL()
         defer { try? FileManager.default.removeItem(at: url) }
-        try writeProject(at: url, formatVersion: 2)
+        try writeProject(at: url, formatVersion: CueSheetProject.currentVersion + 1)
 
         let store = storeWithMarkers()
         let before = store.sheet

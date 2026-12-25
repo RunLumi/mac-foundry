@@ -8,6 +8,10 @@ struct CueIssue: Sendable, Hashable {
         case overlapsNext
         case missingTitle
         case duplicateNumber
+        /// The cue's own credit override has composer shares that do not add up to 100%.
+        case overrideComposerSharesNot100(total: Int)
+        /// The cue's own credit override has publisher shares that do not add up to 100%.
+        case overridePublisherSharesNot100(total: Int)
     }
 
     let cueID: UUID
@@ -75,6 +79,29 @@ enum CueSheetValidator {
         }
         if isDuplicateNumber(cue, earlier: cues[..<index]) {
             issues.append(issue(cue, .duplicateNumber, String(localized: "Cue number \(cue.number.trimmedText) is used more than once.")))
+        }
+        if let override = cue.partiesOverride {
+            issues += overrideShareIssues(cue, label: label, parties: override)
+        }
+        return issues
+    }
+
+    /// Checks a cue's own credits. Only overrides are checked here; sheet-level shares are checked once per sheet.
+    private static func overrideShareIssues(_ cue: Cue, label: String, parties: [Party]) -> [CueIssue] {
+        var issues: [CueIssue] = []
+        let composers = parties.filter { $0.role == .composer }
+        let composerTotal = composers.reduce(0) { $0 + $1.shareBasisPoints }
+        if composerTotal != Party.fullShare {
+            let percent = Party.formatPercent(composerTotal)
+            issues.append(issue(cue, .overrideComposerSharesNot100(total: composerTotal),
+                                String(localized: "\(label) composer shares add up to \(percent)%. They must add up to 100%.")))
+        }
+        let publishers = parties.filter { $0.role == .publisher }
+        let publisherTotal = publishers.reduce(0) { $0 + $1.shareBasisPoints }
+        if !publishers.isEmpty, publisherTotal != Party.fullShare {
+            let percent = Party.formatPercent(publisherTotal)
+            issues.append(issue(cue, .overridePublisherSharesNot100(total: publisherTotal),
+                                String(localized: "\(label) publisher shares add up to \(percent)%. They must add up to 100%.")))
         }
         return issues
     }

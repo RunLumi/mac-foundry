@@ -164,7 +164,7 @@ final class SheetStore {
     static func reconciled(_ fresh: [Cue], previous: [Cue]) -> [Cue] {
         guard fresh.count == previous.count else { return fresh }
         return zip(fresh, previous).map { new, old in
-            Cue(id: old.id, number: old.number, title: old.title, start: new.start, end: new.end, usage: old.usage)
+            Cue(id: old.id, number: old.number, title: old.title, start: new.start, end: new.end, usage: old.usage, partiesOverride: old.partiesOverride)
         }
     }
 
@@ -208,11 +208,21 @@ final class SheetStore {
     }
 
     func setTitle(_ title: String, for id: Cue.ID) {
-        updateCue(id) { $0 = Cue(id: $0.id, number: $0.number, title: title, start: $0.start, end: $0.end, usage: $0.usage) }
+        updateCue(id) { $0.title = title }
     }
 
     func setUsage(_ usage: UsageCode, for id: Cue.ID) {
-        updateCue(id) { $0 = Cue(id: $0.id, number: $0.number, title: $0.title, start: $0.start, end: $0.end, usage: usage) }
+        updateCue(id) { $0.usage = usage }
+    }
+
+    /// Gives one cue its own credits, or returns it to the sheet-level credits when `parties` is nil.
+    func setOverride(_ parties: [Party]?, for cueID: Cue.ID) {
+        updateCue(cueID) { $0.partiesOverride = parties }
+    }
+
+    /// True when the cue has its own credits rather than the sheet-level ones.
+    func hasOverride(_ cueID: Cue.ID) -> Bool {
+        sheet.cues.first { $0.id == cueID }?.partiesOverride != nil
     }
 
     /// Replaces every composer and publisher. The credits editor commits here when the user presses Done.

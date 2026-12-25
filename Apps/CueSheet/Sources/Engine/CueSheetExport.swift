@@ -25,8 +25,8 @@ enum CueSheetCSV {
             cue.end?.formatted() ?? "",
             cue.duration?.mmss ?? "",
             cue.duration.map { String($0.wholeSecondsRoundedUp) } ?? "",
-            credits(sheet.composers),
-            credits(sheet.publishers)
+            credits(sheet.composers(for: cue)),
+            credits(sheet.publishers(for: cue))
         ]
     }
 
