@@ -225,6 +225,23 @@ final class SheetStore {
         sheet.cues.first { $0.id == cueID }?.partiesOverride != nil
     }
 
+    /// The credits a cue's editor starts from: its own override, or the sheet-level credits. Nil when the cue is gone.
+    func effectiveParties(for cueID: Cue.ID) -> [Party]? {
+        sheet.cues.first { $0.id == cueID }.map { sheet.effectiveParties(for: $0) }
+    }
+
+    /// The selected cue, if the selection still points at one.
+    var selectedCue: Cue? {
+        guard let selection else { return nil }
+        return sheet.cues.first { $0.id == selection }
+    }
+
+    /// "Credits for Selected Cue…" is enabled only while a cue is selected.
+    var canEditSelectedCueCredits: Bool { selectedCue != nil }
+
+    /// "Use Sheet Credits for Selected Cue" is enabled only when the selected cue has its own credits.
+    var canClearSelectedCueCredits: Bool { selection.map(hasOverride) ?? false }
+
     /// Replaces every composer and publisher. The credits editor commits here when the user presses Done.
     func replaceParties(_ parties: [Party]) {
         edit { $0.parties = parties }

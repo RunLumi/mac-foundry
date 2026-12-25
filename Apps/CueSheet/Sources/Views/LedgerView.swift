@@ -8,9 +8,10 @@ struct LedgerView: View {
     var body: some View {
         let increased = contrast == .increased
         let issuesByCue = Dictionary(grouping: store.cueIssues, by: \.cueID)
+        let customCueIDs = Set(store.sheet.cues.filter { $0.partiesOverride != nil }.map(\.id))
         Table(store.sheet.cues, selection: selection) {
             TableColumn("Cue") { cue in
-                CueNumberCell(cue: cue, issues: issuesByCue[cue.id] ?? [])
+                CueNumberCell(cue: cue, issues: issuesByCue[cue.id] ?? [], hasCustomCredits: customCueIDs.contains(cue.id))
             }
             .width(min: 64, ideal: 84)
 

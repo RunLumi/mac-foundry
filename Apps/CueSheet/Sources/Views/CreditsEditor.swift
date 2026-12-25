@@ -1,21 +1,36 @@
 import SwiftUI
 
 /// Sheet for composers and publishers. Edits stay local until Done, which commits only when every share parses.
+/// Used for the sheet-level credits and for a single cue's own credits; the caller decides where the result goes.
 struct CreditsEditor: View {
-    let store: SheetStore
+    let title: String
+    let intro: String
+    let onCommit: ([Party]) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var rows: [CreditRow]
 
+    init(title: String, intro: String, initial: [Party], onCommit: @escaping ([Party]) -> Void) {
+        self.title = title
+        self.intro = intro
+        self.onCommit = onCommit
+        _rows = State(initialValue: initial.map { CreditRow(party: $0) })
+    }
+
+    /// The sheet-level editor. Done replaces every composer and publisher in the sheet.
     init(store: SheetStore) {
-        self.store = store
-        _rows = State(initialValue: store.sheet.parties.map { CreditRow(party: $0) })
+        self.init(
+            title: String(localized: "Credits"),
+            intro: String(localized: "Every cue carries these credits. Composer shares and publisher shares must each add up to 100%."),
+            initial: store.sheet.parties,
+            onCommit: { store.replaceParties($0) }
+        )
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Credits")
+            Text(title)
                 .font(.title2.weight(.semibold))
-            Text("Every cue carries these credits. Composer shares and publisher shares must each add up to 100%.")
+            Text(intro)
                 .foregroundStyle(.secondary)
             ScrollView {
                 VStack(spacing: 12) {
@@ -52,7 +67,7 @@ struct CreditsEditor: View {
     }
 
     private func commit() {
-        store.replaceParties(rows.compactMap(\.party))
+        onCommit(rows.compactMap(\.party))
         dismiss()
     }
 }

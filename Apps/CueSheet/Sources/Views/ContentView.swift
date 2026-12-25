@@ -7,6 +7,8 @@ struct ContentView: View {
     let store: SheetStore
     @State private var showingImporter = false
     @State private var showingCredits = false
+    /// Set while the selected cue's own credits editor is up.
+    @State private var cueCredits: CueCreditsTarget?
     /// Set while the replace-changes confirmation is up. Holds the project to open once the user confirms.
     @State private var pendingOpen: PendingOpen?
     @State private var showingReplaceConfirmation = false
@@ -15,6 +17,11 @@ struct ContentView: View {
     @State private var showingImportConfirmation = false
 
     private static let importTypes: [UTType] = [.commaSeparatedText, .tabSeparatedText, .plainText, .text]
+
+    /// Identifies the cue whose own credits are being edited.
+    private struct CueCreditsTarget: Identifiable {
+        let id: Cue.ID
+    }
 
     /// What to do once unsaved changes are confirmed as replaceable: show the open panel, or open a dropped project.
     private enum PendingOpen {
@@ -59,6 +66,14 @@ struct ContentView: View {
         }
         .sheet(isPresented: $showingCredits) {
             CreditsEditor(store: store)
+        }
+        .sheet(item: $cueCredits) { target in
+            CreditsEditor(
+                title: cueCreditsTitle(for: target.id),
+                intro: String(localized: "These credits apply to this cue only. Composer shares and publisher shares must each add up to 100%. Use Sheet Credits for Selected Cue to go back to the sheet credits."),
+                initial: store.effectiveParties(for: target.id) ?? [],
+                onCommit: { store.setOverride($0, for: target.id) }
+            )
         }
         .alert("CueSheet", isPresented: alertPresented) {
             Button("OK", role: .cancel) {}
@@ -153,13 +168,34 @@ struct ContentView: View {
             exportPDF: { beginExport(.pdf) },
             nextIssue: { store.selectNextIssue() },
             editCredits: { showingCredits = true },
+            editSelectedCueCredits: { editSelectedCueCredits() },
+            clearSelectedCueCredits: { clearSelectedCueCredits() },
             openProject: { requestOpen(.panel) },
             saveProject: { saveProject() },
             saveProjectAs: { saveProjectAs() },
             canExport: !store.sheet.cues.isEmpty,
             canSelectIssue: store.canSelectIssue,
-            canSave: store.canSave
+            canSave: store.canSave,
+            canEditSelectedCueCredits: store.canEditSelectedCueCredits,
+            canClearSelectedCueCredits: store.canClearSelectedCueCredits
         )
+    }
+
+    private func editSelectedCueCredits() {
+        guard let id = store.selection, store.canEditSelectedCueCredits else { return }
+        cueCredits = CueCreditsTarget(id: id)
+    }
+
+    private func clearSelectedCueCredits() {
+        guard let id = store.selection, store.canClearSelectedCueCredits else { return }
+        store.setOverride(nil, for: id)
+    }
+
+    private func cueCreditsTitle(for id: Cue.ID) -> String {
+        guard let number = store.sheet.cues.first(where: { $0.id == id })?.number.trimmedText, !number.isEmpty else {
+            return String(localized: "Credits for This Cue")
+        }
+        return String(localized: "Credits for Cue \(number)")
     }
 
     // MARK: - Projects

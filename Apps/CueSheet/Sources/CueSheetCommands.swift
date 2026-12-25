@@ -7,12 +7,16 @@ struct CueSheetActions {
     let exportPDF: () -> Void
     let nextIssue: () -> Void
     let editCredits: () -> Void
+    let editSelectedCueCredits: () -> Void
+    let clearSelectedCueCredits: () -> Void
     let openProject: () -> Void
     let saveProject: () -> Void
     let saveProjectAs: () -> Void
     let canExport: Bool
     let canSelectIssue: Bool
     let canSave: Bool
+    let canEditSelectedCueCredits: Bool
+    let canClearSelectedCueCredits: Bool
 }
 
 private struct CueSheetActionsKey: FocusedValueKey {
@@ -59,6 +63,11 @@ struct CueSheetCommands: Commands {
             Button("Edit Credits…") { actions?.editCredits() }
                 .keyboardShortcut("k", modifiers: .command)
                 .disabled(actions == nil)
+            Button("Credits for Selected Cue…") { actions?.editSelectedCueCredits() }
+                .keyboardShortcut("k", modifiers: [.command, .option])
+                .disabled(actions?.canEditSelectedCueCredits != true)
+            Button("Use Sheet Credits for Selected Cue") { actions?.clearSelectedCueCredits() }
+                .disabled(actions?.canClearSelectedCueCredits != true)
         }
     }
 }

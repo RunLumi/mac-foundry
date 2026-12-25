@@ -20,7 +20,7 @@ Internal project key: CueSheet. The App Store name is not selected.
 - Checks before export: missing or reversed out-times, overlapping cues, missing titles, duplicate numbers, composer and publisher shares that do not add up to 100%.
 - Export CSV and PDF to a new file chosen in the save panel. The marker file is only read.
 
-Saved projects arrived in slice 2 (2026-12-20): `.cuesheet` files that keep the sheet and its marker text, with Open (⇧⌘O), Save (⌘S) and Save As (⇧⌘S). Slice 4 (2026-12-26) added per-cue credit overrides in the engine, validation, CSV and PDF and the project file (format 2); there is no editor for them yet. Not yet built: the per-cue credits editor, source/library music, other DAW formats (Cubase XML, Logic, MIDI), recipient-specific templates. No PRO, ASCAP, BMI, SESAC or production-company acceptance is claimed or tested.
+Saved projects arrived in slice 2 (2026-12-20): `.cuesheet` files that keep the sheet and its marker text, with Open (⇧⌘O), Save (⌘S) and Save As (⇧⌘S). Slice 4 (2026-12-26) added per-cue credit overrides in the engine, validation, CSV and PDF and the project file (format 2); slice 5 (2026-12-26) added the editor (Cue Sheet > Credits for Selected Cue…, ⌥⌘K) and a ledger marker. Not yet built: source/library music, other DAW formats (Cubase XML, Logic, MIDI), recipient-specific templates. No PRO, ASCAP, BMI, SESAC or production-company acceptance is claimed or tested.
 
 ## Privacy
 
