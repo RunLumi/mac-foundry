@@ -244,3 +244,78 @@ final class LibraryModelScanTests: ModelTestCase {
         XCTAssertEqual(model.faces.map(\.familyName), ["Two"])
     }
 }
+
+@MainActor
+final class LibraryModelAddToProjectTests: ModelTestCase {
+    private func seeded() -> (LibraryModel, FontFace, FontFace, FontFace) {
+        let model = makeModel()
+        let a = Fixtures.face("Alpha", path: "/fonts/a.otf")
+        let b = Fixtures.face("Beta", path: "/fonts/b.otf")
+        let c = Fixtures.face("Gamma", path: "/fonts/c.otf")
+        model.library.faces = [a, b, c]
+        return (model, a, b, c)
+    }
+
+    func testSelectedFaceIDsStartsEmpty() {
+        let model = makeModel()
+        XCTAssertTrue(model.selectedFaceIDs.isEmpty)
+    }
+
+    func testAddingNewFontsReportsTheCount() {
+        let (model, a, b, _) = seeded()
+        let project = model.newProject(named: "Northwind")
+        model.add([a.id, b.id], to: project.id)
+        XCTAssertEqual(model.project(project.id)?.faceIDs, [a.id, b.id])
+        XCTAssertEqual(model.status, "2 fonts added to Northwind.")
+    }
+
+    func testSomeAlreadyInProjectIsReportedSeparately() {
+        let (model, a, b, _) = seeded()
+        let project = model.newProject(named: "Northwind")
+        model.add([a.id], to: project.id)
+        model.add([a.id, b.id], to: project.id)
+        XCTAssertEqual(model.project(project.id)?.faceIDs, [a.id, b.id], "no duplicates are stored")
+        XCTAssertEqual(model.status, "1 font added to Northwind, 1 already there.")
+    }
+
+    func testAllAlreadyInProjectSaysSo() {
+        let (model, a, b, c) = seeded()
+        let project = model.newProject(named: "Northwind")
+        model.add([a.id, b.id, c.id], to: project.id)
+        model.add([a.id, b.id, c.id], to: project.id)
+        XCTAssertEqual(model.status, "All 3 fonts were already in Northwind.")
+    }
+
+    func testSingleFontAlreadyInProjectUsesSingularSentence() {
+        let (model, a, _, _) = seeded()
+        let project = model.newProject(named: "Northwind")
+        model.add([a.id], to: project.id)
+        model.add([a.id], to: project.id)
+        XCTAssertEqual(model.status, "The font was already in Northwind.")
+    }
+
+    func testUnknownIDsAreIgnoredAndNotCounted() {
+        let (model, a, _, _) = seeded()
+        let project = model.newProject(named: "Northwind")
+        model.add([a.id, "/nope#0"], to: project.id)
+        XCTAssertEqual(model.project(project.id)?.faceIDs, [a.id])
+        XCTAssertEqual(model.status, "1 font added to Northwind.")
+        model.add(["/nope#0"], to: project.id)
+        XCTAssertEqual(model.status, "0 fonts added to Northwind.")
+    }
+
+    func testDuplicateIDsInOneRequestCountOnce() {
+        let (model, a, _, _) = seeded()
+        let project = model.newProject(named: "Northwind")
+        model.add([a.id, a.id], to: project.id)
+        XCTAssertEqual(model.status, "1 font added to Northwind.")
+        XCTAssertEqual(model.project(project.id)?.faceIDs, [a.id])
+    }
+
+    func testUnknownProjectChangesNothing() {
+        let (model, a, _, _) = seeded()
+        model.status = "before"
+        model.add([a.id], to: UUID())
+        XCTAssertEqual(model.status, "before")
+    }
+}

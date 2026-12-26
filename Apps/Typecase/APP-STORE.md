@@ -45,6 +45,12 @@ Drafted by the mac-improve run 20261216-0200-Typecase. Not pushed to App Store C
 
 Counts: subtitle (limit 30), promotional text (limit 170), keywords (UTF-8 bytes, limit 100), description and What's New (limit 4000).
 
+### What's New (next version)
+
+- Library menu: Add Selection to Project adds the selected fonts to any project from the keyboard.
+- Clearer add messages say how many fonts were new and how many were already in the project.
+- The licence status label is localized for VoiceOver in all nine languages.
+
 ### en-US
 
 - **Subtitle** (30/30): Project fonts, licence records

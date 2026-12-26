@@ -18,9 +18,9 @@ final class LibraryModelProjectTests: ModelTestCase {
         XCTAssertEqual(model.project(project.id)?.faceIDs, [alpha])
         XCTAssertEqual(model.status, "1 font added to Drawer.")
         model.add([alpha], to: project.id)
-        XCTAssertEqual(model.status, "0 fonts added to Drawer.", "re-adding a present face adds nothing")
+        XCTAssertEqual(model.status, "The font was already in Drawer.", "re-adding a present face adds nothing")
         model.add(model.faces.map(\.id), to: project.id)
-        XCTAssertEqual(model.status, "1 font added to Drawer.")
+        XCTAssertEqual(model.status, "1 font added to Drawer, 1 already there.")
         XCTAssertEqual(model.project(project.id)?.faceIDs.count, 2)
     }
 

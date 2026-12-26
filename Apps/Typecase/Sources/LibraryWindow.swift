@@ -57,6 +57,7 @@ struct LibraryWindow: View {
             sidebar = .project(model.newProject().id)
         }
         .onChange(of: sidebar) { selectedFaces = []; selectedLicence = nil }
+        .onChange(of: selectedFaces) { _, faces in model.selectedFaceIDs = faces }
         .alert("Typecase", isPresented: Binding(get: { model.error != nil }, set: { if !$0 { model.error = nil } })) {
             Button("OK") { model.error = nil }
         } message: { Text(model.error ?? "") }

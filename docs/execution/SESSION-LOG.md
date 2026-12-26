@@ -1540,3 +1540,5 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 
 ## 20261226-2239 mac-improve next-mac-app
 CueSheet Open Recent (slice 7). Targeted tests 65 pass, Release build ok; full suite not completed (fixture reads hang in this session). Not validated or submitted.
+## 20261226-2239 mac-improve Typecase
+Add Selection to Project command, accurate add status, localized licence-status label. 75 unit tests pass, Release build ok; UI tests not run (screen locked). No submission (hold per release queue).

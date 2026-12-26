@@ -57,6 +57,16 @@ struct TypecaseCommands: Commands {
             Button("Stop Scan") { model.cancelScan() }
                 .keyboardShortcut(".")
                 .disabled(!model.scanning)
+            Divider()
+            Menu(TypecaseText.addSelectionToProject) {
+                ForEach(model.library.projects) { project in
+                    Button(project.name) { model.add(Array(model.selectedFaceIDs), to: project.id) }
+                }
+                if model.library.projects.isEmpty {
+                    Button(String(localized: "Create a project first")) {}.disabled(true)
+                }
+            }
+            .disabled(model.selectedFaceIDs.isEmpty)
         }
     }
 }
@@ -103,6 +113,6 @@ struct StatusBadge: View {
             .labelStyle(.titleAndIcon)
             .foregroundStyle(status.tint)
             .fontWeight(.medium)
-            .accessibilityLabel("Licence status: \(status.label)")
+            .accessibilityLabel(TypecaseText.licenceStatus(status.label))
     }
 }

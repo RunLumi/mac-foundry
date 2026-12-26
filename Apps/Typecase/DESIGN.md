@@ -37,7 +37,7 @@ Inherits the [Mac Foundry design standard](../../DESIGN.md) and [security contra
 
 ## Commands
 
-New Project (⌘N), Add Fonts or Folders (⌘O), Rescan Library (⌘R), Stop Scan (⌘.), Add to Project (context menu), drag rows onto a drawer, Export PDF / Export CSV in the drawer, New Licence, Edit (double-click a licence).
+New Project (⌘N), Add Fonts or Folders (⌘O), Rescan Library (⌘R), Stop Scan (⌘.), Add to Project (context menu), Library ▸ Add Selection to Project (menu, lists projects, enabled when fonts are selected), drag rows onto a drawer, Export PDF / Export CSV in the drawer, New Licence, Edit (double-click a licence).
 
 ## Notices shown in the app
 
@@ -46,6 +46,6 @@ New Project (⌘N), Add Fonts or Folders (⌘O), Rescan Library (⌘R), Stop Sca
 
 ## Not yet done
 
-App icon, manual VoiceOver/Full Keyboard Access pass, contrast measurement of the accent, dark-mode and small-window screenshots, Reduce Motion/Transparency checks. Moving rows between drawers is drag or context menu; no keyboard shortcut for Add to Project yet.
+App icon, manual VoiceOver/Full Keyboard Access pass, contrast measurement of the accent, dark-mode and small-window screenshots, Reduce Motion/Transparency checks. Moving rows between drawers is drag or context menu; Add to Project has a menu path (Library ▸ Add Selection to Project) but no single-key shortcut.
 
 **Implementation update (mac-improve 20261216-0200):** the type-case shell is localized in de, es, fr, it, ja, ko, pt-BR, vi and zh-Hans (81 keys): window commands, sidebar, status, toolbar, filter/table labels, empty states, project drawer headings, licence ledger headings/notice and inspector basics, plus VoiceOver specimen/remove strings. Engine/store errors, `CoverageStatus`/licence/activation labels, detailed licence editor fields and the long activation notice remain English. AppIcon assets were already present and unchanged. No runtime UI review, accessibility audit or walkthrough ran because the console screen was locked during this run; dark mode, Increase Contrast, VoiceOver, minimum-size localized layouts, hardware activation and legal/domain review remain unverified. No visual or runtime acceptance is claimed.
