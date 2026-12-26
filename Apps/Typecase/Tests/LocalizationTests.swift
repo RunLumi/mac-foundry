@@ -12,6 +12,12 @@ final class LocalizationTests: XCTestCase {
         "Activate %@ for this login session",
         "Check What Apps Get",
         "Licence tracking is record-keeping, not legal advice. Typecase checks your records, not the EULA itself. It stores a link to each licence document, never a copy.",
+        "Licence status: %@",
+        "Add Selection to Project",
+        "%@ added to %@.",
+        "%@ added to %@, %lld already there.",
+        "All %@ were already in %@.",
+        "The font was already in %@.",
     ]
     private let identicalAllowed: Set<String> = ["Typecase"]
 
