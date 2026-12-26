@@ -3495,25 +3495,46 @@
       "existing_assets": [],
       "competitors": [
         {
+          "name": "CueARC",
+          "url": "https://www.rubiconaudioworks.com/products/cuearc",
+          "price": "U.S. checkout showed US$29.99 one time on 2026-12-23; current page still lists $29.99 one time without a currency code",
+          "model": "one-time",
+          "platform": "standalone macOS and Windows; cue-sheet creation and management, scoring-project folders, rosters, schedules, and naming conventions; DAW-marker import not documented"
+        },
+        {
+          "name": "Music Cue Manager",
+          "url": "https://musiccuemanager.com/",
+          "price": "free download and three free credits; New Zealand IAPs are NZD $40 for one, $119.99 for three, and $349.99 for ten; U.S. IAP price unknown",
+          "model": "per-credit",
+          "platform": "native Mac; Pro Tools Session Info, CSV, and FCP7XML imports; production-library matching; ASCAP/BMI and custom Excel templates; project data local, internet required for library lookups"
+        },
+        {
+          "name": "Cue Sheet Services",
+          "url": "https://www.cuesheetservices.com/",
+          "price": "first sheet free per company; from US$40 per sheet, with lower rates for ongoing volume",
+          "model": "service",
+          "platform": "done-for-you recipient-specific cue-sheet preparation from session, cue-list, EDL, CSV, FCP7XML, or finished mix"
+        },
+        {
           "name": "CueDB",
           "url": "https://cuedb.com/pricing",
-          "price": "$17.99 month-to-month or $14.99/month billed yearly ($179.88/year); free tier cannot export cue sheets",
+          "price": "PRO US$17.99/month or US$179.88/year; PRO+ US$29.99/month or US$299.88/year; free plan supports one active project",
           "model": "subscription",
-          "platform": "cloud; imports cues from DAWs, Excel, and CSV; exports RapidCue and MusicForce PRO sheets"
+          "platform": "cloud; imports cues from DAWs, Excel, and CSV; exports cue sheets and production paperwork"
         },
         {
           "name": "PT Music Sheets",
           "url": "https://petegates.com/pt-sheets",
-          "price": "$150 USD one-time lifetime license",
+          "price": "US$150 one-time lifetime commercial license",
           "model": "one-time",
-          "platform": "native macOS; creates sheets from Pro Tools sessions; offline after activation"
+          "platform": "native macOS; Pro Tools cue sheets, revised cuts, approvals, credits, rights, recordings, and broader production paperwork"
         },
         {
           "name": "Smart Cue Sheet",
-          "url": "https://smartcuesheet.com/",
+          "url": "https://smartcuesheet.com/guide",
           "price": "not published; invite-only beta",
           "model": "unknown",
-          "platform": "browser on Mac, Windows, iPad, and iPhone; imports multiple DAW, MIDI, QLab, audio, and Excel sources; SGAE codes; cue sheets stored in cloud, audio analyzed locally"
+          "platform": "browser; multiple DAW formats, MIDI, QLab, audio, and Excel; source files read locally, cue sheets saved to account; U.S. recipient acceptance unverified"
         }
       ],
       "demand_signals": [
@@ -3528,8 +3549,8 @@
           "kind": "indirect"
         },
         {
-          "signal": "Semrush U.S. database estimates retrieved 2026-12-17: music cue sheet 170, cue sheet software 20, cue sheet generator 30, cue sheet software mac 0, film music cue sheet 20 monthly searches. Third-party Google-search estimates, not Keyword Planner or demand proof.",
-          "url": "https://www.semrush.com/analytics/keywordoverview/?db=us&q=music+cue+sheet%3Bcue+sheet+software%3Bcue+sheet+generator%3Bcue+sheet+software+mac%3Bfilm+music+cue+sheet",
+          "signal": "Semrush U.S. database estimates retrieved 2026-12-26: music cue sheet 170, cue sheet software 20, cue sheet generator 30, film music cue sheet 20, and cue sheet software mac 0 estimated monthly Google searches. These are third-party Google-search estimates, not Keyword Planner or demand proof.",
+          "url": "https://www.semrush.com/analytics/keywordoverview/?db=us&export_columns=keyword%2Cvolume%2Ccpc%2Ccompetitive_density%2Cresults%2Ctrend%2Cintent%2Ckeyword_difficulty&q=music+cue+sheet%3Bcue+sheet+software%3Bcue+sheet+generator%3Bfilm+music+cue+sheet%3Bcue+sheet+software+mac",
           "kind": "estimated"
         },
         {
@@ -3561,7 +3582,7 @@
         "cue sheet software mac",
         "film music cue sheet"
       ],
-      "risk": "U.S. composer ownership of the job is unverified; current Mac-specific search estimate is zero; a new closed-beta multi-DAW competitor exists; timecode and frame-rate correctness, DAW format churn, and regional PRO templates create maintenance and support burden.",
+      "risk": "U.S. composer ownership and payer are unverified; Semrush's Mac-specific query estimate is zero; CueARC and Music Cue Manager advertise overlapping local cue-sheet workflows; CueSheet currently lacks recipient-specific templates and accepted-output evidence; DAW, frame-rate, rights-code and template changes create correctness and support burden.",
       "scores": {
         "wtp": {
           "score": 3,
@@ -3576,8 +3597,8 @@
           "why": "Semrush U.S. estimate is 0 for cue sheet software mac; broader queries are ambiguous, CPC estimate is $0.00, Apple Ads popularity is unavailable, and no reachable channel or CPC test exists."
         },
         "competitive_weakness": {
-          "score": 2,
-          "why": "CueDB and Smart Cue Sheet advertise broad imports and cue-sheet exports; a local U.S.-specific advantage is only a hypothesis."
+          "score": 1,
+          "why": "Music Cue Manager advertises a local Mac workflow with Pro Tools, CSV, FCP7XML, production-library matching and ASCAP/BMI templates, with three free credits; CueARC lists cue-sheet creation at the same $29.99 price. CueSheet has no tested recipient-accepted advantage. U.S. Music Cue Manager pricing and all comparative output quality remain unknown."
         },
         "low_burden": {
           "score": 2,
@@ -3588,7 +3609,7 @@
           "why": "This fits Mac creative work, but the studio has no confirmed composer customer channel."
         }
       },
-      "notes": "Candidate added 2026-12-17 from the daily cue-sheet research lead. Independent STRATEGY.md §5.3 score is 47/100; not the earlier daily note's separate 18/25 screen. Keep only as a validation hypothesis. No direct buyer evidence or paid commitments. App Store name and app project are not selected."
+      "notes": "Candidate added 2026-12-17 from the daily cue-sheet research lead. Current STRATEGY.md §5.3 score is 44/100 after the 2026-12-26 competitor comparison reduced competitive weakness from 2/5 to 1/5; confidence remains low. Keep only as a validation hypothesis. No direct buyer evidence or paid commitments. The app is an engineering preview; the App Store name is not selected."
     }
   ]
 }

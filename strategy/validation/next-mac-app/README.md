@@ -2,13 +2,13 @@
 
 The **sole candidate in validation** is a local Mac workflow that turns DAW markers into a cue sheet for U.S. film and television composers. The internal project key is CueSheet; the App Store name is undecided.
 
-The proposed price is **$29.99 one time** in the U.S. Mac App Store. The candidate scores **47/100** and has **0 of 3 paid commitments**. The production gate is not met. See the [candidate brief](cue-sheet.md), [2026-12-21 market check](2026-12-21.md), and [2026-12-17 decision log](2026-12-17.md).
+The proposed price is **$29.99 one time** in the U.S. Mac App Store. The candidate scores **44/100** and has **0 of 3 paid commitments**. The production gate is not met. See the [candidate brief](cue-sheet.md), [2026-12-26 market check](2026-12-26.md), and [2026-12-17 decision log](2026-12-17.md).
 
 The earlier photo delivery caption-check candidate is **closed**. Parergon's current Mac app imports per-file metadata from CSV, previews current and proposed values before writing, and exports the review plan. That gives a photographer a documented way to compare embedded fields with assigned values. The published U.S. offer is five edits a day free, then $4.99/month or $44.99/year. This removes the proposed standalone gap. Details and source links are in the [2026-12-17 decision log](2026-12-17.md). The old photo design and synthetic demo remain historical artifacts; they are not active scope.
 
 ## Build decision
 
-On 2026-12-19 the founder chose to build CueSheet before it passes the production gate ([decision 0004](../../decisions/0004-build-cuesheet-before-gate.md)). The score stays 47/100 and commitments stay 0 of 3; the app is not validated and is not submitted. Engineering happens under `Apps/CueSheet/`.
+On 2026-12-19 the founder chose to build CueSheet before it passes the production gate ([decision 0004](../../decisions/0004-build-cuesheet-before-gate.md)). The score is 44/100 and commitments stay 0 of 3; the app is not validated and is not submitted. Engineering happens under `Apps/CueSheet/`.
 
 ## Schedule
 
@@ -24,4 +24,4 @@ Resume this record on each weekday automation run. Add dated evidence, source UR
 
 The repo bars new outreach, offers, payments, ad spend, store submission, and deployment. Decision 0005 requires first-party anonymous telemetry in configured builds, on by default. No configured CueSheet build exists; unconfigured builds store and send no telemetry. Decision 0004 permits narrow CueSheet engineering increments before the buyer gate; the app remains unvalidated.
 
-**Latest market check (2026-12-25):** [current prices, buyer jobs, source-labeled search signals, and decision](2026-12-25.md). CueARC lists $29.99 one time; Cue Sheet Services lists US$40 per sheet after one free; CueDB PRO is US$17.99/month or US$179.88/year; Music Cue Manager U.S. pricing remains unknown. Semrush U.S. Google estimates are still the 2026-12-20 batch; no Apple Ads Search Popularity value was retrieved. CueSheet remains at 47/100 with **0 of 3** paid commitments; the production gate remains closed.
+**Latest market check (2026-12-26):** [current prices, buyer jobs, source-labeled search signals, and decision](2026-12-26.md). CueARC lists $29.99 one time; Cue Sheet Services starts at US$40 per sheet after the first free; Music Cue Manager offers three free credits and NZD-priced IAPs, while its U.S. price remains unknown. Semrush's fresh U.S. Google estimates are 170, 20, 30, 20, and 0 for the five tracked phrases; Apple Ads Search Popularity is a separate 1–5 signal with no candidate value retrieved. CueSheet is now at 44/100 with **0 of 3** paid commitments; the production gate remains closed.

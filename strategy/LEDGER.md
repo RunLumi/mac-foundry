@@ -39,8 +39,8 @@ Equal scores are ordered by confidence, then willingness to pay, then id. A tie 
 | 13 | [Deliverable spec QA](#deliverable-spec-qa) | agency-production | 49.0 | low | 0 | — | score 49.0 < 70; 0/3 paid commitments; no plausible distribution channel |
 | 14 | [Batch image export presets](#batch-image-export) | agency-production | 48.0 | medium | 0 | free_equivalent | score 48.0 < 70; 0/3 paid commitments; no plausible distribution channel; stop condition: free_equivalent |
 | 15 | [Affordable print PDF preflight](#print-preflight) | agency-production | 47.0 | medium | 0 | — | score 47.0 < 70; 0/3 paid commitments; no plausible distribution channel |
-| 16 | [Music cue sheets from DAW markers](#music-cue-sheet) | agency-production | 47.0 | low | 0 | — | score 47.0 < 70; 0/3 paid commitments; no plausible distribution channel |
-| 17 | [Email to PDF archive](#email-to-pdf-archive) | document-operations | 46.0 | medium | 0 | — | score 46.0 < 70; 0/3 paid commitments; no plausible distribution channel |
+| 16 | [Email to PDF archive](#email-to-pdf-archive) | document-operations | 46.0 | medium | 0 | — | score 46.0 < 70; 0/3 paid commitments; no plausible distribution channel |
+| 17 | [Music cue sheets from DAW markers](#music-cue-sheet) | agency-production | 44.0 | low | 0 | — | score 44.0 < 70; 0/3 paid commitments; no plausible distribution channel |
 | 18 | [Client deliverable packaging](#deliverable-packaging) | document-operations | 44.0 | low | 0 | — | score 44.0 < 70; 0/3 paid commitments; no plausible distribution channel |
 | 19 | [Proof contact sheets](#proof-contact-sheet) | agency-production | 44.0 | low | 0 | — | score 44.0 < 70; 0/3 paid commitments; no plausible distribution channel |
 | 20 | [Website screenshot QA](#website-screenshot-qa) | agency-production | 43.0 | medium | 0 | — | score 43.0 < 70; 0/3 paid commitments; no plausible distribution channel |
@@ -657,45 +657,6 @@ Indirect demand signals:
 
 Reddit/forum search was blocked for this research tool (reddit.com not accessible), so Reddit threads were NOT checked; no search volume, CPC or ad data seen. Prices for callas and FlightCheck are second-hand/dated. Consider Zevrix PDF Checkpoint as direct cheap incumbent.
 
-### Music cue sheets from DAW markers
-
-<a id="music-cue-sheet"></a>`music-cue-sheet` · agency-production · status **candidate** · score **47.0**/100 · confidence low
-
-- **Job:** Turn DAW markers into a cue sheet with titles, timecodes, durations, usage codes, writers, publishers, and shares.
-- **Buyer:** Independent U.S. film or television composer or music editor on Mac who personally prepares a cue sheet; payer and purchasing authority are unverified.
-- **Free / built-in substitutes:** DAW marker exports edited in Excel/Google Sheets, handwritten cue sheets, CueDB free collaboration without export, and free marker-to-spreadsheet scripts.
-- **Generic AI prompt risk:** medium: a general model can draft spreadsheet formulas or scripts, but cannot reliably handle each DAW format, frame rate, rights code, and accepted output without tested tooling.
-- **Main risk:** U.S. composer ownership of the job is unverified; current Mac-specific search estimate is zero; a new closed-beta multi-DAW competitor exists; timecode and frame-rate correctness, DAW format churn, and regional PRO templates create maintenance and support burden.
-- **Keyword phrases to size (volumes unknown):** music cue sheet; cue sheet software; cue sheet generator; cue sheet software mac; film music cue sheet
-
-| Competitor | Price | Model | Platform |
-|---|---|---|---|
-| [CueDB](https://cuedb.com/pricing) | $17.99 month-to-month or $14.99/month billed yearly ($179.88/year); free tier cannot export cue sheets | subscription | cloud; imports cues from DAWs, Excel, and CSV; exports RapidCue and MusicForce PRO sheets |
-| [PT Music Sheets](https://petegates.com/pt-sheets) | $150 USD one-time lifetime license | one-time | native macOS; creates sheets from Pro Tools sessions; offline after activation |
-| [Smart Cue Sheet](https://smartcuesheet.com/) | not published; invite-only beta | unknown | browser on Mac, Windows, iPad, and iPhone; imports multiple DAW, MIDI, QLab, audio, and Excel sources; SGAE codes; cue sheets stored in cloud, audio analyzed locally |
-
-Specific complaints:
-- Nuendo users asked for cue-sheet export; one reported needing spreadsheet formulas for minutes and seconds ([source](https://forums.steinberg.net/t/how-to-export-a-cue-sheet-the-same-way-as-you-can-with-pro-tools/103695))
-- A Digital Performer composer described preparing cue sheets so a director could complete BMI registration; the DAW had no export ([source](https://www.motunation.com/forum/viewtopic.php?t=65856))
-- A Cubase composer shared a script to convert markers to XLS, calling manual creation a two-hour job ([source](https://vi-control.net/community/threads/create-a-cue-sheet-from-cubases-marker-track.53838/))
-
-Indirect demand signals:
-- A 2019 Logic user described 500-600 cues across 39 episodes and continuing spreadsheet work after export; first-hand but old and not U.S. Mac buyer research ([source](https://gearspace.com/threads/software-to-help-me-make-music-cue-sheets.1247355/))
-- A 2020 composer described exporting Reaper regions into a Google Docs template for each film; first-hand but old ([source](https://vi-control.net/community/threads/cue-sheet-app-website-generator-recommendation.100526/))
-- Semrush U.S. database estimates retrieved 2026-12-17: music cue sheet 170, cue sheet software 20, cue sheet generator 30, cue sheet software mac 0, film music cue sheet 20 monthly searches. Third-party Google-search estimates, not Keyword Planner or demand proof. ([source](https://www.semrush.com/analytics/keywordoverview/?db=us&q=music+cue+sheet%3Bcue+sheet+software%3Bcue+sheet+generator%3Bcue+sheet+software+mac%3Bfilm+music+cue+sheet))
-- Smart Cue Sheet's current invite-only beta documents a multi-DAW cue-sheet workflow; this is a supply signal, not a buyer count or price ([source](https://smartcuesheet.com/guide))
-
-| Criterion | Weight | Score | Rationale |
-|---|---:|---:|---|
-| Purchase intent / willingness to pay | 25 | 3 | Paid alternatives range from $150 lifetime to $179.88/year, but no buyer has committed to this product; cap at 3 without our own paid evidence. |
-| Economic pain, frequency, urgency | 20 | 3 | Multiple first-hand reports describe spreadsheet work and missing DAW export, but the reports date from 2016-2020 and no current U.S. buyer has been interviewed. |
-| Reachable distribution and CAC | 20 | 1 | Semrush U.S. estimate is 0 for cue sheet software mac; broader queries are ambiguous, CPC estimate is $0.00, Apple Ads popularity is unavailable, and no reachable channel or CPC test exists. |
-| Competitive weakness / reason to switch | 15 | 2 | CueDB and Smart Cue Sheet advertise broad imports and cue-sheet exports; a local U.S.-specific advantage is only a hypothesis. |
-| Low maintenance, support, security burden | 10 | 2 | Supporting multiple DAW formats, frame rates, rights codes, and regional templates carries correctness and update burden. |
-| Customer adjacency and native/local advantage | 10 | 3 | This fits Mac creative work, but the studio has no confirmed composer customer channel. |
-
-Candidate added 2026-12-17 from the daily cue-sheet research lead. Independent STRATEGY.md §5.3 score is 47/100; not the earlier daily note's separate 18/25 screen. Keep only as a validation hypothesis. No direct buyer evidence or paid commitments. App Store name and app project are not selected.
-
 ### Email to PDF archive
 
 <a id="email-to-pdf-archive"></a>`email-to-pdf-archive` · document-operations · status **candidate** · score **46.0**/100 · confidence medium
@@ -735,6 +696,48 @@ Indirect demand signals:
 | Customer adjacency and native/local advantage | 10 | 4 | Matches professionals; local privacy advantage. |
 
 MailSteward price from MacUpdate snippet only. Mailbox to PDF is a competitor in the exact $19/$99 price pattern as website screenshot runner.
+
+### Music cue sheets from DAW markers
+
+<a id="music-cue-sheet"></a>`music-cue-sheet` · agency-production · status **candidate** · score **44.0**/100 · confidence low
+
+- **Job:** Turn DAW markers into a cue sheet with titles, timecodes, durations, usage codes, writers, publishers, and shares.
+- **Buyer:** Independent U.S. film or television composer or music editor on Mac who personally prepares a cue sheet; payer and purchasing authority are unverified.
+- **Free / built-in substitutes:** DAW marker exports edited in Excel/Google Sheets, handwritten cue sheets, CueDB free collaboration without export, and free marker-to-spreadsheet scripts.
+- **Generic AI prompt risk:** medium: a general model can draft spreadsheet formulas or scripts, but cannot reliably handle each DAW format, frame rate, rights code, and accepted output without tested tooling.
+- **Main risk:** U.S. composer ownership and payer are unverified; Semrush's Mac-specific query estimate is zero; CueARC and Music Cue Manager advertise overlapping local cue-sheet workflows; CueSheet currently lacks recipient-specific templates and accepted-output evidence; DAW, frame-rate, rights-code and template changes create correctness and support burden.
+- **Keyword phrases to size (volumes unknown):** music cue sheet; cue sheet software; cue sheet generator; cue sheet software mac; film music cue sheet
+
+| Competitor | Price | Model | Platform |
+|---|---|---|---|
+| [CueARC](https://www.rubiconaudioworks.com/products/cuearc) | U.S. checkout showed US$29.99 one time on 2026-12-23; current page still lists $29.99 one time without a currency code | one-time | standalone macOS and Windows; cue-sheet creation and management, scoring-project folders, rosters, schedules, and naming conventions; DAW-marker import not documented |
+| [Music Cue Manager](https://musiccuemanager.com/) | free download and three free credits; New Zealand IAPs are NZD $40 for one, $119.99 for three, and $349.99 for ten; U.S. IAP price unknown | per-credit | native Mac; Pro Tools Session Info, CSV, and FCP7XML imports; production-library matching; ASCAP/BMI and custom Excel templates; project data local, internet required for library lookups |
+| [Cue Sheet Services](https://www.cuesheetservices.com/) | first sheet free per company; from US$40 per sheet, with lower rates for ongoing volume | service | done-for-you recipient-specific cue-sheet preparation from session, cue-list, EDL, CSV, FCP7XML, or finished mix |
+| [CueDB](https://cuedb.com/pricing) | PRO US$17.99/month or US$179.88/year; PRO+ US$29.99/month or US$299.88/year; free plan supports one active project | subscription | cloud; imports cues from DAWs, Excel, and CSV; exports cue sheets and production paperwork |
+| [PT Music Sheets](https://petegates.com/pt-sheets) | US$150 one-time lifetime commercial license | one-time | native macOS; Pro Tools cue sheets, revised cuts, approvals, credits, rights, recordings, and broader production paperwork |
+| [Smart Cue Sheet](https://smartcuesheet.com/guide) | not published; invite-only beta | unknown | browser; multiple DAW formats, MIDI, QLab, audio, and Excel; source files read locally, cue sheets saved to account; U.S. recipient acceptance unverified |
+
+Specific complaints:
+- Nuendo users asked for cue-sheet export; one reported needing spreadsheet formulas for minutes and seconds ([source](https://forums.steinberg.net/t/how-to-export-a-cue-sheet-the-same-way-as-you-can-with-pro-tools/103695))
+- A Digital Performer composer described preparing cue sheets so a director could complete BMI registration; the DAW had no export ([source](https://www.motunation.com/forum/viewtopic.php?t=65856))
+- A Cubase composer shared a script to convert markers to XLS, calling manual creation a two-hour job ([source](https://vi-control.net/community/threads/create-a-cue-sheet-from-cubases-marker-track.53838/))
+
+Indirect demand signals:
+- A 2019 Logic user described 500-600 cues across 39 episodes and continuing spreadsheet work after export; first-hand but old and not U.S. Mac buyer research ([source](https://gearspace.com/threads/software-to-help-me-make-music-cue-sheets.1247355/))
+- A 2020 composer described exporting Reaper regions into a Google Docs template for each film; first-hand but old ([source](https://vi-control.net/community/threads/cue-sheet-app-website-generator-recommendation.100526/))
+- Semrush U.S. database estimates retrieved 2026-12-26: music cue sheet 170, cue sheet software 20, cue sheet generator 30, film music cue sheet 20, and cue sheet software mac 0 estimated monthly Google searches. These are third-party Google-search estimates, not Keyword Planner or demand proof. ([source](https://www.semrush.com/analytics/keywordoverview/?db=us&export_columns=keyword%2Cvolume%2Ccpc%2Ccompetitive_density%2Cresults%2Ctrend%2Cintent%2Ckeyword_difficulty&q=music+cue+sheet%3Bcue+sheet+software%3Bcue+sheet+generator%3Bfilm+music+cue+sheet%3Bcue+sheet+software+mac))
+- Smart Cue Sheet's current invite-only beta documents a multi-DAW cue-sheet workflow; this is a supply signal, not a buyer count or price ([source](https://smartcuesheet.com/guide))
+
+| Criterion | Weight | Score | Rationale |
+|---|---:|---:|---|
+| Purchase intent / willingness to pay | 25 | 3 | Paid alternatives range from $150 lifetime to $179.88/year, but no buyer has committed to this product; cap at 3 without our own paid evidence. |
+| Economic pain, frequency, urgency | 20 | 3 | Multiple first-hand reports describe spreadsheet work and missing DAW export, but the reports date from 2016-2020 and no current U.S. buyer has been interviewed. |
+| Reachable distribution and CAC | 20 | 1 | Semrush U.S. estimate is 0 for cue sheet software mac; broader queries are ambiguous, CPC estimate is $0.00, Apple Ads popularity is unavailable, and no reachable channel or CPC test exists. |
+| Competitive weakness / reason to switch | 15 | 1 | Music Cue Manager advertises a local Mac workflow with Pro Tools, CSV, FCP7XML, production-library matching and ASCAP/BMI templates, with three free credits; CueARC lists cue-sheet creation at the same $29.99 price. CueSheet has no tested recipient-accepted advantage. U.S. Music Cue Manager pricing and all comparative output quality remain unknown. |
+| Low maintenance, support, security burden | 10 | 2 | Supporting multiple DAW formats, frame rates, rights codes, and regional templates carries correctness and update burden. |
+| Customer adjacency and native/local advantage | 10 | 3 | This fits Mac creative work, but the studio has no confirmed composer customer channel. |
+
+Candidate added 2026-12-17 from the daily cue-sheet research lead. Current STRATEGY.md §5.3 score is 44/100 after the 2026-12-26 competitor comparison reduced competitive weakness from 2/5 to 1/5; confidence remains low. Keep only as a validation hypothesis. No direct buyer evidence or paid commitments. The app is an engineering preview; the App Store name is not selected.
 
 ### Client deliverable packaging
 
