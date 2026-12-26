@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main struct CueSheetApp: App {
-    @State private var store = SheetStore()
+    @State private var store = SheetStore(recentProjects: RecentProjectsStore())
     @NSApplicationDelegateAdaptor(CueSheetAppDelegate.self) private var appDelegate
 
     init() {

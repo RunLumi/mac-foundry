@@ -1538,5 +1538,7 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Unverified: findings come from vendor pages, articles and forum posts. No competing app was installed and no buyer was contacted. No code changed, so no app build was run.
 - Next action: founder changes the daily scheduled task to queue research or records a decision that allows daily builds. Add the rank 38 questions to the CueSheet interviews.
 
+## 20261226-2239 mac-improve next-mac-app
+CueSheet Open Recent (slice 7). Targeted tests 65 pass, Release build ok; full suite not completed (fixture reads hang in this session). Not validated or submitted.
 ## 20261226-2239 mac-improve Typecase
 Add Selection to Project command, accurate add status, localized licence-status label. 75 unit tests pass, Release build ok; UI tests not run (screen locked). No submission (hold per release queue).

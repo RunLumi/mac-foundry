@@ -61,10 +61,19 @@ extension SheetStore {
             }.value
             guard !Task.isCancelled else { return }
             openProject(project, from: url)
+            recentProjects?.note(url)
         } catch let error as CueSheetProjectError {
+            forgetIfMissing(url)
             errorMessage = error.localizedDescription
         } catch {
+            forgetIfMissing(url)
             errorMessage = String(localized: "CueSheet could not open this project.")
         }
+    }
+
+    /// Removes a file from Open Recent when it failed to open because it no longer exists. Other failures keep it listed.
+    private func forgetIfMissing(_ url: URL) {
+        guard !FileManager.default.fileExists(atPath: url.path) else { return }
+        recentProjects?.remove(url)
     }
 }
