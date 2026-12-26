@@ -9,6 +9,10 @@ struct CueSheetActions {
     let editCredits: () -> Void
     let editSelectedCueCredits: () -> Void
     let openProject: () -> Void
+    /// Open Recent entries, newest first.
+    let recentProjects: [URL]
+    let openRecent: (URL) -> Void
+    let clearRecentProjects: () -> Void
     let saveProject: () -> Void
     let saveProjectAs: () -> Void
     let canExport: Bool
@@ -31,6 +35,8 @@ extension FocusedValues {
 struct CueSheetCommands: Commands {
     @FocusedValue(\.cueSheetActions) private var actions: CueSheetActions?
 
+    private var recentURLs: [URL] { actions?.recentProjects ?? [] }
+
     var body: some Commands {
         CommandGroup(replacing: .saveItem) {
             Button("Save Project") { actions?.saveProject() }
@@ -44,6 +50,14 @@ struct CueSheetCommands: Commands {
             Button("Open Project…") { actions?.openProject() }
                 .keyboardShortcut("o", modifiers: [.command, .shift])
                 .disabled(actions == nil)
+            Menu("Open Recent") {
+                ForEach(recentURLs, id: \.self) { url in
+                    Button(url.lastPathComponent) { actions?.openRecent(url) }
+                }
+                Divider()
+                Button("Clear Menu") { actions?.clearRecentProjects() }
+            }
+            .disabled(recentURLs.isEmpty)
             Button("Import Markers…") { actions?.importMarkers() }
                 .keyboardShortcut("o", modifiers: .command)
                 .disabled(actions == nil)

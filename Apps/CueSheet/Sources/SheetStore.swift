@@ -18,18 +18,22 @@ final class SheetStore {
     private(set) var projectURL: URL?
     /// The sheet as it was at the last save or open. Compared with `sheet` to show unsaved changes.
     private(set) var savedSheet: CueSheet
+    /// The Open Recent list. Nil in tests and previews; the app supplies one so opened and saved files are remembered.
+    let recentProjects: RecentProjectsStore?
 
-    init(sheet: CueSheet = CueSheet()) {
+    init(sheet: CueSheet = CueSheet(), recentProjects: RecentProjectsStore? = nil) {
         self.sheet = sheet
         self.savedSheet = sheet
+        self.recentProjects = recentProjects
     }
 
     // MARK: - Projects
 
-    /// Records that the sheet was written to `url`.
+    /// Records that the sheet was written to `url` and adds the file to Open Recent.
     func markSaved(to url: URL) {
         projectURL = url
         savedSheet = sheet
+        recentProjects?.note(url)
     }
 
     /// Replaces the open sheet with a saved one. On success the marker text, selection and notes of the previous sheet are cleared.
