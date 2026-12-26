@@ -6,6 +6,8 @@ struct LedgerView: View {
     /// Opens the per-cue credits editor for the given cue.
     let onEditCredits: (Cue.ID) -> Void
     @Environment(\.colorSchemeContrast) private var contrast
+    /// The cue whose custom credits the user asked to discard; set until they confirm or cancel.
+    @State private var resetCandidate: Cue.ID?
 
     var body: some View {
         let increased = contrast == .increased
@@ -56,11 +58,24 @@ struct LedgerView: View {
         .scrollContentBackground(.hidden)
         .background(Palette.surface(increased: increased))
         .accessibilityIdentifier("ledger")
+        .confirmationDialog(
+            "Discard this cue's custom credits?",
+            isPresented: Binding(get: { resetCandidate != nil }, set: { if !$0 { resetCandidate = nil } }),
+            titleVisibility: .visible
+        ) {
+            Button("Reset to Sheet Credits", role: .destructive) {
+                if let id = resetCandidate { store.setOverride(nil, for: id) }
+                resetCandidate = nil
+            }
+            Button("Cancel", role: .cancel) { resetCandidate = nil }
+        } message: {
+            Text("The cue goes back to the composers and publishers on the sheet. Its own credits are removed.")
+        }
         .contextMenu(forSelectionType: Cue.ID.self) { ids in
             if let id = ids.first {
                 Button("Edit Credits for This Cue…") { onEditCredits(id) }
                 if store.hasOverride(id) {
-                    Button("Reset to Sheet Credits") { store.setOverride(nil, for: id) }
+                    Button("Reset to Sheet Credits…") { resetCandidate = id }
                 }
             }
         }
