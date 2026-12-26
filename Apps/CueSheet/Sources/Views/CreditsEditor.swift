@@ -1,21 +1,58 @@
 import SwiftUI
 
 /// Sheet for composers and publishers. Edits stay local until Done, which commits only when every share parses.
+/// With a `cueID` it edits that cue's own credits instead of the sheet-level ones.
 struct CreditsEditor: View {
     let store: SheetStore
+    /// The cue whose credits are edited, or nil for the sheet-level credits.
+    let cueID: Cue.ID?
     @Environment(\.dismiss) private var dismiss
     @State private var rows: [CreditRow]
 
-    init(store: SheetStore) {
+    init(store: SheetStore, cueID: Cue.ID? = nil) {
         self.store = store
-        _rows = State(initialValue: store.sheet.parties.map { CreditRow(party: $0) })
+        self.cueID = cueID
+        let cue = cueID.flatMap { id in store.sheet.cues.first { $0.id == id } }
+        _rows = State(initialValue: Self.rows(for: cue, in: store.sheet))
+    }
+
+    /// Rows the editor starts from. A cue with its own credits keeps their IDs. A cue that uses the sheet-level
+    /// credits gets fresh IDs, so the override never shares an ID with the sheet's parties. Nil cue means the sheet.
+    static func rows(for cue: Cue?, in sheet: CueSheet) -> [CreditRow] {
+        guard let cue else {
+            return sheet.parties.map { CreditRow(party: $0) }
+        }
+        if let own = cue.partiesOverride {
+            return own.map { CreditRow(party: $0) }
+        }
+        return sheet.parties.map { party in
+            CreditRow(party: Party(
+                name: party.name,
+                role: party.role,
+                society: party.society,
+                shareBasisPoints: party.shareBasisPoints
+            ))
+        }
+    }
+
+    /// Heading for the sheet. Cue mode names the cue number.
+    static func title(for cue: Cue?) -> String {
+        guard let cue else { return String(localized: "Credits") }
+        let number = cue.number.trimmedText
+        return number.isEmpty
+            ? String(localized: "Credits for this cue")
+            : String(localized: "Credits for cue \(number)")
+    }
+
+    private var cue: Cue? {
+        cueID.flatMap { id in store.sheet.cues.first { $0.id == id } }
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Credits")
+            Text(Self.title(for: cue))
                 .font(.title2.weight(.semibold))
-            Text("Every cue carries these credits. Composer shares and publisher shares must each add up to 100%.")
+            Text(subtitle)
                 .foregroundStyle(.secondary)
             ScrollView {
                 VStack(spacing: 12) {
@@ -35,6 +72,12 @@ struct CreditsEditor: View {
         .frame(width: 640)
     }
 
+    private var subtitle: String {
+        cueID == nil
+            ? String(localized: "Every cue carries these credits. Composer shares and publisher shares must each add up to 100%.")
+            : String(localized: "Only this cue uses these credits. Everything else keeps the sheet credits. Shares must each add up to 100%.")
+    }
+
     private var footer: some View {
         HStack {
             Button("Add Composer") { rows.append(CreditRow(role: .composer)) }
@@ -42,6 +85,11 @@ struct CreditsEditor: View {
             Button("Add Publisher") { rows.append(CreditRow(role: .publisher)) }
                 .accessibilityIdentifier("addPublisher")
             Spacer()
+            if cueID != nil {
+                Button("Use Sheet Credits") { useSheetCredits() }
+                    .help("Remove this cue's own credits and use the sheet credits")
+                    .accessibilityIdentifier("useSheetCredits")
+            }
             Button("Cancel", role: .cancel) { dismiss() }
                 .keyboardShortcut(.cancelAction)
             Button("Done") { commit() }
@@ -52,7 +100,17 @@ struct CreditsEditor: View {
     }
 
     private func commit() {
-        store.replaceParties(rows.compactMap(\.party))
+        if let cueID {
+            store.setOverride(rows.compactMap(\.party), for: cueID)
+        } else {
+            store.replaceParties(rows.compactMap(\.party))
+        }
+        dismiss()
+    }
+
+    private func useSheetCredits() {
+        guard let cueID else { return }
+        store.setOverride(nil, for: cueID)
         dismiss()
     }
 }
