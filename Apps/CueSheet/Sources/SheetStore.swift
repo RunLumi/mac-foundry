@@ -20,6 +20,8 @@ final class SheetStore {
     private(set) var savedSheet: CueSheet
     /// The Open Recent list. Nil in tests and previews; the app supplies one so opened and saved files are remembered.
     let recentProjects: RecentProjectsStore?
+    /// Undo and redo for edits, imports and frame-rate changes. Cleared when a project is opened.
+    private(set) var history = EditHistory()
 
     init(sheet: CueSheet = CueSheet(), recentProjects: RecentProjectsStore? = nil) {
         self.sheet = sheet
@@ -38,6 +40,7 @@ final class SheetStore {
 
     /// Replaces the open sheet with a saved one. On success the marker text, selection and notes of the previous sheet are cleared.
     func openProject(_ project: CueSheetProject, from url: URL) {
+        history.clear()
         sheet = project.sheet
         sourceText = project.sourceText
         savedSheet = project.sheet
@@ -114,6 +117,7 @@ final class SheetStore {
             let result = try MarkerImporter.importMarkers(text: text, rate: sheet.rate)
             var updated = sheet
             updated.cues = MarkerImporter.cues(from: result)
+            recordUndo()
             sheet = updated
             sourceText = text
             importNote = Self.skipNote(for: result.skippedLines)
@@ -157,6 +161,7 @@ final class SheetStore {
             var updated = sheet
             updated.rate = rate
             updated.cues = Self.reconciled(fresh, previous: sheet.cues)
+            recordUndo()
             sheet = updated
             importNote = Self.skipNote(for: result.skippedLines)
             errorMessage = nil
@@ -237,7 +242,39 @@ final class SheetStore {
     private func edit(_ change: (inout CueSheet) -> Void) {
         var updated = sheet
         change(&updated)
+        guard updated != sheet else { return }
+        recordUndo()
         sheet = updated
+    }
+
+    // MARK: - Undo and redo
+
+    private var snapshot: EditSnapshot {
+        EditSnapshot(sheet: sheet, sourceText: sourceText, importNote: importNote)
+    }
+
+    private func recordUndo() {
+        history.record(snapshot)
+    }
+
+    private func restore(_ state: EditSnapshot) {
+        sheet = state.sheet
+        sourceText = state.sourceText
+        importNote = state.importNote
+        if let id = selection, !state.sheet.cues.contains(where: { $0.id == id }) { selection = nil }
+    }
+
+    var canUndo: Bool { history.canUndo }
+    var canRedo: Bool { history.canRedo }
+
+    func undo() {
+        guard let state = history.undo(current: snapshot) else { return }
+        restore(state)
+    }
+
+    func redo() {
+        guard let state = history.redo(current: snapshot) else { return }
+        restore(state)
     }
 
     private func updateCue(_ id: Cue.ID, _ change: (inout Cue) -> Void) {

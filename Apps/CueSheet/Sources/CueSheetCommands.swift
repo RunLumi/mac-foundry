@@ -15,6 +15,10 @@ struct CueSheetActions {
     let clearRecentProjects: () -> Void
     let saveProject: () -> Void
     let saveProjectAs: () -> Void
+    let undo: () -> Void
+    let redo: () -> Void
+    let canUndo: Bool
+    let canRedo: Bool
     let canExport: Bool
     let canSelectIssue: Bool
     let canSave: Bool
@@ -45,6 +49,14 @@ struct CueSheetCommands: Commands {
             Button("Save Project As…") { actions?.saveProjectAs() }
                 .keyboardShortcut("s", modifiers: [.command, .shift])
                 .disabled(actions?.canSave != true)
+        }
+        CommandGroup(replacing: .undoRedo) {
+            Button("Undo") { actions?.undo() }
+                .keyboardShortcut("z", modifiers: .command)
+                .disabled(actions?.canUndo != true)
+            Button("Redo") { actions?.redo() }
+                .keyboardShortcut("z", modifiers: [.command, .shift])
+                .disabled(actions?.canRedo != true)
         }
         CommandGroup(replacing: .importExport) {
             Button("Open Project…") { actions?.openProject() }
