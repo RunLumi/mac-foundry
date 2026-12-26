@@ -1523,3 +1523,17 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Store check: no rejections; every store app WAITING_FOR_REVIEW except Redline 1.0.4 (6), READY_FOR_SALE. No open mac-improve PRs. No release: builds from main carry TelemetryKit, which the "Data Not Collected" App Privacy answers do not cover (founder queue, unchanged since 2026-12-19).
 - Next Mac app: CueSheet slice 3 (ask before Import Markers replaces edited cues; Save / Don’t Save / Cancel on quit with unsaved changes; one save path), merged as #122. 119/119 unit tests with the same 16 fixture-reading tests not run (screen locked); coverage 65.78 %, level. Gate unchanged: 47/100, 0 of 3.
 - ShareReady (oldest store pass): drop an image, custom KB/MB limit, "N% smaller" readout, ⌘Return/⌘S, source-derived save names, nl/pl/sv/tr (72 keys × 13) and 14-locale listing drafts. 60/60 unit tests (main 27); app coverage 70.66 % (main 67.64 %); Release build succeeded; root swift test exit 0. UI tests not run (screen locked). Run log: `docs/mac-improve-runs/20261220-1039-ShareReady.md`.
+
+## 2026-12-25 — daily niche app (no build, queue ranks 31–35)
+- Branch `claude/daily-app-20261225` from `origin/main` `58cfa1f`, worktree under `/Volumes/SSD/mac-foundry-build`. The shared checkout's files were not touched.
+- No app scaffolded: the production gate has 0 paid commitments, decision 0004 covers CueSheet only, and the 250-app queue sets the order of work. Screened the first five unscreened queue entries instead.
+- Results: rank 31 (cue revision comparison) assigned to CueSheet, not built. Ranks 32–35 rejected: Stem Checker ($29.99 lifetime), Forecast (free), Soundly and basehead free editions, and Wave Agent X (free, 32-bit float, PDF reports) already do the jobs. Added the progress block the contract asks for to `ideas/top-250.md`.
+- Unverified: findings come from vendor pages and forum posts. No competing app was installed and no buyer was contacted. No code changed, so no app build was run.
+- Next action: founder aligns the daily scheduled task with the queue, or records a decision that allows daily builds.
+
+## 2026-12-26 — daily niche app (no build, queue ranks 36–40)
+- Branch `claude/daily-app-20261226` from `origin/main` `5e1f1a2`, worktree under `/Volumes/SSD/mac-foundry-build`. The shared checkout's files were not touched.
+- No app scaffolded: the production gate still has 0 paid commitments and decision 0004 covers CueSheet only. Screened the next five unscreened queue entries instead.
+- Results: ranks 36, 37 and 40 rejected because free Mac or browser tools already do the jobs. Rank 38 (music clearance register) parked: two sources show spreadsheet tracking, but no verified account of a missed renewal was found. Rank 39 (media relink planner) parked: the Premiere complaint is recent and first-hand, but a fix from outside Premiere is unproven.
+- Unverified: findings come from vendor pages, articles and forum posts. No competing app was installed and no buyer was contacted. No code changed, so no app build was run.
+- Next action: founder changes the daily scheduled task to queue research or records a decision that allows daily builds. Add the rank 38 questions to the CueSheet interviews.

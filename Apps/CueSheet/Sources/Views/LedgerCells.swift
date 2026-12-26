@@ -4,6 +4,8 @@ import SwiftUI
 struct CueNumberCell: View {
     let cue: Cue
     let issues: [CueIssue]
+    /// True when the cue has its own credits. Shown as a symbol with a label, never colour alone.
+    let hasCustomCredits: Bool
 
     var body: some View {
         let messages = issues.map(\.message).joined(separator: " ")
@@ -17,6 +19,12 @@ struct CueNumberCell: View {
             }
             Text(cue.number.trimmedText.isEmpty ? "—" : cue.number)
                 .monospacedDigit()
+            if hasCustomCredits {
+                Image(systemName: "person.2.fill")
+                    .foregroundStyle(.secondary)
+                    .help(String(localized: "This cue uses its own credits"))
+                    .accessibilityLabel(String(localized: "Custom credits"))
+            }
         }
     }
 }
