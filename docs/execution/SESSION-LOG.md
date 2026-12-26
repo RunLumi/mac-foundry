@@ -1530,3 +1530,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Results: rank 31 (cue revision comparison) assigned to CueSheet, not built. Ranks 32–35 rejected: Stem Checker ($29.99 lifetime), Forecast (free), Soundly and basehead free editions, and Wave Agent X (free, 32-bit float, PDF reports) already do the jobs. Added the progress block the contract asks for to `ideas/top-250.md`.
 - Unverified: findings come from vendor pages and forum posts. No competing app was installed and no buyer was contacted. No code changed, so no app build was run.
 - Next action: founder aligns the daily scheduled task with the queue, or records a decision that allows daily builds.
+
+## 2026-12-26 — daily niche app (no build, queue ranks 36–40)
+- Branch `claude/daily-app-20261226` from `origin/main` `5e1f1a2`, worktree under `/Volumes/SSD/mac-foundry-build`. The shared checkout's files were not touched.
+- No app scaffolded: the production gate still has 0 paid commitments and decision 0004 covers CueSheet only. Screened the next five unscreened queue entries instead.
+- Results: ranks 36, 37 and 40 rejected because free Mac or browser tools already do the jobs. Rank 38 (music clearance register) parked: two sources show spreadsheet tracking, but no verified account of a missed renewal was found. Rank 39 (media relink planner) parked: the Premiere complaint is recent and first-hand, but a fix from outside Premiere is unproven.
+- Unverified: findings come from vendor pages, articles and forum posts. No competing app was installed and no buyer was contacted. No code changed, so no app build was run.
+- Next action: founder changes the daily scheduled task to queue research or records a decision that allows daily builds. Add the rank 38 questions to the CueSheet interviews.
