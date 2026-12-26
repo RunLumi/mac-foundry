@@ -1537,3 +1537,6 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 - Results: ranks 36, 37 and 40 rejected because free Mac or browser tools already do the jobs. Rank 38 (music clearance register) parked: two sources show spreadsheet tracking, but no verified account of a missed renewal was found. Rank 39 (media relink planner) parked: the Premiere complaint is recent and first-hand, but a fix from outside Premiere is unproven.
 - Unverified: findings come from vendor pages, articles and forum posts. No competing app was installed and no buyer was contacted. No code changed, so no app build was run.
 - Next action: founder changes the daily scheduled task to queue research or records a decision that allows daily builds. Add the rank 38 questions to the CueSheet interviews.
+
+## 20261226-2239 mac-improve Typecase
+Add Selection to Project command, accurate add status, localized licence-status label. 75 unit tests pass, Release build ok; UI tests not run (screen locked). No submission (hold per release queue).

@@ -19,6 +19,8 @@ import FoundryFonts
     var resolutions: [String: FaceResolution] = [:]
     var importRequested = false
     var newProjectRequested = false
+    /// Mirrors the fonts selected in the current view so the Library menu can act on them.
+    var selectedFaceIDs: Set<String> = []
 
     @ObservationIgnored private var scanTask: Task<Void, Never>?
     @ObservationIgnored private var accessed: [URL] = []
@@ -158,9 +160,13 @@ import FoundryFonts
     func add(_ faceIDs: [String], to projectID: UUID) {
         guard let project = project(projectID) else { return }
         let known = Set(library.faces.map(\.id))
-        let added = project.adding(faceIDs.filter(known.contains))
-        update(added)
-        status = "\(counted(added.faceIDs.count - project.faceIDs.count, "font")) added to \(project.name)."
+        let valid = faceIDs.filter(known.contains)
+        let requested = Set(valid)
+        let existing = Set(project.faceIDs)
+        let newCount = requested.subtracting(existing).count
+        let alreadyCount = requested.intersection(existing).count
+        update(project.adding(valid))
+        status = TypecaseText.addStatus(added: newCount, alreadyThere: alreadyCount, project: project.name)
     }
 
     func deleteProject(_ id: UUID) {
