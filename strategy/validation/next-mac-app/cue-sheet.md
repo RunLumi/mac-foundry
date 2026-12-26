@@ -12,11 +12,11 @@
 
 **Offer hypothesis:** one-time **$29.99** on the U.S. Mac App Store. No buyer has accepted this price. The proposed store name is not selected.
 
-## Current alternatives and prices
+## Earlier alternatives and prices
 
-Checked against public U.S. vendor pages on 2026-12-17. Prices can change.
+This table is a 2026-12-17 snapshot. See the [2026-12-26 market refresh](2026-12-26.md) for current prices, buyer jobs, and source links.
 
-| Alternative | Current U.S. price | Specific job and overlap |
+| Alternative | Price in the 2026-12-17 snapshot | Specific job and overlap |
 |---|---:|---|
 | [CueDB](https://cuedb.com/pricing) | $17.99 month to month, or $14.99/month billed yearly ($179.88/year). The free plan cannot export cue sheets. | Cloud project tool that imports cues from DAWs, Excel, and CSV; paid export includes PRO cue sheets such as RapidCue and MusicForce. This already handles several DAW inputs and U.S.-relevant outputs ([export details](https://support.cuedb.com/article/79-export-cue-sheet)). |
 | [PT Music Sheets](https://petegates.com/pt-sheets) | $150 one-time lifetime license. | Mac app for building cue sheets from Pro Tools sessions, tracking production music, and exporting Excel, PDF, and music lists. Works offline after activation. |
@@ -55,23 +55,23 @@ The broad query may include uses unrelated to film composers. A returned zero is
 
 ## Differentiation hypothesis
 
-The only plausible gap to test is a small, local Mac tool that accepts a few common DAW exports and creates U.S.-relevant cue sheets with no account and a one-time price. “Turns markers into a cue sheet” is not a defensible differentiator by itself: CueDB and the new Smart Cue Sheet already advertise broad marker import and export.
+A possible gap remains a small local Mac tool for non-Pro-Tools markers and verified U.S. recipient formats. The current CueSheet app has not implemented those formats or recipient-specific templates. Music Cue Manager already advertises local Mac processing and ASCAP/BMI templates; Smart Cue Sheet advertises wider imports. Marker conversion alone is not a defensible differentiator.
 
 Support for U.S. rights formats, offline handling, exact timecode behavior, and simpler setup remain unverified. Do not claim acceptance by ASCAP, BMI, SESAC, or any production company before testing its current template and output with the relevant recipient.
 
 ## Score and gates
 
-Current desk score under STRATEGY.md §5.3: **47/100**, confidence low.
+Current desk score under STRATEGY.md §5.3: **44/100**, confidence low. The 2026-12-26 refresh reduced only the competitive-weakness rating.
 
 | Criterion | Rating | Points | Basis |
 |---|---:|---:|---|
 | Purchase intent and willingness to pay | 3/5 | 15/25 | Paid alternatives exist, but no commitment has been made to this product. |
 | Economic pain, frequency, and urgency | 3/5 | 12/20 | Several first-hand workflow reports; most are from 2016–2020 and frequency for U.S. composers is unknown. |
 | Reachable distribution and acquisition economics | 1/5 | 4/20 | Semrush Mac query estimate is 0; Apple Ads value and a reachable channel are unknown. |
-| Competitive weakness and reason to switch | 2/5 | 6/15 | CueDB and Smart Cue Sheet cover broad imports; a U.S.-focused local advantage is not proven. |
+| Competitive weakness and reason to switch | 1/5 | 3/15 | Music Cue Manager and CueARC publicly overlap the local cue-sheet job; no tested recipient-accepted output advantage exists. |
 | Low maintenance, support, and security burden | 2/5 | 4/10 | DAW formats, frame rates, rights codes, and templates create support and correctness work. |
 | Customer adjacency and native/local advantage | 3/5 | 6/10 | Mac creative professionals fit the studio, but no current customer channel is established. |
-| **Total** |  | **47/100** |  |
+| **Total** |  | **44/100** |  |
 
 Paid commitments remain **0 of 3**. Production requires a score of at least 70/100, three independent paid commitments at $29.99 for this same job, a plausible channel, and the other repo gates.
 

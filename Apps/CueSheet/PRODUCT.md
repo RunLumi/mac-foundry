@@ -1,6 +1,6 @@
 # CueSheet
 
-Status: engineering preview built before the production gate by founder decision ([0004](../../strategy/decisions/0004-build-cuesheet-before-gate.md)). Not validated, not released, not submitted. Desk score 47/100, 0 of 3 paid commitments ([brief](../../strategy/validation/next-mac-app/cue-sheet.md)).
+Status: engineering preview built before the production gate by founder decision ([0004](../../strategy/decisions/0004-build-cuesheet-before-gate.md)). Not validated, not released, not submitted. Desk score 44/100, 0 of 3 paid commitments ([brief](../../strategy/validation/next-mac-app/cue-sheet.md)).
 
 Internal project key: CueSheet. The App Store name is not selected.
 
