@@ -7,6 +7,8 @@ struct ContentView: View {
     let store: SheetStore
     @State private var showingImporter = false
     @State private var showingCredits = false
+    /// Set while the per-cue credits editor is up. Identifies the cue whose credits are edited.
+    @State private var cueCreditsTarget: CueCreditsTarget?
     /// Set while the replace-changes confirmation is up. Holds the project to open once the user confirms.
     @State private var pendingOpen: PendingOpen?
     @State private var showingReplaceConfirmation = false
@@ -15,6 +17,11 @@ struct ContentView: View {
     @State private var showingImportConfirmation = false
 
     private static let importTypes: [UTType] = [.commaSeparatedText, .tabSeparatedText, .plainText, .text]
+
+    /// Identifies the cue whose own credits the editor sheet edits. Used with `.sheet(item:)`.
+    struct CueCreditsTarget: Identifiable {
+        let id: Cue.ID
+    }
 
     /// What to do once unsaved changes are confirmed as replaceable: show the open panel, or open a dropped project.
     private enum PendingOpen {
@@ -60,6 +67,9 @@ struct ContentView: View {
         .sheet(isPresented: $showingCredits) {
             CreditsEditor(store: store)
         }
+        .sheet(item: $cueCreditsTarget) { target in
+            CreditsEditor(store: store, cueID: target.id)
+        }
         .alert("CueSheet", isPresented: alertPresented) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -94,7 +104,9 @@ struct ContentView: View {
         if store.sheet.cues.isEmpty {
             EmptyState { requestImport(.panel) }
         } else {
-            LedgerView(store: store)
+            LedgerView(store: store) { id in
+                cueCreditsTarget = CueCreditsTarget(id: id)
+            }
         }
     }
 
@@ -153,13 +165,27 @@ struct ContentView: View {
             exportPDF: { beginExport(.pdf) },
             nextIssue: { store.selectNextIssue() },
             editCredits: { showingCredits = true },
+            editSelectedCueCredits: { editSelectedCueCredits() },
             openProject: { requestOpen(.panel) },
             saveProject: { saveProject() },
             saveProjectAs: { saveProjectAs() },
             canExport: !store.sheet.cues.isEmpty,
             canSelectIssue: store.canSelectIssue,
-            canSave: store.canSave
+            canSave: store.canSave,
+            canEditSelectedCueCredits: selectedCueExists
         )
+    }
+
+    /// True when a cue is selected in the ledger and still exists on the sheet.
+    private var selectedCueExists: Bool {
+        guard let id = store.selection else { return false }
+        return store.sheet.cues.contains { $0.id == id }
+    }
+
+    /// Opens the credits editor for the selected cue. Does nothing when no cue is selected.
+    private func editSelectedCueCredits() {
+        guard let id = store.selection, selectedCueExists else { return }
+        cueCreditsTarget = CueCreditsTarget(id: id)
     }
 
     // MARK: - Projects

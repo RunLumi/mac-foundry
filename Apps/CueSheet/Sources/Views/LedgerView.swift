@@ -3,6 +3,8 @@ import SwiftUI
 /// The cue list as a native table. Titles and usage are edited in place; timecode is read-only.
 struct LedgerView: View {
     let store: SheetStore
+    /// Opens the per-cue credits editor for the given cue.
+    let onEditCredits: (Cue.ID) -> Void
     @Environment(\.colorSchemeContrast) private var contrast
 
     var body: some View {
@@ -10,7 +12,11 @@ struct LedgerView: View {
         let issuesByCue = Dictionary(grouping: store.cueIssues, by: \.cueID)
         Table(store.sheet.cues, selection: selection) {
             TableColumn("Cue") { cue in
-                CueNumberCell(cue: cue, issues: issuesByCue[cue.id] ?? [])
+                CueNumberCell(
+                    cue: cue,
+                    issues: issuesByCue[cue.id] ?? [],
+                    hasCustomCredits: store.hasOverride(cue.id)
+                )
             }
             .width(min: 64, ideal: 84)
 
@@ -50,6 +56,14 @@ struct LedgerView: View {
         .scrollContentBackground(.hidden)
         .background(Palette.surface(increased: increased))
         .accessibilityIdentifier("ledger")
+        .contextMenu(forSelectionType: Cue.ID.self) { ids in
+            if let id = ids.first {
+                Button("Edit Credits for This Cue…") { onEditCredits(id) }
+                if store.hasOverride(id) {
+                    Button("Reset to Sheet Credits") { store.setOverride(nil, for: id) }
+                }
+            }
+        }
     }
 
     private var selection: Binding<Cue.ID?> {

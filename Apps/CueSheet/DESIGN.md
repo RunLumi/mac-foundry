@@ -58,7 +58,7 @@ System font; 20 pt semibold production title; 13 pt rows; 11 pt column headings 
 
 ## Keyboard path
 
-⌘O Import Markers · ⇧⌘O Open Project · ⌘S Save Project · ⇧⌘S Save Project As · ⌘E Export CSV · ⇧⌘E Export PDF · ⌥⌘↓ Next Issue · ⌘K Edit Credits · arrows move in the ledger · Return edits the selected title.
+⌘O Import Markers · ⇧⌘O Open Project · ⌘S Save Project · ⇧⌘S Save Project As · ⌘E Export CSV · ⇧⌘E Export PDF · ⌥⌘↓ Next Issue · ⌘K Edit Credits · ⌥⌘K Edit Credits for Selected Cue · arrows move in the ledger · Return edits the selected title.
 
 ## Implementation notes (slice 1, 2026-12-19)
 
@@ -77,3 +77,8 @@ System font; 20 pt semibold production title; 13 pt rows; 11 pt column headings 
 - Import Markers (toolbar, ⌘O, empty state or a dropped marker file) asks "Replace the edited cues?" when the cues differ from the last save or open; credits and header edits survive an import, so they alone never ask. Destructive button "Import and Replace", Cancel is the default.
 - Quitting with unsaved changes asks "Save changes to “<project>” before quitting?" with Save (Save… for an untitled sheet, which opens the save panel), Don’t Save (⌘D) and Cancel (Esc). Quitting continues only after a successful save; a cancelled panel or a failed write keeps the app open with the sheet intact.
 - Not yet: Open Recent, a Finder document icon. The two prompts have not been reviewed on screen (screen locked).
+
+## Implementation notes (slice 5, per-cue credits, 2026-12-26)
+
+- A cue with its own credits shows a person.2.fill symbol after its number, labelled "Custom credits" with a help tip. The state is never shown by colour alone.
+- The per-cue editor reuses the sheet-level editor. Its heading names the cue number, and its subtitle says only this cue uses these credits. "Use Sheet Credits" removes the override and dismisses. Rows that start from the sheet credits get fresh IDs.
