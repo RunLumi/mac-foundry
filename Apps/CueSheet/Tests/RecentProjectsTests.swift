@@ -72,16 +72,18 @@ final class RecentProjectsStoreTests: XCTestCase {
     private var defaults: UserDefaults!
     private var folder: URL!
 
-    override func setUpWithError() throws {
+    override func setUp() async throws {
+        try await super.setUp()
         suiteName = "CueSheetRecentTests-\(UUID().uuidString)"
         defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
         folder = FileManager.default.temporaryDirectory.appendingPathComponent("cuesheet-recent-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     }
 
-    override func tearDownWithError() throws {
+    override func tearDown() async throws {
         defaults.removePersistentDomain(forName: suiteName)
         try? FileManager.default.removeItem(at: folder)
+        try await super.tearDown()
     }
 
     /// A synthetic file. Its bytes are never read by the list.
