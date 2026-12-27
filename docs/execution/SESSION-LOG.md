@@ -1542,3 +1542,10 @@ This file is the short durable handoff history. See [PROGRESS.md](PROGRESS.md) f
 CueSheet Open Recent (slice 7). Targeted tests 65 pass, Release build ok; full suite not completed (fixture reads hang in this session). Not validated or submitted.
 ## 20261226-2239 mac-improve Typecase
 Add Selection to Project command, accurate add status, localized licence-status label. 75 unit tests pass, Release build ok; UI tests not run (screen locked). No submission (hold per release queue).
+
+## 2026-12-27 — daily niche app (no build, queue ranks 41–45)
+- Branch `claude/daily-app-20261227` from `origin/main` `8d4eb8a`, worktree under `/Volumes/SSD/mac-foundry-build`. The shared checkout's files were not touched.
+- No app scaffolded: the production gate still has 0 paid commitments and decision 0004 covers CueSheet only. Screened the next five unscreened queue entries instead.
+- Results: ranks 41–44 rejected because existing Mac or web tools already do the jobs (Promptbook, PatchSmith and load·in, Pozotron, ProducerGrid). Rank 45 (release form matcher) parked: one published account puts the cost at a week of sorting plus $2,000, but no buyer for a local Mac tool was found.
+- Unverified: findings come from vendor pages, forum posts, a video and public work profiles. No competing app was installed and no buyer was contacted. No code changed, so no app build was run.
+- Next action: founder changes the daily scheduled task to queue research or records a decision that allows daily builds. Add the rank 45 questions to the CueSheet and rank 38 interviews.
