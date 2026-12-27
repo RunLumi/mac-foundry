@@ -46,3 +46,11 @@ Entries below record only what was actually run.
 - `xcodebuild build -configuration Release … CODE_SIGNING_ALLOWED=NO`: BUILD SUCCEEDED, no warnings from CueSheet sources.
 - Root `swift test`: exit 0 (same base, run in the ShareReady worktree this run).
 - **Not run:** the 16 fixture tests (hosted app hangs reading `/Volumes/SSD`; screen locked, `CGSSessionScreenIsLocked = true`); CueSheetUITests and the accessibility audit; the quit alert, save panel and import confirmation on screen; ⌘Q in a signed sandboxed build.
+
+### 2026-12-27, XCTest actor-isolated lifecycle fix
+
+- Exact code commit: `c1b216fa2caef6e1ff51cc66a945d706e29d217a` (based on `origin/main` `7ab78857cea95723119c80a73f329f10535db17b`).
+- Main CI run [52053325333](https://github.com/RunLumi/mac-foundry/actions/runs/52053325333), after PR [#144](https://github.com/RunLumi/mac-foundry/pull/144), failed while compiling `RecentProjectsTests.swift`: synchronous XCTest setup and teardown accessed `@MainActor` state from nonisolated overrides. The test fixture now uses XCTest's asynchronous setup and teardown methods.
+- Toolchain: Xcode 27.3 (27C47), Swift 6.4.4.
+- `xcodebuild -project CueSheet.xcodeproj -scheme CueSheet -configuration Debug -destination 'platform=macOS' -derivedDataPath /Volumes/SSD/mac-foundry-build/cuesheet-ci-fix-20261227/dd CODE_SIGNING_ALLOWED=NO -only-testing:CueSheetTests/RecentProjectsStoreTests test`: **9 tests, 0 failures, TEST SUCCEEDED** on the exact code commit.
+- Full scheme `xcodebuild test` was also attempted with the same derived-data path. It did not finish: Xcode waited for a test worker to materialize during `MarkerImportTests`; the run was interrupted after 130 seconds. This is not a full-suite pass. The targeted test result is `/Volumes/SSD/mac-foundry-build/cuesheet-ci-fix-20261227/dd/Logs/Test/Test-CueSheet-2026.12.27_12-16-41-+0700.xcresult`.
