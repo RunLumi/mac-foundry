@@ -71,6 +71,32 @@ final class EditHistoryTests: XCTestCase {
         XCTAssertEqual(store.sheet.cues.count, imported)
     }
 
+    func testUndoSelectsTheRestoredCue() {
+        let store = SheetStore()
+        store.importText("Name,Start\nA,0:00\nB,0:10\nC,0:20\n")
+        guard store.sheet.cues.count == 3 else { return XCTFail("fixture did not import") }
+        let second = store.sheet.cues[1].id
+        store.setTitle("Renamed", for: second)
+        store.selection = store.sheet.cues[2].id
+        store.undo()
+        XCTAssertEqual(store.selection, second)
+        XCTAssertEqual(store.sheet.cues[1].title, "B")
+        store.selection = nil
+        store.redo()
+        XCTAssertEqual(store.selection, second)
+    }
+
+    func testFirstChangedCueIDIgnoresUnchangedAndHandlesAdditions() {
+        let a = Cue(title: "A", start: Timecode(frames: 0, rate: .fps24)!)
+        var b = a
+        XCTAssertNil(SheetStore.firstChangedCueID(from: [a], to: [a]))
+        b.title = "B"
+        XCTAssertEqual(SheetStore.firstChangedCueID(from: [a], to: [b]), a.id)
+        let c = Cue(title: "C", start: Timecode(frames: 24, rate: .fps24)!)
+        XCTAssertEqual(SheetStore.firstChangedCueID(from: [a], to: [a, c]), c.id)
+        XCTAssertNil(SheetStore.firstChangedCueID(from: [a, c], to: [a]))
+    }
+
     func testOpenProjectClearsHistory() {
         let store = SheetStore()
         store.setProduction("X")
