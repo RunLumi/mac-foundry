@@ -4,7 +4,7 @@
 
 ## Buyer and job
 
-**Buyer hypothesis:** an independent U.S. film or television composer or music editor who uses a Mac and personally prepares a cue sheet for a production company or performing-rights registration. Whether the composer, publisher, or production company is the actual payer is unknown.
+**Buyer and payer hypothesis:** a U.S. production company usually owns delivery. The task may land on its producer, post supervisor, editor, or music supervisor; a composer may prepare the sheet. This is one vendor’s description, not a representative study. The Mac user, person responsible for preparation, and payer may differ; the actual US$29.99 buyer remains unknown ([Cue Sheet Services](https://www.cuesheetservices.com/)).
 
 **Job hypothesis:** turn DAW markers into a cue sheet with cue titles, timecodes, durations, usage codes, writers, publishers, and shares, then export a usable spreadsheet or PDF without uploading session files.
 
@@ -14,7 +14,7 @@
 
 ## Earlier alternatives and prices
 
-This table is a 2026-12-17 snapshot. See the [2026-12-26 market refresh](2026-12-26.md) for current prices, buyer jobs, and source links.
+This table is a 2026-12-17 snapshot. See the [2026-12-28 market refresh](2026-12-28.md) for current prices, buyer jobs, and source links.
 
 | Alternative | Price in the 2026-12-17 snapshot | Specific job and overlap |
 |---|---:|---|
@@ -55,7 +55,7 @@ The broad query may include uses unrelated to film composers. A returned zero is
 
 ## Differentiation hypothesis
 
-A possible gap remains a small local Mac tool for non-Pro-Tools markers and verified U.S. recipient formats. The current CueSheet app has not implemented those formats or recipient-specific templates. Music Cue Manager already advertises local Mac processing and ASCAP/BMI templates; Smart Cue Sheet advertises wider imports. Marker conversion alone is not a defensible differentiator.
+A narrow advantage is not established. Music Cue Manager already advertises local Mac imports and ASCAP/BMI templates, with three free credits; its paid U.S. price is unknown. Smart Cue Sheet advertises wider marker inputs, while CueARC sells cue-sheet creation at the same proposed price. CueSheet has no recipient-specific templates or independently checked accepted output. Marker conversion alone is not a defensible differentiator.
 
 Support for U.S. rights formats, offline handling, exact timecode behavior, and simpler setup remain unverified. Do not claim acceptance by ASCAP, BMI, SESAC, or any production company before testing its current template and output with the relevant recipient.
 
@@ -66,7 +66,7 @@ Current desk score under STRATEGY.md §5.3: **44/100**, confidence low. The 2026
 | Criterion | Rating | Points | Basis |
 |---|---:|---:|---|
 | Purchase intent and willingness to pay | 3/5 | 15/25 | Paid alternatives exist, but no commitment has been made to this product. |
-| Economic pain, frequency, and urgency | 3/5 | 12/20 | Several first-hand workflow reports; most are from 2016–2020 and frequency for U.S. composers is unknown. |
+| Economic pain, frequency, and urgency | 3/5 | 12/20 | Several first-hand workflow reports; most are from 2016–2020 and current U.S. production-side job frequency is unknown. |
 | Reachable distribution and acquisition economics | 1/5 | 4/20 | Semrush Mac query estimate is 0; Apple Ads value and a reachable channel are unknown. |
 | Competitive weakness and reason to switch | 1/5 | 3/15 | Music Cue Manager and CueARC publicly overlap the local cue-sheet job; no tested recipient-accepted output advantage exists. |
 | Low maintenance, support, and security burden | 2/5 | 4/10 | DAW formats, frame rates, rights codes, and templates create support and correctness work. |

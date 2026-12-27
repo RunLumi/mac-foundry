@@ -4,7 +4,7 @@ Status: engineering preview built before the production gate by founder decision
 
 Internal project key: CueSheet. The App Store name is not selected.
 
-**Buyer hypothesis:** an independent U.S. film or television composer or music editor on a Mac who prepares the music cue sheet for a production company or rights registration.
+**Buyer and payer hypothesis:** a U.S. production company usually owns delivery; preparation may land on a producer, post supervisor, editor, music supervisor, or composer. The actual Mac user and payer are unknown; this comes from one vendor description, not a representative study.
 
 **Job:** turn DAW markers into a cue sheet (cue number, title, usage, in and out timecode, duration, composers and publishers with society and share) and export a spreadsheet or PDF without uploading session files.
 
