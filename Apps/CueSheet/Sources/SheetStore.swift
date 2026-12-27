@@ -257,11 +257,19 @@ final class SheetStore {
         history.record(snapshot)
     }
 
+    /// The first cue in `new` that is absent from `old` or differs from it, or nil when the cues are unchanged.
+    static func firstChangedCueID(from old: [Cue], to new: [Cue]) -> Cue.ID? {
+        let before = Dictionary(old.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        return new.first { before[$0.id] != $0 }?.id
+    }
+
     private func restore(_ state: EditSnapshot) {
+        let changed = Self.firstChangedCueID(from: sheet.cues, to: state.sheet.cues)
         sheet = state.sheet
         sourceText = state.sourceText
         importNote = state.importNote
         if let id = selection, !state.sheet.cues.contains(where: { $0.id == id }) { selection = nil }
+        if let changed { selection = changed }
     }
 
     var canUndo: Bool { history.canUndo }
