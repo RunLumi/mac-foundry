@@ -72,14 +72,17 @@ final class RecentProjectsStoreTests: XCTestCase {
     private var defaults: UserDefaults!
     private var folder: URL!
 
-    override func setUpWithError() throws {
+    override func setUp() async throws {
         suiteName = "CueSheetRecentTests-\(UUID().uuidString)"
-        defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        guard let suiteDefaults = UserDefaults(suiteName: suiteName) else {
+            throw NSError(domain: "CueSheetTests", code: 1, userInfo: [NSLocalizedDescriptionKey: "Could not create the temporary UserDefaults suite."])
+        }
+        defaults = suiteDefaults
         folder = FileManager.default.temporaryDirectory.appendingPathComponent("cuesheet-recent-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     }
 
-    override func tearDownWithError() throws {
+    override func tearDown() async throws {
         defaults.removePersistentDomain(forName: suiteName)
         try? FileManager.default.removeItem(at: folder)
     }
