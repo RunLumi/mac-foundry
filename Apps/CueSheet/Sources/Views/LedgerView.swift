@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The cue list as a native table. Titles and usage are edited in place; timecode is read-only.
+/// The cue list as a native table. Numbers, titles and usage are edited in place; timecode is read-only.
 struct LedgerView: View {
     let store: SheetStore
     /// Opens the per-cue credits editor for the given cue.
@@ -17,10 +17,11 @@ struct LedgerView: View {
                 CueNumberCell(
                     cue: cue,
                     issues: issuesByCue[cue.id] ?? [],
-                    hasCustomCredits: store.hasOverride(cue.id)
+                    hasCustomCredits: store.hasOverride(cue.id),
+                    number: numberBinding(for: cue)
                 )
             }
-            .width(min: 64, ideal: 84)
+            .width(min: 80, ideal: 100)
 
             TableColumn("Title") { cue in
                 TextField("Title", text: titleBinding(for: cue))
@@ -83,6 +84,10 @@ struct LedgerView: View {
 
     private var selection: Binding<Cue.ID?> {
         Binding(get: { store.selection }, set: { store.selection = $0 })
+    }
+
+    private func numberBinding(for cue: Cue) -> Binding<String> {
+        Binding(get: { cue.number }, set: { store.setNumber($0, for: cue.id) })
     }
 
     private func titleBinding(for cue: Cue) -> Binding<String> {
