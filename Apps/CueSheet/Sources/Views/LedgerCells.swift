@@ -1,11 +1,12 @@
 import SwiftUI
 
-/// Cue number, with a warning symbol and the issue sentences when the cue has problems.
+/// Editable cue number, with a warning symbol and the issue sentences when the cue has problems.
 struct CueNumberCell: View {
     let cue: Cue
     let issues: [CueIssue]
     /// True when the cue has its own credits. Shown as a symbol with a label, never colour alone.
     let hasCustomCredits: Bool
+    let number: Binding<String>
 
     var body: some View {
         let messages = issues.map(\.message).joined(separator: " ")
@@ -17,8 +18,10 @@ struct CueNumberCell: View {
                     .accessibilityLabel(String(localized: "Has issues"))
                     .accessibilityValue(messages)
             }
-            Text(cue.number.trimmedText.isEmpty ? "—" : cue.number)
+            TextField(String(localized: "Cue"), text: number)
+                .textFieldStyle(.plain)
                 .monospacedDigit()
+                .accessibilityLabel(String(localized: "Cue number for \(cue.title)"))
             if hasCustomCredits {
                 Image(systemName: "person.2.fill")
                     .foregroundStyle(.secondary)

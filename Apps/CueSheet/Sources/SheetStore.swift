@@ -216,6 +216,10 @@ final class SheetStore {
         edit { $0.episode = text }
     }
 
+    func setNumber(_ number: String, for id: Cue.ID) {
+        updateCue(id) { $0.number = number }
+    }
+
     func setTitle(_ title: String, for id: Cue.ID) {
         updateCue(id) { $0.title = title }
     }
