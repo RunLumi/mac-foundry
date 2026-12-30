@@ -55,6 +55,41 @@ struct UsagePicker: View {
     }
 }
 
+/// An In or Out timecode edited in place. Commits on submit and when focus leaves. A rejected entry reverts to the current value.
+struct TimecodeCell: View {
+    /// The formatted current value. The draft follows it whenever it changes.
+    let value: String
+    /// Shown while the field is empty, such as the Out time of a cue that has none.
+    let prompt: String
+    let accessibilityLabel: String
+    /// Applies the typed text. Returns false when the text is not a timecode.
+    let onCommit: (String) -> Bool
+    @State private var draft = ""
+    @FocusState private var isFocused: Bool
+
+    var body: some View {
+        TextField(prompt, text: $draft)
+            .textFieldStyle(.plain)
+            .monospacedDigit()
+            .multilineTextAlignment(.trailing)
+            .frame(maxWidth: .infinity, alignment: .trailing)
+            .focused($isFocused)
+            .onSubmit(commit)
+            .onChange(of: isFocused) { _, focused in
+                if !focused { commit() }
+            }
+            .onChange(of: value) { _, newValue in
+                draft = newValue
+            }
+            .onAppear { draft = value }
+            .accessibilityLabel(accessibilityLabel)
+    }
+
+    private func commit() {
+        if !onCommit(draft) { draft = value }
+    }
+}
+
 /// Duration in monospaced digits, or a prompt when the out-time is missing.
 struct DurationCell: View {
     let cue: Cue
