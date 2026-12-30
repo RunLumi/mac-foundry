@@ -117,6 +117,12 @@ struct Cue: Sendable, Hashable, Codable, Identifiable {
     var duration: Timecode? {
         end.flatMap { Timecode.duration(from: start, to: $0) }
     }
+
+    /// True when an out-time is set but is earlier than the in-time, so no duration exists.
+    var endsBeforeStart: Bool {
+        guard let end else { return false }
+        return end.frames < start.frames
+    }
 }
 
 /// A project's cue sheet. Composers and publishers apply to every cue in this first slice.
