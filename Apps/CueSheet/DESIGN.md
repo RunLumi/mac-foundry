@@ -85,3 +85,5 @@ System font; 20 pt semibold production title; 13 pt rows; 11 pt column headings 
 - The per-cue editor reuses the sheet-level editor. Its heading names the cue number, and its subtitle says only this cue uses these credits. "Use Sheet Credits" removes the override and dismisses. Rows that start from the sheet credits get fresh IDs.
 
 **Implementation update (mac-improve 20261230-1036):** In and Out timecodes are edited in place in the ledger (Return or focus loss commits; an unreadable entry reverts; an empty Out clears it). Unit-tested only; no on-screen review, UI test or accessibility audit ran. An Out earlier than In is not yet flagged.
+
+**Implementation update (next-mac-app 20261231-0443):** The ledger has an editable Library column between Title and Usage (empty shows "Original score" as a prompt). Edits are undoable and saved in the project; the CSV already carried the field, and the PDF still omits it. Unit-tested only; no on-screen review, UI test or accessibility audit ran.
