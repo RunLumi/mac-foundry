@@ -98,6 +98,8 @@ struct OperatorView: View {
             canNext: show.canSelectNext)
     }
 
+    private var schedule: ShowSchedule { ShowSchedule(cues: show.cues) }
+
     private var actions: OperatorActions {
         OperatorActions(
             state: commandState,
@@ -120,6 +122,8 @@ struct OperatorView: View {
         HSplitView {
             VStack(alignment: .leading, spacing: 10) {
                 WorkspaceTitle(String(localized: "Run of show"))
+                Text(ShowText.scheduleSummary(cueCount: show.cues.count, totalSeconds: schedule.totalSeconds))
+                    .font(.caption).foregroundStyle(.foundrySecondary)
                 HStack {
                     Button("Import", systemImage: "folder") { importing = true }.disabled(show.running)
                     Button("Save CSV", systemImage: "square.and.arrow.up") {
@@ -149,22 +153,33 @@ struct OperatorView: View {
                                 Image(systemName: i == show.index ? "play.circle.fill" : "circle")
                                 VStack(alignment: .leading) { Text(cue.title).bold(); Text(cue.speaker).foregroundStyle(.foundrySecondary) }
                                 Spacer()
-                                Text(ShowText.duration(seconds: cue.seconds)).monospacedDigit()
+                                VStack(alignment: .trailing) {
+                                    Text(ShowText.duration(seconds: cue.seconds)).monospacedDigit()
+                                    Text(ShowText.startOffsetBadge(seconds: schedule.startOffset(of: i)))
+                                        .font(.caption).monospacedDigit().foregroundStyle(.foundrySecondary)
+                                }
                             }
                         }
                         .buttonStyle(.plain)
                         .disabled(show.running)
                         .accessibilityLabel(ShowText.cueRow(
-                            title: cue.title, speaker: cue.speaker, seconds: cue.seconds, isCurrent: i == show.index))
+                            title: cue.title, speaker: cue.speaker, seconds: cue.seconds, isCurrent: i == show.index,
+                            plannedStart: schedule.startOffset(of: i)))
                     }
                 }
             }.padding(18).frame(minWidth: 270)
             VStack(spacing: 20) {
                 Text(show.current?.title ?? String(localized: "No cue")).font(.title.bold())
                 TimelineView(.periodic(from: .now, by: 0.2)) { _ in
-                    Text(show.clockText()).font(.system(size: 66, weight: .bold, design: .monospaced))
-                        .foregroundStyle(show.clockTone.color(normal: .primary))
-                        .accessibilityLabel(ShowText.clockStatus(remaining: show.remaining))
+                    VStack(spacing: 4) {
+                        Text(show.clockText()).font(.system(size: 66, weight: .bold, design: .monospaced))
+                            .foregroundStyle(show.clockTone.color(normal: .primary))
+                            .accessibilityLabel(ShowText.clockStatus(remaining: show.remaining))
+                        if ClockTone.showsOvertimeLabel(remaining: show.remaining) {
+                            Text(ShowText.overtimeLabel).font(.caption.bold())
+                                .foregroundStyle(ClockTone.overtime.color(normal: .primary))
+                        }
+                    }
                 }
                 HStack {
                     Button("Previous") { show.select(show.index - 1) }.disabled(!show.canSelectPrevious)
@@ -246,10 +261,18 @@ struct ConfidenceView: View {
                     VStack(spacing: 12) {
                         Text(show.current?.title ?? String(localized: "Stand by")).font(.system(size: ConfidenceLayout.titleSize(height: geo.size.height), weight: .semibold)).lineLimit(2)
                         TimelineView(.periodic(from: .now, by: 0.2)) { _ in
-                            Text(show.clockText())
-                                .font(.system(size: ConfidenceLayout.clockSize(height: geo.size.height), weight: .bold, design: .monospaced))
-                                .minimumScaleFactor(0.3).lineLimit(1)
-                                .foregroundStyle(show.clockTone.color(normal: .white))
+                            VStack(spacing: 6) {
+                                Text(show.clockText())
+                                    .font(.system(size: ConfidenceLayout.clockSize(height: geo.size.height), weight: .bold, design: .monospaced))
+                                    .minimumScaleFactor(0.3).lineLimit(1)
+                                    .foregroundStyle(show.clockTone.color(normal: .white))
+                                if ClockTone.showsOvertimeLabel(remaining: show.remaining) {
+                                    Text(ShowText.overtimeLabel)
+                                        .font(.system(size: ConfidenceLayout.nextSize(height: geo.size.height), weight: .bold))
+                                        .foregroundStyle(ClockTone.overtime.color(normal: .white))
+                                        .lineLimit(1)
+                                }
+                            }
                         }
                         if show.lowerThird { Text(show.current?.speaker ?? "").font(.system(size: ConfidenceLayout.speakerSize(height: geo.size.height))).lineLimit(1) }
                         if show.showNextCue, let next = show.next {

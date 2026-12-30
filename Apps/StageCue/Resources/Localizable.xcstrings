@@ -233,6 +233,84 @@
         }
       }
     },
+    "%lld cue · %@ planned": {
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "%lld Cue · %@ geplant" } },
+        "es": { "stringUnit": { "state": "translated", "value": "%lld cue · %@ previstos" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "%lld cue · %@ prévu" } },
+        "it": { "stringUnit": { "state": "translated", "value": "%lld cue · %@ pianificati" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "キュー %lld 件 · 予定 %@" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "큐 %lld개 · 예정 %@" } },
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "%lld cue · %@ planejados" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "%lld cue · %@ dự kiến" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%lld 个提示 · 计划 %@" } }
+      }
+    },
+    "%lld cues · %@ planned": {
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "%lld Cues · %@ geplant" } },
+        "es": { "stringUnit": { "state": "translated", "value": "%lld cues · %@ previstos" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "%lld cues · %@ prévu" } },
+        "it": { "stringUnit": { "state": "translated", "value": "%lld cue · %@ pianificati" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "キュー %lld 件 · 予定 %@" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "큐 %lld개 · 예정 %@" } },
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "%lld cues · %@ planejados" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "%lld cue · %@ dự kiến" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%lld 个提示 · 计划 %@" } }
+      }
+    },
+    "starts at %@": {
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "beginnt bei %@" } },
+        "es": { "stringUnit": { "state": "translated", "value": "empieza en %@" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "commence à %@" } },
+        "it": { "stringUnit": { "state": "translated", "value": "inizia alle %@" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "開始 %@" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "%@ 시작" } },
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "começa em %@" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "bắt đầu lúc %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "开始于 %@" } }
+      }
+    },
+    "%@, %@, %lld seconds, starts at %@": {
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "%@, %@, %lld Sekunden, beginnt bei %@" } },
+        "es": { "stringUnit": { "state": "translated", "value": "%@, %@, %lld segundos, empieza en %@" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "%@, %@, %lld secondes, commence à %@" } },
+        "it": { "stringUnit": { "state": "translated", "value": "%@, %@, %lld secondi, inizia alle %@" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "%@、%@、%lld 秒、開始 %@" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "%@, %@, %lld초, %@ 시작" } },
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "%@, %@, %lld segundos, começa em %@" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "%@, %@, %lld giây, bắt đầu lúc %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@，%@，%lld 秒，开始于 %@" } }
+      }
+    },
+    "Current cue: %@, %@, %lld seconds, starts at %@": {
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Aktueller Cue: %@, %@, %lld Sekunden, beginnt bei %@" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Cue actual: %@, %@, %lld segundos, empieza en %@" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Cue actuel : %@, %@, %lld secondes, commence à %@" } },
+        "it": { "stringUnit": { "state": "translated", "value": "Cue corrente: %@, %@, %lld secondi, inizia alle %@" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "現在のキュー: %@、%@、%lld 秒、開始 %@" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "현재 큐: %@, %@, %lld초, %@ 시작" } },
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Cue atual: %@, %@, %lld segundos, começa em %@" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Cue hiện tại: %@, %@, %lld giây, bắt đầu lúc %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "当前提示：%@，%@，%lld 秒，开始于 %@" } }
+      }
+    },
+    "Over time": {
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Überzeit" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Tiempo excedido" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Temps dépassé" } },
+        "it": { "stringUnit": { "state": "translated", "value": "Fuori tempo" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "時間超過" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "시간 초과" } },
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Tempo excedido" } },
+        "vi": { "stringUnit": { "state": "translated", "value": "Quá giờ" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "超时" } }
+      }
+    },
     "Run of show": {
       "localizations": {
         "de": {

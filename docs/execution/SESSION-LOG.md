@@ -1557,3 +1557,6 @@ Add Selection to Project command, accurate add status, localized licence-status 
 - Found for rank 2: Litigify's free court exhibit builder claims a combined PDF with index, slip sheets, page labels, Bates numbers and bookmarks. That overlaps most of LegalBinder. The ledger, its stop flags and the validation brief were not changed.
 - Unverified: findings come from vendor pages, reviews, a blog and one university study. No competing tool was run and no buyer was contacted. No code changed.
 - Next action: compare LegalBinder's 12-exhibit demo binder with Litigify's output, then the founder decides on rank 2. The founder also still needs to change the daily scheduled task to queue research or allow daily builds.
+
+## 2026-12-30 mac-improve — CueSheet slice 11 and StageCue
+CueSheet editable In/Out timecodes (PR 149). StageCue planned schedule and overtime label; no upload (store release blocked). UI checks not run.
