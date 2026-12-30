@@ -153,3 +153,26 @@ final class CueSheetValidationTests: XCTestCase {
         XCTAssertEqual(party("A", .composer, 2_500).percentText, "25")
     }
 }
+
+final class CueEndsBeforeStartTests: XCTestCase {
+    private func cue(start: Int, end: Int?) -> Cue {
+        Cue(number: "1M1", title: "T",
+            start: Timecode.fromSeconds(Double(start), rate: .fps24),
+            end: end.map { Timecode.fromSeconds(Double($0), rate: .fps24) })
+    }
+
+    func testOutEarlierThanInEndsBeforeStartAndHasNoDuration() {
+        let c = cue(start: 30, end: 20)
+        XCTAssertTrue(c.endsBeforeStart)
+        XCTAssertNil(c.duration)
+    }
+
+    func testMissingOutIsNotEndsBeforeStart() {
+        XCTAssertFalse(cue(start: 30, end: nil).endsBeforeStart)
+    }
+
+    func testEqualAndLaterOutAreNotEndsBeforeStart() {
+        XCTAssertFalse(cue(start: 10, end: 10).endsBeforeStart)
+        XCTAssertFalse(cue(start: 10, end: 20).endsBeforeStart)
+    }
+}

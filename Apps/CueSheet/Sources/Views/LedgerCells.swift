@@ -100,8 +100,8 @@ struct DurationCell: View {
                 .monospacedDigit()
                 .frame(maxWidth: .infinity, alignment: .trailing)
         } else {
-            Text("Needs out-time")
-                .foregroundStyle(.secondary)
+            Text(cue.endsBeforeStart ? "Out is before In" : "Needs out-time")
+                .foregroundStyle(cue.endsBeforeStart ? Palette.oxblood : .secondary)
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }
     }
