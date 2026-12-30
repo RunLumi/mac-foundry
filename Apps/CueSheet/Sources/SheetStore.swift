@@ -224,6 +224,33 @@ final class SheetStore {
         updateCue(id) { $0.title = title }
     }
 
+    /// Sets the In point from typed text at the sheet's frame rate. Returns false, and changes nothing, when the text is not a timecode
+    /// or the cue does not exist.
+    @discardableResult
+    func setStart(_ text: String, for id: Cue.ID) -> Bool {
+        guard let start = Timecode.parse(text.trimmedText, rate: sheet.rate),
+              sheet.cues.contains(where: { $0.id == id }) else { return false }
+        updateCue(id) { $0.start = start }
+        return true
+    }
+
+    /// Sets the Out point from typed text. Empty or whitespace-only text clears it. Returns false, and changes nothing,
+    /// when the text is not a timecode or the cue does not exist.
+    @discardableResult
+    func setEnd(_ text: String, for id: Cue.ID) -> Bool {
+        let trimmed = text.trimmedText
+        let end: Timecode?
+        if trimmed.isEmpty {
+            end = nil
+        } else {
+            guard let parsed = Timecode.parse(trimmed, rate: sheet.rate) else { return false }
+            end = parsed
+        }
+        guard sheet.cues.contains(where: { $0.id == id }) else { return false }
+        updateCue(id) { $0.end = end }
+        return true
+    }
+
     func setUsage(_ usage: UsageCode, for id: Cue.ID) {
         updateCue(id) { $0.usage = usage }
     }

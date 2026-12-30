@@ -83,3 +83,5 @@ System font; 20 pt semibold production title; 13 pt rows; 11 pt column headings 
 
 - A cue with its own credits shows a person.2.fill symbol after its number, labelled "Custom credits" with a help tip. The state is never shown by colour alone.
 - The per-cue editor reuses the sheet-level editor. Its heading names the cue number, and its subtitle says only this cue uses these credits. "Use Sheet Credits" removes the override and dismisses. Rows that start from the sheet credits get fresh IDs.
+
+**Implementation update (mac-improve 20261230-1036):** In and Out timecodes are edited in place in the ledger (Return or focus loss commits; an unreadable entry reverts; an empty Out clears it). Unit-tested only; no on-screen review, UI test or accessibility audit ran. An Out earlier than In is not yet flagged.

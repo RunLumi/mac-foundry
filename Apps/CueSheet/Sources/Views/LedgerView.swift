@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The cue list as a native table. Numbers, titles and usage are edited in place; timecode is read-only.
+/// The cue list as a native table. Numbers, titles, usage and In and Out timecodes are edited in place.
 struct LedgerView: View {
     let store: SheetStore
     /// Opens the per-cue credits editor for the given cue.
@@ -36,16 +36,22 @@ struct LedgerView: View {
             .width(min: 90, ideal: 110)
 
             TableColumn("In") { cue in
-                Text(cue.start.formatted())
-                    .monospacedDigit()
-                    .frame(maxWidth: .infinity, alignment: .trailing)
+                TimecodeCell(
+                    value: cue.start.formatted(),
+                    prompt: "—",
+                    accessibilityLabel: String(localized: "In timecode for cue \(cueName(cue))"),
+                    onCommit: { store.setStart($0, for: cue.id) }
+                )
             }
             .width(min: 100, ideal: 110)
 
             TableColumn("Out") { cue in
-                Text(cue.end?.formatted() ?? "—")
-                    .monospacedDigit()
-                    .frame(maxWidth: .infinity, alignment: .trailing)
+                TimecodeCell(
+                    value: cue.end?.formatted() ?? "",
+                    prompt: "—",
+                    accessibilityLabel: String(localized: "Out timecode for cue \(cueName(cue))"),
+                    onCommit: { store.setEnd($0, for: cue.id) }
+                )
             }
             .width(min: 100, ideal: 110)
 
@@ -92,5 +98,10 @@ struct LedgerView: View {
 
     private func titleBinding(for cue: Cue) -> Binding<String> {
         Binding(get: { cue.title }, set: { store.setTitle($0, for: cue.id) })
+    }
+
+    /// The cue number, or the title while the number is still empty, for accessibility labels.
+    private func cueName(_ cue: Cue) -> String {
+        cue.number.isEmpty ? cue.title : cue.number
     }
 }
