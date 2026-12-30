@@ -1,9 +1,32 @@
 import SwiftUI
+import FoundryCore
 
 enum ShowText {
     static func duration(seconds: Int) -> String {
         String(format: String(localized: "%llds"), Int64(seconds))
     }
+
+    /// Run-of-show header line, e.g. "3 cues · 21:00 planned".
+    static func scheduleSummary(cueCount: Int, totalSeconds: Int) -> String {
+        let planned = ShowClock.format(remaining: totalSeconds)
+        if cueCount == 1 {
+            return String(format: String(localized: "%lld cue · %@ planned"), Int64(cueCount), planned)
+        }
+        return String(format: String(localized: "%lld cues · %@ planned"), Int64(cueCount), planned)
+    }
+
+    /// Accessible planned start of a cue, e.g. "starts at 02:00".
+    static func startOffset(seconds: Int) -> String {
+        String(format: String(localized: "starts at %@"), ShowClock.format(remaining: seconds))
+    }
+
+    /// Visible planned start of a cue, e.g. "+02:00". Numeric only, so it needs no translation.
+    static func startOffsetBadge(seconds: Int) -> String {
+        "+" + ShowClock.format(remaining: seconds)
+    }
+
+    /// Caption shown under the clock while the countdown is past zero.
+    static var overtimeLabel: String { String(localized: "Over time") }
 
     static func warning(seconds: Int) -> String {
         String(format: String(localized: "Warning: %lld s"), Int64(seconds))
@@ -17,7 +40,15 @@ enum ShowText {
         String(format: String(localized: "NEXT  •  %@"), title)
     }
 
-    static func cueRow(title: String, speaker: String, seconds: Int, isCurrent: Bool) -> String {
+    /// `plannedStart`, when given, appends the cue's planned start for VoiceOver.
+    static func cueRow(title: String, speaker: String, seconds: Int, isCurrent: Bool, plannedStart: Int? = nil) -> String {
+        if let plannedStart {
+            let start = ShowClock.format(remaining: plannedStart)
+            if isCurrent {
+                return String(format: String(localized: "Current cue: %@, %@, %lld seconds, starts at %@"), title, speaker, Int64(seconds), start)
+            }
+            return String(format: String(localized: "%@, %@, %lld seconds, starts at %@"), title, speaker, Int64(seconds), start)
+        }
         if isCurrent {
             return String(format: String(localized: "Current cue: %@, %@, %lld seconds"), title, speaker, Int64(seconds))
         }

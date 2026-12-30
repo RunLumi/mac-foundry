@@ -12,6 +12,12 @@ final class LocalizationTests: XCTestCase {
         "Warning: %lld s",
         "Current cue: %@, %@, %lld seconds",
         "%lld seconds remaining",
+        "%lld cue · %@ planned",
+        "%lld cues · %@ planned",
+        "starts at %@",
+        "%@, %@, %lld seconds, starts at %@",
+        "Current cue: %@, %@, %lld seconds, starts at %@",
+        "Over time",
     ]
     /// Product name and the CSV header example legitimately stay the same in every language.
     private let identicalAllowed: Set<String> = ["Stage Cue", "Stage Cue for Mac", "title,speaker,seconds"]
@@ -60,7 +66,7 @@ final class LocalizationTests: XCTestCase {
             }
         }
         let union = keySets.values.reduce(into: Set<String>()) { $0.formUnion($1) }
-        // 46 keys in the catalog; the floor leaves room for keys added or moved to a plural form.
+        // 52 keys in the catalog; the floor leaves room for keys added or moved to a plural form.
         XCTAssertGreaterThanOrEqual(union.count, 44, "the catalog lost strings")
         for (language, keys) in keySets {
             XCTAssertEqual(keys, union, "\(language) is missing \(union.subtracting(keys).sorted())")

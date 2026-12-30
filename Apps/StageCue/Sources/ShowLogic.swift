@@ -27,6 +27,10 @@ enum ClockTone: Equatable {
     init(remaining: Int, warningSeconds: Int) {
         self = remaining < 0 ? .overtime : remaining <= warningSeconds ? .warning : .normal
     }
+    /// The "Over time" caption shows exactly when the countdown is below zero.
+    static func showsOvertimeLabel(remaining: Int) -> Bool {
+        ClockTone(remaining: remaining, warningSeconds: 0) == .overtime
+    }
     func color(normal color: Color) -> Color {
         switch self {
         case .overtime: Color.red
