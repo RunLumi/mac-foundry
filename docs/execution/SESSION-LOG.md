@@ -1549,3 +1549,11 @@ Add Selection to Project command, accurate add status, localized licence-status 
 - Results: ranks 41–44 rejected because existing Mac or web tools already do the jobs (Promptbook, PatchSmith and load·in, Pozotron, ProducerGrid). Rank 45 (release form matcher) parked: one published account puts the cost at a week of sorting plus $2,000, but no buyer for a local Mac tool was found.
 - Unverified: findings come from vendor pages, forum posts, a video and public work profiles. No competing app was installed and no buyer was contacted. No code changed, so no app build was run.
 - Next action: founder changes the daily scheduled task to queue research or records a decision that allows daily builds. Add the rank 45 questions to the CueSheet and rank 38 interviews.
+
+## 2026-12-30 — daily niche app (no build, queue ranks 46–50)
+- Branch `claude/daily-app-20261230` from `origin/main` `5bbd37d`, worktree under `/Volumes/SSD/mac-foundry-build`. The shared checkout's files were not touched.
+- No app scaffolded: the production gate still has 0 paid commitments and decision 0004 covers CueSheet only. Screened the next five unscreened queue entries instead.
+- Results: ranks 46–50 rejected because free or cheap tools already claim the jobs (Litigify's exhibit checker and deposition tool, PrivLogBuilder, PDF Owl, KENPAN and Acrobat Pro).
+- Found for rank 2: Litigify's free court exhibit builder claims a combined PDF with index, slip sheets, page labels, Bates numbers and bookmarks. That overlaps most of LegalBinder. The ledger, its stop flags and the validation brief were not changed.
+- Unverified: findings come from vendor pages, reviews, a blog and one university study. No competing tool was run and no buyer was contacted. No code changed.
+- Next action: compare LegalBinder's 12-exhibit demo binder with Litigify's output, then the founder decides on rank 2. The founder also still needs to change the daily scheduled task to queue research or allow daily builds.
