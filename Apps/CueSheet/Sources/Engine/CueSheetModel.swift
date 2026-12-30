@@ -95,6 +95,8 @@ struct Cue: Sendable, Hashable, Codable, Identifiable {
     var usage: UsageCode
     /// Credits for this cue only. Nil means the cue uses the sheet-level `CueSheet.parties`.
     var partiesOverride: [Party]?
+    /// Library or source the music comes from, such as a production library name. Nil or empty means original score.
+    var library: String?
 
     init(
         id: UUID = UUID(),
@@ -103,7 +105,8 @@ struct Cue: Sendable, Hashable, Codable, Identifiable {
         start: Timecode,
         end: Timecode? = nil,
         usage: UsageCode = .bi,
-        partiesOverride: [Party]? = nil
+        partiesOverride: [Party]? = nil,
+        library: String? = nil
     ) {
         self.id = id
         self.number = number
@@ -112,7 +115,11 @@ struct Cue: Sendable, Hashable, Codable, Identifiable {
         self.end = end
         self.usage = usage
         self.partiesOverride = partiesOverride
+        self.library = library
     }
+
+    /// The library name without surrounding whitespace, or an empty string when none is set.
+    var libraryText: String { library?.trimmedText ?? "" }
 
     var duration: Timecode? {
         end.flatMap { Timecode.duration(from: start, to: $0) }

@@ -3,8 +3,8 @@ import UniformTypeIdentifiers
 
 /// A saved cue sheet. `sourceText` keeps the marker text so a later frame-rate change can re-read it.
 struct CueSheetProject: Sendable, Equatable, Codable {
-    /// Version 2 added `Cue.partiesOverride`. Version 1 files decode with no overrides.
-    static let currentVersion = 2
+    /// Version 2 added `Cue.partiesOverride`. Version 3 added `Cue.library`. Older files decode without them.
+    static let currentVersion = 3
 
     var formatVersion: Int
     var sheet: CueSheet

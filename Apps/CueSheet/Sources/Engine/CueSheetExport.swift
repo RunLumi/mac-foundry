@@ -2,7 +2,7 @@ import Foundation
 
 /// CSV export: UTF-8, RFC 4180 quoting, CRLF line endings, and spreadsheet formula guarding.
 enum CueSheetCSV {
-    static let header = ["Cue", "Title", "Usage", "In", "Out", "Duration", "Seconds", "Composers", "Publishers"]
+    static let header = ["Cue", "Title", "Usage", "In", "Out", "Duration", "Seconds", "Composers", "Publishers", "Library"]
 
     /// Leading characters that a spreadsheet would run as a formula.
     private static let formulaLeaders: Set<Character> = ["=", "+", "-", "@", "\t", "\r", "\r\n"]
@@ -15,7 +15,7 @@ enum CueSheetCSV {
         return Data(lines.joined().utf8)
     }
 
-    /// The nine cell values for one cue, before CSV quoting or formula guarding.
+    /// The ten cell values for one cue, before CSV quoting or formula guarding.
     static func fields(for cue: Cue, in sheet: CueSheet) -> [String] {
         [
             cue.number,
@@ -26,7 +26,8 @@ enum CueSheetCSV {
             cue.duration?.mmss ?? "",
             cue.duration.map { String($0.wholeSecondsRoundedUp) } ?? "",
             credits(sheet.composers(for: cue)),
-            credits(sheet.publishers(for: cue))
+            credits(sheet.publishers(for: cue)),
+            cue.libraryText
         ]
     }
 

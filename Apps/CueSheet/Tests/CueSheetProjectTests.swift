@@ -100,18 +100,26 @@ final class CueSheetProjectTests: XCTestCase {
 
     // MARK: - Version and damage
 
-    func testVersionThreeIsReportedAsNewer() throws {
-        let data = try editedJSON { $0["formatVersion"] = 3 }
+    func testVersionFourIsReportedAsNewer() throws {
+        let data = try editedJSON { $0["formatVersion"] = 4 }
         XCTAssertThrowsError(try CueSheetProjectCoder.decode(data)) { error in
-            XCTAssertEqual(error as? CueSheetProjectError, .newerVersion(3))
+            XCTAssertEqual(error as? CueSheetProjectError, .newerVersion(4))
         }
     }
 
     func testVersionTwoWithOverrideDecodes() throws {
         let data = try editedJSON { $0["formatVersion"] = 2 }
         let project = try CueSheetProjectCoder.decode(data)
-        XCTAssertEqual(project.formatVersion, 2)
+        XCTAssertEqual(project.formatVersion, CueSheetProject.currentVersion, "Decoding upgrades a version 2 file")
         XCTAssertEqual(project.sheet.cues.count, 2)
+        XCTAssertNil(project.sheet.cues.first?.library, "A version 2 cue has no library")
+    }
+
+    func testLibraryRoundTripsThroughProjectFile() throws {
+        var project = sampleProject()
+        project.sheet.cues[0].library = "Northwind Library"
+        let decoded = try CueSheetProjectCoder.decode(try CueSheetProjectCoder.encode(project))
+        XCTAssertEqual(decoded.sheet.cues[0].library, "Northwind Library")
     }
 
     func testVersionZeroIsUnreadable() throws {
@@ -181,8 +189,8 @@ final class CueSheetProjectTests: XCTestCase {
     func testEncodedHeaderCarriesCurrentVersion() throws {
         let data = try CueSheetProjectCoder.encode(sampleProject())
         let object = try XCTUnwrap(try JSONSerialization.jsonObject(with: data) as? [String: Any])
-        XCTAssertEqual(object["formatVersion"] as? Int, 2)
-        XCTAssertEqual(CueSheetProject.currentVersion, 2)
+        XCTAssertEqual(object["formatVersion"] as? Int, 3)
+        XCTAssertEqual(CueSheetProject.currentVersion, 3)
         XCTAssertEqual(CueSheetProjectCoder.fileExtension, "cuesheet")
     }
 }

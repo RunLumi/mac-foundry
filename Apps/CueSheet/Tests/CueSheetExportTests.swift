@@ -30,16 +30,26 @@ final class CueSheetExportTests: XCTestCase {
 
     func testExactCSVOutput() {
         let expected = [
-            "Cue,Title,Usage,In,Out,Duration,Seconds,Composers,Publishers",
-            "1M1,Cold Open,BI,01:00:00:00,01:01:02:12,1:03,63,Ada Lindqvist (ASCAP) 50%; Bo Marin 50%,Northwind Music (BMI) 100%",
-            "2M03A,\"Chase, \"\"Night\"\" Edition\",VV,01:01:02:12,,,,Ada Lindqvist (ASCAP) 50%; Bo Marin 50%,Northwind Music (BMI) 100%",
-            ",'=SUM(A1),LO,01:02:00:00,01:02:10:00,0:10,10,Ada Lindqvist (ASCAP) 50%; Bo Marin 50%,Northwind Music (BMI) 100%"
+            "Cue,Title,Usage,In,Out,Duration,Seconds,Composers,Publishers,Library",
+            "1M1,Cold Open,BI,01:00:00:00,01:01:02:12,1:03,63,Ada Lindqvist (ASCAP) 50%; Bo Marin 50%,Northwind Music (BMI) 100%,",
+            "2M03A,\"Chase, \"\"Night\"\" Edition\",VV,01:01:02:12,,,,Ada Lindqvist (ASCAP) 50%; Bo Marin 50%,Northwind Music (BMI) 100%,",
+            ",'=SUM(A1),LO,01:02:00:00,01:02:10:00,0:10,10,Ada Lindqvist (ASCAP) 50%; Bo Marin 50%,Northwind Music (BMI) 100%,"
         ].map { $0 + "\r\n" }.joined()
         XCTAssertEqual(csv(fixtureSheet()), expected)
     }
 
+    func testLibraryColumnCarriesTrimmedNameAndIsFormulaGuarded() {
+        var sheet = fixtureSheet()
+        sheet.cues[0].library = "  Northwind, Vol. 2 "
+        sheet.cues[1].library = "=HYPERLINK(1)"
+        let lines = csv(sheet).components(separatedBy: "\r\n")
+        XCTAssertTrue(lines[1].hasSuffix("Northwind Music (BMI) 100%,\"Northwind, Vol. 2\""))
+        XCTAssertTrue(lines[2].hasSuffix(",'=HYPERLINK(1)"))
+        XCTAssertTrue(lines[3].hasSuffix("100%,"))
+    }
+
     func testEmptySheetIsHeaderOnly() {
-        XCTAssertEqual(csv(CueSheet()), "Cue,Title,Usage,In,Out,Duration,Seconds,Composers,Publishers\r\n")
+        XCTAssertEqual(csv(CueSheet()), "Cue,Title,Usage,In,Out,Duration,Seconds,Composers,Publishers,Library\r\n")
     }
 
     func testFormulaGuardAppliesToCreditCells() {
