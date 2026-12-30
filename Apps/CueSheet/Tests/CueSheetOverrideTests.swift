@@ -80,7 +80,7 @@ final class CueSheetOverrideTests: XCTestCase {
         let decoded = try CueSheetProjectCoder.decode(CueSheetProjectCoder.encode(project))
         XCTAssertEqual(decoded.sheet.cues[1].partiesOverride, coWrittenSheet().cues[1].partiesOverride)
         XCTAssertNil(decoded.sheet.cues[0].partiesOverride)
-        XCTAssertEqual(decoded.formatVersion, 2)
+        XCTAssertEqual(decoded.formatVersion, CueSheetProject.currentVersion)
     }
 
     func testCueWithoutOverrideOmitsTheKeyWhenEncoded() throws {
@@ -212,16 +212,16 @@ final class CueSheetOverrideTests: XCTestCase {
     func testCSVUsesOverrideCreditsOnlyForItsCue() {
         let csv = String(decoding: CueSheetCSV.data(for: coWrittenSheet()), as: UTF8.self)
         let lines = csv.components(separatedBy: "\r\n")
-        XCTAssertEqual(lines[1], "1M1,Cold Open,BI,00:00:00:00,00:00:10:00,0:10,10,Ada Lindqvist (ASCAP) 100%,Northwind Music (BMI) 100%")
-        XCTAssertEqual(lines[2], "1M2,Duet,BI,00:00:10:00,00:00:20:00,0:10,10,Ada Lindqvist (ASCAP) 60%; Bo Marin 40%,Harbor Press 100%")
+        XCTAssertEqual(lines[1], "1M1,Cold Open,BI,00:00:00:00,00:00:10:00,0:10,10,Ada Lindqvist (ASCAP) 100%,Northwind Music (BMI) 100%,")
+        XCTAssertEqual(lines[2], "1M2,Duet,BI,00:00:10:00,00:00:20:00,0:10,10,Ada Lindqvist (ASCAP) 60%; Bo Marin 40%,Harbor Press 100%,")
     }
 
-    func testCSVHeaderUnchangedWithOverrides() {
+    func testCSVHeaderWithOverrides() {
         let csv = String(decoding: CueSheetCSV.data(for: coWrittenSheet()), as: UTF8.self)
-        XCTAssertTrue(csv.hasPrefix("Cue,Title,Usage,In,Out,Duration,Seconds,Composers,Publishers\r\n"))
+        XCTAssertTrue(csv.hasPrefix("Cue,Title,Usage,In,Out,Duration,Seconds,Composers,Publishers,Library\r\n"))
     }
 
-    func testCSVFieldsForOverrideCueHaveNineColumns() {
+    func testCSVFieldsForOverrideCueMatchHeaderColumns() {
         let sheet = coWrittenSheet()
         XCTAssertEqual(CueSheetCSV.fields(for: sheet.cues[1], in: sheet).count, CueSheetCSV.header.count)
     }
