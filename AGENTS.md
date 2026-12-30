@@ -19,6 +19,47 @@ What this does not change (the agent's reading of the owner's words; ask the own
 - Signing in, passwords, 2FA codes, CAPTCHAs, payments and new account agreements stay with the owner.
 - Tell the owner about every new rejection or account warning. Resubmit a rejected product only with a changed build or changed store information that answers the store's point.
 
+## App Store banners and screenshots must be superb (owner, 2026-12-31)
+
+The owner's words, in chat on 2026-12-31: "ios app have new banners in app connect, please note into agents.md files to MUST HAVE these banners , make sure banners and screenshot are superb, insanely beautiful , using codex img gen skill . visual are keys to have good download".
+
+Apple shows these banners only for iPhone and iPad apps (iOS 27 and iPadOS 27 or later). So the banner rule applies here to any product with an iPhone or iPad version. The picture quality rules below apply to every Mac listing too.
+
+**Every iPhone and iPad listing must have both banners: the product page header and the search results image.** Apple treats them as optional. We do not.
+
+- **New products and updates:** add both banners to the version before you submit it. A missing banner blocks the submission.
+- **Products already live:** no new version is needed. Upload the banners to Asset Library in App Store Connect and submit them for review on their own. Once approved, choose them for the live version under Header and Search Results.
+
+| Banner | Size in pixels | Safe area for key art | File |
+| --- | --- | --- | --- |
+| Product page header | 3840 x 1646 | 1646 x 661 at x 1097, y 493 | PNG |
+| Search results | 1920 x 1280 to 3840 x 2560 | 2168 x 1030 at x 836, y 765 (at the largest size) | PNG or JPEG |
+| Universal (one file for both) | 5244 x 2950 | 1402 x 962 at x 1921, y 660 | PNG |
+
+No transparency or alpha channel. Two separate banners usually do each job better: the header sets the mood, and the search image shows at a glance what the product does. Check [Apple's sizes](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/) before exporting, because they can change.
+
+**How to make them**
+
+- Make the banner art with the Codex `imagegen` skill, in its built-in `image_gen` mode. Send it no personal data.
+- Start from the product's own `DESIGN.md`: its palette, type and signature object or moment. No two products may share a banner composition, and none may look like a stock template.
+- Show one clear idea with one focal point inside the safe area. Let the background art fill the rest.
+- Generate several different directions, compare them side by side and refine the best one. Do not ship the first result.
+- Prefer art without words, so that one file works in every language. If words help, use one short phrase, set it in the product's own font (not drawn by the image model) and localize it.
+- If the generated image is smaller than Apple's size, upscale it, then check it at 100% for blur, artifacts, broken shapes and false lettering.
+
+**Screenshots**
+
+- The screen inside every screenshot comes from the real build. Use `imagegen` only for the background and art around it. Never use it to draw, repaint or improve the app's interface.
+- Lead with the strongest real moment. The first three matter most, because they can show in search results. Keep captions short.
+- Icon, banners and screenshots must look like one family.
+
+**Before submitting**
+
+- Look at every picture at full size and at search-result size. Then use Preview in App Store Connect for iPhone and iPad, both orientations, light and dark. Redo anything that is cropped, hard to read, generic or merely acceptable.
+- Leave out prices, discounts, web addresses, copyright symbols, awards, Apple badges, other platforms' logos and claims the build does not support. Pictures must suit a 4+ rating, whatever the product's own rating ([guideline 2.3](https://developer.apple.com/app-store/review/guidelines/), [Apple's asset advice](https://developer.apple.com/app-store/asset-best-practices/)).
+- Keep the prompt, the source image and the final export in the product's store folder.
+- The repo's store scripts do not upload these banners yet (checked 2026-12-31). Use App Store Connect in the browser, or add support through the App Store Connect API.
+
 ## First priority: complete the 250-app queue
 
 Founder direction, 2026-12-23: working through the [250-app research queue](ideas/top-250.md) ([CSV](ideas/top-250.csv), [comparison research](ideas/research-250.md)) is the studio's first priority. It takes precedence over other portfolio work, new utility scope and site polish when choosing what to do next.
