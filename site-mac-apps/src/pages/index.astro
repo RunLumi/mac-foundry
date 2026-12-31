@@ -3,16 +3,16 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import AnalyticsDisclosure from '../components/AnalyticsDisclosure.astro';
 import AppRow from '../components/AppRow.astro';
 import FaqList from '../components/FaqList.astro';
-import { AVAILABLE, CATALOG, EVERYDAY, PROFESSIONAL } from '../data/catalog';
+import { AVAILABLE, CATALOG, EVERYDAY, FEATURED, PROFESSIONAL } from '../data/catalog';
 import { GUIDES } from '../data/guides';
 import { BASE_PATH, HOME_DESCRIPTION, HOME_TITLE, HOME_URL } from '../data/site';
 import type { Faq } from '../data/types';
-import { isOffline } from '../lib/format';
+import { isOffline, listNames } from '../lib/format';
 import { faqNode, graph, itemListNode, webPageNode } from '../lib/schema';
 
 export const prerender = true;
 
-const lead = AVAILABLE[0];
+const lead = FEATURED;
 const offlineCount = CATALOG.filter(isOffline).length;
 const onlineExceptions = CATALOG.filter((app) => !isOffline(app));
 const inDevelopment = CATALOG.length - AVAILABLE.length;
@@ -24,7 +24,7 @@ const faqs: readonly Faq[] = [
   {
     q: 'Which RunLumi Mac apps can I buy now?',
     a: AVAILABLE.length > 0
-      ? `${AVAILABLE.map((app) => `${app.name} (${app.release?.price} on the Mac App Store)`).join(', ')}. The other ${inDevelopment} apps on this page are in development and cannot be bought or downloaded yet.`
+      ? `${listNames(AVAILABLE.map((app) => `${app.name} (${app.release?.price})`))}, all on the Mac App Store. The other ${inDevelopment} apps on this page are in development and cannot be bought or downloaded yet.`
       : 'None yet. Every app on this page is in development.',
   },
   {
@@ -35,7 +35,7 @@ const faqs: readonly Faq[] = [
     q: 'Do I need an account or a subscription?',
     a: [
       needsAccount.length === 0 ? 'No account is needed for any of these apps.' : `Only ${needsAccount.map((app) => app.name).join(' and ')} asks for an account.`,
-      AVAILABLE.length > 0 ? `${AVAILABLE.map((app) => app.name).join(' and ')} ${AVAILABLE.length === 1 ? 'is a' : 'are'} one-time purchase${AVAILABLE.length === 1 ? '' : 's'} on the Mac App Store.` : '',
+      AVAILABLE.length > 0 ? `${listNames(AVAILABLE.map((app) => app.name))} ${AVAILABLE.length === 1 ? 'is a' : 'are'} one-time purchase${AVAILABLE.length === 1 ? '' : 's'} on the Mac App Store.` : '',
       'Prices for the apps in development have not been announced.',
     ].filter(Boolean).join(' '),
   },
@@ -68,7 +68,7 @@ const jsonLd = graph([
       </p>
       {lead?.release && (
         <p class="status-line">
-          <strong>{lead.name} is on the Mac App Store for {lead.release.price}.</strong> The other {inDevelopment} apps are in development.
+          <strong>{listNames(AVAILABLE.map((app) => app.name))} {AVAILABLE.length === 1 ? 'is' : 'are'} on the Mac App Store.</strong> The other {inDevelopment} apps are in development.
         </p>
       )}
     </section>
@@ -107,6 +107,15 @@ const jsonLd = graph([
     <section class="apps" id="apps" aria-labelledby="apps-title">
       <h2 id="apps-title">All {CATALOG.length} apps</h2>
       <p class="section-intro">Every app has its own page with what it does, what it does not do, its privacy details and how it compares with other tools.</p>
+
+      {AVAILABLE.length > 0 && (
+        <>
+          <h3 class="group-title" id="on-sale">On the Mac App Store</h3>
+          <ul class="ledger" aria-labelledby="on-sale">
+            {AVAILABLE.map((app) => <AppRow app={app} headingLevel="h4" priceOnly />)}
+          </ul>
+        </>
+      )}
 
       <h3 class="group-title" id="professional">Professional tools in development</h3>
       <ul class="ledger" aria-labelledby="professional">

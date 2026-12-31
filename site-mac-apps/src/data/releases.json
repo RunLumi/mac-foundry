@@ -1,6 +1,60 @@
 {
-  "$comment": "Only apps on sale go in releases, copied from https://itunes.apple.com/lookup?id=<id>&country=us on the checked date. Run `npm run check:store` before every deploy. bundleIds lets that check spot an app that went on sale.",
+  "$comment": "Only apps on sale go in releases, copied from https://itunes.apple.com/lookup?id=<id>&country=us on the checked date. Run `npm run check:store` before every deploy. bundleIds lets that check spot an app that went on sale. languages holds the store's languageCodesISO2A. notInThisVersion lists merged work that the version on sale lacks, so its page cannot promise it: update it with every new version.",
   "releases": {
+    "formmerge": {
+      "status": "available",
+      "appStoreId": "6844360696",
+      "appStoreUrl": "https://apps.apple.com/us/app/form-merge-pdf-mail-merge/id6844360696?mt=12",
+      "storeName": "Form Merge: PDF Mail Merge",
+      "price": "$29.99",
+      "priceValue": "29.99",
+      "priceCurrency": "USD",
+      "version": "1.0",
+      "minimumMacOS": "15.0",
+      "firstReleased": "2026-12-23",
+      "checked": "2027-01-01",
+      "sourceCommit": "fbfd695",
+      "languages": [
+        "EN"
+      ],
+      "notInThisVersion": [
+        "Copy Row Values",
+        "Reload Inputs",
+        "drop the fillable",
+        "Search and filter the Rows",
+        "⌥⌘]",
+        "Insert Column",
+        "anonymous usage"
+      ]
+    },
+    "legalbinder": {
+      "status": "available",
+      "appStoreId": "6843587882",
+      "appStoreUrl": "https://apps.apple.com/us/app/legal-binder/id6843587882?mt=12",
+      "storeName": "Legal Binder",
+      "price": "$59.99",
+      "priceValue": "59.99",
+      "priceCurrency": "USD",
+      "version": "1.0",
+      "minimumMacOS": "15.0",
+      "firstReleased": "2026-12-23",
+      "checked": "2027-01-01",
+      "sourceCommit": "fbfd695",
+      "languages": [
+        "EN"
+      ],
+      "notInThisVersion": [
+        "Find in exhibit",
+        "Go to Bates",
+        "Review Log",
+        "Undo",
+        "⌘↩",
+        "reads the saved file back",
+        "read-back",
+        "anonymous usage",
+        "on every page"
+      ]
+    },
     "redline": {
       "status": "available",
       "appStoreId": "6844360424",
@@ -12,7 +66,54 @@
       "version": "1.0.4",
       "minimumMacOS": "15.0",
       "firstReleased": "2026-12-10",
-      "checked": "2026-12-21"
+      "checked": "2027-01-01",
+      "languages": [
+        "CS",
+        "DA",
+        "NL",
+        "EN",
+        "FI",
+        "FR",
+        "DE",
+        "ID",
+        "IT",
+        "JA",
+        "KO",
+        "NB",
+        "PL",
+        "PT",
+        "ZH",
+        "ES",
+        "SV",
+        "ZH",
+        "TR",
+        "VI"
+      ],
+      "notInThisVersion": [
+        "anonymous usage"
+      ],
+      "sourceCommit": "feb2d17"
+    },
+    "typecase": {
+      "status": "available",
+      "appStoreId": "6844361251",
+      "appStoreUrl": "https://apps.apple.com/us/app/typecase-fonts-licences/id6844361251?mt=12",
+      "storeName": "Typecase: Fonts & Licences",
+      "price": "$49.99",
+      "priceValue": "49.99",
+      "priceCurrency": "USD",
+      "version": "1.0",
+      "minimumMacOS": "15.0",
+      "firstReleased": "2026-12-23",
+      "checked": "2027-01-01",
+      "sourceCommit": "fbfd695",
+      "languages": [
+        "EN"
+      ],
+      "notInThisVersion": [
+        "Add Selection to Project",
+        "anonymous usage"
+      ]
     }
   },
   "bundleIds": {

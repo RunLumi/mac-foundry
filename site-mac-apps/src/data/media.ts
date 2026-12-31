@@ -42,7 +42,7 @@ export const SCREENSHOTS: Readonly<Record<string, Screenshot>> = {
     'typecase',
     1440,
     900,
-    'Typecase listing ten font faces from four families with specimen text, style, PostScript name and file, filtered by family, style, project and licence.',
+    'Typecase listing ten font faces from four families with specimen text, style, PostScript name and file, with filters for family, style, project and licence.',
   ),
   draw: shot(
     'draw',

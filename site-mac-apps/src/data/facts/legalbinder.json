@@ -16,30 +16,26 @@
     "Bates prefix and starting number"
   ],
   "outputs": [
-    "One binder PDF with Bates numbers on every page, exhibit labels, an optional index page and bookmarks",
-    "Review log CSV listing each flagged page and whether it was reviewed"
+    "One binder PDF with Bates numbers on every exhibit page, exhibit labels, an optional index page and bookmarks"
   ],
   "steps": [
     "Add Exhibits (⌘O) and put them in order",
     "Scan the exhibits (⌘R) to flag pages for review",
     "Set the Bates prefix and start, and choose exhibit labels and the index page",
     "Review each flag, tick the acknowledgement and build the exhibit PDF",
-    "Save; the app reads the saved file back and shows its page and bookmark counts"
+    "Save the binder where you choose, then open it and check it before you send it"
   ],
   "features": [
-    "Bates numbers on every page with your prefix and starting number",
-    "Exhibit labels (A, B, C or 1, 2, 3) stamped in an added margin, never over page content",
+    "Bates numbers on every exhibit page, with your prefix and starting number; the index page is not numbered",
+    "Exhibit labels (A, B, C or 1, 2, 3) stamped on the first page of each exhibit, in an added margin and never over page content",
     "Optional index page with each exhibit's Bates range, and a bookmark per exhibit",
     "Review ledger flagging pages with numbers shaped like Social Security or long account numbers, and pages with no text layer",
-    "Keyboard review: Mark Reviewed (⌘↩) and Mark Reviewed and Show Next (⇧⌘↩)",
-    "Find in exhibit (⌘F, ⌘G, ⇧⌘G) with highlighted matches",
-    "Go to Bates Number (⌘L), and the page's Bates number in the page footer",
-    "Export Review Log as CSV",
-    "Undo and Redo for reordering and removing exhibits"
+    "Next and Previous Finding (⌘] and ⌘[) jump to each flagged page; the binder can be built only when every flag is ticked",
+    "Reorder exhibits by dragging or with ⌥⌘↑ and ⌥⌘↓; after a scan, the planned Bates range shows beside each one"
   ],
   "privacy": {
     "processing": "Scanning, numbering and binder assembly run on this Mac. Original PDFs are never modified.",
-    "network": "None. The app has no network entitlement and its source contains no network calls.",
+    "network": "None. The version on sale has no network entitlement and makes no network calls.",
     "account": "No account or sign-in.",
     "permissions": [
       "Files and folders you choose in the Open or Save panel (read and write)"
@@ -49,30 +45,16 @@
   "requirements": {
     "macOS": "15.0",
     "languages": [
-      "English",
-      "German",
-      "Spanish",
-      "French",
-      "Italian",
-      "Japanese",
-      "Korean",
-      "Portuguese (Brazil)",
-      "Vietnamese",
-      "Chinese (Simplified)",
-      "Chinese (Traditional)",
-      "Dutch",
-      "Polish",
-      "Turkish",
-      "Swedish",
-      "Indonesian"
+      "English"
     ]
   },
   "limits": [
     "Does not redact; review flags are a pattern-based aid, and a page without a flag is not assurance",
     "Scanned pages need OCR before their text can be checked; the app does not do OCR",
-    "Pages are redrawn, so form fields, annotations, links and signatures are not kept",
+    "Up to 500 exhibit pages in one binder",
+    "Pages are redrawn as plain pages: form fields and what is typed in them, highlights, comments and other annotations, links and signatures do not appear in the binder",
     "No court-rule compliance claim; check your court's rules for exhibit format",
-    "Interface translations are machine-drafted and not native-reviewed"
+    "The interface is in English only"
   ],
   "alternatives": [
     {
@@ -97,7 +79,7 @@
       "checked": "2026-12-07"
     }
   ],
-  "difference": "It does one job end to end on the Mac: Bates numbers, margin exhibit labels, an index page and bookmarks in one binder, with a page-linked review step before building and a read-back of the saved file, without a subscription service or upload.",
+  "difference": "It does one job end to end on the Mac: Bates numbers, margin exhibit labels, an index page and bookmarks in one binder, with a page-linked review step before building, without a subscription service or upload.",
   "faqs": [
     {
       "q": "Can I Bates number exhibits offline on a Mac?",
@@ -117,7 +99,7 @@
     },
     {
       "q": "Are form fields and signatures kept?",
-      "a": "No. Pages are redrawn, so form fields, annotations, links and signatures are not kept."
+      "a": "No. Pages are redrawn as plain pages: form fields and what is typed in them, highlights, comments and other annotations, links and signatures do not appear in the binder."
     },
     {
       "q": "Does it follow my court's exhibit rules?",

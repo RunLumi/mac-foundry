@@ -22,6 +22,10 @@ export const clip = (text: string, max = 158): string => {
   return `${cut.slice(0, lastSpace > 0 ? lastSpace : cut.length).replace(/[,;:.\s]+$/, '')}…`;
 };
 
+// ["A", "B", "C"] -> "A, B and C"
+export const listNames = (names: readonly string[]): string =>
+  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+
 const firstSentence = (text: string): string => {
   const match = /^(.+?[.!?])(\s|$)/.exec(text);
   return match ? match[1] : text;

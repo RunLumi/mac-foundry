@@ -129,6 +129,19 @@ test('apps in releases.json show their exact price, store link and offer', () =>
   }
 });
 
+test('the home page lists every app on sale, with its price, before the apps in development', () => {
+  const { html } = pages.find(({ file }) => file === 'index.html');
+  const live = one(html, /<ul class="ledger" aria-labelledby="on-sale"[^>]*>([\s\S]*?)<\/ul>/);
+  assert.ok(live, 'home: no list of apps on sale');
+  for (const slug of onSale) {
+    const row = one(live, new RegExp(`<li class="app-row" id="${slug}"[^>]*>([\\s\\S]*?)</li>`));
+    assert.ok(row, `home: ${slug} is not in the list of apps on sale`);
+    assert.ok(row.includes(releaseData.releases[slug].price), `home: ${slug} price`);
+  }
+  assert.equal(all(live, /<li class="app-row"()/g).length, onSale.size, 'home: only apps on sale in that list');
+  assert.ok(html.indexOf('id="on-sale"') < html.indexOf('in development</h3>'), 'home: apps on sale come first');
+});
+
 test('llms-full.txt gives a price only to apps on sale', () => {
   const full = readFileSync(join(site, 'llms-full.txt'), 'utf8');
   const blocks = full.split(/^## /m).slice(1);

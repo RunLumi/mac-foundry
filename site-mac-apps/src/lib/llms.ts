@@ -20,7 +20,7 @@ const header = (): string[] => [
   `> ${HOME_DESCRIPTION}`,
   '',
   `Maker: RunLumi (${SITE_ORIGIN}/). Publisher and seller: ${PUBLISHER.name}. Support: ${PUBLISHER.supportUrl}. Privacy: ${PUBLISHER.privacyUrl}.`,
-  `Facts checked against the builds on ${CONTENT_UPDATED}. Prices and availability come only from the public Mac App Store listing.`,
+  `Facts last updated on ${CONTENT_UPDATED}. Prices and availability come only from the public Mac App Store listing.`,
   '',
 ];
 

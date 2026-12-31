@@ -1,7 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import AnalyticsDisclosure from '../components/AnalyticsDisclosure.astro';
-import { CATALOG } from '../data/catalog';
+import { AVAILABLE, CATALOG } from '../data/catalog';
 import { BASE_PATH, CONTENT_UPDATED, HOME_URL, PUBLISHER, SITE_ORIGIN } from '../data/site';
 import { isOffline, longDate } from '../lib/format';
 import { ORG_ID, breadcrumbNode, graph, webPageNode } from '../lib/schema';
@@ -30,7 +30,7 @@ const jsonLd = graph([
       <p class="kicker">How we build</p>
       <h1 id="about-title">How RunLumi builds and tests its Mac apps</h1>
       <p class="lede">
-        RunLumi makes small native Mac apps, each for one job people do with their own files. {CATALOG.length} apps are on this site; one is on sale and the rest are in development.
+        RunLumi makes small native Mac apps, each for one job people do with their own files. {CATALOG.length} apps are on this site: {AVAILABLE.length} are on the Mac App Store and the rest are in development.
       </p>
     </section>
 
@@ -81,7 +81,7 @@ const jsonLd = graph([
         Each app page is generated from that app's product notes, its sandbox entitlements and the languages it ships with. Prices, versions and availability come only from the public Mac App Store listing; an app with no listing is marked in development, with no price. Comparisons with other products come from our own research and carry the date we last checked them.
       </p>
       <p>
-        These pages were last checked against the builds on <time datetime={CONTENT_UPDATED}>{longDate(CONTENT_UPDATED)}</time>. To report a mistake, use <a href={PUBLISHER.supportUrl}>Mac app support</a>.
+        These pages were last updated on <time datetime={CONTENT_UPDATED}>{longDate(CONTENT_UPDATED)}</time>. To report a mistake, use <a href={PUBLISHER.supportUrl}>Mac app support</a>.
       </p>
     </section>
     <section aria-labelledby="website-analytics-title">

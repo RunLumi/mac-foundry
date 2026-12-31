@@ -19,10 +19,10 @@ export const SAME_AS: readonly string[] = [
   'https://www.linkedin.com/company/lumi-ai-workspace/',
 ];
 
-// The date the page content was last reviewed against the product docs.
+// The date the page content last changed.
 // Update it whenever facts files or releases change.
-export const CONTENT_UPDATED = '2026-12-19';
+export const CONTENT_UPDATED = '2027-01-01';
 
 export const HOME_TITLE = 'Mac apps that work offline | RunLumi';
 export const HOME_DESCRIPTION =
-  'Mac apps that work on your files offline: compare contracts, Bates-number exhibits, fill PDF forms. Redline is on the Mac App Store; others are in development.';
+  'Mac apps that work on your files offline: compare contracts, Bates-number exhibits, fill PDF forms from a spreadsheet and check font licences.';
