@@ -35,13 +35,15 @@
     "Show one kind of change at a time (⌘1–⌘5) with stable change numbers",
     "Find in changes (⌘F) to list only changes containing a word",
     "Copy the whole change list (⇧⌘C) or one change (⌥⌘C) as plain text",
+    "Go to Change (⌘L) by its number",
+    "Export the change list as CSV (⇧⌘E)",
     "Choose both versions at once (⌥⌘O); warns when the Original is newer than the Revised",
     "Refuses to compare a file with itself, and refuses export if either draft changed or went missing after Compare",
     "Clear errors for locked PDFs, PDFs without a text layer, empty, unsupported and over-limit files"
   ],
   "privacy": {
     "processing": "All reading, comparison and PDF export run on this Mac.",
-    "network": "None. The app has no network entitlement and its source contains no network calls.",
+    "network": "None. The version on sale has no network entitlement and makes no network calls.",
     "account": "No account or sign-in.",
     "permissions": [
       "Files and folders you choose in the Open or Save panel (read and write)"
@@ -66,7 +68,11 @@
       "Polish",
       "Turkish",
       "Swedish",
-      "Indonesian"
+      "Indonesian",
+      "Danish",
+      "Finnish",
+      "Norwegian",
+      "Czech"
     ]
   },
   "limits": [

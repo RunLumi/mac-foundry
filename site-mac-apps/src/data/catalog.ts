@@ -42,6 +42,8 @@ export const CATALOG: readonly CatalogApp[] = Object.values(factModules)
   .sort(byAvailabilityThenName);
 
 export const AVAILABLE = CATALOG.filter((app) => app.status === 'available');
+// The app with the most tested release and its own guide leads the home page.
+export const FEATURED = AVAILABLE.find((app) => app.slug === 'redline') ?? AVAILABLE[0];
 export const PROFESSIONAL = CATALOG.filter((app) => app.status !== 'available' && app.group === 'professional');
 export const EVERYDAY = CATALOG.filter((app) => app.status !== 'available' && app.group === 'everyday');
 

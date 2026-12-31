@@ -1,5 +1,5 @@
 // Compares src/data/releases.json with the public Mac App Store (US) lookup.
-// Fails when a listed app's price, version or name changed, when a listed app
+// Fails when a listed app's price, version, name or languages changed, when a listed app
 // is gone, or when an app that the site marks "in development" is on sale.
 // Run before every deploy:  npm run check:store
 // Reads src/data/releases.json; every facts file must have a bundle ID there.
@@ -37,6 +37,9 @@ for (const release of releaseBlocks) {
   if (live.formattedPrice !== release.price) problems.push(`${release.slug}: price is ${live.formattedPrice} on the store, ${release.price} on the site.`);
   if (live.version !== release.version) problems.push(`${release.slug}: version is ${live.version} on the store, ${release.version} on the site.`);
   if (live.trackName !== release.storeName) problems.push(`${release.slug}: name is "${live.trackName}" on the store, "${release.storeName}" on the site.`);
+  const storeLanguages = [...(live.languageCodesISO2A ?? [])].sort().join(' ');
+  const siteLanguages = [...(release.languages ?? [])].sort().join(' ');
+  if (storeLanguages !== siteLanguages) problems.push(`${release.slug}: languages are "${storeLanguages}" on the store, "${siteLanguages}" on the site.`);
 }
 
 const listed = new Set(releaseBlocks.map((release) => release.slug));

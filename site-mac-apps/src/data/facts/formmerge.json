@@ -21,7 +21,7 @@
     "A CSV log of what was written"
   ],
   "steps": [
-    "Choose or drop the fillable PDF template and the CSV",
+    "Choose the fillable PDF template (⌘O) and the CSV (⇧⌘O)",
     "Check the automatic column-to-field mapping and change any match",
     "Review the validation report and exclude rows with problems if needed",
     "Preview any row in the proof view",
@@ -32,15 +32,13 @@
     "Auto-maps columns to fields by name, with a manual picker per field",
     "Validates every row before writing: missing columns, checkbox and choice values the form does not accept, text longer than the field allows",
     "File names from a pattern such as {Last name}; existing files are never overwritten",
-    "Each output is reopened and checked before it is kept",
+    "Each output is reopened before it is kept; editable files also have their values read back",
     "Progress, cancel between rows, per-row results and a CSV log",
-    "Search and filter the Rows tray; jump between rows with problems (⌥⌘] and ⌥⌘[)",
-    "Copy Row Values (⇧⌘C) for the row on the proof",
-    "Refuses to merge if the template or CSV changed after it was read; Reload Inputs (⌘R)"
+    "Step through the rows (⌘] and ⌘[) and leave out one row, or every row with problems"
   ],
   "privacy": {
     "processing": "Form inspection, validation and PDF writing run on this Mac.",
-    "network": "None. The app has no network entitlement and its source contains no network calls.",
+    "network": "None. The version on sale has no network entitlement and makes no network calls.",
     "account": "No account or sign-in.",
     "permissions": [
       "Files and folders you choose in the Open or Save panel (read and write)"
@@ -50,31 +48,17 @@
   "requirements": {
     "macOS": "15.0",
     "languages": [
-      "English",
-      "German",
-      "Spanish",
-      "French",
-      "Italian",
-      "Japanese",
-      "Korean",
-      "Portuguese (Brazil)",
-      "Vietnamese",
-      "Chinese (Simplified)",
-      "Chinese (Traditional)",
-      "Dutch",
-      "Polish",
-      "Turkish",
-      "Swedish",
-      "Indonesian"
+      "English"
     ]
   },
   "limits": [
     "XFA (dynamic) forms are not supported",
+    "PDFs that need a password or restrict editing or printing are not accepted",
     "Does not run form JavaScript, recalculate calculated fields or apply signatures",
     "Reads CSV only, not Numbers or Excel files directly; no email delivery",
-    "Editable output is blocked for radio buttons and checkboxes whose on-state is not \"Yes\", because PDFKit reopens them unticked; use Flatten for those",
+    "Editable output is blocked for all radio buttons, and for checkboxes whose on-state is not \"Yes\", because PDFKit reopens them unticked; use Flatten for those",
     "Up to 5,000 rows and 200-page templates",
-    "Validation messages from the shared engine are in English; interface translations are machine-drafted and not native-reviewed"
+    "The interface is in English only"
   ],
   "alternatives": [
     {

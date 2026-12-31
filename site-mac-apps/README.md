@@ -39,9 +39,9 @@ npm run indexnow                        # resubmit to Bing and other IndexNow en
 
 ## When an app goes on sale
 
-1. Add it to `src/data/releases.json` from the App Store lookup (`https://itunes.apple.com/lookup?id=<id>&country=us`).
-2. Check its facts file lists only features in the released version.
+1. Add it to `src/data/releases.json` from the App Store lookup (`https://itunes.apple.com/lookup?id=<id>&country=us`), with the store's language codes.
+2. Find the commit the released build came from (`docs/execution/SESSION-LOG.md`) and compare the app's sources with it. The facts file may list only what that version has; main is often newer. Put merged work it lacks in `notInThisVersion`: the tests keep those phrases out of the facts file. They do not read guides or pictures, so check those by eye.
 3. `npm run og && npm run build && npm test && npm run check:store`.
 4. Deploy (founder-approved): `npm run deploy` from this folder. It builds, tests and checks the store, deploys with the locally installed wrangler (it will not download one), then submits the sitemap to IndexNow once the key file is live, retrying for about 25 seconds.
 
-`npm run check:store` fails when an app in `bundleIds` is on sale but missing from `releases.json`, or when a listed price, version or name changed.
+`npm run check:store` fails when an app in `bundleIds` is on sale but missing from `releases.json`, or when a listed price, version, name or language list changed.

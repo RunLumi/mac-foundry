@@ -66,6 +66,12 @@ export interface Release {
   readonly minimumMacOS: string;
   readonly firstReleased: string;
   readonly checked: string;
+  /** Commit the version on sale was built from, when it is recorded. */
+  readonly sourceCommit?: string;
+  /** The store's language codes; the store check compares them. */
+  readonly languages: readonly string[];
+  /** Merged work the version on sale lacks. Tests keep it off the app's page. */
+  readonly notInThisVersion: readonly string[];
 }
 
 export interface Screenshot {

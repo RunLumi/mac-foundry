@@ -5,9 +5,11 @@ import { statusLabel } from '../lib/format';
 interface Props {
   app: CatalogApp;
   headingLevel?: 'h3' | 'h4';
+  /** For a list whose heading already says where the apps are sold. */
+  priceOnly?: boolean;
 }
 
-const { app, headingLevel = 'h3' } = Astro.props;
+const { app, headingLevel = 'h3', priceOnly = false } = Astro.props;
 const Heading = headingLevel;
 ---
 
@@ -18,6 +20,8 @@ const Heading = headingLevel;
     <p>{app.tagline}</p>
   </div>
   <span class:list={['tag', { 'tag-live': app.release }]}>
-    {statusLabel(app)}{app.release && <span class="tag-price"> · {app.release.price}</span>}
+    {priceOnly && app.release
+      ? app.release.price
+      : <>{statusLabel(app)}{app.release && <span class="tag-price"> · {app.release.price}</span>}</>}
   </span>
 </li>

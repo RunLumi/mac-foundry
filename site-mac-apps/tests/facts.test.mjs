@@ -67,3 +67,20 @@ test('every app has an icon, and every release names an app with facts', () => {
   for (const slug of Object.keys(releases.releases)) assert.ok(files.includes(`${slug}.json`), `releases.json: ${slug} has no facts file`);
   for (const { data } of facts) assert.ok(releases.bundleIds[data.slug], `${data.slug}: no bundle ID for the store check`);
 });
+
+test('a released app lists the languages of the version on sale', () => {
+  for (const [slug, release] of Object.entries(releases.releases)) {
+    const { data } = facts.find(({ file }) => file === `${slug}.json`);
+    assert.ok(Array.isArray(release.languages) && release.languages.length > 0, `releases.json: ${slug} needs the store's language codes`);
+    assert.equal(data.requirements.languages.length, release.languages.length, `${slug}: page lists ${data.requirements.languages.length} languages, the store version has ${release.languages.length}`);
+  }
+});
+
+test('a released app does not promise work that is newer than the version on sale', () => {
+  for (const [slug, release] of Object.entries(releases.releases)) {
+    const { data } = facts.find(({ file }) => file === `${slug}.json`);
+    const text = allText(data).join('\n').toLowerCase();
+    assert.ok(Array.isArray(release.notInThisVersion), `releases.json: ${slug} needs notInThisVersion (may be empty)`);
+    for (const phrase of release.notInThisVersion) assert.ok(!text.includes(phrase.toLowerCase()), `${slug}: "${phrase}" is not in ${release.version}`);
+  }
+});
