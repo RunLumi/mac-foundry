@@ -45,6 +45,23 @@ Drafted by the mac-improve run 20261216-0200-Typecase. Not pushed to App Store C
 
 Counts: subtitle (limit 30), promotional text (limit 170), keywords (UTF-8 bytes, limit 100), description and What's New (limit 4000).
 
+### Title review, English (2026-12-31)
+
+**Condition: use the new name and texts only after activation has been tested in the signed, sandboxed app** (fonts in a folder chosen in the open panel, project turned on, font visible in another app, then the same after a relaunch). [RELEASE-EVIDENCE.md](RELEASE-EVIDENCE.md) calls activation a demo feature until then. If it fails, remove the "turn a project's fonts on or off" words and keep the current name: people who search for a font manager expect it.
+
+| Point | Finding |
+|---|---|
+| Current name | Typecase: Fonts & Licences |
+| Proposed name | Typecase: Font Manager |
+| Why | "Font manager" is the usual name of this kind of app. The live name has "Licences", a spelling that is not used in the US |
+| Observed | On 2026-12-31 Apple's public search (Mac apps, first 100 asked for) did not list Typecase for "font manager" in the US, UK, Australia or Canada, or for "font license", "font organizer" or "font library" in the US. It was 39th for "font licence" in the US and 24th in the UK |
+| Named rivals in those results | RightFont, Typeface 4, OnlyFonts, Fonts Ninja (no prices or features compared) |
+| Demand | Google completes "mac font" with "mac font manager" and "font organizer" with "font organizer mac". Volumes are unknown |
+| Offline | Not in the title: font work is local in the usual rivals too. "Your fonts stay on your Mac" is in the promotional text |
+| Not known | The ranking inside the App Store app (the public search is not the same thing), and whether the new name brings buyers |
+
+The earlier en-US draft would have replaced the live description with two sentences and dropped the usage statistics notice. The other languages below still have such short drafts: write them out in full before use.
+
 ### What's New (next version)
 
 - Library menu: Add Selection to Project adds the selected fonts to any project from the keyboard.
@@ -53,11 +70,71 @@ Counts: subtitle (limit 30), promotional text (limit 170), keywords (UTF-8 bytes
 
 ### en-US
 
-- **Subtitle** (30/30): Project fonts, licence records
-- **Promotional text** (41/170): Track project fonts and licence coverage.
-- **Keywords** (70/100 bytes): font manager,font licence,project fonts,font activation,typography,Mac
-- **Description** (143/4000): Manage project font sets and licence records with a per-project coverage check and PDF or CSV handoff report. Record-keeping, not legal advice.
-- **What's New** (93/4000): Localized UI and menus in nine languages; accessibility labels added; source files unchanged.
+- **Name** (22/30): Typecase: Font Manager
+- **Subtitle** (29/30): Find duplicates, log licenses
+- **Promotional text** (162/170): Find duplicate fonts, group fonts by project, and see which licenses cover which client. Export a PDF and CSV report for the handoff. Your fonts stay on your Mac.
+- **Keywords** (94/100 bytes): organizer,library,typography,typeface,otf,ttf,conflict,preview,project,designer,agency,license
+- **Description** (1420/4000):
+
+  Which fonts does this project use, and does your license cover this client? Typecase keeps your font library, your projects and your font licenses in one place.
+
+  FIND WHAT IS IN YOUR FOLDERS
+  • Add font files or whole folders. Typecase finds OpenType, TrueType and collection files and shows every face in its own design
+  • See exact duplicates, and different files that claim the same font name
+  • See clashes with fonts already installed on your Mac, and files that cannot be read
+
+  KEEP PROJECTS AND LICENSES TOGETHER
+  • Group fonts into projects, each with a client and an intended use, and turn a project's fonts on or off for your login session
+  • Record each license: vendor, families, type, seats, licensee, covered clients and a link to the EULA or receipt
+  • Check a project: every font is Covered, Not covered or Unknown, with the reason
+  • Export the result as a PDF and CSV report for a client handoff
+
+  WHAT IT DOES NOT DO
+  Typecase does not turn fonts on by itself when you open a document, install fonts, sync between Macs or sell fonts. It does not read or interpret EULAs: license tracking is record-keeping, not legal advice.
+
+  PRIVATE
+  Typecase only reads your font files; it never moves, copies or edits them. No account, no cloud; your fonts never leave your Mac. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
+
+- **What's New** (418/4000):
+
+  • Library menu: Add Selection to Project adds the selected fonts to any project from the keyboard.
+  • Add messages now say how many fonts were new and how many were already in the project.
+  • Menus and the main window are available in nine more languages. Some detailed messages are still in English.
+  • Typecase now sends anonymous usage statistics (app opens, session length) to our own server. Turn it off in Settings.
+
+### en-GB
+
+- **Name** (22/30): Typecase: Font Manager
+- **Subtitle** (29/30): Find duplicates, log licences
+- **Promotional text** (162/170): Find duplicate fonts, group fonts by project, and see which licences cover which client. Export a PDF and CSV report for the handoff. Your fonts stay on your Mac.
+- **Keywords** (94/100 bytes): organiser,library,typography,typeface,otf,ttf,conflict,preview,project,designer,agency,licence
+- **Description** (1420/4000):
+
+  Which fonts does this project use, and does your licence cover this client? Typecase keeps your font library, your projects and your font licences in one place.
+
+  FIND WHAT IS IN YOUR FOLDERS
+  • Add font files or whole folders. Typecase finds OpenType, TrueType and collection files and shows every face in its own design
+  • See exact duplicates, and different files that claim the same font name
+  • See clashes with fonts already installed on your Mac, and files that cannot be read
+
+  KEEP PROJECTS AND LICENCES TOGETHER
+  • Group fonts into projects, each with a client and an intended use, and turn a project's fonts on or off for your login session
+  • Record each licence: vendor, families, type, seats, licensee, covered clients and a link to the EULA or receipt
+  • Check a project: every font is Covered, Not covered or Unknown, with the reason
+  • Export the result as a PDF and CSV report for a client handoff
+
+  WHAT IT DOES NOT DO
+  Typecase does not turn fonts on by itself when you open a document, install fonts, sync between Macs or sell fonts. It does not read or interpret EULAs: licence tracking is record-keeping, not legal advice.
+
+  PRIVATE
+  Typecase only reads your font files; it never moves, copies or edits them. No account, no cloud; your fonts never leave your Mac. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
+
+- **What's New** (418/4000):
+
+  • Library menu: Add Selection to Project adds the selected fonts to any project from the keyboard.
+  • Add messages now say how many fonts were new and how many were already in the project.
+  • Menus and the main window are available in nine more languages. Some detailed messages are still in English.
+  • Typecase now sends anonymous usage statistics (app opens, session length) to our own server. Turn it off in Settings.
 
 ### de-DE
 
