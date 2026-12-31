@@ -70,8 +70,8 @@ enum CueSheetPDF {
     static let pageSize = CGSize(width: 792, height: 612)
     static let margin: CGFloat = 36
     static let footerHeight: CGFloat = 16
-    /// Nine columns in the same order as the CSV, totalling the 720 pt content width.
-    static let columnWidths: [CGFloat] = [46, 150, 36, 66, 66, 44, 40, 150, 122]
+    /// Ten columns in the same order as the CSV, totalling the 720 pt content width. The last one is the library.
+    static let columnWidths: [CGFloat] = [46, 126, 36, 66, 66, 44, 40, 122, 94, 80]
 
     static var contentWidth: CGFloat { pageSize.width - 2 * margin }
     static var contentHeight: CGFloat { pageSize.height - 2 * margin - footerHeight }

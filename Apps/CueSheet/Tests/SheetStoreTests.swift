@@ -210,7 +210,7 @@ final class SheetStoreTests: XCTestCase {
         let store = try reaperStore()
         let text = String(decoding: store.csvData(), as: UTF8.self)
         let lines = text.components(separatedBy: "\r\n")
-        XCTAssertEqual(lines.first, "Cue,Title,Usage,In,Out,Duration,Seconds,Composers,Publishers")
+        XCTAssertEqual(lines.first, "Cue,Title,Usage,In,Out,Duration,Seconds,Composers,Publishers,Library")
         XCTAssertEqual(lines.count, 5)
     }
 
