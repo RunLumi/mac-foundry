@@ -30,6 +30,13 @@ struct LedgerView: View {
             }
             .width(min: 160, ideal: 260)
 
+            TableColumn("Library") { cue in
+                TextField("Original score", text: libraryBinding(for: cue))
+                    .textFieldStyle(.plain)
+                    .accessibilityLabel(String(localized: "Library for cue \(cueName(cue))"))
+            }
+            .width(min: 100, ideal: 140)
+
             TableColumn("Usage") { cue in
                 UsagePicker(cue: cue, store: store)
             }
@@ -98,6 +105,10 @@ struct LedgerView: View {
 
     private func titleBinding(for cue: Cue) -> Binding<String> {
         Binding(get: { cue.title }, set: { store.setTitle($0, for: cue.id) })
+    }
+
+    private func libraryBinding(for cue: Cue) -> Binding<String> {
+        Binding(get: { cue.libraryText }, set: { store.setLibrary($0, for: cue.id) })
     }
 
     /// The cue number, or the title while the number is still empty, for accessibility labels.

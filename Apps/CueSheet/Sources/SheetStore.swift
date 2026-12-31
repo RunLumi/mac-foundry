@@ -224,6 +224,12 @@ final class SheetStore {
         updateCue(id) { $0.title = title }
     }
 
+    /// Sets the library or source the cue's music comes from, as typed (the field commits on every keystroke, so spaces stay).
+    /// Empty text clears it (original score). Exports trim it through `Cue.libraryText`.
+    func setLibrary(_ text: String, for id: Cue.ID) {
+        updateCue(id) { $0.library = text.isEmpty ? nil : text }
+    }
+
     /// Sets the In point from typed text at the sheet's frame rate. Returns false, and changes nothing, when the text is not a timecode
     /// or the cue does not exist.
     @discardableResult
