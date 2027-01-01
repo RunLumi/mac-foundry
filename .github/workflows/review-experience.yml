@@ -1,0 +1,18 @@
+name: Review experience
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - run: python3 -m unittest test_review_check
+      - if: github.event_name == 'pull_request'
+        run: python3 review_check.py --changed ${{ github.event.pull_request.base.sha }}
+      - if: github.event_name == 'workflow_dispatch'
+        run: python3 review_check.py --all

@@ -1,5 +1,16 @@
 # Mac Foundry agent contract
 
+## Major updates and honest reviews
+
+Every existing and new product must pass the review check before release. Include prototypes when they graduate to distribution. A shared suite uses one budget. Run `python3 review_check.py --all` for inventory, or pass one product directory to check a release. A source check cannot prove UX. Run the product's tests and verify the upgrade on device.
+
+- Ship a localized, accessible, dismissible What's New sheet for substantial user-visible improvements a few times a year. Use a monotonically increasing curated milestone ID, independent of patches. Seed the current ID silently on first install or unknown history. On upgrade show only the newest unseen milestone once, at a safe resting screen. Persist the seen ID separately. Never cover a deep link, active work or play.
+- Dismissal returns to the product. Only consider a native request after a subsequent saved task or finished round and an idle foreground transition. Require three completions on three distinct local days. Count losses equally. Suppress while any UI competes, during sensitive flows, onboarding, errors and purchases. Atomically reserve before calling, once per version and at least 120 days apart across updates. No retry on failure or suppression. Never infer a rating or submission.
+- Keep Send feedback available independently in Help or Settings. Include a user-initiated Write a review link to the correct store listing where allowed. No custom pre-prompt, testimonials, sentiment filter, incentives or score target. Child-directed and unsupported channels skip solicitation and use permitted support only.
+- Compare aggregate ratings and written reviews per 1,000 downloads across similar release windows alongside retention and complaints. Stop intrusive prompts if experience worsens. Never log individual ratings.
+
+Record evidence in each product's `review.json`. Keys are channel names (apple, play, microsoft, child, direct). Include every shipped channel. Each value maps whatsNew, feedback, tests and, for store channels, native and writeReview to repository-relative source paths. Include wiring as a path inside the product. For child/direct include reason explaining the exception. Tests must cover first install, patch, upgrade, restart, suppression and cooldown. Reviewers must verify channel coverage, evidence and accessibility.
+
 ## Submit after the automated tests (owner, 2026-12-25)
 
 The owner's words, in chat on 2026-12-25: "submit all games", then "update agents.md files to submit apps/games into store after automation test, after apps are reviewed by app/android to check for complaint we will continue upgrade and test the app in testflight".
