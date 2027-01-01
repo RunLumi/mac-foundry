@@ -1,6 +1,6 @@
 # Form Merge — localized Mac App Store listing drafts
 
-**Status:** drafts for the next version after 1.0, updated 2026-12-17 by the mac-improve run. Still machine-drafted and not reviewed by native speakers. Not pushed: Form Merge 1.0 (build 2) is still WAITING_FOR_REVIEW (since 2026-12-09), so nothing here has been pushed to App Store Connect. The live en-US listing is in [APP-STORE.md](APP-STORE.md).
+**Status:** drafts for the next version after 1.0. English rewritten 2027-01-01; the translations were last updated 2026-12-17 by the mac-improve run, are machine-drafted and not reviewed by native speakers. Form Merge 1.0 (build 2) is live in the Mac App Store; nothing here has been pushed to App Store Connect. Its listing text is not the same as [APP-STORE.md](APP-STORE.md): the live page says "no network access", which is right for 1.0 and must go when a version with usage statistics ships.
 **Translations:** machine-drafted by the mac-improve run (first drafted 2026-12-14, updated 2026-12-17) and **not reviewed by native speakers**. Review them before pushing.
 **Rules kept:**
 - Names and subtitles are ≤ 30 characters.
@@ -10,16 +10,41 @@
 - The listings now cover 16 locales: en-US plus 15 translations (the six new ones were added 2026-12-17).
 
 ## en-US (next version)
-- **Name:** Form Merge: PDF Mail Merge
-- **Subtitle:** Fill PDF forms from a CSV
-- **Promotional text:** Fill a fillable PDF from a spreadsheet: one finished PDF per row, checked before a single file is written. Runs entirely on your Mac.
-- **Keywords:** mail merge,pdf form,fill,csv,spreadsheet,batch,certificate,acroform,fillable,bulk,generate
-- **Description:** unchanged from [APP-STORE.md](APP-STORE.md), plus these lines after the bullet list:
-  - Drop a PDF or a CSV on the window to open it
-  - Jump straight to the next row with a problem
-  - Form Merge refuses to merge if the template or spreadsheet changed after you opened it
-  - Search the Rows tray by any value or row number, and filter it to All, Problems or Excluded rows
-  - Copy Row Values (⇧⌘C) copies the row on the proof, with its problems, as plain text
+
+Rewritten on 2027-01-01. Not pushed to App Store Connect. It uses no spelling that is wrong in the UK, Australia or Canada, so it can serve those stores too.
+
+- **Name** (unchanged, 26/30): Form Merge: PDF Mail Merge
+- **Subtitle** (29/30): Batch fill PDF forms from CSV
+- **Promotional text** (150/170): One fillable PDF and one spreadsheet in, one finished PDF per row out. Every row is checked before a file is written, and your files stay on your Mac.
+- **Keywords** (100/100 bytes): spreadsheet,certificate,autofill,filler,fillable,bulk,generate,template,acroform,documents,rows,data
+- **Description** (1606/4000):
+
+  You have a fillable PDF and a list of people. Form Merge fills the form once for every row of the list, so you don't retype each name by hand.
+
+  HOW IT WORKS
+  • Open the fillable PDF and a CSV file, or drop them on the window
+  • Columns are matched to form fields by name, and you can change any match
+  • Look at the exact result for any row before you export
+  • Get one PDF per row, or all rows in one combined PDF
+
+  MISTAKES SHOW UP BEFORE THE FILES DO
+  • Every row is checked first: checkbox and choice values the form doesn't accept, and text too long for its field. Blank cells are left blank, not reported
+  • Jump straight to the next row with a problem, or leave those rows out
+  • Search the rows, or show only the ones with problems
+  • If the form or the spreadsheet changed after you opened it, Form Merge stops and asks you to reload
+
+  FILES YOU CAN FIND AGAIN
+  • Name each PDF from your columns, e.g. "{Last name} enrolment"
+  • Existing files are never overwritten
+  • Keep the fields editable, or flatten them
+  • Save a CSV log of what was written
+
+  WHAT IT DOES NOT DO
+  Form Merge works with standard AcroForm PDFs, with up to 200 pages and 5,000 rows at a time. It does not support XFA (dynamic) forms, run form scripts, recalculate calculated fields, apply signatures or send email. Forms with radio buttons, and some checkboxes, can only be exported flattened. Export Numbers or Excel sheets as CSV first.
+
+  PRIVATE
+  No account, and your files are never uploaded. Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
+
 - **What's New:**
   - Drop a fillable PDF or a CSV on the window to open it.
   - Jump between rows with problems: ⌥⌘] and ⌥⌘[.
@@ -32,6 +57,28 @@
   - Merge ▸ Copy Row Values (⇧⌘C) copies the row on the proof, with its problems, as plain text.
   - Insert Column: pick a column (or the row number) to add to the file name pattern.
   - The interface now also comes in Traditional Chinese, Dutch, Polish, Turkish, Swedish and Indonesian.
+
+### Search review, English (2027-01-01)
+
+| Point | Finding |
+|---|---|
+| Primary search | "pdf mail merge", for people who have an official PDF form and a list |
+| Why the keywords change | The field recorded in [APP-STORE.md](APP-STORE.md) repeats "mail merge", "pdf", "form", "fill" and "csv", which the name and subtitle already hold. The new field has no such repeats |
+| Why the subtitle changes | "Batch" moves up from the keywords and says that many forms are filled at once |
+| Positions, "pdf mail merge" | US 60, UK 34, Australia 34, Canada 40. They move between readings: the same hour also gave US 56 and UK 16 |
+| Positions, "mail merge" | US 17, UK 12, Australia 8, Canada 11 |
+| Positions, "fill pdf forms" | Not among the first results in any of the four (69 to 77 apps returned) |
+| Method | Apple's public search, Mac apps, first 100 asked for. This is not the ranking inside the App Store app |
+| Volumes | Unknown |
+| Alternatives seen | Mail Merge Pro was third or fifth for "mail merge" in the US and UK at the same price as Form Merge. Its features were not compared |
+| Offline | Not claimed: the signed build has not been tested disconnected |
+| Not known | Whether the new text brings more buyers |
+
+Read the same searches again two weeks after the version with this text is live.
+
+**Wrong claim found in the live text.** The live page, [APP-STORE.md](APP-STORE.md) and the translations below say that missing values are checked. The code does not do that: a blank cell is accepted and leaves the field blank (`ValueResolver` in `Sources/FoundryMerge/FieldMapping.swift`); only a missing column is an error. The English text above no longer says it. Correct the live text and the translations with the next version, or add a check for blank cells.
+
+The translations below still have the old keywords and short descriptions.
 
 ## de-DE
 - **Name:** Form Merge: PDF-Serienbrief
