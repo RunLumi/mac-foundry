@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Name (≤30) | Redline: Compare Documents |
-| Subtitle (≤30) | PDF and Word redlines, offline |
+| Subtitle (≤30) | Compare PDF & Word, offline |
 | Bundle ID | com.runlumi.redline |
 | Primary / secondary category | Productivity / Business |
 | Price | $49.99 one-time (founder approved 2026-12-08; was the hypothesis in PRODUCT.md / the validation brief) |
@@ -39,7 +39,9 @@ Everything runs on your Mac: no account, and your documents are never uploaded. 
 Redline compares text. It does not compare formatting, images, tables as tables, comments or tracked changes inside the files, and PDFs without a text layer need OCR first. It is a reading aid, not legal advice.
 
 ## Keywords (≤100)
-compare,diff,redline,contract,pdf,word,docx,changes,lawyer,legal,blackline,versions,review
+diff,contract,docx,changes,lawyer,legal,blackline,versions,review,difference,text,draft,comparison
+
+English subtitle and keywords changed on 2027-01-01 for the version after 1.0.4 (live: "PDF and Word redlines, offline" and the old keywords). The keywords no longer repeat words from the name and subtitle. The translated listings are unchanged.
 
 ## What's New (1.0.4)
 
