@@ -1560,3 +1560,10 @@ Add Selection to Project command, accurate add status, localized licence-status 
 
 ## 2026-12-30 mac-improve — CueSheet slice 11 and StageCue
 CueSheet editable In/Out timecodes (PR 149). StageCue planned schedule and overtime label; no upload (store release blocked). UI checks not run.
+
+## 2027-01-01 — daily niche app (no build, queue ranks 51–55)
+- Branch `claude/daily-app-20270101` from `origin/main` `099f781`, worktree under `/Volumes/SSD/mac-foundry-build`. The shared checkout's files were not touched.
+- No app scaffolded: the production gate still has 0 paid commitments and decision 0004 covers CueSheet only. Screened the next five unscreened queue entries instead.
+- Results: ranks 51, 52, 54 and 55 rejected because free or existing tools already claim the jobs (Tellurin, Linigu and StillSays, Ibid, ClipZeal). Rank 53 (submission checklist) parked: two first-hand accounts describe the wrong document sent in place of the right one, but no buyer was found.
+- Unverified: findings come from vendor pages, forum posts, blogs and one digitization report. No competing tool was run and no buyer was contacted. No code changed, so no app build was run.
+- Next action: founder changes the daily scheduled task to queue research or records a decision that allows daily builds. The rank 2 comparison with Litigify's free builder also needs the founder.
