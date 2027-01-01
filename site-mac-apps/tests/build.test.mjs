@@ -34,9 +34,18 @@ test('every page loads Google Analytics and shows its disclosure inside main', (
   assert.match(analytics, /G-V8Y0WNBFML/);
   assert.match(analytics, /location\.pathname/);
   assert.doesNotMatch(analytics, /location\.search/);
+  assert.doesNotMatch(analytics, /location\.hash/);
+  assert.match(analytics, /globalPrivacyControl/);
+  assert.match(analytics, /doNotTrack/);
+  assert.match(analytics, /allow_google_signals:\s*false/);
+  assert.match(analytics, /allow_ad_personalization_signals:\s*false/);
   for (const { file, html } of [...pages, { file: '404.html', html: notFound }]) {
     assert.match(html, /<script[^>]+src="\/mac-apps\/landing-analytics\.js"><\/script>/, `${file}: analytics script`);
-    assert.match(html, /<main[\s\S]*class="analytics-disclosure"[\s\S]*<\/main>/, `${file}: disclosure inside main`);
+    assert.match(
+      html,
+      /<main[\s\S]*class="analytics-disclosure"[\s\S]*Global Privacy Control\s+or Do Not Track[\s\S]*<\/main>/,
+      `${file}: disclosure inside main`,
+    );
   }
 });
 
