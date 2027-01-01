@@ -9,8 +9,18 @@ const MONTHS = [
 export const longDate = (iso: string): string => {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   if (!match) throw new Error(`Expected an ISO date (YYYY-MM-DD), got "${iso}"`);
-  const [, year, month, day] = match;
-  return `${Number(day)} ${MONTHS[Number(month) - 1]} ${year}`;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const check = new Date(Date.UTC(year, month - 1, day));
+  if (
+    check.getUTCFullYear() !== year ||
+    check.getUTCMonth() !== month - 1 ||
+    check.getUTCDate() !== day
+  ) {
+    throw new Error(`Invalid calendar date "${iso}"`);
+  }
+  return `${day} ${MONTHS[month - 1]} ${year}`;
 };
 
 // Clip to a word boundary so meta descriptions stay under the length search
