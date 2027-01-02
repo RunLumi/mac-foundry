@@ -40,3 +40,40 @@ import Foundation
     #expect(row == ["'=HYPERLINK(\"x\")", "-342.75", "'@cmd", "'+1 call"])
     #expect(try CSVTable.parse(CSVTable.encode(headers: ["a"], rows: [["=1"]], neutralizeFormulas: false)).rows == [["=1"]])
 }
+
+@Test func csvEncodeNeutralizesWhitespacePrefixedAndNonDecimalTriggers() throws {
+    let tricky = [
+        " =HYPERLINK(\"x\")",
+        "\t=1+1",
+        "\n=1+1",
+        "\r=1+1",
+        "\r\n=1+1",
+        "  \n+cmd|' /C calc'!A0",
+        "+inf",
+        "-inf",
+        "+infinity",
+        "-nan",
+        "+0x1p4",
+        "-0x10",
+        "+",
+        "-",
+        "+.",
+        "-."
+    ]
+    let encoded = CSVTable.encode(headers: tricky.indices.map { "c\($0)" }, rows: [tricky])
+    let parsed = try #require(try CSVTable.parse(encoded).rows.first)
+    #expect(parsed == tricky.map { "'" + $0 })
+
+    let safe = ["+12.5", "   -342.75", ".5", "-.25", "two\nlines", "   ", ""]
+    let safeEncoded = CSVTable.encode(headers: safe.indices.map { "n\($0)" }, rows: [safe])
+    #expect(try CSVTable.parse(safeEncoded).rows.first == safe)
+}
+
+@Test func csvTableDetectsDelimiterAfterLeadingBlankLinesAndCountsQuotedCR() throws {
+    let table = try CSVTable.parse("\r\n\nName;Amount\nAda;42")
+    #expect(table.headers == ["Name", "Amount"])
+    #expect(table.rows == [["Ada", "42"]])
+    #expect(throws: CSVError.malformedQuote(line: 3)) {
+        try CSVTable.parse("a\n\"line1\rline2")
+    }
+}

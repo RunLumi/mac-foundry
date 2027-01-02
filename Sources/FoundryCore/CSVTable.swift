@@ -65,7 +65,7 @@ public struct CSVTable: Sendable, Equatable {
                         if following == "\"" { field.append("\"") } else { quoted = false; closed = true; pending = following }
                     } else { quoted = false; closed = true }
                 } else {
-                    if c == "\n" || c == "\r\n" { line += 1 }
+                    if c == "\n" || c == "\r\n" || c == "\r" { line += 1 }
                     field.append(c)
                 }
             } else if c == delimiter {
@@ -96,18 +96,23 @@ public struct CSVTable: Sendable, Equatable {
 
     static func detectDelimiter(_ text: String) -> Character {
         var quoted = false
+        var sawContent = false
         for c in text {
-            if c == "\"" { quoted.toggle(); continue }
+            if c == "\"" { quoted.toggle(); sawContent = true; continue }
             if quoted { continue }
-            if c == "\n" || c == "\r\n" || c == "\r" { break }
+            if c == "\n" || c == "\r\n" || c == "\r" {
+                if sawContent { break }
+                continue
+            }
             if c == "," || c == ";" || c == "\t" { return c }
+            sawContent = true
         }
         return ","
     }
 
     /// Writes RFC 4180 CSV, quoting any field that needs it. Text that a spreadsheet would run as a
-    /// formula (leading `=`, `+`, `-`, `@`, tab or CR) gets a leading apostrophe; plain numbers such as
-    /// "-342.75" are left as they are.
+    /// formula (leading `=`, `+`, `-`, `@`, tab, CR or LF, including after leading whitespace) gets
+    /// a leading apostrophe; plain decimal numbers such as "-342.75" are left as they are.
     public static func encode(headers: [String], rows: [[String]], neutralizeFormulas: Bool = true) -> String {
         func quote(_ raw: String) -> String {
             let value = neutralizeFormulas ? neutralized(raw) : raw
@@ -118,9 +123,36 @@ public struct CSVTable: Sendable, Equatable {
     }
 
     static func neutralized(_ value: String) -> String {
-        guard let first = value.first, "=+-@\t\r".contains(first) else { return value }
-        if Double(value.trimmingCharacters(in: .whitespaces)) != nil { return value }
+        guard let first = value.unicodeScalars.first else { return value }
+        let leading = value.unicodeScalars.drop(while: { $0 == " " || $0 == "\t" || $0 == "\r" || $0 == "\n" })
+        let dangerousFirst = "=+-@\t\r\n".unicodeScalars.contains(first)
+        let dangerousAfterWhitespace = leading.first.map { "=+-@".unicodeScalars.contains($0) } ?? false
+        guard dangerousFirst || dangerousAfterWhitespace else { return value }
+        if isPlainDecimal(value) { return value }
         return "'" + value
+    }
+
+    private static func isPlainDecimal(_ text: String) -> Bool {
+        let trimmed = text.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return false }
+        var index = trimmed.startIndex
+        if trimmed[index] == "+" || trimmed[index] == "-" {
+            trimmed.formIndex(after: &index)
+            guard index < trimmed.endIndex else { return false }
+        }
+        var digits = 0
+        while index < trimmed.endIndex, trimmed[index].isASCII, trimmed[index].isNumber {
+            digits += 1
+            trimmed.formIndex(after: &index)
+        }
+        if index < trimmed.endIndex, trimmed[index] == "." {
+            trimmed.formIndex(after: &index)
+            while index < trimmed.endIndex, trimmed[index].isASCII, trimmed[index].isNumber {
+                digits += 1
+                trimmed.formIndex(after: &index)
+            }
+        }
+        return digits > 0 && index == trimmed.endIndex
     }
 }
 
