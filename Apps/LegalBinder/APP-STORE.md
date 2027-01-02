@@ -5,7 +5,7 @@ Everything below is a draft for the founder to review in App Store Connect. Fiel
 | Field | Value |
 |---|---|
 | Name (≤30) | Legal Binder |
-| Subtitle (≤30) | Bates exhibit binders |
+| Subtitle (≤30) | Exhibit stamps & Bates binders |
 | Bundle ID | com.runlumi.legalbinder |
 | Primary / secondary category | Business / Productivity |
 | Price | $59.99 one-time (founder approved 2026-12-08; was the hypothesis in PRODUCT.md / the validation brief) |
@@ -32,7 +32,9 @@ Your files never leave your Mac. Legal Binder has no account and no cloud, and i
 Important: Legal Binder does not redact. Text flags are a review aid, not a guarantee, and scanned pages need OCR before their text can be checked. Pages are redrawn, so form fields, annotations, links and signatures are not kept. Check your court's rules for exhibit format.
 
 ## Keywords (≤100, comma-separated, no spaces wasted)
-bates,exhibit,binder,litigation,lawyer,legal,pdf,paralegal,discovery,numbering,index,bookmark
+pdf,numbering,sticker,label,lawyer,litigation,paralegal,discovery,trial,court,evidence,index
+
+English subtitle and keywords changed on 2027-01-02 for the version after 1.0 (live subtitle: "Bates exhibit binders"). The keywords no longer repeat words from the name and subtitle. The live description is shorter than the one above; push the one in STORE-LISTING.md with the next version.
 
 ## Review notes
 No sign-in. To try it: Add Exhibits… (⌘O), choose two or more PDFs, press ⌘R to scan, tick each flag as reviewed, tick the acknowledgement and press Build Exhibit PDF.

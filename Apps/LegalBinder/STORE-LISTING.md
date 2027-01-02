@@ -13,9 +13,9 @@ The features come from the ideas in [docs/improvements/ideas-20261214-1639.md](d
 ## en-US
 
 - **Name:** Legal Binder
-- **Subtitle:** Bates exhibit binders
+- **Subtitle:** Exhibit stamps & Bates binders
 - **Promotional text:** Number, label and bookmark PDFs as one exhibit binder. Find text, jump to a Bates number, review from the keyboard and read back the saved file. Runs on your Mac.
-- **Keywords:** bates,exhibit,litigation,lawyer,pdf,paralegal,discovery,numbering,index,bookmark,court,case
+- **Keywords:** pdf,numbering,sticker,label,lawyer,litigation,paralegal,discovery,trial,court,evidence,index
 
 **Description:**
 
