@@ -13,11 +13,17 @@ public struct ZIPEntry: Sendable, Identifiable {
 public enum StoredZIP {
     public static let maximumBytes = 64 * 1024 * 1024
 
+    /// Rejects control/format characters (Foundation's `controlCharacters` covers Cc and Cf,
+    /// including C0/DEL/C1 and bidi overrides) plus Unicode line/paragraph separators (U+2028, U+2029).
+    private static func isUnsafeFilenameScalar(_ scalar: Unicode.Scalar) -> Bool {
+        CharacterSet.controlCharacters.contains(scalar) || scalar.value == 0x2028 || scalar.value == 0x2029
+    }
+
     /// Returns a collision key for the exact filename rules shared by writing and extraction.
     static func canonicalFilenameKey(for name: String) -> String? {
         guard !name.isEmpty, name != ".", name != "..", !name.hasPrefix("."),
               !name.contains("/"), !name.contains("\\"), !name.contains(":"),
-              !name.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }),
+              !name.unicodeScalars.contains(where: isUnsafeFilenameScalar),
               let nameData = name.data(using: .utf8), nameData.count <= 255 else { return nil }
         return name.precomposedStringWithCanonicalMapping.lowercased()
     }

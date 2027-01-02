@@ -152,6 +152,48 @@ final class ZIPPayloadTests: XCTestCase {
         XCTAssertEqual(payload.data, content)
     }
 
+    func testRejectsLineSeparatorsAndControlOrBidiCharacters() throws {
+        for bad in ["", ".", "..", "csi\u{009B}x.txt", "alm\u{061C}x.txt", "lrm\u{200E}x.txt",
+                    "rlm\u{200F}x.txt", "ls\u{2028}x.txt", "ps\u{2029}x.txt", "lre\u{202A}x.txt",
+                    "invoice\u{202E}fdp.sh", "lri\u{2066}x.txt", "pdi\u{2069}x.txt"] {
+            XCTAssertNil(StoredZIP.filenameKey(for: bad), String(reflecting: bad))
+        }
+        for badEntry in ["a\u{2028}b.txt", "a\u{2029}b.txt", "invoice\u{202E}fdp.sh", "a\u{2066}b.txt", "a\u{061C}b.txt"] {
+            let archive = makeArchive([FixtureEntry(name: badEntry, data: Data("x".utf8))])
+            try assertRejectedExtraction(archive)
+        }
+
+        let root = try temporaryFolder()
+        defer { try? FileManager.default.removeItem(at: root) }
+        for name in ["line\u{2028}sep.txt", "invoice\u{202E}fdp.sh"] {
+            let file = root.appendingPathComponent(name)
+            try Data("echo hi".utf8).write(to: file)
+            XCTAssertThrowsError(try StoredZIP.make(files: [file]), String(reflecting: name))
+        }
+
+        let vietName = "hướng-dẫn.pdf"
+        XCTAssertNotNil(StoredZIP.filenameKey(for: vietName))
+        let okArchive = makeArchive([FixtureEntry(name: vietName, data: Data("3".utf8))])
+        XCTAssertEqual(try StoredZIP.flatPayloads(in: okArchive).map(\.name), [vietName])
+    }
+
+    func testExtractFlatRejectsSymlinkAndFileDestinations() throws {
+        let root = try temporaryFolder()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let archive = makeArchive([FixtureEntry(name: "ok.txt", data: Data("hello".utf8))])
+
+        let realDir = root.appendingPathComponent("real", isDirectory: true)
+        try FileManager.default.createDirectory(at: realDir, withIntermediateDirectories: false)
+        let linkDir = root.appendingPathComponent("link")
+        try FileManager.default.createSymbolicLink(at: linkDir, withDestinationURL: realDir)
+        XCTAssertThrowsError(try StoredZIP.extractFlat(archive, into: linkDir))
+        XCTAssertTrue(try FileManager.default.contentsOfDirectory(atPath: realDir.path).isEmpty)
+
+        let regularFile = root.appendingPathComponent("not-a-folder.txt")
+        try Data([1]).write(to: regularFile)
+        XCTAssertThrowsError(try StoredZIP.extractFlat(archive, into: regularFile))
+    }
+
     func testRejectsNamesThatCollideAfterCaseOrUnicodeNormalization() throws {
         let caseCollision = makeArchive([
             FixtureEntry(name: "A.txt", data: Data([1])),
